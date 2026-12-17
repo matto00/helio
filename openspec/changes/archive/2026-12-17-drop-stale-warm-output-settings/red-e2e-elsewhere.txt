@@ -1,136 +1,132 @@
-RED RUN (Playwright, real browser, StrictMode on, the app on current main 2a037e2bb + no implementation) -- raw runner stdout.
-Command, from the repo root (lane DB helio_hel2172 exported, DEV_PORT=7604 BACKEND_PORT=10511):
-nice -n 19 npx playwright test e2e/hel2172-warm-output-settings-elsewhere.spec.ts --workers=1 --reporter=list
-Exit code 1. (The terminal's ESC bytes are absent from the text below; colour codes show as "[2m" etc. These header lines are the only addition to the stdout.)
 
 Running 3 tests using 1 worker
 
-[HEL-1300 e2e] throwaway user: hel2172-1797506558156-95839@example.test
-  ✘  1 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note (45.7s)
-[HEL-1300 e2e] throwaway user: hel2172-1797506604485-16706@example.test
-[HEL-1300 e2e] throwaway user: hel2172-editor-1797506607438-48489@example.test
-  ✘  2 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:48:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format (43.9s)
-[HEL-1300 e2e] throwaway user: hel2172-1797506648880-14050@example.test
-  ✘  3 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:81:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note (43.4s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533679506-28210@example.test
+  ✘  1 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note (44.2s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533724276-64076@example.test
+[HEL-1300 e2e] throwaway user: hel2172-editor-1797533726839-24689@example.test
+  ✘  2 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:52:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format (42.6s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533767439-1856@example.test
+  ✘  3 [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:91:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note (42.4s)
 userCleanup: removed 0 of 4 conversation folders, 0 failed
 [HEL-1301 e2e] deleted 4 recorded throwaway user(s)
 
 
-  1) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note
+  1) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note 
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
 
     Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
-    Expected string: [32m"New note"[39m
-    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
     Timeout: 30000ms
 
     Call log:
-    [2m  - Expect "toContainText" with timeout 30000ms[22m
-    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
-    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
-    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
 
 
-       at support/hel2172-output-settings.ts:117
+       at support/hel2172-output-settings.ts:128
 
-      115 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
-      116 |   const other = note === OLD ? NEW : OLD;
-    > 117 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
           |                                  ^
-      118 |   await expect(salesPanel(page)).not.toContainText(other);
-      119 | }
-      120 |
-        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:117:34)
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
         at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-elsewhere.spec.ts:37:18
 
-    Error Context: test-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/error-context.md
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/error-context.md
 
     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/trace.zip
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/trace.zip
     Usage:
 
-        npx playwright show-trace test-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/trace.zip
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-79cc1-load-of-A-show-the-new-note-dev/trace.zip
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  2) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:48:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format
+  2) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:52:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format 
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
 
     Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
-    Expected string: [32m"New note"[39m
-    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
     Timeout: 30000ms
 
     Call log:
-    [2m  - Expect "toContainText" with timeout 30000ms[22m
-    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
-    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
-    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
 
 
-       at support/hel2172-output-settings.ts:117
+       at support/hel2172-output-settings.ts:128
 
-      115 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
-      116 |   const other = note === OLD ? NEW : OLD;
-    > 117 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
           |                                  ^
-      118 |   await expect(salesPanel(page)).not.toContainText(other);
-      119 | }
-      120 |
-        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:117:34)
-        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-elsewhere.spec.ts:71:20
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-elsewhere.spec.ts:81:20
 
-    Error Context: test-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/error-context.md
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/error-context.md
 
     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/trace.zip
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/trace.zip
     Usage:
 
-        npx playwright show-trace test-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/trace.zip
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-97c43-e-and-the-new-metric-format-dev/trace.zip
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
-  3) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:81:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note
+  3) [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:91:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note 
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
 
     Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
-    Expected string: [32m"New note"[39m
-    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
     Timeout: 30000ms
 
     Call log:
-    [2m  - Expect "toContainText" with timeout 30000ms[22m
-    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
-    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
-    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
 
 
-       at support/hel2172-output-settings.ts:117
+       at support/hel2172-output-settings.ts:128
 
-      115 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
-      116 |   const other = note === OLD ? NEW : OLD;
-    > 117 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
           |                                  ^
-      118 |   await expect(salesPanel(page)).not.toContainText(other);
-      119 | }
-      120 |
-        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:117:34)
-        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-elsewhere.spec.ts:91:18
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-elsewhere.spec.ts:101:18
 
-    Error Context: test-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/error-context.md
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/error-context.md
 
     attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
-    test-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/trace.zip
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/trace.zip
     Usage:
 
-        npx playwright show-trace test-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/trace.zip
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-elsewhere-results/hel2172-warm-output-settin-60b71-load-of-A-show-the-new-note-dev/trace.zip
 
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   3 failed
-    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note
-    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:48:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format
-    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:81:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note
+    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:22:5 › another tab saved the Output: the address-bar load and a reload of A show the new note 
+    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:52:5 › another person with edit access saved the Output: the address-bar load shows the new note and the new metric format 
+    [dev] › e2e/hel2172-warm-output-settings-elsewhere.spec.ts:91:5 › an agent's applied patch set changed the Output: the address-bar load and a reload of A show the new note 
