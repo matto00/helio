@@ -1,0 +1,11 @@
+{
+  "note": "Summary of jest --json --outputFile (full frontend suite, 3 workers); the 5.8 MB raw file is not committed",
+  "numTotalTestSuites": 1241,
+  "numPassedTestSuites": 1241,
+  "numFailedTestSuites": 0,
+  "numTotalTests": 12532,
+  "numPassedTests": 12532,
+  "numFailedTests": 0,
+  "success": true,
+  "startTime": 1797301928508
+}

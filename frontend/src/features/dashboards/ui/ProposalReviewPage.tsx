@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { EmptyState } from "../../../shared/ui/EmptyState";
@@ -6,20 +6,8 @@ import { PageShell } from "../../../shared/ui/PageShell";
 import { PageStatus } from "../../../shared/ui/PageStatus";
 import { ERROR_KIND_ICON } from "../../../shared/chrome/InlineError";
 import { IS_DEV } from "../../../config/env";
-import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
-import {
-  createNameIndex,
-  entriesFromProposal,
-  mergeNameIndexes,
-} from "../../../shared/resourceNames";
-import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
-import {
-  fetchAllOutputs,
-  selectAllOutputs,
-  selectAllOutputsStatus,
-} from "../../pipelines/state/outputsSlice";
+import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { fetchOutputs, type OutputSummary } from "../services/outputsService";
-import { postAuthoringOutcome } from "../services/authoringService";
 import { applyProposal } from "../state/dashboardsSlice";
 import { EMPTY_WORKSPACE_COPY } from "../utils/emptyWorkspaceCopy";
 import {
@@ -27,36 +15,22 @@ import {
   type RequestErrorKind,
 } from "../../../services/classifyRequestError";
 import { ProposalReview, type ReviewOutput } from "./ProposalReview";
+import { useDashboardProposalReviewData } from "./useDashboardProposalReviewData";
 import type { DashboardProposal } from "../types/proposal";
 import { Columns3 } from "lucide-react";
 
-/** Route container for the Proposal Review UI (HEL-224).
+/** Route container for the DEV-only demo fixture of the Proposal Review UI (HEL-224).
  *
- *  The proposal comes from either (a) router `location.state.proposal` (e.g.
- *  produced by the MCP `propose_dashboard` tool and handed to the app) or
- *  (b) — DEV builds only (F-002) — a demo proposal synthesized from the first
- *  Output in the workspace, the fixture path used for
- *  local development and Playwright. This route sits inside `ProtectedRoute`
- *  with no other gate, so a signed-in production user landing here with no
- *  `location.state` (a stale bookmark, a back-navigation, a typo) used to get
- *  a *live, applyable* proposal synthesized from their own real data instead
- *  of a "nothing to review" message — see F-002. Wiring an in-app
- *  natural-language → Claude author for the proposal is a deliberate
- *  follow-on and is intentionally not done here. */
+ *  Since HEL-2043 a dashboard proposal is reviewed, applied and rejected in the assistant conversation
+ *  (`ProposalCard`), and `/proposals/review` is registered only in DEV builds (`AppRoutes`): the demo proposal
+ *  synthesized from the first Output in the workspace, the fixture path used for local development and Playwright
+ *  (hel1584's motion spec). A router-state proposal is still honoured here, and a page opened without either (DEV
+ *  without Outputs, or any build in a unit test) shows "Nothing to review". */
 export function ProposalReviewPage() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const routeState = location.state as {
-    proposal?: DashboardProposal;
-    authoringRequestId?: string;
-  } | null;
-  const stateProposal = routeState?.proposal;
-  // HEL-401 design.md D4 — additive, alongside `proposal`. Present only when the proposal came
-  // from a successful AI-authoring call (AuthoringChatDrawer's "Review & apply"); absent for the
-  // pre-existing MCP hand-off and demo-fixture paths, which never carry one — Accept/Reject below
-  // skip the new outcome call entirely in that case, unchanged from today's behavior.
-  const authoringRequestId = routeState?.authoringRequestId;
+  const stateProposal = (location.state as { proposal?: DashboardProposal } | null)?.proposal;
 
   const [outputs, setOutputs] = useState<OutputSummary[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -70,10 +44,7 @@ export function ProposalReviewPage() {
 
   // F-002: the demo-fixture fallback is a DEV-only convenience for local
   // development/Playwright — never in a production build, regardless of
-  // whether `location.state` is empty. A signed-in prod user reaching this
-  // route with no state (stale bookmark, back-navigation) gets an explicit
-  // "nothing to review" message instead of a live proposal synthesized from
-  // their own real data.
+  // whether `location.state` is empty.
   const useDemoFixture = IS_DEV && !stateProposal;
 
   useEffect(() => {
@@ -104,12 +75,8 @@ export function ProposalReviewPage() {
     // handleRetryLoad below.
   }, [useDemoFixture, retryToken]);
 
-  // HEL-539 (design.md D5/task 2.8) — today's single `.catch`-only setter
-  // above never resets `loadError`/`loadErrorKind`, so a successful retry
-  // would otherwise still render the stale error forever. Clearing them here
-  // (in addition to bumping retryToken) guarantees the EmptyState error
-  // branch below stops rendering the instant a retry starts, not only once
-  // it resolves.
+  // HEL-539 (design.md D5/task 2.8) — clearing the error state in addition to bumping retryToken guarantees the
+  // EmptyState error branch below stops rendering the instant a retry starts, not only once it resolves.
   function handleRetryLoad() {
     setLoadError(null);
     setLoadErrorKind(null);
@@ -117,45 +84,26 @@ export function ProposalReviewPage() {
     setRetryToken((t) => t + 1);
   }
 
-  // HEL-2042 D2a: on the real hand-off path the workspace's Outputs come from the store's all-Outputs list, loaded once
-  // here when idle (the command palette is the only other loader), so a bound Output is named and "not found" is only
-  // claimed after the list has loaded. The DEV demo-fixture path keeps its own fetch above.
-  const storeOutputs = useAppSelector(selectAllOutputs);
-  const storeOutputsStatus = useAppSelector(selectAllOutputsStatus);
-  const storeIndex = useAppSelector(selectStoreNameIndex);
-  const requestedOutputs = useRef(false);
-  useEffect(() => {
-    if (!stateProposal || storeOutputsStatus !== "idle" || requestedOutputs.current) return;
-    requestedOutputs.current = true;
-    void dispatch(fetchAllOutputs());
-  }, [stateProposal, storeOutputsStatus, dispatch]);
-
-  const reviewOutputs = useMemo(
-    () => (stateProposal ? storeOutputs : (outputs ?? [])),
-    [stateProposal, storeOutputs, outputs],
-  );
-  const outputsStatus = stateProposal
-    ? storeOutputsStatus
-    : outputs !== null
-      ? ("succeeded" as const)
-      : ("loading" as const);
-
-  const outputsById = useMemo<Record<string, ReviewOutput>>(() => {
-    const map: Record<string, ReviewOutput> = {};
-    for (const output of reviewOutputs) map[output.id] = { name: output.name };
-    return map;
-  }, [reviewOutputs]);
-
   const proposal = useMemo<DashboardProposal | null>(() => {
     if (stateProposal) return stateProposal;
     if (!useDemoFixture || !outputs) return null;
     return synthesizeDemoProposal(outputs);
   }, [stateProposal, useDemoFixture, outputs]);
 
-  const nameIndex = useMemo(
-    () => mergeNameIndexes(createNameIndex(entriesFromProposal("dashboard", proposal)), storeIndex),
-    [proposal, storeIndex],
-  );
+  // HEL-2042 D2a / HEL-2043 D9: the review data shared with the conversation card. The router-state path names bound
+  // Outputs from the store's all-Outputs list; the DEV demo fixture keeps its own fetch above.
+  const reviewData = useDashboardProposalReviewData(stateProposal);
+  const demoOutputsById = useMemo<Record<string, ReviewOutput>>(() => {
+    const map: Record<string, ReviewOutput> = {};
+    for (const output of outputs ?? []) map[output.id] = { name: output.name };
+    return map;
+  }, [outputs]);
+  const outputsById = stateProposal ? reviewData.outputsById : demoOutputsById;
+  const outputsStatus = stateProposal
+    ? reviewData.outputsStatus
+    : outputs !== null
+      ? ("succeeded" as const)
+      : ("loading" as const);
 
   const handleAccept = async (edited: DashboardProposal) => {
     setApplying(true);
@@ -164,15 +112,6 @@ export function ProposalReviewPage() {
       // The thunk's fulfilled reducer inserts and selects the created dashboard
       // in the same dispatch cycle, so the sidebar list is never stale (HEL-290).
       await dispatch(applyProposal(edited)).unwrap();
-      // HEL-401 design.md D4: fired AFTER apply succeeds, only when this proposal came from a
-      // successful AI-authoring call — fire-and-forget (telemetry only, never blocks/affects the
-      // real navigation below on failure).
-      if (authoringRequestId) {
-        postAuthoringOutcome(authoringRequestId, "accepted").catch(() => {
-          // Telemetry data loss doesn't corrupt or block any real user-facing action — the apply
-          // above already completed (design.md's own stated trade-off).
-        });
-      }
       navigate("/dashboards");
     } catch (err) {
       setApplyError(typeof err === "string" ? err : "Failed to apply the proposal.");
@@ -180,17 +119,7 @@ export function ProposalReviewPage() {
     }
   };
 
-  const handleReject = () => {
-    // HEL-401 design.md D4: fire-and-forget, closing the one confirmed gap — reject previously had
-    // no backend touchpoint at all. Only fires when this proposal came from a successful
-    // AI-authoring call, never for the pre-existing MCP/demo entry paths.
-    if (authoringRequestId) {
-      postAuthoringOutcome(authoringRequestId, "rejected").catch(() => {
-        // See handleAccept's identical rationale — telemetry loss is acceptable.
-      });
-    }
-    navigate("/dashboards");
-  };
+  const handleReject = () => navigate("/dashboards");
 
   // F-002: no proposal handed off via navigation state, and not a DEV build
   // — there is nothing to review and, unlike the DEV fixture path, no
@@ -262,7 +191,7 @@ export function ProposalReviewPage() {
         proposal={proposal}
         outputsById={outputsById}
         outputsStatus={outputsStatus}
-        nameIndex={nameIndex}
+        nameIndex={reviewData.nameIndex}
         applying={applying}
         error={applyError}
         onAccept={handleAccept}

@@ -1,0 +1,806 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-table-board.spec.ts",
+      "file": "hel2043-table-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "table | applied pins arrive over the open table and the page writes nothing back (server keeps both pins)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 11422,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"{\\\"config\\\":{\\\"pinnedColumns\\\":[\\\"amount\\\"]}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"{\\\"config\\\":{\\\"pinnedColumns\\\":[\\\"amount\\\"]}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:99:16",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 16,
+                      "line": 99
+                    },
+                    "snippet": "   97 |   });\n   98 |   await page.waitForTimeout(3000);\n>  99 |   expect(sent).toEqual([]);\n      |                ^\n  100 |   expect((await savedConfig(request, world.output1)).pinnedColumns).toEqual([\"amount\", \"region\"]);\n  101 | });\n  102 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 16,
+                        "line": 99
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"{\\\"config\\\":{\\\"pinnedColumns\\\":[\\\"amount\\\"]}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   97 |   });\n   98 |   await page.waitForTimeout(3000);\n>  99 |   expect(sent).toEqual([]);\n      |                ^\n  100 |   expect((await savedConfig(request, world.output1)).pinnedColumns).toEqual([\"amount\", \"region\"]);\n  101 | });\n  102 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:99:16"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 14913aa6-a185-4d79-9ba8-40513963e7f7 pipeline 9a656532-9b78-4dec-870d-0e0de6997036 outputs 9ec4a5a8-c211-44f3-96e5-857b9b584a64 4727fd62-dcac-4f9b-b1cf-d9d4e4a420a3 dashboard 1aad9530-579b-4faa-894f-4b2b4df5591f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:25:38.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--89516-ack-server-keeps-both-pins--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--89516-ack-server-keeps-both-pins--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 16,
+                    "line": 99
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-c7ed8c64ef836bcf24da",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 86,
+          "column": 5
+        },
+        {
+          "title": "table | an applied sort shows on the open board card",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21704,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:111:11",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 43,
+                      "line": 143
+                    },
+                    "snippet": "  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 43,
+                        "line": 143
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n\n  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:111:11"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 529d5f56-7ba9-4ede-80e1-7e816bbd792d pipeline eca74e52-e070-4467-8e17-0f888f03cbf5 outputs 0efb8fb2-8b93-4274-99d4-e54f4d42fe90 8e4037c5-d307-41fc-9388-08517632d36e dashboard 4bb1b6ba-88bb-46b3-95e3-c2ef6a7e4715\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:25:50.577Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--a7ae5-hows-on-the-open-board-card-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--a7ae5-hows-on-the-open-board-card-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 43,
+                    "line": 143
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-173e53249c30739c46a1",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 104,
+          "column": 7
+        },
+        {
+          "title": "table | an applied sort shows in the fullscreen view open while it lands",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21132,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:128:11",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 43,
+                      "line": 143
+                    },
+                    "snippet": "  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 43,
+                        "line": 143
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog').locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n\n  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:128:11"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 51373a35-16fb-4a4c-a9f9-5de662e1d0c6 pipeline fbf448e0-a65c-4844-9d04-795739c9d832 outputs d6dcdda5-8d4c-44cf-96b0-be0e11ef034f b1bc0e4a-93b6-404d-b392-fbda9a3e78dc dashboard c7ee8797-1ca3-4210-a90d-116bd2477538\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:26:12.761Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--d3590-en-view-open-while-it-lands-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--d3590-en-view-open-while-it-lands-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 43,
+                    "line": 143
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-fa45383387f355f7499e",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 117,
+          "column": 7
+        },
+        {
+          "title": "table | an applied sort shows on the phone layout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20780,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:137:11",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 43,
+                      "line": 143
+                    },
+                    "snippet": "  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 43,
+                        "line": 143
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\nExpected string: \u001b[32m\"descending\"\u001b[39m\nReceived string: \u001b[31m\"none\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item, .mobile-panel-stack__item').filter({ hasText: 'Orders' }).first().locator('th[title=\"amount\"]').first()\u001b[22m\n\u001b[2m    19 × locator resolved to <th title=\"amount\" aria-sort=\"none\" class=\"ui-data-grid__th--pin-reserve\">…</th>\u001b[22m\n\u001b[2m       - unexpected value \"none\"\u001b[22m\n\n\n  141 | async function expectApplied(scope: Locator, name: string) {\n  142 |   if (name === \"sort\")\n> 143 |     await expect(header(scope, \"amount\")).toHaveAttribute(\"aria-sort\", \"descending\", {\n      |                                           ^\n  144 |       timeout: 15_000,\n  145 |     });\n  146 |   else\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:143:43)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:137:11"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 4c64ea83-5a2d-4606-9bdf-2be750347dc6 pipeline 98fae8a8-ffe3-411c-b209-af1ef836ea4a outputs 012d4559-087e-43e0-a61c-d0f57ad0e534 439c2ed7-23c7-478e-8809-8401771dad51 dashboard 229c2556-2f16-41c1-b029-ef08525c0d58\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:26:34.342Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--4ee03-t-shows-on-the-phone-layout-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--4ee03-t-shows-on-the-phone-layout-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 43,
+                    "line": 143
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-ba174552a35bd0204213",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 131,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows on the open board card",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20703,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:111:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 5,
+                      "line": 147
+                    },
+                    "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 5,
+                        "line": 147
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:111:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source e16e31f3-90e8-417c-a34b-0cdf47696d93 pipeline 4a4eca82-aa49-4763-a5b3-eaa438d47f09 outputs b058d030-e0ad-4732-a5bb-f4415fed5835 d2f6773d-ddf1-40c1-b289-251834f080d9 dashboard ee3d7a8e-1d2a-447d-9030-b2c1a8d765ab\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 14986,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:111:5",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                          "column": 5,
+                          "line": 147
+                        },
+                        "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:26:55.581Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--437d9-hows-on-the-open-board-card-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--437d9-hows-on-the-open-board-card-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 5,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-c476935c89930ce9b66b",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 104,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows in the fullscreen view open while it lands",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20647,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:128:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 5,
+                      "line": 147
+                    },
+                    "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 5,
+                        "line": 147
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:128:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ba970594-c007-4f4d-bbdd-3bbf9fa7d8f4 pipeline 2b544da6-8128-4699-a931-57e1171bb21b outputs 295c348f-626b-4165-9028-47bc31505b49 1ce94d27-0b82-442e-9534-69930a941ba8 dashboard 3a818b60-188c-4d5a-b53f-821b7bd140fe\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 14051,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:128:5",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                          "column": 5,
+                          "line": 147
+                        },
+                        "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:27:16.733Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--50f40-en-view-open-while-it-lands-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--50f40-en-view-open-while-it-lands-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 5,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-875f551c302d1774c54e",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 117,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows on the phone layout",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20130,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:137:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 5,
+                      "line": 147
+                    },
+                    "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 5,
+                        "line": 147
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:137:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8b12539b-fb22-4533-a848-c285a116aec7 pipeline d923cf31-3907-4300-98fc-ede0df9b5861 outputs 98a065e2-156a-4eba-95ea-faabfb4ec062 1c3eef9b-b99d-42e6-9143-a2ee8ddf4737 dashboard b832bf3c-608f-4487-8b70-2eafb09f698a\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 14002,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: not \u001b[32m\"east\"\u001b[39m\nReceived string:        \u001b[31m\"500|\u001b[7meast\u001b[27m|575|west|640|north\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at expectApplied (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:147:5)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:137:5",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                          "column": 5,
+                          "line": 147
+                        },
+                        "snippet": "  145 |     });\n  146 |   else\n> 147 |     await expect\n      |     ^\n  148 |       .poll(async () => (await scope.locator(\"tbody tr td\").allInnerTexts()).join(\"|\"), {\n  149 |         timeout: 15_000,\n  150 |       })"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:27:37.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--4a849-r-shows-on-the-phone-layout-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-table--4a849-r-shows-on-the-phone-layout-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 5,
+                    "line": 147
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-87b783d58c6ad02d58b7",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 131,
+          "column": 7
+        },
+        {
+          "title": "home | an open Home shows a pipeline renamed by an apply, without leaving and returning",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20442,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:183:44",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 44,
+                      "line": 183
+                    },
+                    "snippet": "  181 |   await expect(page.locator(\".home-page\")).toContainText(was, { timeout: 30_000 });\n  182 |   await applyInLauncher(page);\n> 183 |   await expect(page.locator(\".home-page\")).toContainText(\"ZED pipe\", { timeout: 15_000 });\n      |                                            ^\n  184 |   await expect(page.locator(\".home-page\")).not.toContainText(was);\n  185 | });\n  186 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 44,
+                        "line": 183
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 10:28All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n\n  181 |   await expect(page.locator(\".home-page\")).toContainText(was, { timeout: 30_000 });\n  182 |   await applyInLauncher(page);\n> 183 |   await expect(page.locator(\".home-page\")).toContainText(\"ZED pipe\", { timeout: 15_000 });\n      |                                            ^\n  184 |   await expect(page.locator(\".home-page\")).not.toContainText(was);\n  185 | });\n  186 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:183:44"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 975eacfe-856f-49e3-b11f-2d2b08e2f07f pipeline 97c179f9-d751-4d61-bbce-83f637025d8b outputs fba8ec41-2d7d-4e13-bcc1-862e36143baf 6715cd13-f4d0-4968-99d7-7934387056cf dashboard 2c4b6bff-e3bc-4b01-a5f4-7a2ba186814f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:27:58.418Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-7e48e-thout-leaving-and-returning-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-7e48e-thout-leaving-and-returning-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 44,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-4076b6654eadc28293a2",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 154,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home shows a renamed panel, Output unit and Output name after an apply",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22602,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:220:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 3,
+                      "line": 220
+                    },
+                    "snippet": "  218 |   const before = await page.locator(\".home-page\").innerText();\n  219 |   await applyInLauncher(page);\n> 220 |   await expect\n      |   ^\n  221 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  222 |       timeout: 15_000,\n  223 |     })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 3,
+                        "line": 220
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  218 |   const before = await page.locator(\".home-page\").innerText();\n  219 |   await applyInLauncher(page);\n> 220 |   await expect\n      |   ^\n  221 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  222 |       timeout: 15_000,\n  223 |     })\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:220:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source d51fab73-b905-4fa2-8819-59eb3222fe1d pipeline 2d029a51-3e83-40a3-8d4b-e79fe7d9be11 outputs 494ae3e4-b3f8-4529-aa9c-9f582ccd003f a4cb7f92-4d7f-4b68-bee3-4ada78c3b4c4 dashboard 816c3369-e406-447c-9a2b-2fc2ac1a410d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 14952,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:220:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                          "column": 3,
+                          "line": 220
+                        },
+                        "snippet": "  218 |   const before = await page.locator(\".home-page\").innerText();\n  219 |   await applyInLauncher(page);\n> 220 |   await expect\n      |   ^\n  221 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  222 |       timeout: 15_000,\n  223 |     })"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:28:19.301Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-d4586--Output-name-after-an-apply-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-d4586--Output-name-after-an-apply-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 3,
+                    "line": 220
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-61458f6c833c7885c5b2",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 187,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T18:25:37.930Z",
+    "duration": 184185.92500000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 9,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,5 @@
+jest full: suites 1256 failed 0; tests 12754 failed 0; success true
+lint exit 0, format:check exit 0, typecheck exit 0, frontend build exit 0
+e2e (hel2043*, hel2042*, hel1230, hel1457, hel1657, hel1631*, hel1684*; default run, 2 workers): {"startTime":"2026-12-16T02:00:26.616Z","duration":459324.566,"expected":112,"skipped":77,"unexpected":0,"flaky":0}
+default matrix+open-page run: {"startTime":"2026-12-16T01:38:31.888Z","duration":83077.43,"expected":17,"skipped":77,"unexpected":0,"flaky":0}
+full grid (HELIO_REFRESH_MATRIX=1, both specs): {"startTime":"2026-12-16T01:40:03.899Z","duration":484281.08900000004,"expected":93,"skipped":1,"unexpected":0,"flaky":0}

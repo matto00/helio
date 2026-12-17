@@ -82,6 +82,18 @@ final class PatchSetApplyService(
     PatchSetApplyServices(panelService, dashboardService, dataSourceService, pipelineService, outputService)
 
   def apply(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, PatchSetApplyResponse]] =
+    resolveChecked(patchSet, user).flatMap {
+      case Left(err)       => Future.successful(Left(err))
+      case Right(resolved) => PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user)(applyResolved(resolved, user))
+    }
+
+  /** HEL-2043: the checks `apply` runs before its first write, in its order (the proposalId UUID guard, resolve, then the stale
+   *  check), read-only and uncharged. A `Left` is exactly what `apply` would answer; the assistant's apply route calls this
+   *  before it records anything, so a stale patch set is refused without leaving an outcome behind. */
+  def checkStale(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+    resolveChecked(patchSet, user).map(_.map(_ => ()))
+
+  private def resolveChecked(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
     patchSet.proposalId.filterNot(isUuid) match {
       case Some(_) => Future.successful(Left(ServiceError.BadRequest("proposalId must be a UUID")))
       case None =>
@@ -89,9 +101,9 @@ final class PatchSetApplyService(
           case Left(err) => Future.successful(Left(err))
           case Right(resolved) =>
             // HEL-1458: after authorization (a 403/404 wins, so a fingerprint never reveals existence) and before any write.
-            staleTargets(patchSet, resolved, user).flatMap {
-              case stale if stale.nonEmpty => Future.successful(Left(PatchSetStaleMessage.error(stale)))
-              case _                       => PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user)(applyResolved(resolved, user))
+            staleTargets(patchSet, resolved, user).map {
+              case stale if stale.nonEmpty => Left(PatchSetStaleMessage.error(stale))
+              case _                       => Right(resolved)
             }
         }
     }

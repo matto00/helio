@@ -19,7 +19,6 @@ jest.mock("../../pipelines/services/outputService", () => ({
   listAllOutputs: jest.fn(),
 }));
 jest.mock("../services/outputsService", () => ({ fetchOutputs: jest.fn() }));
-jest.mock("../services/authoringService", () => ({ postAuthoringOutcome: jest.fn() }));
 
 const mockedList = jest.mocked(listAllOutputs);
 

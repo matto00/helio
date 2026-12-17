@@ -31,7 +31,7 @@ describe("sections registry", () => {
     { path: "/chat", label: "Assistant", pickerId: "chat", showInNav: true },
     { path: "/settings", label: "Settings", pickerId: "other", showInNav: false },
     { path: "/admin/usage", label: "Usage", pickerId: "other", showInNav: false },
-    { path: "/proposals/review", label: "Review Proposal", pickerId: "other", showInNav: false },
+    // HEL-2043 D10: no `/proposals/review` entry here, it is DEV-only (sections.devOnly.test.ts).
     { path: "/patch-sets/review", label: "Review Changes", pickerId: "other", showInNav: false },
     {
       path: "/pipeline-proposals/review",
@@ -85,7 +85,6 @@ describe("sections registry", () => {
   // here to guard all five "other"-picker routes, not just the original three.
   const OTHER_PICKER_PATHS = [
     "/settings",
-    "/proposals/review",
     "/patch-sets/review",
     "/pipeline-proposals/review",
     "/combined-proposals/review",
@@ -95,7 +94,6 @@ describe("sections registry", () => {
     const otherLabels = OTHER_PICKER_PATHS.map((path) => sectionLabel(path));
     expect(otherLabels).toEqual([
       "Settings",
-      "Review Proposal",
       "Review Changes",
       "Review Pipeline Proposal",
       "Review Combined Proposal",

@@ -5,6 +5,7 @@ import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import { assistantConversationsReducer } from "../../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../../features/assistant/state/assistantModelsSlice";
+import { proposalOutcomesReducer } from "../../features/assistant/state/proposalOutcomesSlice";
 import { connectorsReducer } from "../../features/connectors/state/connectorsSlice";
 import { authReducer } from "../../features/auth/state/authSlice";
 import { dashboardFoldersReducer } from "../../features/dashboards/state/dashboardFoldersSlice";
@@ -108,6 +109,7 @@ export function renderApp(options: RenderAppOptions = {}) {
     reducer: {
       assistantConversations: assistantConversationsReducer,
       assistantModels: assistantModelsReducer,
+      proposalOutcomes: proposalOutcomesReducer,
       auth: authReducer,
       connectors: connectorsReducer,
       dashboardFolders: dashboardFoldersReducer,

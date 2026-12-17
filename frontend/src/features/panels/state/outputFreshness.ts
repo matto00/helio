@@ -25,6 +25,7 @@ const pipelineGeneration = new Map<string, number>();
 const pipelineOfOutput = new Map<string, string>();
 const retention = new Map<string, Retention>();
 const resetHooks = new Set<() => void>();
+const refreshListeners = new Set<() => void>();
 
 /** The generation data fetched for `outputId` right now would carry. */
 export function currentGeneration(outputId: string): number {
@@ -60,6 +61,22 @@ export function invalidatePipeline(pipelineId: string): void {
 export function invalidateAll(): void {
   invalidationSequence += 1;
   globalGeneration += 1;
+}
+
+/** HEL-2043: a mounted panel that shows an Output re-reads it when this fires (see `refreshHeldOutputs`). Returns the unsubscribe. */
+export function subscribeOutputRefresh(listener: () => void): () => void {
+  refreshListeners.add(listener);
+  return () => {
+    refreshListeners.delete(listener);
+  };
+}
+
+/** HEL-2043: an apply or an Undo changed Outputs this tab may be showing. Drops every held Output result and tells every mounted
+ *  panel to re-read its own, once (concurrent readers of one Output share a request). Only an apply or an Undo calls this: a run
+ *  or an ordinary edit never makes a mounted panel fetch. */
+export function refreshHeldOutputs(): void {
+  invalidateAll();
+  for (const listener of [...refreshListeners]) listener();
 }
 
 /** Bumped by every invalidation of any scope; a request that sees it change while in flight knows

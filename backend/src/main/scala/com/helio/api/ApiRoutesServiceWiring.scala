@@ -27,7 +27,7 @@ import com.helio.services.workspace.{WorkspaceContextService, WorkspaceSearchSer
 import com.helio.infrastructure.persistence.agents.{AgentMemoryRepository, AgentPreferencesRepository}
 import com.helio.infrastructure.persistence.alerts.{AlertEventRepository, AlertRuleRepository}
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, InviteCodeRepository, McpRefreshFamilyRepository, ResourcePermissionRepository, UserRepository}
-import com.helio.infrastructure.persistence.assistant.{AssistantConversationRepository, AssistantDailyUsageRepository}
+import com.helio.infrastructure.persistence.assistant.{AssistantConversationRepository, AssistantDailyUsageRepository, AssistantProposalOutcomeRepository}
 import com.helio.infrastructure.persistence.proposals.AuthoringConversationRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineScheduleRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -138,6 +138,8 @@ private[api] final class ApiRoutesServiceWiring(
   // pipelineRunService/imageUploadServiceOpt already share, no new selection logic (design.md D2).
   private[api] val assistantConversationService: AssistantConversationService =
     new AssistantConversationService(new AssistantConversationRepository(dbContext), fileSystem)
+  // HEL-2043: the recorded outcomes of assistant proposals (apply / reject), carried on every conversation response.
+  private[api] val assistantProposalOutcomeRepo: AssistantProposalOutcomeRepository = new AssistantProposalOutcomeRepository(dbContext)
   // HEL-703: the tier gate. DashboardAuthoringRoutes/RefinementRoutes take it as an Option (their
   // own optionality is unchanged by this ticket), so they are passed `Some(chatAccessService)`.
   private[api] val chatAccessService: ChatAccessService =

@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Database, LayoutDashboard, Link2, MessageCircle, Workflow } from "lucide-react";
+import { IS_DEV } from "../../config/env";
 
 /** Which picker/list a route belongs to — the same narrow union
  * `SidebarBody`'s old `sectionFromPathname` returned. Says *which* section's
@@ -124,12 +125,18 @@ export const sections: SectionEntry[] = [
     label: "Usage",
     showInNav: false,
   },
-  {
-    path: "/proposals/review",
-    pickerId: "other",
-    label: "Review Proposal",
-    showInNav: false,
-  },
+  // HEL-2043 D10: the dashboard-proposal review page is the DEV-only demo fixture now (production reviews live in the
+  // assistant conversation), so its section entry exists only where its route does (`AppRoutes`).
+  ...(IS_DEV
+    ? [
+        {
+          path: "/proposals/review",
+          pickerId: "other",
+          label: "Review Proposal",
+          showInNav: false,
+        } as const,
+      ]
+    : []),
   {
     path: "/patch-sets/review",
     pickerId: "other",

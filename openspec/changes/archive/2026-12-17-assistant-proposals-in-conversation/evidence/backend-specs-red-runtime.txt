@@ -1,0 +1,44 @@
+After adding only the test seam (ProposalApplyHooks + ApiRoutes' proposalApplyHooks parameter) so the specs compile.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.assistant.AssistantProposalOutcomeApplySpec ...DecisionSpec ...AssistantPatchProposalOutcomeSpec ...AssistantProposalOutcomeSeamSpec"
+Verbatim result lines (filtered; the routes do not exist, so every apply/reject is a 404):
+
+[info] AssistantProposalOutcomeApplySpec:
+[info] - should create the dashboard once and record `applied` with a link to it *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:26)
+[info] - should run exactly one apply when a second apply arrives while the first is held on a latch *** FAILED ***
+[info]   0 was not equal to 1 (AssistantProposalOutcomeApplySpec.scala:45)
+[info] - should answer 409 `applied` for a late second apply and create nothing twice *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:65)
+[info] - should record a retryable `failed` for a refusal before any write, and let the retry run *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:80)
+[info] - should record a terminal `failed` when a panel write fails after the dashboard exists, and refuse the retry *** FAILED ***
+[info] - should create the pipeline and record `applied` with a link to it *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:122)
+[info] - should record a retryable `failed` when the dry run refuses it, creating nothing *** FAILED ***
+[info] - should create the pipeline then the dashboard and link both, in that order *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:150)
+[info] - should record a terminal `failed` when the dashboard phase fails, with the pipeline rolled back *** FAILED ***
+[info] - should record a retryable `failed` when the pipeline dry run inside it refuses, creating nothing *** FAILED ***
+[info] AssistantProposalOutcomeSeamSpec:
+[info] - should equal the committed fixtures *** FAILED ***
+[info]   404 Not Found was not equal to 409 Conflict (AssistantProposalOutcomeSeamSpec.scala:42)
+[info] AssistantPatchProposalOutcomeSpec:
+[info] - should apply with fresh fingerprints, record `applied`, link the dashboard and carry the application id *** FAILED ***
+[info]   404 Not Found was not equal to 200 OK (AssistantPatchProposalOutcomeSpec.scala:45)
+[info] - should answer 409 `applied` (not PATCH_SET_STALE) for a second apply carrying the OLD fingerprints *** FAILED ***
+[info] - should answer 409 PATCH_SET_STALE with the stale targets and record nothing when the target changed after the preview *** FAILED ***
+[info] - should record a terminal `failed` when the proposal id was already applied elsewhere, ignoring any body proposalId *** FAILED ***
+[info] - should link a created dashboard by its new id, and note a deleted one without a link *** FAILED ***
+[info] - should link the dashboard of a created panel *** FAILED ***
+[info] - should link the pipeline of a created pipeline *** FAILED ***
+[info] AssistantProposalOutcomeDecisionSpec:
+[info] - should record `rejected`, create nothing, and make a later apply a 409 *** FAILED ***
+[info] - should answer 409 with the applied outcome when the proposal was already applied *** FAILED ***
+[info] - should turn a retryable `failed` into `rejected` *** FAILED ***
+[info] - should answer 409 PROPOSAL_REPLACED on apply and reject, recording and creating nothing *** FAILED ***
+[info] - should be a 404 and record nothing, for an unknown id, an errored result, a foreign conversation, and repeated ids   (passes vacuously: 404 is what the missing route answers; it becomes meaningful once the routes exist)
+[info] - should be a 400 with no row for a body of another kind or one that does not decode *** FAILED ***
+[info] - should be carried by create, GET and the replay of a message, and survive a later message *** FAILED ***
+[info] - should read as `interrupted`, refuse apply and reject, and let a late finalize record the true outcome *** FAILED ***
+[info] Tests: succeeded 1, failed 25, canceled 0, ignored 0, pending 0
+[info] *** 25 TESTS FAILED ***

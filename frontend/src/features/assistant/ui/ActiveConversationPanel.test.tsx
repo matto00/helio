@@ -178,15 +178,17 @@ describe("ActiveConversationPanel", () => {
   });
 
   // HEL-665 tasks.md 3.1 — renders ProposalHandoff when proposalExtraction finds a result.
-  it("renders the proposal hand-off card when the transcript contains a successful propose_dashboard call", async () => {
-    const proposal = { dashboardName: "Revenue", panels: [] };
+  // HEL-2043: a dashboard or patch proposal is now the in-conversation card (ActiveConversationPanel.proposals.test);
+  // the pipeline and combined kinds keep the hand-off until HEL-2156.
+  it("renders the proposal hand-off card when the transcript contains a successful propose_pipeline call", async () => {
+    const proposal = { pipelineName: "Revenue feed", roots: [], steps: [], outputs: [] };
     const detail: AssistantConversationDetail = {
       ...summaryOne,
       transcript: [
         {
           role: "assistant",
           content: [
-            { blockType: "tool_use", id: "tu-1", name: "propose_dashboard", input: proposal },
+            { blockType: "tool_use", id: "tu-1", name: "propose_pipeline", input: proposal },
           ],
         },
         {

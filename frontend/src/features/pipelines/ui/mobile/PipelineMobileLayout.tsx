@@ -269,7 +269,7 @@ export function PipelineMobileLayout({
           draft={{
             hasDraft: page.draft.hasDraft,
             saving: page.draftSave.saving,
-            onDiscard: page.draft.discard,
+            onDiscard: () => void page.draftSave.discardDraft(),
             onSaveAndRun: () => void page.draftSave.saveAndRun(),
           }}
         />

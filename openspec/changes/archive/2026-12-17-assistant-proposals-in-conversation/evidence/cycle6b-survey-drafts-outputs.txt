@@ -1,0 +1,9 @@
+
+== pipeline Output editor, half-typed name | output-update
+  buttons: ["Open Out out-edit output","Output actions for Out out-edit"]
+  inputs after open: ["output-name=Out out-edit","INPUT=on","Keep each run's rows=on"]
+  typed into name field
+  inputs after apply: ["output-name=half-typed-out","INPUT=on","Keep each run's rows=on"] launcher=true
+  names visible: 2
+  server output names after Save: ["half-typed-out"]
+  save buttons: []

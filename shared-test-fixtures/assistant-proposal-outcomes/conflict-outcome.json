@@ -1,0 +1,19 @@
+{
+  "code": "PROPOSAL_ALREADY_DECIDED",
+  "message": "This proposal already has an outcome; nothing was changed.",
+  "outcome": {
+    "updatedAt": "2026-01-01T00:00:00Z",
+    "retryable": false,
+    "links": [
+      {
+        "id": "<uuid>",
+        "kind": "dashboard",
+        "name": "Seam Board"
+      }
+    ],
+    "notes": [],
+    "kind": "dashboard",
+    "status": "applied",
+    "toolUseId": "tu_seam"
+  }
+}

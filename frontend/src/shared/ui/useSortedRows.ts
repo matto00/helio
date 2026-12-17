@@ -80,6 +80,8 @@ export function useSortedRows<Row, Key extends string>(
   sortedRows: Row[];
   sortState: SortState<Key>;
   toggleSort: (key: Key) => void;
+  /** Replaces the sort outright (a saved sort that arrived after mount). */
+  setSort: (next: SortState<Key>) => void;
 } {
   const [sortState, setSortState] = useState<SortState<Key>>(defaultSort);
 
@@ -99,5 +101,5 @@ export function useSortedRows<Row, Key extends string>(
     });
   }
 
-  return { sortedRows, sortState, toggleSort };
+  return { sortedRows, sortState, toggleSort, setSort: setSortState };
 }

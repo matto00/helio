@@ -61,6 +61,8 @@ function readingOrder(dashboard: Dashboard): string[] {
 export function useShelfContent(
   dashboards: readonly Dashboard[],
   enabled: boolean,
+  /** HEL-2043: bumped when an apply or an Undo may have changed what the shelf shows; the content is read again, in place. */
+  refreshTick = 0,
 ): ShelfContentState {
   const [state, setState] = useState<ShelfContentState>(IDLE);
   // In-flight and settled reads of this page visit, so a StrictMode remount or a second consumer repeats no request.
@@ -72,9 +74,23 @@ export function useShelfContent(
     latest.current = dashboards;
   });
 
+  const seenTick = useRef(refreshTick);
+  const statusRef = useRef(state.status);
+  useEffect(() => {
+    statusRef.current = state.status;
+  });
   useEffect(() => {
     if (!enabled || key === "") return;
     let cancelled = false;
+    // A re-read after an apply forgets the reads of this visit. When the shelf is already shown it keeps what is shown (no loading
+    // state); when the apply lands during the FIRST load the read simply starts over, with the normal progressive loading.
+    const tickChanged = seenTick.current !== refreshTick;
+    const isReload = tickChanged && statusRef.current === "ready";
+    if (tickChanged) {
+      seenTick.current = refreshTick;
+      historyReads.current.clear();
+      panelReads.current.clear();
+    }
     const targets = latest.current;
 
     const readHistory = (outputId: string) => {
@@ -96,14 +112,14 @@ export function useShelfContent(
     const publish = (id: string, value: ShelfDashboardContent | "failed") => {
       if (cancelled) return;
       setState((current) => ({
-        status: "loading",
+        status: isReload ? current.status : "loading",
         byDashboard: { ...current.byDashboard, [id]: value },
       }));
     };
 
     // Deferred a frame so the page's own first paint is never behind this.
     const timer = window.setTimeout(() => {
-      if (!cancelled) setState((current) => ({ ...current, status: "loading" }));
+      if (!cancelled && !isReload) setState((current) => ({ ...current, status: "loading" }));
       void pool(targets, 2, async (dashboard) => {
         const panels = await readPanels(dashboard.id);
         if (panels === null) {
@@ -119,7 +135,8 @@ export function useShelfContent(
         }
         const outputs: Record<string, ShelfOutput> = {};
         // Panels first: image and text panels show as soon as the list arrives.
-        publish(dashboard.id, { panels, outputs: {} });
+        // A re-read replaces the dashboard's content once, whole: a half-filled shelf in between would blink the key numbers out.
+        if (!isReload) publish(dashboard.id, { panels, outputs: {} });
         await pool(outputIds.slice(0, MAX_OUTPUTS_PER_DASHBOARD), CONCURRENCY, async (outputId) => {
           try {
             const output = await fetchOutputMeta(outputId);
@@ -136,11 +153,12 @@ export function useShelfContent(
               schema: output.schema,
               history,
             };
-            publish(dashboard.id, { panels, outputs: { ...outputs } });
+            if (!isReload) publish(dashboard.id, { panels, outputs: { ...outputs } });
           } catch {
             // This Output stays a soft block.
           }
         });
+        if (isReload) publish(dashboard.id, { panels, outputs });
       }).then(() => {
         if (!cancelled) setState((current) => ({ ...current, status: "ready" }));
       });
@@ -150,7 +168,7 @@ export function useShelfContent(
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [enabled, key]);
+  }, [enabled, key, refreshTick]);
 
   return enabled ? state : IDLE;
 }

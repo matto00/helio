@@ -1,0 +1,4490 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-output-board.spec.ts",
+      "file": "hel2043-output-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "output-update | Ctrl+J over the open board: the panel shows the new config at once, and after a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9455,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ad9d5b45-510c-4d77-8ffd-b07a5cadd12f pipeline 617fd124-5570-4b73-a55c-2055b64b48ea outputs 36bb4b3c-b8d5-478d-bcce-979a4f3b4c41 6b994c62-4b8b-4809-9e22-dda07442da63 dashboard af0c181e-465b-45e6-9e3b-d62abb915ff8\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:35.529Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-c422f6c9b62719ec19a1",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 44,
+          "column": 5
+        },
+        {
+          "title": "output-update | applied from /chat, the answer lost and settled by the poll, then the board and a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 62,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 31,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.062Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 62,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-9d94592f819cf32aa770",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "output-update | another tab applied it first (409 here), the board is open under the launcher",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 84,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 25,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.101Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 84,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-6d3045ef7e1b5f1d2d3a",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "output-update | Undo: the server has none for an Output update, the panel keeps the applied state, also after a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 108,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 26,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.133Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 108,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-fb96621bdfd938c8c57d",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 103,
+          "column": 5
+        },
+        {
+          "title": "output-update | the command palette lists the Outputs as they are after the apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 127,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 27,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.166Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 127,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-9c2dafcbc38a7f2c5426",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "output-create | the command palette lists the Outputs as they are after the apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 127,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 23,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.201Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 127,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-705239641b627848ea37",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "output-update | the panel's fullscreen detail view, open while the apply lands, shows the new config",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 182,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 23,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.230Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 182,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-b4f950dd16fab4e57e24",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 177,
+          "column": 5
+        },
+        {
+          "title": "pipeline-update | the panel's provenance popover shows the new name, also after a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 203,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 24,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.260Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 203,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-288601c2c4aa2fda6485",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 198,
+          "column": 7
+        },
+        {
+          "title": "datasource-update | the panel's provenance popover shows the new name, also after a reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 203,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 25,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.290Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 203,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-eca67def91a67df0e8aa",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 198,
+          "column": 7
+        },
+        {
+          "title": "output-update | applied from /chat while the board is not open, then a fresh load of the board shows the new config",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "line": 241,
+                    "column": 8
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 23,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:46:45.321Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "opt-in with the full refresh grid: HELIO_REFRESH_MATRIX=1",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "line": 241,
+                        "column": 8
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-287c80f60d8b0211a4e2",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 236,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2043-refresh-matrix.spec.ts",
+      "file": "hel2043-refresh-matrix.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "dashboard-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 667,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:35.559Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-dfcac015ed9ab11253bb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 53,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:36.299Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cb0472d3940a6b5389d6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 38,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:36.366Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b4e2cb859f0795a25ca6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7180,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 6cba2fde-8a24-48ee-9ec8-be535c5fe2d1 pipeline b7101ce6-a8ab-460f-901b-55320d87f70e outputs f29081b1-baa5-4807-8aa3-90c906524a13 907d91e5-a2c2-4422-bcd7-177de29cdfb8 dashboard 7091045a-cd48-4b2a-b6d6-01fe0c50ea94\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:36.415Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-45735f46d563545c0a66",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9137,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 8800f06c-68ea-47b1-bb35-fe0fbe6c4183 pipeline aefc5d9c-2912-4998-9d7b-62ca6218e0bb outputs cae30e20-46f3-4909-8f92-c4d23d0c5532 2dd7510f-d440-4440-82a8-ee379b972868 dashboard 00b59d86-ca52-48a6-9ac4-080aa8586c46\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:43.603Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-92d9894a5bb074659673",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.749Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-664b9d86ec0eb3cf9075",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "dashboard-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.778Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-01705625e7820d11191d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.807Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-bac2034a2c37473f4f83",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.836Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-356a9f0dc792199b527c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "dashboard-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.864Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6b47d694c1bc4d7924fd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.890Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-959d1e502eea47cf8032",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.915Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-fb0b5eebd075e1c2e7b9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6954,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source abdd0d0c-234c-4261-812e-08089017c779 pipeline 25acb10f-9009-4c8a-8fae-8284359c44d7 outputs 433481e7-cce9-453c-b629-2988131ec518 d0b9d9b7-ecf5-4d47-9e75-3883a8e59f8d dashboard 57237280-2555-4844-9c8e-293e0cea9505\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:52.940Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-31eb7e0dcb24f33de9f6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 160,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:59.900Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 160,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-0c0cf11a6f9189b337fa",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:59.934Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-233ae64bfa422d80b1bd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:59.965Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a5213999b0dc0854cafa",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:46:59.992Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8802cc5be5273c26519c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:00.019Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-494c630a9781c92599fc",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 25,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:00.048Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e70d73b2d0aa09a095fe",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:00.080Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-12d381c9ab0e0541814b",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:00.112Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-2b9de93cfb3c36a59c1e",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "panel-create | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6923,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source b9f6569d-3313-4b69-9b53-24a8be3d65b6 pipeline 5e993fea-63ac-4a92-9160-223964bd8e74 outputs 9bcdf9af-27f9-4db4-8c9a-91a09dee873c 8c92c4e4-eb0a-4670-8692-b22b0d0c47d8 dashboard 90fb2cb7-49d7-4ef4-8d95-4bc7750c9d1e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:00.141Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8e431e05b6d40707df57",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "panel-create | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 160,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.071Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 160,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-f167148872629641a559",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "panel-create | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.109Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c03c36dea032f5f43cb1",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.135Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d6ae274dbf309e43faec",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.164Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c6b756f41a961c635a31",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.189Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8cfa3c7633e783408872",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 28,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.219Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-af9a6b113d5cada1b2ef",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5366,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 0bc36e93-cec0-451e-9064-ce13d5c0cd04 pipeline dbfdff28-47c0-41e9-9840-3d6fac396593 outputs 6a041748-b82c-4bcb-b774-8ddbfc3e64bf bd5c5434-d26a-4a4e-b020-a32bb21e93f9 dashboard 5bcb1c3e-6dd9-43a9-8513-d8b4cf9855c9\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:07.254Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-817c0386cdc6a33a5675",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:12.627Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-9f857b6b9854974e0f2c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6676,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3de6c053-82dd-4596-8f4f-74b376622510 pipeline ee2ecd64-0dbe-4b55-8234-cd37940b63d9 outputs e2cfbb74-5224-4e6f-8076-c228dbecc7e7 5e3772a5-7b05-444b-84a6-e1a9bde797c5 dashboard 42cb5de4-8ca5-4e84-a9d2-1797cbf78850\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:12.654Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b774fa4f512412605954",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 160,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.340Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 160,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d26d5a8c501bfbde8728",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.364Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-22a080f5310e3ea9c5b0",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.391Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-50d75913fc0f16a01c67",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.415Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d7ef3028794dfd86cf9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.441Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-ec5aa71a03300f8fa59f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 141,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.468Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 141,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a6444f67a7fed716dc26",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 160,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.497Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 160,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6f9cb6807a952e2765f0",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.523Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-ac2c90bc57c31d963d09",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.550Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-7b1894f98b546619dc1b",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.574Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d6e1139f45de513a702",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.600Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-0e277eb258ca28eab7ab",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.625Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e439212b2209bd7be2df",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5307,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 9272d72e-0b9f-44f8-b8c1-3429ba2e0a19 pipeline aa2a1055-102e-4894-8785-0ea03ee32b5b outputs 322b0e51-fde0-4134-898f-8a6b25e2268f 78efa4b1-30bc-460b-b955-87fb0b38a681 dashboard fea6ac17-d71b-466d-8eb1-9e4404c49117\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:19.650Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-46bcff296e44d7fcd43a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5717,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 98105338-78aa-4190-83f9-7482d673de29 pipeline ec01c35c-e368-43a6-bb48-1a8f0b444ff9 outputs e945273f-1ce6-44a8-a862-78ff91e06def 986fc406-d670-4696-a2f2-13b6e5a8552b dashboard 405f4144-f5ed-4222-b3ae-8c433367f006\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:24.963Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-24fe237e4260201df283",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6718,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 13e0c948-6f0d-4bf7-bb4b-c16d819ea41c pipeline 10eb89dd-37a0-4d0a-bd61-a0969e1d658c outputs c436b677-ef5e-4311-bc82-a4c517858eea 66ae9617-6b3d-47a6-934a-a8df9e0b5c95 dashboard 3a8dc8e8-bc6c-4c82-9d05-58a2d8cee5fe\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:30.686Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-57bcb3c4eff3e12fef67",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 160,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 23,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.410Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 160,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-31df4d6af80eb13085bb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 178,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.440Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 178,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d030d084818f80b91983",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.466Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-25adbfa2f0fa073eea56",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.491Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-35cf46ded19f055daff3",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.516Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-883cba1c6d1ceb8d22a8",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.546Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-9380995586ac676d4c6d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.572Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cd5227640fe2f4c1fd61",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.597Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-4597bd9dfa3f22050782",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 24,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.623Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8ae100879e951d58eadb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.654Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-804f74da828cec403330",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.680Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d1bd23edb54982cdfd9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.705Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c78ca68c98e912da0231",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5832,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 4de4150a-19dc-44f6-acb8-74fb6c8dbb9a pipeline 48991537-057f-41bd-a272-afe0519b57f2 outputs c98c3d4f-013b-490d-ab46-d0ff30390c1e 51db3b7d-9a39-4062-8757-5661fb75bb8f dashboard 20a964a0-7af8-43d5-8362-a30f019f8608\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:37.730Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-095821ec0a31daf9d286",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.569Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-559262cc0fbaf50adf30",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.595Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a0d6b96f27fd3f511d8a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.620Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-3a8ef8c4ecda82ab115d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.646Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-72bf22efc1bca760485f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.672Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6ae52202c4c51e57063c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 19,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.697Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b517fade451e6767ae56",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.721Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cbe5016ac892d10d360a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.746Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-dcb1964e2f44e0fa32fd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.772Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b252cc4443d842b31ff7",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.800Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b9d5b2d5a060d81fef82",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 97,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 19,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.824Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 97,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e74f1ecf1097d61f412f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 106,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 20,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.848Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 106,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e3321001702d16d65d80",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 121,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 21,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:47:43.874Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps one cell per code path, see refresh-matrix.md)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 121,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-49009bfae023a0cfa7d4",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T10:46:34.846Z",
+    "duration": 69152.75300000001,
+    "expected": 11,
+    "skipped": 71,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

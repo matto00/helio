@@ -1,0 +1,40 @@
+
+== panel title STAGED (Enter), then assistant | update
+  typed, before apply: headings=["Total","Total","Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Renamed panel-title-STAGED--Enter---then-assistant-update","Total"]
+  after undo: headings=["Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after undo: ["Orders","Total"]
+  after finish (Enter/save): headings=["Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Typed panel-title-STAGED--Enter---then-assistant-update","Total"]
+
+== panel settings sheet STAGED (title+bg, Save panel settings), then assistant | update
+  typed, before apply: headings=["Total","Total","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Renamed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total"]
+  after undo: headings=["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after undo: ["Orders","Total"]
+  after finish (Enter/save): headings=["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total"]
+
+== panel title STAGED (Enter), then assistant | delete
+  typed, before apply: headings=["Total","Total","Typed panel-title-STAGED--Enter---then-assistant-delete","Typed panel-title-STAGED--Enter---then-assistant-delete"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Total"]
+  after finish (Enter/save): headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Total"]
+
+== panel settings sheet STAGED (title+bg, Save panel settings), then assistant | delete
+  typed, before apply: headings=["Total","Total","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-delete","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-delete"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Total"]
+  after finish (Enter/save): headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Total"]

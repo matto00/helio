@@ -178,6 +178,13 @@ export function usePipelineDraft({
     removeRoot,
     appendOps,
   } = usePipelineDraftMutators({ setOverlay, editableRef, baseStepsRef, staleRestoredRef, outs });
+  /** HEL-2043 (evaluation-5): the saved steps changed outside this page while a draft is open (an assistant apply or Undo). The
+   *  draft is kept and flagged exactly like a stale restored one: Save & run is refused with the stale-base notice until
+   *  "Reload the saved pipeline" re-bases it. */
+  const markStale = useCallback(() => {
+    staleRestoredRef.current = true;
+    setStaleRestored(true);
+  }, []);
   const discard = useCallback(() => {
     keptOutputsBaseRef.current = null;
     outputsBaseJudgedRef.current = true;
@@ -234,6 +241,7 @@ export function usePipelineDraft({
     reorderTrunk,
     discard,
     rebase,
+    markStale,
     droppedCount,
     clearDropped,
     staleRestored,

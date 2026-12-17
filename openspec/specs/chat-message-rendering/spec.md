@@ -54,29 +54,6 @@ sequences. This ticket does not wire it to any live data source.
 - **THEN** the rendered text reflects each chunk in order, with an in-progress affordance visible
   until the sequence completes
 
-### Requirement: A completed propose_* tool call offers a hand-off into its existing review page
-The active conversation panel SHALL offer a "Review proposal" action when a transcript contains a
-successful `propose_dashboard` or `propose_patch_set` tool result, navigating to that proposal
-type's existing review page and passing the parsed proposal via router state, exactly matching the
-mechanism `AuthoringChatDrawer` already uses. When the successful tool is `propose_pipeline` or
-`propose_combined` (which have no existing review page), the panel SHALL show an informational,
-non-navigating notice instead of a broken or silent link.
-
-#### Scenario: A successful propose_dashboard result offers a working review hand-off
-- **WHEN** a transcript contains a successful `propose_dashboard` tool result
-- **THEN** a "Review proposal" action is shown, and activating it navigates to the dashboard
-  proposal review page with the parsed `DashboardProposal` in router state
-
-#### Scenario: A successful propose_patch_set result offers a working review hand-off
-- **WHEN** a transcript contains a successful `propose_patch_set` tool result
-- **THEN** a "Review proposal" action is shown, and activating it navigates to the patch-set review
-  page with the parsed `PatchSet` in router state
-
-#### Scenario: A pipeline or combined proposal shows an honest limitation, not a broken link
-- **WHEN** a transcript contains a successful `propose_pipeline` or `propose_combined` tool result
-- **THEN** an informational notice is shown stating no review page exists yet for that proposal
-  type, with no navigation action offered
-
 ### Requirement: An unresolved tool call renders a cut-short indicator, not a stuck loading state
 A `tool_use` content block with no paired `tool_result` in the persisted transcript SHALL render a
 distinct "cut short" treatment, never the same indeterminate/in-progress appearance a genuinely
@@ -166,3 +143,28 @@ the turn SHALL show its text as plain text, and once rendered a conversation SHA
 #### Scenario: A reply recovered after a cut-off converse renders markdown
 - **WHEN** a converse request is cut off and the reply is recovered by polling the conversation
 - **THEN** the recovered assistant reply renders its markdown like any other assistant turn
+
+### Requirement: Pipeline and combined proposals offer a hand-off
+
+The active conversation panel SHALL offer a "Review proposal" action for the newest successful `propose_pipeline` or
+`propose_combined` call in the transcript, placed after the turn that made the call, navigating to that proposal
+type's review page and passing the parsed proposal via router state. A successful `propose_dashboard` or
+`propose_patch_set` call SHALL NOT offer a hand-off: it is reviewed in the conversation (see
+`assistant-proposal-outcomes`). An older proposal of any kind SHALL offer no action.
+
+#### Scenario: A successful propose_pipeline result offers a working review hand-off
+
+- **WHEN** the newest proposal in a transcript is a successful `propose_pipeline` call
+- **THEN** a "Review proposal" action is shown after that turn, and activating it navigates to the pipeline proposal
+  review page with the parsed `PipelineProposal` in router state
+
+#### Scenario: A successful propose_combined result offers a working review hand-off
+
+- **WHEN** the newest proposal in a transcript is a successful `propose_combined` call
+- **THEN** a "Review proposal" action is shown after that turn, and activating it navigates to the combined proposal
+  review page with the parsed `CombinedProposal` in router state
+
+#### Scenario: A dashboard proposal offers no hand-off
+
+- **WHEN** the newest proposal in a transcript is a successful `propose_dashboard` call
+- **THEN** no navigation to `/proposals/review` is offered; the proposal card is shown instead

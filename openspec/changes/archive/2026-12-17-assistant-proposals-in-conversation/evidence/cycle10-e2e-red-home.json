@@ -1,0 +1,466 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-table-board.spec.ts",
+      "file": "hel2043-table-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home | an open Home shows a pipeline renamed by an apply, without leaving and returning",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20772,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:180:44",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 44,
+                      "line": 180
+                    },
+                    "snippet": "  178 |   await expect(page.locator(\".home-page\")).toContainText(was, { timeout: 30_000 });\n  179 |   await applyInLauncher(page);\n> 180 |   await expect(page.locator(\".home-page\")).toContainText(\"ZED pipe\", { timeout: 15_000 });\n      |                                            ^\n  181 |   await expect(page.locator(\".home-page\")).not.toContainText(was);\n  182 | });\n  183 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 44,
+                        "line": 180
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZED pipe\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 11:59All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipelineDashboardsAll 1 →HEL-1746 board hel2043 home-pipelinenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline12:0018:0000:0006:0012:00Recently changedHEL-1746 board hel2043 home-pipeline got new datanowYou edited HEL-1746 board hel2043 home-pipelinenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n\n  178 |   await expect(page.locator(\".home-page\")).toContainText(was, { timeout: 30_000 });\n  179 |   await applyInLauncher(page);\n> 180 |   await expect(page.locator(\".home-page\")).toContainText(\"ZED pipe\", { timeout: 15_000 });\n      |                                            ^\n  181 |   await expect(page.locator(\".home-page\")).not.toContainText(was);\n  182 | });\n  183 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:180:44"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f7026bc9-55d6-43e7-8780-b04d39cf075a pipeline 717d7e69-d106-4819-9e96-8886460ac18f outputs 66c0035e-db46-4c4c-bef1-492b905cbad5 01d4128d-59f0-4b7a-81aa-4b190dd82e96 dashboard e33b7dc7-8cc6-4694-8dad-5324ac59ae13\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T19:59:49.291Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-7e48e-thout-leaving-and-returning-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-7e48e-thout-leaving-and-returning-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 44,
+                    "line": 180
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-4076b6654eadc28293a2",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 151,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home shows a renamed key-number panel after an apply",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 23175,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:210:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 3,
+                      "line": 210
+                    },
+                    "snippet": "  208 |   const before = await page.locator(\".home-page\").innerText();\n  209 |   await applyInLauncher(page);\n> 210 |   await expect\n      |   ^\n  211 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  212 |       timeout: 15_000,\n  213 |     })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 3,
+                        "line": 210
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  208 |   const before = await page.locator(\".home-page\").innerText();\n  209 |   await applyInLauncher(page);\n> 210 |   await expect\n      |   ^\n  211 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  212 |       timeout: 15_000,\n  213 |     })\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:210:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source eaf66ead-628d-4646-b47a-e85c2f1d74e4 pipeline be4a6771-c3f8-4af8-9440-e274386dcf2c outputs fdedf1ed-7de3-44ce-a22a-3563ebb6a509 f0cbb93f-f1ba-4ac8-970c-d2c5a05f4588 dashboard cf956277-a342-4b75-bef2-16beb4d87297\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 14961,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:210:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                          "column": 3,
+                          "line": 210
+                        },
+                        "snippet": "  208 |   const before = await page.locator(\".home-page\").innerText();\n  209 |   await applyInLauncher(page);\n> 210 |   await expect\n      |   ^\n  211 |     .poll(async () => (await page.locator(\".home-page\").innerText()) !== before, {\n  212 |       timeout: 15_000,\n  213 |     })"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-16T20:00:10.539Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-84a35-number-panel-after-an-apply-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-84a35-number-panel-after-an-apply-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 3,
+                    "line": 210
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-bf482056cc8030dbf6d5",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 184,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home shows an Output's new unit after an apply",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20978,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZEDS\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZEDS\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:268:28",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 28,
+                      "line": 268
+                    },
+                    "snippet": "  266 |   expect(await home(page).innerText()).not.toContain(\"ZEDS\");\n  267 |   await applyInLauncher(page);\n> 268 |   await expect(home(page)).toContainText(\"ZEDS\", { timeout: 15_000 });\n      |                            ^\n  269 | });\n  270 |\n  271 | test(\"home | an open Home drops a key number whose Output an apply deleted\", async ({"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 28,
+                        "line": 268
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: \u001b[32m\"ZEDS\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:00All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-updateDashboardsAll 1 →HEL-1746 board hel2043 home-output-updatenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-update18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-update got new datanowYou edited HEL-1746 board hel2043 home-output-updatenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n\n  266 |   expect(await home(page).innerText()).not.toContain(\"ZEDS\");\n  267 |   await applyInLauncher(page);\n> 268 |   await expect(home(page)).toContainText(\"ZEDS\", { timeout: 15_000 });\n      |                            ^\n  269 | });\n  270 |\n  271 | test(\"home | an open Home drops a key number whose Output an apply deleted\", async ({\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:268:28"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ab736645-0c6e-4d77-9e85-018ea8610531 pipeline 55d720fe-8f50-4645-b245-ac2c7a7840a8 outputs 7eaf2416-dc54-4cff-8c4a-484aad07ef53 0053efc8-1bab-4b43-8ae8-ad2b9dde3128 dashboard 3da78cde-f000-4674-aa33-d3758ff92a8b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:00:34.198Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-6a3d3-t-s-new-unit-after-an-apply-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-6a3d3-t-s-new-unit-after-an-apply-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 28,
+                    "line": 268
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-e7c5298f31ae1e990701",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 254,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home drops a key number whose Output an apply deleted",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20408,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"Key numbers\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.\u001b[7mKey numbers\u001b[27mTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"Key numbers\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.\u001b[7mKey numbers\u001b[27mTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:281:32",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 32,
+                      "line": 281
+                    },
+                    "snippet": "  279 |   ]);\n  280 |   await applyInLauncher(page);\n> 281 |   await expect(home(page)).not.toContainText(\"Key numbers\", { timeout: 15_000 });\n      |                                ^\n  282 | });\n  283 |\n  284 | test(\"home | an open Home drops a pipeline an apply deleted\", async ({ page, request }) => {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 32,
+                        "line": 281
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"Key numbers\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.\u001b[7mKey numbers\u001b[27mTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-output-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-output-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-output-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-output-delete got new datanowYou edited HEL-1746 board hel2043 home-output-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n\n  279 |   ]);\n  280 |   await applyInLauncher(page);\n> 281 |   await expect(home(page)).not.toContainText(\"Key numbers\", { timeout: 15_000 });\n      |                                ^\n  282 | });\n  283 |\n  284 | test(\"home | an open Home drops a pipeline an apply deleted\", async ({ page, request }) => {\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:281:32"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c7967d4b-384b-4716-adf8-69f9e9ede5c7 pipeline 7c5938e3-4838-4203-aa93-2b0d2479c794 outputs 9f3a1038-7bf1-496e-bd76-2de86d266b0b 1ffa4f00-4841-48ad-a833-cdbce9142434 dashboard 41c7dc1a-782c-4d64-9fb5-84d993833982\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:00:55.644Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-8ebfc-ose-Output-an-apply-deleted-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-8ebfc-ose-Output-an-apply-deleted-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 32,
+                    "line": 281
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-008578b7a9195c29f738",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 271,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home drops a pipeline an apply deleted",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21489,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"HEL-1746 pipeline hel2043 home-pipeline-delete\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednow\u001b[7mHEL-1746 pipeline hel2043 home-pipeline-delete\u001b[27m18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"HEL-1746 pipeline hel2043 home-pipeline-delete\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednow\u001b[7mHEL-1746 pipeline hel2043 home-pipeline-delete\u001b[27m18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:292:32",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                      "column": 32,
+                      "line": 292
+                    },
+                    "snippet": "  290 |   await expect(home(page)).toContainText(seen.pipelineName);\n  291 |   await applyInLauncher(page);\n> 292 |   await expect(home(page)).not.toContainText(seen.pipelineName, { timeout: 15_000 });\n      |                                ^\n  293 | });\n  294 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                        "column": 32,
+                        "line": 292
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.home-page')\nExpected string: not \u001b[32m\"HEL-1746 pipeline hel2043 home-pipeline-delete\"\u001b[39m\nReceived string: \u001b[31m\"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednow\u001b[7mHEL-1746 pipeline hel2043 home-pipeline-delete\u001b[27m18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"not toContainText\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.home-page')\u001b[22m\n\u001b[2m    19 × locator resolved to <section class=\"home-page\" aria-label=\"Home\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"WED · DEC 16 · 12:01All quiet: nothing failed or needs you.Key numbersTotal1,715No changeHEL-1746 board hel2043 home-pipeline-deleteDashboardsAll 1 →HEL-1746 board hel2043 home-pipeline-deletenowPipeline runs · last 24hokfailedrunningschedulednowHEL-1746 pipeline hel2043 home-pipeline-delete18:0000:0006:0012:0018:00Recently changedHEL-1746 board hel2043 home-pipeline-delete got new datanowYou edited HEL-1746 board hel2043 home-pipeline-deletenowNeeds attention Nothing needs attention.Up nextNothing is scheduled. Schedule a pipeline to see it here.\"\u001b[22m\n\n\n  290 |   await expect(home(page)).toContainText(seen.pipelineName);\n  291 |   await applyInLauncher(page);\n> 292 |   await expect(home(page)).not.toContainText(seen.pipelineName, { timeout: 15_000 });\n      |                                ^\n  293 | });\n  294 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts:292:32"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8936d929-fd8e-499a-8023-10ddc443501b pipeline f8c20d30-e1b1-46c8-96f1-42826c520e86 outputs 6424b8ed-b75e-4199-8460-5428b927059a bf8e50c2-3d64-4326-9cc4-9e6ffbca6910 dashboard 4de7c232-5ce5-4f57-ba55-27faf1cdfa72\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T20:01:16.519Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-756c2-a-pipeline-an-apply-deleted-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-board-home-a-756c2-a-pipeline-an-apply-deleted-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-board.spec.ts",
+                    "column": 32,
+                    "line": 292
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-1a9f5fb0f82aa0e47123",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 284,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T19:59:48.786Z",
+    "duration": 109439.552,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

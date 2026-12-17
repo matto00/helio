@@ -1,5 +1,5 @@
 import { isSharedDashboard } from "../../dashboards/state/dashboardAccess";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./HomePage.css";
@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { useNow } from "../../../hooks/useNow";
 import { getServerOffsetMs } from "../../dashboards/tabs/serverClock";
 import { reopenOnboarding } from "../../onboarding/state/onboardingSlice";
+import { subscribeEditsApplied } from "../../patchSets/state/editsApplied";
 import { useChangedDashboardIds } from "../hooks/useChangedDashboardIds";
 import { useRecentChanges } from "../hooks/useRecentChanges";
 import { useShelfContent } from "../hooks/useShelfContent";
@@ -41,6 +42,9 @@ export function HomePage() {
   const tick = useNow(60_000);
   const now = tick + getServerOffsetMs();
 
+  const [refreshTick, setRefreshTick] = useState(0);
+  useEffect(() => subscribeEditsApplied(() => setRefreshTick((n) => n + 1)), []);
+
   const refetch = useCallback(() => {
     void dispatch(loadHomeSummary());
   }, [dispatch]);
@@ -52,6 +56,9 @@ export function HomePage() {
   useEffect(() => {
     if (summary.refetchQueued && !summary.inFlight) refetch();
   }, [summary.refetchQueued, summary.inFlight, refetch]);
+
+  // HEL-2043: an apply or an Undo while Home is open: the summary reads again, no loading state (the data stays until it lands).
+  useEffect(() => subscribeEditsApplied(refetchAfterRun), [refetchAfterRun]);
 
   useEffect(() => {
     refetch();
@@ -71,7 +78,7 @@ export function HomePage() {
     () => shelfOrder(dashboards.items, changedIds),
     [dashboards.items, changedIds],
   );
-  const content = useShelfContent(shelfDashboards, dashboards.status === "succeeded");
+  const content = useShelfContent(shelfDashboards, dashboards.status === "succeeded", refreshTick);
   const keyNumbers = useMemo(
     () => collectKeyNumbers(shelfDashboards, content.byDashboard),
     [shelfDashboards, content.byDashboard],

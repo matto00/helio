@@ -1,0 +1,7 @@
+Probe: another client PATCHes /api/outputs/:id (config annotation), this tab reloads the board. Run on the cycle-8 tree, Playwright, desktop.
+Server answered the PATCH with 200 each time.
+A. reload right after the PATCH (board open):                 panel shows the NEW config (the page's own capture on the way out had not landed)
+A2. second reload:                                            panel shows the NEW config
+B. leave the board (SPA), wait 6 s (browser copy written), PATCH a third config from another client, fresh load of the board:
+                                                              panel shows the config from BEFORE the PATCH (stale stored copy)  => not covered by the apply refresh
+C. (before the cache fix) apply from /chat after leaving the board, fresh load of the board: OLD (stale entry captured on the way out) => covered now (cell 5)

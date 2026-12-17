@@ -19,7 +19,11 @@ describe("patchSetsSlice", () => {
      *  mirroring other slice tests' `as unknown as RootState` partial-state
      *  precedent. */
     function mockGetState(loadedDashboardId: string | null): () => RootState {
-      return () => ({ panels: { loadedDashboardId } }) as unknown as RootState;
+      return () =>
+        ({
+          panels: { loadedDashboardId },
+          dashboards: { items: [], hasPendingLayout: false, selectedDashboardId: null },
+        }) as unknown as RootState;
     }
 
     // `fetchPanels(dashboardId)` returns a fresh thunk closure on every call

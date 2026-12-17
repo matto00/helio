@@ -34,7 +34,7 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
       "User-keyed by design: the stored order carries its userId and is ignored for any other user.",
   },
   {
-    id: "features/dashboards/ui/ProposalReview.tsx#DATA_PANEL_TYPES",
+    id: "features/dashboards/ui/ProposalReviewBody.tsx#DATA_PANEL_TYPES",
     reason: "Constant lookup table, never mutated after load; holds no user data.",
   },
   {
@@ -89,6 +89,24 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
     id: "features/panels/state/layoutFlushRegistry.ts#current",
     reason:
       "Function pointer of the mounted desktop grid's layout flush, cleared when that grid unmounts; holds no user data.",
+  },
+  {
+    id: "features/panels/state/outputMetaCache.ts#refreshCounter",
+    reason:
+      "A monotonic number handed to Output objects an apply re-read delivered; holds no user data.",
+  },
+  {
+    id: "features/panels/state/outputMetaCache.ts#refreshDelivered",
+    reason:
+      "Weak identity numbers of Output objects an apply re-read delivered; holds no user data.",
+  },
+  {
+    id: "features/patchSets/state/editsApplied.ts#listeners",
+    reason: "Function pointers of the mounted screens that follow an apply; holds no user data.",
+  },
+  {
+    id: "features/panels/state/outputFreshness.ts#refreshListeners",
+    reason: "Function pointers of the mounted panels' Output re-read; holds no user data.",
   },
   {
     id: "features/panels/state/outputFreshness.ts#resetHooks",

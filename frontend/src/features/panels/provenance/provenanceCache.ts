@@ -1,6 +1,7 @@
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import { getAssertionStatus } from "../../pipelines/services/outputService";
+import { subscribeOutputRefresh } from "../state/outputFreshness";
 import type { Provenance } from "./provenanceService";
 
 /** HEL-1207 design.md Decision 4 / A4 — module-level provenance cache. The in-flight promise is
@@ -61,6 +62,19 @@ export function invalidateProvenance(key: string): void {
   listeners.forEach((l) => l());
   invalidationListeners.forEach((l) => l());
 }
+
+/** HEL-2043: an apply or an Undo may have renamed a pipeline or a source (or deleted an Output), so every held provenance chain is
+ *  stale: drop them all, and let an open popover and every Invalid-data badge read again. */
+function invalidateAllProvenance(): void {
+  for (const key of new Set([...promises.keys(), ...values.keys()])) {
+    generations.set(key, (generations.get(key) ?? 0) + 1);
+  }
+  promises.clear();
+  values.clear();
+  listeners.forEach((l) => l());
+  invalidationListeners.forEach((l) => l());
+}
+subscribeOutputRefresh(invalidateAllProvenance);
 
 /** Fires only on invalidation (not on load) — the Invalid-data badge re-reads status then. */
 export function subscribeProvenanceInvalidation(listener: () => void): () => void {

@@ -1,0 +1,400 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-output-board.spec.ts",
+      "file": "hel2043-output-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "output-update | the command palette lists the Outputs as they are after the apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5799,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 18402603-bd2b-42d8-bc0d-6995d55152d2 pipeline b73c2b11-a3bd-4441-bd2a-480bbce899ec outputs c474d7dd-1782-4d15-8659-68d3936281a9 cc39b8cb-f5b6-4c42-8c9c-f78a84e37ab6 dashboard b1f9e690-8a11-42f4-98c0-4d52222ad3ff\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 392
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 96
+                    }
+                  ],
+                  "startTime": "2026-12-16T10:07:06.763Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-9c2dafcbc38a7f2c5426",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "output-create | the command palette lists the Outputs as they are after the apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5415,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c4fa783b-41c0-4047-81a6-92e73453161b pipeline 70951911-f061-417c-95e2-f0f0b84d695e outputs 4b8f6f3b-acac-482c-9f95-58ae5b1db881 31ecb839-f748-45ac-80b2-e20f54aedb3d dashboard c06015c1-c414-4bec-a2ca-1edd4a72b16a\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 379
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 57
+                    }
+                  ],
+                  "startTime": "2026-12-16T10:07:12.615Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-705239641b627848ea37",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 122,
+          "column": 7
+        },
+        {
+          "title": "output-update | the panel's fullscreen detail view, open while the apply lands, shows the new config",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21946,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').filter({ hasText: 'New note' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: 'New note' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').filter({ hasText: 'New note' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: 'New note' })\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:190:74",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                      "column": 74,
+                      "line": 190
+                    },
+                    "snippet": "  188 |   await expect(detail).toBeVisible();\n  189 |   await applyInLauncher(page);\n> 190 |   await expect(page.getByRole(\"dialog\").filter({ hasText: \"New note\" })).toBeVisible({\n      |                                                                          ^\n  191 |     timeout: 15_000,\n  192 |   });\n  193 |   await expect(page.getByRole(\"dialog\").filter({ hasText: \"Old note\" })).toHaveCount(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "column": 74,
+                        "line": 190
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByRole('dialog').filter({ hasText: 'New note' })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog').filter({ hasText: 'New note' })\u001b[22m\n\n\n  188 |   await expect(detail).toBeVisible();\n  189 |   await applyInLauncher(page);\n> 190 |   await expect(page.getByRole(\"dialog\").filter({ hasText: \"New note\" })).toBeVisible({\n      |                                                                          ^\n  191 |     timeout: 15_000,\n  192 |   });\n  193 |   await expect(page.getByRole(\"dialog\").filter({ hasText: \"Old note\" })).toHaveCount(0);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:190:74"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b1a7c6b4-2849-48be-a33d-2bad3cf92423 pipeline 7c4408e5-c8db-4fa5-abb2-a7eb680b13fc outputs 01aa280d-e58d-47c3-a882-edbb43445d21 de4ab26a-5faa-4168-9ca6-80ef548311c7 dashboard 5bb11de8-3093-44b4-b3ae-f68b613349fc\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:07:18.039Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-outpu-6a864--lands-shows-the-new-config-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-outpu-6a864--lands-shows-the-new-config-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "column": 74,
+                    "line": 190
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-b4f950dd16fab4e57e24",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 177,
+          "column": 5
+        },
+        {
+          "title": "pipeline-update | the panel's provenance popover shows the new name, also after a reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21887,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\u001b[22m\n\n    at popover (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:218:77)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:230:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                      "column": 77,
+                      "line": 218
+                    },
+                    "snippet": "  216 |       await salesPanel(page).getByRole(\"button\", { name: \"Data provenance\" }).click();\n  217 |       const pop = page.locator(\".provenance-popover\");\n> 218 |       await expect(pop.getByText(renamed ? `${was} renamed` : was).first()).toBeVisible({\n      |                                                                             ^\n  219 |         timeout: 15_000,\n  220 |       });\n  221 |       await expect("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "column": 77,
+                        "line": 218
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 pipeline hel2043 prov-pipelineName renamed').first()\u001b[22m\n\n\n  216 |       await salesPanel(page).getByRole(\"button\", { name: \"Data provenance\" }).click();\n  217 |       const pop = page.locator(\".provenance-popover\");\n> 218 |       await expect(pop.getByText(renamed ? `${was} renamed` : was).first()).toBeVisible({\n      |                                                                             ^\n  219 |         timeout: 15_000,\n  220 |       });\n  221 |       await expect(\n    at popover (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:218:77)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:230:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6e75c3ae-7004-43a1-b650-9dd67528bfe2 pipeline 2cadd9ac-70d4-4e64-a347-536dd87a1990 outputs a97deafd-8729-4b81-85a8-ec4160e8eeff 349b0007-abc8-471c-a38f-f7b302f7c9f0 dashboard d8533081-2598-4372-a7b7-0508528fa80b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:07:40.463Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-pipel-63253-ew-name-also-after-a-reload-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-pipel-63253-ew-name-also-after-a-reload-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "column": 77,
+                    "line": 218
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-288601c2c4aa2fda6485",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 198,
+          "column": 7
+        },
+        {
+          "title": "datasource-update | the panel's provenance popover shows the new name, also after a reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 21911,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\u001b[22m\n\n    at popover (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:218:77)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:230:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                      "column": 77,
+                      "line": 218
+                    },
+                    "snippet": "  216 |       await salesPanel(page).getByRole(\"button\", { name: \"Data provenance\" }).click();\n  217 |       const pop = page.locator(\".provenance-popover\");\n> 218 |       await expect(pop.getByText(renamed ? `${was} renamed` : was).first()).toBeVisible({\n      |                                                                             ^\n  219 |         timeout: 15_000,\n  220 |       });\n  221 |       await expect("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                        "column": 77,
+                        "line": 218
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.provenance-popover').getByText('HEL-1746 orders hel2043 prov-sourceName renamed').first()\u001b[22m\n\n\n  216 |       await salesPanel(page).getByRole(\"button\", { name: \"Data provenance\" }).click();\n  217 |       const pop = page.locator(\".provenance-popover\");\n> 218 |       await expect(pop.getByText(renamed ? `${was} renamed` : was).first()).toBeVisible({\n      |                                                                             ^\n  219 |         timeout: 15_000,\n  220 |       });\n  221 |       await expect(\n    at popover (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:218:77)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:230:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 92ef5966-59b5-4e01-b3a1-fd1cc931d66c pipeline db754d71-b5f2-4eda-b443-a22d156f28b1 outputs 77c39f56-2f2a-492e-93d4-8f0f25e9fc57 b2197ffa-bc3d-429b-86fd-604f6a4b11c6 dashboard 575aa024-9b65-485a-93ca-60eb78c9b17e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:08:02.920Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-datas-beaf2-ew-name-also-after-a-reload-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-datas-beaf2-ew-name-also-after-a-reload-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts",
+                    "column": 77,
+                    "line": 218
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-eca67def91a67df0e8aa",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 198,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T10:07:06.283Z",
+    "duration": 78807.054,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

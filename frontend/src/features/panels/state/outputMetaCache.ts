@@ -16,6 +16,7 @@ import {
   isRetained,
   onFreshnessReset,
   registerOutputPipeline,
+  subscribeOutputRefresh,
 } from "./outputFreshness";
 
 interface Entry {
@@ -84,6 +85,22 @@ declareSessionResetCoverage(
   ["cache", "panelScopes", "knownKinds"],
   "outputFreshness",
 );
+
+// HEL-2043: an apply or an Undo changed Outputs: nothing held may be served or captured any more. Every mounted panel then reads its
+// own again (its hook subscribes after this module loads, so it runs after this); an Output nobody shows is simply fetched when next shown.
+subscribeOutputRefresh(() => cache.clear());
+
+/** HEL-2043: the Outputs a refresh (an apply or an Undo) delivered, by identity, each with its own increasing number. A table is
+ *  handed the number of the Output it renders: a change of it means "the saved config just arrived by a refresh" (adopt it per
+ *  field, never write it), and it does not stay true afterwards. 0 for anything not delivered by a refresh. */
+const refreshDelivered = new WeakMap<object, number>();
+let refreshCounter = 0;
+export function markRefreshDelivered(output: Output): void {
+  if (!refreshDelivered.has(output)) refreshDelivered.set(output, ++refreshCounter);
+}
+export function refreshSeqOf(output: object | null | undefined): number {
+  return (output != null && refreshDelivered.get(output)) || 0;
+}
 
 /** The kind this session has resolved for `outputId`, or `undefined` if it never has. */
 export function getKnownOutputKind(outputId: string): string | undefined {

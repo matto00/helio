@@ -1,0 +1,24 @@
+Run starting. Expected test count is: 0
+AssistantProposalOutcomeApplySpec:
+applying a dashboard proposal
+- should create the dashboard once and record `applied` with a link to it
+- should run exactly one apply when a second apply arrives while the first is held on a latch
+- should run exactly one of two applies that both passed the early read and race for the claim *** FAILED ***
+  List(200 OK, 200 OK) did not contain the same elements as List(200 OK, 409 Conflict) (AssistantProposalOutcomeApplySpec.scala:74)
+- should never overwrite a row that is no longer `applying` when the apply finishes
+- should answer 409 `applied` for a late second apply and create nothing twice
+- should record a retryable `failed` for a refusal before any write, and let the retry run *** FAILED ***
+  409 Conflict was not equal to 200 OK (AssistantProposalOutcomeApplySpec.scala:119)
+- should record a terminal `failed` when a panel write fails after the dashboard exists, and refuse the retry
+applying a pipeline proposal
+- should create the pipeline and record `applied` with a link to it
+- should record a retryable `failed` when the dry run refuses it, creating nothing
+applying a combined proposal
+- should create the pipeline then the dashboard and link both, in that order
+- should record a terminal `failed` when the dashboard phase fails, with the pipeline rolled back
+- should record a retryable `failed` when the pipeline dry run inside it refuses, creating nothing
+Run completed in 12 seconds, 406 milliseconds.
+Total number of tests run: 12
+Suites: completed 1, aborted 0
+Tests: succeeded 10, failed 2, canceled 0, ignored 0, pending 0
+*** 2 TESTS FAILED ***

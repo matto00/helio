@@ -1,4 +1,6 @@
+import type { OutputFilterCapabilitiesResponse } from "../../pipelines/types/output";
 import * as outputService from "../../pipelines/services/outputService";
+import { refreshHeldOutputs } from "./outputFreshness";
 import {
   CAPABILITIES_TTL_MS,
   ensureCapabilitiesLoaded,
@@ -79,5 +81,79 @@ describe("filterCapabilitiesStore (HEL-1191 D3a)", () => {
     ensureCapabilitiesLoaded("o1");
     await flush();
     expect(getFilterCapabilities).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("an apply or an Undo that changed Outputs (HEL-2043)", () => {
+  it("drops the held capabilities so the next host asks again", async () => {
+    ensureCapabilitiesLoaded("o1");
+    await flush();
+    expect(getCapabilitiesEntry("o1")?.status).toBe("ready");
+    refreshHeldOutputs();
+    expect(getCapabilitiesEntry("o1")).toBeUndefined();
+    ensureCapabilitiesLoaded("o1");
+    await flush();
+    expect(getFilterCapabilities).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("two loads of one Output overlapping a refresh (HEL-2043)", () => {
+  function deferred() {
+    let resolve!: (v: OutputFilterCapabilitiesResponse) => void;
+    let reject!: (e: unknown) => void;
+    const promise = new Promise<OutputFilterCapabilitiesResponse>((a, b) => {
+      resolve = a;
+      reject = b;
+    });
+    return { promise, resolve, reject };
+  }
+  const cols = (c: string): OutputFilterCapabilitiesResponse => ({
+    columns: [{ column: c, operators: ["eq"] }],
+  });
+
+  it("an older load that lands while the newer one is still loading is dropped", async () => {
+    const older = deferred();
+    const newer = deferred();
+    getFilterCapabilities.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise);
+    ensureCapabilitiesLoaded("o1");
+    refreshHeldOutputs();
+    ensureCapabilitiesLoaded("o1");
+    older.resolve(cols("old"));
+    await flush();
+    expect(getCapabilitiesEntry("o1")?.status).toBe("loading");
+    newer.resolve(cols("new"));
+    await flush();
+    const entry = getCapabilitiesEntry("o1");
+    expect(entry?.status === "ready" && [...entry.columns.keys()]).toEqual(["new"]);
+  });
+
+  it("an older load that lands after the newer one is dropped", async () => {
+    const older = deferred();
+    const newer = deferred();
+    getFilterCapabilities.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise);
+    ensureCapabilitiesLoaded("o1");
+    refreshHeldOutputs();
+    ensureCapabilitiesLoaded("o1");
+    newer.resolve(cols("new"));
+    await flush();
+    older.resolve(cols("old"));
+    await flush();
+    const entry = getCapabilitiesEntry("o1");
+    expect(entry?.status === "ready" && [...entry.columns.keys()]).toEqual(["new"]);
+  });
+
+  it("an older load that FAILS while the newer one is loading, or after it, leaves the newer alone", async () => {
+    const older = deferred();
+    const newer = deferred();
+    getFilterCapabilities.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise);
+    ensureCapabilitiesLoaded("o1");
+    refreshHeldOutputs();
+    ensureCapabilitiesLoaded("o1");
+    older.reject(new Error("late"));
+    await flush();
+    expect(getCapabilitiesEntry("o1")?.status).toBe("loading");
+    newer.resolve(cols("new"));
+    await flush();
+    expect(getCapabilitiesEntry("o1")?.status).toBe("ready");
   });
 });

@@ -1,0 +1,243 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-table-own-writes.spec.ts",
+      "file": "hel2043-table-own-writes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "table | a filter write in flight when an unrelated apply lands keeps the reader's typing, and the server ends on it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14958,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"we\u001b[7mst\u001b[27m\"\u001b[39m\nReceived string: \u001b[31m\"we\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    9 × locator resolved to <input value=\"we\" type=\"text\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m      - unexpected value \"we\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"we\u001b[7mst\u001b[27m\"\u001b[39m\nReceived string: \u001b[31m\"we\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    9 × locator resolved to <input value=\"we\" type=\"text\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m      - unexpected value \"we\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts:83:35",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                      "column": 35,
+                      "line": 83
+                    },
+                    "snippet": "  81 |   await apply(page);\n  82 |   await page.waitForTimeout(2500);\n> 83 |   await expect(await quick(page)).toHaveValue(\"west\");\n     |                                   ^\n  84 |   release();\n  85 |   await expect.poll(() => filterOf(request, world.output1)).toMatchObject({ quick: \"west\" });\n  86 |   await page.waitForTimeout(3000);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                        "column": 35,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"we\u001b[7mst\u001b[27m\"\u001b[39m\nReceived string: \u001b[31m\"we\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    9 × locator resolved to <input value=\"we\" type=\"text\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m      - unexpected value \"we\"\u001b[22m\n\n\n  81 |   await apply(page);\n  82 |   await page.waitForTimeout(2500);\n> 83 |   await expect(await quick(page)).toHaveValue(\"west\");\n     |                                   ^\n  84 |   release();\n  85 |   await expect.poll(() => filterOf(request, world.output1)).toMatchObject({ quick: \"west\" });\n  86 |   await page.waitForTimeout(3000);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts:83:35"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source faa61da3-c006-4d0f-8cca-93f08eefab72 pipeline 7254c514-3d70-438a-b6e3-6a559c5b1916 outputs ded1d86f-83e5-4fab-b059-930bb855795b b33881b5-46d4-46b0-a210-4567defec270 dashboard a21055ad-e64c-4229-938e-87b968428c5e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatchObject\"",
+                      "duration": 492
+                    }
+                  ],
+                  "startTime": "2026-12-16T20:08:50.451Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-own-writes-t-fd049-g-and-the-server-ends-on-it-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-own-writes-t-fd049-g-and-the-server-ends-on-it-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                    "column": 35,
+                    "line": 83
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1334c843dbb4d3b5e27e-754d31c34bbda071f350",
+          "file": "hel2043-table-own-writes.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "table | an apply that clears the filter replaces the one the reader saved after mounting without it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22184,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"\"\u001b[39m\nReceived string: \u001b[31m\"west\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    19 × locator resolved to <input type=\"text\" value=\"west\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m       - unexpected value \"west\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"\"\u001b[39m\nReceived string: \u001b[31m\"west\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    19 × locator resolved to <input type=\"text\" value=\"west\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m       - unexpected value \"west\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts:106:35",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                      "column": 35,
+                      "line": 106
+                    },
+                    "snippet": "  104 |   await expect.poll(() => filterOf(request, world.output1)).toMatchObject({ quick: \"west\" });\n  105 |   await apply(page);\n> 106 |   await expect(await quick(page)).toHaveValue(\"\", { timeout: 15_000 });\n      |                                   ^\n  107 |   await expect(panel(page).locator(\"tbody tr\")).toHaveCount(3);\n  108 |   await expect.poll(() => filterOf(request, world.output1)).toBeNull();\n  109 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                        "column": 35,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\nExpected string: \u001b[32m\"\"\u001b[39m\nReceived string: \u001b[31m\"west\"\u001b[39m\nTimeout: 15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveValue\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ has: getByRole('heading', { name: 'Orders' }) }).first().getByRole('textbox', { name: 'Quick filter across all columns' })\u001b[22m\n\u001b[2m    19 × locator resolved to <input type=\"text\" value=\"west\" placeholder=\"Filter all columns…\" aria-label=\"Quick filter across all columns\" class=\"ui-data-grid__filter-input ui-data-grid__filter-input--quick\"/>\u001b[22m\n\u001b[2m       - unexpected value \"west\"\u001b[22m\n\n\n  104 |   await expect.poll(() => filterOf(request, world.output1)).toMatchObject({ quick: \"west\" });\n  105 |   await apply(page);\n> 106 |   await expect(await quick(page)).toHaveValue(\"\", { timeout: 15_000 });\n      |                                   ^\n  107 |   await expect(panel(page).locator(\"tbody tr\")).toHaveCount(3);\n  108 |   await expect.poll(() => filterOf(request, world.output1)).toBeNull();\n  109 | });\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts:106:35"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 983f0e26-7395-40ae-8949-ea72a0d672df pipeline ad961586-7f71-43a1-bf06-957f1d335a22 outputs 21cb169c-7c8f-4103-a2dc-241f11e429d6 b307fbfd-ee3e-4eb0-90ba-567aa88b5c2e dashboard 1533d29b-c1ea-4bf9-8a03-290e4e460c37\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatchObject\"",
+                      "duration": 493
+                    }
+                  ],
+                  "startTime": "2026-12-16T20:09:05.908Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-own-writes-t-44756-d-after-mounting-without-it-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out/hel2043-table-own-writes-t-44756-d-after-mounting-without-it-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-table-own-writes.spec.ts",
+                    "column": 35,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1334c843dbb4d3b5e27e-733ced5996a9d9bd7078",
+          "file": "hel2043-table-own-writes.spec.ts",
+          "line": 90,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T20:08:49.999Z",
+    "duration": 38352.786,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

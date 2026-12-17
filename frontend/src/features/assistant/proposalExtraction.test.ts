@@ -1,5 +1,11 @@
-import { extractProposal } from "./proposalExtraction";
+import { extractProposals, type AssistantProposalExtraction } from "./proposalExtraction";
 import type { ClaudeToolMessageDto } from "./types";
+
+/** The latest proposal of a transcript, or null (production reads the whole list via `extractProposals`). */
+function extractProposal(transcript: ClaudeToolMessageDto[]): AssistantProposalExtraction | null {
+  const last = extractProposals(transcript).at(-1);
+  return last === undefined ? null : { kind: last.kind, input: last.input };
+}
 
 describe("extractProposal patch proposalId (HEL-1522)", () => {
   const MINTED = "0b8b5c4e-3d0a-4f3b-9d77-2a8d3c1f6a10";

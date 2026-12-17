@@ -40,11 +40,15 @@ export function useStoredLayoutRepair({
     (state) =>
       state.panels.status === "succeeded" && state.panels.loadedDashboardId === dashboardId,
   );
+  // HEL-2043 (evaluation-5): while the reader holds a layout change that is not saved, the displayed layout is their edit, not the
+  // stored one. A repair computed from it would be answered with the server layout and replace the edit; the repair waits for
+  // the save (or the discard) and then looks at the stored layout.
+  const layoutPending = useAppSelector((state) => state.dashboards.hasPendingLayout);
   const attemptedRef = useRef(new Set<string>());
 
   useEffect(() => {
     if (!panelsLoaded || currentUserId === null || ownerId !== currentUserId) return;
-    if (attemptedRef.current.has(dashboardId)) return;
+    if (layoutPending || attemptedRef.current.has(dashboardId)) return;
     if (!hasRepairableBreakpoint(panels, layout)) return;
     attemptedRef.current.add(dashboardId);
     void dispatch(
@@ -58,5 +62,5 @@ export function useStoredLayoutRepair({
       .catch((message: unknown) => {
         console.warn(`Stored layout repair for dashboard ${dashboardId} not applied:`, message);
       });
-  }, [panelsLoaded, currentUserId, ownerId, dashboardId, layout, panels, dispatch]);
+  }, [panelsLoaded, layoutPending, currentUserId, ownerId, dashboardId, layout, panels, dispatch]);
 }

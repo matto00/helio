@@ -2,69 +2,21 @@ import { useNavigate } from "react-router-dom";
 
 import "./ProposalHandoff.css";
 import type { AssistantProposalExtraction } from "../proposalExtraction";
-import type { DashboardProposal } from "../../dashboards/types/proposal";
-import type { PatchSet } from "../../patchSets/types/patchSet";
 import type { PipelineProposal } from "../../pipelines/types/pipelineProposal";
 import type { CombinedProposal } from "../../proposals/types/combinedProposal";
 import { Columns3 } from "lucide-react";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 
 interface ProposalHandoffProps {
-  extraction: AssistantProposalExtraction;
+  extraction: AssistantProposalExtraction & { kind: "pipeline" | "combined" };
 }
 
-/** "Proposal ready" card (design.md D4) — offers a "Review proposal" action for every kind,
- *  reusing the *exact* `navigate(..., {state: {...}})` mechanism `AuthoringChatDrawer`/
- *  `RefinementDialog` already use (no new hand-off machinery). HEL-739 closed the last gap:
- *  `pipeline`/`combined` now navigate to their own review routes exactly like `dashboard`/`patch`
- *  already did, replacing the former informational-only fallback card. */
+/** "Proposal ready" card (design.md D4) — offers a "Review proposal" action that navigates to the
+ *  review page with `navigate(..., {state: {...}})`. Since HEL-2043 a dashboard or patch-set
+ *  proposal is reviewed in the conversation (`ProposalCard`), so only `pipeline` and `combined`
+ *  reach this card (HEL-2156 moves them too). */
 export function ProposalHandoff({ extraction }: ProposalHandoffProps) {
   const navigate = useNavigate();
-
-  if (extraction.kind === "dashboard") {
-    const proposal = extraction.input as DashboardProposal;
-    return (
-      <div className="proposal-handoff">
-        <Columns3 className="proposal-handoff__icon" aria-hidden="true" size={ICON_SIZE.md} />
-        <div className="proposal-handoff__body">
-          <p className="proposal-handoff__title">Proposal ready</p>
-          <p className="proposal-handoff__description">
-            {proposal.dashboardName} · {proposal.panels.length} panel
-            {proposal.panels.length === 1 ? "" : "s"}
-          </p>
-        </div>
-        <button
-          type="button"
-          className="proposal-handoff__action"
-          onClick={() => navigate("/proposals/review", { state: { proposal } })}
-        >
-          Review proposal
-        </button>
-      </div>
-    );
-  }
-
-  if (extraction.kind === "patch") {
-    const patchSet = extraction.input as PatchSet;
-    return (
-      <div className="proposal-handoff">
-        <Columns3 className="proposal-handoff__icon" aria-hidden="true" size={ICON_SIZE.md} />
-        <div className="proposal-handoff__body">
-          <p className="proposal-handoff__title">Proposal ready</p>
-          <p className="proposal-handoff__description">
-            {patchSet.edits.length} edit{patchSet.edits.length === 1 ? "" : "s"} proposed
-          </p>
-        </div>
-        <button
-          type="button"
-          className="proposal-handoff__action"
-          onClick={() => navigate("/patch-sets/review", { state: { patchSet } })}
-        >
-          Review proposal
-        </button>
-      </div>
-    );
-  }
 
   if (extraction.kind === "pipeline") {
     const proposal = extraction.input as PipelineProposal;

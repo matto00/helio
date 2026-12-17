@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
 
+import { subscribeOutputRefresh } from "../../panels/state/outputFreshness";
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import { getOutputRows } from "../services/outputService";
@@ -37,6 +38,9 @@ export function clearSavedOutputRows(): void {
   cache.clear();
   notify();
 }
+
+// HEL-2043: an apply or an Undo changed Outputs; the rows (and their columns) are read again by a column still showing them.
+subscribeOutputRefresh(clearSavedOutputRows);
 
 registerSessionReset("savedOutputRows", {
   covers: [

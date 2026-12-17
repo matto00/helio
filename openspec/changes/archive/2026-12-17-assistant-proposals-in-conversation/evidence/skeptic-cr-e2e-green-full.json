@@ -1,0 +1,2018 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2042-proposal-review-summary.spec.ts",
+      "file": "hel2042-proposal-review-summary.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 390px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7338,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b9f9b0c1-efd2-4a2f-aa38-ce00340a1a82 pipeline 5540cf2f-0886-474c-8df6-d55950bc69a5 outputs ee1ef192-57e4-4007-8f49-4df9b1aba44e 224b9cbd-653e-4de6-b75c-aef2acc86d2b dashboard fd0f600a-b893-4c0f-a290-44e69af4c082\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:26.589Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-b3403257ba4cd6ca5fe5",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 390px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7246,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 954740c4-1d07-42dc-aa62-d5fd424f5660 pipeline 21f7f7a5-91ed-4b4a-accd-ed02d7797cf8 outputs 24026b64-b8df-415b-80d8-1719d179a632 c0681ab0-68a3-4642-8683-cdbf121d7b68 dashboard 042ab2ad-b48c-419e-ab1a-1140fb3cd693\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:33.985Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-7baa2f44ed50763aa32b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 1280px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7980,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 4539b58b-c36e-4aa6-abe5-f1ca26076789 pipeline 43f3e3b2-838e-4c3e-a2c7-9632fe3d26d7 outputs 8d7bad14-afe0-466a-8987-3885d0fadf34 b919eac4-083a-4ab4-a95e-46cc13a9aeaa dashboard ec489606-a17f-4a86-a923-12a95fd720c3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:41.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-8ba6170456b9052fd45f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 dashboard review reads as a summary at 1280px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7269,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b045fc1f-60b2-479f-8861-8d162d932f36 pipeline 1baf2bf5-7f7c-4a4a-a3cd-368f350243b6 outputs 5014fc73-b55e-4fa0-b7d0-f2ca3ee390d4 d6169f1a-28eb-4305-9791-851eeb981b17 dashboard 283ba949-d9e6-4458-ad29-720c7a622286\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:49.227Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-c884aba46ece6ac0fe84",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 390px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7365,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 9fa2f4e4-f49f-48c3-8f73-19ea4e16fccb pipeline 898a2c9e-e6a2-4beb-bf62-4adeec248ea0 outputs 56b4d0b7-7ac2-48b1-a2ae-eff962b65b31 216ade7f-d0ee-45f5-a132-c864aaf59098 dashboard a9767ff9-d972-428b-b713-056eb641876f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:56.504Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-064a165107d5f60d297a",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 390px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7070,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3cddb774-472a-44bb-86db-613843304b85 pipeline 975f8f7d-c26d-43fc-a0ef-1308c5566874 outputs 90fbb82a-32be-423c-8fc1-e22e10250525 ceee5345-bfaa-4dd4-b5d5-824bad1760e5 dashboard d3d99ff5-6823-425e-aa87-3f026675cdda\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:03.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-0afcfb2b8586d9150d5f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 1280px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7690,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 52c7d2ba-2761-41f9-8464-7cbafa630045 pipeline 95dc8772-28fa-4da2-a70d-e15f17d058fa outputs 1671d19d-5942-42f8-94d3-773650cbf6da 80524a52-d5b2-4057-9875-4b3110b182eb dashboard 5acdefd1-9ea3-4949-870c-07fcdffd25d7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:10.956Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-72d80da0116e292af5c4",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 pipeline review reads as a summary at 1280px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7632,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6faf663b-4771-4188-9f90-080ba9de6471 pipeline 515850bb-abab-4de1-9c08-5e9ca2801e0c outputs a0feaa2f-c7b5-464a-aea6-45abdac7eef9 c6621117-45fc-4b94-bf4b-cea94a075e46 dashboard a2ee87b7-6257-4bd3-833e-40a0a9275455\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:18.655Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-f459da87f67675d4db72",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 390px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7469,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 759a0507-9ddb-4dc7-a734-1fb07a823c1d pipeline 701345bb-0368-4d5c-aec6-f9a65d9a992f outputs ff778509-41dd-4b3b-9cc2-db7db5a2567b 8517cbde-1d4c-4d57-955a-209f73c54f65 dashboard fd753bf4-3163-4cb6-b960-ce022979fe9f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:26.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-c6af3429753e4ea5c071",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 390px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6546,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 7fb39005-04ac-497d-8521-09f759cf2511 pipeline 1a9b06e6-4693-4024-a83f-625ad7b3de37 outputs 659466d8-8dc9-462a-8c9b-d1455ef1ffeb b51f2bfb-88cf-4e5a-a6ad-b5e87626ee4b dashboard 63110660-de01-46b7-88b1-1971cdac0e10\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:33.774Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-d120cdd26c1756f462c5",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 1280px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7478,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 50909d82-b1bf-475f-bafa-914a04509120 pipeline 999630fc-1d34-4347-9b37-7841d07e8c63 outputs 8b4f638f-72b6-413a-92b1-9c3f25e2bd95 9a5d200a-b99c-4193-9d00-333bd2408b9a dashboard e69aefed-63f4-4b10-81bf-d2837bcc44d1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:40.327Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-a6551d99bb9d237b78e0",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 combined review reads as a summary at 1280px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7364,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8d48f6c6-ecc3-4500-a478-ffd2d552f825 pipeline 89166139-b820-43e3-a7f7-67f261ed2f7e outputs 358f7daa-5fc0-430a-9e26-8356f9baa89f c4c67e1d-abc1-4bcd-8cfe-613e6fb292fe dashboard 137f3bf9-b181-4128-81c4-9bde62b0be30\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:47.813Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-1ff9cda60690fcad1eee",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 390px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6996,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 45642e2e-ef97-4c4d-950b-a4c1b5f405a3 pipeline 8f1cd8c4-1383-40a2-bac7-36c24a3bbe03 outputs c38bec13-ceb2-4aa4-8e20-d70b084316f9 8e112760-711c-4895-84b1-89d3e687affd dashboard d76d3158-7d2e-4c53-b05f-18a00fe2c98b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:55.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-d0ab1fd45e8cb4a0812b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 390px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7344,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 19ced9d4-8ad7-4944-9c81-e99f25299519 pipeline 236ae85c-0213-463c-850b-a168f6eeed5b outputs dadf8f44-a181-41f9-970d-07ee91fead8d d97e2ec5-008c-4e37-ac99-0ff0f5d2a724 dashboard 34a01150-c5dc-4428-ad7a-90ce41778867\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:02.190Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-85c4c01af4c3776fe06b",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 1280px, light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5927,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 5f605c10-ea77-4a76-8299-54fe40a3bf05 pipeline 4598d12f-7951-4d60-bde7-0c3768c79d57 outputs 69c039ed-16dd-4a90-a380-69e6f4a47dc6 7eef77a5-3a3f-4d6f-ba62-ac277ad483c1 dashboard 527cc33d-9c29-4dc9-945f-92042babf36f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:09.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-ff84a9792133e68c6714",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        },
+        {
+          "title": "HEL-2042 patch review reads as a summary at 1280px, dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7196,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 61e64699-439d-4428-a643-ed970d9d5095 pipeline 41987d00-5aae-4c2f-a3a8-db2c25fecd86 outputs 6e1ac291-c033-4b08-99d1-15cefaeef5cb 57573180-d3ee-4710-8a80-d519045a1a25 dashboard 2f421fd5-ae0c-4ded-8225-b08d52b69604\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:15.478Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f3de8190c0bdc71a07ad-514e656a77a9dbfefa1f",
+          "file": "hel2042-proposal-review-summary.spec.ts",
+          "line": 29,
+          "column": 11
+        }
+      ]
+    },
+    {
+      "title": "hel2043-dashboard-proposal-card.spec.ts",
+      "file": "hel2043-dashboard-proposal-card.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10067,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source fe941e26-4691-4f43-989d-2e783db37510 pipeline a7de2aa3-8d36-491d-ae03-48ce1b72288d outputs 2fe310cd-95f6-4581-9e39-a9ac4ec3939a e1c28bfb-9f41-4b46-afc8-c1c663d1801e dashboard f1a1bea6-ddde-498b-a0f0-a5f3ab2aff6f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:26.597Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-25766df57694defb4c49",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9355,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 43a2a750-a75c-4b0c-85a1-0f8c8021520f pipeline 8c412077-6cc2-4153-9eba-26160cc71beb outputs 09d989fb-a8ab-46d2-9106-3d898d6c0224 0eec50ab-4c96-4b81-899a-62958834b60e dashboard 6c9fb4c0-d30c-4f18-91ee-5e366c361b19\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:36.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-8dd8b3e1cb0def712cc2",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 53,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13026,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 653e64a2-3ebe-40b2-a4ac-13d302a13cf6 pipeline c22ec49e-8300-4dbb-89eb-e76b5b36daad outputs 0ebc3940-de3f-4979-974d-02b118d0cf7e c9bf3341-b231-4cec-978f-df5b2d5a9709 dashboard b4d9776f-cba2-48d3-b0ec-a752eab4f9ce\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:46.087Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-0c988181be9c673a2f01",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 72,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9322,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f474a567-2141-4b1a-85f7-09b32a4f47c2 pipeline b1a32406-b342-40bb-a8ee-8af9975349ce outputs 7be15f26-0e5d-45a4-aec8-9e61082a26a2 eb54382a-14c4-416f-9b78-78783ce83710 dashboard 67e5c793-160a-4ba9-9b2d-148bc0a414c0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:31:59.121Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-8cf66f45ca01b4a6f17e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9581,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b078e573-5d33-427a-b708-28243fec00b7 pipeline c291f78b-c84e-496c-b740-109eeebfc6b9 outputs 94c8ee30-3935-4cc8-9e3c-0c3f19e15a61 928ae585-967b-4348-bc27-801c047f1e3d dashboard 2b6adb02-5d6c-48d1-9791-a4846b62c6ed\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:08.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-562892e34cb7d83f8f81",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 53,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12614,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 5c33fdb0-ffb7-41a0-8042-5b28f3653db2 pipeline 3047739b-de00-4586-995a-31bc46c2c6b0 outputs 96d0f1bf-9b39-4636-8165-1003a5235eb5 652a762d-fadd-4617-9240-1ca38b19b186 dashboard 551441f4-f6f0-41aa-8351-71b331cf197c\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:18.042Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-3328731813052500a71e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 72,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9022,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3835fc9a-513c-4146-8cf0-0414a7f30cd9 pipeline 54351487-5025-4a30-84ae-48fb6313e2bf outputs 9e017522-9b25-4dce-bc6b-c8f4df83dcda 3ce8c669-4203-4ef2-8a71-4944f46e2ce0 dashboard d919ae5e-217a-4367-98bf-e76995bcf283\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:30.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-a48233a24b02ca9256eb",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9587,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 12952538-f513-4979-84c1-1cf22d6ac4b9 pipeline 9d854e17-0d2e-4a2d-b058-c54c72ba359c outputs 57b97582-552c-4836-b89e-3ca9a4ec5ee2 d64a1cb3-8f91-44e6-8af7-dd6709e10146 dashboard e908663a-40cd-4d55-8812-a582e8025db4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:39.695Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-d68af3658a175a20783e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 53,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12550,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 024a0dec-aee9-4e8c-8181-761420763169 pipeline 5e826277-a715-420a-8cab-7254475c99b8 outputs 02579854-fea1-44f6-b717-f4579cfe5421 84e50a1d-8783-4d2a-b786-2d537f06dd02 dashboard ccfe1e03-6963-4169-b484-fee02d4d618c\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:32:49.292Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-1b05ee50b06c3c7abd71",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 72,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10227,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 91b59d91-6ff2-49c9-bfc7-97c6ffa59ab5 pipeline 082e4c49-7cf4-44dd-9c8c-744e751747e6 outputs 719bf633-e968-4b1e-8fc2-5ab5c7481368 9f7e800c-900f-4dfc-aa7b-6493cef40c27 dashboard f70c3263-f63c-4d23-ad88-13bb34473b06\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:01.851Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-7c721be68522c1c2e9a9",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8554,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8df8eff1-5b1d-4a91-a440-d2d7c1337c5f pipeline c2b9d8e3-3e4e-47e0-81df-721953647740 outputs d81dcbc0-a4fb-4f4b-a5d2-31d72e31333e 6060c514-4e99-4fca-a924-8a29b2700b3b dashboard 48a36cfd-0fbe-46d4-b572-ba1c5645e419\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:12.088Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-858272500653ff8a6d1a",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 53,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11783,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c8b27a51-dc63-4840-80a3-7b8a9c025523 pipeline d012ad00-9de1-45ed-8974-f4182fecaae7 outputs 1d079595-0c86-479b-86d9-c83ab628402e b69fa45d-c742-4672-9e1d-9780012b569a dashboard 6eb24051-d97a-419c-b3ea-afab18cc81e2\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:20.653Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-3bea738a4d0281464f91",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 72,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "title": "hel2043-patch-proposal-card.spec.ts",
+      "file": "hel2043-patch-proposal-card.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9318,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source cd9a7428-0e37-4233-b37e-9cf28eb40419 pipeline 427994d7-1d4a-4dde-86a8-b2092bbd6a73 outputs c78130ba-0ecb-49e0-aa0d-d5038e585e2b facf4c12-4f5b-4e5f-9e28-564aa1d601be dashboard 4b44badf-5497-4649-9e1b-0df22c95aa7f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:22.689Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-1e56348a33e5cbc7dc5c",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 25,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8434,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 7e29ba82-eabb-40bb-9674-3ca038dc60e1 pipeline aad1d13e-3186-4f62-86d3-1c7bfa9a0825 outputs 523ffe1d-dcd1-413a-8afc-a36585932704 4bd9164d-a327-4502-b9df-3d1c6daedbf3 dashboard 1cb782ab-9f67-437c-90e9-7ca91b9148e2\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:32.016Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-f242f6eecc3b6276af5d",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 56,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11953,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 89fb9418-47d3-4afd-8e4f-b7de4c4e5362 pipeline 7bfb24a2-451a-436f-ad46-0cca040cde4a outputs 4b8d5f6b-7ad7-47d5-b68f-836160747222 09f8058f-d6ba-45c3-9ebd-a33ccbb0fc93 dashboard 8986cf0b-a0da-4ea8-95f3-7094186a8a37\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:40.460Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-16a03798da31f84f74d1",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 74,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: stale refusal, re-preview, successful retry, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9563,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 5eb37d63-3cf1-4819-8819-622340f00ef1 pipeline 447eb4b5-2e49-41be-b9e2-7dff88577642 outputs 28e9fa50-718c-4952-8d3f-8bc69e2a1bf4 473ff8da-4911-4ac5-856f-40fcf12121ea dashboard c4611f80-16c8-42e5-b23f-9c3cf2d89e3b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:33:52.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-8b99296661f2bb5a2d2e",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 119,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8972,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 2449f940-5640-4eea-8f10-18adb30ca1ec pipeline fc54f8cb-f871-4a2e-a170-0fd5b28d4fa7 outputs 5c6fe0e6-f8e8-4ebd-b303-e5b4d289ca68 12146e11-8898-4366-a34c-2e31a43d2074 dashboard a4270209-abd0-4f0c-997a-c877111e34a8\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:02.004Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-ee0a8d1b25deffcb4eaa",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 25,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9086,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 921f14c5-9f98-40fb-b3ca-31f1c1eb73e3 pipeline 347591f8-b8ea-4401-9c86-208009c781c7 outputs 0892b3d6-5f97-4e49-975d-3303e1044c92 61a0e428-a01e-49d9-b557-ff03baced252 dashboard e9100eb4-b348-47a1-aeb3-141c53f9e08f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:10.983Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-409c9f52e2941f5f8c71",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 56,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9650,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 429741a3-a9fb-4e7b-abe5-2e0b0e0f45dc pipeline fbdd2fba-ffd9-440d-8fed-328d0db56866 outputs 916b5c1d-72ce-462f-b9c3-289a1fa67101 15d0dad7-5625-4fa5-8f77-241277baa967 dashboard e1a5b98c-f5da-4215-b102-5dd2fed6e3ed\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:20.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-31dcb65788c4b7df26fc",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 74,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: stale refusal, re-preview, successful retry, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7723,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c0602783-ae73-4786-8b1b-8a58d2b006b7 pipeline a9cec54e-157c-4cb8-aa25-b24c21118df0 outputs b3fdebdf-9b91-4629-aa2c-c3359603ab18 968156ed-c301-4b5e-ac03-e24640554a76 dashboard 13f6d2b5-2e07-4c28-ac01-65d43afb97fb\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:29.742Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-b1707e0d683ab3bef039",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 119,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7928,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 4ba925b3-92fc-4227-ab5c-12f39993832d pipeline 2563c2b7-6d83-4b61-a1ec-00409c66459d outputs 801ade86-d664-4ffc-932f-a46fb77561b6 8bd36640-a379-4053-a098-abbd3d52f56a dashboard e1a6b290-be2a-49d8-8f10-ff3d01280a1d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:37.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-a12a47e83ee6b41b114d",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 25,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7441,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f0b201ad-e2bb-4e93-b4fb-aec55e67b1cd pipeline cc9412c4-135f-4867-8bf0-a538ac1c4a40 outputs 288e28fc-0555-4319-bd7e-b09b6403523b 12435c35-6227-48c2-88a5-bcc9fcaf00ed dashboard 342e23de-b200-49bd-ba83-da923879a9bf\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:45.405Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-c3b374b32c944e95f0f4",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 56,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10003,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a79f036c-a9f9-49de-9392-5a81270587cd pipeline ae82996a-4c57-4638-b3fb-f33d501f72d1 outputs 81fea1f1-71a9-4778-bd7b-6749e1611065 9539c053-9606-43c3-9cb1-406879dbaaa5 dashboard 110d3769-b514-4fb2-990b-7323b2a9da7c\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:34:52.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-2360d7fea0b361bafb14",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 74,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: stale refusal, re-preview, successful retry, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8675,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6df3c6e9-3389-4274-b779-b3d31f6adee6 pipeline fe04ee96-80ce-4867-9d81-89bfee94ba56 outputs 754e80cd-df4f-489f-b183-ff7f2fed6ea3 cd014b26-61a6-4494-9069-864f8690b97b dashboard 800ed1e8-b2a1-42c7-bb13-5e772767bf5e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:35:02.877Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-e9e4cdb1a6e31478d77c",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 119,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7373,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source e4a1ca04-7a34-46f0-945a-7b038a74a859 pipeline 1fd32cda-185e-4b11-b197-dca67934b534 outputs 001c607a-12b0-44a2-9799-fcae89ac91ed c371fdc5-2f5e-4685-8dcd-ee49a145e379 dashboard c125e62e-1d77-47af-9be8-0fb3e31f8b06\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:35:11.557Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-78c3818eb08d085f3cff",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 25,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7455,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c8970b10-767f-4027-88a5-702ff5ad1e91 pipeline 41dc6f48-d3bf-42d2-b9a8-c6c19a245136 outputs 545bc778-6c2f-4f1d-932b-9b15a3a9a34e dde0121f-291b-4e06-9101-6776d84d05c2 dashboard 6185144d-0755-4f1b-96e7-2c02afcbaac0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:35:18.937Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-ca5cd61ec7b34d96ae34",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 56,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9899,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 45ee4d4b-470f-4b20-ba84-1fc0ea34bad9 pipeline 4ec57bba-1553-40e0-a788-064387fa3de9 outputs 2ad22c03-e686-4a4b-987d-63a3dde3957c 47627503-e1e5-4d97-810d-db79ff77e788 dashboard 50243710-e01a-443e-85d1-d15d80ff7060\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:35:26.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-94c86a58bf6c75f8b622",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 74,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: stale refusal, re-preview, successful retry, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8341,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source d1929a5c-fddc-44d8-b959-a59ce06b3928 pipeline 10f629ec-89ed-4b80-8a52-d54fa9d5316c outputs 871c284a-03bf-49e6-bc4d-3652a7fd2b6a d1849999-47d3-41b6-bfd3-02b3954ddf23 dashboard 5f41bca8-1b7e-47b9-b552-735df597685b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T18:35:36.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-07efeda59af2a1b997a1",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 119,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "title": "hel2043-proposal-card-follow-link.spec.ts",
+      "file": "hel2043-proposal-card-follow-link.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2043 outcome link and failure placement",
+          "file": "hel2043-proposal-card-follow-link.spec.ts",
+          "line": 19,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a panel rename applied from the card shows on the loaded dashboard, and Undo from the toast restores it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7343,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 6c197406-7d42-4132-981c-9b320a3b4da8 pipeline a25a16b9-d468-4df2-8841-7b919178f2bd outputs 91f2089c-79a3-4de0-9dbc-f207f5b50a23 646e94a9-eea1-4c36-a406-515169ce4fea dashboard 9949bc7d-5575-4c5b-8df3-ca77011db215\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:33:32.450Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-ad56b57cf480707efef4",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 20,
+              "column": 7
+            },
+            {
+              "title": "Undo clicked in the conversation, then the link, shows the restored panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7438,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 80737922-870b-448c-a713-f8a8d9cdc685 pipeline 23b55c7c-8784-4ed6-9b1b-cd117bb17ee7 outputs 2e2a46b4-0369-4980-a5a3-f26393172015 8418df36-6a07-48a2-a009-2533532f964b dashboard 373c8c8b-2dec-4030-9736-76c4ff53e2bc\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:33:39.802Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-0fa42c56958175af91cc",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 42,
+              "column": 7
+            },
+            {
+              "title": "a dashboard applied in another tab (409 applied) opens as a dashboard, not 'Dashboard not found'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7624,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 363249ea-0c0f-4ac4-9bd4-ae93403ce7e1 pipeline 89081277-d06c-47d6-a46a-9cdd3e5a1706 outputs 7e761cdd-f2c4-4bca-9181-2ae68722c791 3317119e-55e1-4d4e-bce7-1338e835e29c dashboard f4afadd9-bccb-462e-befc-b31fb4a095f8\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:33:47.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-dbb43c8213a6f89d5c13",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 67,
+              "column": 7
+            },
+            {
+              "title": "a dashboard whose apply response is lost, settled by the poll, opens as a dashboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11227,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 42d39576-fc94-4ce0-8391-c75111c3a52b pipeline 1a93759b-51ef-4880-9743-46e619de2d9c outputs ecac8dec-55d1-434a-962c-5bef95bb9942 1cfa3fae-84f3-4258-b53c-5db5921f2384 dashboard 3123a0d3-fbb7-4673-a8d2-e1d02d7dc30c\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:33:54.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-a226d557d47152db271c",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 107,
+              "column": 7
+            },
+            {
+              "title": "a failed apply's reason is on screen beside the actions at 390px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7082,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source afe90b70-a279-4b83-9e08-10d34886444a pipeline f3cb6655-b58b-43b9-994c-fcca39e398fd outputs f46b997a-8017-451c-8f84-f0afd28ce343 9c64cd5e-1368-4be8-a5f1-38cbefe888b5 dashboard 5a3331f5-6bb2-45b9-aa86-783684e104cc\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:34:06.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-ea398b5d25a97709a830",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 131,
+              "column": 9
+            },
+            {
+              "title": "a failed apply's reason is on screen beside the actions at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7243,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 81c062a9-354a-42da-b869-b16ce5f81594 pipeline 374fd6fd-4a4a-4339-b495-9f33d6ecf525 outputs 6dd4552e-9f85-4374-bbe4-fb3ed66750a8 a786fafa-14ad-479d-b558-956d3a8abb7c dashboard 09d30472-fc68-4cb6-aa92-31fc51b67680\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T18:34:13.249Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "31ce866a1461f7196dc3-ddee6b2e320879b34f98",
+              "file": "hel2043-proposal-card-follow-link.spec.ts",
+              "line": 131,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T18:31:26.059Z",
+    "duration": 258783.647,
+    "expected": 50,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

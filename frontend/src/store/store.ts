@@ -2,6 +2,7 @@ import { combineReducers, configureStore, type UnknownAction } from "@reduxjs/to
 
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../features/assistant/state/assistantModelsSlice";
+import { proposalOutcomesReducer } from "../features/assistant/state/proposalOutcomesSlice";
 import { auditEventsReducer } from "../features/audit/state/auditEventsSlice";
 import { authReducer, clearAuth } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
@@ -35,6 +36,7 @@ import "../features/pipelines/state/keptDraft";
 import "../features/dashboards/state/refinementConversationIds";
 import { TOAST_IGNORED_ACTION_PATHS } from "./serializableCheckPaths";
 import { addRecentVisitsListeners } from "../features/commandPalette/state/recentVisitsListeners";
+import { addProposalOutcomeListeners } from "../features/assistant/state/proposalOutcomeListeners";
 
 // Register all toast listeners before the store is finalised.
 addToastListeners(startAppListening);
@@ -45,6 +47,8 @@ addRecentVisitsListeners(startAppListening);
 registerSignedInHintListener(startAppListening);
 // HEL-1575: open-dashboard tabs (selection sync, persistence, hydration) and the warm cache's listeners.
 addDashboardTabsListeners(startAppListening);
+// HEL-2043: an applied assistant proposal refreshes the lists and panels wherever the reader is.
+addProposalOutcomeListeners(startAppListening);
 
 // HEL-1634 D3: ONE listener runs every registered module-cache reset on every `clearAuth` (logout,
 // the 401 interceptor, a session check answered 401). The session epoch is bumped earlier, by the epoch middleware.
@@ -68,6 +72,7 @@ export const SELF_RESETTING_SLICES: Readonly<Record<string, string>> = {
 const sliceReducers = {
   assistantConversations: assistantConversationsReducer,
   assistantModels: assistantModelsReducer,
+  proposalOutcomes: proposalOutcomesReducer,
   auditEvents: auditEventsReducer,
   auth: authReducer,
   connectors: connectorsReducer,

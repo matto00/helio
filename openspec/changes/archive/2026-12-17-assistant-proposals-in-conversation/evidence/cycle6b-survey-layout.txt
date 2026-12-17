@@ -1,0 +1,18 @@
+
+== pending dashboard layout | panel-delete
+  server start: ["d817@0","2ab6@6"] v2
+  dragged: cards=2 unsaved=1 saveNow=1 conflict=0 ys=[763,121]
+  after apply: cards=1 unsaved=1 saveNow=1 conflict=0 ys=[121]
+  server after apply: ["d817@0"] v3
+  after Save now: cards=1 unsaved=0 saveNow=0 conflict=0 ys=[121]
+  server after Save now: ["d817@0"] v3
+
+== pending dashboard layout | panel-create-then-undo
+  server start: ["1c56@0","7bfd@6"] v2
+  dragged: cards=2 unsaved=1 saveNow=1 conflict=0 ys=[763,121]
+  after apply: cards=3 unsaved=1 saveNow=1 conflict=0 ys=[121,761,121]
+  server after apply: ["1c56@0","7bfd@6","a420@8"] v3
+  after undo: cards=2 unsaved=1 saveNow=1 conflict=0 ys=[761,121]
+  server after undo: ["1c56@0","7bfd@6"] v4
+  after Save now: cards=2 unsaved=0 saveNow=0 conflict=0 ys=[761,121]
+  server after Save now: ["1c56@0","7bfd@6"] v5

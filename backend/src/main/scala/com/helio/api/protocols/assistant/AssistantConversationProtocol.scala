@@ -80,7 +80,8 @@ final case class AssistantConversationResponse(
     model: Option[String] = None,
     effectiveModel: String = "",
     stopReason: Option[String] = None,
-    stopMessage: Option[String] = None
+    stopMessage: Option[String] = None,
+    proposalOutcomes: Vector[ProposalOutcomeResponse] = Vector.empty
 )
 
 /** One selectable model in [[AssistantModelsResponse]] (HEL-1755 D8). */
@@ -113,7 +114,7 @@ object ConverseTimeoutResponse {
   val body: ConverseTimeoutResponse = ConverseTimeoutResponse(Code, Message)
 }
 
-trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonProtocol {
+trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonProtocol with AssistantProposalOutcomeProtocol {
   implicit val createAssistantConversationRequestFormat: RootJsonFormat[CreateAssistantConversationRequest] =
     jsonFormat2(CreateAssistantConversationRequest.apply)
 
@@ -152,7 +153,7 @@ trait AssistantConversationProtocol extends SprayJsonSupport with DefaultJsonPro
     jsonFormat6(AssistantConversationSummaryResponse.apply)
 
   implicit val assistantConversationResponseFormat: RootJsonFormat[AssistantConversationResponse] =
-    jsonFormat12(AssistantConversationResponse.apply)
+    jsonFormat13(AssistantConversationResponse.apply)
 
   implicit val assistantModelOptionFormat: RootJsonFormat[AssistantModelOption] = jsonFormat3(AssistantModelOption.apply)
   implicit val assistantModelRefFormat: RootJsonFormat[AssistantModelRef]       = jsonFormat2(AssistantModelRef.apply)

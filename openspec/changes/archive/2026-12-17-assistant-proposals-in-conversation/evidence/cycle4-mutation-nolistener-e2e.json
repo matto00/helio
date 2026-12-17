@@ -1,0 +1,497 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-proposal-card-refresh.spec.ts",
+      "file": "hel2043-proposal-card-refresh.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2043 deletes and a card that is not on screen",
+          "file": "hel2043-proposal-card-refresh.spec.ts",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a dashboard deleted from the card is gone from the list the app already loaded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9872,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:53:87",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                          "column": 87,
+                          "line": 53
+                        },
+                        "snippet": "  51 |       await clientNavigate(page, startAt);\n  52 |       // Not getByText: the toast and its live region still say \"Deleted ... <name>\"; and not the command palette (its recent-visit option for a deleted board is a separate, older gap).\n> 53 |       await expect(page.locator(\"a, button:not([role=option])\", { hasText: doomed })).toHaveCount(\n     |                                                                                       ^\n  54 |         0,\n  55 |       );\n  56 |     });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                            "column": 87,
+                            "line": 53
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed board refresh-delete-dashboard' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  51 |       await clientNavigate(page, startAt);\n  52 |       // Not getByText: the toast and its live region still say \"Deleted ... <name>\"; and not the command palette (its recent-visit option for a deleted board is a separate, older gap).\n> 53 |       await expect(page.locator(\"a, button:not([role=option])\", { hasText: doomed })).toHaveCount(\n     |                                                                                       ^\n  54 |         0,\n  55 |       );\n  56 |     });\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:53:87"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 5ed03634-45a9-430e-be30-8d52e70897f8 pipeline 14938def-1feb-414d-b773-7954c84e3911 outputs 1dbfab2a-674d-4d99-90a2-6c34cf4b2a20 71d7ddc3-1dac-44f7-bbb7-913845a53a29 dashboard dff715cb-6ecd-4288-8c3a-9e8ac9c7c5f5\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:06.916Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-6cd9b-list-the-app-already-loaded-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-6cd9b-list-the-app-already-loaded-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                        "column": 87,
+                        "line": 53
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6429e775366434c819d0-3ecf5a59a8a7bc1d34cb",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a pipeline deleted from the card is gone from the list the app already loaded",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9872,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:53:87",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                          "column": 87,
+                          "line": 53
+                        },
+                        "snippet": "  51 |       await clientNavigate(page, startAt);\n  52 |       // Not getByText: the toast and its live region still say \"Deleted ... <name>\"; and not the command palette (its recent-visit option for a deleted board is a separate, older gap).\n> 53 |       await expect(page.locator(\"a, button:not([role=option])\", { hasText: doomed })).toHaveCount(\n     |                                                                                       ^\n  54 |         0,\n  55 |       );\n  56 |     });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                            "column": 87,
+                            "line": 53
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('a, button:not([role=option])').filter({ hasText: 'Doomed pipeline refresh-delete-pipeline' })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  51 |       await clientNavigate(page, startAt);\n  52 |       // Not getByText: the toast and its live region still say \"Deleted ... <name>\"; and not the command palette (its recent-visit option for a deleted board is a separate, older gap).\n> 53 |       await expect(page.locator(\"a, button:not([role=option])\", { hasText: doomed })).toHaveCount(\n     |                                                                                       ^\n  54 |         0,\n  55 |       );\n  56 |     });\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:53:87"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 1f3de959-c3b8-4611-a190-e61a27b6b101 pipeline 2f95d2a7-3cd4-43ff-b3f6-a2a6210b6efc outputs e21c71c0-4647-48ed-b072-c2f160c1f337 c51d1781-f603-42a7-ac9c-f5d38412e08f dashboard ecc3e1b7-0050-41f1-a805-305516f92cee\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:17.236Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-5b08c-list-the-app-already-loaded-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-5b08c-list-the-app-already-loaded-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                        "column": 87,
+                        "line": 53
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6429e775366434c819d0-6e31698aa44debead59e",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a data source deleted from the card is gone from the list the app already loaded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5225,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source c8b12b2e-54eb-4195-93fd-d748da5648c9 pipeline d088103b-04c9-4037-935d-a60295742391 outputs ef79cfba-6c11-4b1a-8502-acb9309607c9 ded9313f-b861-475b-b65e-66729542df54 dashboard 1ae77676-a55a-4026-abd2-665de366a160\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:27.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-c378d15b83baaf7e2794",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a panel create and delete from the card show on the loaded dashboard after the link",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9476,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Brand new refresh-panels').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Brand new refresh-panels').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Brand new refresh-panels').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Brand new refresh-panels').first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:76:79",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                          "column": 79,
+                          "line": 76
+                        },
+                        "snippet": "  74 |     await expect(card.getByText(\"Applied\")).toBeVisible();\n  75 |     await card.getByRole(\"link\").first().click();\n> 76 |     await expect(page.getByText(world.extras.createdTitle as string).first()).toBeVisible();\n     |                                                                               ^\n  77 |     await expect(page.getByText(\"Total\", { exact: true })).toHaveCount(0);\n  78 |   });\n  79 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                            "column": 79,
+                            "line": 76
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Brand new refresh-panels').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Brand new refresh-panels').first()\u001b[22m\n\n\n  74 |     await expect(card.getByText(\"Applied\")).toBeVisible();\n  75 |     await card.getByRole(\"link\").first().click();\n> 76 |     await expect(page.getByText(world.extras.createdTitle as string).first()).toBeVisible();\n     |                                                                               ^\n  77 |     await expect(page.getByText(\"Total\", { exact: true })).toHaveCount(0);\n  78 |   });\n  79 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:76:79"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source a0bf5058-1043-4fa6-9b42-52de909c0cf3 pipeline 09bc47ff-4e27-41b1-8a47-290b0d1a2cd1 outputs 3292b85f-6ad5-44de-beb1-d35effb36558 f920212e-79e6-40c2-ac5e-fa240f4185f3 dashboard 35d93cbe-8ee3-427c-b11d-38b1ff7754a6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:32.823Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-e53ad-ed-dashboard-after-the-link-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-e53ad-ed-dashboard-after-the-link-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                        "column": 79,
+                        "line": 76
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6429e775366434c819d0-c395cee2f289082712db",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 59,
+              "column": 7
+            },
+            {
+              "title": "the reader leaves before a slow apply answers and opens the dashboard without the link",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 15839,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-leave').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-leave').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-leave').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-leave').first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:96:67",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                          "column": 67,
+                          "line": 96
+                        },
+                        "snippet": "  94 |     await clientNavigate(page, `/dashboards/${world.dashboardId}`);\n  95 |     await page.waitForTimeout(9000);\n> 96 |     await expect(page.getByText(\"Renamed refresh-leave\").first()).toBeVisible({ timeout: 2000 });\n     |                                                                   ^\n  97 |     await expect(page.getByText(\"Orders\", { exact: true })).toHaveCount(0);\n  98 |   });\n  99 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                            "column": 67,
+                            "line": 96
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-leave').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  2000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 2000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-leave').first()\u001b[22m\n\n\n  94 |     await clientNavigate(page, `/dashboards/${world.dashboardId}`);\n  95 |     await page.waitForTimeout(9000);\n> 96 |     await expect(page.getByText(\"Renamed refresh-leave\").first()).toBeVisible({ timeout: 2000 });\n     |                                                                   ^\n  97 |     await expect(page.getByText(\"Orders\", { exact: true })).toHaveCount(0);\n  98 |   });\n  99 |\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:96:67"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source c0888d35-1d94-4400-9551-c284a818e95f pipeline 297e04a9-ba1a-43fe-aa41-b984f95d5e89 outputs a968aa6a-ec69-405a-82f1-2c8b679a1510 549272f5-9624-4777-ab8f-3dceb4da8c15 dashboard 4c809036-9d8b-4223-810a-9347f476f1d4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:42.698Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-09adc--dashboard-without-the-link-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-09adc--dashboard-without-the-link-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                        "column": 67,
+                        "line": 96
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6429e775366434c819d0-7a6cb44978c520fe9930",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 80,
+              "column": 7
+            },
+            {
+              "title": "the reader leaves while Applying and follows the link after it settled",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 19174,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-return').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-return').first()\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-return').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-return').first()\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:120:68",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                          "column": 68,
+                          "line": 120
+                        },
+                        "snippet": "  118 |     await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible({ timeout: 15_000 });\n  119 |     await page.locator(CARD).getByRole(\"link\").first().click();\n> 120 |     await expect(page.getByText(\"Renamed refresh-return\").first()).toBeVisible();\n      |                                                                    ^\n  121 |     await expect(page.getByText(\"Orders\", { exact: true })).toHaveCount(0);\n  122 |   });\n  123 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                            "column": 68,
+                            "line": 120
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Renamed refresh-return').first()\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Renamed refresh-return').first()\u001b[22m\n\n\n  118 |     await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible({ timeout: 15_000 });\n  119 |     await page.locator(CARD).getByRole(\"link\").first().click();\n> 120 |     await expect(page.getByText(\"Renamed refresh-return\").first()).toBeVisible();\n      |                                                                    ^\n  121 |     await expect(page.getByText(\"Orders\", { exact: true })).toHaveCount(0);\n  122 |   });\n  123 | });\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts:120:68"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 19cba80a-eec5-49d5-9690-8ea5315bf8ac pipeline d3cf3c52-faae-43c1-8a79-0c5e825a149c outputs 92c456cb-cbe6-40d3-ac55-b3c9e2217c0f 3f4e53fd-edcd-4609-975f-87e44a749e9b dashboard f32f63cc-a6c1-4627-8f17-942a82b5bc44\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:01:58.986Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-99315-s-the-link-after-it-settled-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-proposal-card-refr-99315-s-the-link-after-it-settled-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-proposal-card-refresh.spec.ts",
+                        "column": 68,
+                        "line": 120
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6429e775366434c819d0-d5d1b6cddd8958dcf216",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 100,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T21:01:06.425Z",
+    "duration": 71977.919,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

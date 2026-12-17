@@ -88,7 +88,7 @@ describe("BottomNav (HEL-1583: Home, Dashboards, Data, Pipelines, Me)", () => {
     const { unmount } = renderAt("/chat");
     expect(currentTabs()).toEqual([]);
     unmount();
-    renderAt("/proposals/review");
+    renderAt("/patch-sets/review");
     expect(currentTabs()).toEqual([]);
   });
 

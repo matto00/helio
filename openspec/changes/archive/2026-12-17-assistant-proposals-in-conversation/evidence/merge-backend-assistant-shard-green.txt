@@ -1,0 +1,3 @@
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Total number of tests run: 1814
+[info] Tests: succeeded 1814, failed 0, canceled 0, ignored 0, pending 0

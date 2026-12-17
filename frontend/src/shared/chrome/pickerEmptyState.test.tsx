@@ -49,7 +49,13 @@ function makeStore() {
         references: {},
         referencesStatus: "idle" as const,
       },
-      pipelines: { items: [], status: "succeeded", error: null, createModalOpen: false },
+      pipelines: {
+        items: [],
+        status: "succeeded",
+        error: null,
+        createModalOpen: false,
+        definitionChangedOutside: { pipelineId: null, seq: 0 },
+      },
       assistantConversations: {
         items: [],
         status: "succeeded",

@@ -57,6 +57,10 @@ export interface TableRendererProps {
    *  leading, contiguous run of `columnOrder`'s keys; absent/empty → no
    *  columns pinned. */
   pinnedColumns?: string[];
+  /** HEL-2043: counts the times an apply's or an Undo's re-read of the Output delivered the saved config above (the panel's
+   *  `useOutputMeta`). A change brings the saved sort, filters and pins to the table to adopt, even when a value equals the one it
+   *  was mounted with; it is never a write. */
+  refreshSeq?: number;
   /** TEST-ONLY (evaluation-1.md change request 1 / design D4/task 4.0): an
    *  EXPLICIT locale/timeZone override for `resolveColumnFormatter`, never
    *  passed by production code (see `OutputPanelContent.tsx`, which does not set
