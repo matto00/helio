@@ -22,6 +22,7 @@ import { PageStatus } from "../../../shared/ui/PageStatus";
 import { FolderCreateControl } from "../../folders/ui/FolderCreateControl";
 import { FolderedTableBodies } from "../../folders/ui/FolderedTableBodies";
 import { useResourceFolders } from "../../folders/ui/useResourceFolders";
+import { connectionTestErrorText } from "../../sources/services/connectionTestErrorText";
 import { testConnection } from "../../sources/services/dataSourceService";
 import { clearDeleteConflict, deleteConnector, fetchConnectors } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
@@ -29,6 +30,9 @@ import { ConnectorRow, authTypeLabel } from "./ConnectorRow";
 import { CreateConnectorModal } from "./CreateConnectorModal";
 import { EditConnectorModal } from "./EditConnectorModal";
 import "./ConnectorsPage.css";
+
+// HEL-1025: a failure toast carries a full readable sentence (status, hint, the connector's name), so it stays longer than the 4 s default.
+const TEST_FAILURE_TOAST_MS = 10000;
 
 // HEL-1022 (skeptic REFUTE finding 3): below this width the sticky Actions
 // column plus a visible "Test connection" button ate 52% of the table's
@@ -105,13 +109,19 @@ export function ConnectorsPage() {
       if (result.ok) {
         pushToast({ variant: "success", message: `Connection to "${connector.name}" succeeded.` });
       } else {
+        // HEL-1025: the same text the inline affordance shows, led by the connector's name so the toast stays attributable.
         pushToast({
           variant: "error",
-          message: result.error ?? `Connection to "${connector.name}" failed.`,
+          message: `Connection to "${connector.name}" failed: ${connectionTestErrorText(result)}`,
+          duration: TEST_FAILURE_TOAST_MS,
         });
       }
     } catch {
-      pushToast({ variant: "error", message: `Connection to "${connector.name}" failed.` });
+      pushToast({
+        variant: "error",
+        message: `Connection to "${connector.name}" failed: ${connectionTestErrorText(undefined)}`,
+        duration: TEST_FAILURE_TOAST_MS,
+      });
     }
   }
 
