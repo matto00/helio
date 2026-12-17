@@ -29,6 +29,9 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
 
   private val OverLimit = "The response body is larger than the 8388608-byte limit; raise the source's maxResponseBytes (at most 16777216) or narrow the response"
 
+  /** HEL-1025: a connection test no longer returns `HTTP <code>: <body>`; for a 500 with a non-JSON body it is this message, with no body text. */
+  private val Readable500 = "The server answered HTTP 500 (Internal Server Error). The server had an error: try again later."
+
   private val admitLocalhost: (String, InetAddress) => Boolean =
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
   private lazy val driver = new RestApiConnectorDriver(isBlocked = admitLocalhost)
@@ -49,30 +52,30 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
     "cap an oversized body on the fetch path (issueAndParse)" in {
       await(driver.fetchEphemeral(cfg("big"))) shouldBe Left(RemoteErrorBodyStub.ExpectedBig)
     }
-    "cap an oversized body on the connection-test path (issueTest)" in {
-      await(driver.testConnectionEphemeral(cfg("big"))) shouldBe Left(RemoteErrorBodyStub.ExpectedBig)
+    "give a readable message with none of an oversized body on the connection-test path (issueTest)" in {
+      await(driver.testConnectionEphemeral(cfg("big"))) shouldBe Left(Readable500)
     }
     "not split a surrogate pair at the cut on the fetch path" in {
       await(driver.fetchEphemeral(cfg("surrogate"))) shouldBe Left(RemoteErrorBodyStub.ExpectedSurrogate)
     }
-    "not split a surrogate pair at the cut on the connection-test path" in {
-      await(driver.testConnectionEphemeral(cfg("surrogate"))) shouldBe Left(RemoteErrorBodyStub.ExpectedSurrogate)
+    "give the readable message for a surrogate-pair body on the connection-test path" in {
+      await(driver.testConnectionEphemeral(cfg("surrogate"))) shouldBe Left(Readable500)
     }
-    "leave a short error unchanged on both paths" in {
+    "leave a short error unchanged on the fetch path, and give the readable message on the connection test" in {
       await(driver.fetchEphemeral(cfg("short"))) shouldBe Left(RemoteErrorBodyStub.ExpectedShort)
-      await(driver.testConnectionEphemeral(cfg("short"))) shouldBe Left(RemoteErrorBodyStub.ExpectedShort)
+      await(driver.testConnectionEphemeral(cfg("short"))) shouldBe Left(Readable500)
     }
 
     // HEL-1877 GUARDs (failable by mutation): the capped text is the one the full body would have produced. The
     // expected values for /multibyte and /malformed are computed from the full body; the literal /big and /surrogate
     // cases above still pin `cap` itself.
-    "equal the capped full body for a multibyte body cut inside a character, on both paths" in {
+    "equal the capped full body for a multibyte body cut inside a character on fetch; the connection test gives the readable message" in {
       await(driver.fetchEphemeral(cfg("multibyte"))) shouldBe Left(RemoteErrorBodyStub.ExpectedMultibyte)
-      await(driver.testConnectionEphemeral(cfg("multibyte"))) shouldBe Left(RemoteErrorBodyStub.ExpectedMultibyte)
+      await(driver.testConnectionEphemeral(cfg("multibyte"))) shouldBe Left(Readable500)
     }
-    "equal the capped full body for malformed UTF-8 in the head, on both paths" in {
+    "equal the capped full body for malformed UTF-8 in the head on fetch; the connection test gives the readable message" in {
       await(driver.fetchEphemeral(cfg("malformed"))) shouldBe Left(RemoteErrorBodyStub.ExpectedMalformed)
-      await(driver.testConnectionEphemeral(cfg("malformed"))) shouldBe Left(RemoteErrorBodyStub.ExpectedMalformed)
+      await(driver.testConnectionEphemeral(cfg("malformed"))) shouldBe Left(Readable500)
     }
   }
 
@@ -101,7 +104,7 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
       val id = UUID.randomUUID().toString
       val (result, emitted) = emittedAtCompletion(id)(driver.testConnectionEphemeral(cfg(s"endless?id=$id")))
       info(s"/endless emitted bytes at completion: $emitted")
-      result shouldBe Left(RemoteErrorBodyStub.ExpectedBig)
+      result shouldBe Left(Readable500)
       emitted should be <= ByteBound.toLong
     }
     "not read a 64 MiB error body past the old 8 MiB ceiling on the fetch path" in {
@@ -115,7 +118,7 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
       val id = UUID.randomUUID().toString
       val (result, emitted) = emittedAtCompletion(id)(driver.testConnectionEphemeral(cfg(s"huge?id=$id")))
       info(s"/huge test emitted bytes at completion: $emitted")
-      result shouldBe Left(RemoteErrorBodyStub.ExpectedBig)
+      result shouldBe Left(Readable500)
       emitted should be < 8388608L
     }
   }
@@ -141,9 +144,9 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
     }
   }
 
-  // HEL-1964: only a SIZE failure becomes the curated body-limit message; a truncated entity (an EntityStreamException that is not the size one) keeps "Request failed".
+  // HEL-1964: only a SIZE failure becomes the curated body-limit message; a truncated entity (an EntityStreamException that is not the size one) keeps "Request failed" on a fetch (HEL-1025: a connection test gives the readable transport message).
   "RestApiConnectorDriver a truncated 2xx body (HEL-1964)" should {
-    "keep Request failed, never the body-limit message, on fetch and on the connection test" in {
+    "keep Request failed, never the body-limit message, on fetch; the connection test gives the readable transport message" in {
       val server = new ServerSocket(0, 5, InetAddress.getLoopbackAddress)
       val t = new Thread(() => {
         var n = 0
@@ -161,7 +164,7 @@ class RestApiConnectorDriverErrorCapSpec extends AnyWordSpec with Matchers with 
       try {
         val truncated = EphemeralRestConfig(url = s"http://localhost:${server.getLocalPort}/truncated", method = "GET")
         await(driver.fetchEphemeral(truncated)) shouldBe Left("Request failed")
-        await(driver.testConnectionEphemeral(truncated)) shouldBe Left("Request failed")
+        await(driver.testConnectionEphemeral(truncated)) shouldBe Left("The request could not be completed.")
       } finally server.close()
     }
   }

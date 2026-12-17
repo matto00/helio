@@ -85,6 +85,23 @@ describe("TestConnectionAffordance", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  // HEL-1025: the inline path and the folded-menu toast take their text from one helper.
+  it("shows the shared generic line when a failed REST test carries no message", async () => {
+    mockTestConnection.mockResolvedValue({ ok: false, error: null });
+    render(<TestConnectionAffordance type="rest_api" buildConfig={() => ({ url: "https://x" })} />);
+    fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    expect(await screen.findByText("The connection test failed.")).toHaveClass("inline-error");
+  });
+
+  it("shows the shared could-not-run line when the request itself throws", async () => {
+    mockTestConnection.mockRejectedValue(new Error("network down"));
+    render(<TestConnectionAffordance type="rest_api" buildConfig={() => ({ url: "https://x" })} />);
+    fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    expect(await screen.findByText("The connection test could not run. Try again.")).toHaveClass(
+      "inline-error",
+    );
+  });
+
   it("respects the disabled prop", () => {
     render(<TestConnectionAffordance type="sql" buildConfig={() => sqlConfig} disabled />);
     expect(screen.getByRole("button", { name: "Test connection" })).toBeDisabled();

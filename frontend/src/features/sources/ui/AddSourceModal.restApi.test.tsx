@@ -132,6 +132,32 @@ describe("AddSourceModal — REST API connection test (HEL-480)", () => {
     });
   });
 
+  // HEL-1025: the Add Source form shows the server's readable message through the same helper as the other two paths.
+  it("shows the server's readable message inline after a failed test, and the shared line when the request throws", async () => {
+    testConnectionMock.mockResolvedValueOnce({
+      ok: false,
+      error: "The server answered HTTP 404 (Not Found). Check the base URL and path.",
+    });
+    renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+    await selectTestConnector();
+
+    fireEvent.change(screen.getByLabelText("Endpoint path"), {
+      target: { value: "/v1/accounts" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    expect(
+      await screen.findByText(
+        "The server answered HTTP 404 (Not Found). Check the base URL and path.",
+      ),
+    ).toBeInTheDocument();
+
+    testConnectionMock.mockRejectedValueOnce(new Error("network down"));
+    fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    expect(
+      await screen.findByText("The connection test could not run. Try again."),
+    ).toBeInTheDocument();
+  });
+
   it("test request carries the selected connectorId and endpoint, never a bare url", async () => {
     testConnectionMock.mockResolvedValue({ ok: true, error: null });
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);

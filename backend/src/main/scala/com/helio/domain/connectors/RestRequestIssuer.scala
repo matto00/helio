@@ -7,12 +7,14 @@ import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.settings.ConnectionPoolSettings
 import org.apache.pekko.stream.Materializer
+import org.apache.pekko.stream.scaladsl.Sink
 import org.slf4j.LoggerFactory
 import spray.json._
 
 import java.net.InetAddress
+import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.duration._
-import scala.concurrent.{ExecutionContext, Future}
+import scala.concurrent.{ExecutionContext, Future, Promise}
 import scala.util.Try
 import scala.util.control.NonFatal
 
@@ -191,24 +193,63 @@ private[connectors] final class RestRequestIssuer(
     }
   }
 
-  private[connectors] def issueTest(request: HttpRequest, limit: Long = defaultLimit): Future[Either[String, Unit]] =
+  /** HEL-1025: a REST connection test. A failure carries a readable message ([[ConnectionTestFailure]]), never a response
+   *  body; the detail (host, connector id, status or exception class, content type, redacted excerpt) goes to the log.
+   *  The whole test (connect, headers, the 2xx size count, the error-body prefix) races `deadline`, which is under the
+   *  server's request timeout so the caller gets a message instead of a 503; a response arriving later is discarded. */
+  private[connectors] def issueTest(
+      request: HttpRequest,
+      limit: Long = defaultLimit,
+      connectorId: Option[String] = None,
+      deadline: FiniteDuration = ConnectionTestFailure.TestDeadline
+  ): Future[Either[String, Unit]] =
     guardedPoolSettings(request) match {
       case Left(err) => Future.successful(Left(err))
       case Right(settings) =>
-        Http(system.classicSystem)
-          .singleRequest(request, settings = settings)
-          .flatMap { response =>
-            val code = response.status.intValue()
-            if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
-            else RestResponseReads.errorText(response, code).map(Left(_))
-          }
-          .recover {
-            case e if RestResponseReads.isBodyTooLarge(e) =>
-              log.warn(s"REST source body over its $limit-byte limit")
-              Left(SourceReadLimits.bodyTooLargeMessage(limit))
-            case e =>
-              log.error("REST source request failed", e)
-              Left("Request failed")
-          }
+        val expired = new AtomicBoolean(false)
+        val result  = Promise[Either[String, Unit]]()
+        val timer = system.classicSystem.scheduler.scheduleOnce(deadline) {
+          // The answer is settled before `expired` flips, so a response racing the timer can never win with the discard placeholder.
+          if (result.trySuccess(Left(ConnectionTestFailure.timeoutMessage(deadline)))) logFailure(request, connectorId, "deadline", "", "")
+          expired.set(true)
+        }
+        runTest(request, settings, limit, connectorId, expired).onComplete { r =>
+          timer.cancel()
+          result.tryComplete(r)
+        }
+        result.future
     }
+
+  private def runTest(request: HttpRequest, settings: ConnectionPoolSettings, limit: Long, connectorId: Option[String], expired: AtomicBoolean): Future[Either[String, Unit]] =
+    Http(system.classicSystem)
+      .singleRequest(request, settings = settings)
+      .flatMap { response =>
+        val code = response.status.intValue()
+        if (expired.get) {
+          // The caller was already answered, so the body is never read: cancel it (the connection is released) rather than
+          // drain it, which an endless or slow upstream body would turn into an unbounded hold on a pool connection.
+          response.entity.dataBytes.runWith(Sink.cancelled)
+          Future.successful(Left(""))
+        } else if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
+        else
+          RemoteErrorText.readBodyPrefix(response.entity.dataBytes, RemoteErrorText.MaxBodyBytes, 30.seconds).map { prefix =>
+            val body        = prefix.utf8String
+            val contentType = response.entity.contentType.mediaType.toString
+            val location    = response.headers.find(_.lowercaseName == "location").map(_.value)
+            logFailure(request, connectorId, code.toString, contentType, ConnectionTestFailure.excerpt(body, prefix.length >= RemoteErrorText.MaxBodyBytes, request))
+            Left(ConnectionTestFailure.forStatus(code, contentType, body, location, request))
+          }
+      }
+      .recover {
+        case e if RestResponseReads.isBodyTooLarge(e) =>
+          log.warn(s"REST source body over its $limit-byte limit")
+          Left(SourceReadLimits.bodyTooLargeMessage(limit))
+        case e =>
+          log.warn(s"REST connection test failed: host=${request.uri.authority.host.address} connector=${connectorId.getOrElse("-")} exception=${e.getClass.getName}", e)
+          Left(ConnectionTestFailure.forException(e))
+      }
+
+  /** The one warn line of a failed test (never request headers, the credential or the URL's user-info). */
+  private def logFailure(request: HttpRequest, connectorId: Option[String], status: String, contentType: String, excerpt: String): Unit =
+    log.warn(s"""REST connection test failed: host=${request.uri.authority.host.address} connector=${connectorId.getOrElse("-")} status=$status contentType="$contentType" excerpt="$excerpt"""")
 }
