@@ -4,6 +4,8 @@ import type { ColumnDef } from "../../../../shared/ui/index";
 import type { SortState } from "../../../../shared/ui/useSortedRows";
 import type { TableColumnFilters } from "../../../pipelines/ui/outputEditor/outputConfigTypes";
 import { normalizeColumnFiltersForWrite } from "./tableFilterPredicate";
+import { filterKey, pinsKey, sortKey, useAdoptRefreshedConfig } from "./useAdoptRefreshedConfig";
+import { useSavedConfigTracker } from "./useSavedConfigTracker";
 import { UNSORTED_SENTINEL, leadingPinnedCount } from "./tableRendererModel";
 import {
   PERSIST_DEBOUNCE_MS,
@@ -15,26 +17,40 @@ import type { TableRendererProps } from "./tableRendererProps";
 
 type UseTablePersistedStateParams = Pick<
   TableRendererProps,
-  "outputId" | "columnOrder" | "pinnedColumns" | "onSortChange" | "onFilterChange"
+  | "outputId"
+  | "columnOrder"
+  | "pinnedColumns"
+  | "columnSort"
+  | "columnFilters"
+  | "refreshSeq"
+  | "onSortChange"
+  | "onFilterChange"
 > & {
   canWrite: boolean;
   columns: ColumnDef[];
+  filters: TableColumnFilters;
   setFilters: Dispatch<SetStateAction<TableColumnFilters>>;
   sortState: SortState<string>;
   toggleSort: (key: string) => void;
+  setSort: (next: SortState<string>) => void;
 };
 
 export function useTablePersistedState({
   outputId,
   columnOrder,
   pinnedColumns,
+  columnSort,
+  columnFilters,
+  refreshSeq,
   onSortChange,
   onFilterChange,
   canWrite,
   columns,
+  filters,
   setFilters,
   sortState,
   toggleSort,
+  setSort,
 }: UseTablePersistedStateParams) {
   // HEL-448 design D6: the debounced PATCH MUST flush (not cancel) on
   // unmount — closing the panel detail modal unmounts this component, which
@@ -117,6 +133,34 @@ export function useTablePersistedState({
   // real network write on every table-panel mount in dev.
   const lastPersistedPinnedKeyRef = useRef(pinnedKeys.join("|"));
 
+  // HEL-2043 (evaluation-8 CR1/CR2, cycle 9): what this table knows the server holds, per field, and the adoption of a saved value
+  // an apply or an Undo brought (see `useAdoptRefreshedConfig`). Every own write below is registered with the tracker.
+  const tracker = useSavedConfigTracker({
+    sort: sortKey(columnSort),
+    filters: filterKey(columnFilters),
+    pins: pinsKey(pinnedColumns),
+  });
+  useAdoptRefreshedConfig({
+    refreshSeq,
+    tracker,
+    columnSort,
+    columnFilters,
+    pinnedColumns,
+    onSortChange,
+    onFilterChange,
+    columns,
+    sortState,
+    filters,
+    setSort,
+    setFilters,
+    setPinnedCount,
+    pinnedCountRef,
+    lastPersistedPinnedKeyRef,
+    sortPending: { timer: persistTimerRef, value: pendingSortRef },
+    filterPending: { timer: filterPersistTimerRef, value: pendingFiltersRef },
+    pinPending: { timer: pinPersistTimerRef, value: pendingPinnedRef },
+  });
+
   // HEL-465 design.md Risk / tasks.md 1.3: a reorder can change WHICH keys
   // occupy the leading K positions even though K itself is unchanged — the
   // persisted VALUE (a key list, not a count) must be re-written
@@ -135,8 +179,10 @@ export function useTablePersistedState({
     // effect body, which would otherwise re-send an identical write.
     if (nextKeyString === lastPersistedPinnedKeyRef.current) return;
     lastPersistedPinnedKeyRef.current = nextKeyString;
+    // HEL-2043: an order that arrived with an apply's or an Undo's re-read never gets here as a change: `useAdoptRefreshedConfig`
+    // (declared before this effect) already set the key above to what the server holds. Only the reader's own reorder writes.
     if (canWrite) {
-      persistPinnedColumns(outputId, nextKeys);
+      tracker.track("pins", pinsKey(nextKeys), persistPinnedColumns(outputId, nextKeys));
     }
     // Deliberately scoped to `columnOrder` alone (task 1.3: "on reorder"),
     // not `columns`/`pinnedCount` — `columns` also changes on unrelated data
@@ -199,7 +245,7 @@ export function useTablePersistedState({
       // write, so spreading it would re-send a stale `fieldMapping`/
       // `columnOrder` and turn every sort click into a lost update. The
       // backend's `mergeConfig` preserves untouched keys on its own.
-      persistColumnSort(outputId, next);
+      tracker.track("sort", sortKey(next), persistColumnSort(outputId, next));
     }, PERSIST_DEBOUNCE_MS);
   }
 
@@ -221,7 +267,7 @@ export function useTablePersistedState({
       filterPersistTimerRef.current = null;
       // Minimal patch — NEVER spread `output.config` (design D6, same
       // rationale as `handleSort`'s PATCH above).
-      persistColumnFilters(outputId, normalized);
+      tracker.track("filters", filterKey(normalized), persistColumnFilters(outputId, normalized));
     }, PERSIST_DEBOUNCE_MS);
   }
 
@@ -258,7 +304,7 @@ export function useTablePersistedState({
     if (pinPersistTimerRef.current) clearTimeout(pinPersistTimerRef.current);
     pinPersistTimerRef.current = setTimeout(() => {
       pinPersistTimerRef.current = null;
-      persistPinnedColumns(outputId, next);
+      tracker.track("pins", pinsKey(next), persistPinnedColumns(outputId, next));
     }, PERSIST_DEBOUNCE_MS);
   }
 

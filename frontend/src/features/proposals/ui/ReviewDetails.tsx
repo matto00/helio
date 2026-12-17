@@ -1,5 +1,7 @@
 import { useId, useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 
+import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { redactSecrets } from "../../../shared/resourceNames";
 import "./ReviewDetails.css";
 
@@ -26,6 +28,8 @@ export function ReviewDetails({ value, blocks, label }: ReviewDetailsProps) {
   const [open, setOpen] = useState(false);
   const regionId = useId();
   const text = open ? "Hide details" : "Show details";
+  // The disclosure chevron the app's other toggles use (ToolCallIndicator): right when closed, down when open.
+  const Chevron = open ? ChevronDown : ChevronRight;
   const name = label === undefined ? undefined : open ? label.replace("Show", "Hide") : label;
   return (
     <div className="review-details">
@@ -37,6 +41,7 @@ export function ReviewDetails({ value, blocks, label }: ReviewDetailsProps) {
         aria-label={name}
         onClick={() => setOpen((v) => !v)}
       >
+        <Chevron className="review-details__chevron" aria-hidden="true" size={ICON_SIZE.sm} />
         {text}
       </button>
       {open && (

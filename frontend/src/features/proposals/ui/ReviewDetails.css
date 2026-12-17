@@ -19,6 +19,14 @@
   transition: color var(--app-transition);
 }
 
+.review-details__toggle {
+  gap: var(--space-1);
+}
+
+.review-details__chevron {
+  flex-shrink: 0;
+}
+
 .review-details__toggle:focus-visible {
   outline: var(--app-focus-ring);
   outline-offset: 2px;

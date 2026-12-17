@@ -199,7 +199,7 @@ export function checkPanelTypes(errors, allDiscoveredFiles) {
       ),
     },
     {
-      label: "frontend/.../ProposalReview.tsx DATA_PANEL_TYPES",
+      label: "frontend/.../ProposalReviewBody.tsx DATA_PANEL_TYPES",
       canonical: canonicalDataPanelKinds,
       actual: extractQuoted(
         extractBetween(

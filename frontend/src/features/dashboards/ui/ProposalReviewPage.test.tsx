@@ -7,7 +7,6 @@ import { nameIndexReducers } from "../../../test/nameIndexReducers";
 import { dashboardsReducer } from "../state/dashboardsSlice";
 import { fetchOutputs } from "../services/outputsService";
 import { applyDashboardProposal } from "../services/proposalService";
-import { postAuthoringOutcome } from "../services/authoringService";
 import { ProposalReviewPage } from "./ProposalReviewPage";
 import type { DashboardProposal, AppliedProposal } from "../types/proposal";
 
@@ -21,13 +20,9 @@ jest.mock("../services/outputsService", () => ({
 jest.mock("../services/proposalService", () => ({
   applyDashboardProposal: jest.fn(),
 }));
-jest.mock("../services/authoringService", () => ({
-  postAuthoringOutcome: jest.fn(),
-}));
 
 const mockedFetchOutputs = jest.mocked(fetchOutputs);
 const mockedApplyDashboardProposal = jest.mocked(applyDashboardProposal);
-const mockedPostAuthoringOutcome = jest.mocked(postAuthoringOutcome);
 
 beforeAll(() => {
   // jsdom does not implement <dialog> showModal/close natively (ProposalReview.tsx renders a
@@ -71,7 +66,7 @@ function HomeProbe() {
   return <div data-testid="home-route">{location.pathname}</div>;
 }
 
-function renderPage(routeState?: { proposal: DashboardProposal; authoringRequestId?: string }) {
+function renderPage(routeState?: { proposal: DashboardProposal }) {
   return render(
     <Provider store={makeStore()}>
       <MemoryRouter initialEntries={[{ pathname: "/proposals/review", state: routeState ?? null }]}>
@@ -90,7 +85,6 @@ beforeEach(() => {
   // call history, and every mock this file cares about is explicitly re-armed below anyway.
   jest.clearAllMocks();
   mockedFetchOutputs.mockResolvedValue([]);
-  mockedPostAuthoringOutcome.mockResolvedValue(undefined);
 });
 
 describe("ProposalReviewPage — route guard (F-002)", () => {
@@ -115,11 +109,12 @@ describe("ProposalReviewPage — route guard (F-002)", () => {
   });
 });
 
-describe("ProposalReviewPage — authoring outcome correlation (HEL-401 design.md D4)", () => {
-  it("Accept calls postAuthoringOutcome('accepted') AFTER apply succeeds, when authoringRequestId is present", async () => {
+// HEL-2043 D10: the authoring-outcome correlation (`authoringRequestId`, HEL-401) had no caller left and is gone; the page
+// is the DEV fixture and a router-state proposal path only.
+describe("ProposalReviewPage — accept and reject", () => {
+  it("Accept applies the proposal and goes to the dashboards list", async () => {
     mockedApplyDashboardProposal.mockResolvedValueOnce(appliedProposal);
-
-    renderPage({ proposal, authoringRequestId: "req-1" });
+    renderPage({ proposal });
 
     await screen.findByDisplayValue("Sales overview");
     fireEvent.click(screen.getByRole("button", { name: "Accept & create" }));
@@ -127,13 +122,11 @@ describe("ProposalReviewPage — authoring outcome correlation (HEL-401 design.m
     await waitFor(() => {
       expect(screen.getByTestId("home-route")).toBeInTheDocument();
     });
-
     expect(mockedApplyDashboardProposal).toHaveBeenCalledTimes(1);
-    expect(mockedPostAuthoringOutcome).toHaveBeenCalledWith("req-1", "accepted");
   });
 
-  it("Reject calls postAuthoringOutcome('rejected') when authoringRequestId is present", async () => {
-    renderPage({ proposal, authoringRequestId: "req-2" });
+  it("Reject goes to the dashboards list and applies nothing", async () => {
+    renderPage({ proposal });
 
     await screen.findByDisplayValue("Sales overview");
     fireEvent.click(screen.getByRole("button", { name: "Reject" }));
@@ -141,43 +134,12 @@ describe("ProposalReviewPage — authoring outcome correlation (HEL-401 design.m
     await waitFor(() => {
       expect(screen.getByTestId("home-route")).toBeInTheDocument();
     });
-
-    expect(mockedPostAuthoringOutcome).toHaveBeenCalledWith("req-2", "rejected");
     expect(mockedApplyDashboardProposal).not.toHaveBeenCalled();
   });
 
-  it("Accept never calls postAuthoringOutcome when authoringRequestId is absent (pre-existing MCP/demo path)", async () => {
-    mockedApplyDashboardProposal.mockResolvedValueOnce(appliedProposal);
-
-    renderPage({ proposal });
-
-    await screen.findByDisplayValue("Sales overview");
-    fireEvent.click(screen.getByRole("button", { name: "Accept & create" }));
-
-    await waitFor(() => {
-      expect(screen.getByTestId("home-route")).toBeInTheDocument();
-    });
-
-    expect(mockedPostAuthoringOutcome).not.toHaveBeenCalled();
-  });
-
-  it("Reject never calls postAuthoringOutcome when authoringRequestId is absent", async () => {
-    renderPage({ proposal });
-
-    await screen.findByDisplayValue("Sales overview");
-    fireEvent.click(screen.getByRole("button", { name: "Reject" }));
-
-    await waitFor(() => {
-      expect(screen.getByTestId("home-route")).toBeInTheDocument();
-    });
-
-    expect(mockedPostAuthoringOutcome).not.toHaveBeenCalled();
-  });
-
-  it("a failed apply does not call postAuthoringOutcome and does not navigate away", async () => {
+  it("a failed apply shows the error and does not navigate away", async () => {
     mockedApplyDashboardProposal.mockRejectedValueOnce(new Error("boom"));
-
-    renderPage({ proposal, authoringRequestId: "req-3" });
+    renderPage({ proposal });
 
     await screen.findByDisplayValue("Sales overview");
     fireEvent.click(screen.getByRole("button", { name: "Accept & create" }));
@@ -185,8 +147,6 @@ describe("ProposalReviewPage — authoring outcome correlation (HEL-401 design.m
     await waitFor(() => {
       expect(screen.getByText("Failed to apply the proposal.")).toBeInTheDocument();
     });
-
     expect(screen.queryByTestId("home-route")).not.toBeInTheDocument();
-    expect(mockedPostAuthoringOutcome).not.toHaveBeenCalled();
   });
 });

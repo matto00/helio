@@ -1,0 +1,158 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-output-board.spec.ts",
+      "file": "hel2043-output-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "output-update | applied from /chat while the board is not open, then a fresh load of the board shows the new config",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 40615,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\nExpected string: \u001b[32m\"New note\"\u001b[39m\nReceived string: \u001b[31m\"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\u001b[22m\n\u001b[2m    31 × locator resolved to <div data-short-card=\"\" class=\"react-grid-item cssTransforms react-resizable-hide react-resizable\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\nExpected string: \u001b[32m\"New note\"\u001b[39m\nReceived string: \u001b[31m\"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\u001b[22m\n\u001b[2m    31 × locator resolved to <div data-short-card=\"\" class=\"react-grid-item cssTransforms react-resizable-hide react-resizable\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[22m\n\n    at showsNote (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/hel2043-output-board.ts:104:34)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:251:18",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/hel2043-output-board.ts",
+                      "column": 34,
+                      "line": 104
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39msupport/hel2043-output-board.ts:104\n\n  102 | export async function showsNote(page: Page, note: \"Old note\" | \"New note\", timeout = 15_000) {\n  103 |   const other = note === \"Old note\" ? \"New note\" : \"Old note\";\n> 104 |   await expect(salesPanel(page)).toContainText(note, { timeout });\n      |                                  ^\n  105 |   await expect(salesPanel(page)).not.toContainText(other);\n  106 | }\n  107 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/hel2043-output-board.ts",
+                        "column": 34,
+                        "line": 104
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\nExpected string: \u001b[32m\"New note\"\u001b[39m\nReceived string: \u001b[31m\"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()\u001b[22m\n\u001b[2m    31 × locator resolved to <div data-short-card=\"\" class=\"react-grid-item cssTransforms react-resizable-hide react-resizable\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/16/2026\"\u001b[22m\n\n\n   at support/hel2043-output-board.ts:104\n\n  102 | export async function showsNote(page: Page, note: \"Old note\" | \"New note\", timeout = 15_000) {\n  103 |   const other = note === \"Old note\" ? \"New note\" : \"Old note\";\n> 104 |   await expect(salesPanel(page)).toContainText(note, { timeout });\n      |                                  ^\n  105 |   await expect(salesPanel(page)).not.toContainText(other);\n  106 | }\n  107 |\n    at showsNote (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/hel2043-output-board.ts:104:34)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-output-board.spec.ts:251:18"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c4db006c-b987-4077-bab0-886f0c10b352 pipeline 51d66518-96d9-4801-b28a-e46713161998 outputs 7c902a32-f184-4b0c-8699-fad7c3b13ad1 9acdde1b-004a-43d4-a03a-d3f0387e48ca dashboard 35f83977-154b-4942-ba8c-261750f6cc1f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:14:44.292Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-outpu-c7731--board-shows-the-new-config-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-output-board-outpu-c7731--board-shows-the-new-config-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/hel2043-output-board.ts",
+                    "column": 34,
+                    "line": 104
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be519f52323a3a5a29c3-287c80f60d8b0211a4e2",
+          "file": "hel2043-output-board.spec.ts",
+          "line": 236,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T10:14:43.730Z",
+    "duration": 41459.534,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

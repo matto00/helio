@@ -145,35 +145,24 @@ test.describe("HEL-666 single assistant entry point live verification", () => {
     ]);
     expect(converseResponse.status()).toBe(200);
 
-    // ProposalHandoff.tsx (HEL-665) renders once extractProposal finds a successful
-    // propose_dashboard call -- the exact same navigate(..., {state: {proposal}}) mechanism
-    // AuthoringChatDrawer used, now reached via a different producer (proposal.md's own framing).
-    const reviewButton = page.getByRole("button", { name: "Review proposal" });
-    await expect(reviewButton).toBeVisible({ timeout: 20_000 });
-    await reviewButton.click();
+    // HEL-2043: a successful propose_dashboard call is reviewed in the conversation itself, as the
+    // dashboard proposal card (the hand-off to /proposals/review is retired for this kind).
+    const card = page.getByRole("group", { name: /dashboard proposal/i });
+    await expect(card).toBeVisible({ timeout: 20_000 });
+    await expect(card.getByLabel("Dashboard name")).toHaveValue("HEL-666 Sales Overview");
+    await expect(card.getByText("1 panel")).toBeVisible();
 
-    await page.waitForURL("/proposals/review");
-    await expect(page.getByRole("heading", { name: "Review dashboard proposal" })).toBeVisible();
-    await expect(page.getByLabel("Dashboard name")).toHaveValue("HEL-666 Sales Overview");
-    await expect(page.getByText("1 panel")).toBeVisible();
-
-    // Accept actually applies -- the same apply-proposal endpoint today's dashboard proposals
-    // already use (ProposalReviewPage.tsx, untouched by this ticket).
+    // Apply sends the reviewed copy to the conversation's apply route, which records the outcome.
     const [applyResponse] = await Promise.all([
       page.waitForResponse(
-        (r) =>
-          r.url().includes("/api/dashboards/apply-proposal") && r.request().method() === "POST",
+        (r) => /\/proposals\/[^/]+\/apply$/.test(r.url()) && r.request().method() === "POST",
       ),
-      page.getByRole("button", { name: "Accept & create" }).click(),
+      card.getByRole("button", { name: "Apply" }).click(),
     ]);
-    expect(applyResponse.status()).toBe(201);
+    expect(applyResponse.status()).toBe(200);
 
-    // Navigates back to "/dashboards" and the newly-created dashboard is selected and visible in the
-    // sidebar list (scoped to the dashboard-list button -- the same name also legitimately
-    // appears in the breadcrumb and mobile title once selected).
-    await page.waitForURL("/dashboards");
-    await expect(page.getByRole("button", { name: "HEL-666 Sales Overview" })).toBeVisible({
-      timeout: 10_000,
-    });
+    // The card now reads Applied and links to the created dashboard.
+    await expect(card.getByText("Applied")).toBeVisible({ timeout: 10_000 });
+    await expect(card.getByRole("link", { name: "HEL-666 Sales Overview" })).toBeVisible();
   });
 });

@@ -24,6 +24,7 @@ export function usePipelineDraftUndo({
   mountedRef,
   setNotice,
   adoptDefinition,
+  resyncRef,
 }: {
   id: string | undefined;
   dispatch: ReturnType<typeof useAppDispatch>;
@@ -32,6 +33,8 @@ export function usePipelineDraftUndo({
   mountedRef: MutableRefObject<boolean>;
   setNotice: (notice: DraftNotice | null) => void;
   adoptDefinition: (pipelineId: string, definition: AdoptedDefinition) => Step[];
+  /** Re-reads the saved pipeline after a stale draft was discarded for an undo that then failed (HEL-2043 cycle 7). */
+  resyncRef: MutableRefObject<() => Promise<void>>;
 }) {
   /** The live "Saved." toast and the application its Undo targets: dismissed once that Undo succeeds or a newer save replaces it. */
   const savedToastRef = useRef<{ toastId: string; applicationId: string } | null>(null);
@@ -42,7 +45,7 @@ export function usePipelineDraftUndo({
   const undoneRef = useRef(new Set<string>());
 
   const undo = useCallback(
-    async (applicationId: string) => {
+    async (applicationId: string, afterStaleDiscard = false) => {
       if (!id) return;
       // One undo per application: a second click (or a stale toast's) can only be refused by the server.
       if (undoneRef.current.has(applicationId)) return;
@@ -65,10 +68,24 @@ export function usePipelineDraftUndo({
         // Owner ruling `refuse-dependent-restore-rest`: the server's 409 names the panels and alert rules that block the
         // undo and nothing changed; its message is shown as written.
         const message = extractErrorMessage(err, "The undo could not be completed.");
-        if (mountedRef.current) setNotice({ kind: "undoBlocked", message });
+        if (mountedRef.current) {
+          setNotice({ kind: "undoBlocked", message });
+          // The draft is gone but the page still shows the steps it was made from: read the saved pipeline.
+          if (afterStaleDiscard) void resyncRef.current();
+        }
       }
     },
-    [id, adoptDefinition, dismissSavedToast, dispatch, draft, mountedRef, pushToast, setNotice],
+    [
+      id,
+      adoptDefinition,
+      dismissSavedToast,
+      dispatch,
+      draft,
+      mountedRef,
+      pushToast,
+      setNotice,
+      resyncRef,
+    ],
   );
 
   /** Undo replaces the saved pipeline, which would silently drop a newer draft: with one open, ask first. */
@@ -84,8 +101,9 @@ export function usePipelineDraftUndo({
   const confirmUndoWithDraft = useCallback(
     (applicationId: string) => {
       setNotice(null);
+      const wasStale = draft.staleRestoredRef.current;
       draft.discard();
-      void undo(applicationId);
+      void undo(applicationId, wasStale);
     },
     [draft, setNotice, undo],
   );

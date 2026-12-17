@@ -31,6 +31,20 @@ export function keepLocalLayout(response: Dashboard, local: Dashboard): Dashboar
   });
 }
 
+// HEL-2043 (evaluation-5): the assistant opens over a live page, so a dashboard that arrives from outside the layout save (an
+// apply or an Undo of a patch set) can land while the open page holds a layout change that is not saved yet. It gives its
+// name and appearance but never replaces that layout, nor the layout version it was derived from (keepLocalLayout): the
+// later save is accepted, or meets the version conflict the server answers with and the existing 409 path, never lost.
+export function withPendingLayoutKept(
+  found: Dashboard,
+  state: { items: Dashboard[]; hasPendingLayout: boolean; selectedDashboardId: string | null },
+): Dashboard {
+  const local = state.items.find((d) => d.id === found.id);
+  return local && state.hasPendingLayout && state.selectedDashboardId === found.id
+    ? keepLocalLayout(found, local)
+    : found;
+}
+
 // HEL-1646: only the list route emits `hasPipelineFedPanels`, so every single-dashboard response that replaces an
 // existing item (rename, appearance, layout, repair, upsert) must carry the previously-known value forward instead
 // of silently dropping it. Applied at every replace site; only `fetchDashboards.fulfilled` overwrites from the wire.

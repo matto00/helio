@@ -7,6 +7,7 @@
 import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { registerSessionReset } from "../../../shared/session/sessionReset";
 import { fetchPublicFilterCapabilities } from "../../dashboards/services/publicDashboardService";
+import { subscribeOutputRefresh } from "./outputFreshness";
 import { getFilterCapabilities } from "../../pipelines/services/outputService";
 import type { OutputFilterCapabilitiesResponse } from "../../pipelines/types/output";
 
@@ -59,7 +60,10 @@ export function ensureCapabilitiesLoaded(
   load: () => Promise<OutputFilterCapabilitiesResponse> = () => getFilterCapabilities(outputId),
 ): void {
   if (getCapabilitiesEntry(outputId) !== undefined) return;
-  entries.set(outputId, { status: "loading" });
+  // HEL-2043: each load owns the entry object it set; only that object may be replaced by its answer, so a load that started before a
+  // refresh (or before an invalidation) can never land on the newer load's entry, whether it succeeds or fails.
+  const mine: CapabilitiesEntry = { status: "loading" };
+  entries.set(outputId, mine);
   notify();
   const epoch = getSessionEpoch();
   void (async () => {
@@ -70,8 +74,8 @@ export function ensureCapabilitiesLoaded(
       const columns = new Map<string, ReadonlySet<string>>(
         response.columns.map((c) => [c.column, new Set<string>(c.operators)]),
       );
-      // A concurrent invalidation supersedes an in-flight load.
-      if (entries.get(outputId)?.status !== "loading") return;
+      // A concurrent invalidation or a newer load supersedes an in-flight load.
+      if (entries.get(outputId) !== mine) return;
       entries.set(outputId, {
         status: "ready",
         columns,
@@ -79,7 +83,7 @@ export function ensureCapabilitiesLoaded(
       });
     } catch {
       if (epoch !== getSessionEpoch()) return;
-      if (entries.get(outputId)?.status !== "loading") return;
+      if (entries.get(outputId) !== mine) return;
       entries.set(outputId, { status: "unavailable", expiresAt: Date.now() + CAPABILITIES_TTL_MS });
     }
     notify();
@@ -108,6 +112,13 @@ export function resetCapabilitiesStoreForTests(): void {
   entries.clear();
   notify();
 }
+
+// HEL-2043: what an Output can be filtered by follows its schema and field mapping, which an apply or an Undo may have changed.
+// Dropped entries are asked for again by the hosts still showing them (their effect runs when the entry is gone).
+subscribeOutputRefresh(() => {
+  entries.clear();
+  notify();
+});
 
 registerSessionReset("filterCapabilitiesStore", {
   covers: ["features/panels/state/filterCapabilitiesStore.ts#entries"],

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import { PanelBodySkeleton } from "./PanelBodySkeleton";
+import { refreshSeqOf } from "../state/outputMetaCache";
 import type { ClientRowOps } from "../state/splitForPanelScope";
 import type { PanelAppearance } from "../types/panel";
 import type { FilteredMetric } from "../../pipelines/services/outputService";
@@ -213,6 +214,7 @@ export function OutputPanelContent({
         columnFilters={cfg.columnFilters}
         columnFormats={cfg.columnFormats}
         pinnedColumns={cfg.pinnedColumns}
+        refreshSeq={refreshSeqOf(output)}
         conditionalFormats={cfg.conditionalFormats}
         // HEL-1027 design.md D2/D3 (task 4.5) — this Output's OWN declared schema (already
         // resolved by this component's existing `useOutputMeta` call above, no new fetch), so

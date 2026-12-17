@@ -13,7 +13,8 @@ jest.mock("../../patchSets/services/patchSetService");
 jest.mock("../services/draftSaveService");
 jest.mock("../services/pipelineService");
 
-function setup() {
+function setup(stale = false) {
+  const resync = jest.fn();
   const dispatch = jest.fn(store.dispatch) as unknown as typeof store.dispatch;
   const adoptDefinition = jest.fn();
   const pushToast = jest.fn();
@@ -22,15 +23,20 @@ function setup() {
     usePipelineDraftUndo({
       id: "pipe-A",
       dispatch,
-      draft: { discard, overlayRef: { current: undefined } } as never,
+      draft: {
+        discard,
+        overlayRef: { current: undefined },
+        staleRestoredRef: { current: stale },
+      } as never,
       pushToast: pushToast as never,
       mountedRef: { current: true },
       setNotice: jest.fn(),
       adoptDefinition,
+      resyncRef: { current: resync },
     }),
   );
   hook.result.current.savedToastRef.current = { toastId: "t1", applicationId: "app-1" };
-  return { hook, dispatch, adoptDefinition, pushToast };
+  return { hook, dispatch, adoptDefinition, pushToast, resync };
 }
 
 function dispatchedTypes(dispatch: typeof store.dispatch): string[] {
@@ -44,6 +50,28 @@ beforeEach(() => {
   jest.mocked(getPipelineById).mockResolvedValue({ id: "pipe-A" } as never);
   act(() => {
     store.dispatch(clearAuth());
+  });
+});
+
+describe("Discard draft and undo on a draft the assistant made stale (HEL-2043 cycle 7)", () => {
+  it("re-reads the saved pipeline when the undo is refused, so the page never keeps the old steps", async () => {
+    jest.mocked(undoPatchSet).mockRejectedValue(new Error("409"));
+    const { hook, resync } = setup(true);
+    await act(async () => {
+      hook.result.current.confirmUndoWithDraft("app-1");
+      await flushPromises();
+    });
+    expect(resync).toHaveBeenCalledTimes(1);
+  });
+
+  it("makes no extra read for a draft that was not stale", async () => {
+    jest.mocked(undoPatchSet).mockRejectedValue(new Error("409"));
+    const { hook, resync } = setup(false);
+    await act(async () => {
+      hook.result.current.confirmUndoWithDraft("app-1");
+      await flushPromises();
+    });
+    expect(resync).not.toHaveBeenCalled();
   });
 });
 

@@ -142,9 +142,10 @@ export function useTableRows({
   }, [usingPagination, usingRaw, paginationRows, rawRows, naturalKeys]);
 
   // HEL-451 design D1/D6a "Seeding note" (same rationale as `defaultSort`
-  // below): seeded once from the persisted value, never re-derived when
-  // `columnFilters` changes — correct only because `OutputPanelContent` withholds
-  // this component behind a skeleton until `useOutputMeta` resolves.
+  // below): seeded from the persisted value at mount, because `OutputPanelContent` withholds
+  // this component behind a skeleton until `useOutputMeta` resolves. HEL-2043: a saved value that
+  // arrives LATER (an apply or an Undo re-read the Output) is adopted by `useTablePersistedState`,
+  // which owns the pending writes it must cancel.
   const [filters, setFilters] = useState<TableColumnFilters>(() => columnFilters ?? {});
   const filtering = isFiltering(filters);
 
@@ -167,18 +168,16 @@ export function useTableRows({
   // HEL-448 design D6a "Seeding note": seeding through `useSortedRows`'
   // `useState` initializer is correct ONLY because `OutputPanelContent` withholds
   // this component behind a skeleton until `useOutputMeta` resolves, so the
-  // persisted value is present on first mount. `useSortedRows` has NO
-  // reseed path — if that skeleton guard is ever relaxed, a later
-  // `columnSort` prop change would silently stop applying.
-  // Deliberately seeded once, never re-derived when `columnSort` changes —
-  // see the comment above.
+  // persisted value is present on first mount. HEL-2043: a `columnSort` that
+  // changes after mount is adopted through `setSort` by `useTablePersistedState`
+  // (it compares the saved value with the reader's own before replacing it).
   const defaultSort = useMemo<SortState<string>>(
     () => columnSort ?? { key: UNSORTED_SENTINEL, direction: "asc" },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
-  const { sortedRows, sortState, toggleSort } = useSortedRows(
+  const { sortedRows, sortState, toggleSort, setSort } = useSortedRows(
     filteredRows,
     sortColumns,
     defaultSort,
@@ -212,6 +211,7 @@ export function useTableRows({
     filteredRows,
     sortState,
     toggleSort,
+    setSort,
     displayRows,
   };
 }

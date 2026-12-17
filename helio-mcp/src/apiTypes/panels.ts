@@ -144,7 +144,10 @@ export interface ProposalPanel {
   label?: string;
   /** @deprecated Ignored when the proposal is applied: set it on the Output's config instead (HEL-1440). */
   unit?: string;
-  /** Timeline event ordering (HEL-321) — derived into config.timelineOptions.sort. */
+  /**
+   * Timeline event ordering (HEL-321).
+   * @deprecated Ignored when the proposal is applied (HEL-904 retired the timeline panel kind; HEL-2043).
+   */
   sort?: "asc" | "desc";
   layout?: ProposalPanelLayout;
   config?: Record<string, unknown>;

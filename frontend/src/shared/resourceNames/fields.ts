@@ -158,7 +158,13 @@ export function formatFieldValue(
 
   const entries = visibleEntries(value as Record<string, unknown>);
   if (entries.length === 0) return "none";
-  if (!entries.every(([, v]) => isScalar(v))) return "an object";
+  if (!entries.every(([, v]) => isScalar(v))) {
+    // HEL-2043 D11: nested settings read as their own entries (same rules at every depth), whole or "N settings".
+    const text = entries
+      .map(([k, v]) => `${fieldLabel(k)}: ${formatFieldValue(v, index, k)}`)
+      .join(", ");
+    return text.length <= MAX_LENGTH ? text : `${entries.length} settings`;
+  }
   const asPairs =
     key !== undefined &&
     PAIR_MAP_KEYS.has(key.toLowerCase()) &&

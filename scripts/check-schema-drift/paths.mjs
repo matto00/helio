@@ -33,7 +33,8 @@ export const helioMcpProposalValidationTs = join(
 );
 export const proposalReviewTsx = join(
   repoRoot,
-  "frontend/src/features/dashboards/ui/ProposalReview.tsx",
+  // HEL-2043: the review's content (and its `DATA_PANEL_TYPES`) moved into the body component.
+  "frontend/src/features/dashboards/ui/ProposalReviewBody.tsx",
 );
 // HEL-1983: the assistant tool schemas are split across every `AssistantProposal*.scala` file of this package
 // (the trait plus its `AssistantProposal*Schemas` helper objects); readers scan the whole set.

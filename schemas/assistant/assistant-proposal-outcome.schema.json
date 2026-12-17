@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/assistant/assistant-proposal-outcome.schema.json",
+  "title": "ProposalOutcomeResponse",
+  "description": "HEL-2043: the recorded outcome of one assistant proposal (apply or reject), keyed by the tool_use id of the propose_* call. `interrupted` is derived on read from an `applying` row older than 30 minutes and is never stored.",
+  "type": "object",
+  "required": ["toolUseId", "kind", "status", "retryable", "links", "notes", "updatedAt"],
+  "properties": {
+    "toolUseId": { "type": "string" },
+    "kind": { "type": "string", "enum": ["dashboard", "pipeline", "combined", "patch"] },
+    "status": {
+      "type": "string",
+      "enum": ["applying", "applied", "failed", "rejected", "interrupted"]
+    },
+    "retryable": {
+      "type": "boolean",
+      "description": "True only for a failed outcome that wrote nothing, so apply may be retried."
+    },
+    "reason": { "type": "string", "description": "Plain-language reason of a failed outcome." },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "id", "name"],
+        "properties": {
+          "kind": { "type": "string", "enum": ["dashboard", "pipeline", "dataSource"] },
+          "id": { "type": "string" },
+          "name": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "applicationId": {
+      "type": "string",
+      "description": "Patch kind: the patch-set application id (for undo)."
+    },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,6 @@
+command: npm --prefix frontend test -- --maxWorkers=3 --json --outputFile=<scratch>   (run from the worktree root, final cycle-5 tree)
+commit:  927eb9c4e (no frontend/src change since; the follow-on only touches e2e and openspec files)
+suites:  1253 passed, 0 failed (1253 total)
+tests:   12745 passed, 0 failed (12745 total)
+exit:    0
+(The 6 MB JSON reporter output was replaced by this summary; the red/mutation jest runs stay as JSON.)

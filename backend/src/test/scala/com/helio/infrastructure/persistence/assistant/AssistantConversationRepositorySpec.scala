@@ -110,7 +110,7 @@ class AssistantConversationRepositorySpec extends AnyWordSpec with Matchers with
   }
 
   private def cleanDb(): Unit =
-    await(ctx.withSystemContext(sqlu"TRUNCATE TABLE assistant_conversations"))
+    await(ctx.withSystemContext(sqlu"TRUNCATE TABLE assistant_conversations, assistant_proposal_outcomes"))
 
   private def newRecord(
       owner: UserId,

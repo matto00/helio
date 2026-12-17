@@ -1,0 +1,3886 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-open-page.spec.ts",
+      "file": "hel2043-open-page.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dashboard-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7362,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f86afae1-f914-4174-99c8-15baf4c61e72 pipeline 38124cc8-6c10-434c-b78d-c0e399e8f832 outputs 9f2f5f1a-2653-427d-89ed-65440a0dbf0e e5125561-b500-45ac-848b-fa579744c94b dashboard 7a527569-26f4-492f-b21b-bce4cda806be\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:03.576Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-9a9f637bbe6afe77d9e3",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "dashboard-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7332,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 43eb5534-ca31-4e45-801b-4febf2eeb13c pipeline 961bb9d2-0321-47ac-a18a-db2b24c74fcd outputs a914af4b-3e7c-4126-af94-2e7c4ea04cf1 5eff9a99-0331-4177-b198-e02394f7742d dashboard 80b2c0a9-8cb5-47e3-bf35-6a16221419a8\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:10.994Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-05f7bc08c9bd87345e86",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "dashboard-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7386,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ee2b7593-5a3a-4897-9d4e-3a96e11859c3 pipeline 60da7f09-af2a-45f8-95a4-748935cfa5aa outputs 07fcd4ba-0d2f-45fc-bd59-d57cbbe75e45 960d493a-e374-49af-8d99-c5445e3a100f dashboard 5b1e60e9-ad7b-4ecf-b37a-9e6a18d5d296\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:18.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-055d4b7f076e582ea35b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "panel-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8401,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8b09d922-c0a5-4c7a-88a1-eeed2870a988 pipeline 916bf794-ef19-4732-a80a-4ba4745f4bc4 outputs dc48d006-67c9-40ab-8816-3cfbb1cfc87d ae2bad6e-2915-4fa2-bad4-efde01de5313 dashboard bbe36dfa-baee-494b-8520-40842c6923a1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:25.736Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-dcb052d0d5f91b172300",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "panel-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6447,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b70bbd83-d03e-4fca-bad3-cd3d1adfb654 pipeline 8c778c5d-80e8-46fa-bf05-195cbc1f8ede outputs cf1bc1f8-789f-4bfc-a3b5-db830e49d7f2 e9d36415-165a-4718-b145-b2c60394ea10 dashboard 64d14eb5-e7b4-42d2-9c39-c7f58e6036c9\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:34.146Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-1f53cef707db329a693b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "panel-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6740,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 1604aa32-2c02-40c0-b8c0-927833349320 pipeline 4774d3e3-d7b1-433a-8b42-78a0a7012d85 outputs 6f4014c5-80da-469b-bd5b-ddee00061a4d 01a498c3-a664-4c4c-8b71-f3a81b217bbb dashboard 65e382b3-f440-423b-b6b9-7be2df3bacb4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:40.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d0335a3fc7ebca3547f0",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "pipeline-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6593,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 87904501-be83-41d1-aeec-379ef10be5ae pipeline bc278a65-093d-4251-bc9f-d4c309d1b5f9 outputs 8249fcb4-3c1e-4291-a4ce-8d0729bf4ef3 c9d6076a-29be-4271-8250-189697be7775 dashboard f644d82b-bfb0-4e0a-9a01-eb78f0886c7f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:47.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d3a7db692212f482009c",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "pipeline-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7277,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 05ede493-d865-4ca4-aea3-ce61411073c2 pipeline a5c3ebe3-8aa9-4836-b4d4-0b069464d0fc outputs 00ffbc05-d582-407b-b8dd-a6dfffbe37f0 dc7e912b-96b0-49ba-b57d-822ea53157f2 dashboard b3dfa118-64fd-42be-98ac-4ba58683f262\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:30:53.949Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-b1a005dd899dec5f9249",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "pipeline-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7286,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a0bc1bf9-fff8-41e5-8387-26f24701a489 pipeline 6b03a894-2d5d-4475-bd96-cd06f385dd52 outputs 54ebc498-f4d0-41b2-831b-9afae43f63b9 3973b092-55a5-4f1b-8c35-82f8cc9f49e2 dashboard 90bb032a-d184-4f73-b08d-73849abc6af2\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:01.234Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-db3aff8841e0e1073d9d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "datasource-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7742,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f1b6caa5-3006-43c5-a8ae-f3eadbe59def pipeline 3d8a737e-2910-4ff3-979b-b05ffc06a7f4 outputs 0ebbd56a-de77-4661-95bc-a9dc77d14bd3 38f63936-cf7e-4212-a5fc-593799ee0823 dashboard 363ba8fa-e88f-4b43-8735-f1a0cc4eba44\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:08.529Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-8bc89ae6b1c09a92c040",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "datasource-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8215,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c8607e90-5c5f-456d-8738-0df33913581d pipeline 6b5b9915-714a-4cc3-82d3-1b0ff6c0fb02 outputs e6607eaa-ffca-4a98-86b8-59fd25633b96 c25d1692-34d9-4dd9-9dbb-346a8a843995 dashboard df567018-9721-4011-814c-ff587b002d06\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:16.279Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-0b875948d35eaf39c5fd",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "datasource-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7657,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source cd26b0c9-ae7f-4034-b67e-5555309bf1da pipeline 7fd9df4d-434d-4e1a-8c2b-cfe8d05692e8 outputs 7a06e44e-1900-4f9f-9c70-4fc08bf5e926 99d6a07a-e220-460b-b8aa-f59bb1810121 dashboard 38e1901a-0a2d-4390-b1c1-fcda4f00beb1\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:24.503Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d145ec0ba4e92dbd5bfb",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "output-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7887,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3cbe9878-ccb3-4870-ba0e-8c1e508d6f16 pipeline 5f167c24-bb49-43c8-b2ad-c0e4368d813a outputs e6ad7572-79a7-4455-bd1f-2df3f4413745 edf66b06-c379-4ab4-b1b6-a0f4b67bfd3b dashboard 4c0dd458-3627-4cde-9977-bf37f46d426e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:32.170Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-9c0c8e9b5a1177f8e390",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "output-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8416,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3432a9f3-775d-4725-999e-c029e179dbb0 pipeline 214f40a0-28ee-4c28-bf44-f9221b1535ce outputs e905a977-843e-41d5-a3b4-c81e2296ddba 9ad4844a-3fec-4992-8475-a73da148968a dashboard 34d55738-bd74-4090-9636-c9a286b86b4b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:40.066Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-b337916ad6f550c9ed86",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "output-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7536,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b6581df9-2c74-4461-b536-b4c0b363f606 pipeline 654af4ea-d3b1-4224-9dfe-fbcfb7857197 outputs da8d0d8c-7285-4f9f-ae2e-efa7165d3172 f9a2c279-d6c2-4d96-b60c-ded915a6b69b dashboard ccc1350d-f563-41f1-98ac-3974f3b1d42b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:48.490Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-67aceb5f8fb4a4810c37",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "step-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8261,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 57de19e2-6360-4ddd-97dc-ba1be8a8cdc6 pipeline 3cca6645-c797-4cae-a0a6-cf11c388a4f4 outputs c2b5d392-ab12-40c5-8190-ef1f5dfc6d28 2a76bc33-0905-4898-8552-17456afa1ee9 dashboard 7ef1c8a9-8da3-4408-89b7-e528b30b5048\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:31:56.034Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-f1af992743c37bd8472d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "step-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7355,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 00884281-11eb-40bb-8c3c-78faa893d60e pipeline c4db816b-6b66-4818-a4c9-b3e050098201 outputs dbd9f109-4612-4da3-9379-b10c053ea973 32a663ec-c08b-4a81-a2a4-5a2551ba420d dashboard bad4853c-9b0e-43d0-aaef-8f78eb8d6b19\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:32:04.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-876f03efe813bc9d018d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "step-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8080,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 0cb34660-c0ee-4f49-916f-a6ce4773d3d2 pipeline c0ed368c-bf2b-4486-b2d3-a594a6d5689e outputs 8438a65f-2e81-4b38-bd93-54d15d29a1c1 525f10cf-7667-40c0-b268-8970f2d11c3a dashboard 3de900c2-5131-4dd0-974b-3de9b8a10c5c\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:32:11.663Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-1f2e1fb321d80439162f",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 68,
+          "column": 7
+        },
+        {
+          "title": "step-update | answered late, with the pipeline page open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11555,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 060fa3a7-785f-46e0-a13e-cc26f9d895a0 pipeline 0b92a07a-a28f-4f2a-85f1-e66961935629 outputs d87ae3b0-987e-4195-a073-b5d9f4a3f39e 951f4622-9881-4059-a0f5-f90de32624bf dashboard 78d01d5f-87a1-49a7-9d71-0951e9b12a39\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:32:19.752Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-2a6d79f6a0dba3458163",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 81,
+          "column": 5
+        },
+        {
+          "title": "step-update | a draft is open when it lands: the draft stays, the stale notice shows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8524,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a5ed31a1-2309-47d6-9eed-b2046cb0d79e pipeline 742bd6a8-6259-463c-ae51-5d44e0132c22 outputs baeaba47-310e-4a15-9221-6285bac3a04a 314584d3-57c4-4973-bfe4-c19c9bfa3186 dashboard 5a94cfad-47c4-4084-bfaf-d3bf82dc8e66\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T04:32:31.319Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-02fb1ee25744e41050fb",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 97,
+          "column": 5
+        },
+        {
+          "title": "layout | a drag that is not saved survives an apply from the assistant, and is saved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8774,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 1309ec7c-d5ba-4f60-831a-154f0c4f8532 pipeline 09082b78-ee39-464f-bb50-36b6d87e1bcf outputs 7209611b-481e-4944-a9ca-2e911f2d9315 dfed4606-4ef9-4ebe-b3d5-ca1ac66ac49b dashboard 207a1ce4-f6f9-4255-a63e-6ff1779b39fc\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toBe\"",
+                      "duration": 62
+                    }
+                  ],
+                  "startTime": "2026-12-16T04:32:39.855Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-e1324661106600cfffd3",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 113,
+          "column": 5
+        },
+        {
+          "title": "layout | a drag that is not saved, then a panel is created by the assistant: saved or told, never lost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8705,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source d34b7779-b98c-497d-89c4-b43545abdb8f pipeline c59a047d-ff76-46c4-99b8-077c0a1418d9 outputs 1f4d1c1f-1d16-4083-9c60-89c57367ca42 59b221af-bce1-4d20-bc1a-3d67fbdddc1b dashboard 3395ee45-2d7d-4c69-884a-25b4ba58fcd9\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 136
+                    }
+                  ],
+                  "startTime": "2026-12-16T04:32:48.636Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-dbd4f85a7c4741efbb1b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "panel-update | a title staged on the open page is still shown, and saved, after the assistant renames the panel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8380,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 1a192ff2-3dc2-46e2-9999-1592de2bca77 pipeline 017d8a2f-e786-4436-a8a5-80c8650fc9cd outputs 53e501f2-3ffd-40fc-b0cd-6c129fc81ed9 ddec710a-280e-47c6-840d-7f5a6df6816d dashboard a0e82fb5-cbda-46ef-ac78-178d4108171e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 418
+                    }
+                  ],
+                  "startTime": "2026-12-16T04:32:57.349Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-636f3e1fb19487d17784",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 160,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2043-refresh-matrix.spec.ts",
+      "file": "hel2043-refresh-matrix.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "dashboard-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6921,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 1aaa17f1-1f57-4c67-a653-e9a0d1d4049c pipeline 82239123-312a-4676-a668-10bb057c379c outputs 07a35e11-de80-44f8-b8f0-e013590c0e3f a2cbf64a-7448-43f6-a693-5ec6311cbfed dashboard 2a3180fb-9107-45a7-a59d-e543a5741264\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:03.587Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-dfcac015ed9ab11253bb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6422,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 7946c614-c882-45a1-a5f3-0ee78651382f pipeline 4fdc14fd-bca3-4a1c-ae8d-33d48b293b67 outputs 205c4d39-24c1-4523-988a-0cb514a3837b dd67a3d7-56af-4744-8b39-a5c03f4d3464 dashboard 0651794f-1c39-4a34-acb6-6ebad7cdf951\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:10.564Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cb0472d3940a6b5389d6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7639,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source e2ff65c2-e04f-4ce7-a607-7257f1aafab9 pipeline 0b0d5768-92eb-4c86-ad80-3154f5f32391 outputs 0e8928a1-fa59-48fc-a151-cfe50090c267 d412846e-cfda-467a-be70-b9f2d3f77a9c dashboard 13aa5a9e-669d-43ba-b791-d277fe25d86e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:17.026Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b4e2cb859f0795a25ca6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9017,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 43ac9536-d36e-44d8-8b22-f15b0997312e pipeline 79d528e9-7cf5-4961-9013-1360b5af1757 outputs 8273386a-0e5e-4368-916a-bde438a441f3 6cf5e640-56ee-4284-8432-376d6f2030c3 dashboard 3273aa84-62da-4668-90e8-7b9607aa65d4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:24.687Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-45735f46d563545c0a66",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10037,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 83f6b3e4-acb9-4ffa-93fa-5ab6b48d4389 pipeline 56a11138-37b0-4280-94b8-77858723260a outputs 7478c668-38fd-4a08-8d6c-d65c4c0979fb b5cb6683-9314-4a41-a8db-8d8f179de438 dashboard a5df0a19-7e09-416f-a396-29a35b530684\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:33.716Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-92d9894a5bb074659673",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "dashboard-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10741,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 62c54366-eb06-431f-bc13-31729acdcdf1 pipeline ae701ffd-2f82-480e-927c-6c39be5e8255 outputs e55798a9-4ae0-44fb-8d92-8073e4da8871 013c9791-ea20-4912-b626-47b192e9429e dashboard 6a4f53d2-f702-4318-906d-bcfe99ad0ade\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:43.763Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-664b9d86ec0eb3cf9075",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "dashboard-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6347,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 4adcc5c0-0c64-4714-97cf-42f010d4881f pipeline 4fd8f7ca-2539-4599-90e5-d40c740bf2f2 outputs 5b341d35-5bfb-478c-a4b6-b69507150adc f727e010-6fe6-485b-931d-ab587e93fbc8 dashboard 94ff6f69-a766-4571-8a3a-aeb5fc71a047\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:30:54.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-01705625e7820d11191d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6506,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source bea1cada-660f-41f3-9db1-a5364f24c4e9 pipeline 85c2f76c-a327-42c6-a7b8-aab9c57eb297 outputs 23fd2552-82a9-4584-a529-62c45d503780 130d79bd-954a-42d9-823e-8fbf8c1a5ae7 dashboard f4435381-3135-4289-ac72-f5af2e16f0d4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:00.869Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-bac2034a2c37473f4f83",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7448,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 969e59bc-1902-4a77-8833-b6feda8f93c5 pipeline fcc05f1d-facc-4502-b278-c389f7ab138c outputs 0e3d4cdc-c691-4e9a-8ada-ea1ec91e9724 540941d1-cca6-431d-a468-463bf6474099 dashboard d54dfaed-1aa7-41ac-89be-eee45d156f59\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:07.388Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-356a9f0dc792199b527c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "dashboard-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "dashboard-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6566,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 7efe0e7f-a8f7-41e0-b5e9-6e58b1a853c9 pipeline f3181a9a-aced-49f5-a1f8-73a4e90eff48 outputs 9112d2b9-7a86-4116-803b-0a758ea584ea 6c57704c-f7c6-4335-ac01-ffed137e85ef dashboard c5757e04-735d-40a4-9c04-7059c889a54f\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:14.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6b47d694c1bc4d7924fd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7297,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source a3933104-b1f7-4a7d-9522-45745d1f74f2 pipeline 293f644d-30d5-4b47-a89d-cfc3ad6e19a2 outputs 7211a6e1-2cea-4cc0-bc8b-9d869888415d b5f3a264-e57d-42b8-afbe-23e482d6261a dashboard ab220d76-d637-4e7b-a528-669f6c22963f\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:21.423Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-959d1e502eea47cf8032",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7322,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3b2db3b1-4e68-4098-9347-d0cee77c2b49 pipeline 7f39a96e-a5e4-4812-bddc-8848c84e6c45 outputs 7aef8428-15b7-4242-9b87-3e8dda6eea36 58c75994-8355-4894-8e14-8575623720e6 dashboard 51172747-ef9a-4646-a61a-bc6d12ba321c\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:28.728Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-fb0b5eebd075e1c2e7b9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9126,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ca9a555e-f5d5-4c98-a7c4-4dde4728f3ac pipeline 423aaf1a-ede7-4e04-913b-9cc3a4b0ce86 outputs 323dbff3-49b9-4ee2-bd34-9fec0f3b7df4 d648b7e4-ef10-44d1-9dc4-fbd1a93ef935 dashboard 120fdbe0-5f9e-43f5-9c18-b304ea67f991\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:36.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-31eb7e0dcb24f33de9f6",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11028,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source f89a1924-4a56-428f-bfd3-695d8137692c pipeline a02db3f5-98db-4108-9a42-e2a708d97a89 outputs f0044943-2da4-41ed-a7cb-a1b9a407de0b 06b5a935-2892-4258-b8e0-44a9131d122a dashboard bf95dda7-a42f-4411-ac60-44a626a343a0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:45.194Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-0c0cf11a6f9189b337fa",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "dashboard-delete | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the outcome has no link (a delete, or an edit of a panel in place)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "line": 192,
+                        "column": 12
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 15000,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source e86a5d64-2398-4c44-8b0b-a7e142b9905a pipeline f85220da-00eb-4e74-810d-27dba5cbbc22 outputs 998fc2c8-578e-4d73-a0b4-f5e08f697be2 16e671ab-c8a5-4898-a37a-9c386a1fbffd dashboard 28ce8616-09b5-4d15-863c-165a0160bd8a\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:31:56.231Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the outcome has no link (a delete, or an edit of a panel in place)",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "line": 192,
+                            "column": 12
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-233ae64bfa422d80b1bd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7479,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 02f67c44-a9df-49e1-8ecf-158ec34be61c pipeline 3d3bf6f5-5d17-4ccc-84ad-37363a3ad0f7 outputs ccb25dae-a225-40ce-881c-e4a6d17ca0d1 9e478235-85e0-4812-8007-99c86c3c770b dashboard 6f7e5f36-02f0-428f-b3c6-7f3f118527fc\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:11.237Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a5213999b0dc0854cafa",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8108,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 9d481f1a-c947-4d97-8df1-86f1e163e2d3 pipeline 4014955e-ea29-446a-a11e-e7e007563e54 outputs 24a55ffc-e89a-40a1-a44c-da65d30eb40f 2576c42f-0e16-47d8-88c6-513c06f62bc3 dashboard 4731c53c-2444-411a-ab72-e1734ccc110b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:18.723Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8802cc5be5273c26519c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7405,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source cf3520b7-75a7-4089-99f6-2f60ff3b41d7 pipeline 61ce38eb-4859-46f2-9c72-7daf236abf36 outputs 9b80bd01-0797-4c5d-93f2-5a228c0dcfa9 4f5ecac6-df6c-4ee4-85aa-722f3ba312cf dashboard a4e2f5cc-4acc-442c-b688-19ef6c81ab7e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:26.841Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-494c630a9781c92599fc",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7538,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 97c3495b-456e-4b8d-95a3-4a7a173a2c32 pipeline cc33f4d9-0f56-4fc5-95c4-afca8509e17b outputs 81092291-a341-4025-baa2-2aaab10d51d1 107b6ae8-571b-4340-807e-7ca2d8db2134 dashboard ba632773-c4ea-40b6-bc41-3d0e97a75ef7\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:34.261Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e70d73b2d0aa09a095fe",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7785,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source f30db24c-265e-4e13-8e05-2f283dace5cf pipeline f783622a-b949-49b7-a62f-70061e0d7561 outputs 889211a0-ed73-437a-ab67-6a2796ac92e0 4c22bfb0-cf0f-456b-927d-95b125383d3f dashboard e76be715-1baa-48f7-a0f4-227d01d5f956\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:41.815Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-12d381c9ab0e0541814b",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7138,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 0a50caa4-9452-4fce-8180-a9ede304f757 pipeline 10ce2fdb-68cd-4639-aea5-620dc097ef3d outputs 35adf273-cb4b-44bc-9d8b-a6ce1dfad0fd 5bb0fadb-2938-49fa-95b0-27d72c94369d dashboard 6c5e2f14-5a76-4fdd-b01e-36b6fb5ca10c\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:49.617Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-2b9de93cfb3c36a59c1e",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "panel-create | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9029,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source bf9e1a09-3674-43d1-bc16-297f6a7b9b4e pipeline 762ef701-f23e-4f77-865e-0fb07a942f21 outputs 5131d9bd-da32-4e54-9eb0-3cf44e3f27ce 61bdfae7-e1de-4eca-b070-2df943a96f87 dashboard 68b5b87d-c462-4530-9b3a-f4ca33dc4e1e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:32:56.764Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8e431e05b6d40707df57",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "panel-create | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8757,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 7fddfc4e-765b-4bd0-b4c5-6662bba998e2 pipeline d1f9976b-3c1c-4be5-a9dc-d9645b70ef3e outputs b03d4c28-2a9a-482c-959e-d80c3c22e017 91506d21-4f83-4c6f-b388-444844ff2611 dashboard cd7a2a97-fda5-4717-afb4-c2428462f7b8\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:05.800Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-f167148872629641a559",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "panel-create | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9111,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 1531ffb3-57fa-4808-90ea-c494f5ac1fa9 pipeline 128457e5-a003-4064-b9db-bc9e07e1b94d outputs 1158823b-f3a6-4caf-a3b2-ac7462a6adff 623fe3b6-f177-4589-aa94-5e683d63253e dashboard 8ce424f1-1d0a-455e-803e-4e31b066363e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:14.563Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c03c36dea032f5f43cb1",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "panel-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "panel-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5195,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3914ac73-b48f-4543-b58d-3e1d5f5814f6 pipeline 77384a68-b4ba-4d6b-acf6-e321d16d5f3f outputs 0bfcdde6-5a26-421b-9079-50833391a066 a00fcacf-d4ad-48d9-b272-b86de03c3fec dashboard 249a5f4c-a907-4c2c-9ce0-8b5f73ed9fda\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:23.684Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d6ae274dbf309e43faec",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "panel-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5589,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 98feafab-1e25-487f-bec2-8393ba778ef3 pipeline 80f22299-0c16-4046-87f6-9d340fcb1736 outputs c1ae1806-70d2-48cb-abdb-a90299280f70 eb6de1a3-1cc0-409f-8907-e5d859b79a8a dashboard 40107fc7-928c-44d8-b6c7-0b9498ead6be\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:28.890Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c6b756f41a961c635a31",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "panel-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5778,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3c856418-a533-4b4f-a955-238812aa5a7a pipeline d353b98e-2dca-4af3-adc3-ec8ea34a21e3 outputs 13f761cc-4219-4202-aab6-076c4527d40b 5522c1b0-ee64-4fa9-b999-f871bac468ef dashboard 4b95bc40-c5ab-4ee8-be67-2ff2d602eae3\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:34.489Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8cfa3c7633e783408872",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5110,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d1679878-4d7a-4baa-947e-81d22e079955 pipeline c4237ea2-c25d-446b-a2cd-aa29b4de3628 outputs 3e02b67e-5e79-4184-9208-f0ad65c04bea 9abe5573-f6ff-4949-810a-4d8b8a4148fc dashboard 10c6724c-9198-4b02-931f-53f9eb320c15\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:40.281Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-af9a6b113d5cada1b2ef",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6052,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 2b60a539-75ed-4ace-84e4-cb3f9a7d8cb7 pipeline 65cb6478-cae6-4646-bb24-6b52a7d384ae outputs ab2104d2-21d2-4e97-a048-de46805799c5 8d040aa0-9c55-436f-a247-7ae15597b6fc dashboard b36eaec9-23ba-4896-9b40-5b00d41608e4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:45.397Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-817c0386cdc6a33a5675",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5797,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 61a31115-1541-45c1-9b79-d8b81cfe5ff9 pipeline 641e6408-2da8-486d-92be-32f4bd3f651b outputs 8532ac3f-2d69-4af0-8508-74019d8efd79 c9967626-e748-4f9e-a301-d7058d7ab047 dashboard e299f72e-72a5-4868-9047-32936ce2ce6b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:51.456Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-9f857b6b9854974e0f2c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6779,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 5a173f24-3559-410a-b4ed-f6c1bd3ac3d7 pipeline 5597c9f4-e8de-45e2-ac64-ad4fc76249b5 outputs ad48b13b-2ff8-4b9e-9b2a-90f41c5f19fe 2273aeca-4aab-4999-84f4-42cf8e42b4e2 dashboard c2bab191-e211-4456-b210-29e946f169f3\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:33:57.259Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b774fa4f512412605954",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9394,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 81a4ce78-eca7-42f9-a062-d7f0f70beb11 pipeline 49513287-995d-4bb4-8665-5adf1f795fa6 outputs 0794f3b6-710f-45af-8307-d7aa68d8d3d0 e23889b9-d031-4a50-befc-461446daea79 dashboard 8bd0dc6b-63a1-4960-a097-26c9ca42d0e6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:04.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d26d5a8c501bfbde8728",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "pipeline-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9493,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source a0c77c0b-9b46-4d94-a06b-8975c9f16c4e pipeline bba13641-f098-40e7-885e-841785aa7b9d outputs 415657fa-aba8-4587-94fb-fae43e5077c4 464813fb-f407-4ac2-a6f6-aa8b51029bce dashboard 96520a27-2759-4906-9e5d-c72ffb5c90b5\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:13.445Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-22a080f5310e3ea9c5b0",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5116,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3e701648-8406-4332-a6d5-c35023fe1e6a pipeline 02ff1671-825c-4261-b381-03895b45548d outputs 59a69a26-8b6a-4516-b53c-7be83668675d 48ac6561-90be-4bde-8f8f-3038be546ec4 dashboard a36af88f-560c-4e6e-9d8f-47b19dc6ff6b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:22.943Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-50d75913fc0f16a01c67",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5478,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source cce01c63-370e-4fad-9028-933cf4d4c7f8 pipeline 2dd4d6be-a789-4784-80aa-8125945cfc60 outputs a2c4c89b-8223-4225-be0d-7a3f232f1387 1438f944-bdf6-44cf-8b0a-b78cddc0b11a dashboard 17cafabd-a1d7-492f-ab4d-8d7800b7c47c\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:28.065Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d7ef3028794dfd86cf9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5535,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 0613b01b-a0a6-4eaa-951c-91125b3ef91f pipeline 82ac9368-7144-43fc-b0b8-e4970fd801a6 outputs d1616f76-222b-422d-8f7b-7e74b395567d c241b9a1-602e-4f42-8e9b-6ece8df36430 dashboard bdb67f6c-d108-47ad-8e51-edc16e05b2aa\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:33.549Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-ec5aa71a03300f8fa59f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6616,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source a04905e5-526a-4e3d-b561-afcf39f6c494 pipeline 93bc9c41-4c61-4049-a83f-b4e05a4a966d outputs 225aa2f5-1f65-4ba1-9772-47f6ad956a72 3faa2b54-35e9-4c75-94ce-1f43118c0e7f dashboard 1a24598f-ac79-43e6-be15-6640b20e7bc1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:39.090Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a6444f67a7fed716dc26",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9338,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 93393cba-c92c-4dff-9b2b-c8fbbf617989 pipeline 361951bc-2e93-483e-89c9-0b9510addfa9 outputs 1944cc13-883a-43cd-adcd-e6dbf58eb77d 4df90443-4427-4c19-82bd-4523b2d737d9 dashboard 73db3f14-e00f-4382-bd51-5d144b549487\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:45.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6f9cb6807a952e2765f0",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "pipeline-create | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9327,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 0a0a8902-f258-4586-8f3e-491fb821ea9c pipeline 9c41848f-8878-43c1-b638-d3401f6cbeb9 outputs 0bfa8318-58f8-43bd-a66f-7b9ef9f8eb4e f606995e-71cd-4572-ac8e-9da75a99d69a dashboard b1f58724-6c32-498b-acf9-76e2fceace9f\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:34:55.058Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-ac2c90bc57c31d963d09",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "pipeline-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "pipeline-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5733,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ae396c50-76b8-41d6-972c-93d1d5e8e1c4 pipeline 7dcd71ee-59ff-4dc4-a63f-0d3b5d80913b outputs 0800b3ae-3f56-4fc1-bae5-162e0704df33 25b8c16e-1267-4a18-993d-33d5f6d4dc7a dashboard d34747c2-c723-4bd0-9058-39a7d8edb3f6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:04.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-7b1894f98b546619dc1b",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "pipeline-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5806,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ded9d1a8-da8b-41f2-ac90-4688df0b60ae pipeline b8e04b7e-d190-46e7-b949-3b5b284e80a9 outputs 40c6644c-8d5e-45ca-8f3a-43540911f6fa 1eaa3eab-4b35-46c2-8582-5cece60db0dd dashboard 6908964c-d71b-42a8-8503-604dc68d20ef\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:10.129Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d6e1139f45de513a702",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "pipeline-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5949,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source c338ce24-e1aa-4378-94df-9d3879ee0e83 pipeline 5bd2eada-2830-4774-9fe7-1930cf0053a7 outputs b2928989-07cb-4ff1-b228-38cb9a4ae0d7 abeefc0a-bf57-492d-97e8-2af6b6ecfa5c dashboard f89dfc6a-f859-498b-a824-600458b5aac4\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:15.944Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-0e277eb258ca28eab7ab",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5628,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d0927f46-e497-4f9b-a559-ca371197f377 pipeline 0d5d9320-faac-4698-9ec3-8b2e228b022f outputs 53e5b5c5-e329-440c-8067-f3b8027857ac e8e41a4d-6680-4fdb-ab34-56e83c9db6e9 dashboard 4c335961-29e7-4432-af72-e8f30456ae8d\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:21.899Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e439212b2209bd7be2df",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5810,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 6197b017-0b7b-4198-a515-548661f68878 pipeline b7a65ee4-2766-48e1-a5c6-49b0daaebc86 outputs c4c893c0-1001-4b36-851e-4b9031a7fb9b 692b1d17-f360-43f5-ab44-b915a6ade53e dashboard d3190e0a-06f4-4440-9b12-1adbcc0ec46f\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:27.533Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-46bcff296e44d7fcd43a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6413,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 1fdfd8f0-4467-40d5-ba82-f60f07924141 pipeline 75e6d5d5-c247-41b8-ad21-c0e1d5d83e9c outputs 9d198905-6a55-4014-acea-5748164d0cd8 1db776fc-9ee7-4707-a14c-df57259eb99d dashboard f898cd5d-c9f2-4f7f-9834-d8d240f8e087\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:33.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-24fe237e4260201df283",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | applied in a second tab, then back in the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7434,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d66248a0-2320-48cf-a653-8c18483708f0 pipeline 36667122-1df7-43e5-ae78-1401ac0dfebe outputs 4b029fe9-ab79-47ae-9d47-76e6cef427f7 dd396405-701d-43e5-ab50-ff1162269253 dashboard 72e58c3e-a2b0-4a5d-bed2-26453b351315\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:39.772Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-57bcb3c4eff3e12fef67",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 135,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | late answer, reader left, screen opened without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9943,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source b8591629-cba6-42e7-a759-797b408ef6f3 pipeline f3e2cefb-aab9-40f3-9102-89a587cffa33 outputs 90bf7a87-b88f-4879-95fa-cd0e3ca5b290 3bba10a5-bfdf-4e01-893f-31f11b8a6935 dashboard cab50c5b-5708-440d-84ed-13485438c3a8\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:47.211Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-31df4d6af80eb13085bb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 155,
+              "column": 9
+            },
+            {
+              "title": "datasource-update | late answer, reader left, back and follows the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 150000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10001,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 72362ad4-c3e8-4e89-9345-55e123439151 pipeline 1b311090-f53c-4503-99fa-bc87ad7c6ed9 outputs 7baf971e-3611-4df1-a1c6-8ab270b21dd3 0289c469-d0d0-4a68-9230-9ffe4c212ff3 dashboard 4972fb25-48c3-4db0-a488-985702b3d468\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:35:57.162Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-d030d084818f80b91983",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 173,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5516,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 26740a0a-7ebf-4f02-85e7-9fa3598ed891 pipeline 69918909-ef9b-4f93-b1f7-f7251157a675 outputs c3d15582-1484-41db-a363-46a5d490ce1e 612fb1f9-7f77-4466-909e-9a5ae1fa0dfd dashboard 61157b06-16f5-4037-9246-46fdf1b236c5\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:07.169Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-25adbfa2f0fa073eea56",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6012,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 9c68a8b0-d4e9-4ab6-85bc-0e23e1c17c96 pipeline 34715719-0bb5-433d-80be-eeb6d0cb1ab7 outputs c1137850-5074-4f66-8ac1-78a1da2ab1d9 9f30d4db-0dc7-4092-838e-3f331501145c dashboard 90a95bd1-da1a-451e-bf35-7e3d9c984a4a\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:12.692Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-35cf46ded19f055daff3",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6301,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 8a8e5020-07b1-4df2-ba58-ac395ae72ec3 pipeline aa22006e-794c-4d50-ac9c-6994817c8b20 outputs 6c5aff59-56cc-4797-a982-f493d4d55dbd 8202157e-5146-4956-bac5-b25d57fb2e47 dashboard 00becb07-eccc-448a-98f3-62b971ead9b0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:18.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-883cba1c6d1ceb8d22a8",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "datasource-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "datasource-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5892,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 8e9098e6-e1c4-48e1-b379-e4a95a179af8 pipeline 3e4eede0-010b-4f4c-8865-292c4e36f87d outputs bf8cecc9-bc7f-47d8-84e8-38c5935f440e bec1e165-f219-4901-b2b1-5aad35f6ec45 dashboard b2adf722-8996-4c65-aaad-9d84d4c9e22a\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:25.020Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-9380995586ac676d4c6d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "datasource-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5914,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 16c65930-38fa-45b0-9ac1-7377e658b74f pipeline af137207-18da-47d9-8a22-b4b15f9912ca outputs e8e3c229-6ddb-4918-9cef-38692c6f904b 0aa47b1f-b3ec-42a8-8484-384aa96268ee dashboard 165b3e39-4566-4233-8d0b-df64da86de52\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:30.918Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cd5227640fe2f4c1fd61",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "datasource-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5883,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source b91d63d4-19ed-476f-a9e7-1ab394b0e171 pipeline 1d06eaf6-2858-46ca-b40a-4c1c796a1481 outputs 37366aae-aaf2-4b3c-91bd-8b0bbb78b5a0 c49fd7ee-b3e9-4c93-a681-d20fc17e75c4 dashboard 79caecb8-24e6-42fe-a4a2-976ff3bdffff\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:36.839Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-4597bd9dfa3f22050782",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6075,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 75354fe0-d401-43b8-a76b-f85817e7b441 pipeline 79c6c7d7-a495-4b84-8dd3-1736daa91a58 outputs 1192450b-ebf2-4f02-ab74-d08b1f925e13 4b3735d3-823d-499b-9952-20868661fb07 dashboard 296278f2-c16c-4794-a9e5-508abfe530ce\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:42.729Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8ae100879e951d58eadb",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5784,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ae17193f-03a1-46e2-a69e-06cfcabf30cf pipeline 199b54d1-8785-42d9-9714-b32a1622cb40 outputs 33218588-3795-40c9-8704-db183a5d359e c6bb269f-d353-4f1d-9b99-901763b78676 dashboard e269f86d-692b-4a72-8561-301a11f8f835\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:48.813Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-804f74da828cec403330",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6127,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 2e32cfbf-6915-4e78-b4fb-5b8f25bc350b pipeline 4a6fd76e-6a6e-4b65-854f-a85a87ee720d outputs 162a7de3-e6cd-4790-a681-2b957a175055 26bd46b6-7bfe-4dd0-b01b-cc9000c902a3 dashboard 3c052651-8b45-412a-b1e4-98fd681e7e69\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:36:54.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-8d1bd23edb54982cdfd9",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5409,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source e654916b-761d-4785-aa89-3936ccc0fdb5 pipeline 346ba9ed-b7f0-4b86-b55a-aca98384fcbb outputs 6c57bdd3-a348-4fe0-90c7-151fdf86f074 7045be66-ef6a-4e7f-9d5f-ef9791baa1cd dashboard 6d986554-9d99-4c19-9041-19d8d3011d43\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:00.737Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-c78ca68c98e912da0231",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6133,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 24e20a65-4d0c-477d-91f2-0aa80c6e1df8 pipeline 3be98eb0-1de8-45c3-a6b2-839de3e12621 outputs 483db6c4-918b-4a25-894c-b8fe1731b05f f72516f5-f288-4911-a0d2-d63075995afa dashboard e446b181-a522-4ea8-b3b1-8086204cca9c\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:06.153Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-095821ec0a31daf9d286",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5417,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d737b145-db6b-4502-8ba7-5327f8b527d8 pipeline 32b40d8c-9ec5-4536-8aef-8d067b4d5e80 outputs fafefaea-e9e6-4719-aebc-284cbfdcca9b 6eb8778a-5304-4654-9cc8-ee5d90f7d4c4 dashboard eb76a014-68bf-4504-b4b3-f1a2e88224da\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:12.292Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-559262cc0fbaf50adf30",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "output-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5145,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 8aa48aaf-a707-46a2-82e0-fa1ff14f1e01 pipeline 17a41db3-ad6e-49a6-8619-ea3925ae4711 outputs cec5f854-e125-476c-b32d-bad64578b09c 79b18117-32c0-4f1f-b3e4-a544027a74f5 dashboard aa1da075-1955-40f3-b717-30f8b87813e6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:17.714Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-a0d6b96f27fd3f511d8a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "output-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5369,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 27ec99da-6bbe-4558-aac9-c07b830d6e3f pipeline 896b5514-40dd-48cf-b54a-9b36e36d8445 outputs 2c38c95a-77c7-4aee-b8dc-fe1c70a044ae 442c9c1b-d5c5-441f-b390-962a3daef0a0 dashboard 1c83d77b-9abc-472d-a8db-76b7001da571\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:22.866Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-3a8ef8c4ecda82ab115d",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5549,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d5d95e97-46d6-4676-8b3e-af967282fb7b pipeline f68710c8-09ce-4f6b-9a08-8d96292a4336 outputs 436514b2-657a-4350-8e70-68157a215ded fae3d2f2-bc12-4bef-b007-402aba830e85 dashboard 3c082380-f7eb-48b4-994b-1b8664c48516\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:28.242Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-72bf22efc1bca760485f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-update",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-update | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5630,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source a75c2e2a-c8c1-4ba6-b88f-64b1be31ac5f pipeline a12665f2-f906-4188-a2bc-0ccb304f27e0 outputs 9c387a8c-d88a-42d7-a5c0-e2fa6d0e8b4d e65a866d-e905-4121-a6c0-8e1185c87b4e dashboard 69bf6e9c-1a29-4a4f-8719-ca9a7b7bc0e6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:33.797Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-6ae52202c4c51e57063c",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-update | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6176,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source e0203c35-eca7-4aa5-81ed-4eec1fc835e3 pipeline 9ece0cbb-501f-4219-b8ba-1af3c560676a outputs ffa3c15d-2c7d-4bfa-9d44-a7b651ff3bfe f9891f5e-2244-4486-aff3-10cea40739de dashboard fd283aec-afcf-4781-8574-4616939e7189\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:39.434Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b517fade451e6767ae56",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-update | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5786,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source e3383357-9008-4c83-b77b-51f16bbc724f pipeline 0bcf1eba-ee95-4374-9a6d-a133010dd396 outputs 09e473d3-bc1f-4695-bdca-3ac91ad4c36d 33c207d0-ab9c-4d0a-98af-81e5fb5f8364 dashboard aeab25d7-5f09-460a-baa4-f56eeeb6b739\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:45.615Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-cbe5016ac892d10d360a",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-create | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5265,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 114a5070-80f5-4fc6-bf7e-bfe9761dff34 pipeline 418beb6f-b9d6-4bfd-819a-4321a7153070 outputs 3c2b0dde-5b55-476c-949c-d1c5dd147c77 9485173d-a929-4f46-a085-38f2efacdf55 dashboard a6a2fb8a-7fd6-48a8-9e9e-e38266224fdc\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:51.407Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-dcb1964e2f44e0fa32fd",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-create | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5734,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 74e04962-3371-4bb0-8c3a-468361821094 pipeline 4d314432-0372-4483-ab4e-6d8581958a61 outputs 01f8d787-f9a2-41df-af86-e2dbdbc6c240 2b0cc861-bd83-4f40-bf05-76933b469671 dashboard 15d15204-4396-437a-b4fd-eeec808e2c28\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:37:56.678Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b252cc4443d842b31ff7",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-create | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5287,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source bf1f9780-07fc-467a-a056-54cf10511104 pipeline b10bc03f-a226-470a-bf97-2fc20fd99288 outputs e167a371-d663-4072-abc4-9f817badf825 a33c93bd-8c9f-4074-a388-da7d78544c9d dashboard d10ef95b-7a23-4ab7-b352-ed7aa3cae0b2\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:38:02.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-b9d5b2d5a060d81fef82",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "step-delete",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "step-delete | apply here",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5107,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 8dabd3be-29ac-4c5f-8397-b583ebce84f9 pipeline 505f0f9d-9783-44c0-a012-4af0e0cde45e outputs 1fdde930-3470-4828-98a1-5b0fe1ace220 ef7d2651-2acb-4573-b747-e93406cd6550 dashboard 5cc52327-1b48-4c48-abd5-732db349e39a\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:38:07.710Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e74f1ecf1097d61f412f",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 95,
+              "column": 9
+            },
+            {
+              "title": "step-delete | undo from the toast on the affected screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5485,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ed485672-7828-43ce-9275-048d9d2c3f3f pipeline 6888bcdf-1c5e-4798-b69e-d3b4d2e436c6 outputs 46577dcf-4f98-4c82-8620-488a3a46840b 66dfef5d-2117-4b6c-b1ab-c3151eccee16 dashboard 5f360636-b819-41ef-a817-9931363290e0\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:38:12.823Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-e3321001702d16d65d80",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "step-delete | undo from the conversation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5458,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source ca2870cf-62fa-4650-bc2f-54224a42bc2c pipeline 11f548a9-b4e9-4f39-95e3-475ab1fd4e20 outputs 8b3438d8-11ab-4e80-bd5b-bf186e6a9e36 5c3ac434-22a2-4a46-b19d-c9f27fde2e6e dashboard e2c6574f-78c0-4557-9bd4-639c62b83dfd\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T04:38:18.314Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-49009bfae023a0cfa7d4",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 119,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T04:30:03.070Z",
+    "duration": 500914.571,
+    "expected": 94,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

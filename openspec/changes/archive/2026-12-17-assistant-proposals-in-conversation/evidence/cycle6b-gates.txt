@@ -1,0 +1,5 @@
+jest full: suites 1257 failed 0; tests 12757 failed 0; success true
+lint, format:check, typecheck, frontend build: exit 0
+default matrix+open-page run (2 workers): {"startTime":"2026-12-16T03:42:27.894Z","duration":77856.114,"expected":18,"skipped":77,"unexpected":0,"flaky":0}
+broader e2e (hel2043*, hel2042*, hel1230, hel1457, hel1657, hel1615*, hel1575 own-edit, hel1631*, hel1684*): {"startTime":"2026-12-16T03:43:46.221Z","duration":574241.974,"expected":115,"skipped":77,"unexpected":1,"flaky":0}
+  1 unexpected: hel1684 "insert step: a draft entry" (render timeout on .spine-row); rerun --repeat-each=3: {"startTime":"2026-12-16T03:53:42.098Z","duration":86259.318,"expected":12,"skipped":0,"unexpected":0,"flaky":0}

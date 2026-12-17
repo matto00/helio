@@ -187,6 +187,7 @@ function makeStore() {
         scheduleError: {},
         scheduleSaveStatus: "idle" as const,
         scheduleSaveError: null,
+        definitionChangedOutside: { pipelineId: null, seq: 0 },
       },
     } as never,
   });

@@ -38,6 +38,10 @@ export interface AwaitSavedTurnOptions {
   intervalMs?: number;
   now?: () => number;
   sleep?: (ms: number) => Promise<void>;
+  /** HEL-2043: the first read happens at once instead of after one interval ("Check again"). */
+  immediate?: boolean;
+  /** HEL-2043: checked after every wait and read; true ends the poll with `stopped` (the card unmounted). */
+  isStopped?: () => boolean;
 }
 
 /** True when the request ended without the turn's own answer: no response at all (the browser's bare "Network
@@ -113,25 +117,56 @@ export async function awaitSavedTurn(
   idempotencyKey: string,
   options: AwaitSavedTurnOptions = {},
 ): Promise<SavedTurnResult> {
+  const result = await pollConversation(
+    id,
+    (detail) => detail.lastIdempotencyKey === idempotencyKey,
+    options,
+  );
+  if (result.kind === "done") return { kind: "saved", detail: result.detail };
+  // `stopped` needs an `isStopped` option, which cut-off recovery never passes.
+  return result.kind === "stopped" ? { kind: "expired" } : result;
+}
+
+export type PollConversationResult =
+  | { kind: "done"; detail: AssistantConversationDetail }
+  | { kind: "stopped" }
+  | { kind: "expired" }
+  | { kind: "unreachable" }
+  | { kind: "session-changed" };
+
+/** The poll both HEL-2038's cut-off recovery and HEL-2043's applying-proposal card use: `GET /:id` every `intervalMs`
+ *  until `isDone(detail)`, the window (`windowMs`) ends, the session changes, or the server cannot be reached. It only
+ *  ever reads. */
+export async function pollConversation(
+  id: string,
+  isDone: (detail: AssistantConversationDetail) => boolean,
+  options: AwaitSavedTurnOptions = {},
+): Promise<PollConversationResult> {
   const {
     windowMs = RecoveryWindowMs,
     intervalMs = PollIntervalMs,
     now = Date.now,
     sleep = defaultSleep,
+    immediate = false,
+    isStopped = () => false,
   } = options;
   const startEpoch = getSessionEpoch();
   const startedAt = now();
   let networkFailures = 0;
+  let first = true;
 
   for (;;) {
-    await sleep(intervalMs);
+    if (!(immediate && first)) await sleep(intervalMs);
+    first = false;
+    if (isStopped()) return { kind: "stopped" };
     if (getSessionEpoch() !== startEpoch) return { kind: "session-changed" };
     if (now() - startedAt > windowMs) return { kind: "expired" };
     try {
       const detail = await getConversation(id);
+      if (isStopped()) return { kind: "stopped" };
       if (getSessionEpoch() !== startEpoch) return { kind: "session-changed" };
       networkFailures = 0;
-      if (detail.lastIdempotencyKey === idempotencyKey) return { kind: "saved", detail };
+      if (isDone(detail)) return { kind: "done", detail };
     } catch (err: unknown) {
       if (getSessionEpoch() !== startEpoch) return { kind: "session-changed" };
       const status = isAxiosError(err) ? err.response?.status : undefined;

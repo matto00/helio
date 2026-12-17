@@ -1,0 +1,1256 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "list"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-dashboard-proposal-card.spec.ts",
+      "file": "hel2043-dashboard-proposal-card.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12839,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 35f367ca-6811-4611-8f49-ca424ff916c9 pipeline dc6fae1d-d8ec-4df1-87aa-58ba29a53c49 outputs 3d17375f-cb8c-4171-8b9a-0d9431afe68b 0a634e88-3078-4967-a4e5-483de3d6baa3 dashboard 6c385f71-ed88-4e45-b7ab-6db032f169c6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:16:59.262Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-25766df57694defb4c49",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12828,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ff481f0d-df84-4d8d-9dea-d85c17f7a55c pipeline 7df6e936-8e25-4e8a-b332-bd6b74e95692 outputs a3567491-da85-4390-b3e7-cd2f3180866c b300ef9a-1b50-4397-a165-45a192291a24 dashboard 9f34452c-f45a-4110-b760-c799424f9bc5\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:12.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-8dd8b3e1cb0def712cc2",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 51,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 390px light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13664,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                      "column": 25,
+                      "line": 102
+                    },
+                    "snippet": "  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                        "column": 25,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 67a95a14-f7bb-4f60-b3e2-703950f873fd pipeline 937937a6-d986-4288-957e-91e58fb8e4bb outputs a0f96864-29e5-48ed-991b-256744895b2c 8af003eb-1187-4107-80cf-d5521da1f029 dashboard 2e92fb52-8b62-4efa-9f2c-d043f8280d8d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:25.089Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-546c6-then-refresh-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-546c6-then-refresh-at-390px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                    "column": 25,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "46919be87969029213c5-0c988181be9c673a2f01",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 70,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11887,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 14f5a48d-065e-432c-afc0-a1091ce7fceb pipeline 2e531915-bda9-4a0e-a14f-7c518e0d3489 outputs 9a753a56-96e2-4166-b352-4e827a59314b 5a920f82-3981-4d32-a908-362b02417f90 dashboard 02f4e9f1-b3a3-499c-98df-2789dc440d94\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:39.936Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-8cf66f45ca01b4a6f17e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10865,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8eb08d3b-d9a2-4a7c-9a6c-2204526c1392 pipeline 97dab9d3-2bf4-4d78-973e-e5a31bfe15b5 outputs 67589af2-1538-44e2-8da4-d11b5b0d9453 0f477b48-4cbf-4d67-8baf-fcdc8317173a dashboard a535b985-137c-4546-b511-ab646130d8dd\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:51.905Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-562892e34cb7d83f8f81",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 51,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 390px dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7614,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                      "column": 25,
+                      "line": 102
+                    },
+                    "snippet": "  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                        "column": 25,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source d816305c-7d12-44dd-b045-e537d80f7fd6 pipeline a5a238de-0e13-413f-a086-5eb4be7476b6 outputs 3b8c6a32-ba80-4a07-8fd1-cfc3562e57bb 573a27b1-181d-49a4-9df8-67378347e9ba dashboard 6ad6661c-1796-4d4a-b24b-4b4227a49a92\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:02.778Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-31a42--then-refresh-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-31a42--then-refresh-at-390px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                    "column": 25,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "46919be87969029213c5-3328731813052500a71e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 70,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6575,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6e1f8cf8-2265-43be-839d-6b76bd15fc31 pipeline 8d7f291a-09b9-482e-9f85-f0f1ccc73d05 outputs 5f8c360f-5591-456e-ad68-bb96d04e590d eafe648a-9449-4e13-934b-7149085812be dashboard 8f95e8d2-4900-4693-80bd-5bf9f6802aad\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:10.857Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-a48233a24b02ca9256eb",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5872,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c5ce41cb-952e-4e0e-a368-96169d9c376f pipeline a5ebea3d-003e-4829-8694-f9af74706d4a outputs c0f0a734-56de-4630-b4fc-fc2d8c9d6174 cff1d94a-9523-4ef8-b721-df7ffc9102d5 dashboard 09b4058f-e3ab-46b2-9485-2d0b5d045cd7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:17.476Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-d68af3658a175a20783e",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 51,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 1280px light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6529,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                      "column": 25,
+                      "line": 102
+                    },
+                    "snippet": "  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                        "column": 25,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 0bd5352a-37a8-42fc-bec6-b3eda61fc2dd pipeline 0a3dee63-884c-4dc3-a5b1-8e9412c65297 outputs 79adacd7-5e52-4658-862a-cd5ec214c5b8 9835f06c-3382-4a3f-86db-17accee0f158 dashboard a1b5cfc4-1808-4b95-a592-73fad9d1749f\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:23.354Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-6339a-hen-refresh-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-6339a-hen-refresh-at-1280px-light-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                    "column": 25,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "46919be87969029213c5-1b05ee50b06c3c7abd71",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 70,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: apply, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6358,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 41f50668-d22a-4dcd-af79-ca8961253d2a pipeline 37acd375-97aa-4a9c-b88d-5a42958657e7 outputs fc0e1b16-ff65-498a-95dd-24ac88983b59 0ec99e12-3c7d-43dd-a9e1-5830b88f1cee dashboard cca98045-9cf2-457b-820d-31ef81d79510\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:30.317Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-7c721be68522c1c2e9a9",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 23,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: reject, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5874,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ce63c468-d68d-45ad-9547-ab98247347bc pipeline 491fb3ee-32c4-480a-b39f-3ef99a100a05 outputs 68e1e60c-8071-40a8-ad2d-eb6dcea1864e cd6ae654-8a2e-4375-bdb2-8a188e2e67b0 dashboard e01d5820-4a99-40a7-9a14-aea7a46402f0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:36.720Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "46919be87969029213c5-858272500653ff8a6d1a",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 51,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 dashboard: failed apply, retry, then refresh, at 1280px dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6463,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                      "column": 25,
+                      "line": 102
+                    },
+                    "snippet": "  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                        "column": 25,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m2\u001b[39m\n\n  100 |         page.locator(CARD).getByRole(\"link\", { name: world.dashboardName }),\n  101 |       ).toBeVisible();\n> 102 |       expect(applies()).toBe(1);\n      |                         ^\n  103 |\n  104 |       await page.reload();\n  105 |       await expect(page.locator(CARD).getByText(\"Applied\")).toBeVisible();\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts:102:25"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 9f75df3d-0430-423e-b559-37131ada179d pipeline f55be592-dba9-4bc2-9770-50775805245a outputs 0d4f89f6-6012-4916-8bff-ef7256bae3e1 21e50305-7fb6-4da1-b99f-14319e74275a dashboard 5828b17d-38f1-4c2b-8f12-bd41822d88c8\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:18:42.600Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-3e75e-then-refresh-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-dashboard-proposal-3e75e-then-refresh-at-1280px-dark-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-dashboard-proposal-card.spec.ts",
+                    "column": 25,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "46919be87969029213c5-3bea738a4d0281464f91",
+          "file": "hel2043-dashboard-proposal-card.spec.ts",
+          "line": 70,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "title": "hel2043-patch-proposal-card.spec.ts",
+      "file": "hel2043-patch-proposal-card.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12830,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6b591591-3065-44b5-9f54-5d5e301cf7b7 pipeline ec78a8b9-a87d-4360-bb54-1c6b627d62f5 outputs 068a31d1-630d-4bcc-9e55-d075609c50a2 8b8daf15-fd2d-4ae5-82e8-a3022a5e170a dashboard 86076b2c-5a03-40dc-a9cc-42f38c5c9895\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:16:59.218Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-1e56348a33e5cbc7dc5c",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 24,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 390px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13400,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 8fd7bf9c-9d83-4588-afda-7530108f7e7f pipeline fe0b2fa3-d102-4bf5-8b6d-e2af1b792347 outputs df591101-3a86-4fba-807d-c766acf2f087 933ddfab-86cc-4bc4-8afd-4978fb740903 dashboard 9fcffeb0-dba9-4a26-ae16-f12012a21c88\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:12.203Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-f242f6eecc3b6276af5d",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 55,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 390px light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "timedOut",
+                  "duration": 120114,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts",
+                        "column": 57,
+                        "line": 100
+                      },
+                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.proposal-card').getByRole('button', { name: 'Apply' })\u001b[22m\n\n\n   98 |\n   99 |       // Retry re-previews first; the re-preview fails, so no second apply is sent and Reject remains.\n> 100 |       await card.getByRole(\"button\", { name: \"Apply\" }).click();\n      |                                                         ^\n  101 |       await expect(card.getByText(/Couldn't preview these changes/)).toBeVisible();\n  102 |       await expect(card.getByRole(\"button\", { name: \"Reject\" })).toBeEnabled();\n  103 |       expect(applies()).toBe(1);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts:100:57"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c59cd267-839e-41cf-9f62-18b590195264 pipeline aa1a02a0-5b27-4abc-a0f5-2b5880924dc0 outputs 5822d4f4-fe20-44d0-8e62-6a48666c8414 f50e2ca2-0c1d-4061-a2dc-cc9bbacff0b2 dashboard 1618c84b-81a5-4571-9b08-541d1a265b5b\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:17:25.617Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-13771-then-refresh-at-390px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-13771-then-refresh-at-390px-light-dev/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-16a03798da31f84f74d1",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 73,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7350,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source dc07bcb5-d268-4a04-9467-32ecb26bdeba pipeline e0e9b75f-9265-40b3-9cee-39ccfae67b16 outputs 4f187f82-e5cc-46d0-99e7-3db4293a7baf b9bafc3d-73fa-44f6-85f8-d373ff838f48 dashboard 2d263a6f-101d-49d5-a359-60569063af8a\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:19:26.141Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-ee0a8d1b25deffcb4eaa",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 24,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 390px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6583,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 2b7ade4e-7016-47f5-88c8-2ad77386185d pipeline 9144f9dc-8ed9-4b66-ba89-c871177755bb outputs a7e0acff-4a7b-46f6-8555-8a615811ca11 efd07fc7-8806-4dd2-ba71-9291ab6de938 dashboard 1d27eb81-7f30-405d-bec1-04ef76590753\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:19:33.538Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-409c9f52e2941f5f8c71",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 55,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 390px dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 120114,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts",
+                        "column": 57,
+                        "line": 100
+                      },
+                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.proposal-card').getByRole('button', { name: 'Apply' })\u001b[22m\n\n\n   98 |\n   99 |       // Retry re-previews first; the re-preview fails, so no second apply is sent and Reject remains.\n> 100 |       await card.getByRole(\"button\", { name: \"Apply\" }).click();\n      |                                                         ^\n  101 |       await expect(card.getByText(/Couldn't preview these changes/)).toBeVisible();\n  102 |       await expect(card.getByRole(\"button\", { name: \"Reject\" })).toBeEnabled();\n  103 |       expect(applies()).toBe(1);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts:100:57"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 9951bc58-8a6a-4bdb-865b-17d68ca10052 pipeline c7090acb-1826-4c2d-8d06-e214f435f011 outputs 46f82da3-e540-445a-892d-ae9ce1884516 333559e6-6ec9-41a5-b3bd-26a44174b7b7 dashboard 4b2b5c27-e219-4eb8-a7d7-38425577afc4\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:19:40.128Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-be9c2--then-refresh-at-390px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-be9c2--then-refresh-at-390px-dark-dev/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-31dcb65788c4b7df26fc",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 73,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7125,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 4c541d3e-bd38-42c7-b3c1-ea2b72aa4c8a pipeline 50631886-f6cb-41b9-a842-4b028f0ef604 outputs b11f024b-da6f-4b1e-bcee-c28b6c6400e1 f0a2db2d-874f-45e8-bea9-a20acb6a27d0 dashboard 93e73b4d-431c-409e-85b3-4a6aaaa81379\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:21:40.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-a12a47e83ee6b41b114d",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 24,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 1280px light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6088,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 6306deff-6c37-411b-9e35-e063cd109005 pipeline a8c13d55-3e80-4ff9-8202-9aefa5aef3be outputs babc15a3-f6b0-476f-b826-4d06bfd4083c 20e3c91b-5fbe-472b-90c4-7d5b9d098350 dashboard 5befe866-903b-42ea-b110-159dec78e5dd\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:21:47.828Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-c3b374b32c944e95f0f4",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 55,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 1280px light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 120111,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts",
+                        "column": 57,
+                        "line": 100
+                      },
+                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.proposal-card').getByRole('button', { name: 'Apply' })\u001b[22m\n\n\n   98 |\n   99 |       // Retry re-previews first; the re-preview fails, so no second apply is sent and Reject remains.\n> 100 |       await card.getByRole(\"button\", { name: \"Apply\" }).click();\n      |                                                         ^\n  101 |       await expect(card.getByText(/Couldn't preview these changes/)).toBeVisible();\n  102 |       await expect(card.getByRole(\"button\", { name: \"Reject\" })).toBeEnabled();\n  103 |       expect(applies()).toBe(1);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts:100:57"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source ba3a8623-fe58-446a-b440-2b0c1f54a382 pipeline 522bcb78-cacf-4f11-8f5a-64d77e208310 outputs 852980ab-d4bc-4a40-8c50-b5ab54c2fc03 611f62a4-34fa-4f31-b04a-8828b5ab960b dashboard f884c684-30ea-4416-aca8-02121d7c0721\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:21:53.923Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-58930-hen-refresh-at-1280px-light-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-58930-hen-refresh-at-1280px-light-dev/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-2360d7fea0b361bafb14",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 73,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: apply, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6965,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c7e03095-b140-4948-82d7-ddbae5a98a1c pipeline 1dbc6ad5-cf2d-47f8-a5c1-311ac70394d9 outputs 22286ef5-406f-419a-92fd-24990e3ea31c 9d6ae97c-73cf-404a-a160-8c3109d2760b dashboard 7bf1bb00-fcc4-41e5-b9de-65aa358887ac\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:23:54.453Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-78c3818eb08d085f3cff",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 24,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: reject, then refresh, at 1280px dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6020,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a3a9c9fd-137a-4388-9588-98b5265519cb pipeline 39d8011d-5e77-4b79-ba0d-bdd2b14e931e outputs 6e91c3b9-2424-4855-a8bb-c2a268f866bb f59fd69a-8969-4f55-810d-b8507593a0a8 dashboard 2cf566d0-b926-404f-a588-bd746f84c2c6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:24:01.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-ca5cd61ec7b34d96ae34",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 55,
+          "column": 9
+        },
+        {
+          "title": "HEL-2043 patch: failed apply, retry re-previews, then refresh, at 1280px dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 120108,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts",
+                        "column": 57,
+                        "line": 100
+                      },
+                      "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.proposal-card').getByRole('button', { name: 'Apply' })\u001b[22m\n\n\n   98 |\n   99 |       // Retry re-previews first; the re-preview fails, so no second apply is sent and Reject remains.\n> 100 |       await card.getByRole(\"button\", { name: \"Apply\" }).click();\n      |                                                         ^\n  101 |       await expect(card.getByText(/Couldn't preview these changes/)).toBeVisible();\n  102 |       await expect(card.getByRole(\"button\", { name: \"Reject\" })).toBeEnabled();\n  103 |       expect(applies()).toBe(1);\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-patch-proposal-card.spec.ts:100:57"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 23a9b21e-18f3-413d-aadd-53a26179a294 pipeline 615b4f56-c640-4d7f-8c2b-b59cc8f3f204 outputs aedccbd1-0934-4888-b28d-e48392dddfe3 22cebd8d-b382-4740-bb7d-90217d8b13c4 dashboard 7676c11f-1a8f-4158-a34f-b33abb53e277\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-15T02:24:07.493Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-41d16-then-refresh-at-1280px-dark-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-patch-proposal-car-41d16-then-refresh-at-1280px-dark-dev/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8e3d81a607a465f5e83f-94c86a58bf6c75f8b622",
+          "file": "hel2043-patch-proposal-card.spec.ts",
+          "line": 73,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T02:16:58.254Z",
+    "duration": 549502.832,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

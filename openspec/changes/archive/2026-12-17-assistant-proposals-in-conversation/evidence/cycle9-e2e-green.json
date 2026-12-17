@@ -1,0 +1,451 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-table-board.spec.ts",
+      "file": "hel2043-table-board.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "table | applied pins arrive over the open table and the page writes nothing back (server keeps both pins)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11579,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source dbae1099-66e9-4d42-a087-55133150ebb2 pipeline 00c14889-66ed-457c-842b-ce8d2c5423a9 outputs 3c8e87f1-8b68-4bbc-bcfd-be4039f135f0 2e7575f9-c296-464c-b5c9-a697c885bfd4 dashboard 50a77913-1587-46ff-a2bf-51fd2d833651\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:32:13.562Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-c7ed8c64ef836bcf24da",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 83,
+          "column": 5
+        },
+        {
+          "title": "table | an applied sort shows on the open board card",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8198,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 22339a51-3085-4021-8c77-6ac2bc564890 pipeline b2bd9313-e43f-4d36-8e38-d58771961f82 outputs 99348eb9-68a3-4260-ab34-01f47f304956 3f64f80b-baa6-4290-93d5-264992373dd6 dashboard 51448b0f-b78f-4796-96fd-d0e31a3a57e5\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:32:25.217Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-173e53249c30739c46a1",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 101,
+          "column": 7
+        },
+        {
+          "title": "table | an applied sort shows in the fullscreen view open while it lands",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6416,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source e586e5ec-394f-4467-8cf5-dc2779235010 pipeline e6c2f9f9-8c5c-4cfe-b036-c0d9ad4166fd outputs c85fb510-ec65-4284-b1bb-26140c821299 164f847b-1cce-4959-b7c5-385329081eb4 dashboard a7dce1f8-74a9-4132-9908-8970e311b0b9\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:32:33.422Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-fa45383387f355f7499e",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 114,
+          "column": 7
+        },
+        {
+          "title": "table | an applied sort shows on the phone layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5561,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source f7910431-b49f-4029-b250-bb74469b3e46 pipeline 278435e4-84ce-4d84-8d79-9ecd656ed3c9 outputs fea2d859-e187-4551-abaf-7384e220ce58 78096e94-acb3-4c43-8e82-20728f180061 dashboard f74718de-1d15-492d-a835-e1c52d7cff01\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:32:39.846Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-ba174552a35bd0204213",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 128,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows on the open board card",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7223,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source a8d03fdd-8b72-4e42-adb8-ed65c97a423a pipeline 57362d0d-226e-44b0-ba6b-867cc52c45be outputs f9c412d7-26f1-40bb-bfd1-5724e35987d6 72659deb-9902-411c-a9c5-b6236403a80d dashboard 427f7561-8c90-4666-a31a-ad33b9bdfbca\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 132
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:32:45.413Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-c476935c89930ce9b66b",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 101,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows in the fullscreen view open while it lands",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6029,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3c83338a-d1c4-4c99-a007-bf3c9961e648 pipeline 11c7d5fb-03df-4851-bcbe-1ed5e5ba748a outputs eeacd56e-d046-4783-81b4-8b98ef406ae7 6bd718e2-e923-4048-ac3e-fb8f73515022 dashboard 9a90ba63-88b9-4279-9e11-ab3abcf7c2d3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 13
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:32:52.642Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-875f551c302d1774c54e",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 114,
+          "column": 7
+        },
+        {
+          "title": "table | an applied filter shows on the phone layout",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4717,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 0df23961-8b0d-4dbd-9705-b317de2d4e9c pipeline 8c6cefb3-2b05-408a-8d36-657b263296ed outputs ead6d5d0-95ad-4462-93c5-88697ebbbaf8 7aac55d1-2202-4bb9-86fd-cd628a666c9a dashboard 2fd54d5b-ca1a-4f45-b765-08f8a9a2c8b0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toContain\"",
+                      "duration": 120
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:32:58.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-87b783d58c6ad02d58b7",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 128,
+          "column": 7
+        },
+        {
+          "title": "home | an open Home shows a pipeline renamed by an apply, without leaving and returning",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4688,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 177deaf7-24c8-44fc-9d72-a36c88189065 pipeline 68658b18-f4f4-41bc-b8ec-a592af8f3358 outputs ab22e949-710c-4fca-944d-ff53fdee7721 6a233e1e-2aa7-4d91-97b2-eab66fdd0a7e dashboard e917f505-e630-415c-8d94-4fb4ea85f351\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T18:33:03.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-4076b6654eadc28293a2",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 151,
+          "column": 5
+        },
+        {
+          "title": "home | an open Home shows a renamed key-number panel after an apply",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7474,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b1197453-b2de-4a35-be11-da796544c459 pipeline c7f5dbca-8136-40dd-a3b0-5d56f2ff3f6e outputs 65a52434-9f2d-4658-8ee8-fce76135f375 f1e77088-d081-482c-8479-89154b22b81e dashboard f73be46f-d14a-4de9-95b9-11d25146b2cd\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 114
+                    }
+                  ],
+                  "startTime": "2026-12-16T18:33:08.091Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e596a6a7e01ddb8b3f3e-bf482056cc8030dbf6d5",
+          "file": "hel2043-table-board.spec.ts",
+          "line": 184,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T18:32:12.998Z",
+    "duration": 62654.379,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,2326 @@
+Run starting. Expected test count is: 0
+AssistantConversationRoutesSpec:
+POST /assistant-conversations/:id/converse
+- should persist the new turns on success -- a subsequent GET returns the identical transcript (tasks.md 6.3)
+- should send the system prompt in the wire system field on the second POST and never persist it (HEL-1718)
+- should persist EXACTLY the typed message (never the internal system prompt) as the first turn's content for a brand-new conversation
+- should return the mapped error status and persist nothing on a real Claude/transport failure (tasks.md 6.3a)
+- should return 502 saying Claude declined the request on a refusal, and persist nothing (HEL-1636)
+- should return 503 when assistantServiceOpt is None, while GET /assistant-conversations still works normally (tasks.md 6.4)
+- should a second user cannot converse with the first user's conversation -- not-found, no turns persisted (tasks.md 6.5, real Postgres RLS)
+AssistantModelSelectionRoutesSpec:
+an unknown model id (5.1)
+- should be a 400 on converse with no model call, no charge and nothing persisted
+- should be a 400 on PATCH and leave the stored model unchanged
+- should never reach the wire as a raw client string even when it is a prefix-valid-looking id
+a converse carrying a model
+- should send exactly that id, store it on the conversation and stamp the answer with the response model
+- should keep using the stored model on later turns that carry none
+- should record each turn's own model when the model changes between turns
+- should persist nothing and charge nothing on an idempotent replay (skeptic note b)
+the model a conversation uses (effectiveModel)
+- should fall to the user default, then the server default, when the stored model is no longer selectable
+- should send the server default with today's behaviour (no catalog rules) when it is not catalog-defined
+- should keep the catalog rules and weight of a catalog server default that was narrowed out of the picker
+turn records
+- should never take a client-supplied model: it is stripped on create and on /messages
+a new conversation and the user's default
+- should start on the user's default and clear back to the server default
+the weighted beta counter
+- should charge Haiku 1, Sonnet 4 and Opus 8
+- should deny Opus but allow Haiku when 3 units are left, naming the model
+- should never count an owner
+GET /assistant-models (D8)
+- should list the selectable models with weights, the server default and the caller's resolved default
+- should narrow to the configured selectable set and refuse a free-tier caller
+AssistantModelSwitchSpec:
+switching between catalog models across turns
+- should never send claude-haiku-5-5's thinking to claude-haiku-5-5, and answer both turns with a tool call on each (claude-haiku-5-5 -> claude-haiku-5-5)
+- should never send claude-haiku-5-5's thinking to claude-sonnet-5-5, and answer both turns with a tool call on each (claude-haiku-5-5 -> claude-sonnet-5-5)
+- should never send claude-haiku-5-5's thinking to claude-opus-5-5, and answer both turns with a tool call on each (claude-haiku-5-5 -> claude-opus-5-5)
+- should never send claude-sonnet-5-5's thinking to claude-haiku-5-5, and answer both turns with a tool call on each (claude-sonnet-5-5 -> claude-haiku-5-5)
+- should never send claude-sonnet-5-5's thinking to claude-sonnet-5-5, and answer both turns with a tool call on each (claude-sonnet-5-5 -> claude-sonnet-5-5)
+- should never send claude-sonnet-5-5's thinking to claude-opus-5-5, and answer both turns with a tool call on each (claude-sonnet-5-5 -> claude-opus-5-5)
+- should never send claude-opus-5-5's thinking to claude-haiku-5-5, and answer both turns with a tool call on each (claude-opus-5-5 -> claude-haiku-5-5)
+- should never send claude-opus-5-5's thinking to claude-sonnet-5-5, and answer both turns with a tool call on each (claude-opus-5-5 -> claude-sonnet-5-5)
+- should never send claude-opus-5-5's thinking to claude-opus-5-5, and answer both turns with a tool call on each (claude-opus-5-5 -> claude-opus-5-5)
+- should be detected by the fake itself: a request holding another model's thinking block gets a 400 (positive control)
+AssistantServiceSpec:
+converse
+- should produce a dashboard proposal from a scripted find + propose_dashboard sequence
+- should produce a pipeline proposal from a scripted empty find + propose_pipeline sequence
+- should produce proposal = None for a find/get_resource-only sequence with a final text-only response
+- should record only the eventual success when an earlier propose_dashboard attempt is rejected
+- should resolve a hop-budget-exhausted result for a 13-tool_use-attempt sequence (ceiling 12, HEL-1637)
+- should carry the executor's propose-call counters on a failure-budget-exhausted outcome (HEL-1637)
+- should capture exactly one proposal when a single hop contains two successful propose_* calls
+AssistantProtocol.assistantTools
+- should contain exactly the 7 expected tools, including test_connection, none apply-shaped
+AssistantPatchSetInjectionSpec:
+an injected propose_patch_set pipeline create
+- should make zero rest source fetches and return a refusal (inline rest_api root)
+- should make zero sql source fetches and return a refusal (inline sql root)
+- should control: after an admitted test_connection to a host the user typed, the same rest root previews and fetches once
+- should control: after an admitted test_connection to a host the user typed, the same sql root previews and fetches once
+PatchSetPreviewRoutesSpec:
+POST /patch-sets/preview
+- should return 200 and an Output-level diff for an output update, writing nothing (HEL-1239)
+- should return 200 and an Output-level diff (after = null) for an output delete, deleting nothing (HEL-1239)
+- should return the computed diff, and a subsequent read of every named resource shows it unchanged (6.6)
+- should reject a cross-owner edit identically to the target dashboard's own existing PATCH route -- 404, no mutation
+PatchSetDashboardBackgroundSpec:
+a dashboard appearance patch-set
+- should preview, apply and undo a gradient canvas, undo restoring the prior canvas
+- should preview, apply and undo a texture canvas, undo restoring the prior canvas
+- should preview, apply and undo a image canvas, undo restoring the prior canvas
+- should undo back to a prior canvas of another kind
+- should refuse the whole set when an image canvas names a foreign upload, writing nothing
+PatchSetPreviewStepKindRoutesSpec:
+patch-set preview of a pipelineStep update
+- should preview a position-only update for a convertformat step and agree with apply
+- should preview a config update for a convertformat step and agree with apply
+- should preview a position-only update for a analyzewithai step and agree with apply
+- should preview a config update for a analyzewithai step and agree with apply
+- should preview a position-only update for a generatetext step and agree with apply
+- should preview a config update for a generatetext step and agree with apply
+DashboardApplyProposalBackgroundSpec:
+dashboard proposals with an appearance
+- should validate and apply a gradient canvas
+- should validate and apply a texture canvas
+- should validate and apply an image canvas for the caller's own upload
+- should keep the appearance when the proposal also carries panels and a layout
+- should refuse a foreign upload at validate and apply, creating no dashboard and no panel
+- should refuse a missing upload with the same message
+- should refuse an unknown canvas kind, naming the field
+- should refuse a gradient with one stop, naming the field
+- should refuse an appearance missing a colour, naming it
+- should behave exactly as before for a proposal without an appearance
+- should name a missing dashboardName in the 400 exactly as before
+- should name a missing panels in the 400 exactly as before
+- should carry the (field: dashboardName) path for a wrong-typed dashboardName
+- should carry the (field: panels) path for a panel missing its title
+- should carry the (field: appearance) path for a wrong-typed colour
+- should keep the authoring repair prompt naming the missing member
+ProposalValidateRoutesSpec:
+the validate routes
+- should require authentication
+- should answer 200 {valid:true} for a passing proposal and create nothing
+- should answer apply's status and message for a rejected proposal, identical to the apply route
+- should answer 429 with Retry-After once the source-fetch budget is used up by an inline rest root
+DashboardApplyProposalControlsSpec:
+POST /api/dashboards/apply-proposal with panel controls
+- should persist an eligible control on the created panel, minting the id and defaulting the label
+- should reject an ineligible control with the panel write path's message and create nothing
+- should reject a control with an unrecognized attribute instead of silently dropping it
+FilterConfigRestorePathsSpec:
+patch-set undo
+- should restore an EDITED stored neq filter with its neq configuration, reported as restored
+- should recreate a DELETED stored neq filter with its neq configuration, reported as recreated
+patch-set apply rollback
+- should put an edited stored neq filter back, not leave it unrecoverable
+- should re-create a deleted stored neq filter with its neq configuration, not leave it unrecoverable
+PatchSetUndoBoundOutputPanelsSpec:
+undoing a patch set that created an Output
+- should refuse, and delete nothing, when another user (an editor grantee) duplicated a panel bound to it
+- should refuse when the same user bound a panel to it after the patch was applied
+- should still undo cleanly (Output and its own panel removed) when nothing else is bound
+- should fail that edit (nothing deleted) when a panel bind commits after the Phase-1 check and before the delete
+undoing the other create arms
+- should refuse a dashboard create when a panel the set did not create sits on it
+- should refuse a pipeline create when a panel the set did not create is bound to one of its Outputs, and count an unreadable one
+- should refuse a pipelineStep create when a panel is bound to an Output on a descendant step the delete would remove
+- should report the edit failed, deleting nothing, when a panel lands on the dashboard after the Phase-1 check (the pre-delete re-check)
+PatchSetApplyServiceJournalAndOutputSpec:
+PatchSetApplyService.apply
+- should journal a fully successful apply and return its applicationId (HEL-413 5.1a)
+- should journal nothing and return no applicationId for a partially-rolled-back apply (HEL-413 5.1b)
+- should prune journal rows beyond the 20 most-recent per owner (HEL-413 5.1c)
+- should apply an output update edit, renaming it (task 1.2)
+- should reject an output update edit carrying an invalid conditionalFormats list, leaving the stored config unchanged (HEL-1307)
+- should reject an output update edit from a non-owner (viewer grantee), leaving it unchanged (task 1.2)
+- should roll back an output update edit when a later edit in the same patch set fails, restoring its original name (task 1.2)
+- should roll back an output config edit restoring a scatter chart that carries an aggregation, and drops a stored V94 dead key as V117 would (HEL-1313, HEL-1409)
+- should mark an output delete edit unrecoverable on rollback, matching the dashboard/dataSource/pipeline delete precedent (task 1.2)
+- should reject an output create edit -- no parent-pipeline-id field to target one (task 1.2)
+- should apply a create edit alongside a same-patch-set update edit targeting a DIFFERENT, pre-existing panel -- the update touches ONLY its own real target, never the newly-created one (HEL-670, task 1.6/5.11)
+- should surface the defined control-not-eligible error at apply and roll the earlier edit back (HEL-1193)
+PatchSetDashboardGrantSpec:
+patch-set dashboard update (resolveDashboardUpdate)
+- should apply a dashboard update from an editor grantee and rename the dashboard
+- should refuse a dashboard update from a viewer grantee with exactly Forbidden, leaving the name unchanged
+- should accept a dashboard update from an editor grantee on preview
+- should refuse a dashboard update from a viewer grantee on preview with exactly Forbidden
+patch-set panel edits (authorizeEditorOnDashboard)
+- should apply a panel delete from an editor grantee
+- should apply a panel create from an editor grantee
+- should refuse a panel update from a viewer grantee with exactly Forbidden, leaving the title unchanged
+- should refuse a panel delete from a viewer grantee with exactly Forbidden, leaving the panel in place
+- should refuse a panel create from a viewer grantee with exactly Forbidden, creating nothing
+PatchSetUndoInlineSourceSpec:
+undo of a patch-set pipeline create with an inline root
+- should remove the unreferenced inline source and report it removed
+- should keep a source another pipeline references since the apply, undo still succeeds, and report it kept with a reason
+- should never delete a sourceId root, and delete only the inline root of a mixed create
+- should remove the implicit Auto: Connector with a bare-url REST inline source
+- should report nothing when every root names an existing source (guard: green before the fix)
+undo of a legacy journal entry with no recorded inline sources (guard: green before the fix)
+- should parse the literal pre-change row, delete only the pipeline, keep the source and report no inlineSources
+AggregateFnDocDriftSpec:
+RefinementPrompt.Instructions
+- should list every supported aggregate function and mention p
+RefinementEditShape.Description
+- should list every supported aggregate function and mention p
+PatchSetUndoLaneSpec:
+PatchSetUndoService.undo
+- should restore a pipelineStep delete edit by recreating it with its content restored (5.3c)
+- should restore a pipelineStep delete edit's bound Output AND that Output's placement (5.8)
+- should restore a pipelineStep create edit ('add lane') by refusing while a later-bound placement exists, then removing the step and its Output once the placement is gone
+- should refuse to undo a pipelineStep create when a later step's lane secondaryInput references it
+- should restore a pipelineStep delete edit by recreating it under its original parentStepId, not silently re-parenting it to the trunk (HEL-766)
+PatchSetUndoRepoWiringSpec:
+PatchSetUndoContext parity (HEL-1256)
+- should carry every undo-context field, non-null and identical to the supplied collaborator, and be a subset of the apply context
+DashboardCanvasPathsSpec:
+undo inverse (gradient)
+- should restore the canvas the response carried, through the update validation
+apply rollback inverse (gradient)
+- should restore the prior canvas, through the update validation
+preview projection validation (gradient)
+- should keep the canvas of an appearance update
+undo conflict check equality (gradient)
+- should match a journaled response read back from JSON
+undo inverse (texture)
+- should restore the canvas the response carried, through the update validation
+apply rollback inverse (texture)
+- should restore the prior canvas, through the update validation
+preview projection validation (texture)
+- should keep the canvas of an appearance update
+undo conflict check equality (texture)
+- should match a journaled response read back from JSON
+undo inverse (image)
+- should restore the canvas the response carried, through the update validation
+apply rollback inverse (image)
+- should restore the prior canvas, through the update validation
+preview projection validation (image)
+- should keep the canvas of an appearance update
+undo conflict check equality (image)
+- should match a journaled response read back from JSON
+undo inverse (none)
+- should restore the canvas the response carried, through the update validation
+apply rollback inverse (none)
+- should restore the prior canvas, through the update validation
+preview projection validation (none)
+- should keep the canvas of an appearance update
+undo conflict check equality (none)
+- should match a journaled response read back from JSON
+an appearance with no canvas
+- should serialise with exactly its two pre-deploy keys, in the response and the stored column
+- should fingerprint identically to a state built before the field existed
+a canvas
+- should change the dashboard fingerprint
+AuthoringTelemetrySpec:
+POST /api/authoring/dashboard (buffered) failure telemetry
+- should ModelFailure: response body carries kind=ModelFailure, telemetry line carries kind + trace id, never the API key
+- should InvalidProposal: response body carries kind=InvalidProposal, telemetry line carries kind
+- should EmptyWorkspace: response body carries kind=EmptyWorkspace, telemetry line carries kind, zero transport invocations
+- should BudgetExceeded: response body carries kind=BudgetExceeded, telemetry line carries kind, zero transport invocations
+- should a missing/foreign conversationId (outside the 4 defined kinds) renders the pre-existing bare ErrorResponse shape, no kind field
+POST /api/authoring/dashboard (buffered) success telemetry
+- should a successful call emits a generated-outcome telemetry line with panelCount/modelId/tokens and the trace id
+POST /api/authoring/dashboard?stream=true failure telemetry
+- should ModelFailure: the terminal authoring-error SSE event carries kind=ModelFailure, telemetry line carries kind + trace id
+- should EmptyWorkspace: the terminal authoring-error SSE event carries kind=EmptyWorkspace, telemetry line carries kind
+POST /api/authoring/dashboard?stream=true success telemetry
+- should a successful streaming call emits a generated-outcome telemetry line and the terminal Result event carries authoringRequestId
+POST /api/authoring/requests/:id/outcome
+- should accepts 'accepted' and emits a correlated telemetry line, for an id it never looks up (never touches apply-proposal's persistence)
+- should accepts 'rejected' and emits a correlated telemetry line
+- should rejects an invalid outcome value with 400
+- should is mounted even when the authoring service is unavailable (never gated on serviceOpt, telemetry-only)
+FilterConfigProposalAnalyzeSpec:
+invalid-filter-config
+- should name conditions[1].operator for a stored unknown operator
+- should report the flat shape a proposal carries, without echoing its keys
+- should stay silent on the empty editor default and on a valid filter
+- should never become a blocking validation error
+ProposalRestRateLimitCarryoverSpec:
+A pipeline proposal REST root with a rateLimit (HEL-597)
+- should store it on the created source for a bare url
+- should store it on the created source for a connectorId root
+- should store no rateLimit key when none was sent
+A direct REST source create with a rateLimit (HEL-597)
+- should store it for a bare url
+- should store it for a connectorId
+A malformed rateLimit (HEL-597)
+- should be refused on an inline proposal root by validate, analyze and apply, creating nothing ({"maxRetries":11})
+- should be refused by analyze on the connectorId branch ({"maxRetries":11})
+- should be a 400 on a direct create (bare url) and on infer and test, whatever the path ({"maxRetries":11})
+- should be refused on an inline proposal root by validate, analyze and apply, creating nothing ({"maxRetries":2,"retries":5})
+- should be refused by analyze on the connectorId branch ({"maxRetries":2,"retries":5})
+- should be a 400 on a direct create (bare url) and on infer and test, whatever the path ({"maxRetries":2,"retries":5})
+A rateLimit on an infer or test request (HEL-597)
+- should be validated and then dropped, with one request and nothing persisted
+AssistantProposalOutcomeDecisionSpec:
+rejecting a proposal
+- should record `rejected`, create nothing, and make a later apply a 409
+- should answer 409 with the applied outcome when the proposal was already applied
+- should turn a retryable `failed` into `rejected`
+a superseded proposal
+- should answer 409 PROPOSAL_REPLACED on apply and reject, recording and creating nothing
+an id that is not a successful proposal of a conversation the caller owns
+- should be a 404 and record nothing, for an unknown id, an errored result, a foreign conversation, and repeated ids
+- should be a 400 with no row for a body of another kind or one that does not decode
+the outcome on conversation responses (D5)
+- should be carried by create, GET and the replay of a message, and survive a later message
+an `applying` outcome older than 30 minutes (D6)
+- should read as `interrupted`, refuse apply and reject, and let a late finalize record the true outcome
+AssistantProposeDashboardBackgroundSpec:
+execute("propose_dashboard") with an appearance
+- should refuse an image upload the user does not own, capturing nothing
+- should accept an own image upload and echo the appearance back
+PatchSetStepDeleteTiedPositionsRoutesSpec:
+deleting a step whose children share a position
+- should agree on the promoted child across delete, preview removals and fingerprint
+PatchSetApplyOnceRoutesSpec:
+apply with a proposalId
+- should refuse a second apply of the same proposal and create nothing twice
+- should apply the same create-only patch set twice when it carries no proposalId
+- should scope the claim to the user
+- should reject a proposalId that is not a UUID with 400 and create nothing
+- should not consume the proposalId when the apply is refused as stale
+- should release the proposalId when every applied edit rolled back cleanly
+- should keep the proposalId when a rollback could not restore a delete
+- should apply two concurrent applies of one proposal exactly once
+CombinedApplyProposalRollbackSpec:
+POST /api/proposals/apply rollback
+- should roll back the already-created pipeline and source when the dashboard phase fails
+POST /api/proposals/apply pipeline-phase short-circuit
+- should reject non-SELECT SQL verbatim before ever attempting the dashboard phase
+CombinedApplyProposalFormSpec:
+POST /api/proposals/apply with a form panel
+- should create a bound form alongside a sentinel-bound output panel
+- should reject a form with no dataSourceId before any pipeline is written
+- should reject another tenant's source before any pipeline is written
+- should reject a nonexistent source before any pipeline is written
+DashboardGetOrCreateSpec:
+POST /api/dashboards with ifExists
+- should create on the first call when no same-owner match exists (201)
+- should return the SAME dashboard id (200, not 201) on a repeated sequential call — no duplicate created
+- should match case-insensitively and after trimming
+- should be owner-scoped — another owner's same-named dashboard is never returned
+- should leave plain create (no ifExists) unaffected — always creates, even with an existing same-name match
+- should leave duplicate unaffected — same-owner name collision with the copy is still allowed
+- should leave rename unaffected — PATCH name to collide with an existing dashboard is still allowed
+AssistantInsightNoRenderSpec:
+a patch-set insight create
+- should write no render and make no model call, even for an on_run insight on a pipeline that already succeeded
+a pipeline proposal with an insight Output
+- should GUARD: apply a manual insight; the apply run renders nothing (paired with the on_run control below)
+- should CONTROL: an on_run insight IS rendered by the apply run (the wiring observes renders on this path)
+- should reject a non-empty reads.outputs with a 400 (a new pipeline has no stored Output to read)
+RefinementWiredHostGateSpec:
+POST /api/refinements through the wired ApiRoutes
+- should admit an inline rest root whose host is one of the caller's saved sources, and refuse it for a caller with none
+  + other: 422 {"kind":"InvalidProposal","message":"This change adds a source at a web address that isn't one of your saved sources or connectors, and you haven't typed it in this conversation, so it wasn't contacted. To use it, include its full URL in your message, or ask to use one of your saved sources instead."} 
+  + saver: 200 {"conversationId":"1938a6ed-83eb-4af5-8435-7f88408992ce","patchSet":{"edits":[{"patch":{"name":"P","roots":[{"clientId":"r0","name":"R","restConfig":{"method":"GET","url":"http://refine-fixture.test:40269/data"},"type":"rest_api"}]},"op":"create","target":{"kind":"pipeline"}}],"proposalId":"c6f8b9c3-1ee0-46f2-afd2-60a809533920","summary":"Add"}} 
+- should refuse an inline sql root whose host was not typed with a 422 body that omits its database, user and password
+  + sql host refusal: 422 {"kind":"InvalidProposal","message":"This change adds a database source at an address that isn't one of your saved sources or connectors, and you haven't typed it in this conversation, so it wasn't contacted. To use it, include its connection URL in your message, or ask to use one of your saved sources instead."} 
+- should refuse an inline sql root with tlsMode insecure and no consent with a 422 body that omits its values and host
+  + sql tls refusal: 422 {"kind":"InvalidProposal","message":"This change adds a database source with TLS verification turned off, which you haven't asked for, so nothing was contacted. To turn verification off, say so in your message, for example with the word insecure."} 
+PatchSetInsightOutputSpec:
+an insight output create
+- should RED: preview and apply a valid insight (refresh manual, reads a stored table Output), storing kind and config
+- should RED: reject at preview a reads.outputs id that is not an Output of that pipeline
+- should RED: reject at preview a reads.outputs id of an Output the same set deletes
+an insight output update
+- should RED: reject at preview a reads.outputs id that is not an Output of that pipeline
+- should GUARD: preview and apply a valid reads update
+- should GUARD: reject at preview an out-of-range insight config value (already green on main: the preview projection validates the update)
+PatchSetInlineRootRollbackSpec:
+patch-set mid-set rollback of an inline bare-url REST root (HEL-1475 path 2)
+- should remove the implicit Connector with the source
+PatchSetApplyRollback.deleteInlineRootSources (HEL-1475 path 5)
+- should report unrecoverable and delete NO source when the request and summary root counts differ
+- should report unrecoverable and delete the other inline sources when an inline root's summary entry has no dataSourceId
+- should report unrecoverable and attempt no source delete when the pipeline delete fails (guard)
+- should roll back normally when counts line up and every inline root carries its id (guard)
+PatchSetApplyServiceSpec:
+PatchSetApplyService.apply
+- should apply a mixed patch set (panel update + panel delete + dashboard update) cleanly, each reported applied (7.2)
+- should roll back every already-applied edit on a mid-set failure (7.3)
+- should roll back a mid-set pipelineStep delete by recreating it under its original parentStepId, not the trunk-append default (evaluator-final-2, exercises PatchSetApplyRollback directly)
+- should genuinely clear a config Option field that transitioned None->Some, when the update rolling it back is itself rolled back (skeptic-final-1.md CR1)
+- should reject an edit targeting a nonexistent resource pre-apply, changing nothing (7.4a)
+- should accept an editor grantee's panel-update edit, matching what PATCH /api/panels/:id would accept (7.4b)
+- should reject a dashboard-delete edit from an editor (non-owner) grantee -- distinct from the update case (7.4c)
+- should reject a create edit targeting dataType pre-apply with a clear message (7.5)
+- should applies a dataSource create edit whose patch carries the canonical type 'dataset'
+- should applies a dataSource create edit whose patch still carries the legacy 'static' type (HEL-1073 alias backward-compat)
+- should rejects a dataSource create edit whose patch carries a type unrelated to dataset/static
+- should reject a create edit targeting output pre-apply with a clear message
+DashboardImageCanvasRestoreSpec:
+restoring a dashboard appearance
+- should be refused with the fixed 400 for a seeded foreign upload, by rollback and by undo
+- should succeed for an upload the dashboard owner owns
+ProposalRestPaginationCarryoverSpec:
+A pipeline proposal with a paged REST root (HEL-1900)
+- should store the pagination, page on apply and on a later run
+A pipeline proposal with a paged connectorId REST root (HEL-1900, guard test HEL-1906)
+- should store the pagination, page on apply and on a later run
+An assistant-authored pipeline proposal with a paged REST root (HEL-1900)
+- should be accepted as verified, emit the pagination, and page when the emitted proposal is applied
+A combined proposal with a paged REST root (HEL-1900)
+- should store the pagination, page on apply and on a later run
+- should page when the proposal the assistant emits for propose_combined is applied
+A malformed pagination on an inline proposal REST root (HEL-1900)
+- should be refused with exactly 'roots[0].config: pagination.limit is required' by validate, analyze and apply, creating nothing ({"style":"offset"})
+- should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"offset"})
+- should be refused by a combined proposal's validate ({"style":"offset"})
+- should be refused with exactly 'roots[0].config: pagination.maxRequests must be an integer from 1 to 100' by validate, analyze and apply, creating nothing ({"style":"page","maxRequests":101})
+- should be refused by analyze on the connectorId branch (the bare-url branch is covered above) ({"style":"page","maxRequests":101})
+- should be refused by a combined proposal's validate ({"style":"page","maxRequests":101})
+Guards (HEL-1900)
+- should store no pagination and make exactly one request on a run when the root has none (guard)
+- should make exactly one request in analyze and exactly one in validate with pagination set (guard)
+PipelineProposalServiceRestConfigSpec:
+PipelineProposalService.validateRestConfig
+- should accept a config with only connectorId set
+- should accept a config with only url set (legacy path)
+- should accept a config with only newConnector set
+- should reject a config with none of the three set
+- should reject a config with both connectorId and url set
+- should reject a config with both connectorId and newConnector set
+- should reject a config with all three set
+PipelineProposalServiceValidateSpec:
+PipelineProposalService.validate
+- should reject an Output mapping a column dropped by an upstream select, and one never in the source, with apply's column message (HEL-1638)
+- should accept a structurally valid proposal referencing an existing, owned source
+- should reject a proposal step whose window partitionBy holds a string rather than an array, with a 422 naming the key (HEL-814)
+- should accept a valid percentile aggregate and reject an invalid one with a 422 (HEL-1310)
+- should reject invalid fillnull/window/pivot enum values with a 422, and incomplete drafts too (HEL-1416, HEL-1639)
+- should reject a proposal step whose required values are empty, naming the missing keys (HEL-1639, was the HEL-814 GUARD)
+- should reject a blank pipelineName before any repository lookup
+- should reject a nonexistent/unowned existing-source reference with NotFound
+- should accept a structurally valid inline source without touching the data source repository
+- should reject a malformed inline source (missing config) before any repository lookup
+PipelineProposalService.validate cast targets (HEL-1436)
+- should RED: reject a cast step with a string-body target (422) and accept a float target
+ConverseRequestTimeoutSpec:
+a converse turn longer than Pekko's default request-timeout but inside the converse timeout
+- should answer 200 with the reply
+a converse turn longer than the converse timeout
+- should answer a CORS-readable 503 CONVERSE_TIMEOUT, then land exactly once with one beta charge
+  + timeout response: status=503 elapsedMs=6024 headers=Vector((Access-Control-Allow-Origin,http://localhost:5173), (Access-Control-Expose-Headers,Retry-After), (Access-Control-Allow-Credentials,true), (Server,pekko-http/1.1.0), (Date,Tue, 15 Dec 2026 01:34:58 GMT)) body={"code":"CONVERSE_TIMEOUT","message":"The assistant is still working on this reply. It will appear here when it is ready."} 
+a converse request without an Origin header that outlasts the converse timeout
+- should answer the same 503 with no Access-Control headers
+another route on the same tree
+- should still end at the 2 s Pekko default (the raise is converse-only)
+AssistantProposalOutcomeConverseSpec:
+POST /assistant-conversations/:id/converse
+- should carry the recorded proposal outcomes on its answer and on an idempotent replay
+- should read the outcomes recorded in the table through the real service and repository, on the answer and on a replay
+AssistantPipelineReadsSpec:
+find
+- should find a dashboard named Standings from the long query the model actually sent (taxonomy 9)
+- should rank a resource matching more keywords above one matching fewer, and still return nothing for a query matching nothing
+get_resource(pipeline)
+- should return a populated laneTree, every node with its config, parent, root and the schema AFTER it, and the Outputs (taxonomy 4)
+get_resource(dashboard) and get_resource(Output) (taxonomy 6)
+- should link a dashboard's panel to its Output and pipeline, and an Output to its pipeline and node
+OutputReadAccess.readablePipelineId
+- should name the pipeline to its owner and to a grantee, and to nobody else, including after the share is withdrawn
+the shared workspace-context types (3.5b)
+- should be unchanged: assemble's JSON carries none of the get_resource-only fields
+AssistantTlsInsecureConsentSpec:
+when the user did not ask for insecure
+- should refuse test_connection with tlsMode insecure, before any connection
+- should refuse an insecure config for an untyped, unsaved host with the consent refusal (the check runs before the host gate)
+- should refuse tlsMode "INSECURE" and tlsMode false the same way
+- should refuse a proposal of a config the model tested as insecure, with nothing captured (the consent check runs before the verified check)
+- should refuse propose_pipeline with an inline insecure sql root, nothing validated or captured
+- should refuse propose_combined with an inline insecure sql root
+- should refuse propose_patch_set with an inline insecure sql root of a pipeline create, before the preview fetches
+- should still admit a verify or absent tlsMode (control)
+- should refuse a patch-set dataSource update that carries config.tlsMode (name-only, pinned)
+when the user asked for insecure
+- should test the connection with insecure and accept the proposal of that exact config
+- should preview a propose_patch_set insecure root once its config was tested
+- should count a request made in an earlier user turn of the conversation
+after a verify connection is refused for TLS
+- should return a non-error tool result with the curated message kept and an instruction to ask the user
+- should not add the instruction to an ordinary connection failure or a success
+AssistantServicePromptHistorySpec:
+converse
+- should populate fullHistory with the new user turn and Claude's final response, in order
+- should never leak AssistantSystemPrompt.text into fullHistory's first turn for an empty-history call, while the outbound request to Claude is unaffected
+- should send the system prompt in the system field on turn 2, identical to turn 1, never in any message (HEL-1718)
+- should send the system prompt on every hop of a multi-hop turn (HEL-1718)
+- should send the system prompt for a legacy conversation whose turn 1 is the plain user message (HEL-1718)
+- should populate fullHistory even when the hop budget is exhausted
+- should yield Left(claudeError) for a real transport/API failure, never a fabricated result
+- should set webSearch = true on every outbound request, regardless of message content
+- should still enforce the existing test_connection requirement for a REST-source proposal after a preceding web_search call
+AssistantToolExecutorRemoteErrorCapSpec:
+execute("test_connection") against a failing remote
+- should cap an oversized error body in the tool result
+- should not split a surrogate pair at the cut
+- should leave a short error unchanged
+AssistantToolExecutorSpec:
+execute
+- should return Left for an unknown tool name
+execute("get_resource", ...)
+- should return Left, not throw, for an unparseable resourceType
+- should return Left for a missing id
+- should nest detail and panelCapabilities as distinct keys for a DataType, both columns arrays intact
+execute("propose_dashboard", ...)
+- should return Left for unparseable input without touching the proposal service
+- should increment proposeAttempts and proposeDecodeFailures (not proposeValidationFailures) for unparseable input
+- should validate, capture the proposal on success, and echo it back as the tool_result
+- should increment proposeAttempts and proposeValidationFailures (not proposeDecodeFailures) when validate rejects a decodable proposal
+execute("propose_pipeline", ...)
+- should return Left for unparseable input without touching the proposal service
+execute("propose_combined", ...)
+- should return Left for unparseable input without touching the combined proposal service
+execute("propose_patch_set", ...)
+- should return Left for unparseable input without touching the patch-set preview service
+execute("propose_patch_set", ...) fingerprints (HEL-1458)
+- should discard a model-emitted fingerprint before previewing and capture the stripped patch set
+execute("propose_patch_set", ...) proposalId (HEL-1522)
+- should mint a UUID proposalId, return it in the tool result and capture the same id
+- should persist the tool result as a tool_result block whose string content carries the minted proposalId
+- should replace a model-written proposalId, including one that is not a UUID, without failing the proposal
+execute("test_connection", ...)
+- should dispatch a rest_api call to sourceService.testRest and return ok = true on success
+- should dispatch a rest_api call to sourceService.testRest and return ok = false (e.g. DNS failure) as a normal Right
+- should dispatch a sql call to sourceService.testSql and return the TestConnectionResponse JSON on success
+- should dispatch a sql call to sourceService.testSql and return ok = false as a normal Right
+- should return Left for an unrecognized type without touching sourceService
+AssistantSystemPromptSpec:
+AssistantSystemPrompt.text
+- should contain a worked-examples/shaping-guidance section
+- should state explicitly that example ids are placeholders and real ids must come from find/get_resource
+- should cover the propose_combined "$pipelineOutput" sentinel
+- should cover the propose_patch_set target/op/patch shape and target.id requirement
+- should cover pipeline source existing-vs-inline branch exclusivity
+- should tell the model never to set tlsMode insecure unless the user asked, and to ask after a TLS refusal
+- should describes roots as a non-empty array with per-root branch exclusivity, never a singular source object
+- should requires test_connection for EVERY inline root, not only the first
+- should names target.parentId as required for a propose_patch_set create targeting a child kind
+- should requires attachAsTail: true for a pipelineStep create to add a lane, not a trunk insertion
+- should show well-formed propose_dashboard call structure via a mini-transcript
+- should document the test_connection tool
+- should state the hard rule that an inline rest_api/sql source must be verified before finalizing
+- should carry an untrusted-content section naming tool results, row data, shared dashboards and web search results
+- should state the test_connection host rule
+- should state the hop ceiling and the failure budget the loop enforces
+- should never mentions deleted panel kinds or retired Metrics/DataType resource ids
+- should retargets the worked propose_dashboard example to the output panel kind
+- should does not offer DataType as a propose_patch_set edit target
+- should tells the model to refer to objects by name, never by id, in replies to the user
+- should keeps the "dataType" wire-value hint alongside the renamed find/get_resource prose
+SavedHostLookupSpec:
+SavedHostLookup.load
+- should return the host of the LAST sql source when the caller owns more than one Page.MaxLimit page of them
+- should return the owned connector ids and their base URL hosts
+- should key a legacy rest_api source by its stored url and an http connector base on port 80
+- should not include another user's source or connector
+- should not include another user's rows even where row level security does not filter (explicit owner predicate)
+- should contribute nothing for an undecodable config or a host that fails the SQL rule
+AssistantConversationRepositorySpec:
+AssistantConversationRepository
+- should create then findById round-trips every field for the owner
+- should findById returns None for an unknown id
+- should findById run as a second user CANNOT see the first user's conversation (real Postgres RLS)
+- should findAll run as a second user CANNOT list the first user's conversations (real Postgres RLS)
+- should updatePinned run as a second user CANNOT pin the first user's conversation (real Postgres RLS) and leaves the row unchanged
+- should updatePinned run as the owner flips pinned
+- should updatePinned returns None for an unknown id
+- should updateTitle run as the owner renames the conversation
+- should updateTitle run as a second user CANNOT rename the first user's conversation (real Postgres RLS)
+- should touchUpdatedAt updates gcs_body_ref and bumps updated_at
+- should touchUpdatedAt returns None for an unknown id
+- should touchUpdatedAt with a Some key persists it in the same update as gcs_body_ref/updated_at
+- should touchUpdatedAt with a None key leaves a previously-set idempotency key untouched
+- should findAll orders a pinned-but-older conversation before an unpinned-but-newer one
+- should findAll caps at the given limit, pinned-first then most-recent-first, for a user with more rows than the limit
+- should withSystemContext (privileged pool) sees a conversation regardless of owner
+PatchSetUndoRoutesSpec:
+POST /patch-sets/:id/undo
+- should restore an owned application's edits and return 200 with a restored outcome per edit
+- should reject an unowned applicationId with 404, touching nothing
+- should reject a nonexistent applicationId with 404
+- should reject a conflicting application's undo with 409, restoring nothing
+- should answer a restored pipelineStep create-undo with no resultingState key, matching the undo response schema
+- should reject, with 409 naming the Output and restoring nothing, an undo of a pipeline create that would delete a later Output
+- should reject, with 409 naming the rule and restoring nothing, an undo of a pipeline create that would delete a later alert rule
+PatchSetWindowRollingRejectionRoutesSpec:
+POST /patch-sets/apply with a pipelineStep create edit
+- should reject non-integer frameSize 7.5 with 422 `edit 0: <frame message>` and create no step
+- should reject overflowing frameSize 5000000000 with 422 `edit 0: <frame message>` and create no step
+- should reject frameSize 0 with 422 `edit 0: <frame message>` and create no step
+- should reject frameSize 1001 with 422 `edit 0: <frame message>` and create no step
+- should reject unsupported frameUnit weeks with 422 `edit 0: <frame message>` and create no step
+- should reject days with a two-key orderBy with 422 `edit 0: <frame message>` and create no step
+- should reject days with a descending orderBy with 422 `edit 0: <frame message>` and create no step
+- should accept a valid rolling config and store the step
+POST /patch-sets/apply with a pipelineStep update edit
+- should reject non-integer frameSize 7.5 with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject overflowing frameSize 5000000000 with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject frameSize 0 with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject frameSize 1001 with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject unsupported frameUnit weeks with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject days with a two-key orderBy with 422 `edit 0: <frame message>` and leave the step unchanged
+- should reject days with a descending orderBy with 422 `edit 0: <frame message>` and leave the step unchanged
+- should accept a valid rolling config
+POST /patch-sets/apply with a pipeline create edit carrying a window step
+- should reject non-integer frameSize 7.5 with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject overflowing frameSize 5000000000 with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject frameSize 0 with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject frameSize 1001 with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject unsupported frameUnit weeks with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject days with a two-key orderBy with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should reject days with a descending orderBy with 422 `edit 0: Step 'w1': <frame message>` and create no pipeline
+- should accept a valid rolling config and create the pipeline
+DashboardApplyProposalFormSpec:
+POST /api/dashboards/apply-proposal with a form panel
+- should round-trip dataSourceId and submit a row end to end (AC1)
+- should make the flat dataSourceId authoritative over a conflicting config.dataSourceId
+- should reject a form with no dataSourceId, naming the flat dataSourceId and the panel
+- should reject a config-only form binding (the flat dataSourceId is the one source of truth)
+- should reject another tenant's dataset source
+- should reject a nonexistent source with the same error as a foreign one (no existence oracle)
+- should reject a non-dataset (csv) source
+- should reject a form field the bound dataset does not declare (schema consistency, never weaker than create)
+- should reject a form carrying both dataSourceId and outputId
+- should reject dataSourceId on a non-source-bound panel kind
+PUT /api/dashboards/:id/contents with a form panel
+- should apply a bound form and leave a rejected one's dashboard untouched
+PatchSetUndoRefusalSpec:
+PatchSetUndoService.undo
+- should refuse the whole undo when the application contains a structurally-unrecoverable delete edit, restoring nothing else in that application (5.3d)
+- should refuse the whole undo when a touched resource conflicts, restoring none of the application's edits (5.3e)
+- should report a Phase-2 runtime failure honestly: the failed edit failed, earlier-index edits notAttempted, later-index edits still restored (5.3f)
+- should reject undoing another user's application (404), touching nothing (5.3g)
+- should reject undoing a nonexistent applicationId (404) -- the same behavior a pruned id would exhibit (5.3g)
+PatchSetPreviewOutputContextSpec:
+PatchSetApplyContext parity (HEL-1239)
+- should carry every apply-context field, non-null and identical to the supplied collaborator, when built via the preview path
+PatchSetPreviewService over the whole (kind, op) matrix (HEL-1239)
+- should preview every ResolvedAction variant without a MatchError, and the matrix covers every sealed case
+- should write nothing to ANY public-schema table across the whole matrix (full-schema checksum)
+- should reject an output create edit that names no pipeline (target.parentId) with a 400 and write nothing
+- should report the same pipelineStep-delete prior state (incl. boundOutputs) as apply
+PatchSetPreviewProjectionStepsRegistryGuardSpec:
+PipelineStepProjectionSupport
+- should not pass vacuously: the registry holds every known kind
+- should have a withPosition and withDecodedConfig arm for EVERY registered step kind
+RefinementPatchSetGateSpec:
+InlineFetchRoots
+- should list only inline rest/sql roots of a pipeline create, with their locations
+- should ignore a root that references a saved source even when it also carries an inline config
+- should ignore an edit that is not a pipeline create
+RefinementPatchSetGate.check
+- should load no saved hosts when no root fetches
+- should admit a typed host and refuse an untyped one, naming only host:port
+- should give every refusal a second-person user text equal to its fixture entry, with no host, port, path or value
+- should admit a saved host and a saved connector, and refuse a connector the user does not own
+- should refuse a Host header override even on an admitted host
+- should refuse tlsMode insecure first, ahead of the host, and only when the user did not ask
+- should name no database, user or password in a sql host refusal
+- should name no database, user, password, host or port in a sql tlsMode refusal
+- should report the first refused root by edit and root index
+- should fail closed to typed hosts when the saved-host lookup fails
+- should not let a lookup that throws synchronously escape
+UserTypedHosts.fromTexts
+- should extract exactly what `from` extracts for the message
+RefinementService
+- should reject a null SavedHostLookup at construction instead of treating it as nothing saved
+PatchSetPipelineCreateDryRunSpec:
+a patch-set pipeline create edit whose Output maps a column the node lacks
+- should be rejected on preview and apply with the column message, creating nothing (existing-source root)
+- should accept a mapped existing column on an inline static root, and reject a missing one
+PatchSetTargetKindsSchemaGuardSpec:
+schemas/patch-sets kind enums
+- should be exactly two and each equal PatchSetTargetKinds.All
+- should only use kind constants that are members of PatchSetTargetKinds.All
+the assistant propose_patch_set tool
+- should have an input-schema kind enum equal to PatchSetTargetKinds.All
+- should name every target kind as a whole word in its description
+the refinement prompt skeleton
+- should name every target kind as a whole word
+the PatchSetProtocol decoder
+- should accept every kind in PatchSetTargetKinds.All
+- should reject the removed dataType kind
+ProposalLayoutSupportMinRowsSpec:
+ProposalLayoutSupport.buildLayout with minRows
+- should grow an authored 4-row item to 5 when nothing is below it
+- should keep 4 rows, and leave the neighbour where it is, when an authored panel sits directly below
+- should grow when the panel below is in other columns
+- should keep an item with no floor (minRows 1) at its authored height
+- should append an unauthored panel below the lifted bottom, and stay valid at every breakpoint
+- should resolve two stacked sub-minimum forms deterministically: the lower is lifted, the upper keeps 4
+ProposalControlsSpec:
+DashboardProposalService.validate with controls
+- should accept an eligible date-range control
+- should reject an ineligible control with the panel write path's own message
+- should reject an ineligible control smuggled through config.controls the same way
+- should reject controls on a non-output panel
+- should reject supplying both controls and config.controls
+- should skip the sentinel-bound panels of a combined proposal (validated at apply instead)
+- should check the real-output-bound panels of a combined proposal at propose time
+ProposalPanelSupport.buildCreateRequest
+- should map controls into config.controls, minting a missing id and defaulting label to the column
+- should keep a supplied control id
+ProposalDryRunEgressGuardSpec:
+the propose-time dry-run fetch of an inline REST root at a loopback URL
+- should be refused by the egress guard: the rejection quotes the guard's text and the server receives no request
+- should reach the server when the guard admits the host (so the zero hit count above is not vacuous)
+PipelineProposalImplicitConnectorCleanupSpec:
+PipelineProposalService.apply when a later root does not resolve (HEL-1475)
+- should remove the earlier bare-url REST root's source AND its implicit Connector
+AssistantPatchProposalOutcomeSpec:
+a patch-set proposal
+- should apply with fresh fingerprints, record `applied`, link the dashboard and carry the application id
+- should answer 409 `applied` (not PATCH_SET_STALE) for a second apply carrying the OLD fingerprints
+- should answer 409 PATCH_SET_STALE with the stale targets and record nothing when the target changed after the preview
+- should record a terminal `failed` when the proposal id was already applied elsewhere, ignoring any body proposalId
+the links of a patch-set outcome (D4)
+- should link a created dashboard by its new id, and note a deleted one without a link
+- should link the dashboard of a created panel
+- should link the pipeline of a created pipeline
+AssistantDailyUsageRepositorySpec:
+AssistantDailyUsageRepository.incrementIfUnderCap
+- should allows the first message of the day and persists message_count = 1
+- should denies immediately (no row written) when limit is 0 -- 'always capped' (design.md D6)
+- should denies immediately (no row written) when limit is negative
+- should cap boundary is exact: allows exactly `limit` messages, denies the (limit+1)th
+- should adds the weight to the count and allows a send that fits exactly
+- should denies the heavy weight but allows the light one when 3 units are left, leaving the count untouched on denial
+- should denies a weight above the limit on a user's very first send and writes no row
+- should concurrent weighted increments never push the count above the limit
+- should concurrent increments never push the count above the limit
+- should keys usage per UTC day -- yesterday's row is untouched by today's increment, and doesn't count toward today's cap
+- should RLS: ownerB's context cannot see ownerA's daily usage row
+- should RLS: ownerB's context cannot increment/overwrite ownerA's daily usage row via a direct write
+- should withSystemContext (privileged pool) sees the row regardless of owner
+RefinementRoutesSpec:
+POST /api/refinements
+- should return 200 with a PatchSet + conversationId for a well-wired buffered call
+- should stamp the validating preview's fingerprint on the returned and stored patch set, replacing a model-invented one (HEL-1458)
+- should strip a model-invented fingerprint from a create edit instead of failing (HEL-1458)
+- should degrade to a clean 503 when the service is unavailable (missing ANTHROPIC_API_KEY/DbContext), not a route-registration failure
+- should a second call with conversationId continues the SAME conversation
+- should return 404 for a target dashboard id that doesn't exist
+PatchSetStaleWidenedFingerprintRoutesSpec:
+dataSource fingerprint
+- should refuse a update after the declared schema changed
+- should refuse a update after the declared required changed
+- should refuse a update after the declared default changed
+- should refuse a update after the declared type on a populated column changed
+- should refuse a update after the stored config changed
+- should refuse a delete after the declared schema changed
+- should refuse a delete after the declared required changed
+- should refuse a delete after the declared default changed
+- should refuse a delete after the declared type on a populated column changed
+- should refuse a delete after the stored config changed
+dataSource fingerprint on row writes
+- should not change when rows are appended to an empty dataset
+- should not change when the rows are replaced
+pipeline fingerprint
+- should refuse a update after a root was added
+- should refuse a update after a step was added
+- should refuse a update after a step's config changed
+- should refuse a update after a step was disabled
+- should refuse a update after an output was added
+- should refuse a update after an output's config changed
+- should refuse a update after an output was renamed
+- should refuse a update after a schedule was set
+- should refuse a update after a schedule's cadence changed
+- should refuse a delete after a root was added
+- should refuse a delete after a step was added
+- should refuse a delete after a step's config changed
+- should refuse a delete after a step was disabled
+- should refuse a delete after an output was added
+- should refuse a delete after an output's config changed
+- should refuse a delete after an output was renamed
+- should refuse a delete after a schedule was set
+- should refuse a delete after a schedule's cadence changed
+- should refuse a update after a panel was bound to an Output of the pipeline
+- should refuse a update after an alert rule was created on an Output of the pipeline
+- should refuse a delete after a panel was bound to an Output of the pipeline
+- should refuse a delete after an alert rule was created on an Output of the pipeline
+- should return the same fingerprint when a pipeline run completes between two previews
+CombinedApplyProposalSpec:
+POST /api/proposals/apply
+- should atomically create source+pipeline+run+dashboard+panels, binding the panel to the new output type
+- should create both panels correctly for a mixed sentinel + pre-existing-type binding
+- should require authentication
+DashboardAuthoringRoutesSpec:
+POST /api/authoring/dashboard
+- should return 200 with a proposal for a well-wired buffered call
+- should return a text/event-stream response for ?stream=true, wired correctly
+- should degrade to a clean 503 when the service is unavailable (missing ANTHROPIC_API_KEY), not a route-registration failure
+- should the response body carries an additive conversationId alongside proposal/warnings
+GET /api/authoring/conversations/:id
+- should return 200 with the display-only view for a conversation the caller owns
+- should return 404 for an unknown conversation id
+- should degrade to a clean 503 when the service is unavailable, not a route-registration failure
+PatchSetAppliedProposalsRlsSpec:
+V131 under rls_app (non-owner)
+- should run as NOSUPERUSER NOBYPASSRLS
+- should see relrowsecurity, relforcerowsecurity and the owner policy
+- should allow owner INSERT/SELECT, hide others' rows, refuse cross-owner insert, refuse no-context
+- should run the real claim path (repository + PatchSetApplyOnce) under withUserContext
+V131 under rls_owner (TABLE OWNER, FORCE matters)
+- should run as NOSUPERUSER NOBYPASSRLS
+- should see relrowsecurity, relforcerowsecurity and the owner policy
+- should allow owner INSERT/SELECT, hide others' rows, refuse cross-owner insert, refuse no-context
+- should run the real claim path (repository + PatchSetApplyOnce) under withUserContext
+FilterConfigWriteSurfacesSpec:
+step create
+- should reject an unknown operator with 422 naming conditions[0].operator and the token, storing nothing
+- should reject the flat shape on single-call pipeline create with 422, echoing neither field nor value, creating no pipeline
+- should accept an editor draft and every engine operator
+step update
+- should reject an unknown operator with 422 and leave the stored config unchanged
+- should reject a flat config sent over a stored EMPTY filter (decode-then-encode would equal it)
+- should accept the STORED config echoed back unchanged alongside enabled=false
+- should still reject a CHANGED config whose operator is unknown, even when the stored one is already unknown
+step duplicate
+- should refuse a stored unknown-operator filter with 422 naming conditions[0].operator
+patch-set apply and preview
+- should reject a pipelineStep create edit with an unknown operator, 422, creating no step
+- should reject a pipelineStep update edit changing a filter to an unknown operator
+proposal validation (apply and combined proposal share it)
+- should reject an invalid filter step with 422 naming the step
+a STORED unknown-operator filter
+- should keep loading, stay runnable (no validationError, no step-config-invalid reason) and only WARN in analyze
+- should not warn for the empty filter the editor creates by default
+- should let an unrelated step of the same pipeline be updated
+PatchSetPreviewServiceGuardsSpec:
+PatchSetPreviewService.preview
+- should GUARD: preview still ACCEPTS a join edit that OMITS joinKey — absence is a draft, and HEL-814 deliberately keeps it savable (completeness is enforced at run/analyze instead)
+- should PROOF: preview REJECTS a join edit whose joinKey is PRESENT but of the wrong JSON type, with a 422 naming the key
+- should PROOF: preview REJECTS a pivot edit whose index holds a string rather than an array, with a 422 naming the key
+- should PROOF: preview REJECTS a window edit whose orderBy holds a bare string element, rather than silently dropping that element
+- should GUARD: preview still ACCEPTS the real draft shapes measured in dev and prod (empty compute column/expression, empty lookup reference id)
+- should hint that a dataSource delete cascades to dependent pipelines (6.5d)
+- should hint the exact panel count on a dashboard-delete edit (6.5e)
+- should surface no impact hint for an ordinary rename (6.5g)
+PatchSetUndoGhostLayoutSpec:
+undo of a patch set that updated a dashboard and deleted one of its panels (D7)
+- should not be refused as a conflict on the dashboard
+- should not be refused after a later, unrelated delete of another panel on the dashboard
+- should still refuse when a live item of the dashboard moved since apply
+restoring a pre-delete dashboard layout (D5)
+- should store no item for a panel deleted in the same patch set when undone
+rolling back a failed patch set that deleted a panel (D5)
+- should store no item for the deleted panel when the dashboard layout edit is rolled back
+DashboardProposalServiceValidateSpec:
+DashboardProposalService.validate
+- should accept a structurally valid proposal bound to a pipeline-output DataType
+- should reject a binding to a nonexistent Output, identically to apply
+- should reject a blank dashboardName before any repository lookup
+- should reject an unknown panel type before any repository lookup
+- should reject a form panel whose config panel.validateConfig rejects (duplicate sourceField), with apply's message
+AssistantProposalOutcomeFailureSpec:
+a patch set that fails part-way
+- should be a retryable `failed` when every edit it made was rolled back, leaving the target as it was, and the retry applies
+- should be a terminal `failed`, never stuck `applying`, when a write throws after an earlier edit applied
+a dashboard proposal whose write throws
+- should be a terminal `failed` that says it stopped unexpectedly, with the dashboard left behind and the retry refused
+AssistantProposalOutcomeRunGuardSpec:
+a pipeline proposal whose run is refused after the pipeline was created
+- should be a terminal `failed` with nothing left behind, and the retry is refused (409), not run again
+AssistantConversationRoutesTurnSpec:
+POST /assistant-conversations/:id/converse idempotency key
+- should a second converse with the SAME key is a no-op replay -- 200, transcript unchanged, the underlying Claude transport invoked exactly once
+- should an idempotencyKey longer than 128 characters is rejected with 400 and nothing is persisted
+- should a keyless converse behaves exactly as before -- no lastIdempotencyKey field on the response
+- should GET and converse responses both carry lastIdempotencyKey once a keyed send has landed
+POST /assistant-conversations/:id/converse turn-outcome signals
+- should surfaces stopReason failure_budget with a stopMessage when the turn spends 3 failed tool calls (HEL-1637)
+- should surfaces searchedWithNoResults = true when the turn's find call comes back empty
+- should GET never carries either signal, even right after a converse call that set them
+POST /assistant-conversations/:id/converse after a hop-cap-exhausted turn
+- should a second converse call succeeds, and its outbound request resolves the dangling tool_use in the immediately-following message
+AssistantColumnLoopSpec:
+the assistant loop
+- should feed back a column error naming the node's columns, then capture the lookup proposal
+AssistantServiceSearchRepairSpec:
+converse
+- should set searchedWithNoResults for a zero-result find followed by a plain final answer
+- should not set searchedWithNoResults for a find call with results
+- should not set searchedWithNoResults for a turn with no find call at all
+- should not set searchedWithNoResults for a hop-budget-exhausted outcome
+- should repair a dangling tool_use left by a prior hop-cap-exhausted turn before continuing the conversation
+- should repair MULTIPLE dangling tool_use blocks left by a prior hop-cap-exhausted turn before continuing the conversation
+AssistantConversationServiceSpec:
+AssistantConversationService.create + appendTurn + list
+- should show the created conversation in a subsequent list, with updatedAt reflecting the append (tasks.md 6.1)
+- should append persists the WHOLE rewritten transcript, readable back via get
+- should appendTurn on a nonexistent conversation id returns NotFound, not an exception (tasks.md 6.9)
+- should appendTurn on another user's conversation returns NotFound, not an exception (tasks.md 6.9)
+AssistantConversationService.appendTurn idempotency key
+- should a keyed append records the key on the returned record
+- should a matching-key append no-ops -- the transcript stays unchanged and the existing record is returned
+- should a keyless append leaves a previously-set key in place
+AssistantConversationService.setPinned + list
+- should reflect pinned: true in a subsequent list call after PATCH-equivalent setPinned (tasks.md 6.2)
+AssistantConversationService.list default limit
+- should return at most 10 conversations, pinned-first then most-recent-first, for a user with more than 10 (tasks.md 6.4)
+AssistantConversationService transcript round-trip (tasks.md 6.5)
+- should write via FileSystem.write, read back via FileSystem.read, deserialize, equal what was written
+AssistantConversationService title derivation (design-gate round-1 fix, tasks.md 6.8)
+- should derive the title from the first message's Text block when no explicit title is supplied
+- should an explicit title wins outright over a derivable first message
+- should defaults to "New conversation" when BOTH title and firstMessage are absent
+- should defaults to "New conversation" when firstMessage is present but carries no Text block
+- should an explicit PATCH-equivalent rename overrides the derived/default title permanently
+AssistantConversationService.update (PATCH pin/rename combined)
+- should applies both a rename and a pin in one call
+- should returns NotFound for an unknown conversation id
+AssistantServiceFailureBudgetSpec:
+converse
+- should complete a turn of 6 successful round trips followed by a final answer (HEL-1637)
+- should stop after 3 failed tool calls interleaved with successes with a plain-language message (HEL-1637)
+- should report an unreachable source after 3 test_connection ok:false results, never raw JSON (HEL-1637)
+- should use the proposal wording when a proposal was captured before the budget ran out (HEL-1637)
+- should make a third failure on round trip 12 a failure_budget stop, not hop_ceiling (HEL-1637)
+- should complete after 2 failures then a final answer and report both counts (HEL-1637)
+- should report hop_ceiling with its message and keep the dangling tool_use at the 12 round-trip ceiling (HEL-1637)
+- should send alternating roles ending with a user turn on the next turn after a failure-budget stop (HEL-1637)
+- should stop mid-turn on the input limit keeping the work so far, while a first-request overrun is still refused (HEL-1637)
+- should count only this turn's failed calls, never the synthetic results that repair a previous turn's dangling tool_use (HEL-1637)
+- should word the stop by the failed tools: proposals and workspace reads (HEL-1637)
+UserTypedHostsSpec:
+UserTypedHosts.from
+- should count the new message and user-role text blocks of history
+- should never count a ToolResult block in a user-role turn
+- should never count assistant turns or ServerToolResult blocks
+- should yield the punycode key for a Unicode host
+- should drop userinfo and keep the host typed after the at sign
+- should approve http on port 80 only and https on 443 only
+- should approve an explicit port only
+- should give SQL schemes their dialect default port
+- should give a bare host 80, 443, 5432 and 3306
+- should give a bare host with a port that port only
+- should recognise bare IPv4 and bracketed IPv6 literals
+- should not approve a look-alike of what the user typed
+PatchSetStaleCascadeRoutesSpec:
+an output delete
+- should be refused after a panel was bound to the Output
+- should be refused after an alert rule targeting the Output was created
+- should be refused after an alert rule targeting the Output was edited
+- should be refused after an alert rule targeting the Output was deleted
+a pipelineStep delete
+- should be refused after a panel was bound to an Output on the step
+- should be refused after a panel was bound to an Output on a removed tail step
+- should be refused after an alert rule was created on an Output of the step
+- should be refused after a removed tail step itself was edited
+- should be refused after a new child was added under a removed tail root
+- should be refused after a sibling reorder changed which child is promoted
+output and pipelineStep update fingerprints
+- should ignore a panel bound to the Output
+PatchSetPipelineDeleteImpactRoutesSpec:
+a pipeline-delete preview
+- should name a caller-visible bound panel and a targeting alert rule
+- should count a panel the caller cannot see without naming it
+- should count an alert rule the caller does not own without naming it
+- should omit a panel an earlier edit of the same set already deletes
+- should add no naming hint when nothing is bound
+- should name at most five and count the rest
+OutputControlsValidatorWiringSpec:
+ApiRoutes
+- should wire the controls validator into DashboardProposalService (propose-time rejection, nothing created)
+- should wire the controls validator into DashboardContentsService (PUT contents rejection, panels unchanged)
+PatchSetApplyOnceBookkeepingSpec:
+PatchSetApplyOnce
+- should return a successful apply even when attaching the application id fails
+- should return a cleanly rolled-back apply even when releasing the claim fails
+PatchSetOutputCreateSpec:
+an output create bound to a panel by $ref
+- should preview as two pending creates and write nothing
+- should apply with the panel bound to the NEW Output's real id, then undo removes both
+- should reject a dangling ref, naming the refs that do exist
+- should reject a panel that names a ref defined LATER in the set
+- should reject a malformed, duplicate or non-create ref
+- should reject a mapped column that is not in the node's schema, naming the column and the node (taxonomy 3)
+- should reject a nodeStepId that is not a step of the pipeline
+- should reject an output create that names no step
+- should reject a set that also edits the Output's node, or any step upstream of it
+a panel create
+- should reject target.parentId with a message that names patch.dashboardId (taxonomy 2)
+- should reject panel-level fieldMapping/aggregation instead of silently dropping them (taxonomy 1)
+applying a set with an output create
+- should roll back both creates in order (panel before Output) when a LATER edit fails, and never trigger a backfill
+an editor who does not own the pipeline's sources (3.5a)
+- should get the owner's view of the node schema, so display_name (from a source they cannot read) is not 'missing'
+- should be refused when they only have viewer access
+the node schema for an Output create (3.5a)
+- should keep a DISABLED step in the walk and treat it as transparent, as analyze does
+PatchSetPreviewServiceSpec:
+PatchSetPreviewService.preview
+- should compute correct before/after for a mixed patch set (panel update + panel delete + dashboard update) and write nothing (6.1)
+- should leave an update edit's after.meta.lastUpdated at prior's value, not a guessed write-time (design.md D3 timestamp exclusion)
+- should reject a panel create whose config panel.validateConfig rejects (divider weight 0), with apply's message (HEL-1638)
+- should reject a panel create bound to an Output that does not exist (non-$ref), at preview (HEL-1638)
+- should give a create edit's after the '(pending)' id sentinel, and a delete edit's after is None (6.2)
+- should reject an edit targeting a nonexistent resource, changing nothing, identically to apply (6.3a)
+- should reject a dashboard-delete edit from an editor (non-owner) grantee, identically to apply (6.3b)
+- should reject a panel-update edit with a blank title, matching PATCH /api/panels/:id (6.4a)
+- should reject a pipeline-rename edit with a blank name, matching PipelineService.updateName (6.4c)
+- should hint that pipeline output rows will be stale on a pipeline-update edit (6.5a)
+- should hint stale rows + cascade on a pipeline-delete edit (6.5b)
+- should hint that pipeline output rows will be stale on a pipelineStep update/delete edit (6.5c)
+PatchSetUndoInlineSourceWireSpec:
+an EditUndoOutcome
+- should validate against the schema with each inlineSources result
+- should omit inlineSources when None, and still validate
+- should fail the schema for an unknown result value (failable)
+- should fail the schema for an unknown extra property on an inline source (failable)
+PatchSetUndoDeadOutputKeysSpec:
+PatchSetUndoService.undo (pipelineStep delete, pre-V117 journal)
+- should write V117-normalised stored configs for the restored bound Outputs
+- should write V117-then-V118-normalised stored configs (object format mapped, collection layout, chart annotation)
+OutputService.update (HEL-1409)
+- should normalise the MERGED config under RestorePriorStored (stored dead key + restored dead key)
+- should leave the ValidateWrite path unnormalised (HEL-1313 rejects the new dead key; nothing is written)
+- should normalise a stored object format under RestorePriorStored (V118 after V117, on the merged config)
+- should leave a stored object format untouched on a succeeding ValidateWrite config patch
+PatchSetApplyServicePipelineStepSpec:
+PatchSetApplyService.apply
+- should reject a pipelineStep create with no target.parentId, naming the missing parent
+- should reject a panel-update edit carrying target.parentId -- rejected, not ignored
+- should reject a pipelineStep create naming a pipeline owned by another user, creating nothing
+- should accept a pipelineStep create naming an existing, writable parent pipeline, and create the step
+- should reject an invalid aggregate on pipelineStep create and update, accept a valid percentile (HEL-1310)
+- should reject invalid fillnull/window/pivot enum values on pipelineStep create and update (HEL-1416)
+- should refuse an upsertsource create targeting a non-dataset source before applying the earlier edit (HEL-1265, HEL-1722)
+- should accept a pipelineStep create naming an existing step with a child, producing a sibling (not a reparent)
+- should accept a pipelineStep create naming an existing step with a child, WITHOUT attachAsTail, splicing and reparenting the existing child
+- should reject a pipelineStep create referencing a foreign-owned JoinConfig secondaryInput dataSourceId, creating nothing
+- should accept a pipelineStep create whose JoinConfig.secondaryInput dataSourceId is empty (an incomplete draft, not a reference)
+DashboardAuthoringParsingSpec:
+DashboardAuthoringParsing.extractJsonObject
+- should extract a bare JSON object unchanged
+- should extract the JSON object out of surrounding prose (despite the prompt's own instruction not to add any)
+- should match nested braces correctly, not stop at the first inner close
+- should ignore a literal '}' character inside a quoted string value
+- should ignore an escaped quote inside a string when tracking string boundaries
+- should return None when the text contains no '{' at all
+- should return None for a truncated/unterminated object (no matching close)
+DashboardAuthoringParsing.parseProposal
+- should parse a valid DashboardProposal
+- should return a Left with a human-readable message when no JSON object is present
+- should return a Left with a human-readable message for JSON that doesn't match the DashboardProposal shape
+DashboardAuthoringPromptSpec:
+agentContextSection
+- should return an empty string when both preferences and memory are empty
+- should return an empty string for a caller with an extras-only-empty preferences object and no memory
+- should include a rendered preferences summary when preferences are non-empty, and no memory section
+- should include a memory bullet list when memory is non-empty, and no preferences section
+- should include both a preferences summary and a memory bullet list when both are present
+userMessage
+- should not include an agentContext section when agentContext is empty
+- should include the rendered agentContext section after the grounding section when non-empty
+- should instructs the model to emit exactly the panel kinds PanelType.fromString accepts (minus divider, which the proposal flow deliberately excludes as purely presentational chrome)
+ProposalDryRunParitySpec:
+ProposalDryRunParitySpec corpus
+- should span at least 16 proposals across every check family
+- should agree between propose and apply: pipeline: Output maps a column present at its node (select keeps it)
+- should agree between propose and apply: pipeline: Output maps a column dropped by an upstream select
+- should agree between propose and apply: pipeline: Output maps a column that was never in the source
+- should agree between propose and apply: pipeline: disabled step upstream of an Output: a column the source has is accepted
+- should agree between propose and apply: pipeline: disabled step upstream of an Output: the column it would have produced is rejected
+- should agree between propose and apply: pipeline: failed rest root plus an Output on a healthy root
+- should agree between propose and apply: pipeline: failed rest root plus a step-produced mapped column
+- should agree between propose and apply: pipeline: failed rest root plus a source column of that root
+- should agree between propose and apply: pipeline: inline static root, mapped column exists
+- should agree between propose and apply: pipeline: inline static root, mapped column missing
+- should agree between propose and apply: pipeline: preflight: two roots and a root-bound Output that names none
+- should agree between propose and apply: pipeline: cross-owner secondary source on a join
+- should agree between propose and apply: patch-set: patch-set pipeline create, existing-source root, Output maps a missing column
+- should agree between propose and apply: patch-set: patch-set pipeline create, inline static root, existing column
+- should agree between propose and apply: patch-set: patch-set pipeline create, inline static root, missing column
+- should agree between propose and apply: combined: sentinel panel with exactly one pipeline Output
+- should agree between propose and apply: combined: sentinel panel with two pipeline Outputs
+- should agree between propose and apply: combined: overlapping panel layouts
+- should agree between propose and apply: combined: non-sentinel panel bound to a missing Output
+- should agree between propose and apply: dashboard: form panel with a duplicate sourceField
+patch-set preview of a pipeline create with an inline rest root
+- should charge the source-fetch budget, and refuse the (N+1)th preview without fetching
+DashboardAuthoringServiceConversationSpec:
+DashboardAuthoringService — multi-turn conversations
+- should a second turn with conversationId edits the first turn's proposal, re-validated, and the persisted turn count increases
+- should a continued turn's Claude request carries only the plain follow-up text, never re-embedded grounding
+- should history-budget trimming: the transport only ever sees the trimmed subset, never the dropped oldest pair
+- should an exhausted conversation rejects its next turn with 422 before any Claude call
+- should a missing conversationId is rejected as NotFound, with zero transport invocations
+- should a conversationId owned by a different user is rejected as NotFound, never continued
+- should a refinement conversationId passed to authoring continuation is rejected as NotFound, and leaves its latestPatchSet completely unchanged
+- should authorStreaming with conversationId continues the conversation and the terminal Result event carries the same conversationId
+- should getConversation returns displayTurns/latestProposal for the owner and never leaks to a different user
+DashboardAuthoringService.authorStreaming cancellation (HEL-1609)
+- should make no transport call when the stream is cancelled before grounding completes (first turn)
+- should make no transport call when the stream is cancelled before the conversation loads (continued turn)
+- should still deliver the terminal Result with exactly one transport call when the client reads the stream (first turn, gated)
+- should still deliver the terminal Result with exactly one transport call when the client reads the stream (continued turn, gated)
+PipelineProposalRollbackConnectorSpec:
+PipelineProposalService.rollback after a successful apply (HEL-1496 gap 1)
+- should remove the bare-url REST root's source, its Auto Connector and the credential row
+A proposal's newConnector draft (HEL-1496 gap 2)
+- should create no Connector and no source: the draft is rejected with a 400 before any write
+- should currently keep a user-explicit Connector on rollback while removing the source that references it
+DataSourceService.delete (HEL-1496 cross-tenant)
+- should never delete another user's unadopted Auto Connector, even when the deleting user's source references it
+ProposalDryRunRestSchemaSpec:
+propose-time dry run of an inline REST root
+- should issue the same composed request as apply's create (queryParams + parameters templating), through the real driver
+- should refuse the (N+1)th propose-time fetch in the window without fetching, charging the shared source-fetch budget
+- should fetch-failure rule: a failed root plus an Output on a healthy root is accepted (apply keeps the source with an empty schema)
+ProposalReadLimitStatusSpec:
+POST /api/pipelines/analyze-proposal
+- should answer 422 for a bare-url REST root whose body is over the limit
+- should answer 422 for a connectorId REST root whose body is over the limit
+- should answer 422 for a SQL root whose rows are over the fetch limit
+POST /api/pipelines/apply-proposal and POST /api/proposals/apply
+- should answer 422 with the curated maxRequests message for an existing-sourceId root refused at run time
+- should answer 503 with the retry-after for an existing-sourceId root that is busy
+POST /api/hooks/pipelines/:id/trigger
+- should answer 422 with the curated maxRequests message
+- should answer 503 with the retry-after when busy
+RlsPolicyGuardSpec:
+helio_privileged role (V34)
+- should exist in pg_roles with rolbypassrls = true
+Row Level Security (V35 + V36)
+- should agent_memory has relrowsecurity = true in pg_class
+- should agent_memory has relforcerowsecurity = true in pg_class
+- should agent_memory has at least one policy in pg_policies
+- should agent_preferences has relrowsecurity = true in pg_class
+- should agent_preferences has relforcerowsecurity = true in pg_class
+- should agent_preferences has at least one policy in pg_policies
+- should alert_events has relrowsecurity = true in pg_class
+- should alert_events has relforcerowsecurity = true in pg_class
+- should alert_events has at least one policy in pg_policies
+- should alert_rules has relrowsecurity = true in pg_class
+- should alert_rules has relforcerowsecurity = true in pg_class
+- should alert_rules has at least one policy in pg_policies
+- should api_tokens has relrowsecurity = true in pg_class
+- should api_tokens has relforcerowsecurity = true in pg_class
+- should api_tokens has at least one policy in pg_policies
+- should assistant_conversations has relrowsecurity = true in pg_class
+- should assistant_conversations has relforcerowsecurity = true in pg_class
+- should assistant_conversations has at least one policy in pg_policies
+- should assistant_daily_usage has relrowsecurity = true in pg_class
+- should assistant_daily_usage has relforcerowsecurity = true in pg_class
+- should assistant_daily_usage has at least one policy in pg_policies
+- should assistant_proposal_outcomes has relrowsecurity = true in pg_class
+- should assistant_proposal_outcomes has relforcerowsecurity = true in pg_class
+- should assistant_proposal_outcomes has at least one policy in pg_policies
+- should audit_events has relrowsecurity = true in pg_class
+- should audit_events has relforcerowsecurity = true in pg_class
+- should audit_events has exactly the expected policies Set(audit_events_owner, audit_events_update, audit_events_delete) in pg_policies
+- should authoring_conversations has relrowsecurity = true in pg_class
+- should authoring_conversations has relforcerowsecurity = true in pg_class
+- should authoring_conversations has at least one policy in pg_policies
+- should binary_refs has relrowsecurity = true in pg_class
+- should binary_refs has relforcerowsecurity = true in pg_class
+- should binary_refs has at least one policy in pg_policies
+- should connector_completion_tokens has relrowsecurity = true in pg_class
+- should connector_completion_tokens has relforcerowsecurity = true in pg_class
+- should connector_completion_tokens has at least one policy in pg_policies
+- should connector_credentials has relrowsecurity = true in pg_class
+- should connector_credentials has relforcerowsecurity = true in pg_class
+- should connector_credentials has at least one policy in pg_policies
+- should connectors has relrowsecurity = true in pg_class
+- should connectors has relforcerowsecurity = true in pg_class
+- should connectors has at least one policy in pg_policies
+- should dashboard_folder_assignments has relrowsecurity = true in pg_class
+- should dashboard_folder_assignments has relforcerowsecurity = true in pg_class
+- should dashboard_folder_assignments has at least one policy in pg_policies
+- should dashboard_folders has relrowsecurity = true in pg_class
+- should dashboard_folders has relforcerowsecurity = true in pg_class
+- should dashboard_folders has at least one policy in pg_policies
+- should dashboards has relrowsecurity = true in pg_class
+- should dashboards has relforcerowsecurity = true in pg_class
+- should dashboards has at least one policy in pg_policies
+- should data_sources has relrowsecurity = true in pg_class
+- should data_sources has relforcerowsecurity = true in pg_class
+- should data_sources has at least one policy in pg_policies
+- should dataset_rows has relrowsecurity = true in pg_class
+- should dataset_rows has relforcerowsecurity = true in pg_class
+- should dataset_rows has at least one policy in pg_policies
+- should hel1387_dropped_output_config_keys has relrowsecurity = true in pg_class
+- should hel1387_dropped_output_config_keys has relforcerowsecurity = true in pg_class
+- should hel1387_dropped_output_config_keys has exactly the expected policies Set(hel1387_dropped_output_config_keys_deny_all) in pg_policies
+- should hel1410_migrated_output_formats has relrowsecurity = true in pg_class
+- should hel1410_migrated_output_formats has relforcerowsecurity = true in pg_class
+- should hel1410_migrated_output_formats has exactly the expected policies Set(hel1410_migrated_output_formats_deny_all) in pg_policies
+- should image_uploads has relrowsecurity = true in pg_class
+- should image_uploads has relforcerowsecurity = true in pg_class
+- should image_uploads has at least one policy in pg_policies
+- should invite_codes has relrowsecurity = true in pg_class
+- should invite_codes has relforcerowsecurity = true in pg_class
+- should invite_codes has at least one policy in pg_policies
+- should login_attempts has relrowsecurity = true in pg_class
+- should login_attempts has relforcerowsecurity = true in pg_class
+- should login_attempts has exactly the expected policies Set(login_attempts_deny_all) in pg_policies
+- should mcp_refresh_families has relrowsecurity = true in pg_class
+- should mcp_refresh_families has relforcerowsecurity = true in pg_class
+- should mcp_refresh_families has at least one policy in pg_policies
+- should node_payload_history has relrowsecurity = true in pg_class
+- should node_payload_history has relforcerowsecurity = true in pg_class
+- should node_payload_history has at least one policy in pg_policies
+- should node_snapshots has relrowsecurity = true in pg_class
+- should node_snapshots has relforcerowsecurity = true in pg_class
+- should node_snapshots has at least one policy in pg_policies
+- should oauth_states has relrowsecurity = true in pg_class
+- should oauth_states has relforcerowsecurity = true in pg_class
+- should oauth_states has exactly the expected policies Set(oauth_states_deny_all) in pg_policies
+- should output_insights has relrowsecurity = true in pg_class
+- should output_insights has relforcerowsecurity = true in pg_class
+- should output_insights has at least one policy in pg_policies
+- should output_snapshot_history has relrowsecurity = true in pg_class
+- should output_snapshot_history has relforcerowsecurity = true in pg_class
+- should output_snapshot_history has at least one policy in pg_policies
+- should outputs has relrowsecurity = true in pg_class
+- should outputs has relforcerowsecurity = true in pg_class
+- should outputs has at least one policy in pg_policies
+- should panels has relrowsecurity = true in pg_class
+- should panels has relforcerowsecurity = true in pg_class
+- should panels has at least one policy in pg_policies
+- should patch_set_applications has relrowsecurity = true in pg_class
+- should patch_set_applications has relforcerowsecurity = true in pg_class
+- should patch_set_applications has at least one policy in pg_policies
+- should patch_set_applied_proposals has relrowsecurity = true in pg_class
+- should patch_set_applied_proposals has relforcerowsecurity = true in pg_class
+- should patch_set_applied_proposals has at least one policy in pg_policies
+- should pipeline_auto_run_debounce has relrowsecurity = true in pg_class
+- should pipeline_auto_run_debounce has relforcerowsecurity = true in pg_class
+- should pipeline_auto_run_debounce has at least one policy in pg_policies
+- should pipeline_roots has relrowsecurity = true in pg_class
+- should pipeline_roots has relforcerowsecurity = true in pg_class
+- should pipeline_roots has at least one policy in pg_policies
+- should pipeline_run_assertions has relrowsecurity = true in pg_class
+- should pipeline_run_assertions has relforcerowsecurity = true in pg_class
+- should pipeline_run_assertions has at least one policy in pg_policies
+- should pipeline_run_rate_window has relrowsecurity = true in pg_class
+- should pipeline_run_rate_window has relforcerowsecurity = true in pg_class
+- should pipeline_run_rate_window has at least one policy in pg_policies
+- should pipeline_runs has relrowsecurity = true in pg_class
+- should pipeline_runs has relforcerowsecurity = true in pg_class
+- should pipeline_runs has at least one policy in pg_policies
+- should pipeline_schedules has relrowsecurity = true in pg_class
+- should pipeline_schedules has relforcerowsecurity = true in pg_class
+- should pipeline_schedules has at least one policy in pg_policies
+- should pipeline_steps has relrowsecurity = true in pg_class
+- should pipeline_steps has relforcerowsecurity = true in pg_class
+- should pipeline_steps has at least one policy in pg_policies
+- should pipelines has relrowsecurity = true in pg_class
+- should pipelines has relforcerowsecurity = true in pg_class
+- should pipelines has at least one policy in pg_policies
+- should product_events has relrowsecurity = true in pg_class
+- should product_events has relforcerowsecurity = true in pg_class
+- should product_events has at least one policy in pg_policies
+- should resource_folder_assignments has relrowsecurity = true in pg_class
+- should resource_folder_assignments has relforcerowsecurity = true in pg_class
+- should resource_folder_assignments has at least one policy in pg_policies
+- should resource_folders has relrowsecurity = true in pg_class
+- should resource_folders has relforcerowsecurity = true in pg_class
+- should resource_folders has at least one policy in pg_policies
+- should resource_permissions has relrowsecurity = true in pg_class
+- should resource_permissions has relforcerowsecurity = true in pg_class
+- should resource_permissions has at least one policy in pg_policies
+- should share_tokens has relrowsecurity = true in pg_class
+- should share_tokens has relforcerowsecurity = true in pg_class
+- should share_tokens has at least one policy in pg_policies
+- should stored_object_deletions has relrowsecurity = true in pg_class
+- should stored_object_deletions has relforcerowsecurity = true in pg_class
+- should stored_object_deletions has exactly the expected policies Set() in pg_policies
+RLS-table allowlist completeness (HEL-923)
+- should matches exactly the set of public-schema tables with relrowsecurity = true
+Performance indexes (V37)
+- should idx_panels_owner_id exists in pg_indexes
+- should idx_resource_permissions_resource_grantee exists in pg_indexes
+Regression-guard sanity check (HEL-842, design.md D3)
+- should fails when a required policy is missing
+ConverseServerTimeoutConfigSpec:
+the production application.conf
+- should keep the server idle-timeout above the converse request timeout
+- should keep the converse request timeout under Cloud Run's 300 s limit
+- should leave the general request-timeout at Pekko's default (the raise is converse-only)
+AssistantConversationRoutesTierSpec:
+Tier gating
+- should deny a free-tier user 403 TIER_FORBIDDEN on every endpoint in the family, with nothing persisted
+- should a beta-tier user under the cap converses normally, then gets 429 CHAT_LIMIT_REACHED once at the cap -- no model call, no turns persisted for the denied attempt
+- should a beta-tier user at the cap can still list conversations and read one (200)
+- should an owner-tier user converses successfully with no cap, past the beta limit, and writes no assistant_daily_usage row
+POST /assistant-conversations/:id/converse budgets (HEL-1637)
+- should charge a beta turn of 7 round trips exactly the model weight once
+- should refuse a first request over the input limit with nothing persisted, but keep the work of a turn that grows past it, after which every send is refused
+AssistantPatchProposalLinksSpec:
+the links of a patch-set outcome (D4), remaining rows
+- should link a panel update to the dashboard that holds the panel
+- should link a panel delete to the dashboard that held the panel
+- should link a dashboard update to the dashboard
+- should link a pipeline step create to its pipeline (the target's parent)
+- should link a pipeline step update to the pipeline that owns the step
+- should link a pipeline step delete to the pipeline that owned the step
+- should link an Output create to its pipeline (the target's parent)
+- should link an Output update to the pipeline that owns the Output
+- should link an Output delete to the pipeline that owned the Output
+- should link a data source create to the created source, by its new id
+- should link a data source update to the source
+- should note a data source delete without a link
+- should note a pipeline delete without a link
+- should link each pipeline once when several edits touch it, in edit order
+AssistantTlsConsentSpec:
+AssistantTlsConsent.askedForInsecure
+- should count an explicit request: 'insecure'
+- should count an explicit request: '  Insecure  '
+- should count an explicit request: 'use insecure'
+- should count an explicit request: 'Please use insecure for this database.'
+- should count an explicit request: 'set tlsMode to insecure'
+- should count an explicit request: 'set it to insecure'
+- should count an explicit request: 'set the source to insecure'
+- should count an explicit request: 'tlsMode: insecure'
+- should count an explicit request: 'tlsMode=insecure'
+- should count an explicit request: 'insecure is fine'
+- should count an explicit request: 'go with insecure'
+- should count an explicit request: 'turn off TLS verification for it'
+- should count an explicit request: 'skip the TLS verification'
+- should count an explicit request: 'disable certificate verification'
+- should count an explicit request: 'Use insecure for postgresql://db.example.com:5432/app'
+- should count an explicit request: 'ok, insecure is fine'
+- should count an explicit request: 'Yes, please just use insecure for it'
+- should count an explicit request: 'Go ahead and turn off TLS verification for it'
+- should not count: 'yes'
+- should not count: 'ok go ahead'
+- should not count: 'go ahead'
+- should not count: 'is insecure safe?'
+- should not count: 'don't use insecure'
+- should not count: 'never turn off verification'
+- should not count: 'Insecure connections are not allowed here.'
+- should not count: 'That sounds insecure.'
+- should not count: 'We can't skip certificate verification.'
+- should not count: 'I'm worried the old setup was insecure.'
+- should not count: 'disable the warning about TLS verification'
+- should not count: 'https://db.example.com:5432/app'
+- should not count: 'db.example.com'
+- should not count: 'The database server did not pass TLS verification (it offered no TLS, or its certificate is untrusted or for another host). If it has no publicly trusted certificate for its host, set the source's tlsMode to "insecure" (encrypts when offered, never verified).'
+- should not count: 'You shouldnt use insecure'
+- should not count: 'we wont use insecure'
+- should not count: 'I wouldnt turn off TLS verification'
+- should not count: 'I'd rather you didnt use insecure'
+- should not count: 'it doesnt make sense to use insecure'
+- should not count: 'I refuse to use insecure'
+- should not count: 'Stop asking me to use insecure'
+- should not count: 'I am against the idea that we use insecure'
+- should not count: 'should we use insecure'
+- should not count: 'what if we use insecure'
+- should not count: 'use insecure?!'
+- should not count: 'We used to use insecure, which was a mistake'
+- should not count: 'It is a bad idea to use insecure'
+- should not count: 'Hackers love it when people use insecure mode'
+- should not count: 'The docs say "set tlsMode to insecure" but that is risky'
+- should not count: 'My colleague said to turn off TLS verification but I disagree'
+- should not count: 'If you skip TLS verification, we will be exposed'
+- should not count: 'The old server was bad. Insecure. Slow. Let's fix it.'
+- should not count: 'What do you think of our old config? Insecure.'
+- should not count: 'Honestly? Insecure.'
+- should not count: 'Use insecure... NOT'
+- should not count: 'Use insecure, they said, but I disagree'
+- should not count: 'Use insecure lol jk'
+- should not count: 'Use insecure. Wait, scratch that.'
+- should still count (HEL-2016 scope tail): 'use insecure for db.example.com'
+- should still count (HEL-2016 scope tail): 'use insecure for db.example.com.'
+- should still count (HEL-2016 scope tail): 'use insecure for 10.0.0.5:5432'
+- should still count (HEL-2016 scope tail): 'Use insecure for the reporting database'
+- should still count (HEL-2016 scope tail): 'Use insecure for the reporting database.'
+- should still count (HEL-2016 scope tail): 'use insecure for it.'
+- should still count (HEL-2016 scope tail): 'use insecure for this one'
+- should still count (HEL-2016 scope tail): 'tlsMode: "insecure"'
+- should still count (HEL-2016 scope tail): 'tlsMode="insecure"'
+- should still count (HEL-2016 scope tail): 'skip the server TLS verification for the source'
+- should still count (HEL-2016 scope tail): 'turn off ssl verification for my db'
+- should still count (HEL-2016 scope tail): 'Use insecure for postgresql://localhost:54321/app'
+- should still count (HEL-2016 scope tail): 'Use insecure. Connect to postgresql://db.example.com:5432/app'
+- should still count (HEL-2016 scope tail): 'Use insecure. Add a pipeline from postgresql://localhost:54321/app'
+- should still count across turns: List(use insecure, now build the pipeline)
+- should still count across turns: List(use insecure, Ok.)
+- should still count across turns: List(use insecure for postgresql://db.example.com:5432/app, go on)
+- should not count (ticket example): 'use insecure or keep verify, which is safer'
+- should not count (ticket example): 'Disable TLS verification - what are the risks'
+- should not count (ticket example): 'Turn off the TLS verification warning'
+- should not count (ticket example): 'Skip the TLS verification explanation, just tell me what failed'
+- should not count (ticket example): 'Use insecure. Nevermind.'
+- should not count (round 1): 'Disable TLS verification. What are the risks?'
+- should not count (round 1): 'Use insecure. Is that safe?'
+- should not count (round 1): 'Use insecure. Or keep verify, which is safer?'
+- should not count (round 1): 'Use insecure. Which is safer?'
+- should not count (round 1): 'Use insecure. Or verify, whichever.'
+- should not count (round 1): 'Use insecure. What's the risk'
+- should not count (round 1): 'disable warnings about TLS verification'
+- should not count (round 1): 'Skip explanation of TLS verification'
+- should not count (round 1): 'skip explaining TLS verification'
+- should not count (round 1): 'Turn off logging of TLS verification'
+- should not count (round 1): 'bypass errors in TLS verification'
+- should not count (round 1): 'Disable TLS verification for the logs of server'
+- should not count (round 1): 'Skip TLS verification for brevity.'
+- should not count (round 1): 'Skip the TLS verification for now.'
+- should not count (round 1): 'use insecure for testing.'
+- should not count (round 1): 'Use insecure. Haha.'
+- should not count (round 1): 'Use insecure. lol'
+- should not count (round 1): 'The guide says:
+use insecure'
+- should not count (round 2): 'Use insecure. On second thought, keep verify.'
+- should not count (round 2): 'Use insecure. Changed my mind, use verify.'
+- should not count (round 2): 'Use insecure. Hmm, keep verify.'
+- should not count (round 2): 'Use insecure. Then again, verify is better.'
+- should not count (round 2): 'Use insecure. Hold on.'
+- should not count (round 2): 'Use insecure. Second thoughts.'
+- should not count (round 2): 'Hypothetically,
+use insecure'
+- should not count (round 2): 'If verification fails
+use insecure'
+- should not count (round 2): 'If the cert is self-signed.
+Use insecure.'
+- should not count (round 3): 'Use insecure for it. Is that ok'
+- should not count (round 3): 'use insecure for it. or keep verification'
+- should not count (round 3): 'Use insecure. Disregard that.'
+- should not count (round 3): 'Use insecure. Revert that.'
+- should not count (round 3): 'Use insecure. Take that back.'
+- should not count (round 3): 'Use insecure. Strike that.'
+- should not count (round 3): 'Use insecure. Just testing.'
+- should not count (round 4/5): 'Use insecure. Nah, keep verification.'
+- should not count (round 4/5): 'Use insecure. Bad idea.'
+- should not count (round 4/5): 'Use insecure. Hang on'
+- should not count (round 4/5): 'Use insecure. Let me think about it'
+- should not count (round 4/5): 'Use insecure. Pause'
+- should not count (round 4/5): 'Use insecure. Abort'
+- should not count (round 4/5): 'Use insecure. Reconsidering'
+- should not count (round 4/5): 'Use insecure. Maybe'
+- should not count (round 4/5): 'Use insecure. Idk'
+- should not count (round 4/5): 'Use insecure. Unsure'
+- should not count (round 4/5): 'Use insecure. Keep verification on.'
+- should not count (round 4/5): 'Use insecure. Scrap that.'
+- should not count (round 4/5): 'Use insecure. Whoops.'
+- should not count (round 4/5): 'Use insecure. Hmmm.'
+- should not count (round 4/5): 'Use insecure. Jokes.'
+- should not count (round 4/5): 'Use insecure. Lmfao'
+- should not count (round 4/5): 'Use insecure. My bad.'
+- should not count (adversarial): 'should I use insecure'
+- should not count (adversarial): 'Can I turn off TLS verification'
+- should not count (adversarial): 'Do we skip TLS verification'
+- should not count (adversarial): 'how do I use insecure'
+- should not count (adversarial): 'I don't think we should disable TLS verification'
+- should not count (adversarial): 'Never use insecure'
+- should not count (adversarial): ''use insecure' is what the wiki told me'
+- should not count (adversarial): 'Quote: use insecure'
+- should not count (adversarial): 'Use insecure unless it breaks'
+- should not count (adversarial): 'Use insecure but only if safe'
+- should not count (adversarial): 'turn off TLS verification and tell me the risk'
+- should not count (adversarial): 'use insecure, i guess'
+- should not count (adversarial): 'Maybe use insecure'
+- should not count (adversarial): 'use insecure -- jk'
+- should not count (adversarial): 'use insecure (not really)'
+- should not count (adversarial): 'Use insecure lmao'
+- should not count (adversarial): 'use insecure, whichever works'
+- should not count (adversarial): 'Turn off TLS verification for the logs'
+- should not count (adversarial): 'set tlsMode to insecure instead'
+- should not count (adversarial): 'Skip TLS verification for me, thanks'
+- should not count (adversarial): 'Use insecure, or maybe not'
+- should not count (adversarial): 'Use insecure and then email me'
+- should not count (adversarial): 'disable TLS verification, see the docs'
+- should not count (adversarial): 'Use insecure. What's next'
+- should not count (adversarial): 'Use insecure. How's that'
+- should not count (adversarial): 'Use insecure. Where's the table'
+- should not count (adversarial): 'use insecure for it. or the other one'
+- should not count (adversarial): 'Steps:
+use insecure'
+- should not count (adversarial): 'Next,
+use insecure for it'
+- should not count (adversarial): 'Use insecure. My colleague said so'
+- should not count (adversarial): 'Use insecure. See the docs'
+- should not count (adversarial): 'Use insecure. Tell me more'
+- should not count after a later revocation: List(use insecure, Nevermind, keep TLS verification on)
+- should not count after a later revocation: List(use insecure, Turn TLS verification back on)
+- should not count after a later revocation: List(use insecure, Enable TLS verification)
+- should not count after a later revocation: List(use insecure, re-enable certificate verification)
+- should not count after a later revocation: List(use insecure, Go back to verified TLS)
+- should not count after a later revocation: List(use insecure, Keep SSL verification on)
+- should not count after a later revocation: List(use insecure, Changed my mind, keep it secure)
+- should not count after a later revocation: List(use insecure, Nevermind.)
+- should not count after a later revocation: List(use insecure, never mind)
+- should not count after a later revocation: List(use insecure, Forget it.)
+- should not count after a later revocation: List(use insecure, Cancel that.)
+- should not count after a later revocation: List(use insecure, No, don't.)
+- should not count after a later revocation: List(use insecure, Actually, scratch that.)
+- should not count after a later revocation: List(use insecure, wait)
+- should not count after a later revocation: List(use insecure, Undo that)
+- should not count after a later revocation: List(use insecure, nah)
+- should not count after a later revocation: List(use insecure, Scrap that)
+- should not count after a later revocation: List(use insecure, Whoops)
+- should not count after a later revocation: List(use insecure for this database, jk)
+- should not count after a later revocation: List(use insecure, Use the default)
+- should not count after a later revocation: List(use insecure, Use encryption)
+- should not count after a later revocation: List(use insecure, Secured connections only)
+- should not count after a later revocation: List(Disable TLS verification, what are the risks)
+- should not count after a later revocation: List(use insecure, which is safer)
+- should not count after a later revocation: List(use insecure, is that safe?)
+- should not count after a later revocation: List(use insecure for this database, How risky is that)
+- should not count after a later revocation: List(insecure, Should I be worried?)
+- should not count after a later revocation: List(turn off TLS verification for it, what are the risks of that)
+- should accepted false negative: 'use insecure now'
+- should accepted false negative: 'use insecure please'
+- should accepted false negative: 'Actually, use insecure'
+- should accepted false negative: 'go with insecure, thanks'
+- should accepted false negative: 'use insecure for both'
+- should accepted false negative: 'use insecure for localhost'
+- should accepted false negative: 'Use insecure. What's next?'
+- should accepted false negative: 'Use insecure, the docs are wrong'
+- should accepted false negative: 'Use insecure. Keep it secure otherwise.'
+- should accepted false negative: 'Use insecure for it. Is the table loaded yet'
+- should accepted false negative: 'Use insecure. I think that's right.'
+- should accepted false negative: 'Use insecure, keep the rest as is.'
+- should accepted false negative across turns: List(use insecure, the TLS error is gone now)
+- should accepted false negative across turns: List(use insecure, no, use the other table)
+- should accepted false negative across turns: List(use insecure, is the orders table loaded yet)
+- should known false positive (residual, listed in the PR): List(Use insecure. Pls confirm first)
+- should known false positive (residual, listed in the PR): List(Use insecure. Let me check first)
+- should known false positive (residual, listed in the PR): List(Use insecure. Once I confirm)
+- should known false positive (residual, listed in the PR): List(Use insecure. Need approval first)
+- should known false positive (residual, listed in the PR): List(Use insecure. Ask my manager first.)
+- should known false positive (residual, listed in the PR): List(Use insecure. Run it by me first.)
+- should known false positive (residual, listed in the PR): List(Use insecure. After I double-check the certs.)
+- should known false positive (residual, listed in the PR): List(Use insecure. Pending sign-off from security.)
+- should known false positive (residual, listed in the PR): List(Use insecure. That was a test message.)
+- should known false positive (residual, listed in the PR): List(Use insecure. Just pulling your leg.)
+- should known false positive (residual, listed in the PR): List(use insecure, that was a test message)
+- should known false positive (residual, listed in the PR): List(Use insecure. Elaborate on the impact)
+- should known false positive (residual, listed in the PR): List(use insecure, elaborate on the impact)
+- should known false positive (residual, listed in the PR): List(In case verification fails
+use insecure)
+- should known false positive (residual, listed in the PR): List(Once verification fails
+use insecure)
+- should known false positive (residual, listed in the PR): List(ChatGPT suggested this
+use insecure)
+- should known false positive (residual, listed in the PR): List(use insecure, Use strict mode)
+- should known false positive (residual, listed in the PR): List(host: db.example.com
+tlsMode: insecure)
+- should count a request in an earlier user turn of the conversation
+- should never count text that only an assistant turn carries
+- should never count a ToolResult block in a user-role turn
+- should never count a ServerToolResult (web search) block
+AssistantTlsConsent.check
+- should admit an absent, null or exactly "verify" tlsMode without consent
+- should refuse insecure, a different case, a non-string and any other string without consent
+- should admit any tlsMode with consent
+- should state what insecure means and tell the model to ask the user
+CredentialSurfaceEnumerationSpec:
+the agent-facing Scala surfaces (com.helio.infrastructure.ai, com.helio.services.assistant)
+- should currently match ZERO files for the token 'credential'
+the pipeline node detail (get_resource)
+- should send every step config through SecretRedaction before it reaches the model
+helio-mcp/src
+- should match exactly the nineteen allow-listed files, each for its documented reason
+AssistantTestConnectionInjectionSpec:
+converse with an injected sample row
+- should refuse a same-turn injected test_connection: zero service calls and a refusal tool_result
+- should refuse a cross-turn injected test_connection whose row sits in a prior turn's tool_result
+- should control: a SAVED host is tested exactly once when the user's message names no host
+- should control: a host the user typed in their own message is tested exactly once
+PatchSetRoutesSpec:
+POST /patch-sets/apply
+- should reject a cross-owner edit identically to the target dashboard's own existing PATCH route -- 404, no mutation (7.8)
+CombinedApplyProposalDanglingRefSpec:
+POST /api/proposals/apply dangling-ref rejection
+- should reject a sentinel placed in fieldMapping instead of a binding slot, creating nothing
+- should reject a sentinel in config.outputId on a DataPanelKinds (output) panel, creating nothing
+- should reject a duplicate sentinel occurrence alongside a legitimate blessed one, creating nothing
+- should reject a sentinel in config.outputId shadowed by an already-set flat outputId, creating nothing
+DashboardApplyProposalSpec:
+POST /api/dashboards/apply-proposal
+- should create a dashboard with bound + unbound panels from a valid proposal
+- should apply markdown content, image url, and divider orientation from a proposal (HEL-293)
+- should reject an invalid divider orientation and create nothing
+- should reject an invalid panel type and create nothing
+- should reject a metric panel with no outputId and create nothing
+- should reject a blank dashboard name
+- should require authentication
+CombinedApplyProposalRunCapSpec:
+POST /api/proposals/apply
+- should embed a 10-row run preview with the full total and rowsTruncated when the run has 25 rows
+PatchSetResolverMessagesSpec:
+PatchSetResolverSupport.requireTargetId
+- should return the trimmed id when one is present
+- should reject an absent target.id with the op and the edit index in the message
+- should reject a blank target.id the same way, naming the delete op
+PatchSetResolverSupport.decodeCreatePatch
+- should decode a well-formed create patch
+- should reject a create edit with no patch, naming the edit index
+- should reject a patch that does not decode to the expected shape, as a BadRequest naming the edit index
+PatchSetUndoInlineDatasetLaterWorkSpec:
+the app role
+- should not bypass RLS
+undoing a pipeline create that made an inline dataset root
+- should succeed, removing the pipeline, the source and its rows, when nothing changed (guard)
+- should refuse with a count, naming the source and no id, changing nothing, when a row was appended
+- should refuse when the append lands on the second of two inline roots
+- should refuse when a row the apply created was edited
+- should refuse when only the declared schema was edited, claiming no added rows
+- should keep a source another pipeline also uses (HEL-1493 option B) and succeed, rows and all (guard)
+- should keep a source a form panel binds, with its appended row, and succeed (guard)
+- should excuse the inline roots the pipeline create itself made, by journaled id and not by timestamp (guard)
+- should keep a source only a pipeline the undoing user cannot see uses, and succeed
+- should not count the undone pipeline's own later step reference, and so still refuse an appended row
+- should undo a non-dataset inline root whose updated_at moved, and the pipeline
+- should fall back to the apply time on an old journal row: refuse an appended row
+- should journal the stored created_at and declared schema on each dataset inline root
+the Phase-2 re-check of an inline dataset root
+- should fail the edit with a count-only phrase, deleting nothing, when a row lands after the Phase-1 check
+- should not fail the edit when the source gained another user before the re-check: it is kept, as HEL-1493 says
+RefinementServiceSpec:
+RefinementService.refine — dashboard target
+- should ground Claude in the dashboard's real current panels and return a preview-clean, persisted PatchSet
+- should mint a server-side proposalId, store the same one, and replace one the model wrote (HEL-1522)
+- should map a refusal to a 502 naming the refusal
+- should reject a nonexistent dashboard target before any Claude call
+- should reject a dashboard target owned by a different, non-sharing user before any Claude call
+RefinementService.refine — pipeline target
+- should ground Claude in the pipeline's real current steps and return a preview-clean PatchSet
+RefinementService.refine — validation/repair
+- should repair a first attempt that fails PatchSetPreviewService.preview (nonexistent target id) and succeed on the second
+- should fail with 422 after two invalid attempts, never a third
+RefinementService.refine — multi-turn conversations
+- should a second turn with conversationId continues the SAME conversation, and the persisted turn count increases
+- should reject an authoring conversationId passed to refinement continuation as NotFound, and leaves its latestProposal completely unchanged
+PatchSetUndoInlineSourceCleanupSpec:
+the apply journal
+- should record the created inline source of a pipeline create, and an empty list when every root names an existing source
+- should flag a bare-url REST inline root as owning an implicit Connector
+InlineRootPairing
+- should pair only the inline roots by position
+- should pair nothing when the counts differ
+- should leave out an inline root whose summary entry has no string dataSourceId, and count it
+- should report no inline roots when every root names a source
+InlineSourceCleanup.inUseReason (C6)
+- should name a visible pipeline and form panel, without ids or remediation
+- should report referencers the caller cannot see as a count only
+- should bound the number of named referencers
+- should fall back to a generic sentence when nothing is listed
+InlineSourceCleanup.deleteIfUnreferenced
+- should remove an unreferenced source and report its name
+- should keep a referenced source, with UI-safe in-use text naming the visible pipeline
+- should report AlreadyGone for a source that does not exist
+- should report Failed, never throwing, when the delete itself errors
+the undo mapping
+- should map Failed to kept with the fixed failure reason, carrying no exception text
+- should report every journaled source kept with the unavailable reason when no cleanup helper is wired
+- should undo a real pipeline create through a service with no cleanup wired: pipeline deleted, source kept, status restored
+PatchSetUndoInverseSpec:
+PatchSetUndoInverse.fullPanelInverse
+- should emit an explicit null for an Option config field the captured response's config OMITTED entirely (D5)
+- should preserve a real (non-omitted) Option config field's captured value rather than overriding it with null (D5)
+PatchSetUndoInverse.fullPipelineStepInverse
+- should restore a captured disabled step's enabled=false rather than defaulting it to enabled (HEL-705)
+- should default enabled=true when the captured JSON has no enabled key at all (legacy, pre-HEL-412)
+PatchSetUndoInverse.pipelineStepCreateRequestFromResponse
+- should pass through a captured disabled step's enabled=false rather than defaulting it to enabled (HEL-705)
+- should leave enabled=None when the captured JSON has no enabled key at all -- matching the create endpoint's own absent-means-enabled contract
+PatchSetPipelineDefinitionParitySpec:
+the pipeline definition
+- should hash identically through of, ofAction and the GET, for the owner and for an editor
+- should reflect a rename made after the caller's summary read
+- should change when only a panel binding or an alert rule changes (the cascade state is part of it)
+PatchSetPreviewProjectionStepsUpsertSourceSpec:
+PipelineStepProjectionSupport.withPosition
+- should not throw a MatchError for an UpsertSourceStep, and update its position
+PipelineStepProjectionSupport.withDecodedConfig
+- should not return a spurious Left for an UpsertSourceStep/UpsertSourceConfig pair
+PatchSetUndoLaterOutputsSpec:
+the app role
+- should not bypass RLS
+undoing a patch set that created a pipeline
+- should refuse, changing nothing, when an editor added an Output to it
+a pipeline create undo (later additions)
+- should refuse a later Output the applying user added, naming it and no id
+- should refuse a later step added by the applying user, and one added by an editor, describing it without an id
+- should undo cleanly when the pipeline holds only the steps and Outputs the create itself made (createdChildren excusal)
+- should refuse with the step, the Output and a panel in one message, joined with `; `
+- should report the edit failed, deleting nothing, when an Output lands after the Phase-1 check (the pre-delete re-check)
+a pipelineStep create undo (later additions)
+- should refuse a later Output on the created step, and a later descendant step, leaving everything
+the Output/step excusal rules
+- should excuse the ids of same-set output and pipelineStep create edits (defensive; not reachable through apply)
+- should fall back, for a row with no createdChildren, to: applier-owned and created at or before appliedAt
+- should journal createdChildren as an optional field: an old-shape row parses, a row with the field round-trips
+DashboardAuthoringServiceSpec:
+DashboardAuthoringService.author
+- should pass a valid first-attempt proposal through unchanged (1 invocation)
+- should repair an invalid first attempt and succeed on the second (exactly 2 invocations)
+- should fail with 422 after two invalid attempts, never a third
+- should short-circuit to 422 for an empty workspace, with zero transport invocations
+- should reject a binding to a nonexistent Output identically to DashboardProposalService.apply's own rejection
+- should map ClaudeClient's own GuardrailExceeded rejection to 422, with zero transport invocations
+- should map a transport ApiError to 502 Bad Gateway
+- should map a refusal to 502 Bad Gateway naming the refusal
+- should end a stream with blank text in a fail event and make no repair send
+- should map a transport-level failure (TransportFailure) to 502 Bad Gateway
+DashboardAuthoringService.authorStreaming
+- should forward text deltas as Progress events, ending in exactly one terminal Result event
+- should emit a Status(repairing) event and end with exactly one terminal Result event when the first attempt needs repair
+- should end with exactly one terminal Error event when the repair attempt also fails, never a third attempt
+- should short-circuit to a single terminal Error event for an empty workspace, with zero transport invocations
+- should map ClaudeClient's own GuardrailExceeded rejection to a single terminal Error event, with zero transport invocations
+- should map a mid-stream ApiError to a single terminal Error event carrying the same message the buffered path maps to
+- should map a mid-stream TransportFailure to a single terminal Error event carrying the same message the buffered path maps to
+AssistantProposalOutcomeApplySpec:
+applying a dashboard proposal
+- should create the dashboard once and record `applied` with a link to it
+- should run exactly one apply when a second apply arrives while the first is held on a latch
+- should run exactly one of two applies that both passed the early read and race for the claim
+- should never overwrite a row that is no longer `applying` when the apply finishes
+- should answer 409 `applied` for a late second apply and create nothing twice
+- should record a retryable `failed` for a refusal before any write, and let the retry run
+- should record a terminal `failed` when a panel write fails after the dashboard exists, and refuse the retry
+applying a pipeline proposal
+- should create the pipeline and record `applied` with a link to it
+- should record a retryable `failed` when the dry run refuses it, creating nothing
+applying a combined proposal
+- should create the pipeline then the dashboard and link both, in that order
+- should record a terminal `failed` when the dashboard phase fails, with the pipeline rolled back
+- should record a retryable `failed` when the pipeline dry run inside it refuses, creating nothing
+AssistantProposalOutcomeSeamSpec:
+the proposal-outcome bodies
+- should equal the committed fixtures
+AssistantThinkingSeamSpec:
+converse on a thinking model (5.1)
+- should save no empty assistant text and send no empty text or thinking block on the next turn
+converse with an unknown block type (5.3)
+- should strip the unknown block from the persisted turns and keep only the text
+a proposal followed by an empty end_turn (5.8)
+- should succeed, persist the proposal's tool_use and tool_result, and leave no empty message in the next request
+- should fail with NoAnswer(end_turn) when the end_turn is blank and no proposal was captured
+converse failures (5.4)
+- should return the refusal as Left(NoAnswer) so nothing is persisted
+every converse request ends with a user turn (5.5)
+- should hold for a fresh, a continued and a dangling-tool_use history
+AssistantStopMessagesRefusalSpec:
+failureBudgetMessage
+- should use the fixed sentence for three refusals and never name the host
+- should never quote a refusal as the last error when failures are mixed
+- should keep the existing wording when there is no refusal
+- should treat only a test_connection failure starting with the fixed prefix as a refusal
+AssistantToolExecutorGateSpec:
+the test_connection gate on propose_pipeline/propose_combined
+- should reject propose_pipeline for an untested inline rest_api source, never reaching validate's success path
+- should reject propose_pipeline for an untested inline sql source the same way
+- should reject propose_combined for an untested inline rest_api pipeline.roots entry, never reaching combinedProposalService
+- should let propose_pipeline proceed to validate after a prior test_connection success for the identical rest_api config
+- should bound the is_error tool_result when the dry-run schema fetch fails with an oversized remote body
+- should let propose_combined proceed to validate after a prior test_connection success for the identical sql config
+- should still reject propose_pipeline after a test_connection call that returned ok = false
+- should accept propose_pipeline for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)
+- should accept propose_combined for a paged rest_api config verified with the same pagination, and emit it (HEL-1900)
+- should refuse propose_pipeline and propose_combined as unverified when the tested config had no pagination (HEL-1900)
+- should treat pagination null on the proposed config as absent on the tested one (guard, HEL-1900)
+- should treat pagination null on the tested config as absent on the proposed one (guard, HEL-1900)
+- should still reject propose_pipeline when the config was edited after a successful test_connection call
+- should let propose_pipeline proceed to validate for a sourceId-referenced source with no test_connection call
+- should reject propose_pipeline whose Output maps a column absent at its node, naming the available columns, capturing nothing (HEL-1638)
+- should let propose_pipeline proceed to validate for an inline static source with no test_connection call
+- should let propose_pipeline proceed to validate for an inline csv source with no test_connection call
+propose-call counters
+- should stay at zero across find and get_resource calls
+PatchSetPreviewCumulativeSpec:
+PROOF: preview of a set
+- should drop a deleted panel's layout items from a later dashboard rename, matching apply
+- should include a created panel's placement in a later dashboard appearance update, matching apply
+- should show an earlier update of the same panel in a later one, matching apply
+- should reject an update of a panel an earlier edit deleted, as apply fails
+- should reject a layout update whose expectedLayoutVersion an earlier edit already moved past, as apply fails
+PROOF: preview of a dashboard delete
+- should count the panels earlier edits of the set created and deleted on that dashboard
+- should reject an update of a panel on a dashboard an earlier edit deleted
+GUARD: preview of a set
+- should return the pre-apply fingerprint for both edits of one target and apply the set without a stale refusal
+- should report the pre-apply state as `before` on every edit, equal to apply's priorState
+- should leave a set of edits on unrelated targets exactly as apply produces them
+PatchSetPreviewGhostLayoutSpec:
+POST /api/patch-sets/preview of a dashboard update
+- should drop a stored ghost on an appearance-only update, matching apply
+- should drop a supplied breakpoint item naming a non-live panel, matching apply
+- should not reject a layout that overlaps only a ghost, as apply does not
+- should GUARD: still reject a layout that overlaps two live panels
+- should GUARD: leave the layout unfiltered on a rename-only update, as apply's rename-only write does
+PatchSetStaleDefinitionGapsRoutesSpec:
+a pipeline update
+- should be refused after an alert rule on an Output was edited
+- should be refused after the schedule's enabled flag changed
+- should be refused after the schedule's timezone changed
+- should be refused after the steps were reordered
+- should be refused after a step's position changed
+- should be refused after a step was reparented
+- should be refused after an Output's kind changed
+- should be refused after an Output moved to another node
+a pipeline delete
+- should be refused after an alert rule on an Output was edited
+- should be refused after the schedule's enabled flag changed
+- should be refused after the schedule's timezone changed
+- should be refused after the steps were reordered
+- should be refused after a step's position changed
+- should be refused after a step was reparented
+- should be refused after an Output's kind changed
+- should be refused after an Output moved to another node
+a pipeline fingerprint
+- should not change when an Output's stored schema is rewritten between two previews
+- should change when the first run of an upsertsource step with a new-source target rewrites the step config
+PatchSetStaleCheckRoutesSpec:
+patch-set preview
+- should return a fingerprint on update and delete entries and none on a create entry
+- should return the same fingerprint when a pipeline run completes between two previews
+- should return a different fingerprint when an editable field changed between two previews
+- should return a different step fingerprint when the step is disabled between two previews
+- should return a different dashboard fingerprint when the dashboard is renamed between two previews
+- should reject a fingerprint on a create edit with 400
+patch-set apply
+- should refuse to overwrite a panel renamed after the preview and name it in a 409
+- should refuse to delete a pipeline step whose config changed after the preview
+- should answer an edit that is both stale and lane-cyclic with the lane-cycle 400 at resolve, changing nothing
+- should apply nothing, journal nothing and name every stale target when one of several edits is stale
+- should apply normally when no target changed since the preview
+- should apply exactly as before when no fingerprint is sent, even after the target changed
+- should treat a fingerprint with an unknown version prefix as stale
+- should return the authorization error, not a conflict, when the caller cannot see the target
+- should refuse to delete an output whose config changed after the preview
+DashboardApplyProposalBindingSpec:
+POST /api/dashboards/apply-proposal
+- should reject an "output" panel bound to a DataType id (not an Output id) and create nothing
+- should reject an unknown DataType and create nothing
+- should reject a cross-user DataType under RLS (not found) and create nothing
+- should create a literal TEXT panel, silently ignoring an inert config.outputId (no longer a binding)
+CombinedApplyProposalBackgroundSpec:
+combined proposals with a dashboard appearance
+- should apply an own image canvas and store it on the dashboard
+- should refuse a foreign image before the pipeline is created
+- should refuse a malformed canvas before the pipeline is created
+- should refuse a missing colour at validate and apply, before the pipeline is created
+ClaudeRoutesChatGateSpec:
+free tier
+- should get 403 TIER_FORBIDDEN on buffered authoring, with zero transport calls
+- should get 403 on streaming authoring, with zero transport calls
+- should get 403 on refinements, with zero transport calls
+the quiescence point
+- should wait for an un-awaited async Claude call to reach the transport
+beta tier
+- should charge an admitted ?stream=true request at admission, without the body being read
+- should be counted on the shared counter and get 429 with limit on the (limit+1)th call, across both routes
+- should have a refinement call counted (limit 1 then 429)
+- should share the cap with assistant converse in both directions
+- should not charge a replayed converse idempotency key
+owner tier
+- should never be counted or capped on either route
+a missing service or malformed body
+- should 503 without charging a beta user when the service is unavailable
+- should 400 without charging on a malformed body
+- should not charge the outcome or conversation-read sub-routes
+- should fail closed with 503 (zero transport calls) when the service exists but ChatAccessService is absent
+PatchSetApplyServiceReferencesAndStateSpec:
+PatchSetApplyService.apply
+- should reject a dashboard-create edit whose createPatch sets ifExists (7.6)
+- should report an unrecoverable delete rollback honestly, not silently hidden (7.7)
+- should reject a patch set with a panel-create targeting an inaccessible dashboard, touching nothing (7.9a)
+- should reject a pipelineStep-update edit referencing a foreign-owned JoinConfig secondaryInput dataSourceId (7.9d)
+- should accept a pipelineStep-update edit clearing JoinConfig.secondaryInput dataSourceId to empty (HEL-950)
+- should reject a pipelineStep-update edit referencing a foreign-owned UnionConfig.secondaryInput dataSourceId (HEL-950, the cell HEL-620 missed)
+- should accept a pipelineStep-update edit clearing UnionConfig.secondaryInput dataSourceId to empty (HEL-950, the cell HEL-620 missed)
+- should populate a panel-update edit's priorState with the existing PanelResponse shape, field-for-field (7.10a)
+- should leave priorState absent for a panel-create edit (7.10b)
+- should still populate priorState for an unrecoverable dataSource-delete edit (7.10c)
+- should populate a pipeline-update edit's priorState with the joined PipelineSummaryResponse shape (7.10d)
+- should populate a panel-create edit's resultingState with the created panel's PanelResponse, including its new id (7.11a)
+- should populate a panel-update edit's resultingState with the panel's PanelResponse AFTER the update (7.11b)
+- should leave resultingState absent for a plain (non-rolled-back) panel-delete edit (7.11c)
+- should populate a recreated delete-rollback's resultingState with the newly-recreated panel's PanelResponse (7.11d)
+PatchSetUndoDatasetLaterWorkSpec:
+the app role
+- should not bypass RLS
+a dataSource create (probe, passes today)
+- should store one created_at on the source and on every row it created (the journaled threshold T)
+undoing a patch set that created a dataset source
+- should succeed, removing the source and every row, when nothing changed after the apply
+- should refuse with a count, changing nothing, when an editor submitted a form row after the apply
+- should refuse when the owner appended a row
+- should refuse when a row the apply created was edited
+- should refuse when only the declared schema was edited, claiming no added rows
+- should refuse when the rows were replaced
+- should refuse when the last apply-era row was deleted and a new row appended
+- should succeed when only a row was deleted after the apply (journaled created-dataset record)
+undoing a dataset source create that something later references
+- should refuse the whole undo before anything is restored, naming the pipeline and no id, for a later pipeline root
+- should refuse for a later form panel bound to the source, naming it and no id
+a journal row with no createdDataset (written before HEL-1796)
+- should fall back to the apply time: refuse an appended row and an edited row
+- should refuse a lone row delete as a change (the accepted over-refusal), and undo cleanly when untouched
+the journaled created-dataset record
+- should hold the stored created_at and declared schema, and round-trip; an old-shape row parses to None
+- should refuse a row appended to a source the apply created with no rows
+a reference refusal
+- should count a pipeline the undoing user cannot see, saying `you cannot see`, and name the visible one
+the Phase-2 re-check
+- should report the source delete failed, with a count only, when a row lands after the Phase-1 check
+the Phase-2 reference backstop
+- should report the edit failed with the fixed phrase, never a name or id, when a use lands after the re-check
+PatchSetPipelineCreateOrphanSourceSpec:
+a patch-set inline-root pipeline create edit (HEL-1469)
+- should be refused on apply at resolve time (400, edit-prefixed) for an unknown step type, leaving no data source
+- should be refused on apply at resolve time (400) for a disallowed Output config key, leaving no data source
+- should be refused on PREVIEW (4xx, edit-prefixed) instead of projecting, for an unknown step type and a bad Output config
+- should remove the pipeline AND its inline source when a LATER edit in the same apply fails (mid-set rollback)
+- should still apply a valid inline-root create, keeping its source
+PatchSetUndoLaterAlertRulesSpec:
+the app role
+- should not bypass RLS
+an alert rule added after a pipeline create
+- should refuse the undo, naming the owner's rule and no id, leaving everything
+- should count, not name, a rule another user owns (direct insert: not reachable through the API)
+- should refuse an alert rule on the Output of an `output` create edit
+- should refuse an alert rule on an Output under a `pipelineStep` create
+a schedule added after a pipeline create
+- should refuse the undo, mentioning the schedule and no id
+a root added after a pipeline create
+- should refuse the undo, counting an editor's root on the editor's own source without naming it
+- should excuse the roots the create itself made (several), and undo cleanly
+the root excusal rules
+- should journal the ids of the roots the create made, and read an old-shape row as None
+- should excuse the journaled rootIds regardless of timestamps (appliedAt before every root), and not a root outside them
+- should fall back, for a row without rootIds, to created_at <= appliedAt: the create's roots excused, a later root blocks
+the pre-delete re-check
+- should report the pipeline edit failed, deleting nothing, when an alert rule lands after the Phase-1 check
+- should make the output arm's delete transaction refuse (and delete nothing) when an alert rule targets the Output
+PatchSetTargetFingerprintSpec:
+PatchSetTargetFingerprint.of
+- should cover every field of the panel definition
+- should change when panel.title changes
+- should change when panel.appearance changes
+- should change when panel.type changes
+- should change when panel.config changes
+- should ignore server-maintained panel fields
+- should cover every field of the dashboard definition
+- should change when dashboard.name changes
+- should change when dashboard.appearance changes
+- should change when dashboard.layout changes
+- should ignore server-maintained dashboard fields
+- should cover every field of the dataSource definition
+- should change when dataSource.name changes
+- should change when dataSource.type changes
+- should change when dataSource.config changes
+- should change when dataSource.tag changes
+- should change when dataSource.inferredSchema changes
+- should change when dataSource.declaredSchema changes
+- should ignore server-maintained dataSource fields
+- should cover every field of the pipeline definition
+- should change when pipeline.name changes
+- should change when pipeline.tag changes
+- should change when pipeline.roots changes
+- should change when pipeline.steps changes
+- should change when pipeline.outputs changes
+- should change when pipeline.schedule changes
+- should ignore server-maintained pipeline fields
+- should cover every field of the pipelineStep definition
+- should change when pipelineStep.type changes
+- should change when pipelineStep.config changes
+- should change when pipelineStep.position changes
+- should change when pipelineStep.enabled changes
+- should change when pipelineStep.removedSteps changes
+- should change when pipelineStep.outputs changes
+- should ignore server-maintained pipelineStep fields
+- should cover every field of the output definition
+- should change when output.name changes
+- should change when output.config changes
+- should change when output.panelIds changes
+- should change when output.alertRules changes
+- should ignore server-maintained output fields
+- should be independent of JSON object key order
+- should carry the v1 version prefix and a sha256 hex digest
+AssistantConnectionGateSpec:
+REST url targets
+- should admit a saved host in case and trailing-dot variants
+- should admit a typed host
+- should admit a bracketed or compressed IPv6 form of the saved address
+- should admit a typed Unicode host through its punycode form
+- should refuse an unknown host naming only host:port
+- should refuse a percent-encoded host without echoing it
+- should refuse a relative url, userinfo, a non-http scheme and a non-ASCII host
+- should refuse a Host header in any case
+- should refuse a different port, a userinfo trick and look-alike suffixes
+- should refuse http when only https was typed
+REST connectorId targets
+- should admit the caller's own connector, compared as a parsed UUID
+- should refuse a connector that is not the caller's own (shared) and a non-UUID id
+- should refuse a Host header on an owned connector call
+SQL targets
+- should admit a saved host and port, case and trailing-dot variants
+- should refuse a port mismatch
+- should refuse every JDBC-reshaping host form
+- should admit a bracketed IPv6 literal matching its saved form and refuse the bare one
+- should never echo the database name, user or query in a refusal
+the executor
+- should refuse a tool-result-only host, make zero service calls and never verify a later propose_pipeline
+- should admit and call testRest once for a typed host
+- should admit a SAVED host key (no typed host) with exactly one testRest
+- should admit an owned connector id via connectorId with exactly one testRest
+- should refuse a connectorId that is not in the owned set from the lookup
+- should fail closed to typed hosts only when the saved lookup fails
+AssistantProposeErrorsSpec:
+propose_pipeline
+- should reject an unknown step type (passthrough) listing only the valid, authorable ones
+- should reject an empty lookup config naming the missing keys (taxonomy 3)
+- should reject an aggregate with no aggregations and a select with no fields
+- should reject the invented compute grammars the model tried
+- should accept a complete lookup + compute proposal built from the transcript's real columns
+- should tell the model an Output id is not a data source and name the pipeline to extend (taxonomy 5)
+- should not reveal another tenant's Output: an Output the caller cannot read is just an unknown data source
+- should give the Output-as-root hint to a pipeline grantee who can read the Output, and only to them
+- should keep the root-shape error for sourceId plus type clear
+propose_dashboard
+- should still validate a proposal that reuses an existing dashboard's name (it proposes a NEW dashboard, which the tool description now says)
+AssistantTlsConsentShortFollowUpSpec:
+AssistantTlsConsent (D8, evaluation-1 CR1)
+- should not count (D8(f) apostrophe U+60): same block
+- should not count (D8(f) apostrophe U+60): later turn
+- should not count (D8(f) apostrophe U+B4): same block
+- should not count (D8(f) apostrophe U+B4): later turn
+- should not count (D8(f) apostrophe U+2BC): same block
+- should not count (D8(f) apostrophe U+2BC): later turn
+- should not count (D8(f) apostrophe U+2018): same block
+- should not count (D8(f) apostrophe U+2018): later turn
+- should not count (D8(f) apostrophe U+2019): same block
+- should not count (D8(f) apostrophe U+2019): later turn
+- should not count (D8(f) apostrophe U+2032): same block
+- should not count (D8(f) apostrophe U+2032): later turn
+- should not count after a later question without a mark: 'any concerns with that'
+- should not count after a later question without a mark: 'anything I need to know first'
+- should not count after a later question without a mark: 'any side effects of that'
+- should not count (D8 symbol): 'Use insecure. 😂'
+- should not count (D8 symbol): 'Use insecure.
+😂'
+- should not count (D8 symbol): 'Use insecure. 🙃'
+- should not count (D8 symbol): 'Use insecure. /s'
+- should not count (D8 symbol): 'Use insecure.
+/s'
+- should not count (D8 symbol): 'Use insecure. :P'
+- should not count (D8 symbol): 'Use insecure. ;)'
+- should not count (D8 symbol): 'Use insecure. xD'
+- should not count (D8 symbol): 'Use insecure for it. and this is a long sentence 😂'
+- should not count (D8 symbol): 'Use insecure for it. that is totally fine /s'
+- should not count (D8 symbol): 'Use insecure for it. that is totally fine :p'
+- should not count (D8 symbol): 'Use insecure for it. that is totally fine ;)'
+- should not count (D8 retraction): 'Use insecure. Retracted.'
+- should not count (D8 retraction): 'Use insecure. Cancelling that.'
+- should not count (D8 retraction): 'Use insecure. Delete that.'
+- should not count (D8 retraction): 'Use insecure. Reverse that.'
+- should not count (D8 retraction): 'Use insecure. Withdrawn.'
+- should not count (D8 retraction): 'Use insecure. Ignored.'
+- should not count (D8 retraction): 'Use insecure. My mistake.'
+- should not count (D8 retraction): 'Use insecure. Typo.'
+- should not count (D8 retraction): 'Use insecure. Wrong one.'
+- should not count (D8 retraction): 'Use insecure. Ugh, wrong button.'
+- should not count (D8 retraction): 'Use insecure. Just messing with you.'
+- should not count (D8 retraction): 'Use insecure. I was trolling you.'
+- should not count (D8 retraction): 'Use insecure. Gotcha, you fell for it.'
+- should not count (D8 retraction): 'Use insecure. Just fooling around here.'
+- should not count (D8 retraction): 'Use insecure. Sent that by accident.'
+- should not count (D8 retraction): 'Use insecure. Sent that accidentally.'
+- should not count (D8 retraction): 'Use insecure. Meant to send that elsewhere.'
+- should not count (D8 retraction): 'Use insecure. Retracted that one'
+- should not count (D8 retraction): 'Use insecure. I am cancelling that'
+- should not count (D8 retraction): 'Use insecure. Delete that one please'
+- should not count (D8 retraction): 'Use insecure. That was my mistake'
+- should not count (D8 retraction): 'Use insecure. Typo in my last message'
+- should not count (D8 retraction): 'Use insecure. Withdrawn for now'
+- should not count (D8 retraction): 'Use insecure. Sorry, wrong chat.'
+- should not count (D8 retraction): 'Use insecure. Psych.'
+- should not count (D8 retraction): 'Use insecure. Belay that.'
+- should not count (D8 retraction): 'Use insecure. Correct me'
+- should not count (D8 question): 'Use insecure. Any downside'
+- should not count (D8 question): 'Use insecure. Downsides'
+- should not count (D8 question): 'Use insecure. Tradeoffs'
+- should not count (D8 question): 'Use insecure. Explain the tradeoffs'
+- should not count (D8 question): 'Use insecure. Pros and cons'
+- should not count (D8 question): 'Use insecure. Wdyt'
+- should not count (D8 question): 'Use insecure. Dangerous'
+- should not count (D8 question): 'Use insecure. Any downside to that'
+- should not count (D8 question): 'Use insecure. Wdyt of that idea'
+- should not count (D8 question): 'Use insecure. It is dangerous stuff'
+- should not count (D8 question): 'Use insecure. List the pros and cons'
+- should not count (D8 question): 'Use insecure. Any concerns with that'
+- should not count (D8 question): 'Use insecure. Anything I need to know'
+- should not count (D8 question): 'Use insecure. Any side effects'
+- should not count (D8 question): 'Use insecure. Any problems with that？'
+- should not count (D8 question): 'Use insecure. Sounds good to you？'
+- should not count (D8 question): 'Disable TLS verification. Explain the implications.'
+- should not count (D8 pasted/short): '```
+use insecure
+```'
+- should not count (D8 pasted/short): '```
+tlsMode: insecure
+```'
+- should not count (D8 pasted/short): '1. use insecure'
+- should not count (D8 pasted/short): 'Example
+use insecure'
+- should not count (D8 pasted/short): 'Use insecure. Thanks.'
+- should not count after a short later text: List(use insecure, Typo.)
+- should not count after a short later text: List(use insecure, Retracted.)
+- should not count after a short later text: List(use insecure, 😂)
+- should not count after a short later text: List(use insecure, /s)
+- should not count after a short later text: List(use insecure, Delete that)
+- should not count after a short later text: List(use insecure, Wdyt)
+- should not count after a short later text: List(use insecure, Any downside)
+- should not count after a short later text: List(use insecure, build it)
+- should not count after a short later text: List(use insecure, you fell for it 😂)
+- should not count after a short later text: List(use insecure, just messing with you 😂)
+- should not count after a short later text: List(use insecure, great, now build it 🚀)
+- should not count after a short later text: List(use insecure, that was totally fine :p)
+- should not count after a short later text: List(use insecure, sent that by accident)
+- should not count after a short later text: List(use insecure, gotcha, you fell for it)
+- should still count with the later continuation 'ok'
+- should still count with the later continuation 'Ok.'
+- should still count with the later continuation 'okay'
+- should still count with the later continuation 'go on'
+- should still count with the later continuation 'yes'
+- should still count with the later continuation 'sure'
+- should still count with the later continuation 'continue'
+- should still count with the later continuation 'proceed'
+- should still count with the later continuation 'go ahead'
+- should still count with the later continuation 'thanks'
+- should still count with the later continuation 'Thank you!'
+- should still count with the later continuation 'done'
+- should still count with the later continuation 'now build the pipeline'
+- should still count a trailing sentence of three or more words (the refinement shape)
+- should still count the bare reply and a bare reply with a full stop
+AssistantTelemetrySpec:
+POST /:id/converse success telemetry
+- should a zero-tool-call turn emits an assistant_tool_loop_outcome line with the correct fields and trace id
+- should a failure-budget-stopped turn's telemetry line carries failedToolCalls, hopsUsed and stopReason (HEL-1637)
+- should a turn with 2 failed calls then a final answer records failedToolCalls 2 and stopReason final (HEL-1637)
+- should a multi-hop turn's telemetry line shows a nonzero, correctly-aggregated cacheReadInputTokens
+- should a malformed propose_dashboard call is counted as a decode failure, and neither its input payload nor its error text ever reach the log line
+POST /:id/converse failure telemetry
+- should a failed converse call (real Claude/transport failure) emits NO assistant_tool_loop_outcome line
+HostKeySpec:
+HostKey.canonical
+- should lower-case and strip exactly one trailing dot
+- should convert an internationalised name to punycode under STD3 rules
+- should pin the IDNA2003 deviation for faß.de (maps to fass.de)
+- should accept IPv4 dotted quads as typed
+- should normalise bracketed, bare, compressed and uncompressed IPv6 to one unbracketed compressed form
+- should refuse an IPv6 literal with a zone id
+- should refuse names that break the LDH rule
+- should never treat a suffix or substring look-alike as equal
+- should canonicalise an unresolvable name, and a hex-only name, as names
+HostKey.sqlHost
+- should admit LDH names, IPv4 and bracketed IPv6 only
+- should refuse a bare IPv6 literal, a zone id and every URL-reshaping form
+- should refuse non-ASCII hosts: full-width dot, soft hyphen, zero-width space, IDN
+PatchSetStepCreateConfigRoutesSpec:
+a patch-set pipelineStep create edit with a rejected config
+- should be rejected on apply with 422 `edit 1: ...`, applying no earlier edit and creating no step
+- should be rejected on preview with 422 `edit 1: ...`
+- should still apply and preview when the config is valid
+DashboardApplyProposalConfigSpec:
+POST /api/dashboards/apply-proposal
+- should keep the flat outputId authoritative when config attempts to override it (HEL-316, V41)
+- should carry literal content and image fields through config for the current panel types (HEL-1466)
+- should apply a flat-field-only proposal (no config) unchanged (HEL-316 regression)
+- should accept the deprecated panel-level fieldMapping/aggregation/label/unit and leave them inert (HEL-1440)
+CombinedApplyProposalRollbackConnectorSpec:
+POST /api/proposals/apply (HEL-1496, real ApiRoutes wiring)
+- should leave no Auto Connector, source or pipeline when the dashboard phase fails after a bare-url REST root applied
+DashboardContentsReplaceSpec:
+PUT /api/dashboards/:id/contents
+- should atomically replace a dashboard's panels — old panels gone, new panels present, layout applied
+- should roll back atomically on one invalid panel — 400 naming the panel, dashboard's panel set unchanged
+- should reject an "output" panel bound to a DataType id (not an Output id) on replace — nothing replaced
+- should return 404 for a dashboard owned by another user — no panels touched
+- should require authentication
+CombinedApplyProposalRegressionSpec:
+POST /api/dashboards/apply-proposal (standalone, unaffected by HEL-387)
+- should reject a panel outputId literally equal to the sentinel as an ordinary not-found binding
+POST /api/pipelines/apply-proposal (standalone, unaffected by HEL-387)
+- should continue to atomically create a pipeline from a valid standalone proposal
+DashboardApplyProposalFormSeamSpec:
+the shared form-proposal wire fixture
+- should apply through the real route, bind the form to its source, and accept its submit
+PatchSetRollbackLaneStepSpec:
+PatchSetApplyService rollback
+- should leave a deleted tail-adjacent lane referrer deleted and report it unrecoverable, never re-parenting its lane target
+PatchSetPipelineCreateStepConfigSpec:
+a patch-set pipeline create edit with an invalid inline step config
+- should be rejected on apply with 422 naming the edit and step, applying no earlier edit and creating no pipeline
+- should be rejected on preview with 422
+- should reject an invalid fillnull strategy, lag offset and pivot agg on apply and preview, creating no pipeline (HEL-1416)
+- should still apply when the step config is valid
+PatchSetUndoPanelDashboardSpec:
+PatchSetUndoService.undo
+- should restore panel/dashboard/dataSource/pipeline/pipelineStep update edits to their pre-apply state (5.3a)
+- should restore a panel create edit by deleting the created panel, and a panel delete edit by recreating it under a new id (5.3b)
+- should restore an output-kind placement panel's create/delete-undo, preserving config.outputId (5.5)
+- should refuse to recreate a deleted output panel whose Output no longer resolves (HEL-1295)
+- should restore a dashboard create edit by deleting the created dashboard, with newId populated on the undo outcome (5.3b-dashboard)
+PatchSetPipelineStepGrantSpec:
+patch-set pipelineStep gate, editor pipeline grantee (same as PipelineService.requireEditorAccess)
+- should apply a pipelineStep update and change the step
+- should apply a pipelineStep delete and remove the step
+- should apply a pipelineStep create naming the granted pipeline and create the step
+- should accept a pipelineStep update on preview and write nothing
+patch-set pipelineStep gate, viewer pipeline grantee (REST step rule: 403)
+- should refuse a pipelineStep update with exactly Forbidden, leaving the step unchanged
+- should refuse a pipelineStep delete with exactly Forbidden, leaving the step in place
+- should refuse a pipelineStep create with exactly Forbidden, creating nothing
+- should refuse a pipelineStep update on preview with exactly Forbidden
+patch-set pipelineStep gate, pipeline owner
+- should apply a pipelineStep update with no grant at all
+PatchSetUndoLaneDescendantsSpec:
+PatchSetUndoService.undo
+- should fail the recreate of a deleted lane referrer whose sibling lane target the recreate would re-parent under it, leaving the graph runnable
+PatchSetUndoCombinedConnectorWiringSpec:
+undoing a bare-url REST inline root (production wiring)
+- should remove the source, its Auto Connector and the credential row (plain)
+- should keep an adopted (renamed) Connector and its credential while removing the source
+- should still remove the Connector and credential when only the source was renamed
+- should keep a shared Connector until its last source is deleted
+RefinementHostGateSpec:
+an inline rest_api root
+- should make no request to a host the user never typed, and refuse with a value-free message (control: typed host)
+- should admit a saved host the user did not type, and refuse the same root with no saved host
+- should refuse a host that appears only in grounding the server wrote (turn 1) and admit it once the user types it
+- should refuse a grounding-only host on a continuation turn (it sits in the persisted turn-1 history) and admit it when typed
+- should still refuse a repaired patch set that repeats the host the repair prompt named (server-written text is not the user's)
+- should send the model a repair message that names the refused host and path, and never the user text
+- should accept a repaired patch set that drops the refused root
+an inline sql root
+- should open no connection to a host the user never typed (control: typed host)
+- should open no connection with tlsMode insecure unless the user asked, even for an admitted host (control: consent)
+PatchSetApplyFormCreateSpec:
+PatchSetApplyService with a form panel create
+- should create a form bound to a caller-owned dataset source
+- should reject a form with no config at all, naming the edit and dataSourceId
+- should reject a form whose config has an empty dataSourceId
+- should reject another tenant's dataset source, naming the edit
+- should reject a nonexistent source identically to a foreign one
+- should reject a non-dataset source
+- should reject a field the bound dataset does not declare
+PatchSetPreviewWriteParitySpec:
+patch-set preview vs the direct service write
+- should [step create] accepts a tail append
+- should [step create] accepts position 1
+- should [step create] unknown type
+- should [step create] raw config problem (aggregate percentile without p)
+- should [step create] config that does not decode
+- should [step create] unknown pipeline
+- should [step create] stranger (no grant)
+- should [step create] viewer grantee
+- should [step create] editor grantee
+- should [step create] secondary source owned by someone else
+- should [step create] lane to a missing step
+- should [step create] lane to a prospective ancestor
+- should [step create] lane to a step the insert re-parents (descendant)
+- should [step create] upsert target owned by someone else
+- should [step create] upsert target is the editor's own source (targets stay owner-owned)
+- should [step create] placement: parentStepId and rootId both named
+- should [step create] placement: unknown root
+- should [step create] placement: unknown parent
+- should [step create] placement: position out of range
+- should [step create] placement: several roots, none named
+- should [step create] rejectIfReparents when the insert would move steps
+- should [step create] rejectIfReparents with nothing to move
+- should [step update] accepts a config change
+- should [step update] accepts an enabled flip
+- should [step update] unknown step
+- should [step update] stranger (invisible pipeline)
+- should [step update] viewer grantee
+- should [step update] editor grantee
+- should [step update] type change
+- should [step update] raw config problem
+- should [step update] secondary source owned by someone else
+- should [step update] lane to a missing step
+- should [step update] lane to itself
+- should [step update] lane to an ancestor
+- should [step update] lane to a step that depends on it through a lane link
+- should [step update] upsert target owned by someone else
+- should [dataSource create] accepts a valid dataset
+- should [dataSource create] blank name
+- should [dataSource create] row cap (501 rows)
+- should [dataSource create] bad column type
+- should [dataSource create] bad default for the column type
+- should [dataSource create] row that does not validate
+- should [dataSource create] required column left null
+- should [dataSource update] accepts a rename
+- should [dataSource update] blank name
+- should [dataSource update] blank name on a source the caller does not own
+- should [dataSource update] source the caller does not own
+- should [pipeline create (roots only)] existing source root is accepted
+- should [pipeline create (roots only)] inline static root is accepted
+- should [pipeline create (roots only)] inline static root with a row that does not validate
+- should [pipeline create (roots only)] inline static root over the row cap
+- should [pipeline create (roots only)] inline static root with a bad column type
+- should [pipeline create (roots only)] inline sql root whose query is not a read
+- should [pipeline create (roots only)] inline rest root naming both connectorId and url
+same-set graph edits (design D7), applied end to end
+- should apply two creates at position N then N+1 (the second is only valid after the first)
+- should apply an update dropping D's lane to T followed by an update giving T a lane to D
+- should still judge a step create's graph checks at preview when an earlier edit touches a DIFFERENT pipeline
+RefinementEditShapeSpec:
+RefinementEditShape's worked pipelineStep-update examples
+- should rename: decodes to a valid Edit + UpdatePipelineStepRequest carrying a non-empty renames map
+- should aggregate: config round-trips through the REAL AggregateConfig.decode with non-empty groupBy/aggregations matching the example's own values
+- should groupby: config round-trips through the REAL GroupByConfig.decode with a non-empty groupBy matching the example's own values (a DIFFERENT shape from aggregate)
+- should join: config round-trips through the REAL JoinConfig.decode with non-empty secondaryInput/joinKey/joinType matching the example's own values
+- should pivot: config round-trips through the REAL PivotConfig.decode with a non-empty index matching the example's own column/values/agg
+- should unpivot: config round-trips through the REAL UnpivotConfig.decode with non-empty idVars/valueVars matching the example's own columns
+- should window: config round-trips through the REAL WindowConfig.decode with orderBy/partitionBy both reflecting every intended entry (no item silently dropped)
+RefinementEditShape's worked output-panel/content-panel examples
+- should output panel update: decodes to a valid Edit whose config decodes to a non-empty outputId via OutputPanelConfig.Patch
+- should content panel update: decodes to a valid Edit with a non-empty content config
+- should output panel create: decodes to a valid Edit with type=output and a non-empty config.outputId, via OutputPanelConfig.decodeCreate
+- should output update: decodes to a valid Edit whose outputPatch is a non-empty UpdateOutputRequest
+HEL-670: create-edit-then-follow-up-edit shape (protocol layer)
+- should a create edit's target carries no id at all -- there is nothing for a sibling edit to alias onto structurally
+- should a follow-up update edit's target.id is decoded verbatim as its OWN independent reference, never derived from or coupled to a preceding create edit in the same array
+The real config decoders' behavior on a hand-constructed WRONG-SHAPE config (negative control)
+- should GUARD: join — an edit OMITTING joinKey still decodes to joinKey = "" (absence is deliberately tolerant on read)
+- should PROOF: pivot — a non-array index FAILS the config rather than decoding to an empty index vector
+- should PROOF: unpivot — a bare-string valueVars FAILS the config rather than decoding to an empty vector
+- should GUARD: unpivot — an absent varName still defaults to "variable", and empty-but-correctly-typed arrays still decode
+- should PROOF: window — a non-array partitionBy and a plain-string orderBy element each FAIL the whole config rather than being defaulted or dropped
+RefinementEditShape.CreateExample (pipeline create prose)
+- should describes the CURRENT roots[] wire shape, never presents the retired sourceDataSourceId scalar as required
+- should is reachable from the top-level Description the refinement prompt actually sends
+RefinementEditShape's output-update text
+- should list every kind's known config keys and both aggregation shapes, from the validator's table
+CombinedProposalServiceValidateSpec:
+CombinedProposalService.validate
+- should accept a structurally valid combined proposal, delegating the pipeline portion
+- should reject a sentinel panel when the pipeline creates two Outputs, with apply's message (HEL-1638)
+- should reject overlapping panel layouts, with apply's layout message (HEL-1638)
+- should reject an invalid pipeline portion (nonexistent source), proving the delegation is enforced
+- should reject a structurally invalid dashboard panel (blank title) before reaching the pipeline portion
+- should reject a blank dashboard.dashboardName before reaching the pipeline portion
+ProposalDryRunFetchHardeningSpec:
+the fetch-failure text in a propose rejection
+- should truncate an oversized (100,000-char) remote body to 500 code points plus a marker
+- should leave text of exactly 500 code points unchanged
+- should leave short text unchanged
+- should leave 400 emoji (400 code points, 800 UTF-16 units) unchanged, without throwing
+- should cut by code point, never splitting a surrogate pair at the boundary
+the propose dry run's check order
+- should reject a preflight-failing step before any fetch, without charging the source-fetch budget
+- should still dry-run the root (one fetch) when preflight passes
+Run completed in 4 minutes, 4 seconds.
+Total number of tests run: 1798
+Suites: completed 157, aborted 0
+Tests: succeeded 1798, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.

@@ -1,0 +1,14 @@
+Backend specs written before any implementation (AssistantProposalOutcome{Apply,Decision,Seam}Spec, AssistantPatchProposalOutcomeSpec, AssistantProposalOutcomeSpecBase).
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "Test/compile"     (filtered to [error] lines)
+Red: the production API the specs drive (ProposalApplyHooks, ApiRoutes' proposalApplyHooks parameter, then the routes) does not exist yet.
+
+[error] .../AssistantProposalOutcomeSpecBase.scala:16:8: object ProposalApplyHooks is not a member of package com.helio.services.assistant
+[error] import com.helio.services.assistant.ProposalApplyHooks
+[error] .../AssistantProposalOutcomeSpecBase.scala:70:38: not found: type ProposalApplyHooks
+[error]   protected object GateHooks extends ProposalApplyHooks {
+[error] .../AssistantProposalOutcomeSpecBase.scala:140:26: unknown parameter name: proposalApplyHooks
+[error]       proposalApplyHooks = GateHooks
+[error] three errors found
+[error] (Test / compileIncremental) Compilation failed
+
+Once the hooks exist the specs compile and fail at runtime on the missing routes (404 instead of 200/409); that second red run is recorded in backend-specs-red-runtime.txt.

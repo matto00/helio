@@ -1,0 +1,322 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-proposal-card-refresh.spec.ts",
+      "file": "hel2043-proposal-card-refresh.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2043 deletes and a card that is not on screen",
+          "file": "hel2043-proposal-card-refresh.spec.ts",
+          "line": 32,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a dashboard deleted from the card is gone from the list the app already loaded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5132,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 96516615-c182-4ba7-85a0-5575e62e1f25 pipeline b061b33d-3160-445a-b4ba-64cbf02776dc outputs 69038d10-cbe6-42e4-8309-a8efb91b7009 cb18cd0b-b562-4796-afd0-f75b66bfa892 dashboard fc639eee-09d1-4f0c-a270-9746fb6ca7de\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:11.335Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-3ecf5a59a8a7bc1d34cb",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a pipeline deleted from the card is gone from the list the app already loaded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4823,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source df696025-ceb9-474f-85ac-759ad292dc1b pipeline 142cd955-594f-42d9-b0c4-a9f386b2446a outputs ffcb4ed9-ac8d-4463-9ce2-7d15fc48de6d b894657b-243b-4883-a0b9-0fdf8fa28699 dashboard cde96693-a41c-427c-bf7f-bdd9517a869e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:16.511Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-6e31698aa44debead59e",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a data source deleted from the card is gone from the list the app already loaded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4564,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 251898ff-4048-4273-b5bc-920c4384769c pipeline eed45092-c298-4df8-9478-ed6c9032f784 outputs a44da34b-17d3-43b8-bb26-2a817eee47d1 f40254f5-0d57-40d9-b176-c57e462676b0 dashboard e6ac6c61-2645-40a6-88a6-a5d1c50c4c1e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:21.341Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-c378d15b83baaf7e2794",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 34,
+              "column": 9
+            },
+            {
+              "title": "a panel create and delete from the card show on the loaded dashboard after the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4549,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 7f29d210-2e96-402d-8e2a-e9c4d33711ef pipeline b2be56e7-89c1-4828-8f48-3c72b9ed6d22 outputs edb84576-eeb6-49b8-b170-87fca7849fa3 31af3c4d-ae07-4234-8100-49cf6dea7c0f dashboard 9365f388-fa85-4942-be49-b2f680df1df3\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:25.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-c395cee2f289082712db",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 59,
+              "column": 7
+            },
+            {
+              "title": "the reader leaves before a slow apply answers and opens the dashboard without the link",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13287,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 7114240a-d4a8-454f-8118-83eea612ab38 pipeline 7f68fdd7-e111-4fc0-b3af-4489503e8d56 outputs 27d21765-14af-4bde-8456-4b26cd29c8fd d93c38e2-be9f-434e-9c3d-42479970bf66 dashboard c72ac062-27f7-45f2-be6d-882bcdefb23b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:30.464Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-7a6cb44978c520fe9930",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 80,
+              "column": 7
+            },
+            {
+              "title": "the reader leaves while Applying and follows the link after it settled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13670,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 0fab70ae-1a3c-4b1e-bb65-1093d97c8d72 pipeline cf7c2fdb-d776-4c19-9e83-3b8690e82e92 outputs 721c83c6-2b36-4713-9ad3-ea89fa5d322e 3502c72c-2139-4b28-8efc-9e773ceaa280 dashboard ca2da9df-29e1-4c9d-8a39-b590637a1ac7\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-15T21:00:43.760Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6429e775366434c819d0-d5d1b6cddd8958dcf216",
+              "file": "hel2043-proposal-card-refresh.spec.ts",
+              "line": 100,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-15T21:00:10.830Z",
+    "duration": 46679.117000000006,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -76,7 +76,7 @@ class AssistantConversationServiceSpec extends AnyWordSpec with Matchers with Be
   }
 
   private def cleanDb(): Unit =
-    await(db.run(sqlu"TRUNCATE TABLE assistant_conversations"))
+    await(db.run(sqlu"TRUNCATE TABLE assistant_conversations, assistant_proposal_outcomes"))
 
   private def userText(text: String): ClaudeToolMessage = ClaudeToolMessage.text(ClaudeRole.User, text)
 

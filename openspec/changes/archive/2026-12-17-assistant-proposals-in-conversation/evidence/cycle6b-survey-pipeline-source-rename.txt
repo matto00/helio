@@ -1,0 +1,74 @@
+
+== dashboard inline rename | update
+  action buttons: ["Board dashboard-inline-rename-update actions","HEL-1746 board hel2043 dashboard-inline-rename-update actions","Dashboard actions"]
+  typed, before apply: inputs=[Filter dashboards by name=; Dashboard name=Typed dashboard-inline-rename-update] dialogs=0 
+  server before: ["Board dashboard-inline-rename-update"]
+  LAUNCHER DID NOT OPEN by Ctrl+J (suppressed while typing or under an open overlay) nor by the Open assistant button
+  after failed launcher: inputs=[Filter dashboards by name=; Dashboard name=Typed dashboard-inline-rename-update] dialogs=0 
+
+== panel inline rename | update
+  typed, before apply: inputs=[Filter dashboards by name=; Panel title=Typed panel-inline-rename-update] dialogs=0 
+  server before: ["Total","Orders"]
+  LAUNCHER DID NOT OPEN by Ctrl+J (suppressed while typing or under an open overlay) nor by the Open assistant button
+  after failed launcher: inputs=[Filter dashboards by name=; Panel title=Typed panel-inline-rename-update] dialogs=0 
+
+== panel settings sheet (title) | update
+  typed, before apply: inputs=[Filter dashboards by name=; Panel title=Typed panel-settings-sheet--title--update; Orders background color=#fdfcfa; Orders text color=#211d19; Orders transparency=0] dialogs=1 
+  server before: ["Total","Orders"]
+  LAUNCHER DID NOT OPEN by Ctrl+J (suppressed while typing or under an open overlay) nor by the Open assistant button
+  after failed launcher: inputs=[Filter dashboards by name=; Panel title=Typed panel-settings-sheet--title--update; Orders background color=#fdfcfa; Orders text color=#211d19; Orders transparency=0] dialogs=1 
+
+== pipeline inline rename | update
+  typed, before apply: inputs=[Filter pipelines by name=; Pipeline name=Typed pipeline-inline-rename-update] dialogs=0 
+  server before: ["Pipe pipeline-inline-rename-update"]
+  launcher opened via Open assistant button
+  after apply: inputs=[Filter pipelines by name=] dialogs=0 
+  server after apply: ["Pipe pipeline-inline-rename-update v2"]
+  after undo: inputs=[Filter pipelines by name=] dialogs=0 
+  server after undo: ["Pipe pipeline-inline-rename-update"]
+  after finish (Enter/save): inputs=[Filter pipelines by name=; Pipeline name=Typed pipeline-inline-rename-update] dialogs=0 
+  server after finish: ["Pipe pipeline-inline-rename-update"]
+
+== source inline rename | update
+  typed, before apply: inputs=[Filter sources by name=; Field 1 name=n; Field 1 required=on; Field 1 default value=Typed source-inline-rename-update] dialogs=0 
+  server before: ["Src source-inline-rename-update"]
+  launcher opened via Open assistant button
+  after apply: inputs=[Filter sources by name=; Field 1 name=n; Field 1 required=on; Field 1 default value=Typed source-inline-rename-update] dialogs=0 
+  server after apply: ["Src source-inline-rename-update v2"]
+  after undo: inputs=[Filter sources by name=; Field 1 name=n; Field 1 required=on; Field 1 default value=Typed source-inline-rename-update] dialogs=0 
+  server after undo: ["Src source-inline-rename-update"]
+  after finish (Enter/save): inputs=[Filter sources by name=; Field 1 name=n; Field 1 required=on; Field 1 default value=Typed source-inline-rename-update] dialogs=0 
+  server after finish: ["Src source-inline-rename-update"]
+
+== dashboard inline rename | delete
+  ERROR Error: locator.hover: Test timeout of 150000ms exceeded. / Call log: / [2m  - waiting for getByText('Board dashboard-inline-rename-delete', { exact: true }).first()[22m
+
+== panel inline rename | delete
+  typed, before apply: inputs=[Filter dashboards by name=; Panel title=Typed panel-inline-rename-delete] dialogs=0 
+  server before: ["Total","Orders"]
+  LAUNCHER DID NOT OPEN by Ctrl+J (suppressed while typing or under an open overlay) nor by the Open assistant button
+  after failed launcher: inputs=[Filter dashboards by name=; Panel title=Typed panel-inline-rename-delete] dialogs=0 
+
+== panel settings sheet (title) | delete
+  typed, before apply: inputs=[Filter dashboards by name=; Panel title=Typed panel-settings-sheet--title--delete; Orders background color=#fdfcfa; Orders text color=#211d19; Orders transparency=0] dialogs=1 
+  server before: ["Total","Orders"]
+  LAUNCHER DID NOT OPEN by Ctrl+J (suppressed while typing or under an open overlay) nor by the Open assistant button
+  after failed launcher: inputs=[Filter dashboards by name=; Panel title=Typed panel-settings-sheet--title--delete; Orders background color=#fdfcfa; Orders text color=#211d19; Orders transparency=0] dialogs=1 
+
+== pipeline inline rename | delete
+  typed, before apply: inputs=[Filter pipelines by name=; Pipeline name=Typed pipeline-inline-rename-delete] dialogs=0 
+  server before: ["Pipe pipeline-inline-rename-delete"]
+  launcher opened via Open assistant button
+  after apply: inputs=[Filter pipelines by name=] dialogs=0 
+  server after apply: []
+  after finish (Enter/save): inputs=[Filter pipelines by name=] dialogs=0 
+  server after finish: []
+
+== source inline rename | delete
+  typed, before apply: inputs=[Filter sources by name=; Field 1 name=n; Field 1 required=on; Field 1 default value=Typed source-inline-rename-delete] dialogs=0 
+  server before: ["Src source-inline-rename-delete"]
+  launcher opened via Open assistant button
+  after apply: inputs=[Filter sources by name=] dialogs=0 
+  server after apply: []
+  after finish (Enter/save): inputs=[Filter sources by name=] dialogs=0 
+  server after finish: []

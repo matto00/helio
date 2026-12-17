@@ -123,6 +123,13 @@ const pipelinesSlice = createSlice({
       state.stepsStatus[action.payload.pipelineId] = "succeeded";
       state.stepsError[action.payload.pipelineId] = null;
     },
+    /** HEL-2043: the definition of this pipeline changed outside the open page (an assistant apply or Undo). */
+    pipelineDefinitionChangedOutside(state, action: PayloadAction<string>) {
+      state.definitionChangedOutside = {
+        pipelineId: action.payload,
+        seq: state.definitionChangedOutside.seq + 1,
+      };
+    },
     /** HEL-1734: the roots a draft save (or an undo, or a reload) returned become the pipeline's stored roots. */
     pipelineRootsReplaced(
       state,
@@ -352,6 +359,7 @@ export const {
   draftSaveRunSettled,
   pipelineStepsReplaced,
   pipelineRootsReplaced,
+  pipelineDefinitionChangedOutside,
 } = pipelinesSlice.actions;
 export type { PipelinesState };
 export const pipelinesReducer = pipelinesSlice.reducer;

@@ -1,0 +1,25 @@
+Mutation: the line `ALTER TABLE assistant_proposal_outcomes FORCE ROW LEVEL SECURITY;` removed from V159.
+Command (from backend/): nice -n 19 sbt -J-Xmx3g "testOnly com.helio.infrastructure.persistence.AssistantProposalOutcomeRlsSpec"
+Verbatim runner output (tail; the Flyway/Hikari lines between are omitted where they carry no result):
+
+16:18:43.009 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "159 - assistant proposal outcomes"
+[info] V159 assistant_proposal_outcomes under rls_app (non-owner)
+[info] - should run as NOSUPERUSER NOBYPASSRLS
+[info] - should have RLS enabled and forced with one owner policy that has a WITH CHECK *** FAILED ***
+[info]   (true, false) was not equal to (true, true) (AssistantProposalOutcomeRlsSpec.scala:72)
+[info] - should hide another user's outcomes, refuse cross-user insert/update/delete and refuse no-context access
+[info] - should make a second claim of the same (conversation, tool use) a conflict, whoever asks
+[info] V159 assistant_proposal_outcomes under rls_owner (TABLE OWNER, FORCE matters)
+[info] - should run as NOSUPERUSER NOBYPASSRLS
+[info] - should have RLS enabled and forced with one owner policy that has a WITH CHECK *** FAILED ***
+[info]   (true, false) was not equal to (true, true) (AssistantProposalOutcomeRlsSpec.scala:72)
+[info] - should hide another user's outcomes, refuse cross-user insert/update/delete and refuse no-context access *** FAILED ***
+[info]   1 was not equal to 0 (AssistantProposalOutcomeRlsSpec.scala:81)
+[info] - should make a second claim of the same (conversation, tool use) a conflict, whoever asks
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Total number of tests run: 8
+[info] Tests: succeeded 5, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.AssistantProposalOutcomeRlsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful

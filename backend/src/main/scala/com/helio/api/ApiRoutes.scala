@@ -6,6 +6,7 @@ import com.helio.infrastructure.ai.{ClaudeConfig, ClaudeTransport}
 import com.helio.infrastructure.email.EmailProvider
 import com.helio.api.http._
 import com.helio.api.routes.assistant.AssistantConversationRoutes
+import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.api.routes.pipelines._
 import scala.concurrent.duration.FiniteDuration
 import com.helio.domain.connectors.RestApiConnectorDriver
@@ -191,6 +192,8 @@ final class ApiRoutes(
     testHooksConfig: TestHooksConfig = TestHooksConfig.fromEnv(sys.env),
     // HEL-2038: production never overrides it (270 s, under Cloud Run's 300 s); a spec passes a short one to prove the cut-off.
     converseRequestTimeout: FiniteDuration = AssistantConversationRoutes.DefaultConverseRequestTimeout,
+    // HEL-2043: test-only seam, see ProposalApplyHooks; production never overrides it.
+    proposalApplyHooks: ProposalApplyHooks = ProposalApplyHooks.None,
     // HEL-1715: `None` reads RESEND_API_KEY / HELIO_EMAIL_FROM / HELIO_APP_URL once; a spec passes a recording sender so no test
     // can send real mail. `emailSendDeadlineMillis` is the send route's deadline (12 s in production, under Pekko's 20 s request timeout).
     emailProvider: Option[EmailProvider] = None,
@@ -245,6 +248,6 @@ final class ApiRoutes(
   val routes: Route = new ApiRoutesTree(
       core, pipelines, services, dashboardRepo, panelRepo, dataSourceRepo, userRepo, userPreferenceRepo,
       pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig,
-      converseRequestTimeout, log
+      converseRequestTimeout, proposalApplyHooks, log
   ).routes
 }

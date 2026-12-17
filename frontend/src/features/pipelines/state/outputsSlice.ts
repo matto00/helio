@@ -9,7 +9,6 @@ import {
   createOutput as createOutputRequest,
   deleteOutput as deleteOutputRequest,
   getNodeCapabilities,
-  listAllOutputs,
   listOutputs,
   previewOutputs as previewOutputsRequest,
   previewStep as previewStepRequest,
@@ -29,6 +28,7 @@ import type {
   RunResult,
   UpdateOutputPayload,
 } from "../types/output";
+import { addAllOutputsCases, fetchAllOutputs, refreshAllOutputs } from "./allOutputsThunks";
 import {
   capabilitiesCacheKey,
   extractErrorMessage,
@@ -40,6 +40,7 @@ import {
 
 // HEL-1966: the state shape, `initialState` and the error helpers live in `outputsState.ts`.
 export type { AsyncStatus };
+export { fetchAllOutputs, refreshAllOutputs };
 
 export const fetchOutputs = createAsyncThunk<
   { pipelineId: string; outputs: Output[] },
@@ -53,25 +54,6 @@ export const fetchOutputs = createAsyncThunk<
     return rejectWithValue(extractErrorMessage(err, "Failed to load outputs."));
   }
 });
-
-/** HEL-503 design.md D3, task 2.1 — REUSES `listAllOutputs()`
- *  (`outputService.ts`), which already loops until `total` is exhausted. Do NOT replace this
- *  with a single-page `httpClient.get("/api/outputs")` call: the endpoint is paginated
- *  (`Page.Default.limit = 200`, `Page.MaxLimit = 500`), and a single-page read would silently
- *  truncate the index — the same defect class as never indexing outputs at all. No `condition`
- *  guard here (design.md D2/task 2.2): the palette-open effect reads `allStatus` itself before
- *  dispatching, rather than relying on this thunk to dedupe, so the dedupe mechanism is the same
- *  one for every kind regardless of whether its thunk happens to have a `condition` option. */
-export const fetchAllOutputs = createAsyncThunk<Output[], void, { rejectValue: string }>(
-  "outputs/fetchAllOutputs",
-  async (_, { rejectWithValue }) => {
-    try {
-      return await listAllOutputs();
-    } catch (err) {
-      return rejectWithValue(extractErrorMessage(err, "Failed to load outputs."));
-    }
-  },
-);
 
 export const createOutput = createAsyncThunk<
   Output,
@@ -196,6 +178,7 @@ const outputsSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
+    addAllOutputsCases(builder);
     builder
       // HEL-878 (task 2.4): a new dry/live run invalidates every rail-chip and
       // Output-sheet preview immediately, before the new run completes -- this
@@ -224,18 +207,6 @@ const outputsSlice = createSlice({
       .addCase(fetchOutputs.rejected, (state, action) => {
         state.listStatus[action.meta.arg.pipelineId] = "failed";
         state.listError[action.meta.arg.pipelineId] = action.payload ?? "Failed to load outputs.";
-      })
-      .addCase(fetchAllOutputs.pending, (state) => {
-        state.allStatus = "loading";
-        state.allError = null;
-      })
-      .addCase(fetchAllOutputs.fulfilled, (state, action) => {
-        state.allItems = action.payload;
-        state.allStatus = "succeeded";
-      })
-      .addCase(fetchAllOutputs.rejected, (state, action) => {
-        state.allStatus = "failed";
-        state.allError = action.payload ?? "Failed to load outputs.";
       })
       .addCase(createOutput.pending, (state) => {
         state.saveStatus = "loading";

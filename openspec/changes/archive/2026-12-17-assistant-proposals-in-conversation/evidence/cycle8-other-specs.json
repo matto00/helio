@@ -1,0 +1,3746 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1392-remount-request-burst.spec.ts",
+      "file": "hel1392-remount-request-burst.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1392 desktop <-> phone crossing request burst",
+          "file": "hel1392-remount-request-burst.spec.ts",
+          "line": 99,
+          "column": 6,
+          "specs": [
+            {
+              "title": "read > 30s on the dashboard, then 3 crossings in a burst",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 112103,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1392-1797417296097-68728@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] created {\"dashboard\":\"06686a48-aa68-40b9-9153-1cd4fede0f50\",\"pipelines\":[\"5dc8a463-e429-4d01-832c-cd1e37359121\"],\"source\":\"6fd44cba-aee3-4e0d-8ce2-94ba3634fac6\"} user hel1392-1797417296097-68728@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] after crossings [[4,0,0],[12,0,0],[4,0,0]] burst total 20\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] deleted {\"dashboard\":204,\"pipelines\":[204],\"source\":204}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 82
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:34:55.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b52cfae7ee31376ae1e3-09c267939fcc93c7046d",
+              "file": "hel1392-remount-request-burst.spec.ts",
+              "line": 131,
+              "column": 7
+            },
+            {
+              "title": "crossing within seconds of the first load",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16321,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1392-1797417407638-41266@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] created {\"dashboard\":\"4e226487-089b-4bac-a3a2-79592322a283\",\"pipelines\":[\"b023c203-745c-405e-804c-51aa0444bb0f\"],\"source\":\"44bc2127-3d20-4458-ad5e-e3bac472ff49\"} user hel1392-1797417407638-41266@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] after early crossings [[4,0,0],[12,0,0]]\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] deleted {\"dashboard\":204,\"pipelines\":[204],\"source\":204}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 56
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:36:47.605Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b52cfae7ee31376ae1e3-f5b58ac47d52dd833032",
+              "file": "hel1392-remount-request-burst.spec.ts",
+              "line": 167,
+              "column": 7
+            },
+            {
+              "title": "an active cross-filter, then a crossing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21010,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1392-1797417423974-18801@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] created {\"dashboard\":\"760e1ca0-600c-42c6-935f-45ebb2eaa3cc\",\"pipelines\":[\"9cd62e95-35e2-4a8b-bb77-d635bdb9d8f0\"],\"source\":\"8f096289-5f40-4c9f-aae3-a5f1491c5d4d\"} user hel1392-1797417423974-18801@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] after cross-filter crossings [[4,0,0],[12,0,0]]\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] deleted {\"dashboard\":204,\"pipelines\":[204],\"source\":204}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 47
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:37:03.938Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b52cfae7ee31376ae1e3-89361642036323acf44e",
+              "file": "hel1392-remount-request-burst.spec.ts",
+              "line": 190,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1392-remount-staleness.spec.ts",
+      "file": "hel1392-remount-staleness.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1392 staleness in the running app",
+          "file": "hel1392-remount-staleness.spec.ts",
+          "line": 62,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an Output edit and a pipeline re-run are visible after a remount (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 26261,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1392s-dark-1797417296098-43470@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] staleness user hel1392s-dark-1797417296098-43470@example.test created {\"dashboard\":\"e3c70d6d-1118-4a0b-b754-9ec9056db6ee\",\"pipeline\":\"8b0de946-a4a9-4096-8843-dd16924e6dcc\",\"source\":\"80028869-1990-4655-b0a7-c3e18a67c9b0\"}\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] staleness deleted {\"dashboard\":204,\"pipeline\":204,\"source\":204}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 694
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 8
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 59
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 7
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 8
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:34:55.447Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a479e8d525f4ff79a357-07f5aec6c691bcd45b1c",
+              "file": "hel1392-remount-staleness.spec.ts",
+              "line": 66,
+              "column": 9
+            },
+            {
+              "title": "an Output edit and a pipeline re-run are visible after a remount (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 24774,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1392s-light-1797417321782-33267@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] staleness user hel1392s-light-1797417321782-33267@example.test created {\"dashboard\":\"f03c9fd7-4436-41c9-99d4-dd1a4cf92f07\",\"pipeline\":\"82c3c0dd-c6fc-49bd-bb0b-d86589ef9c05\",\"source\":\"b35eb1b4-b225-463a-b975-503662a88fbb\"}\n"
+                        },
+                        {
+                          "text": "[HEL-1392 e2e] staleness deleted {\"dashboard\":204,\"pipeline\":204,\"source\":204}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 443
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 61
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 6
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:35:21.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a479e8d525f4ff79a357-327d0c99e50846569ac7",
+              "file": "hel1392-remount-staleness.spec.ts",
+              "line": 66,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-dot-away.spec.ts",
+      "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 changed dot and own edits",
+          "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a dragged panel: switch and return is warm with no dot, also after a reload and in a second context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14610,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417346570-67645@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 1021
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:35:46.543Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a435b9108c60239724c0-b002015d990940bc925b",
+              "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+              "line": 32,
+              "column": 7
+            },
+            {
+              "title": "a renamed panel: switch and return is warm with no dot, also after a reload and in a second context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14501,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417361192-72299@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 1015
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:36:01.163Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a435b9108c60239724c0-3c0fd7d82bc4589ba9f9",
+              "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+              "line": 77,
+              "column": 7
+            },
+            {
+              "title": "a run while the tab is active, then leave and return within the TTL: still warm",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9295,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417375694-26834@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 101
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:36:15.672Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a435b9108c60239724c0-22a4aeea45d306dc43bb",
+              "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+              "line": 117,
+              "column": 7
+            },
+            {
+              "title": "a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 124861,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417384998-55233@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 1
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:36:24.973Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a435b9108c60239724c0-8b1d20dc6d6c462de51e",
+              "file": "hel1575-dashboard-tabs-dot-away.spec.ts",
+              "line": 141,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-dot-other-user.spec.ts",
+      "file": "hel1575-dashboard-tabs-dot-other-user.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 changed dot and own edits",
+          "file": "hel1575-dashboard-tabs-dot-other-user.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "another user's edit would mark; the own session never marks itself (content edit by API from a second session)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 125050,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417444996-63820@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 103
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:37:24.963Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fea3ba49ceb1e4011b5-f18839efc57ec4c3ff94",
+              "file": "hel1575-dashboard-tabs-dot-other-user.spec.ts",
+              "line": 23,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-dot-own-edit.spec.ts",
+      "file": "hel1575-dashboard-tabs-dot-own-edit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 changed dot and own edits",
+          "file": "hel1575-dashboard-tabs-dot-own-edit.spec.ts",
+          "line": 24,
+          "column": 6,
+          "specs": [
+            {
+              "title": "own edit, leave, then a run: the dot shows (own edits never hide new data)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 124972,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417509884-82703@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:38:29.846Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b89a959947a2e5eb356-3091be8126225fb57c50",
+              "file": "hel1575-dashboard-tabs-dot-own-edit.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "data changed before a reload: the restored tab refetches its rows instead of showing the old ones",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11215,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417570052-92034@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 1049
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 1
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:39:30.023Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b89a959947a2e5eb356-97594b427479255c6a08",
+              "file": "hel1575-dashboard-tabs-dot-own-edit.spec.ts",
+              "line": 43,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-idle-device.spec.ts",
+      "file": "hel1575-dashboard-tabs-idle-device.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 dashboard tabs",
+          "file": "hel1575-dashboard-tabs-idle-device.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an idle, visible device never overwrites the tab set another device saved (two devices, 125 s idle)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 134625,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417581292-13666@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "saved tab set",
+                          "duration": 1092
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:39:41.248Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "de6e42e482530c1aaf75-9f0d20f4632377b410e6",
+              "file": "hel1575-dashboard-tabs-idle-device.spec.ts",
+              "line": 21,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+      "file": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 palette box and ask handoff",
+          "file": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the Search, jump, or ask box opens the palette",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6418,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417634859-52483@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:40:34.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "38b3dd355c9ef720a539-ea9fd6a2cb8eb9522232",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+              "line": 24,
+              "column": 7
+            },
+            {
+              "title": "Ask the assistant hands the text to /chat and sends exactly one converse request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8792,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575ask-1797417641294-74332@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1575 e2e] created user fc471930-1f95-479c-9122-7a2772c7618e; tier set for fc471930-1f95-479c-9122-7a2772c7618e\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:40:41.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "38b3dd355c9ef720a539-73dca0046374daf32213",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+              "line": 41,
+              "column": 7
+            },
+            {
+              "title": "Ask the assistant while already on /chat sends once per ask, and a reload sends nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14425,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575chat-1797417650092-2262@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1575 e2e] created user a793ba52-ecdf-44ba-9346-3e1cc3c3ac4b; tier set for a793ba52-ecdf-44ba-9346-3e1cc3c3ac4b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 354
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:40:50.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "38b3dd355c9ef720a539-a2eea5debff6384f304c",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts",
+              "line": 80,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+      "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 dashboard tabs",
+          "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+          "line": 28,
+          "column": 6,
+          "specs": [
+            {
+              "title": "open, activate, replace, close and reorder by mouse and keyboard; the order survives a reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12572,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417664531-12072@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "saved tab set",
+                          "duration": 1060
+                        },
+                        {
+                          "title": "saved tab set",
+                          "duration": 1065
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:41:04.497Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-cfbbcafbeaa477d2667f",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 31,
+              "column": 7
+            },
+            {
+              "title": "touch: a tap on a tab's left edge lands in that tab, not on the previous tab's close expander",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6222,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417677118-6058@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:41:17.080Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-de2f4932b7213d19d3ba",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 108,
+              "column": 7
+            },
+            {
+              "title": "a plain list click replaces the active tab and keeps the others",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6484,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417683337-96763@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:41:23.308Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-66970ef1c72f07729601",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "open-tab mode: the + button opens the palette listing dashboards, and a pick opens a new active tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6891,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417689832-57645@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:41:29.801Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-2717923c2e63e3a0577a",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 157,
+              "column": 7
+            },
+            {
+              "title": "a /dashboards/:id deep link beats the saved active tab, with no panel request for another dashboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10850,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417696732-66365@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 105
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 1040
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:41:36.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-cee20a1e11cf60b80c96",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 184,
+              "column": 7
+            },
+            {
+              "title": "deleting an open dashboard: the active one moves to its neighbour, an inactive one just loses its tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9984,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417707589-72027@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 277
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 198
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:41:47.559Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "03f480dd90821aa9aa7b-23a00eb69b8e721067a4",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts",
+              "line": 212,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+      "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1575 dashboard tabs",
+          "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+          "line": 29,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a warm switch makes no panel-list or rows request; reload within the TTL is warm; a second context restores the tabs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19373,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417715927-38969@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 9
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 45
+                        },
+                        {
+                          "title": "saved active",
+                          "duration": 50
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:41:55.884Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a6ed97cb0b38c3865490-d09398bfe5e2dc520a4c",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+              "line": 32,
+              "column": 7
+            },
+            {
+              "title": "an expired tab (16 minutes) refetches its panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11127,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417717594-4541@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 0
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:41:57.553Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a6ed97cb0b38c3865490-eeb99c1e413ee6e92f1c",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "logout clears the browser-stored warm copy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7457,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417728721-72515@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 101
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 7
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:42:08.687Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a6ed97cb0b38c3865490-416e8bceaf95afee5231",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+              "line": 132,
+              "column": 7
+            },
+            {
+              "title": "logout with an already-expired session (the sign-out request answers 401) still clears the warm copy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7349,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417735305-52144@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 101
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 1
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 5
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 190
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:42:15.267Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a6ed97cb0b38c3865490-d61c78f73c2e23a5466f",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+              "line": 142,
+              "column": 7
+            },
+            {
+              "title": "reload of the only, never-left dashboard is warm: no panel list or rows request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9882,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1575-1797417736179-32943@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThanOrEqual\"",
+                          "duration": 1880
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:42:16.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a6ed97cb0b38c3865490-bca07039056a1ac40c45",
+              "file": "hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts",
+              "line": 158,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1575-delayed-restore-no-update-loop.spec.ts",
+      "file": "hel1575-delayed-restore-no-update-loop.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a reload with a slow browser-store read shows the panels with no update-depth errors",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12205,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:22.628Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d7dacd54722a1a90584-76122005202246a5ef46",
+          "file": "hel1575-delayed-restore-no-update-loop.spec.ts",
+          "line": 14,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel1575-reload-after-edit.spec.ts",
+      "file": "hel1575-reload-after-edit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a text panel added through the UI is still there after a reload immediately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:26.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ef976a7c3a214fc856d-d0610a8b3255d2c802ee",
+          "file": "hel1575-reload-after-edit.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "a text panel added through the UI is still there after a reload after 300 ms",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10030,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:35.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ef976a7c3a214fc856d-c1b2346ca631649d966b",
+          "file": "hel1575-reload-after-edit.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "a text panel added through the UI is still there after a reload after 1.2 s",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11308,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:45.642Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ef976a7c3a214fc856d-8aa98da34c5d2dfa5f37",
+          "file": "hel1575-reload-after-edit.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "a text panel added through the UI is still there after a reload after 1.8 s",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 12195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:56.958Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ef976a7c3a214fc856d-715b30d868334ffaab3b",
+          "file": "hel1575-reload-after-edit.spec.ts",
+          "line": 21,
+          "column": 7
+        },
+        {
+          "title": "a text panel added through the UI is still there after a reload after 2.4 s",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 13046,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:43:09.161Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4ef976a7c3a214fc856d-87282ba8ceb4c80161ce",
+          "file": "hel1575-reload-after-edit.spec.ts",
+          "line": 21,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel1575-switch-measurement.spec.ts",
+      "file": "hel1575-switch-measurement.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "HEL-1575 warm vs cold tab switch on a 12-panel dashboard (owner tier, median of 5)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "set HEL1575_MEASURE=1 to record the switch timings",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel1575-switch-measurement.spec.ts",
+                    "line": 22,
+                    "column": 6
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": -1,
+                  "parallelIndex": -1,
+                  "status": "skipped",
+                  "duration": 0,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-16T10:42:34.840Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "0741a716670bb5ac3ef5-62d133de383cb80f09b4",
+          "file": "hel1575-switch-measurement.spec.ts",
+          "line": 70,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel1631-draft-mode-burst-discard-save.spec.ts",
+      "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1631 draft mode (live)",
+          "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+          "line": 33,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Discard restores the saved pipeline exactly, with zero requests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12001,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-discard-1797417754871-8012@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] Discard restores the saved pipeline exactly, with zero requests: 28 /api requests, max 60s window 28 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 3 GET /api/pipelines/:id; 3 GET /api/pipelines/:id/steps/:id/preview; 2 GET /api/auth/me; 2 GET /api/dashboards; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:42:34.844Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "01e61183dc4176f07223-ebabf5d92b517c68a7cc",
+              "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+              "line": 89,
+              "column": 7
+            },
+            {
+              "title": "Save & run is ONE draft save with a run and ONE journal row; Undo restores the saved definition; a disabled step stays disabled",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7861,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-save-1797417766890-78440@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] Save & run requests: GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446?definition=true | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/run-events | POST /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/draft/save | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/run-history | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446 | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/run-history | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/analyze | GET /api/pipelines/4a61ef22-2e49-4651-b105-410b34283446/steps/ea89eb7e-bedb-4106-ae41-abf0aeadf0f9/preview\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] Save & run is ONE draft save with a run and ONE journal row; Undo restores the saved definition; a disabled step stays disabled: 38 /api requests, max 60s window 38 (limit 120, target <= 90), 0 x 429; top: 8 GET /api/pipelines/:id; 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/steps/:id/preview; 2 GET /api/pipelines/:id/run-history; 1 POST /api/auth/login\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:42:46.853Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "01e61183dc4176f07223-70a1edc78f4cc3e87ef0",
+              "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+              "line": 141,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-1631 draft mode on a phone (live)",
+          "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+          "line": 219,
+          "column": 6,
+          "specs": [
+            {
+              "title": "375px: the draft status fills the action bar's slot and the pills become Discard and Save & run",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5968,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-phone-1797417774743-2728@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:42:54.721Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "01e61183dc4176f07223-4106c8beb521cb363f16",
+              "file": "hel1631-draft-mode-burst-discard-save.spec.ts",
+              "line": 223,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+      "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1631 draft mode (live)",
+          "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a server-only step updates through the draft-preview transport: pending, paced, never a run endpoint",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11135,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-server-1797417780753-752@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] 7 draft-preview requests in 4624 ms (bound 10)\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] a server-only step updates through the draft-preview transport: pending, paced, never a run endpoint: 32 /api requests, max 60s window 32 (limit 120, target <= 90), 0 x 429; top: 7 POST /api/pipelines/:id/draft-preview; 4 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id/steps/:id/preview; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:00.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-9c3164c14e62b9fe122a",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "a base that changed under the draft offers ONLY 'Reload the saved pipeline', and the draft survives the reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6094,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-stale-1797417791880-71487@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] a base that changed under the draft offers ONLY 'Reload the saved pipeline', and the draft survives the reload: 29 /api requests, max 60s window 29 (limit 120, target <= 90), 0 x 429; top: 4 GET /api/pipelines/:id; 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:11.852Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-d9e8b10c62f37b07cb1b",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 100,
+              "column": 7
+            },
+            {
+              "title": "a run the guard refused after the save committed says so, with the retry time and a Run now action",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6086,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-refused-1797417797990-88185@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] a run the guard refused after the save committed says so, with the retry time and a Run now action: 27 /api requests, max 60s window 27 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:17.957Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-9cd796b48e07604da3b9",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 137,
+              "column": 7
+            },
+            {
+              "title": "Back with a draft open does not lose it: forward again shows the same draft (skeptic-final-1 CR1)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6433,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-back-1797417804078-95084@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] Back with a draft open does not lose it: forward again shows the same draft (skeptic-final-1 CR1): 29 /api requests, max 60s window 29 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:24.052Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-e5d5fd5234f6b5e8d09c",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 168,
+              "column": 7
+            },
+            {
+              "title": "a draft kept across Back is NOT silently saved over a change made while away: the stale path applies (skeptic-final-2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6870,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-back-stale-1797417810526-82789@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] a draft kept across Back is NOT silently saved over a change made while away: the stale path applies (skeptic-final-2): 30 /api requests, max 60s window 30 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id; 2 GET /api/pipelines/:id/steps; 2 GET /api/pipelines/:id/analyze; 2 GET /api/pipelines/:id/schedule; 2 GET /api/pipelines/:id/outputs\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:30.493Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-174b8f86377a947ebe24",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 189,
+              "column": 7
+            },
+            {
+              "title": "after Discard, a step first opened during the draft fetches exactly its own saved preview and nothing else",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7855,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-discard-fresh-1797417817409-38164@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] after Discard, a step first opened during the draft fetches exactly its own saved preview and nothing else: 24 /api requests, max 60s window 24 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 2 GET /api/pipelines/:id/steps/:id/preview; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:37.374Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-bc85625ca9e445b3a15a",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 224,
+              "column": 7
+            },
+            {
+              "title": "while a draft exists Add source is enabled and the last source cannot be removed; the step, Output and shape actions are enabled (HEL-1684, HEL-1733, HEL-1734)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6189,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1631-blocked-1797417825269-97259@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1631 e2e] while a draft exists Add source is enabled and the last source cannot be removed; the step, Output and shape actions are enabled (HEL-1684, HEL-1733, HEL-1734): 23 /api requests, max 60s window 23 (limit 120, target <= 90), 0 x 429; top: 3 POST /api/pipelines/:id/steps; 2 GET /api/auth/me; 2 GET /api/dashboards; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary; 1 POST /api/pipelines/:id/run\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T10:43:45.238Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f77405f43465071d2062-dc8239779091054846e8",
+              "file": "hel1631-draft-mode-server-step-and-navigation.spec.ts",
+              "line": 243,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1684-draft-structural-desktop.spec.ts",
+      "file": "hel1684-draft-structural-desktop.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1684 draft structure actions: desktop, light (live)",
+          "file": "support/hel1684-draft-structural/mode.ts",
+          "line": 17,
+          "column": 8,
+          "specs": [
+            {
+              "title": "add step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14213,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-addstep-1797417802256-71647@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 22
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:43:22.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-27a39235e6ac123fdab4",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "add step: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7431,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-addstep-1797417816471-52988@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 13
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:43:36.447Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-b302ed6b67cee4b68f0e",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "insert step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14703,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-insertstep-1797417823911-48213@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 54
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:43:43.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-92bbf7f064924fdc1c59",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "insert step: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7251,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-insertstep-1797417838617-63439@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 9
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:43:58.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-0201589528924a4e6872",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "duplicate step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12173,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-duplicatestep-1797417845875-89174@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:05.852Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-4968eb895cbccc09a607",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "duplicate step: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6558,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-duplicatestep-1797417858056-7283@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 25
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:18.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-7d49abb70b5a65cfb809",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "+ lane step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13825,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-lanestep-1797417864622-15289@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 26
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 27
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:24.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-a9bda3befa660d566abf",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "+ lane step: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7559,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-lanestep-1797417878466-56293@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 20
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:38.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-d6cac69c23f1b47efb99",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "Move down: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12101,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-Movedown-1797417886047-8673@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:45.998Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-9d89132a2993f1934cee",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "Move down: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5859,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-Movedown-1797417898137-30855@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:58.110Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-04a004c38ed3b792c5c0",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "Move up: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12535,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-Moveup-1797417903998-79354@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 17
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:03.976Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-0b4b50d4ce9445205401",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "Move up: Discard restores the saved pipeline with no request",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6299,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-d-Moveup-1797417916539-53268@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:16.517Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-4ecd31e7f0096db7a84b",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 89,
+              "column": 13
+            },
+            {
+              "title": "drag reorder: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12076,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-dragreorder-1797417922844-70550@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 9
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:22.822Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-703f64b519bf0da7b3b4",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1684 draft structure actions: desktop, dark (live)",
+          "file": "support/hel1684-draft-structural/mode.ts",
+          "line": 17,
+          "column": 8,
+          "specs": [
+            {
+              "title": "insert step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13347,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-desktop-insertstep-1797417934931-2026@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:34.904Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f47d07d2389f234fa1eb-fa869a743e70913e95c1",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1684-draft-structural-phone-and-kept.spec.ts",
+      "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1684 draft structure actions: phone, dark (live)",
+          "file": "support/hel1684-draft-structural/mode.ts",
+          "line": 17,
+          "column": 8,
+          "specs": [
+            {
+              "title": "add step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15204,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-addstep-1797417831482-54914@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:43:51.449Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-0af9e8704d7e66b6ffa8",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "insert step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14424,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-insertstep-1797417846690-90984@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 13
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:06.662Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-919c2a8bdb45d1ed88aa",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "duplicate step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14601,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-duplicatestep-1797417861122-78996@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 16
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:21.094Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-8d801df4f9d3f3603977",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "+ lane step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15154,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-lanestep-1797417875733-75789@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 21
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 11
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:35.703Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-10f3835bdfdb10c0a394",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "Move down: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13470,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-Movedown-1797417890885-22192@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:44:50.864Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-eca43e3e48643a3b5caf",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            },
+            {
+              "title": "Move up: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13782,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-Moveup-1797417904379-1435@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 13
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:04.343Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-71940b810c41454e00eb",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1684 draft structure actions: phone, light (live)",
+          "file": "support/hel1684-draft-structural/mode.ts",
+          "line": 17,
+          "column": 8,
+          "specs": [
+            {
+              "title": "insert step: a draft entry, saved atomically with the structure the draft showed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14551,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-phone-insertstep-1797417918159-21056@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 14
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 11
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:18.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-3f3ad1bb50593d53e45b",
+              "file": "support/hel1684-draft-structural/mode.ts",
+              "line": 34,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1684 draft structure: kept drafts, stale base, undo, delete (live)",
+          "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+          "line": 43,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a draft with an inserted step survives Back and Forward and is shown again",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5760,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-back-1797417932714-86635@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 43
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 30
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:32.693Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-fee850b9bb41082781b8",
+              "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+              "line": 47,
+              "column": 7
+            },
+            {
+              "title": "[guard] a draft kept in the earlier format (deleted ids) still restores",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7420,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-v1-1797417938485-45814@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll not toBeNull\"",
+                          "duration": 8
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 173
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:38.459Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-3f4d54c063b9e785fb64",
+              "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+              "line": 68,
+              "column": 7
+            },
+            {
+              "title": "a kept draft with a new step over a base that changed is restored as stale; Reload keeps the step",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6204,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-stale-1797417945904-73554@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 15
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 8
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 7
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:45.884Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-7f4963de8d16b52b5648",
+              "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+              "line": 107,
+              "column": 7
+            },
+            {
+              "title": "Undo after saving an insert and a Move down restores the pre-draft structure, selection on a surviving step",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6170,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-undo-1797417952116-10595@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 9
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 7
+                        },
+                        {
+                          "title": "Expect \"poll not toMatch\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 12
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 8
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:52.094Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-5b2b0f50d842a9dab70a",
+              "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+              "line": 147,
+              "column": 7
+            },
+            {
+              "title": "deleting a step inserted after a step that has a tail removes the tail, and Save & run asks to confirm it by name",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5483,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1684-tail-1797417958288-62514@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 21
+                        }
+                      ],
+                      "startTime": "2026-12-16T10:45:58.269Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "701769a2212738337c3d-5ca708faaa3922a5671c",
+              "file": "hel1684-draft-structural-phone-and-kept.spec.ts",
+              "line": 185,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T10:34:54.970Z",
+    "duration": 668991.7390000001,
+    "expected": 69,
+    "skipped": 1,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

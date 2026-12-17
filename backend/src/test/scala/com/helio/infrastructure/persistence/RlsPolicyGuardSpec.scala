@@ -124,6 +124,8 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V158 — resource_folders + resource_folder_assignments, direct owner (HEL-2035)
     "resource_folders" -> None,
     "resource_folder_assignments" -> None,
+    // V162 — assistant_proposal_outcomes, direct owner (HEL-2043)
+    "assistant_proposal_outcomes" -> None,
     // V80 — assistant_conversations, direct owner (HEL-663)
     "assistant_conversations" -> None,
     // V81 — agent_preferences, direct owner (user_id is itself the PK) (HEL-472 / 420-A)

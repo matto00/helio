@@ -49,36 +49,49 @@ function withMintedProposalId(input: unknown, result: ClaudeToolResultBlockDto):
     : rest;
 }
 
-/** Pure function: scans a transcript (in order) for the LATEST successful `propose_*` tool call —
- *  no I/O (design.md D4). "Latest" rather than "first": a multi-turn conversation may propose, be
- *  asked to revise, and propose again, and the most recent successful attempt is the one that
- *  reflects the user's current intent. Returns `null` when no successful `propose_*` call exists
- *  yet, or when the paired `tool_result` is missing or `isError: true`. */
-export function extractProposal(
-  transcript: ClaudeToolMessageDto[],
-): AssistantProposalExtraction | null {
+/** One successful `propose_*` call of a transcript (HEL-2043 D8): the extraction plus the `tool_use` id the server
+ *  records its outcome under and the index of the turn that holds the call (the card is placed after that turn). */
+export interface ExtractedProposal extends AssistantProposalExtraction {
+  toolUseId: string;
+  turnIndex: number;
+}
+
+/** Pure function (no I/O, design.md D4): EVERY successful `propose_*` call, in transcript order; the LAST one is the
+ *  user's current intent after a revise-and-propose-again. A call whose paired `tool_result` is missing or
+ *  `isError: true` is not a proposal. An id that appears on more than one `tool_use` or on more than one `tool_result`
+ *  is never a proposal (only a user-appended transcript can repeat one; the backend answers 404 for it), so it is
+ *  skipped here too. */
+export function extractProposals(transcript: ClaudeToolMessageDto[]): ExtractedProposal[] {
   const resultsByToolUseId = new Map<string, ClaudeToolResultBlockDto>();
+  const repeatedResults = new Set<string>();
+  const useCounts = new Map<string, number>();
   for (const turn of transcript) {
     for (const block of turn.content) {
       if (block.blockType === "tool_result") {
+        if (resultsByToolUseId.has(block.toolUseId)) repeatedResults.add(block.toolUseId);
         resultsByToolUseId.set(block.toolUseId, block);
+      } else if (block.blockType === "tool_use") {
+        useCounts.set(block.id, (useCounts.get(block.id) ?? 0) + 1);
       }
     }
   }
 
-  let latest: AssistantProposalExtraction | null = null;
-  for (const turn of transcript) {
+  const found: ExtractedProposal[] = [];
+  transcript.forEach((turn, turnIndex) => {
     for (const block of turn.content) {
       if (block.blockType !== "tool_use") continue;
       const kind = KIND_BY_TOOL_NAME[block.name];
       if (kind === undefined) continue;
+      if ((useCounts.get(block.id) ?? 0) > 1 || repeatedResults.has(block.id)) continue;
       const result = resultsByToolUseId.get(block.id);
       if (result === undefined || result.isError) continue;
-      latest = {
+      found.push({
+        toolUseId: block.id,
+        turnIndex,
         kind,
         input: kind === "patch" ? withMintedProposalId(block.input, result) : block.input,
-      };
+      });
     }
-  }
-  return latest;
+  });
+  return found;
 }

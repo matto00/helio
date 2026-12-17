@@ -1,0 +1,7 @@
+V159 -> V161 (HEL-1715 takes V160). Lane DB helio_hel2043 dropped and recreated; backend started by start-servers.sh.
+psql: select version, success from flyway_schema_history where version in ('159','160','161') -> 161|t   (159, 160 absent; 155 rows total)
+sbt testOnly (14 suites): AssistantProposalOutcomeRlsSpec, RlsPolicyGuardSpec, V119OwnerFkMigrationSpec, V119OwnerFkCleanupSpec, V119OwnerFkGuardSpec, ResourceFolderRlsSpec, OutputKindDriftSpec, AssistantPatchProposalOutcomeSpec, AssistantProposalOutcome{Apply,Converse,Decision,Failure,RunGuard,Seam}Spec -> Tests: succeeded 234, failed 0
+node scripts/check-migration-versions.mjs -> OK (no duplicates). No spec or script assumes contiguous numbers.
+lint, format:check, typecheck, build: exit 0. jest: 1260 suites, 12805 tests, 0 failed.
+e2e hel2043* + hel2042* (default): 73 passed, 77 skipped, 0 unexpected, 291 s.
+full grid (HELIO_REFRESH_MATRIX=1, both specs, after the fetchPanels change): 94 passed? see c7: expected 94, skipped 1, unexpected 0, 501 s (cycle6-matrix-after.json replaced).

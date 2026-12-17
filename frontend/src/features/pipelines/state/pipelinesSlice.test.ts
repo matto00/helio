@@ -116,6 +116,7 @@ describe("pipelinesSlice", () => {
       analyzeStatus: {},
       analyzeError: {},
       createModalOpen: false,
+      definitionChangedOutside: { pipelineId: null, seq: 0 },
       schedule: {},
       scheduleStatus: {},
       scheduleError: {},

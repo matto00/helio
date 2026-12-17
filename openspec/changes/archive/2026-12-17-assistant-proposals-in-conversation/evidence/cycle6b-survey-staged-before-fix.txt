@@ -1,0 +1,62 @@
+
+== panel title STAGED (Enter), then assistant | update
+  typed, before apply: headings=["Total","Total","Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Renamed panel-title-STAGED--Enter---then-assistant-update","Renamed panel-title-STAGED--Enter---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Renamed panel-title-STAGED--Enter---then-assistant-update","Total"]
+  after undo: headings=["Orders","Orders","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after undo: ["Orders","Total"]
+  after finish (Enter/save): headings=["Typed panel-title-STAGED--Enter---then-assistant-update","Typed panel-title-STAGED--Enter---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Typed panel-title-STAGED--Enter---then-assistant-update","Total"]
+
+== panel settings sheet STAGED (title+bg, Save panel settings), then assistant | update
+  typed, before apply: headings=["Total","Total","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Renamed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Renamed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Renamed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total"]
+  after undo: headings=["Orders","Orders","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after undo: ["Orders","Total"]
+  after finish (Enter/save): headings=["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-update","Total"]
+
+== dashboard rename typed then blurred (committed), then assistant | update
+  action buttons: ["Board dashboard-rename-typed-then-blurred--committed---then-assistant-update actions","Dashboard actions"]
+  typed, before apply: headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-update] dialogs=0 
+  server before: ["Typed dashboard-rename-typed-then-blurred--committed---then-assistant-update"]
+  launcher opened via Ctrl+J
+  after apply: headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-update] dialogs=0 
+  server after apply: ["Board dashboard-rename-typed-then-blurred--committed---then-assistant-update v2"]
+  after undo: headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-update] dialogs=0 
+  server after undo: ["Typed dashboard-rename-typed-then-blurred--committed---then-assistant-update"]
+  after finish (Enter/save): headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-update] dialogs=0 
+  server after finish: ["Typed dashboard-rename-typed-then-blurred--committed---then-assistant-update"]
+
+== panel title STAGED (Enter), then assistant | delete
+  typed, before apply: headings=["Total","Total","Typed panel-title-STAGED--Enter---then-assistant-delete","Typed panel-title-STAGED--Enter---then-assistant-delete"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Total"]
+  after finish (Enter/save): headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Total"]
+
+== panel settings sheet STAGED (title+bg, Save panel settings), then assistant | delete
+  typed, before apply: headings=["Total","Total","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-delete","Typed panel-settings-sheet-STAGED--title-bg--Save-panel-settings---then-assistant-delete"] inputs=[Filter dashboards by name=] dialogs=0 
+  server before: ["Total","Orders"]
+  launcher opened via Ctrl+J
+  after apply: headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after apply: ["Total"]
+  after finish (Enter/save): headings=["Total","Total"] inputs=[Filter dashboards by name=] dialogs=0 
+  server after finish: ["Total"]
+
+== dashboard rename typed then blurred (committed), then assistant | delete
+  action buttons: ["Board dashboard-rename-typed-then-blurred--committed---then-assistant-delete actions","Dashboard actions"]
+  typed, before apply: headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-delete] dialogs=0 
+  server before: ["Typed dashboard-rename-typed-then-blurred--committed---then-assistant-delete"]
+  launcher opened via Ctrl+J
+  after apply: headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-delete] dialogs=0 
+  server after apply: []
+  after finish (Enter/save): headings=[] inputs=[Filter dashboards by name=Board dashboard-rename-typed-then-blurred--committed---then-assistant-delete] dialogs=0 
+  server after finish: []

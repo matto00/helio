@@ -133,6 +133,7 @@ export function makeSpineStore(options: SpineStoreOptions = {}) {
               allItems: [],
               allStatus: "idle" as const,
               allError: null,
+              allRequestId: null,
             },
           }
         : {}),
@@ -173,6 +174,7 @@ export function makeSpineStore(options: SpineStoreOptions = {}) {
         scheduleError: {},
         scheduleSaveStatus: "idle" as const,
         scheduleSaveError: null,
+        definitionChangedOutside: { pipelineId: null, seq: 0 },
       },
     } as never,
   });

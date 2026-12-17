@@ -167,11 +167,12 @@ export function PipelineSpineLayout({ page }: { page: PipelinePageState }) {
       runRowCount,
     ],
   );
-  const { hasDraft, discard } = page.draft;
-  const saving = page.draftSave.saving;
+  const { hasDraft } = page.draft;
+  const { saving, discardDraft } = page.draftSave;
+  const onDiscard = useCallback(() => void discardDraft(), [discardDraft]);
   const headerDraft = useMemo(
-    () => ({ hasDraft, saving, onDiscard: discard, onSaveAndRun }),
-    [hasDraft, saving, discard, onSaveAndRun],
+    () => ({ hasDraft, saving, onDiscard, onSaveAndRun }),
+    [hasDraft, saving, onDiscard, onSaveAndRun],
   );
 
   if (currentPipeline === null) return null;

@@ -219,11 +219,13 @@ describe("[guard] usePipelineDraftSave returned keys", () => {
       "cascade",
       "confirmCascade",
       "confirmUndoWithDraft",
+      "discardDraft",
       "dismissNotice",
       "notice",
       "reload",
       "saveAndRun",
       "saving",
+      "syncWithSaved",
     ]);
   });
 });

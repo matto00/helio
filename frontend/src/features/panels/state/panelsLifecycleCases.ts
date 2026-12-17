@@ -22,7 +22,7 @@ import {
   updatePanelTextContent,
   updatePanelTitle,
 } from "./panelThunks";
-import { replacePanelFromServer, type PanelsState } from "./panelsSliceState";
+import { replacePanelFromServer, withPendingOverlay, type PanelsState } from "./panelsSliceState";
 
 /** The `extraReducers` cases for the panel list, per-panel updates and dashboard duplicate/import (the first
  *  `addCase` group of `panelsSlice`, registered before the page cases, in the original order). */
@@ -59,7 +59,10 @@ export function addPanelLifecycleCases(builder: ActionReducerMapBuilder<PanelsSt
       state.crossFilter = null;
     })
     .addCase(fetchPanels.fulfilled, (state, action) => {
-      state.items = action.payload;
+      // A staged title/appearance is still queued for the next flush: show it on the fresh list too (HEL-2043).
+      state.items = action.payload.map((panel) =>
+        withPendingOverlay(panel, state.pendingPanelUpdates[panel.id]),
+      );
       state.status = "succeeded";
       state.error = null;
       state.itemsOrigin = "network";

@@ -157,7 +157,7 @@ trait AssistantConversationRoutesFixture extends BeforeAndAfterAll with TempDire
     super.afterAll()
   }
 
-  def cleanDb(): Unit = await(ctx.withSystemContext(sqlu"TRUNCATE TABLE assistant_conversations"))
+  def cleanDb(): Unit = await(ctx.withSystemContext(sqlu"TRUNCATE TABLE assistant_conversations, assistant_proposal_outcomes"))
 
   // ── Fake ClaudeTransport (mirrors AssistantServiceSpec's own fixture style) ────────────────────
 

@@ -107,18 +107,24 @@ final class PipelineProposalService(
       proposal: PipelineProposal,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
+    prewrite(proposal, user).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(_)  => write(proposal, user)
+    }
+
+  /** HEL-2043 D2a: everything `apply` checks BEFORE its first write: structure and the dry run (no side effects, so a refusal
+   *  here is safe to retry). apply's own dry-run call does not charge the fetch budget (HEL-1638 C12): the propose that preceded it did. */
+  def prewrite(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
     validateStructure(proposal) match {
       case Left(err) => Future.successful(Left(err))
-      case Right(_) =>
-        // apply's own dry-run call does not charge the fetch budget (HEL-1638 C12): the propose that preceded it did.
-        dryRun(proposal, user, chargeFetches = false).flatMap {
-          case Left(err) => Future.successful(Left(err))
-          case Right(_) =>
-            resolveAllRoots(proposal.roots, user).flatMap {
-              case Left(err)        => Future.successful(Left(err))
-              case Right(resolved)  => createPipeline(proposal, resolved, user)
-            }
-        }
+      case Right(_)  => dryRun(proposal, user, chargeFetches = false).map(_.map(_ => ()))
+    }
+
+  /** HEL-2043 D2a: `apply` from its first write on: the inline sources, then the pipeline and its run (rolled back on a failure it saw). */
+  private[services] def write(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
+    resolveAllRoots(proposal.roots, user).flatMap {
+      case Left(err)       => Future.successful(Left(err))
+      case Right(resolved) => createPipeline(proposal, resolved, user)
     }
 
   /** Undo an already-successful `apply` result FROM OUTSIDE this service —

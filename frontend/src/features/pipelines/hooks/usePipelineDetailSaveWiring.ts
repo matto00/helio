@@ -1,6 +1,7 @@
+import { useEffect, useRef } from "react";
 import type { Dispatch, SetStateAction } from "react";
 
-import type { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useAppSelector, type useAppDispatch } from "../../../hooks/reduxHooks";
 import type { useToast } from "../../toasts/hooks/useToast";
 import type { PipelineRoot } from "../types/pipelineStep";
 import type { PipelineDraft } from "./usePipelineDraft";
@@ -90,6 +91,17 @@ export function usePipelineDetailSaveWiring({
     runRole,
     onRunNow: canRunFromUi(runRole) ? () => void handleRunPipeline() : undefined,
   });
+
+  // HEL-2043 (evaluation-5): an assistant apply or Undo changed this pipeline while the page is open. Only a change that
+  // arrives AFTER the page mounted counts: a page opened later reads the pipeline fresh anyway.
+  const outside = useAppSelector((state) => state.pipelines.definitionChangedOutside);
+  const seenSeq = useRef(outside.seq);
+  const { syncWithSaved } = draftSave;
+  useEffect(() => {
+    if (outside.seq === seenSeq.current) return;
+    seenSeq.current = outside.seq;
+    if (id && outside.pipelineId === id) void syncWithSaved();
+  }, [outside, id, syncWithSaved]);
 
   return {
     handleRunPipeline,

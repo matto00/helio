@@ -3,6 +3,7 @@
 // failed rehydrate all dispatch), and asserts that nothing of A's is served afterwards.
 import { fetchAssistantModels } from "../../features/assistant/state/assistantModelsSlice";
 import { fetchConversations } from "../../features/assistant/state/assistantConversationsSlice";
+import { outcomeRecorded } from "../../features/assistant/state/proposalOutcomesSlice";
 import { fetchAuditEvents } from "../../features/audit/state/auditEventsSlice";
 import { fetchConnectors } from "../../features/connectors/state/connectorsSlice";
 import { fetchDashboards } from "../../features/dashboards/state/dashboardsSlice";
@@ -45,6 +46,20 @@ const ID = "req-1";
 /** One seed action per per-user slice: after it the slice no longer equals its initial state. */
 const SEEDS: Record<string, () => unknown> = {
   assistantConversations: () => fetchConversations.fulfilled([{ id: "conv-A" }] as never, ID),
+  // HEL-2043: what user A rejected in a conversation (recorded outcomes by conversation; rejected so the apply listener stays out of it).
+  proposalOutcomes: () =>
+    outcomeRecorded({
+      conversationId: "conv-A",
+      outcome: {
+        toolUseId: "tu-A",
+        kind: "dashboard",
+        status: "rejected",
+        retryable: false,
+        links: [{ kind: "dashboard", id: "dash-A", name: "A's board" }],
+        notes: [],
+        updatedAt: "2026-01-01T00:00:00Z",
+      },
+    }),
   assistantModels: () =>
     fetchAssistantModels.fulfilled(
       { models: [], serverDefault: "m", defaultModel: "model-of-A" } as never,
