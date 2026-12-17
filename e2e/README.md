@@ -290,3 +290,23 @@ PR CI unless `HELIO_E2E_SLOW=1` is set (about 3 minutes each; HEL-1582 owner rul
 (`gh workflow run e2e-slow.yml --ref <ref>`); it also runs on a PR that edits that workflow file. It fails if any
 selected test was skipped or none ran, so a broken gate cannot go green. Locally: `HELIO_E2E_SLOW=1 npx playwright test
 e2e/hel1582-sweep-390.spec.ts e2e/hel1582-sweep-768.spec.ts`.
+
+## Device-plan runner: Android Chrome emulation (HEL-450)
+
+`e2e/device-plans/*.devplan.ts` run the Android Chrome equivalent of `notes/mobile-pwa-handoff.md` section 6 in Pixel 7
+emulation (touch, Android UA, portrait and landscape, light and dark) against a production build. The `.devplan.ts`
+suffix is outside Playwright's default match, so CI and a bare `npm run e2e` never list or run them; they have their own
+root config, `playwright.devplan.config.ts` (one `android-chrome` project, 1 worker, list and JSON reporters). One test
+per plan step; a failed assertion is the defect record. Every test carries a `status` annotation (`EMULATED`,
+`OBSERVED`, `JUDGMENT` or `NEEDS-REAL-DEVICE`) and its measurements as `measurement:*` annotations, so the JSON report
+is the record. An EMULATED pass is desktop headless Chromium with the Pixel 7 descriptor, not Android Chrome.
+
+```bash
+# the lane's own backend and database first (see "How the e2e helpers pick their database"), then:
+DEV_PORT=<dev> BACKEND_PORT=<backend> DATABASE_URL=<lane db> DB_USER=$USER \
+  HEL450_REPORT=<abs path>.json npm run e2e:prod-build -- --config playwright.devplan.config.ts
+```
+
+The runner paces itself under the backend's 120 requests per user per minute (every test signs in as one seeded user);
+without that, back-to-back tests 429 each other and the app sits on "Still checking your session". Results and the
+owner's real-device checklist: `openspec/changes/android-chrome-emulation-test-run/results.md` (until archived).
