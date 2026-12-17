@@ -22,6 +22,8 @@ object CspRoutePatterns {
     "/dashboards/:dashboardId/panels",
     "/connectors/complete",
     "/verify-email",
+    "/reset-password",
+    "/forgot-password",
     "/connect/mcp",
     "/home",
     "/dashboards",

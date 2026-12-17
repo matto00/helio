@@ -13,7 +13,7 @@ Every response from the frontend host SHALL carry an enforced `Content-Security-
 - **THEN** all five headers are present, and the effective `Referrer-Policy` is `strict-origin-when-cross-origin`
 
 ### Requirement: Pages whose link carries a token send no referrer
-Pages whose URL carries a token or code (share viewer, connector completion, email verification, OAuth callback) SHALL be served with `Referrer-Policy: no-referrer` and SHALL apply `no-referrer` in the document while shown, from one declared list.
+Pages whose URL carries a token or code (share viewer, connector completion, email verification, password reset, OAuth callback) SHALL be served with `Referrer-Policy: no-referrer` and SHALL apply `no-referrer` in the document while shown, from one declared list.
 
 #### Scenario: Share page
 - **WHEN** `/dashboards/<id>/panels?token=<t>` is requested

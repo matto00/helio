@@ -33,6 +33,8 @@ revocable credential distinct from a login session (HEL-148 Phase 1).
   365 (`400` above, never clamped), so every token expires.
 - Use: `Authorization: Bearer helio_pat_…` on any authenticated route.
 - Manage: `GET /api/tokens` (metadata only; a PAT may read it), `DELETE /api/tokens/:id` (revoke; session only).
+- A password reset by email (HEL-1716) deletes **every** PAT of the account, scoped ones too, and with them every MCP
+  connection; set them up again afterwards. Dashboard share links are not affected.
 
 A PAT resolves to the same `AuthenticatedUser` a session does, so it inherits
 that user's exact row visibility — RLS is neither bypassed nor weakened. Revoked

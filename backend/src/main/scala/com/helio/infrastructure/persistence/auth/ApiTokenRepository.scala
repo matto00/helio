@@ -15,7 +15,7 @@ import scala.concurrent.{ExecutionContext, Future}
  *
  *  Pool selection per method matters here:
  *
- *  - `create` / `list` / `revoke` are request-bound user actions and run
+ *  - `createIfSessionAlive` (the only insert: it refuses once the session is gone, HEL-1716 D6) / `list` / `revoke` are request-bound user actions and run
  *    under [[DbContext.withUserContext]], so the V42 owner-only RLS policy
  *    scopes every read and write to the caller's own tokens.
  *  - `findUserByTokenHash` / `touchLastUsed` are the authentication path
@@ -27,11 +27,23 @@ class ApiTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 
   private val tokens = TableQuery[ApiTokenTable]
 
-  /** Insert a token for its owner. Runs under the owner's user context, so the
-   *  RLS policy's implicit WITH CHECK rejects any row whose user_id is not the
-   *  caller — defense in depth on top of the service setting userId itself. */
-  def create(token: ApiToken): Future[ApiToken] =
-    ctx.withUserContext(token.userId.value)(tokens += toRow(token)).map(_ => token)
+  /** HEL-1716 D6: the guarded insert of `POST /api/tokens`, on the app pool under the owner's context (so the owner-only policy still
+   *  scopes the insert; `users` and `user_sessions` carry no RLS, and the privileged pool is not needed). Three statements in one
+   *  transaction: lock the `users` row `FOR SHARE` (a password reset holds it `FOR UPDATE`, so the two cannot interleave), read the
+   *  calling session row `FOR KEY SHARE` (a fresh snapshot after the lock wait, which one combined statement would not take), insert
+   *  only if that session still exists. `None` = the session is gone (a reset ended it): nothing was inserted. */
+  def createIfSessionAlive(token: ApiToken, sessionTokenHash: String): Future[Option[ApiToken]] = {
+    val uid = token.userId.value
+    ctx.withUserContext(uid)(
+      for {
+        _     <- sql"SELECT 1 FROM users WHERE id = $uid::uuid FOR SHARE".as[Int].headOption
+        alive <- sql"""SELECT 1 FROM user_sessions WHERE user_id = $uid::uuid AND token_hash = $sessionTokenHash AND expires_at > now()
+                       FOR KEY SHARE""".as[Int].headOption
+        made  <- if (alive.isDefined) (tokens += toRow(token)).map(_ => Some(token): Option[ApiToken])
+                 else DBIO.successful(None: Option[ApiToken])
+      } yield made
+    )
+  }
 
   /** Resolve a token hash to its owner and the resolving token's id, honoring
    *  expiry (HEL-483: the returned id lets callers attribute
@@ -123,6 +135,14 @@ class ApiTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 }
 
 object ApiTokenRepository {
+
+  /** HEL-1716 D6: every access token of a user, scoped ones included, as an action inside the password reset's privileged
+   *  transaction. The V147 cascade removes the refresh families behind them and V74's `ON DELETE SET NULL` clears the run audit
+   *  column; neither is touched by name. Answers how many tokens went. */
+  def deleteAllOf(userId: UserId): DBIO[Int] = {
+    val uid = userId.value
+    sqlu"DELETE FROM api_tokens WHERE user_id = $uid::uuid"
+  }
 
   implicit val instantColumnType: BaseColumnType[Instant] =
     MappedColumnType.base[Instant, Timestamp](

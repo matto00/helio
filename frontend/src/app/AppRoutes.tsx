@@ -5,6 +5,8 @@ import { ChatPage } from "../features/assistant/ui/ChatPage";
 import { ProtectedRoute } from "../features/auth/ui/ProtectedRoute";
 import { ConnectorsPage } from "../features/connectors/ui/ConnectorsPage";
 import { VerifyEmailPage } from "../features/auth/emailVerification/VerifyEmailPage";
+import { ForgotPasswordPage } from "../features/auth/passwordReset/ForgotPasswordPage";
+import { ResetPasswordPage } from "../features/auth/passwordReset/ResetPasswordPage";
 import { ConnectorCompletionPage } from "../features/connectors/ui/ConnectorCompletionPage";
 import { PublicOnlyRoute } from "../features/auth/ui/PublicOnlyRoute";
 import { LoginPage } from "../features/auth/ui/LoginPage";
@@ -112,6 +114,11 @@ export function AppRoutes() {
       {/* HEL-1715: the verification-link page -- outside ProtectedRoute, since the person opening the link may be
           signed out or on another device. */}
       <Route path="/verify-email" element={<VerifyEmailPage />} />
+
+      {/* HEL-1716: password reset -- outside ProtectedRoute and PublicOnlyRoute: the person has no session (that is the
+          point), or may still hold one for another account. */}
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
 
       {/* Protected routes (redirect to /login when unauthenticated) */}
       <Route element={<ProtectedRoute />}>

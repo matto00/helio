@@ -26,7 +26,8 @@ export function describeMode(
     test.beforeEach(({ page }) => {
       counter = attachApiRequestCounter(page);
     });
-    test.afterEach(() => {
+    test.afterEach(async () => {
+      await counter.settle();
       expect(counter.report().count429, `rate-limited: ${counter.describe()}`).toBe(0);
     });
 

@@ -300,6 +300,8 @@ private[api] final class ApiRoutesServiceWiring(
   private[api] val auth  = new AuthRoutes(authService, authDirectives, cookieConfig, clientIpLimiter, clientIp.config)
   // HEL-1715: public confirm + session-only send (under the general limiter only, no extra address policy).
   private[api] val emailVerificationRoutes = new EmailVerificationRoutes(emailVerificationService)
+  // HEL-1716: public password-reset routes; `request` carries the per-address `password_reset` budget (the tree spec pins it).
+  private[api] val passwordResetRoutes = new PasswordResetRoutes(passwordResetService, clientIpLimiter, clientIp.config)
   private[api] val oauth =
     new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig, clientIpLimiter, clientIp.config)
   // HEL-702: constructed once (like auth/oauth above), not per-request — its

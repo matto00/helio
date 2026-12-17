@@ -20,7 +20,7 @@ object EmailProvider {
   def fromEnv()(implicit system: ActorSystem[_]): EmailProvider = {
     val sender = EmailConfig.fromEnv() match {
       case Left(reason) =>
-        log.warn(s"Outbound email is unconfigured ($reason): POST /api/beta-access/request will return 503 and verification and welcome email are unavailable")
+        log.warn(s"Outbound email is unconfigured ($reason): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable")
         None
       case Right(config) => Some(new HttpResendEmailSender(config))
     }

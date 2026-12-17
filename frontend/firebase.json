@@ -56,6 +56,10 @@
         "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
       },
       {
+        "regex": "^/reset-password/?$",
+        "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
+      },
+      {
         "source": "/assets/**",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       }

@@ -12,6 +12,7 @@ import org.apache.pekko.http.scaladsl.server.{Directives, Route}
 import com.helio.api.protocols.auth.{MfaConfirmRequest, MfaEnrollResponse}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{ApiTokenId, AuditEvent, AuditEventId, AuditSource, AuthenticatedUser, UserId}
+import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -123,6 +124,9 @@ trait AuditMutationInstrumentationSupport extends HelioRouteTest with BeforeAndA
     // per-test filtering `allAuditRows()` already does on `action`.
     await(db.run(sqlu"TRUNCATE TABLE api_tokens, resource_permissions, user_sessions, users, panels, dashboards, data_sources RESTART IDENTITY CASCADE"))
     await(db.run(sqlu"""INSERT INTO users (id, email, created_at) VALUES ('00000000-0000-0000-0000-000000000099'::uuid, 'test@helio.test', now())"""))
+    // HEL-1716 D6: POST /api/tokens inserts only while the calling session ROW exists, so the stubbed session gets a real one.
+    await(db.run(sqlu"""INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at)
+                        VALUES (${TokenHashing.sha256Hex(testToken)}, '00000000-0000-0000-0000-000000000099'::uuid, now(), now() + interval '1 day')"""))
   }
 
   protected val stubFileSystem: FileSystem = new FileSystem {

@@ -134,10 +134,11 @@ export const VIEWPORTS = [
 ];
 
 /** Logs the user's /api traffic and fails the test when it nears the per-user rate limit (CI defaults, no overrides). */
-export function expectUnderRateLimit(
+export async function expectUnderRateLimit(
   counter: ReturnType<typeof attachApiRequestCounter>,
   label: string,
-) {
+): Promise<void> {
+  await counter.settle();
   const r = counter.report();
   console.log(`[HEL-1774 api] ${label} ${counter.describe()}`);
   expect(r.count429, `${label}: ${counter.describe()}`).toBe(0);

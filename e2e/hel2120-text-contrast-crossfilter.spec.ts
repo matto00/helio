@@ -109,6 +109,7 @@ for (const theme of THEMES) {
         }
         await shot(page, `cross-filter-${cell.name}-${theme}`);
       }
+      await counter.settle();
       console.log(`HEL2120 requests cross-filter ${theme} g${index}: ${counter.describe()}`);
       expect(counter.report().count429, "no 429").toBe(0);
     });

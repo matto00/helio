@@ -41,12 +41,12 @@ object AppOrigin {
   private[email] def fromValue(value: Option[String]): Option[AppOrigin] =
     value.map(_.trim).filter(_.nonEmpty) match {
       case None =>
-        log.warn(s"$EnvVar is not set: verification and welcome email are unavailable")
+        log.warn(s"$EnvVar is not set: verification, welcome and password reset email are unavailable")
         None
       case Some(raw) =>
         parse(raw) match {
           case Right(o)     => Some(o)
-          case Left(reason) => log.warn(s"Verification and welcome email are unavailable: $reason"); None
+          case Left(reason) => log.warn(s"Verification, welcome and password reset email are unavailable: $reason"); None
         }
     }
 }

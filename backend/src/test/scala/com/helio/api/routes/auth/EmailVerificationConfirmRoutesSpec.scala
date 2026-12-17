@@ -171,7 +171,10 @@ class EmailVerificationConfirmRoutesSpec extends AnyWordSpec with Matchers with 
         confirmStatus(raw2)._1 shouldBe 400
         confirmStatus(raw1)._1 shouldBe 400
         settle()
-        val everything = appender.list.asScala.map(e => e.getFormattedMessage + Option(e.getThrowableProxy).map(_.getMessage).getOrElse("")).mkString("\n")
+        // The confirm's audit row is written by a background future: wait for it, or the scan below could pass over an empty table.
+        val userId = userIdOf("logsink@helio.test")
+        awaitAuditCount(sql"SELECT count(*) FROM audit_events WHERE action = 'auth.email_verified' AND resource_id = $userId".as[Int].head, atLeast = 1) shouldBe 1
+        val everything =appender.list.asScala.map(e => e.getFormattedMessage + Option(e.getThrowableProxy).map(_.getMessage).getOrElse("")).mkString("\n")
         val audit      = await(db.run(sql"SELECT coalesce(string_agg(metadata::text || action, ' '), '') FROM audit_events".as[String].head))
         Seq(raw1, raw2).foreach { r =>
           everything should not include r

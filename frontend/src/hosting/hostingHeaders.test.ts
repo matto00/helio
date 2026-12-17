@@ -145,12 +145,17 @@ describe("the token page list drives the service-worker denylist (D5)", () => {
     },
   );
 
-  it.each(["/dashboards/abc", "/dashboards", "/home", "/connectors", "/verify-emails"])(
-    "still answers %s with the app shell",
-    (path) => {
-      expect(denied(path)).toBe(false);
-    },
-  );
+  it.each([
+    "/dashboards/abc",
+    "/dashboards",
+    "/home",
+    "/connectors",
+    "/verify-emails",
+    "/reset-passwords",
+    "/reset-password/extra",
+  ])("still answers %s with the app shell", (path) => {
+    expect(denied(path)).toBe(false);
+  });
 
   it("lists every token page route in the router", () => {
     const routes = readFileSync(resolve(__dirname, "../app/AppRoutes.tsx"), "utf8");

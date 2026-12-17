@@ -21,6 +21,13 @@
     "denylistPattern": "^/verify-email/?(\\?.*)?$"
   },
   {
+    "name": "password reset",
+    "routePath": "/reset-password",
+    "sampleUrl": "/reset-password#token=t0k3n",
+    "hostingRegex": "^/reset-password/?$",
+    "denylistPattern": "^/reset-password/?(\\?.*)?$"
+  },
+  {
     "name": "OAuth callback",
     "routePath": "/auth/callback",
     "sampleUrl": "/auth/callback?code=c0de&state=st4te",

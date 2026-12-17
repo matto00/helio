@@ -102,6 +102,7 @@ export function registerPhoneTests(theme: Theme): void {
         }
         await shot(page, `phone-${cell.name}-${theme}`);
       }
+      await counter.settle();
       console.log(`HEL2120 requests phone ${theme} g${index}: ${counter.describe()}`);
       expect(counter.report().count429, "no 429").toBe(0);
     });

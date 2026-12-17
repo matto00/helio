@@ -1,0 +1,4 @@
+{
+  "status": 400,
+  "body": { "message": "This reset link has expired.", "code": "RESET_LINK_EXPIRED" }
+}

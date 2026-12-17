@@ -1,0 +1,7 @@
+One widening is enough: the /reset-password denylistPattern in tokenPages.json widened to "^/reset-password" (no end anchor) fails both new cases.
+RED (widened):
+Tests:       2 failed, 49 passed, 51 total
+  ● the token page list drives the service-worker denylist (D5) › still answers /reset-password/extra with the app shell
+  ● the token page list drives the service-worker denylist (D5) › still answers /reset-passwords with the app shell
+GREEN (restored):
+Tests:       51 passed, 51 total

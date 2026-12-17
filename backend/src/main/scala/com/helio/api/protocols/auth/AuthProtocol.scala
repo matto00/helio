@@ -50,6 +50,17 @@ final case class EmailVerificationConfirmRequest(token: String) {
   /** The raw single-use token is a credential: it must never reach a log line through an incidental `log.info(request)`. */
   override def toString: String = "EmailVerificationConfirmRequest(token=<redacted>)"
 }
+/** HEL-1716: body of `POST /api/auth/password-reset/request`. Contract: `schemas/auth/password-reset-request.schema.json`. */
+final case class PasswordResetRequest(email: String)
+/** HEL-1716: body of `POST /api/auth/password-reset/confirm`. Contract: `schemas/auth/password-reset-confirm-request.schema.json`. */
+final case class PasswordResetConfirmRequest(token: String, password: String) {
+  /** The token and the new password are credentials: neither may reach a log line through an incidental `log.info(request)`. */
+  override def toString: String = "PasswordResetConfirmRequest(token=<redacted>, password=<redacted>)"
+}
+/** HEL-1716: `202` of the request route (`requested`) and `200` of the confirm route (`reset`). Contract: `schemas/auth/password-reset-status-response.schema.json`. */
+final case class PasswordResetStatusResponse(status: String)
+/** HEL-1716: `GET /api/auth/password-reset/availability`. Contract: `schemas/auth/password-reset-availability-response.schema.json`. */
+final case class PasswordResetAvailabilityResponse(available: Boolean)
 // HEL-287 CodeQL #8: the session token is no longer echoed in the JSON body
 // (it is delivered via `Set-Cookie` only — see AuthService.AuthResult, which
 // carries the raw token internally from AuthService to the route layer so
@@ -89,6 +100,10 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat8(UserResponse.apply)
   implicit val emailVerificationConfirmResponseFormat: RootJsonFormat[EmailVerificationConfirmResponse] = jsonFormat1(EmailVerificationConfirmResponse.apply)
   implicit val emailVerificationConfirmRequestFormat: RootJsonFormat[EmailVerificationConfirmRequest]   = jsonFormat1(EmailVerificationConfirmRequest.apply)
+  implicit val passwordResetRequestFormat: RootJsonFormat[PasswordResetRequest]                       = jsonFormat1(PasswordResetRequest.apply)
+  implicit val passwordResetConfirmRequestFormat: RootJsonFormat[PasswordResetConfirmRequest]         = jsonFormat2(PasswordResetConfirmRequest.apply)
+  implicit val passwordResetStatusResponseFormat: RootJsonFormat[PasswordResetStatusResponse]         = jsonFormat1(PasswordResetStatusResponse.apply)
+  implicit val passwordResetAvailabilityFormat: RootJsonFormat[PasswordResetAvailabilityResponse]     = jsonFormat1(PasswordResetAvailabilityResponse.apply)
   implicit val authResponseFormat: RootJsonFormat[AuthResponse]       = jsonFormat2(AuthResponse.apply)
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
   implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)

@@ -142,17 +142,35 @@ final class MfaService(
   def createLoginChallenge(user: User): Future[Option[String]] =
     mfaRepo.findUserMfa(user.id).flatMap {
       case Some(mfa) if mfa.enabled =>
-        val token = generateToken()
-        val challenge = MfaLoginChallenge(
-          userId    = user.id,
-          token     = token,
-          attempts  = 0,
-          createdAt = Instant.now(),
-          expiresAt = Instant.now().plusSeconds(ChallengeTtlSeconds)
-        )
+        val (token, challenge) = newChallenge(user)
         mfaRepo.createChallenge(challenge).map(_ => Some(token))
       case _ => Future.successful(None)
     }
+
+  /** HEL-1716 D5: [[createLoginChallenge]] for the password path. The challenge is stored only while the user's password is still
+   *  `verifiedHash` (a reset that committed meanwhile leaves `PasswordChanged` and no challenge), so an old password cannot start
+   *  an MFA sign-in after the reset. */
+  def createGuardedChallenge(user: User, verifiedHash: String): Future[ChallengeResult] =
+    mfaRepo.findUserMfa(user.id).flatMap {
+      case Some(mfa) if mfa.enabled =>
+        val (token, challenge) = newChallenge(user)
+        mfaRepo.createChallengeIfPasswordUnchanged(challenge, verifiedHash).map {
+          case true  => ChallengeResult.Created(token)
+          case false => ChallengeResult.PasswordChanged
+        }
+      case _ => Future.successful(ChallengeResult.NoMfa)
+    }
+
+  private def newChallenge(user: User): (String, MfaLoginChallenge) = {
+    val token = generateToken()
+    token -> MfaLoginChallenge(
+      userId    = user.id,
+      token     = token,
+      attempts  = 0,
+      createdAt = Instant.now(),
+      expiresAt = Instant.now().plusSeconds(ChallengeTtlSeconds)
+    )
+  }
 
   /** Exchanges a live challenge + valid TOTP-or-backup code for a session.
    *  Every failure mode — unknown/expired/attempt-capped challenge, wrong
@@ -204,25 +222,24 @@ final class MfaService(
 
 
   private def establishSession(challengeToken: String, userId: UserId): Future[Either[ServiceError, AuthResult]] =
-    for {
-      _       <- mfaRepo.deleteChallenge(challengeToken)
-      userOpt <- userRepo.findById(userId)
-      result  <- userOpt match {
-        case Some(u) =>
-          userRepo
-            .createSession(AuthService.buildSession(u.id, Instant.now()))
-            .flatMap { created =>
-              userResponses(u).map { response =>
-                // HEL-477 design.md Decision 6: this, not AuthService.login's
-                // earlier auth.login.challenged, is the actual
-                // session-establishing event for an MFA-enrolled user.
-                audit(Some(u.id), "auth.login")
-                Right(AuthResult.of(created, response))
-              }
+    userRepo.findById(userId).flatMap {
+      case Some(u) =>
+        val session = AuthService.buildSession(u.id, Instant.now())
+        // HEL-1716 D5: the challenge delete and the session insert are ONE transaction under the user row's lock, so a password
+        // reset that deleted the challenge (or is committing) leaves no session behind: `false` = the uniform failure.
+        mfaRepo.exchangeChallengeForSession(challengeToken, session).flatMap {
+          case true =>
+            userResponses(u).map { response =>
+              // HEL-477 design.md Decision 6: this, not AuthService.login's
+              // earlier auth.login.challenged, is the actual
+              // session-establishing event for an MFA-enrolled user.
+              audit(Some(u.id), "auth.login")
+              Right(AuthResult.of(session, response))
             }
-        case None => Future.successful(Left(InvalidCode))
-      }
-    } yield result
+          case false => Future.successful(Left(InvalidCode))
+        }
+      case None => Future.successful(Left(InvalidCode))
+    }
 
   private def recordFailedAttempt(challengeToken: String, userId: UserId, attempt: LoginThrottle.Attempt): Future[Either[ServiceError, AuthResult]] =
     mfaRepo.incrementChallengeAttempts(challengeToken).map { _ =>
@@ -290,6 +307,14 @@ final class MfaService(
 }
 
 object MfaService {
+
+  /** HEL-1716: what [[MfaService.createGuardedChallenge]] did. */
+  sealed trait ChallengeResult
+  object ChallengeResult {
+    case object NoMfa                         extends ChallengeResult
+    final case class Created(token: String)   extends ChallengeResult
+    case object PasswordChanged               extends ChallengeResult
+  }
 
   /** HEL-1995: the 403 text for a PAT caller of an authenticated MFA method (see [[MfaService.requireSession]]). */
   val SessionRequiredMessage: String = "Managing MFA requires signing in"

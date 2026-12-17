@@ -50,7 +50,7 @@ test.describe("HEL-1791 compact counter height in the panel stack", () => {
             await page.close();
           }
         } finally {
-          logRequestCount(title, `owner-${theme}-${width}`, own);
+          await logRequestCount(title, `owner-${theme}-${width}`, own);
           if (ownBoard) await deleteBoard(api, ownBoard);
           await own.context.close();
         }
@@ -167,7 +167,7 @@ test.describe("HEL-1791 compact counter height in the panel stack", () => {
       await alert.verify("alert message");
     } finally {
       await page.close();
-      logRequestCount(title, "owner-live-regions", own);
+      await logRequestCount(title, "owner-live-regions", own);
       await api.delete(`/api/dashboards/${ownDashboard.id}`, { headers: CSRF });
       await api.delete(`/api/data-sources/${source.id}`, { headers: CSRF });
       await own.context.close();

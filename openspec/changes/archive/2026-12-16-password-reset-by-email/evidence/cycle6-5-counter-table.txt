@@ -1,0 +1,120 @@
+before = local run of the same specs with the old rule (counter switch C6_LEGACY, since removed), after = local run with the new rule; both at CI defaults, 2 workers. Totals can also move by up to 4 with page timing (polling).
+label | before(charged) | after(charged) | newly uncharged
+HEL2103 requests dark 1280px colours, image, grid-colour-only: | 43 | 41 | 2
+HEL2103 requests dark 1280px default and first presets: | 53 | 51 | 2
+HEL2103 requests dark 1280px last presets, worst gradient, textures: | 53 | 51 | 2
+HEL2103 requests dark 390px colours, image, grid-colour-only: | 43 | 41 | 2
+HEL2103 requests dark 390px default and first presets: | 53 | 51 | 2
+HEL2103 requests dark 390px last presets, worst gradient, textures: | 53 | 51 | 2
+HEL2103 requests light 1280px colours, image, grid-colour-only: | 43 | 41 | 2
+HEL2103 requests light 1280px default and first presets: | 53 | 51 | 2
+HEL2103 requests light 1280px last presets, worst gradient, textures: | 53 | 51 | 2
+HEL2103 requests light 390px colours, image, grid-colour-only: | 43 | 41 | 2
+HEL2103 requests light 390px default and first presets: | 53 | 51 | 2
+HEL2103 requests light 390px last presets, worst gradient, textures: | 53 | 51 | 2
+HEL2120 requests banner dark: | 35 | 33 | 2
+HEL2120 requests banner light: | 35 | 33 | 2
+HEL2120 requests cross-filter dark g0: | 88 | 86 | 2
+HEL2120 requests cross-filter light g0: | 88 | 86 | 2
+HEL2120 requests empty dark g0: | 32 | 30 | 2
+HEL2120 requests empty dark g1: | 36 | 30 | 2
+HEL2120 requests empty light g0: | 36 | 30 | 2
+HEL2120 requests empty light g1: | 36 | 30 | 2
+HEL2120 requests phone dark g0: | 71 | 69 | 2
+HEL2120 requests phone dark g1: | 72 | 71 | 2
+HEL2120 requests phone light g0: | 71 | 69 | 2
+HEL2120 requests phone light g1: | 71 | 71 | 2
+REQUEST-COUNT afterAll principal=board-owner | 19 | 19 | 0
+REQUEST-COUNT editor: the compact counter card shows value, both buttons and the caption with no inner scroll, dark principal=editor-dark | 36 | 36 | 0
+REQUEST-COUNT editor: the compact counter card shows value, both buttons and the caption with no inner scroll, light principal=editor-light | 36 | 36 | 0
+REQUEST-COUNT owner: a status message and an alert message render in flow in the same live regions principal=owner-live-regions | 13 | 13 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, dark, 1100px principal=owner-dark-1100 | 28 | 28 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, dark, 390px principal=owner-dark-390 | 28 | 28 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, dark, 768px principal=owner-dark-768 | 28 | 28 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, light, 1100px principal=owner-light-1100 | 28 | 28 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, light, 390px principal=owner-light-390 | 28 | 28 | 0
+REQUEST-COUNT owner: the compact counter card shows value, both buttons with no inner scroll, light, 768px principal=owner-light-768 | 28 | 28 | 0
+REQUEST-COUNT per-kind stack heights at 390/768/1100 (recorded; other kinds must not change) principal=measurer | 32 | 32 | 0
+[HEL-1585 e2e] every authenticated route fits the viewport (1280x800): | 89 | 85 | 2
+[HEL-1585 e2e] every authenticated route fits the viewport (1440x900): | 89 | 87 | 2
+[HEL-1620 e2e] 1280x800: spine, editor and at least 8 preview rows fit without page scroll: | 28 | 24 | 2
+[HEL-1620 e2e] 1440x900 (HEL-1585 check for this page): the document does not scroll: | 26 | 24 | 2
+[HEL-1620 e2e] 820/900/1100px [dark]: the header keeps one row and the page does not scroll (screenshots): | 68 | 68 | 2
+[HEL-1620 e2e] 820/900/1100px [light]: the header keeps one row and the page does not scroll (screenshots): | 66 | 68 | 2
+[HEL-1620 e2e] a branch renders as a labelled sub-spine and a lane row is selectable: | 30 | 28 | 2
+[HEL-1620 e2e] accent audit [dark #3b82f6]: only Run, the selected step and focus use the accent (every kind): | 60 | 58 | 2
+[HEL-1620 e2e] accent audit [dark #ec4899]: only Run, the selected step and focus use the accent (every kind): | 60 | 58 | 2
+[HEL-1620 e2e] accent audit [light #3b82f6]: only Run, the selected step and focus use the accent (every kind): | 60 | 58 | 2
+[HEL-1620 e2e] accent audit [light #ec4899]: only Run, the selected step and focus use the accent (every kind): | 60 | 58 | 2
+[HEL-1620 e2e] an edit made just before selecting another step stays in the draft (no edit is lost, no request): | 29 | 27 | 2
+[HEL-1620 e2e] evidence: the running page at 1440, 1280 and 820 wide [dark]: | 57 | 53 | 2
+[HEL-1620 e2e] evidence: the running page at 1440, 1280 and 820 wide [light]: | 53 | 53 | 2
+[HEL-1620 e2e] selecting a step updates the focused editor heading and the preview header: | 42 | 40 | 2
+[HEL-1620 e2e] sweep 769-1100px: header and editor actions fit, both themes, list at default and max width: | 77 | 75 | 2
+[HEL-1631 e2e] Back with a draft open does not lose it: forward again shows the same draft (skeptic-final-1 CR1): | 31 | 29 | 2
+[HEL-1631 e2e] Discard restores the saved pipeline exactly, with zero requests: | 30 | 28 | 2
+[HEL-1631 e2e] Save & run is ONE draft save with a run and ONE journal row; Undo restores the saved definition; a disabled step stays disabled: | 40 | 38 | 2
+[HEL-1631 e2e] a base that changed under the draft offers ONLY 'Reload the saved pipeline', and the draft survives the reload: | 31 | 29 | 2
+[HEL-1631 e2e] a draft kept across Back is NOT silently saved over a change made while away: the stale path applies (skeptic-final-2): | 32 | 30 | 2
+[HEL-1631 e2e] a run the guard refused after the save committed says so, with the retry time and a Run now action: | 29 | 27 | 2
+[HEL-1631 e2e] a server-only step updates through the draft-preview transport: pending, paced, never a run endpoint: | 33 | 31 | 2
+[HEL-1631 e2e] after Discard, a step first opened during the draft fetches exactly its own saved preview and nothing else: | 26 | 24 | 2
+[HEL-1631 e2e] while a draft exists Add source is enabled and the last source cannot be removed; the step, Output and shape actions are enabled (HEL-1684, HEL-1733, HEL-1734): | 25 | 23 | 2
+[HEL-1632 e2e] a server-only step shows updating, then live; Discard returns to the saved render with zero requests: | 34 | 32 | 2
+[HEL-1632 e2e] an Output below an AI step shows its saved data labelled stale: | 31 | 29 | 2
+[HEL-1632 e2e] an error above the Output's node keeps the last good render and shows stale: | 30 | 28 | 2
+[HEL-1632 e2e] one baseline history read at load, then a burst of edits sends nothing and the Output follows the draft: | 28 | 26 | 2
+[HEL-1632 e2e] screenshot motion full: | 29 | 27 | 2
+[HEL-1632 e2e] screenshot motion off: | 29 | 27 | 2
+[HEL-1632 e2e] screenshot motion subtle: | 29 | 27 | 2
+[HEL-1632 e2e] screenshots 1280 dark: | 28 | 26 | 2
+[HEL-1632 e2e] screenshots 1280 light: | 28 | 26 | 2
+[HEL-1632 e2e] screenshots 375 dark: | 27 | 25 | 2
+[HEL-1632 e2e] screenshots 375 light: | 27 | 25 | 2
+[HEL-1632 e2e] screenshots 430 dark: | 27 | 25 | 2
+[HEL-1632 e2e] screenshots 430 light: | 27 | 25 | 2
+[HEL-1632 e2e] screenshots 900 dark: | 28 | 26 | 2
+[HEL-1632 e2e] screenshots 900 light: | 28 | 26 | 2
+[HEL-1774 api] dashboard-dialogs 1280 dark | 53 | 51 | 2
+[HEL-1774 api] dashboard-dialogs 1280 light | 53 | 51 | 2
+[HEL-1774 api] dashboard-panels 1280 dark | 52 | 50 | 2
+[HEL-1774 api] dashboard-panels 1280 light | 52 | 50 | 2
+[HEL-1774 api] dashboard-panels 375 dark | 25 | 23 | 2
+[HEL-1774 api] dashboard-panels 375 light | 25 | 23 | 2
+[HEL-1774 api] dashboard-panels 390 dark | 24 | 23 | 2
+[HEL-1774 api] dashboard-panels 390 light | 25 | 23 | 2
+[HEL-1774 api] pipeline-dialogs 1280 dark | 65 | 63 | 2
+[HEL-1774 api] pipeline-dialogs 1280 light | 65 | 63 | 2
+[HEL-1774 api] pipeline-dialogs 375 dark | 56 | 54 | 2
+[HEL-1774 api] pipeline-dialogs 375 light | 56 | 54 | 2
+[HEL-1774 api] pipeline-dialogs 390 dark | 56 | 54 | 2
+[HEL-1774 api] pipeline-dialogs 390 light | 56 | 54 | 2
+[HEL-1774 api] pipeline-editor 1280 dark | 56 | 54 | 2
+[HEL-1774 api] pipeline-editor 1280 light | 56 | 54 | 2
+[HEL-1774 api] pipeline-editor 375 dark | 50 | 48 | 2
+[HEL-1774 api] pipeline-editor 375 light | 50 | 48 | 2
+[HEL-1774 api] pipeline-editor 390 dark | 50 | 48 | 2
+[HEL-1774 api] pipeline-editor 390 light | 50 | 48 | 2
+[HEL-1774 api] pipeline-palettes 1280 dark | 68 | 66 | 2
+[HEL-1774 api] pipeline-palettes 1280 light | 68 | 66 | 2
+[HEL-1774 api] pipeline-palettes 375 dark | 59 | 57 | 2
+[HEL-1774 api] pipeline-palettes 375 light | 59 | 57 | 2
+[HEL-1774 api] pipeline-palettes 390 dark | 59 | 57 | 2
+[HEL-1774 api] pipeline-palettes 390 light | 59 | 57 | 2
+[HEL-1774 api] popover 1280 | 30 | 28 | 2
+[HEL-1774 api] popover 375 | 27 | 25 | 2
+[HEL-1774 api] shell 1280 dark | 92 | 90 | 2
+[HEL-1774 api] shell 1280 light | 92 | 90 | 2
+[HEL-1774 api] shell 375 dark | 88 | 86 | 2
+[HEL-1774 api] shell 375 light | 88 | 86 | 2
+[HEL-1774 api] shell 390 dark | 88 | 86 | 2
+[HEL-1774 api] shell 390 light | 88 | 86 | 2
+[HEL-2109 guard] count-editor-owner: | 20 | 20 | 0
+[HEL-2109 guard] count-editor-viewer: | 13 | 13 | 0
+[HEL-2109 guard] count-owner-owner: | 34 | 34 | 0
+[HEL-2109 guard] gap-dark-owner: | 60 | 60 | 0
+[HEL-2109 guard] gap-light-owner: | 60 | 60 | 0
+[HEL-2109 guard] heights-owner: | 20 | 20 | 0
+[HEL-2109 guard] heights-viewer: | 32 | 33 | 0
+[HEL-2109 guard] live-region-owner: | 33 | 33 | 0
+rows 117 changed 96 keys only in old 2

@@ -48,8 +48,21 @@ export function maxSlidingWindow(times: number[], windowMs = WINDOW_MS): number 
   return best;
 }
 
+/** The one anonymous route the sign-in and forgot-password pages call on mount (HEL-1716). */
+const AVAILABILITY_PATH = "/api/auth/password-reset/availability";
+const SESSION_COOKIE = "helio_session";
+
+/** The part of a Playwright `Request` the counter reads. */
+export interface RequestLike {
+  method(): string;
+  url(): string;
+  /** Async on purpose: only this one carries the `cookie` header (`headers()` leaves cookie headers out; probed 2026-12-16). */
+  allHeaders(): Promise<Record<string, string>>;
+}
+
 export class ApiRequestCounter {
   private readonly entries: Entry[] = [];
+  private readonly pending = new Set<Promise<void>>();
 
   record(method: string, url: string, status: number | null = null, charged = true): Entry | null {
     const { pathname } = new URL(url, "http://localhost");
@@ -59,7 +72,41 @@ export class ApiRequestCounter {
     return entry;
   }
 
+  /**
+   * Records a page request. The availability call is charged only when it really carried the session cookie: without one the
+   * limiter has no principal to charge (it is what the sign-in page makes, twice under StrictMode); signed in it is charged like
+   * any other. The cookie is only readable asynchronously, so such an entry stays charged until `settle()` resolves it.
+   */
+  recordRequest(r: RequestLike): Entry | null {
+    const entry = this.record(r.method(), r.url());
+    if (entry && new URL(r.url(), "http://localhost").pathname === AVAILABILITY_PATH) {
+      const p: Promise<void> = r.allHeaders().then(
+        (h) => {
+          const signedIn = (h.cookie ?? "")
+            .split(/;\s*/)
+            .some((c) => c.startsWith(`${SESSION_COOKIE}=`));
+          if (!signedIn) entry.charged = false; // never re-charges an entry markFulfilled already released
+        },
+        () => undefined, // a request that cannot be read stays charged: the safe side for a budget guard
+      );
+      this.pending.add(p);
+      void p.finally(() => this.pending.delete(p));
+    }
+    return entry;
+  }
+
+  /** Resolves once every request's cookie is read; call it before `report()`, `describe()` or `line()`. */
+  async settle(): Promise<void> {
+    while (this.pending.size > 0) await Promise.all([...this.pending]);
+  }
+
+  private assertSettled(): void {
+    if (this.pending.size > 0)
+      throw new Error("ApiRequestCounter: await counter.settle() before reading the report");
+  }
+
   report(topN = 8): ApiCounterReport {
+    this.assertSettled();
     const byKey = new Map<string, number>();
     const charged = this.entries.filter((e) => e.charged);
     for (const e of charged) {
@@ -77,13 +124,14 @@ export class ApiRequestCounter {
 
   /** When the first charged request started (ms epoch), or null: a fixed window opens there. */
   firstChargedAt(): number | null {
+    this.assertSettled();
     return this.entries.find((e) => e.charged)?.at ?? null;
   }
 
   /** One line for logs and assertion messages, with the breakdown. */
   describe(): string {
     const r = this.report();
-    return `${r.total} /api requests, max 60s window ${r.maxWindow} (limit ${RATE_LIMIT}, target <= ${MAX_WINDOW_TARGET}), ${r.count429} x 429; top: ${r.top
+    return `${r.total} /api requests, max 60s window ${r.maxWindow} (limit ${RATE_LIMIT}, target <= ${MAX_WINDOW_TARGET}), ${r.uncharged} uncharged, ${r.count429} x 429; top: ${r.top
       .map(([k, n]) => `${n} ${k}`)
       .join("; ")}`;
   }
@@ -93,7 +141,7 @@ export class ApiRequestCounter {
 export function attachApiRequestCounter(page: Page): ApiRequestCounter {
   const counter = new ApiRequestCounter();
   const byRequest = new WeakMap<object, Entry | null>();
-  page.on("request", (r) => byRequest.set(r, counter.record(r.method(), r.url())));
+  page.on("request", (r) => byRequest.set(r, counter.recordRequest(r)));
   page.on("response", (r) => {
     const entry = byRequest.get(r.request());
     if (entry) entry.status = r.status();
@@ -120,6 +168,8 @@ export interface ContextApiCounter {
   counter: ApiRequestCounter;
   /** Marks a request `page.route` answered itself (it never reached the server, so the limiter never saw it). */
   markFulfilled(request: object): void;
+  /** Resolves once every request's cookie is read; call it before `line()`. */
+  settle(): Promise<void>;
   /** One line: `charged-total=<n> max-60s=<n> uncharged=<n> count429=<n>`. */
   line(): string;
 }
@@ -135,7 +185,7 @@ export interface ContextApiCounter {
 export function attachContextApiCounter(context: BrowserContext): ContextApiCounter {
   const counter = new ApiRequestCounter();
   const byRequest = new WeakMap<object, Entry | null>();
-  context.on("request", (r) => byRequest.set(r, counter.record(r.method(), r.url())));
+  context.on("request", (r) => byRequest.set(r, counter.recordRequest(r)));
   context.on("response", (r) => {
     const entry = byRequest.get(r.request());
     if (entry) entry.status = r.status();
@@ -157,6 +207,7 @@ export function attachContextApiCounter(context: BrowserContext): ContextApiCoun
       const entry = byRequest.get(request);
       if (entry) entry.charged = false;
     },
+    settle: () => counter.settle(),
     line() {
       const r = counter.report();
       return `charged-total=${r.total} max-60s=${r.maxWindow} uncharged=${r.uncharged} count429=${r.count429}`;

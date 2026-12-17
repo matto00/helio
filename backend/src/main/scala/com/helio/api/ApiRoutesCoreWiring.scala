@@ -9,7 +9,7 @@ import com.helio.api.routes.pipelines._
 import com.helio.domain.model.{DashboardId, DataSourceId, PanelId, PipelineId}
 import com.helio.infrastructure.email.EmailProvider
 import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository
-import com.helio.services.auth.EmailVerificationService
+import com.helio.services.auth.{EmailVerificationService, PasswordResetService}
 import com.helio.services.auth.{AuthService, LoginThrottle, LoginThrottleConfig, MfaService, UserResponseAssembler, UserTierConfig}
 import com.helio.services.home.HomeSummaryService
 import com.helio.services.sharing.ShareTokenValidatorImpl
@@ -235,8 +235,14 @@ private[api] final class ApiRoutesCoreWiring(
 
   // HEL-1715: verification links, welcome mail and the wire `emailVerification`. Tokens live in the privileged-only
   // `email_link_tokens` table; the sender is whatever `emailProvider` carries (a recording fake in specs).
+  private val emailLinkTokenRepo = new EmailLinkTokenRepository(dbContext)
   private[api] val emailVerificationService = new EmailVerificationService(
-    userRepo, new EmailLinkTokenRepository(dbContext), emailProvider.delivery, auditService,
+    userRepo, emailLinkTokenRepo, emailProvider.delivery, auditService,
+    system.classicSystem.scheduler, FiniteDuration(emailSendDeadlineMillis, TimeUnit.MILLISECONDS)
+  )
+  // HEL-1716: password reset by email, on the same token store, sender rules and send deadline.
+  private[api] val passwordResetService = new PasswordResetService(
+    userRepo, emailLinkTokenRepo, emailVerificationService, emailProvider.delivery, auditService,
     system.classicSystem.scheduler, FiniteDuration(emailSendDeadlineMillis, TimeUnit.MILLISECONDS)
   )
   // HEL-1574: builds every user-returning auth response with the saved preferences attached.

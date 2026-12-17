@@ -1,0 +1,192 @@
+Result lines only, extracted from the full passing runs (the full logs are in this run's scratch folder).
+
+== green-runs-request-spec/run-1.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-2.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 31 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-3.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 6 seconds, 998 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-4.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 6 seconds, 972 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-5.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 51 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-6.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 61 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-7.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 35 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-8.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 434 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-9.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 664 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-10.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 727 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-11.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 6 seconds, 977 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-runs-request-spec/run-12.txt
+[info] PasswordResetRequestRoutesSpec:
+[info] Run completed in 7 seconds, 65 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 13, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 100%, 30 disk cache hits
+
+== green-audit-race.txt
+[info] PasswordResetConfirmRoutesSpec:
+[info] EmailVerificationConfirmRoutesSpec:
+[info] PasswordResetLogSpec:
+[info] Run completed in 41 seconds, 552 milliseconds.
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 31, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 43 s, cache 84%, 27 disk cache hits, 5 onsite tasks
+
+== green-user-lock-in-create.txt
+[info] PasswordResetRevocationSpec:
+[info] Run completed in 15 seconds, 471 milliseconds.
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 8, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 17 s, cache 90%, 27 disk cache hits, 3 onsite tasks
+
+== green-family-lock-and-auth-suites.txt
+[info] RegisterGoogleHintRoutesSpec:
+[info] PasswordResetRequestRoutesSpec:
+[info] EmailVerificationSeamSpec:
+[info] GoogleOAuthRoutesCallbackSpec:
+[info] ApiTokenAuthSpec:
+[info] ApiTokenSessionOnlySpec:
+[info] LoginThrottleConfigSpec:
+[info] MfaServiceSpec:
+[info] UserTierSpec:
+[info] AuthServiceSpec:
+[info] EmailVerificationMigrationSpec:
+14:20:57.713 INFO  [postgres:pid(586517)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-16 14:20:57.713 PST [586521] LOG:  background worker "logical replication launcher" (PID 586529) exited with exit code 1
+[info] PasswordResetGrantsSpec:
+[info] LoginLockoutRoutesSpec:
+[info] MfaSessionOnlyRoutesSpec:
+[info] MfaApiRoutesSpec:
+[info] GoogleSignInRaceSpec:
+[info] EmailVerificationAuditSpec:
+14:21:51.731 INFO  [postgres:pid(646081)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-16 14:21:51.730 PST [646098] LOG:  background worker "logical replication launcher" (PID 646117) exited with exit code 1
+[info] LoginAttemptAdmitRaceSpec:
+[info] LoginAttemptRepositorySpec:
+[info] McpRefreshFamilyResetLockSpec:
+[info] PasswordLengthRoutesSpec:
+[info] EmailVerificationConfirmRoutesSpec:
+[info] GoogleOAuthPkceSpec:
+[info] LoginThrottleSpec:
+[info] OAuthStateRepositoryBindingSpec:
+[info] ResourcePermissionRoleFallbackSpec:
+[info] EmailLinkTokenRepositorySpec:
+[info] GoogleOAuthRefusalRoutesSpec:
+[info] GoogleOAuthRoutesSpec:
+[info] PasswordResetLogSpec:
+[info] LoginLockoutSeamSpec:
+[info] EncryptedSecretBackendSpec:
+[info] ConnectorCredentialRepositorySpec:
+[info] LoginAttemptsGrantsSpec:
+[info] PasswordResetTimingSpec:
+[info] BetaAccessRoutesSpec:
+[info] AuthErrorSeamSpec:
+[info] PasswordResetConfirmRoutesSpec:
+[info] GoogleOAuthTokenExchangeSpec:
+[info] DraftPreviewLimiterAuthSpec:
+14:23:21.437 INFO  [postgres:pid(751628)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-16 14:23:21.437 PST [751645] LOG:  background worker "logical replication launcher" (PID 751672) exited with exit code 1
+[info] AuthServiceBcryptCountSpec:
+[info] EmailLinkTokenResetLimitsSpec:
+[info] InviteCodeRepositorySpec:
+[info] McpRefreshFamilyRoutesSpec:
+[info] GoogleOAuthBindingRoutesSpec:
+[info] EmailVerificationSendRoutesSpec:
+[info] PasswordResetInFlightSpec:
+[info] LoginLockoutAuditSpec:
+[info] HookRoutesSpec:
+[info] BetaAccessServiceSpec:
+14:23:55.904 INFO  [postgres:pid(772193)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-16 14:23:55.903 PST [772196] LOG:  background worker "logical replication launcher" (PID 772203) exited with exit code 1
+[info] EmailVerificationLateResultsSpec:
+[info] LoginTimingMeasurementSpec:
+[info] AiPipelineQuotaGateSpec:
+[info] GoogleOAuthStartSeamSpec:
+[info] PasswordResetSeamSpec:
+14:24:04.964 INFO  [postgres:pid(773423)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-16 14:24:04.964 PST [773426] LOG:  background worker "logical replication launcher" (PID 773433) exited with exit code 1
+[info] PasswordResetRevocationSpec:
+[info] PasswordResetCsrfRoutesSpec:
+[info] SecretFieldSpec:
+[info] TotpSupportSpec:
+[info] OAuthStateRepositorySpec:
+[info] UserPreferencesRoutesSpec:
+[info] UserPreferencesCanvasRoutesSpec:
+[info] UserTierConfigSpec:
+[info] EmailVerificationOwnerAndWelcomeSpec:
+[info] EmailLinkTokensRlsSpec:
+[info] Run completed in 4 minutes, 10 seconds.
+[info] Suites: completed 65, aborted 0
+[info] Tests: succeeded 536, failed 0, canceled 1, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 252 s (0:04:12.0), cache 52%, 49 disk cache hits, 45 onsite tasks

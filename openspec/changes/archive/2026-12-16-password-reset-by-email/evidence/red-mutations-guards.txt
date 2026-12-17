@@ -1,0 +1,30 @@
+HEL-1716 guards, each recorded red by mutation and reverted. Spec result lines copied from the runner output (grep filter).
+
+--- Mutations applied together (each affects a distinct test) to PasswordResetInFlightSpec
+  UserRepository.createSessionIfPasswordUnchanged: "if (current.flatten.contains(verifiedHash))" -> "if (true || ...)"
+  MfaRepository.createChallengeIfPasswordUnchanged: same
+  MfaRepository.exchangeChallengeForSession:        "if (deleted == 1)" -> "if (true || deleted == 1)"
+[info] PasswordResetInFlightSpec:
+[info] - should fail as a wrong password and leave no session *** FAILED ***
+[info] - should still sign in when no reset happens (the guard is not a blanket refusal)
+[info] - should not start a challenge from the old password *** FAILED ***
+[info] - should not turn a verified code into a session once the reset has deleted the challenge *** FAILED ***
+[info]   false was not equal to true (PasswordResetInFlightSpec.scala:109)
+[info] - should still establish a session when no reset happens
+[info] Tests: succeeded 2, failed 3, canceled 0, ignored 0, pending 0
+
+--- Mutation: login length rule measured in UTF-8 bytes instead of characters (AuthService.checkPassword), PasswordLengthRoutesSpec
+[info] - should refuse a 72-byte password with 400 stating the limit, create no account and log no password
+[info] - should refuse 40 characters that take 80 bytes, and accept exactly 71 bytes
+[info] - should answer a password over 71 characters with the normal 401 for a known and an unknown address, and log no password
+[info] - should still sign in an existing account whose password has 40 characters and 80 bytes *** FAILED ***
+[info]   401 was not equal to 200 (PasswordLengthRoutesSpec.scala:79)
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+
+--- Mutation: two uses of one link; EmailLinkTokenRepository.consume without the user-row lock and without FOR UPDATE on the token row
+    (run twice, red both times), PasswordResetConfirmRoutesSpec -z simultaneous
+[info] - should let exactly one of two simultaneous uses win, and that password is the one that works *** FAILED ***
+[info]   2 was not equal to 1 (PasswordResetConfirmRoutesSpec.scala:77)
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+
+All reverted; the unmutated runs are green (see the report).

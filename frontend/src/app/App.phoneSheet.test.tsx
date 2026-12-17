@@ -27,6 +27,10 @@ import {
 // assertion-status,filter-capabilities}, which these tests reach (a bound panel, the OutputPicker) but do not
 // exercise (the network guard fails an unmocked request); each rejects (a plain Error) in place of the AxiosError
 // network failure.
+// HEL-1716: LoginPage reads the reset availability on mount.
+jest.mock("../features/auth/passwordReset/passwordResetService", () => ({
+  getPasswordResetAvailability: () => Promise.resolve(true),
+}));
 jest.mock("../features/pipelines/services/outputService", () =>
   require("./test/AppMockFactories").outputServiceMock(),
 );

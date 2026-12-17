@@ -29,11 +29,16 @@ describe("shellRoutingPlugin headers", () => {
   it("dev: no-referrer on a token page, with or without a query", () => {
     expect(run("/verify-email", "dev")["referrer-policy"]).toBe("no-referrer");
     expect(run("/verify-email?x=1", "dev")["referrer-policy"]).toBe("no-referrer");
+    expect(run("/reset-password", "dev")["referrer-policy"]).toBe("no-referrer");
+    expect(run("/reset-password?x=1", "dev")["referrer-policy"]).toBe("no-referrer");
     expect(run("/dashboards/abc/panels?token=t", "dev")["referrer-policy"]).toBe("no-referrer");
   });
 
   it("dev: the global Referrer-Policy on every other page, and nothing else", () => {
     expect(run("/home", "dev")).toEqual({ "referrer-policy": "strict-origin-when-cross-origin" });
+    expect(run("/reset-passwords", "dev")).toEqual({
+      "referrer-policy": "strict-origin-when-cross-origin",
+    });
     expect(run("/verify-emails", "dev")).toEqual({
       "referrer-policy": "strict-origin-when-cross-origin",
     });

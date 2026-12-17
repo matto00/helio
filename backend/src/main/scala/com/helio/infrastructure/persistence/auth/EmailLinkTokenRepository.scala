@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.auth
 
 import com.helio.domain.model.UserId
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.services.auth.EmailLinkPurpose
+import com.helio.services.auth.{EmailLinkPurpose, LoginThrottle}
 import slick.jdbc.PostgresProfile.api._
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -21,25 +21,32 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
   private def lockUser(userId: String): DBIO[Option[String]] =
     sql"SELECT email FROM users WHERE id = $userId::uuid FOR UPDATE".as[String].headOption
 
-  /** Applies the limits, then stores a token for the user's CURRENT address. */
-  def issue(userId: UserId, purpose: EmailLinkPurpose, tokenHash: String, limits: IssueLimits): Future[IssueResult] = {
-    val uid  = userId.value
-    val kind = purpose.dbValue
-    val secs = purpose.lifetime.getSeconds.toDouble
+  /** Applies the limits, then stores a token for the user's CURRENT address. A reset-purpose link counts only UNCONSUMED rows (a
+   *  completed reset must not eat the budget of the account's next one), so an account at its limit always still holds a live link
+   *  sent within the window. `carriesLink = false` stores the row already superseded (the "sign in with Google" notice): it counts
+   *  toward the limit, can never be used, and needs no raw token. */
+  def issue(userId: UserId, purpose: EmailLinkPurpose, tokenHash: String, limits: IssueLimits, carriesLink: Boolean = true): Future[IssueResult] = {
+    val uid           = userId.value
+    val kind          = purpose.dbValue
+    val secs          = purpose.lifetime.getSeconds.toDouble
+    val window        = limits.windowSeconds.toDouble
+    val countConsumed = purpose == EmailLinkPurpose.VerifyEmail
     val action = lockUser(uid).flatMap {
       case None => DBIO.successful(NoSuchUser: IssueResult)
       case Some(email) =>
         for {
           _ <- sqlu"DELETE FROM email_link_tokens WHERE user_id = $uid::uuid AND created_at < now() - interval '30 days'"
-          stats <- sql"""SELECT count(*) FILTER (WHERE created_at > now() - interval '24 hours'),
+          stats <- sql"""SELECT count(*) FILTER (WHERE created_at > now() - make_interval(secs => ${window}::float8)),
                                 EXTRACT(EPOCH FROM (now() - max(created_at)))::float8,
-                                EXTRACT(EPOCH FROM (min(created_at) FILTER (WHERE created_at > now() - interval '24 hours') + interval '24 hours' - now()))::float8
-                         FROM email_link_tokens WHERE user_id = $uid::uuid AND purpose = $kind""".as[(Int, Option[Double], Option[Double])].head
+                                EXTRACT(EPOCH FROM (min(created_at) FILTER (WHERE created_at > now() - make_interval(secs => ${window}::float8)) + make_interval(secs => ${window}::float8) - now()))::float8
+                         FROM email_link_tokens
+                         WHERE user_id = $uid::uuid AND purpose = $kind AND (${countConsumed}::boolean OR consumed_at IS NULL)""".as[(Int, Option[Double], Option[Double])].head
           out <- decide(stats, limits) match {
             case Some(wait) => DBIO.successful(TooSoon(wait): IssueResult)
             case None =>
-              sqlu"""INSERT INTO email_link_tokens (token_hash, user_id, purpose, email, created_at, expires_at)
-                     VALUES ($tokenHash, $uid::uuid, $kind, $email, now(), now() + make_interval(secs => ${secs}::float8))"""
+              sqlu"""INSERT INTO email_link_tokens (token_hash, user_id, purpose, email, created_at, expires_at, superseded_at)
+                     VALUES ($tokenHash, $uid::uuid, $kind, $email, now(), now() + make_interval(secs => ${secs}::float8),
+                             CASE WHEN ${carriesLink}::boolean THEN NULL ELSE now() END)"""
                 .map(_ => Issued(email): IssueResult)
           }
         } yield out
@@ -50,7 +57,7 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
   private def decide(stats: (Int, Option[Double], Option[Double]), limits: IssueLimits): Option[Long] = {
     val (inWindow, sinceLast, untilOldestExpires) = stats
     val gapWait = sinceLast.collect { case s if s < limits.minGapSeconds => math.ceil(limits.minGapSeconds - s).toLong }
-    val capWait = if (inWindow >= limits.maxPer24h) Some(math.max(1L, math.ceil(untilOldestExpires.getOrElse(1.0)).toLong)) else None
+    val capWait = if (inWindow >= limits.max) Some(math.max(1L, math.ceil(untilOldestExpires.getOrElse(1.0)).toLong)) else None
     gapWait.orElse(capWait).map(math.max(1L, _))
   }
 
@@ -109,6 +116,48 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
     ctx.withSystemContext(action)
   }
 
+  /** Read-only: what [[consume]] would answer for this token right now, without locking or changing anything. `None` = live. A
+   *  password reset runs bcrypt only for a live token, so an unknown, spent or expired one costs a single read. */
+  def classify(tokenHash: String, purpose: EmailLinkPurpose): Future[Option[ConsumeFailure]] = {
+    val kind = purpose.dbValue
+    ctx.withSystemContext(
+      sql"""SELECT consumed_at IS NOT NULL, superseded_at IS NOT NULL OR expires_at <= now()
+            FROM email_link_tokens WHERE token_hash = $tokenHash AND purpose = $kind""".as[(Boolean, Boolean)].headOption
+    ).map {
+      case None               => Some(ConsumeFailure.Unknown)
+      case Some((true, _))    => Some(ConsumeFailure.Used)
+      case Some((_, true))    => Some(ConsumeFailure.Expired)
+      case Some((false, false)) => None
+    }
+  }
+
+  /** HEL-1716 D5: uses a reset link, in the consume transaction: sets the password (only while the stored address still equals the
+   *  token's and the account still has a password), spends every other unconsumed reset link of the user (superseded rows too, or the
+   *  per-account count breaks), deletes every session and pending MFA challenge, and clears the login lockout of an account without
+   *  enabled MFA, and (D6) deletes every access token with the refresh families behind them. Any failing statement rolls all of it
+   *  back, the token included. Answers the address the link was issued to and the numbers revoked. */
+  def consumeResetPassword(tokenHash: String, newPasswordHash: String): Future[Either[ConsumeFailure, ResetConsumed]] =
+    consume(tokenHash, EmailLinkPurpose.ResetPassword) { t =>
+      val uid   = t.userId.value
+      val email = t.email
+      sqlu"""UPDATE users SET password_hash = $newPasswordHash
+             WHERE id = $uid::uuid AND lower(email) = lower($email) AND password_hash IS NOT NULL""".flatMap {
+        case 1 =>
+          for {
+            _ <- sqlu"""UPDATE email_link_tokens SET consumed_at = now()
+                        WHERE user_id = $uid::uuid AND purpose = 'reset_password' AND consumed_at IS NULL AND token_hash <> $tokenHash"""
+            sessions <- UserRepository.deleteSessionsOf(t.userId)
+            _        <- MfaRepository.deleteChallengesOf(t.userId)
+            _        <- LoginAttemptRepository.clearUnlessMfa(LoginThrottle.emailKey(email), t.userId)
+            // D6: count the refresh families, then ONE delete on api_tokens, whose cascade removes them. Deleting the families first
+            // would take family then token while DELETE /api/tokens/:id takes token then family: a deadlock.
+            families <- McpRefreshFamilyRepository.countOf(t.userId)
+            tokens   <- ApiTokenRepository.deleteAllOf(t.userId)
+          } yield Right(ResetConsumed(t, Revoked(sessions, tokens, families))): Either[ConsumeFailure, ResetConsumed]
+        case _ => DBIO.successful(Left(ConsumeFailure.Unknown): Either[ConsumeFailure, ResetConsumed])
+      }
+    }
+
   /** Verifies the account the link was issued to, in the consume transaction. The token names its account, so no other account
    *  can be touched. Answers the verified address. A stored email that no longer matches the account is `Unknown`; an account
    *  that is already verified is `Used`. */
@@ -132,7 +181,8 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 }
 
 object EmailLinkTokenRepository {
-  final case class IssueLimits(minGapSeconds: Int, maxPer24h: Int)
+  /** At least `minGapSeconds` between two links and at most `max` per rolling `windowSeconds`, per user and purpose. */
+  final case class IssueLimits(minGapSeconds: Int, max: Int, windowSeconds: Int)
 
   sealed trait IssueResult
   final case class Issued(email: String)       extends IssueResult
@@ -141,6 +191,12 @@ object EmailLinkTokenRepository {
 
   /** What a consumed token names: its account, the address it was issued for, and its purpose. Never the token itself. */
   final case class ConsumedToken(userId: UserId, email: String, purpose: EmailLinkPurpose)
+
+  /** What a reset ended or deleted, as numbers only (the audit row carries exactly these). An MCP client without the refresh grant
+   *  has no family and counts only as an access token. */
+  final case class Revoked(sessions: Int, accessTokens: Int, refreshFamilies: Int)
+
+  final case class ResetConsumed(token: ConsumedToken, revoked: Revoked)
 
   sealed trait ConsumeFailure
   object ConsumeFailure {

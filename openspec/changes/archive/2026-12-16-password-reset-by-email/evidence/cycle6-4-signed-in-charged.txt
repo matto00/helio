@@ -1,0 +1,7 @@
+PROBE ["http://localhost:7148/login syncCookie=false asyncCookie=false","http://localhost:7148/login syncCookie=false asyncCookie=false","http://localhost:7148/login syncCookie=false asyncCookie=false","http://localhost:7148/login syncCookie=false asyncCookie=false","http://localhost:7148/forgot-password syncCookie=false asyncCookie=true","http://localhost:7148/forgot-password syncCookie=false asyncCookie=true"]
+  ✓  1 [dev] › e2e/hel1716-api-counter.spec.ts:22:7 › api request counter, availability call › without a session cookie it is recorded but not charged (24ms)
+  ✓  2 [dev] › e2e/hel1716-api-counter.spec.ts:32:7 › api request counter, availability call › signed in, with the session cookie, it is charged like any other request (22ms)
+  ✓  3 [dev] › e2e/hel1716-api-counter.spec.ts:42:7 › api request counter, availability call › every other request keeps its class, cookie or not, and a cookie-less look-alike path is not exempt (2ms)
+  ✓  4 [dev] › e2e/hel1716-api-counter.spec.ts:51:7 › api request counter, availability call › reading the report before the cookie is read is refused, not miscounted (21ms)
+  ✓  5 [dev] › e2e/hel1716-api-counter.spec.ts:59:7 › api request counter, availability call › the log line states the uncharged number (22ms)
+  5 passed (701ms)

@@ -13,6 +13,10 @@ import { authReducer } from "../features/auth/state/authSlice";
 import type { User } from "../features/auth/types/user";
 import { AppRoutes } from "./AppRoutes";
 
+// HEL-1716: LoginPage reads the reset availability on mount.
+jest.mock("../features/auth/passwordReset/passwordResetService", () => ({
+  getPasswordResetAvailability: () => Promise.resolve(true),
+}));
 jest.mock("../features/auth/services/authService", () => ({
   loginRequest: jest.fn(),
   registerRequest: jest.fn(),

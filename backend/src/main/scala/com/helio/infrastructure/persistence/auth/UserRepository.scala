@@ -153,6 +153,25 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
     db.run(sessions += row).map(_ => session)
   }
 
+  /** HEL-1716 D5: the password sign-in's session insert, conditional. One transaction takes the user row `FOR SHARE` (a password
+   *  reset holds it `FOR UPDATE`, so the two cannot interleave) and inserts only while `password_hash` is still the hash the caller
+   *  verified; `false` means the password changed meanwhile and the sign-in must fail as a wrong password. */
+  def createSessionIfPasswordUnchanged(session: UserSession, verifiedHash: String): Future[Boolean] = {
+    val uid = session.userId.value
+    val row = SessionRow(
+      tokenHash = TokenHashing.sha256Hex(session.token),
+      userId    = UUID.fromString(uid),
+      createdAt = session.createdAt,
+      expiresAt = session.expiresAt
+    )
+    val action =
+      for {
+        current <- sql"SELECT password_hash FROM users WHERE id = $uid::uuid FOR SHARE".as[Option[String]].headOption
+        ok      <- if (current.flatten.contains(verifiedHash)) (sessions += row).map(_ => true) else DBIO.successful(false)
+      } yield ok
+    db.run(action.transactionally)
+  }
+
   /** Hashes the incoming raw `token` before querying (HEL-288); the raw value
    *  itself is never compared against the database. */
   def findSession(token: String): Future[Option[UserSession]] =
@@ -165,6 +184,12 @@ class UserRepository(db: JdbcBackend.Database)(implicit ec: ExecutionContext) {
 }
 
 object UserRepository {
+
+  /** HEL-1716: every session of a user, as an action to compose into a larger transaction (the password reset). */
+  def deleteSessionsOf(userId: UserId): DBIO[Int] = {
+    val uid = userId.value
+    sqlu"DELETE FROM user_sessions WHERE user_id = $uid::uuid"
+  }
 
   implicit val instantColumnType: BaseColumnType[Instant] =
     MappedColumnType.base[Instant, Timestamp](

@@ -36,6 +36,7 @@ test.describe("HEL-1631 draft mode (live)", () => {
     counter = attachApiRequestCounter(page);
   });
   test.afterEach(async ({ page: _page }, info) => {
+    await counter.settle();
     const r = counter.report();
     console.log(`[HEL-1631 e2e] ${info.title}: ${counter.describe()}`);
     expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);

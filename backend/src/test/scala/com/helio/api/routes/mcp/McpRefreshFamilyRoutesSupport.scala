@@ -6,6 +6,7 @@ import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.api.ApiRoutes
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{AuthenticatedUser, UserId}
+import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.infrastructure.persistence.auth.{ApiTokenRepository, ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
@@ -130,7 +131,10 @@ trait McpRefreshFamilyRoutesSupport extends HelioRouteTest with BeforeAndAfterAl
 
     await(ctx.withSystemContext(DBIO.seq(
       sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdA::uuid, 'a@helio.test', now())""",
-      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdB::uuid, 'b@helio.test', now())"""
+      sqlu"""INSERT INTO users (id, email, created_at) VALUES ($userIdB::uuid, 'b@helio.test', now())""",
+      // HEL-1716 D6: POST /api/tokens inserts only while the calling session ROW exists.
+      sqlu"""INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at)
+             VALUES (${TokenHashing.sha256Hex(sessionA)}, $userIdA::uuid, now(), now() + interval '1 day')"""
     )))
   }
 

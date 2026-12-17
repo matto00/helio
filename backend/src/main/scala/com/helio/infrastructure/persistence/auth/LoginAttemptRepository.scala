@@ -1,5 +1,6 @@
 package com.helio.infrastructure.persistence.auth
 
+import com.helio.domain.model.UserId
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.services.auth.LoginThrottleConfig
 import slick.jdbc.PostgresProfile.api._
@@ -87,6 +88,15 @@ class LoginAttemptRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
 }
 
 object LoginAttemptRepository {
+  /** HEL-1716 D7: a completed password reset clears the email's count and lock, but only for an account without enabled MFA (with
+   *  MFA the same count bounds guesses of its codes, so a reset must not hand out fresh ones). One statement; composable into the
+   *  reset transaction. */
+  def clearUnlessMfa(emailKey: String, userId: UserId): DBIO[Int] = {
+    val uid = userId.value
+    sqlu"""DELETE FROM login_attempts WHERE email_key = $emailKey
+           AND NOT EXISTS (SELECT 1 FROM user_mfa WHERE user_id = $uid::uuid AND enabled)"""
+  }
+
   sealed trait Admission
   final case class Admitted(count: Int)             extends Admission
   final case class Refused(retryAfterSeconds: Long) extends Admission

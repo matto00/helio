@@ -90,6 +90,12 @@ function VerifyEmailCard({ token }: { token: string }) {
             <Link className="auth-submit auth-link-button" to={signedIn ? "/home" : "/login"}>
               {signedIn ? "Continue to Helio" : "Sign in"}
             </Link>
+            {/* HEL-1716: a signed-out visitor who verified to recover an account can go on to the reset. */}
+            {!signedIn && (
+              <p className="auth-footer">
+                <Link to="/forgot-password">Reset your password</Link>
+              </p>
+            )}
           </>
         ) : phase.kind === "refused" ? (
           <>

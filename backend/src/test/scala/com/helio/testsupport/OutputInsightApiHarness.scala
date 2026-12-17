@@ -5,6 +5,7 @@ import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.insights._
 import com.helio.domain.model.{AuthenticatedUser, UserId}
+import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository, UserSessionRepository}
 import com.helio.infrastructure.persistence.pipelines.OutputInsightRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
@@ -17,7 +18,8 @@ import slick.jdbc.PostgresProfile.api._
 
 import java.time.Instant
 import java.util.UUID
-import scala.concurrent.Future
+import scala.concurrent.duration.DurationInt
+import scala.concurrent.{Await, Future}
 
 /** HEL-1742: the insight read specs build their routes through `ApiRoutes` itself (given only a
  *  `dbContext`, as production wiring derives the rest), never a hand-built `OutputRoutes` /
@@ -60,6 +62,11 @@ trait OutputInsightApiHarness extends OutputHistoryApiHarness {
   protected def signIn(userId: String): String = {
     val t = s"insight-token-$userId"
     tokens = tokens + (t -> userId)
+    // HEL-1716 D6: POST /api/tokens inserts only while the calling session ROW exists, so a stubbed sign-in also gets a real one.
+    Await.result(ctx.withSystemContext(
+      sqlu"""INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at)
+             VALUES (${TokenHashing.sha256Hex(t)}, $userId::uuid, now(), now() + interval '1 day') ON CONFLICT (token_hash) DO NOTHING"""
+    ), 10.seconds)
     t
   }
 

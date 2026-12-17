@@ -373,7 +373,7 @@ The consent page at `/connect/mcp` talks to the separate `helio-mcp` Cloud Run s
 
 `frontend/firebase.json` serves every route with: an enforced `Content-Security-Policy: frame-ancestors 'none'`,
 `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` (`no-referrer` on
-the pages whose URL carries a token: share viewer, connector completion, email verification, OAuth callback; the list is
+the pages whose URL carries a token: share viewer, connector completion, email verification, password reset, OAuth callback; the list is
 `frontend/src/hosting/tokenPages.json`), a `Permissions-Policy` (camera, microphone, geolocation, payment, usb off; clipboard and
 fullscreen untouched) and the full content policy in **`Content-Security-Policy-Report-Only`** (it is NOT enforced: enforcing is
 HEL-2167). Firebase applies every matching block in order and the last value of a key wins, so the global `**` block is first.
@@ -398,7 +398,7 @@ for p in / /home /dashboards/x /privacy /terms /connect/mcp /sw.js; do
 done
 # expect for each: content-security-policy: frame-ancestors 'none'; content-security-policy-report-only: default-src 'self'; ...
 #   x-frame-options: DENY; x-content-type-options: nosniff; referrer-policy: strict-origin-when-cross-origin; permissions-policy: camera=(), ...
-for p in "/dashboards/x/panels?token=t" /verify-email /connectors/complete /auth/callback; do
+for p in "/dashboards/x/panels?token=t" /verify-email /reset-password /connectors/complete /auth/callback; do
   echo "== $p"; curl -s -o /dev/null -D - "$H$p" | grep -i '^referrer-policy'
 done
 # expect exactly: referrer-policy: no-referrer   (once. If it prints strict-origin-when-cross-origin, live hosting resolves
