@@ -6,6 +6,7 @@ import type {
   PatchSetPreviewResponse,
   PatchSetUndoResponse,
 } from "../types/patchSet";
+import { recordOutputSettingsFromOutcomes } from "./recordPatchSetOutputSettings";
 
 /** Compute a patch set's before/after diff + impact hints WITHOUT writing
  *  anything (HEL-408). Mirrors `proposalService.applyDashboardProposal`'s
@@ -24,6 +25,8 @@ export async function previewPatchSet(patchSet: PatchSet): Promise<PatchSetPrevi
 export async function applyPatchSet(patchSet: PatchSet): Promise<PatchSetApplyResponse> {
   const response = await httpClient.post<PatchSetApplyResponse>("/api/patch-sets/apply", patchSet);
   invalidateAll();
+  // HEL-2172 D4.3: recorded here, in the service, so the Undo toast, the thunk and any direct caller all get it.
+  recordOutputSettingsFromOutcomes(response.data.edits, patchSet);
   return response.data;
 }
 
@@ -34,5 +37,8 @@ export async function undoPatchSet(applicationId: string): Promise<PatchSetUndoR
     `/api/patch-sets/${applicationId}/undo`,
   );
   invalidateAll();
+  // The undo request does not carry the original edits, so each restored state names its own Output; an outcome that
+  // restored something without saying what raises the session floor.
+  recordOutputSettingsFromOutcomes(response.data.edits, null);
   return response.data;
 }

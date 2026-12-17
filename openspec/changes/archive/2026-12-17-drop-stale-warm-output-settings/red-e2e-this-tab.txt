@@ -1,0 +1,134 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2172-1797533531494-93792@example.test
+  ✘  1 [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:24:5 › this tab's Output save: the address-bar load and a reload of A show the new note (43.1s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533575162-80935@example.test
+  ✘  2 [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:39:5 › this tab's Output save: opening A from inside the app, after a reload, shows the new note (42.8s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533618484-65315@example.test
+  ✘  3 [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:55:5 › this tab's Output save: opening A from inside the app with no reload in between shows the new note (41.6s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533660554-45602@example.test
+  ✓  4 [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:69:5 › an unchanged dashboard still opens from its stored copy: no panel list and no Output metadata request (17.8s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:24:5 › this tab's Output save: the address-bar load and a reload of A show the new note 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Timeout: 30000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+
+
+       at support/hel2172-output-settings.ts:128
+
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+          |                                  ^
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-this-tab.spec.ts:34:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-918c3-load-of-A-show-the-new-note-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-918c3-load-of-A-show-the-new-note-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-918c3-load-of-A-show-the-new-note-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:39:5 › this tab's Output save: opening A from inside the app, after a reload, shows the new note 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Timeout: 30000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    32 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+
+
+       at support/hel2172-output-settings.ts:128
+
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+          |                                  ^
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-this-tab.spec.ts:52:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-50931-a-reload-shows-the-new-note-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-50931-a-reload-shows-the-new-note-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-50931-a-reload-shows-the-new-note-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:55:5 › this tab's Output save: opening A from inside the app with no reload in between shows the new note 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Timeout: 30000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    34 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+
+
+       at support/hel2172-output-settings.ts:128
+
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+          |                                  ^
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-this-tab.spec.ts:65:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-462f8--between-shows-the-new-note-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-462f8--between-shows-the-new-note-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-this-tab-results/hel2172-warm-output-settin-462f8--between-shows-the-new-note-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:24:5 › this tab's Output save: the address-bar load and a reload of A show the new note 
+    [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:39:5 › this tab's Output save: opening A from inside the app, after a reload, shows the new note 
+    [dev] › e2e/hel2172-warm-output-settings-this-tab.spec.ts:55:5 › this tab's Output save: opening A from inside the app with no reload in between shows the new note 
+  1 passed (2.5m)

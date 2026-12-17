@@ -8,7 +8,9 @@ import { getSessionEpoch } from "../../../shared/session/sessionEpoch";
 import { declareSessionResetCoverage } from "../../../shared/session/sessionReset";
 import { preloadChartPanel } from "../ui/renderers/chartPanelModule";
 import { fetchPublicOutputMeta } from "../../dashboards/services/publicDashboardService";
+import { serverNowMs } from "../../dashboards/tabs/serverClock";
 import { getOutputById } from "../../pipelines/services/outputService";
+import type { DashboardChange } from "../../dashboards/tabs/tabTypes";
 import type { Output, PublicOutputMeta } from "../../pipelines/types/output";
 import {
   currentGeneration,
@@ -18,6 +20,7 @@ import {
   registerOutputPipeline,
   subscribeOutputRefresh,
 } from "./outputFreshness";
+import { setOutputWriteThrough } from "./outputSettingsSaved";
 
 interface Entry {
   promise: Promise<Output>;
@@ -27,6 +30,10 @@ interface Entry {
    *  pipeline). An entry is only ever served, shared or captured for the route it came from: a scope change never lets an
    *  owned dashboard render a stub, nor a shared one render an owner's copy. */
   scoped: boolean;
+  /** HEL-2172 D3: server time (`serverNowMs`) when the read that produced this entry STARTED, never when it finished: a read that
+   *  saw the old row but finished after a save must still compare older than that save. It is the version of a scoped entry,
+   *  which carries no `updatedAt` of its own. */
+  fetchedAt: number;
 }
 
 const cache = new Map<string, Entry>();
@@ -145,6 +152,7 @@ export function fetchOutputMeta(outputId: string): Promise<Output> {
     generation: currentGeneration(outputId),
     promise: undefined as never,
     scoped: scope !== undefined,
+    fetchedAt: serverNowMs(),
   };
   const request =
     scope === undefined
@@ -193,10 +201,64 @@ export function peekOutputMeta(outputId: string): Output | undefined {
 export function seedOutputMeta(outputId: string, meta: Output): void {
   registerOutputPipeline(outputId, meta.pipelineId);
   noteKind(outputId, meta.kind);
+  // HEL-2172 D3b: never overwrite a held owner entry whose own last-saved time is equal or newer: a stored copy (older, or taken
+  // before a save this tab already read) must not put back settings the tab has since replaced.
+  const held = cache.get(outputId);
+  if (held?.value !== undefined && !held.scoped && savedAtMs(held.value) >= savedAtMs(meta)) return;
   cache.set(outputId, {
     promise: Promise.resolve(meta),
     value: meta,
     generation: currentGeneration(outputId),
     scoped: false,
+    fetchedAt: savedAtMs(meta),
   });
 }
+
+/** An owner Output's own last-saved time in ms, or -Infinity when it has none readable (it then never beats another). */
+function savedAtMs(output: Output): number {
+  const at = Date.parse(output.updatedAt);
+  return Number.isFinite(at) ? at : Number.NEGATIVE_INFINITY;
+}
+
+/** HEL-2172 D3a: change signals landed. Every held entry whose Output was saved after the entry's version is evicted: an owner
+ *  entry is compared with its own `updatedAt`, a scoped (per-panel) entry and an in-flight read with the instant the read started.
+ *  Eviction takes effect on the NEXT read: it does not refetch a mounted card (that would turn every 2-minute signal refresh
+ *  into a refetch of every mounted Output), and the active dashboard is live and refreshed by its own paths. */
+export function evictOutputsSettingsNewerThan(outputs: DashboardChange["outputs"]): void {
+  for (const { outputId, settingsUpdatedAt } of outputs) {
+    const entry = cache.get(outputId);
+    const saved = settingsUpdatedAt ? Date.parse(settingsUpdatedAt) : Number.NaN;
+    if (entry === undefined || !Number.isFinite(saved)) continue;
+    const version =
+      entry.value !== undefined && !entry.scoped && Number.isFinite(savedAtMs(entry.value))
+        ? savedAtMs(entry.value)
+        : entry.fetchedAt;
+    if (saved > version) cache.delete(outputId);
+  }
+}
+
+/** HEL-2172 D4.1: an Output a save in this tab returned is the newest word on its settings. Written through at the current
+ *  generation (the save already invalidated the old one), unless the held entry is newer (a response that landed out of order). */
+function writeThroughSavedOutput(output: Output): void {
+  const held = cache.get(output.id);
+  if (held?.value !== undefined && !held.scoped && savedAtMs(held.value) > savedAtMs(output))
+    return;
+  registerOutputPipeline(output.id, output.pipelineId);
+  noteKind(output.id, output.kind);
+  // The two read-only fields a save's response may not carry (the pipeline owner's history availability and the server's limits)
+  // stay what the last read said, so the editor's History toggle does not flip to disabled until the next read.
+  const carried = held?.value !== undefined && !held.scoped ? held.value : undefined;
+  const value: Output = {
+    ...output,
+    historyPayloadsAvailable: output.historyPayloadsAvailable ?? carried?.historyPayloadsAvailable,
+    historyPayloadLimits: output.historyPayloadLimits ?? carried?.historyPayloadLimits,
+  };
+  cache.set(output.id, {
+    promise: Promise.resolve(value),
+    value,
+    generation: currentGeneration(output.id),
+    scoped: false,
+    fetchedAt: savedAtMs(output),
+  });
+}
+setOutputWriteThrough(writeThroughSavedOutput);
