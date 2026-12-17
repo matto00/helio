@@ -61,7 +61,8 @@ a real local server (D7), not assumed; `ConnectException` alone never means "ref
 **D3a. A test deadline under the server request timeout.** `issueTest` races the whole test (connect, headers, the
 2xx size count and the error body prefix) against `ConnectionTestFailure.TestDeadline` = 15 s (named constant, < 20 s request timeout, scheduled
 with `pekko.pattern.after`). On expiry it answers `Left("The server did not respond within 15 seconds.")`; a late
-response that arrives after the deadline has its entity discarded (`discardBytes`). A spec-only constructor parameter
+response that arrives after the deadline has its body stream cancelled (`Sink.cancelled`, cycle 3: a drain would hold
+the connection for an endless body). A spec-only constructor parameter
 may shorten the deadline; a test asserts the production value is below the server `request-timeout` loaded from
 the application config (not a literal 20). The SSRF guard's DNS lookup runs before the deadline starts and is out of
 scope (stated residual).
