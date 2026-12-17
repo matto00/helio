@@ -1,0 +1,128 @@
+import { test, type Page } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import { post, seedSource, seedPipeline } from "./support/resourceFolders";
+
+// HEL-1026 THROWAWAY measurement spec (not committed to the suite; its source is kept in the change's evidence dir).
+// Prints `M|...` lines: main.app-content scrollWidth/clientWidth/scrollLeft with the containment rules present and with
+// them live-removed (`position: static !important`), at 375/390/430 px, both themes, plus the mechanism probe (`P|`).
+test.describe.configure({ mode: "parallel", timeout: 120_000 });
+
+const WIDTHS = [375, 390, 430];
+const THEMES = ["light", "dark"] as const;
+const LONG = (s: string) => `${s} ${"quarterly-revenue-reconciliation-".repeat(3)}end`;
+const UNCONTAIN = `.pipeline-list-table__scroll, .source-list-table__scroll, .connectors-page__scroll { position: static !important; }`;
+
+async function metrics(page: Page) {
+  return page.evaluate(async () => {
+    const main = document.querySelector("main") as HTMLElement;
+    main.scrollLeft = 100000;
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    const doc = document.documentElement;
+    return {
+      mainScrollWidth: main.scrollWidth,
+      mainClientWidth: main.clientWidth,
+      mainScrollLeft: main.scrollLeft,
+      docOverflow: doc.scrollWidth - doc.clientWidth,
+    };
+  });
+}
+
+async function scrollerInfo(page: Page, sel: string) {
+  return page.evaluate((s) => {
+    const el = document.querySelector(s) as HTMLElement | null;
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    return {
+      position: cs.position,
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+      tableWidth: el.querySelector("table")?.getBoundingClientRect().width ?? null,
+    };
+  }, sel);
+}
+
+const SURFACES = [
+  { path: "pipelines", scroller: ".pipeline-list-table__scroll" },
+  { path: "sources", scroller: ".source-list-table__scroll" },
+  { path: "connectors", scroller: ".connectors-page__scroll" },
+] as const;
+
+async function seed(page: Page, request: Parameters<typeof post>[0]) {
+  const ids: string[] = [];
+  for (let i = 0; i < 4; i++) ids.push(await seedSource(request, LONG(`Source ${i}`)));
+  for (let i = 0; i < 4; i++) await seedPipeline(request, LONG(`Pipeline ${i}`), ids[i]);
+  for (let i = 0; i < 4; i++)
+    await post(request, "/api/connectors", {
+      name: LONG(`Connector ${i}`),
+      kind: "rest_api",
+      baseUrl: `https://${"very-long-subdomain-".repeat(6)}${i}.invalid/${"path/".repeat(10)}`,
+      credential: "",
+      config: { authType: "none" },
+    });
+}
+
+for (const theme of THEMES) {
+  for (const width of WIDTHS) {
+    test(`list pages ${width}px ${theme}`, async ({ page, request }) => {
+      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+      await registerAndLogin(page, request, {
+        prefix: "hel1026m",
+        displayName: "HEL-1026 measure",
+        label: `${theme}${width}`,
+      });
+      await seed(page, request);
+      await page.setViewportSize({ width, height: 844 });
+      for (const { path, scroller } of SURFACES) {
+        for (const mode of ["rule-present", "rule-removed"] as const) {
+          await page.goto(`/${path}`);
+          await page.locator(scroller).first().waitFor({ timeout: 20_000 });
+          if (mode === "rule-removed") await page.addStyleTag({ content: UNCONTAIN });
+          const m = await metrics(page);
+          const s = await scrollerInfo(page, scroller);
+          console.log(`M|${theme}|${width}|${path}|${mode}|${JSON.stringify({ ...m, scroller: s })}`);
+        }
+      }
+    });
+  }
+}
+
+// Mechanism probe on the pipelines list, rule removed: which descendants stick out of the scroller, and which one
+// removes the page leak when hidden.
+test("probe: pipelines list mechanism at 390px", async ({ page, request }) => {
+  await registerAndLogin(page, request, { prefix: "hel1026p", displayName: "HEL-1026 probe" });
+  await seed(page, request);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/pipelines");
+  await page.locator(".pipeline-list-table__scroll").first().waitFor({ timeout: 20_000 });
+  await page.addStyleTag({ content: UNCONTAIN });
+  const base = await metrics(page);
+  console.log(`P|baseline rule-removed|${JSON.stringify(base)}`);
+  const out = await page.evaluate(() => {
+    const sc = document.querySelector(".pipeline-list-table__scroll") as HTMLElement;
+    const r = sc.getBoundingClientRect();
+    const rows: string[] = [];
+    for (const el of sc.querySelectorAll<HTMLElement>("*")) {
+      const cs = getComputedStyle(el);
+      if (cs.position !== "absolute" && cs.position !== "fixed") continue;
+      const b = el.getBoundingClientRect();
+      rows.push(
+        `${el.tagName.toLowerCase()}.${el.className} pos=${cs.position} offsetParentIsInsideScroller=${sc.contains(el.offsetParent)} left=${Math.round(b.left)} right=${Math.round(b.right)} scrollerRight=${Math.round(r.right)}`,
+      );
+    }
+    return rows;
+  });
+  console.log(`P|absolutely positioned descendants of the scroller (${out.length})`);
+  for (const row of out.slice(0, 60)) console.log(`P|  ${row}`);
+  const hide = async (label: string, css: string) => {
+    const handle = await page.addStyleTag({ content: css });
+    console.log(`P|${label}|${JSON.stringify(await metrics(page))}`);
+    await handle.evaluate((n) => n.remove());
+  };
+  await hide("hide absolutely positioned descendants only", `.pipeline-list-table__scroll [class*="sr-only"], .pipeline-list-table__scroll .sr-only { display: none !important; }`);
+  await hide("hide every <th> .sr-only/visually-hidden header text", `.pipeline-list-table__scroll th .sr-only, .pipeline-list-table__scroll th [class*="visually"] { display: none !important; }`);
+  await hide("table-layout: fixed on the table", `.pipeline-list-table__scroll table { table-layout: fixed !important; }`);
+  await hide("scroller overflow-x: hidden", `.pipeline-list-table__scroll { overflow-x: hidden !important; }`);
+  await hide("scroller contain: paint (no position)", `.pipeline-list-table__scroll { contain: paint !important; }`);
+  await hide("scroller position: relative", `.pipeline-list-table__scroll { position: relative !important; }`);
+});
