@@ -45,6 +45,7 @@ test.describe("HEL-1791 compact counter height in the panel stack", () => {
 
   test.afterAll(async () => {
     // HEL-1830: the board owner's count (seeding, run wait, the editor grants), logged after its last grant.
+    await boardOwner.counted.settle();
     console.log(`REQUEST-COUNT afterAll principal=board-owner ${boardOwner.counted.line()}`);
     await deleteBoard(boardOwner.context.request, board);
     await Promise.all([boardOwner, measurer].map((a) => a.context.close()));
@@ -76,7 +77,7 @@ test.describe("HEL-1791 compact counter height in the panel stack", () => {
           await page.close();
         }
       } finally {
-        logRequestCount(title, `editor-${theme}`, own);
+        await logRequestCount(title, `editor-${theme}`, own);
         await own.context.close();
       }
     });
@@ -107,7 +108,7 @@ test.describe("HEL-1791 compact counter height in the panel stack", () => {
       }
     } finally {
       await page.close();
-      logRequestCount(test.info().title, "measurer", measurer);
+      await logRequestCount(test.info().title, "measurer", measurer);
     }
     writeFileSync(
       evidencePath("HEL-1791", `heights-${LABEL}.json`),

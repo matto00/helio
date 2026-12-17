@@ -79,7 +79,7 @@ export function registerModalScrollSuite(group: string, ids: string[], withPopov
               }
             });
           }
-          expectUnderRateLimit(counter, `${group} ${vp.width} ${theme}`);
+          await expectUnderRateLimit(counter, `${group} ${vp.width} ${theme}`);
           expect(failures, failures.join("\n")).toEqual([]);
         });
       });
@@ -113,7 +113,7 @@ export function registerModalScrollSuite(group: string, ids: string[], withPopov
         console.log(`[HEL-1774 popover] ${vp.width} ${JSON.stringify({ trigger: t, listbox: l })}`);
         const gap = Math.min(Math.abs(l.y - (t.y + t.height)), Math.abs(l.y + l.height - t.y));
         expect(gap, "listbox is adjacent to its trigger").toBeLessThanOrEqual(12);
-        expectUnderRateLimit(counter, `popover ${vp.width}`);
+        await expectUnderRateLimit(counter, `popover ${vp.width}`);
       });
     });
   }

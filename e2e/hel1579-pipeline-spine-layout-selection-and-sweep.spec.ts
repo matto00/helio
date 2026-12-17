@@ -29,6 +29,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
   // Playwright requires a destructured first argument (a bare `_` is rejected) and ESLint rejects `{}`, so a
   // fixture is named here only to satisfy both; it is unused.
   test.afterEach(async ({ page: _page }, info) => {
+    await counter.settle();
     const r = counter.report();
     console.log(`[HEL-1620 e2e] ${info.title}: ${counter.describe()}`);
     const out = process.env.HEL1620_OUT;
@@ -39,6 +40,7 @@ test.describe("HEL-1579 pipeline detail step spine (live)", () => {
         JSON.stringify({ title: info.title, status: info.status, ...r }) + "\n",
       );
     }
+    await counter.settle();
     expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);
     expect(
       r.maxWindow,

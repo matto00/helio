@@ -184,6 +184,7 @@ export class FormStack {
       await cleanupStack(this.owner.context.request, this.seeded);
     } finally {
       for (const actor of this.actors()) {
+        await actor.counted.counter.settle();
         console.log(`[HEL-2109 guard] ${actor.label}: ${actor.counted.counter.describe()}`);
       }
       await Promise.all(this.actors().map((a) => a.context.close()));

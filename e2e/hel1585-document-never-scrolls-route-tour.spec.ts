@@ -189,6 +189,7 @@ async function runTour(
     });
   }
 
+  await counter.settle();
   const report = counter.report();
   writeFileSync(
     evidencePath("HEL-1585", `measurements-${width}x${height}.json`),
@@ -273,6 +274,7 @@ for (const [width, height] of [
       counter = attachApiRequestCounter(page);
     });
     test.afterEach(async ({ page: _page }, info) => {
+      await counter.settle();
       const r = counter.report();
       console.log(`[HEL-1585 e2e] ${info.title}: ${counter.describe()}`);
       expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);

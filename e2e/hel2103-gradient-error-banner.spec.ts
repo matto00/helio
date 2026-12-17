@@ -122,6 +122,7 @@ for (const group of GROUPS) {
             expect.soft(stats.spread, `${cell.name}: uniform plate`).toBeLessThanOrEqual(3);
           }
         }
+        await counter.settle();
         console.log(`HEL2103 requests ${theme} ${width}px ${group.name}: ${counter.describe()}`);
       });
     }

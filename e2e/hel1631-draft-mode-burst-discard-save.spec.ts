@@ -39,6 +39,7 @@ test.describe("HEL-1631 draft mode (live)", () => {
     counter = attachApiRequestCounter(page);
   });
   test.afterEach(async ({ page: _page }, info) => {
+    await counter.settle();
     const r = counter.report();
     console.log(`[HEL-1631 e2e] ${info.title}: ${counter.describe()}`);
     expect(r.count429, `rate-limited (429) responses: ${counter.describe()}`).toBe(0);
@@ -249,6 +250,7 @@ test.describe("HEL-1631 draft mode on a phone (live)", () => {
     const lastRow = (await page.locator(".spine-row").last().boundingBox())!;
     expect(lastRow.y + lastRow.height).toBeLessThanOrEqual(bar.y + 1);
     await page.screenshot({ path: evidencePath("HEL-1631", "phone-375-draft-dark.png") });
+    await counter.settle();
     expect(counter.report().count429).toBe(0);
   });
 });

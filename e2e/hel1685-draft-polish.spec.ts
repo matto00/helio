@@ -143,6 +143,7 @@ test.describe("HEL-1685 draft polish (live)", () => {
       await page.screenshot({ path: evidencePath("HEL-1685", `notice-1280-${theme}.png`) });
       await page.unroute(/\/draft\/save$/);
     }
+    await counter.settle();
     expect(counter.report().count429).toBe(0);
   });
 

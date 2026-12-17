@@ -71,6 +71,7 @@ for (const theme of THEMES) {
         if (isDefault(cell)) await expectNoPlate(empty, "empty state default");
         await shot(page, `empty-${cell.name}-${theme}`);
       }
+      await counter.settle();
       console.log(`HEL2120 requests empty ${theme} g${index}: ${counter.describe()}`);
       expect(counter.report().count429, "no 429").toBe(0);
     });
@@ -130,6 +131,7 @@ for (const theme of THEMES) {
         .soft(stats.spread, `${cell.name}: ${isDefault(cell) ? "ink-free" : "uniform plate"}`)
         .toBeLessThanOrEqual(3);
     }
+    await counter.settle();
     console.log(`HEL2120 requests banner ${theme}: ${counter.describe()}`);
     expect(counter.report().count429, "no 429").toBe(0);
   });

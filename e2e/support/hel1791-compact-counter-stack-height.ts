@@ -49,7 +49,8 @@ export async function postJson<T>(
 /** HEL-1830: the request-count log line (the AC's "each owner test's request count is logged") and its annotation.
  *  `max-60s` is the largest number of charged requests in any sliding 60 s span: an upper bound on any fixed-window
  *  count, to be read against the limiter's 120. Logged, never asserted: a geometry test must not fail on app polling. */
-export function logRequestCount(title: string, label: string, actor: Actor): void {
+export async function logRequestCount(title: string, label: string, actor: Actor): Promise<void> {
+  await actor.counted.settle();
   const line = `${title} principal=${label} ${actor.counted.line()}`;
   console.log(`REQUEST-COUNT ${line}`);
   test.info().annotations.push({ type: "request-count", description: line });

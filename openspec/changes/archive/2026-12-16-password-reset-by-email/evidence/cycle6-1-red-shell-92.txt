@@ -1,0 +1,10 @@
+[HEL-1774 api] shell 1280 light 92 /api requests, max 60s window 92 (limit 120, target <= 90), 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET
+  ✘  1 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 1280x800, light › every modal in the group ends at its content, natural and with an injected hidden 
+[HEL-1774 api] shell 1280 dark 92 /api requests, max 60s window 92 (limit 120, target <= 90), 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET 
+  ✘  2 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden e
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+    Expected: <= [32m90[39m
+    Received:    [31m92[39m
+    Expected: <= [32m90[39m
+    Received:    [31m92[39m
+  2 failed
