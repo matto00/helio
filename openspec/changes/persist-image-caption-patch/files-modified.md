@@ -1,5 +1,0 @@
-- `backend/src/main/scala/com/helio/infrastructure/persistence/panels/PanelRepository.scala` — add `image_caption` to configColumnsOf/configColumnValuesOf; fix stale doc comment
-- `backend/src/test/scala/com/helio/api/routes/panels/ImagePanelCaptionPatchSpec.scala` — route-level PATCH and updateBatch caption set/leave/null/blank, read back by fresh GET and export
-- `backend/src/test/scala/com/helio/infrastructure/persistence/panels/TypedConfigColumnsGuardSpec.scala` — structural guard: every panels column is in the tuple or the non-config allow-list
-- `.claude/skills/helio-api-contract/SKILL.md` — PATCH entry now documents config partial merge and caption
-- `openspec/changes/persist-image-caption-patch/` — tasks, red-run.txt, green-run.txt, ac3-sweep.md, files-modified.md
