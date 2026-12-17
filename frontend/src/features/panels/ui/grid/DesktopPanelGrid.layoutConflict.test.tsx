@@ -10,7 +10,7 @@ import {
   updatePanelGroup as updatePanelGroupRequest,
 } from "../../services/panelService";
 import { flushLayoutNow } from "../../state/layoutFlushRegistry";
-import { deletePanel } from "../../state/panelThunks";
+import { deletePanel, fetchPanels } from "../../state/panelThunks";
 import { updatePanelGroup } from "../../state/panelGroupThunks";
 import {
   fetchDashboards as fetchDashboardsRequest,
@@ -287,7 +287,8 @@ describe("DesktopPanelGrid — layout save 409 (HEL-1457)", () => {
     it("deletePanel of a group rejects without deleting it", async () => {
       const { drag, gate, dashboard, store } = await pendingAfterRebase();
       act(() => {
-        store.dispatch({ type: "panels/fetchPanels/fulfilled", payload: [panel, groupPanel] });
+        // The reducer reads `meta.arg` (HEL-2171), so the action is built by the creator, not by hand.
+        store.dispatch(fetchPanels.fulfilled([panel, groupPanel], "r1", "d1"));
       });
       const done = store.dispatch(
         deletePanel({ panelId: "group-1", dashboardId: "d1" }) as never,

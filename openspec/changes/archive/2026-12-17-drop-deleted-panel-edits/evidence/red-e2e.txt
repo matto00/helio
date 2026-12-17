@@ -1,0 +1,42 @@
+$ DEV_PORT=7603 BACKEND_PORT=10510 DATABASE_URL=<lane DB helio_hel2171> npx playwright test e2e/hel2171-deleted-panel-edits.spec.ts --workers=1
+(raw runner stdout, real app on the lane dev server, base 2a037e2bb plus the new spec only; exit code 1; ANSI colour codes dropped)
+This is also the premise reproduction (task 1.1): rename A and B, delete A, Save now -> the batch carried both ids and the server answered 404.
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2171-1797504314935-34682@example.test
+  x  1 [dev] > e2e/hel2171-deleted-panel-edits.spec.ts:18:5 > deleting an edited panel lets the other edited panel save (7.6s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] > e2e/hel2171-deleted-panel-edits.spec.ts:18:5 > deleting an edited panel lets the other edited panel save
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 2
+
+    Array [
+      Object {
+        "ids": Array [
+          Any<String>,
+    +     "391738bb-6955-4c7a-ab3a-b82f13f7523f",
+        ],
+    -   "status": 200,
+    +   "status": 404,
+      },
+    ]
+
+      71 |   await expect.poll(() => batches.length, { timeout: 15_000 }).toBeGreaterThan(0);
+      72 |
+    > 73 |   expect(batches).toEqual([{ ids: [expect.any(String)], status: 200 }]);
+         |                   ^
+      74 |   expect(listUrls.length).toBeGreaterThan(0);
+      75 |   for (const url of listUrls) expect(new URL(url).searchParams.get("limit")).toBe("200");
+      76 |
+
+        at e2e/hel2171-deleted-panel-edits.spec.ts:73:19
+
+  1 failed
+    [dev] > e2e/hel2171-deleted-panel-edits.spec.ts:18:5 > deleting an edited panel lets the other edited panel save

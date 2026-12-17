@@ -1,0 +1,65 @@
+HEL-2171 mutation runs. Each fix line was reverted (or weakened) one at a time, the three new jest files were run in full
+(panelsSlice.deletedPanelEdits, panelService.fetchPanels.limit, PanelGrid.deletedPanelEdits; 17 tests), and the line restored.
+Output below is the failing-test list and the summary line of each run (the run was filtered to the failing titles and totals).
+
+M1  remove `delete state.pendingPanelUpdates[action.payload]` from deletePanel.fulfilled (panelsLifecycleCases.ts)
+      FAIL  D1: the panel's own delete > drops the deleted panel's staged edit and keeps every other one
+      FAIL  a staged edit of a deleted panel > D1: deleting A through its own action leaves a batch that carries only B
+      Tests: 2 failed, 15 passed, 17 total
+
+M2  remove the dropPendingForVanishedPanels(...) call from fetchPanels.fulfilled
+      FAIL  D2 > drops the staged edit of a panel the read no longer returns, keeps the rest
+      FAIL  D2 > never drops an edit staged on a panel the loaded list did not contain
+      Tests: 2 failed, 15 passed, 17 total
+
+M3  isCompletePanelList always true (`panels.length < PANEL_LIST_LIMIT + 1000`)
+      FAIL  D2 > drops nothing on a read of exactly the page limit (it may be a partial list)
+      FAIL  D3: an incomplete (full page) recovery read drops nothing
+      Tests: 2 failed, 15 passed, 17 total
+
+M4  the 404 recovery computes the vanished ids but never dispatches dropPendingPanelUpdates
+      FAIL  D3: a 404 reads the sent dashboard's list once, drops the vanished id and the next save sends the rest
+      FAIL  D3: staged edits of another dashboard are never dropped by the recovery
+      FAIL  D3: a staged edit of an id that was not in the loaded items is kept
+      Tests: 3 failed, 14 passed, 17 total
+      (the first attempt at this mutation was a TypeScript error, "Test suite failed to run"; it was redone as a runtime no-op)
+
+M5  the send-time snapshot keeps every pending id (`filter((id) => loadedIds.has(id) || true)`)
+      FAIL  D3: staged edits of another dashboard are never dropped by the recovery
+      FAIL  D3: a staged edit of an id that was not in the loaded items is kept
+      Tests: 2 failed, 15 passed, 17 total
+
+M6  drop the `result.meta.httpStatus !== 404` test (recover after any failed batch)
+      FAIL  D3: a non-404 failure makes no recovery read and drops nothing
+      Tests: 1 failed, 16 passed, 17 total
+
+M7  remove the `state.items[0]?.dashboardId !== dashboardId` test from dropPendingForVanishedPanels
+      FAIL  D2 > drops nothing when the loaded items belong to another dashboard
+      Tests: 1 failed, 16 passed, 17 total
+
+M8  fetchPanels sends no `limit` param
+      FAIL  fetchPanels > pins the page limit to 200 and still returns the items
+      Tests: 1 failed, 16 passed, 17 total
+
+M9  (cycle 2) remove the dropPendingForVanishedPanels(...) call again, against the AC2 test that dispatches the REAL applyPatchSet
+    thunk (frontend/src/features/patchSets/state/patchSetsSlice.deletedPanelEdits.test.ts; review-page path: mark stale, then the list read)
+      FAIL  applyPatchSet that deletes a panel with a staged edit > drops that panel's staged edit and keeps the other panel's
+            (pendingPanelUpdates still held "A", "B" instead of ["B"])
+      Tests: 1 failed, 1 total; restored, 1 passed
+
+Not mutated, by design: the failed-delete test ("keeps the staged edit when the delete fails") passes on base and stays a
+guard (a delete that rejects never reaches deletePanel.fulfilled); the D2 "never drops an edit staged on a panel the loaded
+list did not contain" test is red on base and green after (M2 shows it goes red without the prune call), while "drops nothing
+on a warm restore" and "nothing vanished keeps all" pass on base too and are guards, not proofs.
+
+Panel-list e2e stubs (the six sites named by skeptic-design-3, verified, not assumed). With the app now sending `?limit=200`,
+"**/api/dashboards/*/panels" no longer matches (measured). Old matchers restored over the new code, real app on port 7603:
+      e2e/hel1633-panel-grid-ready.spec.ts:64      FAIL: the app never requested GET .../panels (waitForRequest regex was anchored with $)
+      e2e/hel2083-image-tinted-rows.spec.ts:141    FAIL: `.panel-list > .status-message--error` never appeared (the 500 stub no longer fired)
+      e2e/hel2103-gradient-error-banner.spec.ts:37 FAIL: same, the 500 stub no longer fired
+      e2e/hel2120-text-contrast-desktop.spec.ts:84 FAIL: same, the 500 stub no longer fired
+      e2e/hel1724-panel-stack-ready.spec.ts:43     PASSED WITH THE STUB UNHOOKED (delay-only stub, the silent one). A `held` counter and
+                                                   `expect(held).toBeGreaterThan(0)` were added; with the old matcher it fails
+                                                   ("the panel-list request was held by the route", received 0); with the new one it passes.
+      (hel1633:91 is the waitForRequest regex of the same spec; hel2083:148, hel2103:47 and hel2120:88 are the three 500 stubs.)
+With the updated matchers all six pass (hel1724, hel1633, and one case each of hel2083, hel2103, hel2120, ran with the stubs firing).

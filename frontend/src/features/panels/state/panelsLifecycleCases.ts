@@ -22,6 +22,7 @@ import {
   updatePanelTextContent,
   updatePanelTitle,
 } from "./panelThunks";
+import { dropPendingForVanishedPanels } from "./panelsPendingPrune";
 import { replacePanelFromServer, withPendingOverlay, type PanelsState } from "./panelsSliceState";
 
 /** The `extraReducers` cases for the panel list, per-panel updates and dashboard duplicate/import (the first
@@ -59,6 +60,7 @@ export function addPanelLifecycleCases(builder: ActionReducerMapBuilder<PanelsSt
       state.crossFilter = null;
     })
     .addCase(fetchPanels.fulfilled, (state, action) => {
+      dropPendingForVanishedPanels(state, action.meta.arg, action.payload);
       // A staged title/appearance is still queued for the next flush: show it on the fresh list too (HEL-2043).
       state.items = action.payload.map((panel) =>
         withPendingOverlay(panel, state.pendingPanelUpdates[panel.id]),
@@ -87,6 +89,9 @@ export function addPanelLifecycleCases(builder: ActionReducerMapBuilder<PanelsSt
       // HEL-572 design.md D1 — a deleted panel's selection (if any) must
       // not linger as an orphaned entry.
       delete state.interactionState[action.payload];
+      // HEL-2171 D1 -- its staged edit goes too (a failed delete never reaches here, so that edit stays): the server answers
+      // 404 for a whole batch that names a deleted panel.
+      delete state.pendingPanelUpdates[action.payload];
       // HEL-588 design.md D2 (design-gate round 1, CR3) — a cross-filter
       // ORIGINATED by the deleted panel must not survive it (spec.md
       // "deleting the originating panel clears the cross-filter"); a

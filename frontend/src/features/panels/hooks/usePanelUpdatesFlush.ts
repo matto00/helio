@@ -27,12 +27,8 @@
 
 import { useCallback, useEffect, useImperativeHandle, useRef, type Ref } from "react";
 
-import {
-  buildBatchRequest,
-  clearSentPendingPanelUpdates,
-  resetPanelSaveState,
-  updatePanelsBatch,
-} from "../state/panelsSlice";
+import { flushPanelBatch } from "../state/panelBatchFlush";
+import { resetPanelSaveState } from "../state/panelsSlice";
 import { setLayoutFlush, type LayoutFlushResult } from "../state/layoutFlushRegistry";
 import { useSaveState } from "../../../context/SaveStateContext";
 import type { PanelUpdateFields } from "../types/panel";
@@ -91,16 +87,10 @@ export function usePanelUpdatesFlush({
   const flushPanelUpdates = useCallback(() => {
     const pending = pendingPanelUpdatesRef.current;
     if (Object.keys(pending).length === 0) return;
-    void dispatch(updatePanelsBatch(buildBatchRequest(pending)))
-      .unwrap()
-      .then(() => {
-        // HEL-1575 4.5(5): clear only what was sent, so an edit staged during the round trip survives.
-        dispatch(clearSentPendingPanelUpdates(pending));
-      })
-      .catch(() => {
-        // Network or server error — retain pending updates; next interval tick retries
-      });
-  }, [dispatch]);
+    // HEL-1575 4.5(5): a success clears only what was sent. A network or server error keeps every edit and the next tick
+    // retries; a 404 (another client deleted a panel) drops just the vanished ids first (HEL-2171, `flushPanelBatch`).
+    void dispatch(flushPanelBatch(dashboardId, pending));
+  }, [dispatch, dashboardId]);
 
   /** Flush pending panel updates and, when the desktop grid is mounted, any
    *  pending layout change (via the registered slot). */

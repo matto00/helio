@@ -55,7 +55,10 @@ test("waitForPanelStack returns only once the real phone stack is up and the ske
     document.addEventListener("DOMContentLoaded", () => document.head.appendChild(style));
   }, FADE_MS);
   // Keep the skeleton on screen: hold the panels response back.
-  await page.route("**/api/dashboards/*/panels", async (route) => {
+  // HEL-2171: the app's panel-list read carries `?limit=200`, so the matcher accepts a query string.
+  let held = 0;
+  await page.route(/\/api\/dashboards\/[^/]+\/panels(\?.*)?$/, async (route) => {
+    held += 1;
     await new Promise((resolve) => setTimeout(resolve, PANELS_DELAY_MS));
     await route.continue();
   });
@@ -88,6 +91,9 @@ test("waitForPanelStack returns only once the real phone stack is up and the ske
       await expect(panelsSkeleton).toHaveCSS("transition-duration", "3s");
     })(),
   ]);
+
+  // HEL-2171: the hold above only means something while the matcher still catches the panel-list read.
+  expect(held, "the panel-list request was held by the route").toBeGreaterThan(0);
 
   // One-shot reads only: no retry may paper over a helper that returned too early.
   const items = await page.locator(".mobile-panel-stack__item").count();

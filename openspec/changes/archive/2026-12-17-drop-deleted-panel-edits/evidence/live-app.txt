@@ -1,0 +1,19 @@
+HEL-2171 proof in the running app (dev server on the lane port 7603, backend 10510, lane DB helio_hel2171; the dev app mounts
+under React StrictMode). The Playwright MCP browser tools were not available to this executor, so the proof is the real-app
+Playwright spec e2e/hel2171-deleted-panel-edits.spec.ts, run with --workers=2:
+
+$ DEV_PORT=7603 BACKEND_PORT=10510 DATABASE_URL=<lane DB> npx playwright test e2e/hel2171-deleted-panel-edits.spec.ts --workers=2 --reporter=line
+  [1/2] deleting an edited panel lets the other edited panel save
+  [2/2] a panel deleted elsewhere: one recovery read, then the next save succeeds
+  2 passed (18.6s)
+
+Test 1 (own delete): rename A and B, delete A through its Delete action, Save now. On base (red-e2e.txt) the batch carried both
+ids and answered 404; with the change it carries one id, answers 200, every panel-list read carries limit=200, and B's new title
+survives a reload.
+
+Test 2 (another client deleted A): rename A and B, delete A through the API (the page does not know), Save now. The recorded event
+sequence between the failed save and the next one is exactly ["batch:404", "list", "batch:200"]: one recovery read under
+StrictMode, no loop, and the second Save now sends only B and answers 200. The "Failed to save panel changes." toast shows once
+for the 404 save, by design (the payload text is unchanged; only meta carries the status).
+
+Premise (task 1.1): reproduced in the same app on base 2a037e2bb, see red-e2e.txt (404 with both ids after delete-then-save).

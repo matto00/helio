@@ -85,7 +85,8 @@ for (const theme of THEMES) {
     const counter = attachApiRequestCounter(page);
     await loginFor(page, request, `banner-${theme}`);
     const board = await seedBoard(page.request, NONE, "banner");
-    await page.route(`**/api/dashboards/${board.dashboardId}/panels`, (route) =>
+    // HEL-2171: the app's panel-list read carries `?limit=200`, so the matcher accepts a query string.
+    await page.route(new RegExp(`/api/dashboards/${board.dashboardId}/panels(\\?.*)?$`), (route) =>
       route.request().method() === "GET"
         ? route.fulfill({
             status: 500,

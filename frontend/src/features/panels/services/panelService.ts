@@ -26,6 +26,7 @@ import {
 } from "../state/panelPayloads";
 import { httpClient } from "../../../services/httpClient";
 import { dashboardApiPath } from "../../dashboards/services/dashboardApiPath";
+import { PANEL_LIST_LIMIT } from "./panelListLimit";
 
 interface UpdatePanelAppearanceRequest {
   appearance: PanelAppearance;
@@ -34,6 +35,7 @@ interface UpdatePanelAppearanceRequest {
 export async function fetchPanels(dashboardId: string): Promise<Panel[]> {
   const response = await httpClient.get<PagedResult<Panel>>(
     dashboardApiPath(dashboardId, "panels"),
+    { params: { limit: PANEL_LIST_LIMIT } },
   );
   return response.data.items;
 }
