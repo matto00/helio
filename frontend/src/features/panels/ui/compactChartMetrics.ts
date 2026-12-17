@@ -25,6 +25,9 @@ export const CHART_LEGEND_CLEARANCE_PX = 28;
 /** Normal-mode `grid.outerBounds` margin (px): how far inside the canvas edge ECharts keeps axis labels and names. */
 export const CHART_OUTER_BOUNDS_MARGIN_PX = 4;
 
+/** Room above the plot for a reference line's label (12px font box, 5px distance, halo) when no legend gives more. */
+export const REFERENCE_LABEL_CLEARANCE_PX = 20;
+
 /** The band the compact x-axis labels take under the plot: label line box plus the gap to the axis
  *  (measured at 17px with the 10px font; `containLabel` reserves it inside the canvas). */
 export const COMPACT_X_LABEL_BAND_PX = 17;

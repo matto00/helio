@@ -355,7 +355,7 @@ class ApiRoutesImportRoundTripSpec
         val chart = response.appearance.chart.get
         chart.chartType shouldBe Some("bar")
         chart.seriesColors shouldBe Vector("#123123", "#456456")
-        chart.legend shouldBe ChartLegend(show = false, position = "left")
+        chart.legend shouldBe Some(ChartLegend(show = false, position = "left"))
         chart.tooltip shouldBe ChartTooltip(enabled = false)
         chart.axisLabels shouldBe ChartAxisLabels(
           x = ChartAxisLabel(show = false, label = Some("Custom X")),

@@ -9,7 +9,8 @@
 
 /** The backend's `ChartAppearance.Default.copy(chartType = None)`
  *  (`ChartAppearance.scala`), so a create-time chart equals what place-then-
- *  `update_panel_appearance` stores (the PATCH merge never invents `chartType`). */
+ *  `update_panel_appearance` stores (the PATCH merge never invents `chartType`, nor a `legend`:
+ *  HEL-1566 D8, an absent legend is the automatic legend, so none is sent unless the caller gave one). */
 const PLACEMENT_CHART_BASE: Record<string, unknown> = {
   seriesColors: [
     "#5470c6",
@@ -21,7 +22,6 @@ const PLACEMENT_CHART_BASE: Record<string, unknown> = {
     "#fc8452",
     "#9a60b4",
   ],
-  legend: { show: true, position: "top" },
   tooltip: { enabled: true },
   axisLabels: { x: { show: true, label: "" }, y: { show: true, label: "" } },
 };

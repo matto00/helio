@@ -1,6 +1,6 @@
 import { defaultChartAppearance } from "../../../theme/appearance";
 import type { ChartThemeTokens } from "../../../utils/chartAppearance";
-import type { ChartTypeOptionsMap, PanelAppearance } from "../types/panel";
+import type { ChartLegend, ChartTypeOptionsMap, PanelAppearance } from "../types/panel";
 import type { ChartOverlay } from "../history/chartOverlay";
 import {
   buildChartOption,
@@ -34,7 +34,7 @@ const rows = [
 
 function appearanceFor(
   chartType: "line" | "bar" | "pie" | "scatter",
-  legend: Partial<typeof defaultChartAppearance.legend> = {},
+  legend: Partial<ChartLegend> = {},
 ): PanelAppearance {
   return {
     background: "transparent",
@@ -43,7 +43,8 @@ function appearanceFor(
     chart: {
       ...defaultChartAppearance,
       chartType,
-      legend: { ...defaultChartAppearance.legend, ...legend },
+      // A stored legend (equal to the old default): explicit settings render exactly as before HEL-1566.
+      legend: { show: true, position: "top", ...legend },
     },
   };
 }

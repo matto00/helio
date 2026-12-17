@@ -20,7 +20,7 @@
     },
     "chart": {
       "type": "object",
-      "required": ["seriesColors", "legend", "tooltip", "axisLabels"],
+      "required": ["seriesColors", "tooltip", "axisLabels"],
       "properties": {
         "seriesColors": {
           "type": "array",

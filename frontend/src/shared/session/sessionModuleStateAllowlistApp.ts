@@ -131,6 +131,11 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
       "Shared empty-array constant for referential stability; never mutated and holds no data.",
   },
   {
+    id: "features/panels/ui/barCategoryLabels.ts#formatters",
+    reason:
+      "Cache of pure label-wrapping functions keyed by (characters per line, lines); holds no user data.",
+  },
+  {
     id: "features/panels/ui/detailModal/usePanelDetailData.ts#EMPTY_CONTROLS",
     reason:
       "Shared empty-array constant for referential stability; never mutated and holds no data.",

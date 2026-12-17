@@ -176,7 +176,8 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
         "`null` explicitly (e.g. {background: null}); {chart: null} clears the whole chart " +
         "sub-object. The one exception: {chart: {chartType: null}} clears just chartType (the panel " +
         "then renders its Output's config.chartType, else line) rather than resetting the rest " +
-        "of chart. A panel's chartType, when set, overrides the Output's config.chartType.",
+        "of chart. {chart: {legend: null}} returns the panel to the automatic legend (no legend " +
+        "on a single series). A panel's chartType, when set, overrides the Output's config.chartType.",
       inputSchema: {
         panelId: z.string().min(1),
         appearance: z.record(z.string(), z.unknown()),

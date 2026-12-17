@@ -4,6 +4,7 @@ import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.panels.{CreatePanelRequest, PanelAppearancePayload, PanelAppearanceResponse, PanelResponse, UpdatePanelRequest}
 import com.helio.api.protocols.pipelines.{CreatePipelineStepRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutItemResponse, DashboardLayoutPatchPayload, DashboardResponse, UpdateDashboardRequest}
+import com.helio.domain.model.ChartAppearance
 import com.helio.domain.panels._
 import PatchSetApplyServiceJson._
 import spray.json.{JsNull, JsNumber, JsObject, JsString, JsValue}
@@ -31,8 +32,16 @@ private[services] object PatchSetUndoInverse {
       "transparency" -> JsNumber(appearance.transparency),
       // Explicit `chart: null` (not an omitted key) when the captured panel had no chart
       // appearance -- mirrors `PatchSetApplyRollback.fullPanelAppearancePatch`'s identical guard.
-      "chart" -> appearance.chart.map(chartAppearanceFormat.write).getOrElse(JsNull)
+      "chart" -> appearance.chart.map(fullChartPatch).getOrElse(JsNull)
     )
+
+  /** The captured chart as a chart patch: an absent `legend`/`chartType` (omitted by the format; an omitted key in a patch
+   *  means "keep") is written as an explicit `null` so undo removes one the forward edit added (HEL-1566 D8). Mirrors
+   *  `PatchSetApplyRollback.fullChartPatch`, deliberately independent like the rest of this object. */
+  private def fullChartPatch(chart: ChartAppearance): JsValue = {
+    val written = chartAppearanceFormat.write(chart).asJsObject
+    JsObject(written.fields ++ Seq("legend", "chartType").filterNot(written.fields.contains).map(_ -> JsNull))
+  }
 
   /** Per-kind set of Option-typed config field names each kind's own `*Config.Patch.decode`/
    *  `applyPatch` actually reads — an INDEPENDENT reimplementation of

@@ -72,7 +72,7 @@ class ApiRoutesAppearancePatchSpec
         val chart = responseAs[PanelResponse].appearance.chart.get
         chart.chartType shouldBe Some("bar")
         chart.seriesColors shouldBe Vector("#654321")
-        chart.legend shouldBe ChartLegend(show = true, position = "right")
+        chart.legend shouldBe Some(ChartLegend(show = true, position = "right"))
         chart.tooltip shouldBe ChartTooltip(enabled = true)
       }
     }
@@ -260,7 +260,7 @@ class ApiRoutesAppearancePatchSpec
         status shouldBe StatusCodes.OK
         val chart = responseAs[UpdatePanelsBatchResponse].panels.head.appearance.chart.get
         chart.chartType shouldBe Some("scatter")
-        chart.legend shouldBe ChartLegend(show = true, position = "bottom")
+        chart.legend shouldBe Some(ChartLegend(show = true, position = "bottom"))
       }
     }
 
@@ -324,7 +324,7 @@ class ApiRoutesAppearancePatchSpec
         panel.appearance.color shouldBe "#aabbcc"
         panel.appearance.transparency shouldBe 0.555
         panel.appearance.chart.flatMap(_.chartType) shouldBe Some("pie")
-        panel.appearance.chart.get.legend shouldBe ChartLegend(show = true, position = "bottom")
+        panel.appearance.chart.get.legend shouldBe Some(ChartLegend(show = true, position = "bottom"))
       }
     }
 

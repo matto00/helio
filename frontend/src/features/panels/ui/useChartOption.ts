@@ -22,7 +22,8 @@ export interface UseChartOptionParams {
   referenceMarks?: ReferenceMarks | null;
   fieldTypes?: ChartFieldTypes | null;
   effectiveCompact: boolean;
-  valueAxisSplitCap?: number;
+  valueAxisLabelRows?: number;
+  barLabelWidth?: number;
   measuredPieLegendOverlap: boolean;
   /** HEL-2029: the chart's container; the muted and tone tokens are read off it (see `resolveChartTheme`). */
   host?: Element | null;
@@ -44,7 +45,8 @@ export function useChartOption({
   referenceMarks,
   fieldTypes,
   effectiveCompact,
-  valueAxisSplitCap,
+  valueAxisLabelRows,
+  barLabelWidth,
   measuredPieLegendOverlap,
   host,
 }: UseChartOptionParams): EChartsOption {
@@ -117,7 +119,8 @@ export function useChartOption({
       referenceMarks,
       fieldTypes,
       effectiveCompact,
-      valueAxisSplitCap,
+      valueAxisLabelRows,
+      barLabelWidth,
       measuredPieLegendOverlap,
       themeTokens,
       theme,
@@ -133,7 +136,8 @@ export function useChartOption({
     referenceMarks,
     fieldTypes,
     effectiveCompact,
-    valueAxisSplitCap,
+    valueAxisLabelRows,
+    barLabelWidth,
     measuredPieLegendOverlap,
     theme,
     accentColor,

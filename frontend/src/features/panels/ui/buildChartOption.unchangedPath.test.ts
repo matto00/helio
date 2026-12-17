@@ -11,6 +11,7 @@ import {
   CHART_GRID_EDGE_INSET_PX,
   CHART_LEGEND_CLEARANCE_PX,
   CHART_OUTER_BOUNDS_MARGIN_PX,
+  REFERENCE_LABEL_CLEARANCE_PX,
 } from "./compactChartMetrics";
 import { build } from "./timeAxisTestSupport";
 import { SNAPSHOT_FILE, UNCHANGED_CASES } from "./unchangedPathCases";
@@ -82,11 +83,37 @@ function withTightGridEdges(expected: Record<string, unknown>): void {
   };
 }
 
-function expectedFor(name: string, gaps: Array<[number, number]> = []): unknown {
+const CARRIER_IDS = ["__helio_reference_marks__", "__helio_reference_band_labels__"];
+
+/** HEL-1566 D7, difference 1: main's legend was always shown; a non-pie chart with no stored legend setting that draws
+ *  at most one series (carriers and the pie excluded) now shows none and reserves no room for it. Applied to main's
+ *  frozen option BEFORE `withTightGridEdges`, which then sizes the grid for a hidden legend. */
+function withAutomaticLegend(expected: Record<string, unknown>, stored: boolean): void {
+  if (stored || expected.xAxis === undefined) return;
+  const drawn = (expected.series as Array<{ id?: string }>).filter(
+    (s) => !CARRIER_IDS.includes(s.id ?? ""),
+  );
+  if (drawn.length > 1) return;
+  expected.legend = { ...(expected.legend as object), show: false };
+}
+
+/** HEL-1566 D7, difference 2: a reference line drawn on a vertical value axis raises the top inset to at least
+ *  `REFERENCE_LABEL_CLEARANCE_PX`. Applied after `withTightGridEdges`. */
+function withReferenceLabelRoom(expected: Record<string, unknown>): void {
+  const series = expected.series as Array<{ markLine?: { data: Array<Record<string, unknown>> } }>;
+  const vertical = series.some((s) => s.markLine?.data.some((d) => d.yAxis !== undefined));
+  if (!vertical) return;
+  const grid = expected.grid as { top: number };
+  grid.top = Math.max(grid.top, REFERENCE_LABEL_CLEARANCE_PX);
+}
+
+function expectedFor(name: string, gaps: Array<[number, number]> = [], stored = false): unknown {
   const expected = JSON.parse(JSON.stringify(frozen[name])) as {
     series: Array<{ data: unknown[] }>;
   };
+  withAutomaticLegend(expected as unknown as Record<string, unknown>, stored);
   withTightGridEdges(expected as unknown as Record<string, unknown>);
+  withReferenceLabelRoom(expected as unknown as Record<string, unknown>);
   for (const [s, i] of gaps) {
     expect(expected.series[s].data[i]).toBe(0);
     expected.series[s].data[i] = null;
@@ -97,6 +124,15 @@ function expectedFor(name: string, gaps: Array<[number, number]> = []): unknown 
 describe("GUARD: charts that are not timestamp-x line/scatter/vertical bar build main's option", () => {
   it("covers every case in the frozen snapshot", () => {
     expect(Object.keys(frozen).sort()).toEqual(UNCHANGED_CASES.map((c) => c.name).sort());
+  });
+
+  it("a single-series chart with a STORED legend keeps main's legend and its room", () => {
+    const stored = { show: true, position: "top" } as const;
+    for (const name of ["line single", "bar single", "scatter", "histogram"]) {
+      const kase = UNCHANGED_CASES.find((c) => c.name === name)!;
+      const option = build(kase.chartType, { ...kase.args, legend: stored });
+      expect(withoutSeriesIds(option)).toEqual(expectedFor(name, kase.gaps, true));
+    }
   });
 
   describe.each(UNCHANGED_CASES.map((c) => [c.name, c] as const))("%s", (name, kase) => {

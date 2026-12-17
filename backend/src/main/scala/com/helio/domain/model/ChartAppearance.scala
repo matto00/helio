@@ -10,17 +10,19 @@ final case class ChartAxisLabel(show: Boolean, label: Option[String])
 final case class ChartAxisLabels(x: ChartAxisLabel, y: ChartAxisLabel)
 final case class ChartAppearance(
     seriesColors: Vector[String],
-    legend: ChartLegend,
+    // HEL-1566 D8: absent = the automatic legend (shown when the chart draws more than one series). No write path invents one.
+    legend: Option[ChartLegend],
     tooltip: ChartTooltip,
     axisLabels: ChartAxisLabels,
     chartType: Option[String] = None
 )
 
 object ChartAppearance {
-  /** Mirrors the frontend's `DEFAULT_CHART_APPEARANCE`
-   *  (`PanelDetailModal.tsx`) so a proposal-created chart and a manually-
-   *  edited one converge on the same look. Used as the base a proposal's
-   *  chart-appearance fields (Decision 2/HEL-293) override field-by-field.
+  /** Mirrors the frontend's `defaultChartAppearance` (`theme/appearance.ts`) so a
+   *  proposal-created chart and a manually-edited one converge on the same look.
+   *  Used as the base a proposal's chart-appearance fields (Decision 2/HEL-293)
+   *  override field-by-field. It carries no `legend` (HEL-1566 D8): a write that
+   *  never names a legend stores none, and the chart draws the automatic legend.
    *  `chartType = Some("line")` here is the proposal-created/full-default look
    *  only; `PanelAppearance.applyPatch` merges a chartless panel's chart patch
    *  over `Default.copy(chartType = None)` so a patch never invents it. */
@@ -29,7 +31,7 @@ object ChartAppearance {
       "#5470c6", "#91cc75", "#fac858", "#ee6666",
       "#73c0de", "#3ba272", "#fc8452", "#9a60b4"
     ),
-    legend  = ChartLegend(show = true, position = "top"),
+    legend  = None,
     tooltip = ChartTooltip(enabled = true),
     axisLabels = ChartAxisLabels(
       // Beta UI-audit F-095: an unconfigured chart shouldn't render a literal placeholder axis
@@ -47,7 +49,8 @@ object ChartAppearance {
    *  `chartType` is the one field-level exception to "null resets to
    *  `Default`": `chartType: null` clears to `None` (matching today's
    *  absent-chartType-renders-as-line fallback), never
-   *  `Default.chartType` (`"line"`) — see `applyPatch`. */
+   *  `Default.chartType` (`"line"`) — see `applyPatch`. `legend: null` resets to
+   *  `Default.legend`, which is absent (the automatic legend). */
   final case class Patch(
       seriesColors: Option[Option[Vector[String]]],
       legend: Option[Option[ChartLegend]],
@@ -165,7 +168,7 @@ object ChartAppearance {
    *  to `Default.chartType`. */
   def applyPatch(patch: Patch, existing: ChartAppearance): ChartAppearance = ChartAppearance(
     seriesColors = patch.seriesColors.fold(existing.seriesColors)(_.getOrElse(Default.seriesColors)),
-    legend       = patch.legend.fold(existing.legend)(_.getOrElse(Default.legend)),
+    legend       = patch.legend.fold(existing.legend)(_.orElse(Default.legend)),
     tooltip      = patch.tooltip.fold(existing.tooltip)(_.getOrElse(Default.tooltip)),
     axisLabels   = patch.axisLabels.fold(existing.axisLabels)(_.getOrElse(Default.axisLabels)),
     chartType    = patch.chartType.fold(existing.chartType)(identity)

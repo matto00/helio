@@ -10,16 +10,39 @@ import { CHART_COMPACT_HEIGHT_PX } from "./useChartCompact";
 /** ECharts' default value-axis split count; a cap at or above it changes nothing. */
 const DEFAULT_SPLIT_NUMBER = 5;
 
-/** HEL-1444 -- the most value-axis splits whose labels fit a measured compact canvas without
- *  overprinting, or `undefined` when ECharts' default split count already fits (a canvas of 180px
- *  or more, an unmeasured one, or a compact one tall enough for five splits). The plot area is the
- *  canvas minus the compact grid insets and the x-axis label band; one split (the axis minimum and
- *  maximum) is the floor, and any label still overlapping is dropped by `hideOverlap`. */
-export function valueAxisSplitCap(measuredHeight: number): number | undefined {
+/** Most label rows worth reporting: the default split count plus the two extra rows a reference label and a second
+ *  category-label line can take, so the number stops changing (and stops rebuilding the option) once it cannot matter. */
+const MAX_LABEL_ROWS = DEFAULT_SPLIT_NUMBER + 2;
+
+/** HEL-1444 / HEL-1566 -- how many compact label rows (one font line box each) the plot has room for, or `undefined`
+ *  when the canvas is unmeasured or tall enough that ECharts' default split count fits (180px or more). The plot area
+ *  is the canvas minus the compact grid insets and the x-axis label band. */
+export function valueAxisLabelRows(measuredHeight: number): number | undefined {
   if (!(measuredHeight > 0) || measuredHeight > CHART_COMPACT_HEIGHT_PX) return undefined;
   const plotHeight = measuredHeight - 2 * COMPACT_GRID_INSET_PX - COMPACT_X_LABEL_BAND_PX;
-  const cap = Math.max(1, Math.floor(plotHeight / COMPACT_LABEL_LINE_BOX_PX));
+  return Math.min(MAX_LABEL_ROWS, Math.floor(plotHeight / COMPACT_LABEL_LINE_BOX_PX));
+}
+
+/** The split cap for `rows` label rows: one split (the axis minimum and maximum) is the floor, and none when the
+ *  default split count already fits. */
+export function splitCapFromRows(rows: number | undefined): number | undefined {
+  if (rows === undefined) return undefined;
+  const cap = Math.max(1, rows);
   return cap < DEFAULT_SPLIT_NUMBER ? cap : undefined;
+}
+
+/** HEL-1444 -- the most value-axis splits whose labels fit a measured compact canvas without overprinting. */
+export function valueAxisSplitCap(measuredHeight: number): number | undefined {
+  return splitCapFromRows(valueAxisLabelRows(measuredHeight));
+}
+
+/** HEL-1566 D5 -- a second category-label line and the reference label's clearance each take one more label row from
+ *  the plot, so they come off the rows before the cap is derived. With no extra the cap is exactly `valueAxisSplitCap`. */
+export function splitCapWithExtras(
+  rows: number | undefined,
+  extraRows: number,
+): number | undefined {
+  return rows === undefined ? undefined : splitCapFromRows(rows - extraRows);
 }
 
 /** Applies the cap to a built option's value-type y axis: `splitNumber`, `hideOverlap` and

@@ -7,8 +7,8 @@ import { buildChartOption } from "./buildChartOption";
 import { tokens } from "./timeAxisTestSupport";
 
 // HEL-1444 -- a value axis on a short canvas shows fewer labels instead of overprinting them. The
-// option builder gets the cap `valueAxisSplitCap` derives from the measured canvas height; a tall
-// canvas passes none and must build exactly the option it always did.
+// option builder gets the label rows `valueAxisLabelRows` derives from the measured canvas height (a cap of 2 is two
+// rows); a tall canvas passes none and must build exactly the option it always did.
 
 const headers = ["region", "revenue", "day", "ms"];
 const rows = [
@@ -40,7 +40,7 @@ function build(
     chartOptions: opts.chartOptions,
     fieldTypes: opts.fieldTypes,
     effectiveCompact: opts.compact ?? true,
-    valueAxisSplitCap: opts.cap,
+    valueAxisLabelRows: opts.cap,
     measuredPieLegendOverlap: false,
     themeTokens: tokens,
     theme: "light",

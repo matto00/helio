@@ -19,7 +19,7 @@ class PanelAppearanceMergeSpec extends AnyWordSpec with Matchers with OptionValu
 
   private val storedChart = ChartAppearance(
     seriesColors = Vector("#111111", "#222222"),
-    legend       = ChartLegend(show = false, position = "bottom"),
+    legend       = Some(ChartLegend(show = false, position = "bottom")),
     tooltip      = ChartTooltip(enabled = false),
     axisLabels = ChartAxisLabels(
       x = ChartAxisLabel(show = false, label = Some("Custom X")),
@@ -81,7 +81,7 @@ class PanelAppearanceMergeSpec extends AnyWordSpec with Matchers with OptionValu
       val Right(merged) = PanelAppearance.applyPatchJson(json, noChart): @unchecked
 
       merged.chart.value shouldBe ChartAppearance.Default.copy(
-        legend    = ChartLegend(show = false, position = "top"),
+        legend    = Some(ChartLegend(show = false, position = "top")),
         chartType = None
       )
     }
@@ -157,7 +157,7 @@ class PanelAppearanceMergeSpec extends AnyWordSpec with Matchers with OptionValu
         chart = Some(
           ChartAppearance(
             seriesColors = Vector("#5470c6", "#91cc75"),
-            legend       = ChartLegend(show = true, position = "top"),
+            legend       = Some(ChartLegend(show = true, position = "top")),
             tooltip      = ChartTooltip(enabled = true),
             axisLabels = ChartAxisLabels(
               x = ChartAxisLabel(show = true, label = Some("X")),

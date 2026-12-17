@@ -11,12 +11,15 @@ import ReactECharts from "echarts-for-react/lib/core";
 import type { ChartTypeOptionsMap, PanelAppearance } from "../types/panel";
 import type { GroupedAggregate } from "../../../utils/aggregate";
 import type { ChartClickSelection } from "../../../utils/chartClickSelection";
-import { valueAxisSplitCap } from "./valueAxisLabels";
+import { valueAxisLabelRows } from "./valueAxisLabels";
 import {
   CHART_COMPACT_HEIGHT_PX,
   PIE_LEGEND_HIDE_HEIGHT_PX,
+  resyncChartSize,
   useMeasuredChartHeight,
+  useMeasuredChartWidthStep,
 } from "./useChartCompact";
+import type { SizedChart } from "./useChartCompact";
 import type { ChartAggregationSpec, ChartOverlay } from "../history/chartOverlay";
 import type { ReferenceMarks } from "../../../utils/referenceMarks";
 import type { ChartFieldTypes } from "../../../utils/chartTimeAxis";
@@ -93,14 +96,26 @@ export function ChartPanel({
   // on a dashboard canvas that re-binds them (a stable callback ref, so no extra render and no ref churn elsewhere).
   const adapted = useContext(DashboardAdaptedContext) !== "";
   const [host, setHost] = useState<HTMLDivElement | null>(null);
+  // HEL-1566: only a bar chart fits its category labels to the width, so no other type ever rebuilds for a resize.
+  const isBar = resolveChartType(appearance?.chart) === "bar";
+  // A bar chart's option depends on the width, which is unknown until the wrapper is in the DOM. If the chart were
+  // mounted first and rebuilt after, echarts-for-react would draw the rebuilt option on its temporary instance, dispose
+  // it and play the entrance again on the real one. So a bar chart mounts one commit later: the wrapper's ref callback
+  // (run in the commit, before paint) sets this flag, and the render it triggers reads the width off the attached
+  // wrapper. Any other chart type mounts at once, as before. The flag is "the wrapper was attached", never "width > 0"
+  // (a hidden panel and jsdom read 0 and still render), and it never goes back, so changing the chart type while
+  // mounted keeps the chart.
+  const [measured, setMeasured] = useState(!isBar);
   const hostRef = useCallback(
     (el: HTMLDivElement | null) => {
       wrapperRef.current = el;
       if (adapted) setHost(el);
+      if (el) setMeasured(true);
     },
     [adapted],
   );
   const measuredHeight = useMeasuredChartHeight(wrapperRef);
+  const barLabelWidth = useMeasuredChartWidthStep(wrapperRef, isBar);
   const measuredCompact = measuredHeight > 0 && measuredHeight <= CHART_COMPACT_HEIGHT_PX;
   const effectiveCompact = compact || measuredCompact;
   const measuredPieLegendOverlap =
@@ -117,7 +132,8 @@ export function ChartPanel({
     referenceMarks,
     fieldTypes,
     effectiveCompact,
-    valueAxisSplitCap: valueAxisSplitCap(measuredHeight),
+    valueAxisLabelRows: valueAxisLabelRows(measuredHeight),
+    barLabelWidth,
     measuredPieLegendOverlap,
     host,
   });
@@ -149,13 +165,26 @@ export function ChartPanel({
         : motionOption,
     [noAnimation, motionOption],
   );
+  const chartRef = useRef<SizedChart | null>(null);
   const onChartReady = useCallback(
-    (chart: Parameters<typeof onHeatmapReady>[0] & Parameters<typeof onEntranceReady>[0]) => {
+    (
+      chart: Parameters<typeof onHeatmapReady>[0] &
+        Parameters<typeof onEntranceReady>[0] &
+        SizedChart,
+    ) => {
       onHeatmapReady(chart);
       onEntranceReady(chart);
+      chartRef.current = chart;
+      // The panel may have been resized (by any amount) while the chart was being created, before this ran.
+      resyncChartSize(chart);
     },
     [onHeatmapReady, onEntranceReady],
   );
+  // A bar chart's measured width step moved: the panel was resized, possibly while the chart was being created, when
+  // echarts-for-react's own watcher is not yet running. Make sure the canvas follows.
+  useEffect(() => {
+    if (chartRef.current) resyncChartSize(chartRef.current);
+  }, [barLabelWidth]);
 
   // HEL-1584 D10 -- a refresh that changes only the data (same signature as what was last committed) updates the existing
   // series in place, so ECharts animates the change; any other change replaces the chart outright. The first render has
@@ -170,22 +199,24 @@ export function ChartPanel({
 
   return (
     <div ref={hostRef} style={{ height: "100%", width: "100%" }}>
-      <ReactECharts
-        onChartReady={onChartReady}
-        echarts={echarts}
-        option={option}
-        onEvents={chartOnEvents}
-        // Replaces unless only the data changed (see `sameShape` above). Switching `chartType` between cartesian
-        // (bar/line/scatter) and pie, or removing any option, needs ECharts to fully replace its internal series/axis
-        // state, not merge onto it -- a stale `xAxis` or `series` shape left over from the previous chart type is
-        // exactly the kind of invalid-option crash F-027 fixes elsewhere. A same-shape refresh merges, with the series
-        // replaced by id, so it morphs instead of redrawing. The real fix for F-231's other complaint (rebuilding the
-        // option object itself) is the `useMemo` inside `useChartOption`.
-        notMerge={!sameShape}
-        replaceMerge={sameShape ? ["series"] : undefined}
-        autoResize={true}
-        style={{ height: "100%", width: "100%" }}
-      />
+      {measured && (
+        <ReactECharts
+          onChartReady={onChartReady}
+          echarts={echarts}
+          option={option}
+          onEvents={chartOnEvents}
+          // Replaces unless only the data changed (see `sameShape` above). Switching `chartType` between cartesian
+          // (bar/line/scatter) and pie, or removing any option, needs ECharts to fully replace its internal series/axis
+          // state, not merge onto it -- a stale `xAxis` or `series` shape left over from the previous chart type is
+          // exactly the kind of invalid-option crash F-027 fixes elsewhere. A same-shape refresh merges, with the series
+          // replaced by id, so it morphs instead of redrawing. The real fix for F-231's other complaint (rebuilding the
+          // option object itself) is the `useMemo` inside `useChartOption`.
+          notMerge={!sameShape}
+          replaceMerge={sameShape ? ["series"] : undefined}
+          autoResize={true}
+          style={{ height: "100%", width: "100%" }}
+        />
+      )}
     </div>
   );
 }
