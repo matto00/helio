@@ -1,0 +1,181 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-1000/-home-matt-Development-helio/178232e2-92a2-44f9-8fb7-656468a7b746/scratchpad/HEL-2043/pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-table-own-writes.spec.ts",
+      "file": "hel2043-table-own-writes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "table | a filter write in flight when an unrelated apply lands keeps the reader's typing, and the server ends on it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13270,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c7553c7b-9d3a-410f-9246-4f28d7de011e pipeline 4ead7e18-0340-4af7-b3a3-127db2913453 outputs 2e99418b-3afd-493f-8ad9-356107e75cf6 f6d88d83-17ee-484d-b724-d5d3248421e4 dashboard 83804961-ab09-4959-a98b-afd784f7febe\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatchObject\"",
+                      "duration": 502
+                    },
+                    {
+                      "title": "Expect \"poll toMatchObject\"",
+                      "duration": 205
+                    }
+                  ],
+                  "startTime": "2026-12-16T20:08:23.177Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1334c843dbb4d3b5e27e-754d31c34bbda071f350",
+          "file": "hel2043-table-own-writes.spec.ts",
+          "line": 57,
+          "column": 5
+        },
+        {
+          "title": "table | an apply that clears the filter replaces the one the reader saved after mounting without it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6832,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source dfc54106-d4a5-469a-bfdd-dbccad1afb11 pipeline e582af04-e610-4b85-8c0c-654650ff25ae outputs 4453f0a8-eace-4474-afcb-08d66b836698 16092b5c-4ddb-466b-ac58-df3ff8100717 dashboard f986d525-0305-478c-9404-e2cd7e17c02c\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatchObject\"",
+                      "duration": 491
+                    },
+                    {
+                      "title": "Expect \"poll toBeNull\"",
+                      "duration": 48
+                    }
+                  ],
+                  "startTime": "2026-12-16T20:08:36.512Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1334c843dbb4d3b5e27e-733ced5996a9d9bd7078",
+          "file": "hel2043-table-own-writes.spec.ts",
+          "line": 90,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T20:08:22.602Z",
+    "duration": 20812.975,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

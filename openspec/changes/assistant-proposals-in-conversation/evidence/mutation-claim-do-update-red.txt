@@ -1,0 +1,10 @@
+Mutation: AssistantProposalOutcomeRepository.claim, `ON CONFLICT ... DO NOTHING` -> `DO UPDATE SET status = 'applying'`
+(the second claimant now also "wins", so both applies run). Restored afterwards.
+Command: nice -n 19 sbt -J-Xmx3g "testOnly com.helio.api.routes.assistant.AssistantProposalOutcomeApplySpec"
+
+[info] - should run exactly one of two applies that both passed the early read and race for the claim *** FAILED ***
+[info]   List(200 OK, 200 OK) did not contain the same elements as List(200 OK, 409 Conflict) (AssistantProposalOutcomeApplySpec.scala:74)
+[info] Tests: succeeded 11, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+
+Unmutated, same class: Tests: succeeded 12, failed 0.

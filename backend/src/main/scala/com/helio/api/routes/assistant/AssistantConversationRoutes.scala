@@ -2,7 +2,7 @@ package com.helio.api.routes.assistant
 
 import com.helio.api.routes.{ServiceResponse, TierErrorCompletion}
 import com.helio.api.protocols.assistant.{AppendAssistantConversationTurnRequest, ConverseRequest, UpdateAssistantConversationRequest}
-import com.helio.api.protocols.assistant.{AssistantTurnResult, AssistantConversationResponse, AssistantConversationSummaryResponse, ConverseTimeoutResponse, CreateAssistantConversationRequest}
+import com.helio.api.protocols.assistant.{ProposalOutcomeResponse, AssistantTurnResult, AssistantConversationResponse, AssistantConversationSummaryResponse, ConverseTimeoutResponse, CreateAssistantConversationRequest}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpRequest, HttpResponse, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -68,7 +68,10 @@ final class AssistantConversationRoutes(
     userDefaultModel: UserId => Future[Option[String]],
     // HEL-2038: the converse route's own request timeout, and the CORS settings its timeout response is built from.
     converseRequestTimeout: FiniteDuration = AssistantConversationRoutes.DefaultConverseRequestTimeout,
-    corsSettings: CorsSettings = CorsSettings.defaultSettings
+    corsSettings: CorsSettings = CorsSettings.defaultSettings,
+    // HEL-2043 D5: the recorded proposal outcomes of a conversation, carried on EVERY response. The default (none) is for specs of the
+    // conversation routes alone; `ApiRoutesTree` always passes the real reader.
+    outcomesOf: (AuthenticatedUser, String) => Future[Vector[ProposalOutcomeResponse]] = (_, _) => Future.successful(Vector.empty)
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -114,6 +117,16 @@ final class AssistantConversationRoutes(
       model              = detail.record.model,
       effectiveModel     = modelPolicy.effective(detail.record.model, userDefault)
     )
+
+  /** [[detailOf]] plus the conversation's recorded proposal outcomes (HEL-2043 D5), read in the caller's context. */
+  private def withOutcomes(userDefault: Option[String])(detail: AssistantConversationDetail): Future[AssistantConversationResponse] =
+    outcomesOf(user, detail.record.id.value).map(outcomes => detailOf(userDefault)(detail).copy(proposalOutcomes = outcomes))
+
+  private def getWithOutcomes(userDefault: Option[String], id: AssistantConversationId): Future[Either[ServiceError, AssistantConversationResponse]] =
+    service.get(user, id).flatMap {
+      case Left(e)       => Future.successful(Left(e))
+      case Right(detail) => withOutcomes(userDefault)(detail).map(Right(_))
+    }
 
   /** `converseFlow`'s own re-fetch (design.md D1) — the ONE call site that actually populates
    *  `hopBudgetExhausted`/`searchedWithNoResults` as `Some(...)`. */
@@ -204,9 +217,11 @@ final class AssistantConversationRoutes(
         service.appendTurn(user, id, newTurns, idempotencyKey, requestModel).flatMap {
           case Left(e) => Future.successful(Left(e))
           case Right(_) =>
-            service
-              .get(user, id)
-              .map(_.map(detailOfConverse(userDefault, _, result)))
+            service.get(user, id).flatMap {
+              case Left(e) => Future.successful(Left(e))
+              case Right(detail) =>
+                outcomesOf(user, id.value).map(outcomes => Right(detailOfConverse(userDefault, detail, result).copy(proposalOutcomes = outcomes)))
+            }
         }
     }
   }
@@ -261,8 +276,8 @@ final class AssistantConversationRoutes(
                     val firstMessage = request.firstMessage.map(_.convertTo[ClaudeToolMessage].copy(model = None))
                     // D4: a new conversation is stamped with the user's selectable default, else none (server default).
                     val stamped = userDefault.filter(modelPolicy.catalog.isSelectable)
-                    onSuccess(service.create(user, firstMessage, request.title, stamped)) { detail =>
-                      complete(StatusCodes.Created, detailOf(userDefault)(detail))
+                    onSuccess(service.create(user, firstMessage, request.title, stamped).flatMap(withOutcomes(userDefault))) { response =>
+                      complete(StatusCodes.Created, response)
                     }
                   }
                 }
@@ -310,7 +325,7 @@ final class AssistantConversationRoutes(
                             log.info(
                               s"Replaying converse for conversation ${id.value}: idempotency key already applied"
                             )
-                            complete(detailOf(userDefault)(existing))
+                            onSuccess(withOutcomes(userDefault)(existing))(response => complete(response))
                           case Right(existing) =>
                             // D3: the request's model, else the conversation's effective one; its weight is known before the cap check.
                             val resolvedModel = requestModelId.getOrElse(modelPolicy.effective(existing.record.model, userDefault))
@@ -336,7 +351,7 @@ final class AssistantConversationRoutes(
             path(AssistantConversationIdSegment) { id =>
               concat(
                 get {
-                  ServiceResponse.run(service.get(user, id))(detailOf(userDefault))
+                  ServiceResponse.run(getWithOutcomes(userDefault, id))(identity)
                 },
                 patch {
                   entity(as[UpdateAssistantConversationRequest]) { request =>

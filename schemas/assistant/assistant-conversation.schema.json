@@ -70,6 +70,11 @@
     "effectiveModel": {
       "type": "string",
       "description": "HEL-1755: the server-resolved model the next turn will use (stored if still selectable, else the user's default if still selectable, else the server default)."
+    },
+    "proposalOutcomes": {
+      "type": "array",
+      "description": "HEL-2043: the recorded outcome of every proposal in this conversation, on EVERY response (create, GET and converse), oldest first. A proposal with no entry is still pending.",
+      "items": { "$ref": "assistant-proposal-outcome.schema.json" }
     }
   },
   "additionalProperties": false

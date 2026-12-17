@@ -1,0 +1,459 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results",
+        "repeatEach": 5,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27475",
+      "url": "https://127.0.0.1:27475/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-refresh-matrix.spec.ts",
+      "file": "hel2043-refresh-matrix.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "output-create",
+          "file": "hel2043-refresh-matrix.spec.ts",
+          "line": 94,
+          "column": 8,
+          "specs": [
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11548,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                          "column": 83,
+                          "line": 63
+                        },
+                        "snippet": "  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "column": 83,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 6ec9d2ba-7273-4a28-9d62-bf4597557dcc pipeline 11f6ed25-1df7-425b-95f2-67bc277caa24 outputs d97fbd17-b8ab-44e8-8212-8629596694e2 a6b5ad65-c9ce-43bf-9b87-1577423fb919 dashboard 8d77d74d-d6ff-43f9-9c9d-f78bfe96e339\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T01:23:56.343Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "column": 83,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-095821ec0a31daf9d286",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 11521,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                          "column": 83,
+                          "line": 63
+                        },
+                        "snippet": "  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "column": 83,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 860e6fa1-a9cd-4ec5-8275-906edc4a5f97 pipeline 040dedda-62ea-4aaa-9823-928dcdb981d7 outputs 5c07b02e-417e-49ae-b256-5a72e4888df2 946ce559-eb40-4386-9e68-6fb535b2aab0 dashboard f7baae34-6f70-4d29-8400-60775d584fe8\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T01:23:56.353Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat1/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat1/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "column": 83,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-93f8edcdeb6d87646b4e",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 11228,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                          "column": 83,
+                          "line": 63
+                        },
+                        "snippet": "  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "column": 83,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source d3322f31-3bd1-44ff-9a30-298325722b6c pipeline f5e28ea8-d63d-42af-be5e-57bdb5b7fc09 outputs 43e626b2-332b-4d19-a88c-e71e24c0c929 6d32015e-be66-4e56-8819-7099670cce60 dashboard 023df80b-1eec-4f6b-b028-da7b59fa9a69\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T01:24:08.340Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat2/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat2/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "column": 83,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-72b43ff6b1f7c95f72df",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 11382,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                          "column": 83,
+                          "line": 63
+                        },
+                        "snippet": "  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "column": 83,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    3 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\u001b[2m    6 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 3a0356dd-61f2-4368-bb14-5210376131c9 pipeline 0cc113c5-8c20-439f-acf8-f397ac565d96 outputs d9f91171-8062-4f46-a9b8-33715c981fb7 dbb0b467-0a73-4bf5-9dee-fe7f9ecfc369 dashboard 45aa47f6-90ec-434f-b35e-1d7ed94448d6\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T01:24:08.357Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat3/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat3/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "column": 83,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-1e60e0954ae002a24d3e",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            },
+            {
+              "title": "output-create | undo from the toast on the affected screen",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 10797,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                          "column": 83,
+                          "line": 63
+                        },
+                        "snippet": "  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                            "column": 83,
+                            "line": 63
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m2\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('New out output-create-undotoast', { exact: true }).filter({ visible: true })\u001b[22m\n\u001b[2m    9 × locator resolved to 2 elements\u001b[22m\n\u001b[2m      - unexpected value \"2\"\u001b[22m\n\n\n  61 |   }\n  62 |   for (const text of c.absent ?? []) {\n> 63 |     await expect(page.getByText(text, { exact: true }).filter({ visible: true })).toHaveCount(0);\n     |                                                                                   ^\n  64 |   }\n  65 | }\n  66 |\n    at shows (/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:63:83)\n    at /home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts:116:13"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1746 e2e] created source 01f2a088-6041-47e5-80e5-4fdaa7310ab4 pipeline 44402f1f-e144-4982-a150-716175f2ce4e outputs cc4e0a42-08b6-4189-bf1b-0c0acfa2b2a2 d421bac3-d197-4516-be87-7470c0684cde dashboard 335a34af-0ac0-442c-9249-7d848a0ebe9b\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-16T01:24:20.038Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat4/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/test-results/hel2043-refresh-matrix-out-160a5-oast-on-the-affected-screen-dev-repeat4/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/assistant-proposals-in-conversation/HEL-2043/e2e/hel2043-refresh-matrix.spec.ts",
+                        "column": 83,
+                        "line": 63
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "d2565cd66866e83775b7-4bdd9b3014a2d0fdec03",
+              "file": "hel2043-refresh-matrix.spec.ts",
+              "line": 104,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-16T01:23:55.839Z",
+    "duration": 35229.746,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

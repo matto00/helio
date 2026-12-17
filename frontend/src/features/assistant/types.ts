@@ -4,6 +4,7 @@
 // `ClaudeToolMessage` spray-json format (the transcript blob's own JSON
 // shape, discriminated on `blockType`). No backend/schema work in this
 // ticket — every field here already exists on the shipped API.
+import type { ProposalOutcome } from "./proposalOutcomeTypes";
 
 /** `GET /api/assistant-conversations` list-item shape — deliberately compact,
  * no transcript. */
@@ -41,6 +42,9 @@ export interface AssistantConversationDetail extends AssistantConversationSummar
   stopMessage?: string;
   searchedWithNoResults?: boolean;
   lastIdempotencyKey?: string;
+  /** HEL-2043: the recorded outcome of every proposal of this conversation that has one (apply, reject or a failed
+   *  apply), on every response. Absent on a response from an older server: the client then keeps what it has. */
+  proposalOutcomes?: ProposalOutcome[];
 }
 
 /** Mirrors `com.helio.infrastructure.ai.ClaudeToolMessage` — one turn of the tool-use-loop

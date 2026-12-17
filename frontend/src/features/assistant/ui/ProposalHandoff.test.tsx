@@ -3,8 +3,6 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import { ProposalHandoff } from "./ProposalHandoff";
 import type { AssistantProposalExtraction } from "../proposalExtraction";
-import type { DashboardProposal } from "../../dashboards/types/proposal";
-import type { PatchSet } from "../../patchSets/types/patchSet";
 import type { PipelineProposal } from "../../pipelines/types/pipelineProposal";
 import type { CombinedProposal } from "../../proposals/types/combinedProposal";
 
@@ -16,13 +14,11 @@ function RouteProbe() {
   return <div data-testid="route-probe">{JSON.stringify(location.state)}</div>;
 }
 
-function renderAt(extraction: AssistantProposalExtraction) {
+function renderAt(extraction: AssistantProposalExtraction & { kind: "pipeline" | "combined" }) {
   return render(
     <MemoryRouter initialEntries={["/"]}>
       <Routes>
         <Route path="/" element={<ProposalHandoff extraction={extraction} />} />
-        <Route path="/proposals/review" element={<RouteProbe />} />
-        <Route path="/patch-sets/review" element={<RouteProbe />} />
         <Route path="/pipeline-proposals/review" element={<RouteProbe />} />
         <Route path="/combined-proposals/review" element={<RouteProbe />} />
       </Routes>
@@ -31,49 +27,8 @@ function renderAt(extraction: AssistantProposalExtraction) {
 }
 
 describe("ProposalHandoff", () => {
-  // tasks.md 5.6 — a successful propose_dashboard result renders a working "Review proposal"
-  // action that navigates to /proposals/review with the parsed DashboardProposal in router state.
-  it("navigates to /proposals/review with the parsed DashboardProposal on Review proposal", () => {
-    const proposal: DashboardProposal = {
-      dashboardName: "Revenue Overview",
-      panels: [{ title: "MRR", type: "metric" }],
-    };
-
-    renderAt({ kind: "dashboard", input: proposal });
-
-    expect(screen.getByText("Proposal ready")).toBeInTheDocument();
-    expect(screen.getByText("Revenue Overview · 1 panel")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Review proposal" }));
-
-    const state = JSON.parse(screen.getByTestId("route-probe").textContent ?? "null") as {
-      proposal: DashboardProposal;
-    };
-    expect(state.proposal).toEqual(proposal);
-  });
-
-  // tasks.md 5.7 — a successful propose_patch_set result renders a working hand-off to
-  // /patch-sets/review with the parsed PatchSet in router state.
-  it("navigates to /patch-sets/review with the parsed PatchSet on Review proposal", () => {
-    const patchSet: PatchSet = {
-      summary: "Rename a panel",
-      edits: [
-        { target: { kind: "panel", id: "p-1" }, op: "update", patch: { title: "New title" } },
-      ],
-    };
-
-    renderAt({ kind: "patch", input: patchSet });
-
-    expect(screen.getByText("Proposal ready")).toBeInTheDocument();
-    expect(screen.getByText("1 edit proposed")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Review proposal" }));
-
-    const state = JSON.parse(screen.getByTestId("route-probe").textContent ?? "null") as {
-      patchSet: PatchSet;
-    };
-    expect(state.patchSet).toEqual(patchSet);
-  });
+  // HEL-2043: dashboard and patch-set proposals are the in-conversation card (ProposalCard), so the hand-off takes
+  // only pipeline and combined (its prop type says so); their cases moved out with the branches.
 
   // HEL-739 tasks.md 5.1/6.5 — a successful propose_pipeline result now renders a working
   // "Review proposal" action navigating to /pipeline-proposals/review with the parsed

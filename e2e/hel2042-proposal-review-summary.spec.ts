@@ -57,7 +57,12 @@ for (const kind of KINDS) {
         );
         await page.setViewportSize({ width, height: 900 });
         await page.goto("/chat");
-        await page.getByRole("button", { name: "Review proposal" }).click();
+        // HEL-2043: a dashboard or patch-set proposal is reviewed in the conversation (its card's "Open full size" holds
+        // the same body in a dialog); pipeline and combined still go through the hand-off to their review pages.
+        const inConversation = kind === "dashboard" || kind === "patch";
+        await page
+          .getByRole("button", { name: inConversation ? "Open full size" : "Review proposal" })
+          .click();
 
         const dialog = page.getByRole("dialog");
         await expect(dialog).toBeVisible();

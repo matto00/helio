@@ -1,0 +1,6 @@
+Mutation: AssistantProposalOutcomeRepository.finalizeApplied without `AND status = 'applying'`. Restored afterwards.
+Command: nice -n 19 sbt -J-Xmx3g "testOnly ...AssistantProposalOutcomeApplySpec ...AssistantProposalOutcomeDecisionSpec"
+
+[info] - should never overwrite a row that is no longer `applying` when the apply finishes *** FAILED ***
+[info]   Some("applied") was not equal to Some("rejected") (AssistantProposalOutcomeApplySpec.scala:90)
+[info] Tests: succeeded 19, failed 1, canceled 0, ignored 0, pending 0

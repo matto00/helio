@@ -1,7 +1,7 @@
 import { isAxiosError } from "axios";
 
 import { httpClient } from "../../../services/httpClient";
-import type { AuthoringConversationView, AuthoringOutcome } from "../types/authoring";
+import type { AuthoringConversationView } from "../types/authoring";
 
 /** `GET /api/authoring/conversations/:id` (HEL-397 design.md D7) — rehydrates
  *  a conversation's visible thread after a reload. A plain `httpClient` GET
@@ -25,18 +25,4 @@ export async function fetchAuthoringConversation(
   }
 }
 
-/** `POST /api/authoring/requests/:id/outcome` (HEL-401 design.md D4) — telemetry-only correlation
- *  signal fired from `ProposalReviewPage`'s Accept (after apply succeeds) and Reject actions,
- *  ONLY when the reviewed proposal carries an `authoringRequestId` (never for the pre-existing
- *  MCP/demo entry paths). Fire-and-forget by design (design.md D4's own stated trade-off): a
- *  network failure here must never block or surface an error for the real user-facing action
- *  (apply/reject) that already completed — callers should not `await` this for correctness, only
- *  to keep the request in flight past the calling function's own lifetime if needed. */
-export async function postAuthoringOutcome(
-  authoringRequestId: string,
-  outcome: AuthoringOutcome,
-): Promise<void> {
-  await httpClient.post(`/api/authoring/requests/${authoringRequestId}/outcome`, { outcome });
-}
-
-export type { AuthoringConversationView, AuthoringOutcome };
+export type { AuthoringConversationView };

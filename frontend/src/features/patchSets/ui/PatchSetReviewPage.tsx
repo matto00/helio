@@ -16,11 +16,12 @@ import { fetchDashboards } from "../../dashboards/services/dashboardService";
 import { fetchPanels } from "../../panels/services/panelService";
 import { dismissToast } from "../../toasts/state/toastsSlice";
 import { useToast } from "../../toasts/hooks/useToast";
-import { applyPatchSet, previewPatchSet, undoPatchSet } from "../state/patchSetsSlice";
+import { applyPatchSet, undoPatchSet } from "../state/patchSetsSlice";
+import { usePatchSetPreview } from "./usePatchSetPreview";
 import { PatchSetReview } from "./PatchSetReview";
 import { undoSuccessToast } from "./undoToast";
 import { isPatchSetAlreadyApplied, isPatchSetStale } from "../types/patchSet";
-import type { PatchSet, PatchSetPreviewResponse, PatchSetStaleRejection } from "../types/patchSet";
+import type { PatchSet, PatchSetStaleRejection } from "../types/patchSet";
 import { stampFingerprints } from "./stampFingerprints";
 import { panelDisplayTitle } from "../../panels/panelDisplayTitle";
 import { Columns3 } from "lucide-react";
@@ -51,17 +52,16 @@ export function PatchSetReviewPage() {
 
   const [demoPatchSet, setDemoPatchSet] = useState<PatchSet | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [preview, setPreview] = useState<PatchSetPreviewResponse | null>(null);
-  const [previewError, setPreviewError] = useState<string | null>(null);
   const [applying, setApplying] = useState(false);
   const [applyError, setApplyError] = useState<string | null>(null);
   // HEL-1458: set when apply answered 409 (a target changed since the preview); cleared by re-previewing.
   const [conflict, setConflict] = useState<PatchSetStaleRejection | null>(null);
   // HEL-1522: set when apply answered 409 PATCH_SET_ALREADY_APPLIED; final -- nothing on the page can submit it again.
   const [alreadyApplied, setAlreadyApplied] = useState(false);
-  const [previewNonce, setPreviewNonce] = useState(0);
 
   const patchSet = statePatchSet ?? demoPatchSet;
+  // HEL-2043 D9: the preview load is shared with the in-conversation card.
+  const { preview, previewError, repreview } = usePatchSetPreview(patchSet);
 
   // HEL-2042 D2: targets are named from the previewed before/after (the preview already carries them) plus whatever
   // the store holds; no extra request.
@@ -86,30 +86,11 @@ export function PatchSetReviewPage() {
     };
   }, [useDemoFixture]);
 
-  useEffect(() => {
-    if (!patchSet) return;
-    let active = true;
-    dispatch(previewPatchSet(patchSet))
-      .unwrap()
-      .then((result) => {
-        if (active) setPreview(result);
-      })
-      .catch((err) => {
-        if (active) {
-          setPreviewError(typeof err === "string" ? err : "Failed to preview the patch set.");
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [patchSet, dispatch, previewNonce]);
-
   const handleRepreview = () => {
     setConflict(null);
     setApplyError(null);
     setApplying(false);
-    setPreview(null);
-    setPreviewNonce((n) => n + 1);
+    repreview();
   };
 
   const handleAccept = async () => {

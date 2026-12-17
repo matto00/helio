@@ -26,6 +26,7 @@ describe("pipelinesSlice public export surface", () => {
       "fetchPipelineSchedule",
       "fetchPipelineSteps",
       "fetchPipelines",
+      "pipelineDefinitionChangedOutside",
       "pipelineRootsReplaced",
       "pipelineStepsReplaced",
       "pipelinesReducer",

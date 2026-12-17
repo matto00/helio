@@ -5,6 +5,7 @@ import type { Output } from "../../pipelines/types/output";
 import type { PipelineSummary } from "../../pipelines/types/pipelineStep";
 import { subscribeToPipelineTerminal } from "../services/pipelineRunFanout";
 import { fetchOutputMeta, getOutputMetaCached } from "../state/outputMetaCache";
+import { subscribeOutputRefresh } from "../state/outputFreshness";
 import {
   deriveDashboardMeta,
   feedingOutputIds,
@@ -41,6 +42,12 @@ export function useDashboardMeta(
 
   const [outputs, setOutputs] = useState<OutputsById>(() => seedOutputs(outputIds));
   const [summaries, setSummaries] = useState<SummariesById>({});
+  // HEL-2043 (skeptic-final-3 fact line): an apply or an Undo (a source or pipeline rename, an Output change) fires the same
+  // refresh a mounted panel follows; the row re-reads its Outputs and feeding pipelines then, keeps what it shows until the new
+  // answer arrives, and only the newest answer wins. Unmounted, it is not subscribed: no request.
+  const [refreshTick, setRefreshTick] = useState(0);
+  useEffect(() => subscribeOutputRefresh(() => setRefreshTick((n) => n + 1)), []);
+  const outputSeq = useRef(new Map<string, number>());
 
   // Output metadata: fetch each feeding Output not yet held; ignore results after unmount or after
   // the panel set dropped that Output. A failed fetch leaves the Output out (its panel contributes
@@ -53,9 +60,13 @@ export function useDashboardMeta(
         setOutputs((prev) => (prev[id] === held ? prev : { ...prev, [id]: held }));
         continue;
       }
+      const seq = (outputSeq.current.get(id) ?? 0) + 1;
+      outputSeq.current.set(id, seq);
       fetchOutputMeta(id)
         .then((output) => {
-          if (!cancelled) setOutputs((prev) => ({ ...prev, [id]: output }));
+          if (!cancelled && outputSeq.current.get(id) === seq) {
+            setOutputs((prev) => ({ ...prev, [id]: output }));
+          }
         })
         .catch(() => undefined);
     }
@@ -64,7 +75,7 @@ export function useDashboardMeta(
     };
     // `outputIds` is stable for a given `outputKey`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [outputKey]);
+  }, [outputKey, refreshTick]);
 
   const pipelineIds = useMemo(() => feedingPipelineIds(panels, outputs), [panels, outputs]);
   const pipelineKey = pipelineIds.join("|");
@@ -74,6 +85,7 @@ export function useDashboardMeta(
   const requested = useRef(new Set<string>());
   const requestedFor = useRef<string | null>(null);
   const unsubscribes = useRef(new Map<string, () => void>());
+  const seenTick = useRef(0);
 
   useEffect(() => {
     const subs = unsubscribes.current;
@@ -93,6 +105,8 @@ export function useDashboardMeta(
       requested.current.clear();
     }
 
+    const tickChanged = seenTick.current !== refreshTick;
+    seenTick.current = refreshTick;
     const load = (id: string) => {
       const seq = (requestSeq.current.get(id) ?? 0) + 1;
       requestSeq.current.set(id, seq);
@@ -120,6 +134,8 @@ export function useDashboardMeta(
       if (!requested.current.has(id)) {
         requested.current.add(id);
         load(id);
+      } else if (tickChanged) {
+        load(id);
       }
       if (!unsubscribes.current.has(id)) {
         unsubscribes.current.set(
@@ -137,7 +153,7 @@ export function useDashboardMeta(
     }
     // `pipelineIds` is stable for a given `pipelineKey`.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pipelineKey, dashboardId]);
+  }, [pipelineKey, dashboardId, refreshTick]);
 
   return useMemo(
     () => deriveDashboardMeta(panels, outputs, summaries),

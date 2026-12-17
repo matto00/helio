@@ -1,0 +1,78 @@
+Run starting. Expected test count is: 0
+AssistantProposalOutcomeApplySpec:
+applying a dashboard proposal
+- should create the dashboard once and record `applied` with a link to it
+- should run exactly one apply when a second apply arrives while the first is held on a latch
+- should run exactly one of two applies that both passed the early read and race for the claim
+- should never overwrite a row that is no longer `applying` when the apply finishes
+- should answer 409 `applied` for a late second apply and create nothing twice
+- should record a retryable `failed` for a refusal before any write, and let the retry run
+- should record a terminal `failed` when a panel write fails after the dashboard exists, and refuse the retry
+applying a pipeline proposal
+- should create the pipeline and record `applied` with a link to it
+- should record a retryable `failed` when the dry run refuses it, creating nothing
+applying a combined proposal
+- should create the pipeline then the dashboard and link both, in that order
+- should record a terminal `failed` when the dashboard phase fails, with the pipeline rolled back
+- should record a retryable `failed` when the pipeline dry run inside it refuses, creating nothing
+AssistantProposalOutcomeSeamSpec:
+the proposal-outcome bodies
+- should equal the committed fixtures
+AssistantProposalOutcomeFailureSpec:
+a patch set that fails part-way
+- should be a retryable `failed` when every edit it made was rolled back, leaving the target as it was, and the retry applies
+- should be a terminal `failed`, never stuck `applying`, when a write throws after an earlier edit applied
+a dashboard proposal whose write throws
+- should be a terminal `failed` that says it stopped unexpectedly, with the dashboard left behind and the retry refused
+AssistantProposalOutcomeRunGuardSpec:
+a pipeline proposal whose run is refused after the pipeline was created
+- should be a terminal `failed` with nothing left behind, and the retry is refused (409), not run again
+AssistantPatchProposalLinksSpec:
+the links of a patch-set outcome (D4), remaining rows
+- should link a panel update to the dashboard that holds the panel
+- should link a panel delete to the dashboard that held the panel
+- should link a dashboard update to the dashboard
+- should link a pipeline step create to its pipeline (the target's parent)
+- should link a pipeline step update to the pipeline that owns the step
+- should link a pipeline step delete to the pipeline that owned the step
+- should link an Output create to its pipeline (the target's parent)
+- should link an Output update to the pipeline that owns the Output
+- should link an Output delete to the pipeline that owned the Output
+- should link a data source create to the created source, by its new id
+- should link a data source update to the source
+- should note a data source delete without a link
+- should note a pipeline delete without a link
+- should link each pipeline once when several edits touch it, in edit order
+AssistantProposalOutcomeDecisionSpec:
+rejecting a proposal
+- should record `rejected`, create nothing, and make a later apply a 409
+- should answer 409 with the applied outcome when the proposal was already applied
+- should turn a retryable `failed` into `rejected`
+a superseded proposal
+- should answer 409 PROPOSAL_REPLACED on apply and reject, recording and creating nothing
+an id that is not a successful proposal of a conversation the caller owns
+- should be a 404 and record nothing, for an unknown id, an errored result, a foreign conversation, and repeated ids
+- should be a 400 with no row for a body of another kind or one that does not decode
+the outcome on conversation responses (D5)
+- should be carried by create, GET and the replay of a message, and survive a later message
+an `applying` outcome older than 30 minutes (D6)
+- should read as `interrupted`, refuse apply and reject, and let a late finalize record the true outcome
+AssistantProposalOutcomeConverseSpec:
+POST /assistant-conversations/:id/converse
+- should carry the recorded proposal outcomes on its answer and on an idempotent replay
+- should read the outcomes recorded in the table through the real service and repository, on the answer and on a replay
+AssistantPatchProposalOutcomeSpec:
+a patch-set proposal
+- should apply with fresh fingerprints, record `applied`, link the dashboard and carry the application id
+- should answer 409 `applied` (not PATCH_SET_STALE) for a second apply carrying the OLD fingerprints
+- should answer 409 PATCH_SET_STALE with the stale targets and record nothing when the target changed after the preview
+- should record a terminal `failed` when the proposal id was already applied elsewhere, ignoring any body proposalId
+the links of a patch-set outcome (D4)
+- should link a created dashboard by its new id, and note a deleted one without a link
+- should link the dashboard of a created panel
+- should link the pipeline of a created pipeline
+Run completed in 45 seconds, 182 milliseconds.
+Total number of tests run: 48
+Suites: completed 8, aborted 0
+Tests: succeeded 48, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.

@@ -1,0 +1,17 @@
+Run starting. Expected test count is: 0
+AssistantPatchProposalOutcomeSpec:
+a patch-set proposal
+- should apply with fresh fingerprints, record `applied`, link the dashboard and carry the application id
+- should answer 409 `applied` (not PATCH_SET_STALE) for a second apply carrying the OLD fingerprints
+- should answer 409 PATCH_SET_STALE with the stale targets and record nothing when the target changed after the preview
+- should record a terminal `failed` when the proposal id was already applied elsewhere, ignoring any body proposalId *** FAILED ***
+  "applied" was not equal to "failed" (AssistantPatchProposalOutcomeSpec.scala:76)
+the links of a patch-set outcome (D4)
+- should link a created dashboard by its new id, and note a deleted one without a link
+- should link the dashboard of a created panel
+- should link the pipeline of a created pipeline
+Run completed in 6 seconds, 116 milliseconds.
+Total number of tests run: 7
+Suites: completed 1, aborted 0
+Tests: succeeded 6, failed 1, canceled 0, ignored 0, pending 0
+*** 1 TEST FAILED ***

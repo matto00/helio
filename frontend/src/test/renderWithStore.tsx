@@ -7,6 +7,7 @@ import { MemoryRouter } from "react-router-dom";
 import { defaultDashboardLayout } from "../features/dashboards/state/dashboardLayout";
 import { assistantConversationsReducer } from "../features/assistant/state/assistantConversationsSlice";
 import { assistantModelsReducer } from "../features/assistant/state/assistantModelsSlice";
+import { proposalOutcomesReducer } from "../features/assistant/state/proposalOutcomesSlice";
 import { auditEventsReducer } from "../features/audit/state/auditEventsSlice";
 import { authReducer } from "../features/auth/state/authSlice";
 import { connectorsReducer } from "../features/connectors/state/connectorsSlice";
@@ -237,6 +238,7 @@ export function renderWithStore(
   const reducer = {
     assistantConversations: assistantConversationsReducer,
     assistantModels: assistantModelsReducer,
+    proposalOutcomes: proposalOutcomesReducer,
     auditEvents: auditEventsReducer,
     auth: authReducer,
     connectors: connectorsReducer,
@@ -321,6 +323,7 @@ export function renderWithStore(
           items: preloadedState.pipelines?.items ?? [],
           status: preloadedState.pipelines?.status ?? "idle",
           error: preloadedState.pipelines?.error ?? null,
+          definitionChangedOutside: { pipelineId: null, seq: 0 },
         },
         onboarding: {
           active: preloadedState.onboarding?.active ?? false,

@@ -1,0 +1,4 @@
+[info] - should keep the link with a generic label when the lookup throws *** FAILED ***
+[info] - should keep the link with a generic label when the lookup returns a failed Future *** FAILED ***
+[info] Tests: succeeded 1, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***

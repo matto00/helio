@@ -1,0 +1,26 @@
+Run starting. Expected test count is: 0
+AssistantProposalOutcomeDecisionSpec:
+rejecting a proposal
+- should record `rejected`, create nothing, and make a later apply a 409
+- should answer 409 with the applied outcome when the proposal was already applied
+- should turn a retryable `failed` into `rejected`
+a superseded proposal
+- should answer 409 PROPOSAL_REPLACED on apply and reject, recording and creating nothing
+an id that is not a successful proposal of a conversation the caller owns
+- should be a 404 and record nothing, for an unknown id, an errored result, a foreign conversation, and repeated ids
+- should be a 400 with no row for a body of another kind or one that does not decode
+the outcome on conversation responses (D5)
+- should be carried by create, GET and the replay of a message, and survive a later message
+an `applying` outcome older than 30 minutes (D6)
+- should read as `interrupted`, refuse apply and reject, and let a late finalize record the true outcome
+AssistantProposalOutcomeConverseSpec:
+POST /assistant-conversations/:id/converse
+- should carry the recorded proposal outcomes on its answer and on an idempotent replay *** FAILED ***
+  Vector() was not equal to Vector("tu_1") (AssistantProposalOutcomeConverseSpec.scala:64)
+- should read the outcomes recorded in the table through the real service and repository, on the answer and on a replay *** FAILED ***
+  first Vector() was not equal to Vector("tu_real") (AssistantProposalOutcomeConverseSpec.scala:87)
+Run completed in 12 seconds, 598 milliseconds.
+Total number of tests run: 10
+Suites: completed 2, aborted 0
+Tests: succeeded 8, failed 2, canceled 0, ignored 0, pending 0
+*** 2 TESTS FAILED ***

@@ -78,6 +78,9 @@ export interface PipelinesState {
   /** Open/closed state for CreatePipelineModal — controlled from the sidebar's
    * + button so the page itself doesn't need to own modal state. */
   createModalOpen: boolean;
+  // HEL-2043 (evaluation-5): bumped when an assistant apply or Undo changed the definition of the pipeline the app holds, so
+  // an open pipeline page (which keeps its own copy of the steps) reads the saved definition again.
+  definitionChangedOutside: { pipelineId: string | null; seq: number };
   // Per-pipeline schedule (HEL-416). `null` means "no schedule set" — a
   // domain state, not an error (design D5, mirrors the retired type-registry slice's
   // 409-branching precedent for expected non-2xx responses).
@@ -136,6 +139,7 @@ export const initialState: PipelinesState = {
   analyzeStatus: {},
   analyzeError: {},
   createModalOpen: false,
+  definitionChangedOutside: { pipelineId: null, seq: 0 },
   schedule: {},
   scheduleStatus: {},
   scheduleError: {},

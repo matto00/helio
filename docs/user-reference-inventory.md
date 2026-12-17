@@ -20,6 +20,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `api_tokens`                   | `user_id`              | CASCADE   |
 | `assistant_conversations`      | `owner_id`             | NO ACTION |
 | `assistant_daily_usage`        | `user_id`              | NO ACTION |
+| `assistant_proposal_outcomes`  | `owner_id`             | CASCADE   |
 | `authoring_conversations`      | `owner_id`             | NO ACTION |
 | `connector_completion_tokens`  | `user_id`              | CASCADE   |
 | `connector_credentials`        | `user_id`              | CASCADE   |

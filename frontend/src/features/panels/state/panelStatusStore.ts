@@ -7,7 +7,7 @@
 
 import { fetchDashboardPanelStatus } from "../services/panelStatusService";
 import { declareSessionResetCoverage } from "../../../shared/session/sessionReset";
-import { onFreshnessReset } from "./outputFreshness";
+import { onFreshnessReset, subscribeOutputRefresh } from "./outputFreshness";
 
 /** How often a visible page re-reads the status. Run-finish latency for a grantee is up to one interval plus the rows read. */
 export const PANEL_STATUS_POLL_MS = 15000;
@@ -218,6 +218,12 @@ function clearAll(): void {
     visibilityHooked = false;
   }
 }
+
+// HEL-2043: an apply or an Undo may have repaired (or broken) an Output behind a listened dashboard: read each now instead of at the
+// next poll. Only dashboards with a listener have an entry, so nothing is requested for a dashboard nobody shows.
+subscribeOutputRefresh(() => {
+  for (const dashboardId of entries.keys()) refreshPanelStatusNow(dashboardId);
+});
 
 // Logout / account switch: forget every snapshot with the rest of the freshness state.
 onFreshnessReset(clearAll);

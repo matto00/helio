@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "./ActiveConversationPanel.css";
@@ -11,7 +11,9 @@ import { answerGroupModels } from "../answerModels";
 import { buildConversationNameIndex } from "../conversationNameIndex";
 import { useStickToBottom } from "../hooks/useStickToBottom";
 import { modelLabelFor } from "../modelOptions";
-import { extractProposal } from "../proposalExtraction";
+import { extractProposals } from "../proposalExtraction";
+import { placeProposals } from "./proposalCard/proposalPlacement";
+import { ProposalCard } from "./proposalCard/ProposalCard";
 import { MessageComposer } from "./MessageComposer";
 import { MessageTurn } from "./MessageTurn";
 import { ProposalHandoff } from "./ProposalHandoff";
@@ -124,6 +126,14 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
     [activeConversation.data?.transcript, storeNameIndex],
   );
 
+  // HEL-2043 D8: the transcript's proposals, memoised on the transcript. The patch input is rebuilt on every extraction
+  // (`withMintedProposalId`), and the card previews whenever that object changes, so a render must not re-extract.
+  const transcriptProposals = useMemo(
+    () => extractProposals(activeConversation.data?.transcript ?? []),
+    [activeConversation.data?.transcript],
+  );
+  const placedProposals = useMemo(() => placeProposals(transcriptProposals), [transcriptProposals]);
+
   if (isFreeTier) {
     return (
       <div className="active-conversation-panel active-conversation-panel--empty">
@@ -182,7 +192,9 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
     const data = activeConversation.data!;
     const transcript = data.transcript;
     const toolResultsById = buildToolResultsById(transcript);
-    const proposalExtraction = extractProposal(transcript);
+    // HEL-2043 D8: a dashboard or patch-set proposal is a card after the turn that proposed it (only the newest is
+    // actionable); a pipeline or combined proposal keeps the hand-off below until HEL-2156.
+    const newestProposal = transcriptProposals[transcriptProposals.length - 1];
     const answerModels = answerGroupModels(transcript, isVisibleTextBlock);
 
     // HEL-667 design.md D5 — `lastTurnOutcome` describes the MOST RECENTLY completed turn (the
@@ -221,56 +233,71 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
           role="log"
           aria-live="polite"
         >
-          {transcript.map((turn, turnIndex) =>
-            turn.content.map((block, blockIndex) => {
-              const key = `${turnIndex}-${blockIndex}`;
-              if (block.blockType === "text") {
-                // HEL-1636: a blank text block (saved by a model that opened with an omitted
-                // thinking block) renders no bubble; the same predicate gates the fallback below.
-                if (!isVisibleTextBlock(block)) return null;
-                const isMostRecentTurn = key === lastBlockKey;
-                return (
-                  <MessageTurn
-                    key={key}
-                    role={turn.role}
-                    text={block.text}
-                    hopBudgetExhausted={
-                      isMostRecentTurn && Boolean(lastTurnOutcome?.hopBudgetExhausted)
-                    }
-                    stopReason={
-                      isMostRecentTurn &&
-                      (lastTurnOutcome?.stopReason === "failure_budget" ||
-                        lastTurnOutcome?.stopReason === "input_budget")
-                        ? lastTurnOutcome.stopReason
-                        : undefined
-                    }
-                    searchedWithNoResults={
-                      isMostRecentTurn && Boolean(lastTurnOutcome?.searchedWithNoResults)
-                    }
-                    modelLabel={
-                      answerModels.has(key)
-                        ? modelLabelFor(assistantModels, answerModels.get(key)!)
-                        : undefined
-                    }
-                    nameIndex={nameIndex}
+          {transcript.map((turn, turnIndex) => (
+            <Fragment key={turnIndex}>
+              {turn.content.map((block, blockIndex) => {
+                const key = `${turnIndex}-${blockIndex}`;
+                if (block.blockType === "text") {
+                  // HEL-1636: a blank text block (saved by a model that opened with an omitted
+                  // thinking block) renders no bubble; the same predicate gates the fallback below.
+                  if (!isVisibleTextBlock(block)) return null;
+                  const isMostRecentTurn = key === lastBlockKey;
+                  return (
+                    <MessageTurn
+                      key={key}
+                      role={turn.role}
+                      text={block.text}
+                      hopBudgetExhausted={
+                        isMostRecentTurn && Boolean(lastTurnOutcome?.hopBudgetExhausted)
+                      }
+                      stopReason={
+                        isMostRecentTurn &&
+                        (lastTurnOutcome?.stopReason === "failure_budget" ||
+                          lastTurnOutcome?.stopReason === "input_budget")
+                          ? lastTurnOutcome.stopReason
+                          : undefined
+                      }
+                      searchedWithNoResults={
+                        isMostRecentTurn && Boolean(lastTurnOutcome?.searchedWithNoResults)
+                      }
+                      modelLabel={
+                        answerModels.has(key)
+                          ? modelLabelFor(assistantModels, answerModels.get(key)!)
+                          : undefined
+                      }
+                      nameIndex={nameIndex}
+                    />
+                  );
+                }
+                if (block.blockType === "tool_use" || block.blockType === "server_tool_use") {
+                  return (
+                    <ToolCallIndicator
+                      key={key}
+                      toolUse={block}
+                      result={toolResultsById.get(block.id) ?? null}
+                      index={nameIndex}
+                    />
+                  );
+                }
+                // `tool_result` and `web_search_tool_result` blocks render via their paired call row above,
+                // never standalone.
+                return null;
+              })}
+              {placedProposals
+                .get(turnIndex)
+                ?.filter(
+                  ({ proposal }) => proposal.kind === "dashboard" || proposal.kind === "patch",
+                )
+                .map(({ proposal, replaced }) => (
+                  <ProposalCard
+                    key={proposal.toolUseId}
+                    conversationId={data.id}
+                    proposal={proposal}
+                    replaced={replaced}
                   />
-                );
-              }
-              if (block.blockType === "tool_use" || block.blockType === "server_tool_use") {
-                return (
-                  <ToolCallIndicator
-                    key={key}
-                    toolUse={block}
-                    result={toolResultsById.get(block.id) ?? null}
-                    index={nameIndex}
-                  />
-                );
-              }
-              // `tool_result` and `web_search_tool_result` blocks render via their paired call row above,
-              // never standalone.
-              return null;
-            }),
-          )}
+                ))}
+            </Fragment>
+          ))}
           {showHopBudgetFallback && (
             <MessageTurn
               role="assistant"
@@ -280,7 +307,12 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
             />
           )}
         </div>
-        {proposalExtraction && <ProposalHandoff extraction={proposalExtraction} />}
+        {newestProposal &&
+          (newestProposal.kind === "pipeline" || newestProposal.kind === "combined") && (
+            <ProposalHandoff
+              extraction={{ kind: newestProposal.kind, input: newestProposal.input }}
+            />
+          )}
       </>
     );
   }

@@ -108,6 +108,15 @@ final class CombinedProposalService(
       combined: CombinedProposal,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, CombinedProposalApplyResponse]] =
+    prewrite(combined, user).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(_)  => write(combined, user)
+    }
+
+  /** HEL-2043 D2a: everything `apply` checks BEFORE its first write (no side effects, so a refusal here is safe to retry):
+   *  the checks it runs ahead of the pipeline phase, then the pipeline service's own `prewrite` (a dry-run refusal inside a
+   *  combined proposal writes nothing either). */
+  def prewrite(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
     validateOutputRefPositions(combined.dashboard.panels) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
@@ -123,14 +132,18 @@ final class CombinedProposalService(
               case Right(_) =>
                 dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
                   case Left(err) => Future.successful(Left(err))
-                  case Right(_) =>
-                    pipelineProposalService.apply(combined.pipeline, user).flatMap {
-                      case Left(err) => Future.successful(Left(err))
-                      case Right(pipelineResp) => applyDashboardPhase(combined, pipelineResp, user)
-                    }
+                  case Right(_)  => pipelineProposalService.prewrite(combined.pipeline, user)
                 }
             }
         }
+    }
+
+  /** HEL-2043 D2a: `apply` from its first write on: the pipeline phase, then the dashboard phase (the pipeline is rolled back on a
+   *  dashboard failure it saw). */
+  private[services] def write(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, CombinedProposalApplyResponse]] =
+    pipelineProposalService.write(combined.pipeline, user).flatMap {
+      case Left(err)           => Future.successful(Left(err))
+      case Right(pipelineResp) => applyDashboardPhase(combined, pipelineResp, user)
     }
 
   /** Resolves the `$pipelineOutput` sentinel against the just-applied pipeline's real

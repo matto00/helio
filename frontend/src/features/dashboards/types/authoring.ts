@@ -12,10 +12,6 @@ export type AuthoringErrorKind =
   | "EmptyWorkspace"
   | "BudgetExceeded";
 
-/** `{outcome}` accepted by `POST /api/authoring/requests/:id/outcome` (HEL-401 design.md D4) — the
- *  telemetry-only correlation signal Proposal Review's Accept/Reject actions fire. */
-export type AuthoringOutcome = "accepted" | "rejected";
-
 /** One human-readable turn in the visible thread — mirrors
  *  `AuthoringConversationProtocol.scala`'s `AuthoringDisplayTurn` (HEL-397
  *  design.md D6). A user turn's `text` is the typed text verbatim; an

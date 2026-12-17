@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
 
 import type { useAppDispatch } from "../../../hooks/reduxHooks";
@@ -12,7 +12,9 @@ import type { Output } from "../types/output";
 import type { PipelineRoot } from "../types/pipelineStep";
 import type { Step } from "../types/step";
 import { buildDraftSaveRequest, noticeForSaveError } from "./draftSaveRequest";
-import { overlayHasOutputChange } from "../state/pipelineDraft";
+import { hasDraft as overlayHasDraft, overlayHasOutputChange } from "../state/pipelineDraft";
+import { definitionMatchesBase } from "../state/pipelineDraftCompare";
+import { pipelineStepToStep } from "../state/stepNarrowing";
 import type { DraftCascadePrompt, DraftNotice } from "./draftSaveRequest";
 import type { PipelineDraft } from "./usePipelineDraft";
 import { usePipelineDraftAdopt } from "./usePipelineDraftAdopt";
@@ -72,6 +74,16 @@ export function usePipelineDraftSave({
   const [notice, setNotice] = useState<DraftNotice | null>(null);
   const [cascade, setCascade] = useState<DraftCascadePrompt | null>(null);
   const mountedRef = useRef(true);
+  // HEL-2043 (cycle 7): the notice as of the last commit, so Discard can tell whether the page already shows the stale notice.
+  const noticeRef = useRef(notice);
+  useLayoutEffect(() => {
+    noticeRef.current = notice;
+  }, [notice]);
+  // An assistant change that landed while a save was in flight is read when that save settles (design.md D8).
+  const syncAfterSaveRef = useRef(false);
+  const syncWithSavedRef = useRef<() => Promise<void>>(() => Promise.resolve());
+  // What the Undo hook calls when an undo that followed a stale Discard fails: the page then re-reads the saved pipeline.
+  const resyncRef = useRef<() => Promise<void>>(() => Promise.resolve());
   useEffect(() => {
     mountedRef.current = true;
     return () => {
@@ -96,6 +108,7 @@ export function usePipelineDraftSave({
       mountedRef,
       setNotice,
       adoptDefinition,
+      resyncRef,
     });
   const settleSaved = usePipelineDraftSettle({
     draft,
@@ -192,6 +205,10 @@ export function usePipelineDraftSave({
       } finally {
         draftSaveInFlightRef.current = false;
         if (mountedRef.current) setSaving(false);
+        if (syncAfterSaveRef.current) {
+          syncAfterSaveRef.current = false;
+          if (mountedRef.current) void syncWithSavedRef.current();
+        }
       }
     },
     [
@@ -248,6 +265,95 @@ export function usePipelineDraftSave({
     }
   }, [id, adoptDefinition, draft, outputsLoaded]);
 
+  /** Reads the saved definition and says whether it differs from what the page shows; `null` when the read cannot be used (a
+   *  failed read, an unmounted page, another session). */
+  const readSavedChange = useCallback(async () => {
+    if (!id) return null;
+    const startEpoch = getSessionEpoch();
+    try {
+      const summary = await getPipelineWithDefinition(id);
+      const definition = summary.definition;
+      if (!mountedRef.current || !definition || getSessionEpoch() !== startEpoch) return null;
+      const unchanged = definitionMatchesBase(
+        { steps: definition.steps.map(pipelineStepToStep), outputs: definition.outputs },
+        stepsRef.current.filter((s) => !/^step-\d+$/.test(s.id)),
+        outputsLoaded ? allOutputsRef.current : null,
+      );
+      return { definition, roots: summary.roots, unchanged };
+    } catch {
+      return null;
+    }
+  }, [id, stepsRef, allOutputsRef, outputsLoaded]);
+
+  /** HEL-2043 (evaluation-5): the saved pipeline may have changed outside this page (an assistant apply or Undo while it is
+   *  open). Reads the saved definition; when it is what the page already shows (its own save, an edit that changed nothing)
+   *  nothing happens. With no draft the page adopts it (the changed steps re-run analyze); with a draft open the draft is
+   *  kept and flagged stale, which shows the existing "changed since you started editing" notice. A change that lands while a
+   *  save is in flight is read when that save settles (cycle 7), whether it succeeded or was refused. */
+  const syncWithSaved = useCallback(async () => {
+    if (!id) return;
+    if (draftSaveInFlightRef.current) {
+      syncAfterSaveRef.current = true;
+      return;
+    }
+    const read = await readSavedChange();
+    if (read === null || read.unchanged) return;
+    if (draftSaveInFlightRef.current) {
+      syncAfterSaveRef.current = true;
+      return;
+    }
+    if (overlayHasDraft(draft.overlayRef.current)) draft.markStale();
+    else {
+      adoptDefinition(id, { ...read.definition, roots: read.roots });
+      setNotice((prev) => (prev?.kind === "stale" ? null : prev));
+    }
+  }, [id, draft, draftSaveInFlightRef, readSavedChange, adoptDefinition]);
+  useLayoutEffect(() => {
+    syncWithSavedRef.current = syncWithSaved;
+  }, [syncWithSaved]);
+
+  /** HEL-2043 (cycle 7): re-reads the saved pipeline after a Discard (or a failed undo) that followed a stale draft, so the page
+   *  never keeps the steps the draft was made from. Its own overlay check: `overlayRef` still holds the discarded overlay
+   *  until the layout effect runs, so it is read only after the read has returned. */
+  const resyncAfterStale = useCallback(async (): Promise<"settled" | "stale" | "unread"> => {
+    if (!id) return "unread";
+    const read = await readSavedChange();
+    if (read === null) return "unread";
+    if (overlayHasDraft(draft.overlayRef.current)) {
+      // The reader started a new edit while the read was out: it is kept, over the steps it was made from.
+      if (!read.unchanged) {
+        draft.markStale();
+        return "stale";
+      }
+      return "settled";
+    }
+    if (!read.unchanged) adoptDefinition(id, { ...read.definition, roots: read.roots });
+    return "settled";
+  }, [id, draft, readSavedChange, adoptDefinition]);
+  useLayoutEffect(() => {
+    resyncRef.current = async () => void (await resyncAfterStale());
+  }, [resyncAfterStale]);
+
+  /** Discard on every surface. A normal draft is dropped with no request; a draft the saved pipeline moved away from (an
+   *  assistant apply, another client) is dropped and the saved pipeline is read, so the page shows it, not the old steps. */
+  const discardNow = useCallback(async () => {
+    const wasStale = draft.staleRestoredRef.current || noticeRef.current?.kind === "stale";
+    draft.discard();
+    if (!wasStale) return;
+    setNotice({ kind: "stale" });
+    if (draftSaveInFlightRef.current) {
+      syncAfterSaveRef.current = true;
+      return;
+    }
+    if ((await resyncAfterStale()) === "settled") setNotice(null);
+  }, [draft, draftSaveInFlightRef, resyncAfterStale]);
+  // One identity for the page's life (HEL-1809): the header memoises on it, and `draft` changes on every edit.
+  const discardNowRef = useRef(discardNow);
+  useLayoutEffect(() => {
+    discardNowRef.current = discardNow;
+  }, [discardNow]);
+  const discardDraft = useCallback(() => discardNowRef.current(), []);
+
   const dismissNotice = useCallback(() => setNotice(null), []);
 
   return {
@@ -258,6 +364,8 @@ export function usePipelineDraftSave({
     confirmCascade,
     cancelCascade,
     reload,
+    syncWithSaved,
+    discardDraft,
     dismissNotice,
     confirmUndoWithDraft,
   };

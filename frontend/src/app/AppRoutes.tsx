@@ -29,6 +29,7 @@ import { RouteSuspense } from "../shared/ui/SuspenseFallback";
 import { OwnerOnly } from "../features/adminUsage/ui/OwnerOnly";
 import { AppShell } from "./App";
 import { Compass } from "lucide-react";
+import { IS_DEV } from "../config/env";
 
 // HEL-512 — reached only from NL-authoring's "review proposal" hand-off, not on the critical
 // path of any other route; loaded via a dynamic `import()` so its module graph doesn't ship on
@@ -150,14 +151,18 @@ export function AppRoutes() {
               </OwnerOnly>
             }
           />
-          <Route
-            path="/proposals/review"
-            element={
-              <RouteSuspense key="ProposalReviewPage">
-                <ProposalReviewPage />
-              </RouteSuspense>
-            }
-          />
+          {/* HEL-2043 D10: the demo-fixture review screen is DEV-only (hel1584's motion spec runs the dev build); a
+              dashboard proposal is reviewed in the assistant conversation. */}
+          {IS_DEV && (
+            <Route
+              path="/proposals/review"
+              element={
+                <RouteSuspense key="ProposalReviewPage">
+                  <ProposalReviewPage />
+                </RouteSuspense>
+              }
+            />
+          )}
           <Route path="/patch-sets/review" element={<PatchSetReviewPage />} />
           <Route
             path="/pipeline-proposals/review"

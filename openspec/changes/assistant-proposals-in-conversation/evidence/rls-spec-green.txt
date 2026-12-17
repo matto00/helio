@@ -1,0 +1,17 @@
+Run starting. Expected test count is: 0
+AssistantProposalOutcomeRlsSpec:
+V159 assistant_proposal_outcomes under rls_app (non-owner)
+- should run as NOSUPERUSER NOBYPASSRLS
+- should have RLS enabled and forced with one owner policy that has a WITH CHECK
+- should hide another user's outcomes, refuse cross-user insert/update/delete and refuse no-context access
+- should make a second claim of the same (conversation, tool use) a conflict, whoever asks
+V159 assistant_proposal_outcomes under rls_owner (TABLE OWNER, FORCE matters)
+- should run as NOSUPERUSER NOBYPASSRLS
+- should have RLS enabled and forced with one owner policy that has a WITH CHECK
+- should hide another user's outcomes, refuse cross-user insert/update/delete and refuse no-context access
+- should make a second claim of the same (conversation, tool use) a conflict, whoever asks
+Run completed in 2 seconds, 89 milliseconds.
+Total number of tests run: 8
+Suites: completed 1, aborted 0
+Tests: succeeded 8, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.

@@ -146,10 +146,17 @@ final class DashboardProposalService(
       proposal: DashboardProposal,
       user: AuthenticatedUser
   ): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] =
-    validate(proposal, user).flatMap {
+    prewrite(proposal, user).flatMap {
       case Left(err) => Future.successful(Left(err))
-      case Right(_)  => createAll(proposal, user)
+      case Right(_)  => write(proposal, user)
     }
+
+  /** HEL-2043 D2a: everything `apply` checks BEFORE its first write (no side effects, so a refusal here is safe to retry). */
+  def prewrite(proposal: DashboardProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] = validate(proposal, user)
+
+  /** HEL-2043 D2a: `apply` from its first write on (a dashboard, then its panels and layout, deleted again on a failure it saw). */
+  private[services] def write(proposal: DashboardProposal, user: AuthenticatedUser): Future[Either[ServiceError, (Dashboard, Vector[Panel])]] =
+    createAll(proposal, user)
 
   /** Structural validation — no side effects; fails on the first bad panel so a
    *  malformed proposal creates nothing. */

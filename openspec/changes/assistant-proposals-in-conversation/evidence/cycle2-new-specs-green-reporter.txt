@@ -1,0 +1,28 @@
+Run starting. Expected test count is: 0
+AssistantPatchProposalLinksSpec:
+the links of a patch-set outcome (D4), remaining rows
+- should link a panel update to the dashboard that holds the panel
+- should link a panel delete to the dashboard that held the panel
+- should link a dashboard update to the dashboard
+- should link a pipeline step create to its pipeline (the target's parent)
+- should link a pipeline step update to the pipeline that owns the step
+- should link a pipeline step delete to the pipeline that owned the step
+- should link an Output create to its pipeline (the target's parent)
+- should link an Output update to the pipeline that owns the Output
+- should link an Output delete to the pipeline that owned the Output
+- should link a data source create to the created source, by its new id
+- should link a data source update to the source
+- should note a data source delete without a link
+- should note a pipeline delete without a link
+- should link each pipeline once when several edits touch it, in edit order
+AssistantProposalOutcomeFailureSpec:
+a patch set that fails part-way
+- should be a retryable `failed` when every edit it made was rolled back, leaving the target as it was, and the retry applies
+- should be a terminal `failed`, never stuck `applying`, when a write throws after an earlier edit applied
+a dashboard proposal whose write throws
+- should be a terminal `failed` that says it stopped unexpectedly, with the dashboard left behind and the retry refused
+Run completed in 12 seconds, 629 milliseconds.
+Total number of tests run: 17
+Suites: completed 2, aborted 0
+Tests: succeeded 17, failed 0, canceled 0, ignored 0, pending 0
+All tests passed.

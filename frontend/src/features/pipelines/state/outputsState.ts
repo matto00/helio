@@ -61,6 +61,8 @@ export interface OutputsState {
   allItems: Output[];
   allStatus: AsyncStatus;
   allError: string | null;
+  /** The newest all-Outputs read; only its answer may write `allItems` (an older one landing late is dropped). */
+  allRequestId: string | null;
 }
 
 export const initialState: OutputsState = {
@@ -78,4 +80,5 @@ export const initialState: OutputsState = {
   allItems: [],
   allStatus: "idle",
   allError: null,
+  allRequestId: null,
 };

@@ -7,10 +7,12 @@ import {
 import { isAxiosError } from "axios";
 
 import { dashboardRemoved, dashboardUpserted } from "../../dashboards/state/dashboardsSlice";
+import { withPendingLayoutKept } from "../../dashboards/state/dashboardsSliceHelpers";
 import type { Dashboard } from "../../dashboards/types/dashboard";
 import { fetchPanels, markDashboardPanelsStale } from "../../panels/state/panelsSlice";
 import { fetchSourceReferences, fetchSources } from "../../sources/state/sourcesSlice";
 import type { RootState } from "../../../store/store";
+import { refreshListsForEdits } from "./refreshListsForEdits";
 import {
   applyPatchSet as applyPatchSetRequest,
   previewPatchSet as previewPatchSetRequest,
@@ -201,7 +203,7 @@ export function invalidateAffectedState(
     if (edit.target.kind === "dashboard") {
       const dashboard = asDashboard(outcome.resultingState);
       if (dashboard) {
-        dispatch(dashboardUpserted(dashboard));
+        dispatch(dashboardUpserted(withPendingLayoutKept(dashboard, getState().dashboards)));
       } else if (edit.op === "delete") {
         const deletedId = readStringField(outcome.priorState, "id") ?? edit.target.id;
         if (deletedId) dispatch(dashboardRemoved(deletedId));
@@ -221,20 +223,31 @@ export function invalidateAffectedState(
   if (sourcesRemoved) dispatch(fetchSources());
   if (sourceReferencesChanged) dispatch(fetchSourceReferences());
 
-  touchedPanelDashboardIds.forEach((dashboardId) => {
-    // Read BEFORE dispatching `markDashboardPanelsStale` — that action
-    // clears `loadedDashboardId` to `null` on a match, which would make this
-    // check trivially false if read afterward.
-    if (getState().panels.loadedDashboardId !== dashboardId) return;
-    // Mirrors `panelThunks.ts`'s `createPanel`/`duplicatePanel`: mark stale
-    // THEN immediately re-fetch — marking stale alone would not otherwise
-    // trigger a refetch here, since `App.tsx`'s own `fetchPanels` effect
-    // only re-runs when `selectedDashboardId` itself changes, which
-    // navigating from the review page back to an already-selected dashboard
-    // never does.
-    dispatch(markDashboardPanelsStale(dashboardId));
-    dispatch(fetchPanels(dashboardId));
-  });
+  touchedPanelDashboardIds.forEach((dashboardId) =>
+    refreshLoadedDashboardPanels(dashboardId, dispatch, getState),
+  );
+}
+
+/** A dashboard's panels changed on the server: when it is the one the app has loaded, mark them stale and fetch them
+ *  again; otherwise do nothing (fetching a dashboard that is not loaded would overwrite the visible grid; it loads
+ *  fresh when it is next opened). Shared by every path that applies or undoes panel edits (HEL-2043). */
+export function refreshLoadedDashboardPanels(
+  dashboardId: string,
+  dispatch: ThunkDispatch<RootState, unknown, UnknownAction>,
+  getState: () => RootState,
+): void {
+  // Read BEFORE dispatching `markDashboardPanelsStale` — that action
+  // clears `loadedDashboardId` to `null` on a match, which would make this
+  // check trivially false if read afterward.
+  if (getState().panels.loadedDashboardId !== dashboardId) return;
+  // Mirrors `panelThunks.ts`'s `createPanel`/`duplicatePanel`: mark stale
+  // THEN immediately re-fetch — marking stale alone would not otherwise
+  // trigger a refetch here, since `App.tsx`'s own `fetchPanels` effect
+  // only re-runs when `selectedDashboardId` itself changes, which
+  // navigating from the review page back to an already-selected dashboard
+  // never does.
+  dispatch(markDashboardPanelsStale(dashboardId));
+  dispatch(fetchPanels(dashboardId));
 }
 
 /** Apply an accepted patch set (HEL-406's existing endpoint). Mirrors
@@ -301,6 +314,7 @@ export const undoPatchSet = createAsyncThunk<
     try {
       const response = await undoPatchSetRequest(applicationId);
       invalidateAffectedState(patchSet, response.edits, dispatch, getState);
+      refreshListsForEdits(patchSet.edits, dispatch, getState);
       return response;
     } catch (err) {
       const serverMessage =

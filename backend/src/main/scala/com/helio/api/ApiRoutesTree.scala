@@ -22,9 +22,9 @@ import com.helio.api.routes.proposals._
 import com.helio.api.routes.sources._
 import com.helio.api.routes.workspace._
 import com.helio.domain.model.DashboardId
-import com.helio.api.routes.ask.AskRoutes
 import com.helio.services.pipelines.draftpreview.DraftPreviewConfig
 import com.helio.services.pipelines.PipelineRunGuardConfig
+import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.domain.history.PayloadHistoryConfig
 import com.helio.services.telemetry.ProductTelemetryConfig
 import com.helio.api.routes.telemetry.ProductEventRoutes
@@ -62,6 +62,7 @@ private[api] final class ApiRoutesTree(
     payloadHistoryConfig: PayloadHistoryConfig,
     draftPreviewConfig: DraftPreviewConfig,
     converseRequestTimeout: FiniteDuration,
+    proposalApplyHooks: ProposalApplyHooks,
     log: Logger
 )(implicit system: ActorSystem[_])
     extends Directives
@@ -73,6 +74,10 @@ private[api] final class ApiRoutesTree(
 
   private implicit val ec: ExecutionContextExecutor = system.executionContext
   private implicit val mat: Materializer = SystemMaterializer(system).materializer
+
+  private val assistantRoutes = new AssistantRouteGroup(
+    pipelines, services, dashboardRepo, pipelineRepo, userPreferenceRepo, converseRequestTimeout, proposalApplyHooks
+  )
 
   // HEL-750: no ExceptionHandler/RejectionHandler was registered anywhere in the
   // backend before this. Pekko's default handling for an unhandled exception or
@@ -330,34 +335,14 @@ private[api] final class ApiRoutesTree(
                   pipelineScheduleServiceOpt.fold(reject: Route)(svc => new PipelineScheduleRoutes(svc, authenticatedUser).routes),
                   // HEL-1578: GET /api/home-summary. Mounted unconditionally: it needs only `dbContext`, which is required.
                   new HomeSummaryRoutes(homeSummaryService, authenticatedUser).routes,
-                  // HEL-663: /api/assistant-conversations. HEL-665 (reopened composer ticket)
-                  // design.md D3/D4: assistantServiceOpt is passed in as an independently
-                  // nullable dependency — only the POST /:id/converse route checks it and
-                  // degrades to its own 503 when it's None.
-                  new AssistantConversationRoutes(
-                    assistantConversationService, assistantServiceOpt, chatAccessService, authenticatedUser,
-                    assistantModelPolicy, userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel),
-                    converseRequestTimeout, corsSettings
-                  ).routes,
-                  new AssistantModelRoutes(
-                    assistantModelPolicy, chatAccessService, authenticatedUser,
-                    userId => userPreferenceRepo.getPreferences(userId).map(_.assistantModel)
-                  ).routes,
+                  // HEL-663 / HEL-2043: the assistant's conversation, proposal-outcome and model routes (AssistantRouteGroup).
+                  assistantRoutes.routes(authenticatedUser),
                   // HEL-371: WorkspaceRoutes takes the teardown service as an Option (its own
                   // optionality is unchanged by this ticket) and gates only its `.../teardown`
                   // sub-route on it (design.md D2).
                   new WorkspaceRoutes(Some(workspaceTeardownService), workspaceContextService, authenticatedUser).routes,
-                  // HEL-392: mounted UNCONDITIONALLY (unlike the `.fold(reject)`-gated route
-                  // families above) — a missing ANTHROPIC_API_KEY must degrade this specific
-                  // route to a clean 503, not a bare 404 that looks like the path doesn't exist
-                  // (task 4.2). DashboardAuthoringRoutes itself handles the `None` case.
-                  new DashboardAuthoringRoutes(dashboardAuthoringServiceOpt, authenticatedUser, Some(chatAccessService)).routes,
-                  // HEL-1745: mounted UNCONDITIONALLY (a missing key is a 503, not a 404); signed-in dashboard/Output grantees only.
-                  new AskRoutes(askDataServiceOpt, askAccess, chatAccessService, assistantModelPolicy, authenticatedUser).routes,
-                  // HEL-411: mounted UNCONDITIONALLY, same reasoning as DashboardAuthoringRoutes
-                  // above — a missing ANTHROPIC_API_KEY/DbContext must degrade this route to a
-                  // clean 503, not a bare 404. RefinementRoutes itself handles the `None` case.
-                  new RefinementRoutes(refinementServiceOpt, authenticatedUser, Some(chatAccessService)).routes,
+                  // HEL-392 / HEL-1745 / HEL-411: dashboard authoring, ask-the-data and refinement, mounted unconditionally (AssistantRouteGroup).
+                  assistantRoutes.authoringRoutes(authenticatedUser),
                   // HEL-472 (420-A): same `.fold(reject)`-gated optional-wiring pattern as
                   // metricServiceOpt above — fixtures that don't pass an
                   // AgentPreferencesRepository simply don't get the /api/preferences routes

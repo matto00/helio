@@ -1,0 +1,23 @@
+Cycle 2: `sbt testFull` in 6 shards (HELIO_TEST_SHARD_COUNT=6, HELIO_TEST_SHARD_INDEX=0..5), nice -n 19 sbt -J-Xmx3g, lane DB helio_hel2043,
+after adding the assistant_proposal_outcomes row to docs/user-reference-inventory.md. Lines below are the runner's own summary lines,
+grep-extracted verbatim from the sbt output (the full output is a logback/Flyway flood).
+V119OwnerFkMigrationSpec alone (testOnly): "Tests: succeeded 8, failed 0" (the inventory case, red in the evaluator's run, now passes).
+
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 1946, failed 0, canceled 2, ignored 0, pending 0
+SHARD 0 EXIT 0
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 1981, failed 0, canceled 2, ignored 0, pending 0
+SHARD 1 EXIT 0
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 1940, failed 0, canceled 4, ignored 0, pending 0
+SHARD 2 EXIT 0
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 2146, failed 0, canceled 6, ignored 0, pending 0
+SHARD 3 EXIT 0
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 3033, failed 0, canceled 1, ignored 0, pending 0
+SHARD 4 EXIT 0
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Tests: succeeded 2141, failed 0, canceled 1, ignored 0, pending 0
+SHARD 5 EXIT 0

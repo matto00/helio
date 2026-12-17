@@ -27,6 +27,7 @@ export function TableRenderer({
   columnFilters,
   columnFormats,
   pinnedColumns,
+  refreshSeq,
   formatIntl,
   schema,
   onSortChange,
@@ -64,6 +65,7 @@ export function TableRenderer({
     filteredRows,
     sortState,
     toggleSort,
+    setSort,
     displayRows,
   } = useTableRows({
     paginationRows,
@@ -85,13 +87,18 @@ export function TableRenderer({
       outputId,
       columnOrder,
       pinnedColumns,
+      columnSort,
+      columnFilters,
+      refreshSeq,
       onSortChange,
       onFilterChange,
       canWrite,
       columns,
+      filters,
       setFilters,
       sortState,
       toggleSort,
+      setSort,
     });
 
   // HEL-451 design D4/4.1 — the five-state disclosure matrix, computed from
