@@ -1,0 +1,1311 @@
+FAIL src/features/dashboards/ui/RefinementDialog.aiNotice.test.tsx
+  ● RefinementDialog AI disclosure › shows the sentence once before any turn, ahead of the form
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mOpener[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dashboard actions"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mKebab[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSwitch dashboard[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-label[39m=[32m"Refine with AI"[39m
+          [33mclass[39m=[32m"ui-modal ui-modal--md bottom-sheet refinement-dialog"[39m
+          [33mopen[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__inner"[39m
+          [36m>[39m
+            [36m<header[39m
+              [33mclass[39m=[32m"ui-modal__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__header-text"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33maria-live[39m=[32m"polite"[39m
+                  [33mclass[39m=[32m"ui-modal__title"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                [36m>[39m
+                  [0mRefine with AI[0m
+                [36m</h2>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Close"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                [33mtitle[39m=[32m"Close"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-x"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"16"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"16"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M18 6 6 18"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 6 12 12"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__body"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mdata-bottom-sheet-marker[39m=[32m""[39m
+                [33mhidden[39m=[32m""[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ask-panel"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"refinement-dialog__description"[39m
+                [36m>[39m
+                  [0mDescribe a change to this dashboard. We’ll draft a reviewable patch set — nothing changes until you accept it.[0m
+                [36m</p>[39m
+                [36m<form[39m
+                  [33mclass[39m=[32m"ask-form"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ui-form-field"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"ui-form-field__label"[39m
+                      [33mfor[39m=[32m"_r_0_"[39m
+                    [36m>[39m
+                      [0mDescribe a change[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      [33maria-describedby[39m=[32m"_r_1_"[39m
+                      [33mclass[39m=[32m"ui-textarea ask-form__field"[39m
+                      [33mid[39m=[32m"_r_0_"[39m
+                      [33mplaceholder[39m=[32m"e.g. Add a table of top customers by revenue"[39m
+                      [33mrows[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"ui-form-field__hint"[39m
+                      [33mid[39m=[32m"_r_1_"[39m
+                    [36m>[39m
+                      [0mEnter to send, Shift+Enter for a new line.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ask-form__actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"ui-modal-btn ui-modal-btn--primary"[39m
+                      [33mdisabled[39m=[32m""[39m
+                      [33mtype[39m=[32m"submit"[39m
+                    [36m>[39m
+                      [0mPropose changes[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"sr-only"[39m
+                  [33mrole[39m=[32m"status"[39m
+                [36m/>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</dialog>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      22 |   it("shows the sentence once before any turn, ahead of the form", () => {
+      23 |     renderDialog();
+    > 24 |     const notice = screen.getByText(AI_CONVERSATION_NOTICE);
+         |                           ^
+      25 |     expect(notice).toBeVisible();
+      26 |     expect(screen.getAllByText(AI_CONVERSATION_NOTICE)).toHaveLength(1);
+      27 |     const field = screen.getByLabelText("Describe a change");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/dashboards/ui/RefinementDialog.aiNotice.test.tsx:24:27)
+
+  ● RefinementDialog AI disclosure › still shows it exactly once after several turns
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mOpener[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-label[39m=[32m"Dashboard actions"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mKebab[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mSwitch dashboard[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-label[39m=[32m"Refine with AI"[39m
+          [33mclass[39m=[32m"ui-modal ui-modal--md bottom-sheet refinement-dialog"[39m
+          [33mopen[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__inner"[39m
+          [36m>[39m
+            [36m<header[39m
+              [33mclass[39m=[32m"ui-modal__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__header-text"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33maria-live[39m=[32m"polite"[39m
+                  [33mclass[39m=[32m"ui-modal__title"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                [36m>[39m
+                  [0mRefine with AI[0m
+                [36m</h2>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Close"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                [33mtitle[39m=[32m"Close"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-x"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"16"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"16"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M18 6 6 18"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 6 12 12"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__body"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mdata-bottom-sheet-marker[39m=[32m""[39m
+                [33mhidden[39m=[32m""[39m
+              [36m/>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ask-panel"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"refinement-dialog__description"[39m
+                [36m>[39m
+                  [0mDescribe a change to this dashboard. We’ll draft a reviewable patch set — nothing changes until you accept it.[0m
+                [36m</p>[39m
+                [36m<form[39m
+                  [33mclass[39m=[32m"ask-form"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ui-form-field"[39m
+                  [36m>[39m
+                    [36m<label[39m
+                      [33mclass[39m=[32m"ui-form-field__label"[39m
+                      [33mfor[39m=[32m"_r_3_"[39m
+                    [36m>[39m
+                      [0mDescribe a change[0m
+                    [36m</label>[39m
+                    [36m<textarea[39m
+                      [33maria-describedby[39m=[32m"_r_4_"[39m
+                      [33mclass[39m=[32m"ui-textarea ask-form__field"[39m
+                      [33mid[39m=[32m"_r_3_"[39m
+                      [33mplaceholder[39m=[32m"e.g. Make that a bar chart, group by month"[39m
+                      [33mrows[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"ui-form-field__hint"[39m
+                      [33mid[39m=[32m"_r_4_"[39m
+                    [36m>[39m
+                      [0mEnter to send, Shift+Enter for a new line.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ask-form__actions"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33mclass[39m=[32m"ui-modal-btn ui-modal-btn--primary"[39m
+                      [33mdisabled[39m=[32m""[39m
+                      [33mtype[39m=[32m"submit"[39m
+                    [36m>[39m
+                      [0mSend[0m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</form>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"sr-only"[39m
+                  [33mrole[39m=[32m"status"[39m
+                [36m>[39m
+                  [0mPatch set ready.[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"Conversation"[39m
+                  [33mclass[39m=[32m"refinement-dialog__thread"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--user"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mYou[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [0mFirst change[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--assistant"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mAssistant[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"message-turn__markdown"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mdata-testid[39m=[32m"markdown-content"[39m
+                        [36m>[39m
+                          [0mChange chart type[0m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--user"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mYou[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [0mSecond change[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--assistant"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mAssistant[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"message-turn__markdown"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mdata-testid[39m=[32m"markdown-content"[39m
+                        [36m>[39m
+                          [0mChange chart type[0m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--user"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mYou[0m
+                    [36m</span>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [0mThird change[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"message-turn message-turn--assistant"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+                    [36m>[39m
+                      [0mAssistant[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      [33mclass[39m=[32m"message-turn__text"[39m
+                    [36m>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"message-turn__markdown"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mdata-testid[39m=[32m"markdown-content"[39m
+                        [36m>[39m
+                          [0mChange chart type[0m
+                        [36m</div>[39m
+                      [36m</div>[39m
+                    [36m</div>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"refinement-dialog__review"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"ui-modal-btn"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mReview & apply[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</dialog>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      42 |     }
+      43 |     expect(screen.getAllByText("Third change")).toHaveLength(1);
+    > 44 |     expect(screen.getAllByText(AI_CONVERSATION_NOTICE)).toHaveLength(1);
+         |                   ^
+      45 |   });
+      46 | });
+      47 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/dashboards/ui/RefinementDialog.aiNotice.test.tsx:44:19)
+
+FAIL src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx
+  ● Console
+
+    console.error
+      An update to ModelPicker inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to ModelPicker inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to ModelPicker inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● ActiveConversationPanel AI disclosure › shows the sentence once in the empty state, visible, above the composer
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"active-conversation-panel active-conversation-panel--empty"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"No conversations yet"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--main"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-messages-square"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNo conversations yet[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mStart a conversation to see it here.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"message-composer"[39m
+          [36m>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Message"[39m
+              [33mclass[39m=[32m"ui-textarea message-composer__input"[39m
+              [33mplaceholder[39m=[32m"Type a message…"[39m
+              [33mrows[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-composer__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"message-composer__submit"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSend[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      19 |   it("shows the sentence once in the empty state, visible, above the composer", () => {
+      20 |     renderWithStore(<ActiveConversationPanel />, { assistantConversations: { items: [] } });
+    > 21 |     const notice = screen.getByText(AI_CONVERSATION_NOTICE);
+         |                           ^
+      22 |     expect(notice).toBeVisible();
+      23 |     expect(screen.getAllByText(AI_CONVERSATION_NOTICE)).toHaveLength(1);
+      24 |     const composer = screen.getByLabelText("Message");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx:21:27)
+
+  ● ActiveConversationPanel AI disclosure › shows the sentence once on a new conversation while others exist
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"active-conversation-panel active-conversation-panel--empty"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"New conversation"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--main"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-messages-square"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNew conversation[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mStart a conversation to see it here.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"message-composer"[39m
+          [36m>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Message"[39m
+              [33mclass[39m=[32m"ui-textarea message-composer__input"[39m
+              [33mplaceholder[39m=[32m"Type a message…"[39m
+              [33mrows[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-composer__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"message-composer__submit"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSend[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      30 |       assistantConversations: { items: [summaryOne], startingNewConversation: true },
+      31 |     });
+    > 32 |     expect(screen.getAllByText(AI_CONVERSATION_NOTICE)).toHaveLength(1);
+         |                   ^
+      33 |   });
+      34 |
+      35 |   it("shows the sentence once before the transcript of a many-message conversation, outside the live region", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx:32:19)
+
+  ● ActiveConversationPanel AI disclosure › shows the sentence once before the transcript of a many-message conversation, outside the live region
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"active-conversation-panel"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mclass[39m=[32m"active-conversation-panel__title"[39m
+          [36m>[39m
+            [0mNetflix dashboard build[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"active-conversation-panel__meta"[39m
+            [33mdata-testid[39m=[32m"active-conversation-message-count"[39m
+          [36m>[39m
+            [0m6[0m
+            [0m messages[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Conversation"[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"active-conversation-panel__transcript"[39m
+            [33mrole[39m=[32m"log"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-turn message-turn--user"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"message-turn__role eyebrow"[39m
+              [36m>[39m
+                [0mYou[0m
+              [36m</span>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"message-turn__text"[39m
+              [36m>[39m
+                [0mhi[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"message-composer"[39m
+          [36m>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Message"[39m
+              [33mclass[39m=[32m"ui-textarea message-composer__input"[39m
+              [33mplaceholder[39m=[32m"Type a message…"[39m
+              [33mrows[39m=[32m"2"[39m
+            [36m/>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"message-composer__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"message-composer__submit"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mSend[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      39 |     });
+      40 |     await waitFor(() => expect(screen.getByRole("log")).toBeInTheDocument());
+    > 41 |     const notice = screen.getByText(AI_CONVERSATION_NOTICE);
+         |                           ^
+      42 |     expect(screen.getAllByText(AI_CONVERSATION_NOTICE)).toHaveLength(1);
+      43 |     const log = screen.getByRole("log");
+      44 |     expect(log).not.toContainElement(notice);
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx:41:27)
+
+FAIL src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx
+  ● InsightPanelBody AI disclosure › labels a rendered insight once
+
+    TestingLibraryElementError: Unable to find an element with the text: AI-generated. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"insight-panel"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mRevenue rose.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      58 |     renderBody("beta", OUTPUT, undefined, "u-owner");
+      59 |     expect(await screen.findByText("Revenue rose.")).toBeInTheDocument();
+    > 60 |     expect(screen.getAllByText(AI_GENERATED_LABEL)).toHaveLength(1);
+         |                   ^
+      61 |   });
+      62 |
+      63 |   it("labels the stale render shown after a failed update", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx:60:19)
+
+  ● InsightPanelBody AI disclosure › labels the stale render shown after a failed update
+
+    TestingLibraryElementError: Unable to find an element with the text: AI-generated. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"insight-panel"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mRevenue rose.[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"insight-panel__note insight-panel__note--error"[39m
+            [33mrole[39m=[32m"status"[39m
+          [36m>[39m
+            [0mThe last update failed. Showing the previous insight.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      65 |     renderBody("beta", OUTPUT, undefined, "u-owner");
+      66 |     expect(await screen.findByText("Revenue rose.")).toBeInTheDocument();
+    > 67 |     expect(screen.getAllByText(AI_GENERATED_LABEL)).toHaveLength(1);
+         |                   ^
+      68 |   });
+      69 |
+      70 |   it("labels the public viewer's render", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx:67:19)
+
+  ● InsightPanelBody AI disclosure › labels the public viewer's render
+
+    TestingLibraryElementError: Unable to find an element with the text: AI-generated. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"insight-panel"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mRevenue rose.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      82 |     );
+      83 |     expect(await screen.findByText("Revenue rose.")).toBeInTheDocument();
+    > 84 |     expect(screen.getAllByText(AI_GENERATED_LABEL)).toHaveLength(1);
+         |                   ^
+      85 |   });
+      86 |
+      87 |   it("shows no label in the not-yet-rendered state", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx:84:19)
+
+FAIL src/shared/ui/AiNotice.test.tsx
+  ● AiNotice › the conversation variant is one visible paragraph of plain text naming AI and AI-generated
+
+    TestingLibraryElementError: Unable to find an element with the text: You're talking to an AI assistant. Its replies are AI-generated and can be wrong, so check them before you rely on them.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div />[39m
+    [36m</body>[39m
+
+      12 |   it("the conversation variant is one visible paragraph of plain text naming AI and AI-generated", () => {
+      13 |     render(<AiNotice variant="conversation" />);
+    > 14 |     const el = screen.getByText(AI_CONVERSATION_NOTICE);
+         |                       ^
+      15 |     expect(el.tagName).toBe("P");
+      16 |     expect(el).toBeVisible();
+      17 |     expect(el).not.toHaveAttribute("aria-hidden");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/shared/ui/AiNotice.test.tsx:14:23)
+
+  ● AiNotice › the label variant is the short visible text, not hidden from assistive tech
+
+    TestingLibraryElementError: Unable to find an element with the text: AI-generated. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div />[39m
+    [36m</body>[39m
+
+      23 |   it("the label variant is the short visible text, not hidden from assistive tech", () => {
+      24 |     render(<AiNotice variant="label" />);
+    > 25 |     const el = screen.getByText(AI_GENERATED_LABEL);
+         |                       ^
+      26 |     expect(el).toBeVisible();
+      27 |     expect(el).not.toHaveAttribute("aria-hidden");
+      28 |     expect(AI_GENERATED_LABEL).toBe("AI-generated");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/shared/ui/AiNotice.test.tsx:25:23)
+
+FAIL src/features/ask/ui/AskAnswerCard.aiNotice.test.tsx
+  ● AskAnswerCard AI disclosure › shows the label once with the answer
+
+    TestingLibraryElementError: Unable to find an element with the text: AI-generated. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Answer"[39m
+          [33mclass[39m=[32m"ask-answer"[39m
+        [36m>[39m
+          [36m<p>[39m
+            [0mRevenue is 10.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      25 |     );
+      26 |     expect(screen.getByText("Revenue is 10.")).toBeInTheDocument();
+    > 27 |     expect(screen.getAllByText(AI_GENERATED_LABEL)).toHaveLength(1);
+         |                   ^
+      28 |     expect(screen.getByText(AI_GENERATED_LABEL)).toBeVisible();
+      29 |   });
+      30 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/ask/ui/AskAnswerCard.aiNotice.test.tsx:27:19)
+
+FAIL src/features/pipelines/ui/stepConfigs/AiStepConfigs.aiNotice.test.tsx
+  ● AI step editors AI disclosure › Analyze with AI shows the note once, keeping the cost sentence
+
+    TestingLibraryElementError: Unable to find an element with the text: (_, el) => el?.tagName === "P" && noteMatcher(el.textContent ?? ""). This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"pipeline-detail-page__analyzewithai-config"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__compute-label"[39m
+            [36m>[39m
+              [0mInput field[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_0_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Input field to analyze"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label ui-select__trigger-label--placeholder"[39m
+                [36m>[39m
+                  [0m— select a string field —[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__compute-label"[39m
+            [36m>[39m
+              [0mInstruction[0m
+            [36m</span>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Instruction for the model"[39m
+              [33mclass[39m=[32m"ui-textarea"[39m
+              [33mplaceholder[39m=[32m"e.g. Extract the sentiment and key topics from this text"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-error"[39m
+            [36m>[39m
+              [0mInstruction is required[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__aggregate-section"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__aggregate-section-label"[39m
+            [36m>[39m
+              [0mOutput fields[0m
+            [36m</span>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"pipeline-detail-page__aggregate-section-description"[39m
+            [36m>[39m
+              [0mDeclared fields are emitted in the order shown here — reorder with the arrows below.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"pipeline-detail-page__aggregate-groupby-rows"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-error"[39m
+            [36m>[39m
+              [0mAt least one output field is required[0m
+            [36m</p>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"pipeline-detail-page__filter-add-btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add output field[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-fields-hint"[39m
+          [36m>[39m
+            [0mThis step calls the AI model once per input row. It never runs automatically, and each call draws on your account's shared daily AI budget.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      17 |       />,
+      18 |     );
+    > 19 |     expect(screen.getAllByText((_, el) => el?.tagName === "P" && noteMatcher(el.textContent ?? "")))
+         |                   ^
+      20 |       .toHaveLength(1);
+      21 |     expect(screen.getByText(/calls the AI model once per input row/)).toBeInTheDocument();
+      22 |   });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/pipelines/ui/stepConfigs/AiStepConfigs.aiNotice.test.tsx:19:19)
+
+  ● AI step editors AI disclosure › Generate text shows the note once
+
+    TestingLibraryElementError: Unable to find an element with the text: (_, el) => el?.tagName === "P" && noteMatcher(el.textContent ?? ""). This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"pipeline-detail-page__generatetext-config"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__compute-label"[39m
+            [36m>[39m
+              [0mInput field[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Input field to generate from"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label ui-select__trigger-label--placeholder"[39m
+                [36m>[39m
+                  [0m— select a string field —[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-error"[39m
+            [36m>[39m
+              [0mInput field is required[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__compute-label"[39m
+            [36m>[39m
+              [0mInstruction[0m
+            [36m</span>[39m
+            [36m<textarea[39m
+              [33maria-label[39m=[32m"Instruction for the model"[39m
+              [33mclass[39m=[32m"ui-textarea"[39m
+              [33mplaceholder[39m=[32m"e.g. Write a one-sentence summary of this text"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-error"[39m
+            [36m>[39m
+              [0mInstruction is required[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"pipeline-detail-page__compute-label"[39m
+            [36m>[39m
+              [0mDestination field[0m
+            [36m</span>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Destination field"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mplaceholder[39m=[32m"e.g. summary"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-error"[39m
+            [36m>[39m
+              [0mDestination field is required[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"pipeline-detail-page__compute-fields-hint"[39m
+          [36m>[39m
+            [0mThis step calls the AI model once per input row. It never runs automatically, and each call draws on your account's shared daily AI budget.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      30 |       />,
+      31 |     );
+    > 32 |     expect(screen.getAllByText((_, el) => el?.tagName === "P" && noteMatcher(el.textContent ?? "")))
+         |                   ^
+      33 |       .toHaveLength(1);
+      34 |   });
+      35 | });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+      at Object.<anonymous> (src/features/pipelines/ui/stepConfigs/AiStepConfigs.aiNotice.test.tsx:32:19)
+
+Test Suites: 6 failed, 6 total
+Tests:       13 failed, 3 passed, 16 total
+Snapshots:   0 total
+Time:        5.176 s
+Ran all test suites matching src/shared/ui/AiNotice.test.tsx|src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx|src/features/dashboards/ui/RefinementDialog.aiNotice.test.tsx|src/features/ask/ui/AskAnswerCard.aiNotice.test.tsx|src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx|src/features/pipelines/ui/stepConfigs/AiStepConfigs.aiNotice.test.tsx.
+Test results written to: ../openspec/changes/ai-disclosure-assistant-surfaces/red-jest.json

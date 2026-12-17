@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { BottomSheet } from "../../../shared/motion/BottomSheet";
 import { useRestoreFocusAfterClose } from "../../../shared/chrome/useRestoreFocusAfterClose";
+import { AiNotice } from "../../../shared/ui/AiNotice";
 import { FormField } from "../../../shared/ui/FormField";
 import { Spinner } from "../../../shared/ui/Spinner";
 import { Textarea } from "../../../shared/ui/Textarea";
@@ -107,6 +108,7 @@ export function RefinementDialog({
             Describe a change to this dashboard. We&rsquo;ll draft a reviewable patch set — nothing
             changes until you accept it.
           </p>
+          <AiNotice variant="conversation" />
           <form className="ask-form" onSubmit={handleSubmit}>
             <FormField
               label="Describe a change"

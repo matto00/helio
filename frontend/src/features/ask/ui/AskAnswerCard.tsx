@@ -6,6 +6,7 @@ import { selectIsDashboardOwner } from "../../dashboards/state/dashboardAccess";
 import { isOutputPanel } from "../../panels/state/panelNarrowing";
 import { panelsSettledFor } from "../../panels/state/panelsSettled";
 import { InlineError } from "../../../shared/chrome/InlineError";
+import { AiNotice } from "../../../shared/ui/AiNotice";
 import { CitationChip } from "../../panels/insight/CitationChip";
 import { InsightMarkdown } from "../../panels/insight/InsightMarkdown";
 import type { Panel } from "../../panels/types/panel";
@@ -112,6 +113,7 @@ export function AskAnswerCard({
         citations={response.citations.map((c) => c.id)}
         renderCitation={renderCitation}
       />
+      <AiNotice variant="label" />
       {response.citedOutputs.length > 0 && (
         <p className="ask-answer__sources">
           Based on {response.citedOutputs.map((o) => o.name).join(", ")}
