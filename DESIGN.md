@@ -675,6 +675,9 @@ density `condensed`/`normal`/`spacious` — see below), **FormField** (label +
 control + help/error layout — the one form-row recipe; new forms use it instead
 of re-deriving `.xxx__field`), **StatusChip** (intent-colored status pill —
 the one pill recipe), **Spinner** (the border-spinner loading indicator),
+**AiNotice** (the one AI disclosure: `conversation` sentence once at the start
+of a conversation, `label` "AI-generated" beside model output; plain visible
+text, wording only from its exported constants),
 **Skeleton** (`block`/`line`/`circle` shimmer placeholder — initial
 structural loads with a predictable resolved size; `Spinner` remains for
 short in-place work over already-rendered structure — see §7),

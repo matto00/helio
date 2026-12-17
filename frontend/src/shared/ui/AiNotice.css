@@ -1,0 +1,13 @@
+/* HEL-1875: muted secondary text on the existing type scale; no new colours. */
+.ui-ai-notice {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.ui-ai-notice--label {
+  display: block;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
