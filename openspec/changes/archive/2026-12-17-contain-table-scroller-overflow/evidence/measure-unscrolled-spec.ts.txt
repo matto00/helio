@@ -1,0 +1,98 @@
+import { test, type Page } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import { post } from "./support/resourceFolders";
+
+// HEL-1026 cycle 2 THROWAWAY measurement spec (source kept in the change's evidence dir). Tables that have NO scroller at
+// all: the field-declaration table on the source detail page, and the settings agent-memory table (its API response is
+// intercepted with long unbroken content). Prints `U|...` lines: `main` scrollWidth/clientWidth after a sideways pan and the
+// elements whose right edge passes `main`'s with no overflow-clipping ancestor below `main`.
+test.describe.configure({ mode: "parallel", timeout: 120_000 });
+
+const WIDTHS = [375, 390, 430];
+const THEMES = ["light", "dark"] as const;
+
+async function probe(page: Page) {
+  return page.evaluate(async () => {
+    const main = document.querySelector("main") as HTMLElement;
+    main.scrollLeft = 100000;
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    const mr = main.getBoundingClientRect();
+    const unclipped: string[] = [];
+    for (const el of main.querySelectorAll<HTMLElement>("table")) {
+      const r = el.getBoundingClientRect();
+      let clipped = false;
+      for (let p = el.parentElement; p && p !== main; p = p.parentElement) {
+        const o = getComputedStyle(p).overflowX;
+        if (o !== "visible") clipped = true;
+      }
+      unclipped.push(`${el.className || "(no class)"} width=${Math.round(r.width)} clippedByAncestorBelowMain=${clipped}`);
+    }
+    return {
+      scrollWidth: main.scrollWidth,
+      clientWidth: main.clientWidth,
+      scrollLeft: main.scrollLeft,
+      mainRight: Math.round(mr.right),
+      tables: unclipped,
+    };
+  });
+}
+
+for (const theme of THEMES) {
+  for (const width of WIDTHS) {
+    test(`source detail + settings ${width}px ${theme}`, async ({ page, request }) => {
+      await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+      await registerAndLogin(page, request, {
+        prefix: "hel1026u",
+        displayName: "HEL-1026 unscrolled",
+        label: `${theme}${width}`,
+      });
+      const wideCols = Array.from({ length: 14 }, (_, i) => ({ name: `column_with_long_name_${i}`, type: "string" }));
+      const wide = await post<{ id: string }>(request, "/api/data-sources", {
+        name: "HEL-1026 wide static",
+        type: "static",
+        columns: wideCols,
+        rows: [wideCols.map((_c, c) => `value ${c}`)],
+      });
+      const one = await post<{ id: string }>(request, "/api/data-sources", {
+        name: "HEL-1026 one column static",
+        type: "static",
+        columns: [{ name: "a", type: "integer" }],
+        rows: [[1]],
+      });
+      await page.setViewportSize({ width, height: 844 });
+      for (const [label, id] of [
+        ["wide-14-columns", wide.id],
+        ["one-column", one.id],
+      ] as const) {
+        await page.goto(`/sources/${id}`);
+        await page.locator("table.add-source-modal__fields-table").first().waitFor({ timeout: 20_000 });
+        console.log(`U|${theme}|${width}|source-detail ${label}|${JSON.stringify(await probe(page))}`);
+      }
+      await page.route("**/api/agent/memory", (route) => {
+        if (route.request().method() !== "GET") return route.continue();
+        return route.fulfill({
+          json: [
+            {
+              id: "11111111-1111-1111-1111-111111111111",
+              kind: "fact",
+              content: "unbroken" + "x".repeat(300),
+              createdAt: "2026-12-01T10:00:00Z",
+              lastUsedAt: null,
+            },
+            {
+              id: "22222222-2222-2222-2222-222222222222",
+              kind: "goal",
+              content: "A normal sentence that wraps across a few lines on a phone screen without trouble at all.",
+              createdAt: "2026-12-01T10:00:00Z",
+              lastUsedAt: "2026-12-02T10:00:00Z",
+            },
+          ],
+        });
+      });
+      await page.goto("/settings");
+      await page.locator("table.agent-memory-list-table").first().waitFor({ timeout: 20_000 });
+      console.log(`U|${theme}|${width}|settings agent-memory (intercepted, 300-char unbroken word)|${JSON.stringify(await probe(page))}`);
+    });
+  }
+}

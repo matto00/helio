@@ -1,0 +1,32 @@
+HEL-1026 task 2.2 / 2.4: after adding `position: relative` to the ten uncontained table scrollers.
+
+1. Re-measure (same spec as measurements-other-scrollers.txt, S rows; stdout lines as printed). "as shipped" position is now relative for every
+   scroller whose stylesheet is loaded on the page used; `.usage-card__table-scroll`, `.message-turn__table-scroll` and `.markdown-panel` still read
+   static there only because their lazy stylesheets are not loaded on /sources, /admin/usage, /chat or /dashboards without data (the inline
+   `overflow: auto` stand-in is the only style applied), so those three rows are not evidence of the shipped CSS: the guard test is (it reads their file).
+   Forced-relative rows (main stays 390 against a canary in a 900 px table) are unchanged for all.
+
+S|.usage-card__table-scroll|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.message-turn__table-scroll|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.markdown-panel|as shipped={"overflowX":"auto","position":"static","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.panel-content--table|as shipped={"overflowX":"auto","position":"relative","scrollWidth":924,"clientWidth":390}|forced static={"scrollWidth":841,"clientWidth":390,"scrollLeft":451}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.live-output__table-scroll|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.output-preview-pane__table-section|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.spine-body__editor|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.add-source-modal__table-wrap|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.source-detail-panel__schema-table-wrapper|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":388}|forced static={"scrollWidth":830,"clientWidth":390,"scrollLeft":440}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+S|.ui-data-grid|as shipped={"overflowX":"auto","position":"relative","scrollWidth":900,"clientWidth":390}|forced static={"scrollWidth":829,"clientWidth":390,"scrollLeft":439}|forced relative={"scrollWidth":390,"clientWidth":390,"scrollLeft":0}
+
+2. Before/after screenshots (e2e/hel1026-shots.spec.ts, HEL1026_TAG=before then after; files under the gitignored e2e-evidence/HEL-1026 of the
+   worktree, 16 per tag: light and dark x dashboard 1280/390, pinned+scrolled table panel 1280/390 on a gradient canvas, pipelines list 390,
+   source detail 390 (DataGrid) plain and grid-scrolled 600 px, add-source dialog 390). Byte comparison with `cmp -s`:
+     IDENTICAL: dark/light add-source-dialog-390, dark/light source-detail-390, dark/light source-detail-390-grid-scrolled,
+                dark table-panel-pinned-scrolled-1280 and -390, light table-panel-pinned-scrolled-1280
+     DIFFERENT: dark/light dashboard-1280, dashboard-390, pipelines-list-390, light table-panel-pinned-scrolled-390
+   The DIFFERENT ones were viewed side by side (dark pipelines list; light 390 pinned table panel): the only differences are the seeded text that carries
+   the run tag ("hel2029 pipeline shots-dark-before" vs "-after", dashboard titles, a relative time) and anti-aliasing of the gradient; the
+   scroll-edge shadow on the right edge of the table panel, the sticky header, the pinned column and its divider render the same.
+   The Usage card, assistant message table and spine editor surfaces were not screenshotted (admin-only / assistant turn / pipeline editor setup);
+   their change is the same one declaration, measured above. NOT verified in a browser: the usage card's sticky header still pinning (admin-only
+   page, not reachable in this lane's setup); by CSS a sticky `th` pins against its nearest scrolling ancestor whatever that ancestor's `position`,
+   and the DataGrid's identical sticky header/pinned column is unchanged in the byte-identical shots above.

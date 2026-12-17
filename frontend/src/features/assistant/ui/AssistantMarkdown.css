@@ -100,6 +100,7 @@
 }
 
 .message-turn__table-scroll {
+  position: relative; /* HEL-1026: contains the table's overflow (see ConnectorsPage.css) */
   max-width: 100%;
   overflow-x: auto;
 }

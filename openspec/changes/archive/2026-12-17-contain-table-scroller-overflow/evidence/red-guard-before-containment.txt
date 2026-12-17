@@ -1,0 +1,40 @@
+$ cd frontend && nice -n 19 npm test -- --testPathPatterns=tableScrollerContainment   (exit code 1)
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=tableScrollerContainment
+
+FAIL src/shared/ui/tableScrollerContainment.css.test.ts
+  ● table scroller containment (HEL-1026) › gives every table scroller its own containing block (position: relative | absolute | fixed | sticky)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 12
+
+    - Array []
+    + Array [
+    +   "features/adminUsage/ui/UsageCard.css: .usage-card__table-scroll",
+    +   "features/assistant/ui/AssistantMarkdown.css: .message-turn__table-scroll",
+    +   "features/panels/ui/MarkdownPanel.css: .markdown-panel",
+    +   "features/panels/ui/PanelContent.layout.css: .panel-content--table",
+    +   "features/pipelines/ui/liveOutput/LiveOutputColumn.css: .live-output__table-scroll",
+    +   "features/pipelines/ui/outputEditor/OutputEditorSheet.css: .output-preview-pane__table-section",
+    +   "features/pipelines/ui/spine/PipelineSpineLayout.css: .spine-body__editor",
+    +   "features/sources/ui/AddSourceModal.css: .add-source-modal__table-wrap",
+    +   "features/sources/ui/SourceDetailPanel.css: .source-detail-panel__schema-table-wrapper",
+    +   "shared/ui/DataGrid.frame.css: .ui-data-grid",
+    + ]
+
+      47 |   it("gives every table scroller its own containing block (position: relative | absolute | fixed | sticky)", () => {
+      48 |     const uncontained: ScrollerFinding[] = found.filter((f) => tableKeys.has(key(f)) && !f.contained);
+    > 49 |     expect(uncontained.map(key)).toEqual([]);
+         |                                  ^
+      50 |   });
+
+      at Object.<anonymous> (src/shared/ui/tableScrollerContainment.css.test.ts:49:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 12 passed, 13 total
+Snapshots:   0 total
+Time:        3.67 s, estimated 4 s
+Ran all test suites matching tableScrollerContainment.

@@ -1,0 +1,173 @@
+import { test, type Page } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import { post } from "./support/resourceFolders";
+
+// HEL-1026 THROWAWAY measurement spec (task 1.5; source kept in the change's evidence dir). For every table scroller the
+// guard found, with the scroller's `position` forced to static vs relative, it measures `main`'s scrollWidth at 390 px.
+//  - `real`: the scroller exists in the real app on the page loaded (source detail page); a `.sr-only` canary (the element
+//    class the pipelines list leaked through) is put in the table's last cell.
+//  - `synthetic`: the real CSS class on a minimal DOM (a 900 px table with the canary in its last cell) appended to
+//    `main`, for surfaces that need an admin, an assistant turn or a long setup. Control rows use the known-leaky pipelines
+//    list class and a plain div, to show the synthetic host does and does not leak as expected.
+test.describe.configure({ mode: "serial", timeout: 180_000 });
+
+const SELECTORS = [
+  ".usage-card__table-scroll",
+  ".message-turn__table-scroll",
+  ".markdown-panel",
+  ".panel-content--table",
+  ".live-output__table-scroll",
+  ".output-preview-pane__table-section",
+  ".spine-body__editor",
+  ".add-source-modal__table-wrap",
+  ".source-detail-panel__schema-table-wrapper",
+  ".ui-data-grid",
+  ".pipeline-list-table__scroll",
+  ".ui-modal__body",
+] as const;
+
+async function mainWidth(page: Page) {
+  return page.evaluate(async () => {
+    const main = document.querySelector("main") as HTMLElement;
+    main.scrollLeft = 100000;
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    return { scrollWidth: main.scrollWidth, clientWidth: main.clientWidth, scrollLeft: main.scrollLeft };
+  });
+}
+
+async function withPosition(page: Page, sel: string, position: "static" | "relative") {
+  const handle = await page.addStyleTag({ content: `${sel} { position: ${position} !important; }` });
+  const m = await mainWidth(page);
+  await handle.evaluate((n) => n.remove());
+  return m;
+}
+
+test("real surfaces: source detail page, 390px", async ({ page, request }) => {
+  await registerAndLogin(page, request, { prefix: "hel1026r", displayName: "HEL-1026 real" });
+  const columns = Array.from({ length: 14 }, (_, i) => ({ name: `column_with_long_name_${i}`, type: "string" }));
+  const rows = Array.from({ length: 6 }, (_, r) => columns.map((_c, c) => `value ${r}-${c} ${"x".repeat(18)}`));
+  const created = await post<{ id: string }>(request, "/api/data-sources", {
+    name: "HEL-1026 wide static source",
+    type: "static",
+    columns,
+    rows,
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`/sources/${created.id}`);
+  await page.locator("main").waitFor();
+  await page.locator(".ui-data-grid").first().waitFor({ timeout: 20_000 });
+  console.log(`R|baseline before any canary|${JSON.stringify(await mainWidth(page))}`);
+  const wide = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>("main *")) {
+      const r = el.getBoundingClientRect();
+      if (r.right > 391 && r.width > 0) {
+        const sc = el.closest(".ui-data-grid, .source-detail-panel__schema-table-wrapper");
+        out.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 60)} right=${Math.round(r.right)} insideKnownScroller=${!!sc}`);
+      }
+    }
+    return out.slice(0, 15);
+  });
+  for (const w of wide) console.log(`R|extends past 391px|${w}`);
+  const outside = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const el of document.querySelectorAll<HTMLElement>("main *")) {
+      if (el.closest(".ui-data-grid, .source-detail-panel__schema-table-wrapper")) continue;
+      const r = el.getBoundingClientRect();
+      if (r.right > 390.5 && r.width > 0)
+        out.push(`${el.tagName.toLowerCase()}.${String(el.className).slice(0, 70)} right=${Math.round(r.right)} pos=${getComputedStyle(el).position}`);
+    }
+    return out.slice(0, 15);
+  });
+  for (const w of outside) console.log(`R|outside the known scrollers, extends past 390px|${w}`);
+  for (const [label, css] of [
+    ["hide .ui-data-grid", ".ui-data-grid { display: none !important; }"],
+    ["hide schema wrapper", ".source-detail-panel__schema-table-wrapper { display: none !important; }"],
+    ["hide both", ".ui-data-grid, .source-detail-panel__schema-table-wrapper { display: none !important; }"],
+    ["hide .ui-data-grid__frame", ".ui-data-grid__frame { display: none !important; }"],
+    ["position static on .ui-data-grid cells (sticky th/td)", ".ui-data-grid th, .ui-data-grid td { position: static !important; }"],
+  ] as const) {
+    const h = await page.addStyleTag({ content: css });
+    console.log(`R|baseline with ${label}|${JSON.stringify(await mainWidth(page))}`);
+    await h.evaluate((n) => n.remove());
+  }
+  const present = await page.evaluate((sels) => sels.filter((s) => document.querySelector(s)), [...SELECTORS]);
+  console.log(`R|scrollers present on the source detail page|${JSON.stringify(present)}`);
+  for (const sel of present) {
+    await page.evaluate((s) => {
+      const el = document.querySelector(s) as HTMLElement;
+      const cell = el.querySelector("td:last-child, th:last-child") ?? el;
+      const canary = document.createElement("span");
+      canary.className = "sr-only";
+      canary.dataset.canary = "1";
+      canary.textContent = "canary";
+      cell.appendChild(canary);
+    }, sel);
+    const rec = await page.evaluate((s) => {
+      const el = document.querySelector(s) as HTMLElement;
+      const cs = getComputedStyle(el);
+      return { overflowX: cs.overflowX, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, position: cs.position };
+    }, sel);
+    const base = await mainWidth(page);
+    const st = await withPosition(page, sel, "static");
+    const rel = await withPosition(page, sel, "relative");
+    console.log(`R|${sel}|as shipped=${JSON.stringify({ ...rec, main: base })}|forced static=${JSON.stringify(st)}|forced relative=${JSON.stringify(rel)}`);
+    await page.evaluate(() => document.querySelectorAll("[data-canary]").forEach((n) => n.remove()));
+  }
+});
+
+test("synthetic: each class on a minimal wide-table host, 390px", async ({ page, request }) => {
+  await registerAndLogin(page, request, { prefix: "hel1026s", displayName: "HEL-1026 synthetic" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/sources");
+  await page.locator("main").waitFor();
+  // The usage card, assistant markdown and markdown panel stylesheets load with their (lazy) route: visit it first.
+  const ROUTE: Record<string, string> = {
+    ".usage-card__table-scroll": "/admin/usage",
+    ".message-turn__table-scroll": "/chat",
+    ".markdown-panel": "/dashboards",
+  };
+  for (const sel of SELECTORS) {
+    const className = sel.slice(1);
+    if (ROUTE[sel]) {
+      await page.goto(ROUTE[sel]);
+      await page.locator("main").waitFor();
+      await page.waitForTimeout(1500);
+      console.log(`S|${sel}: visited ${ROUTE[sel]}, landed on ${new URL(page.url()).pathname}`);
+    }
+    await page.evaluate((c) => {
+      const host = document.createElement("div");
+      host.id = "canary-host";
+      host.innerHTML =
+        `<div class="${c}" style="max-height:200px"><table style="width:900px"><tbody><tr>` +
+        `<td>cell</td><td style="width:700px">wide</td><td>last<span class="sr-only">canary</span></td></tr></tbody></table></div>`;
+      (document.querySelector("main") as HTMLElement).appendChild(host);
+    }, className);
+    // A lazy stylesheet that did not load on its route leaves the class unstyled: apply the rule's own declaration
+    // inline (`overflow: auto`, the rule the guard discovered) and say so in the log.
+    const styled = await page.evaluate((s) => {
+      const el = document.querySelector(`#canary-host ${s}`) as HTMLElement;
+      if (getComputedStyle(el).overflowX !== "visible") return true;
+      el.style.overflow = "auto";
+      return false;
+    }, sel);
+    if (!styled) console.log(`S|${sel}: stylesheet not loaded on the route; overflow: auto applied inline (its discovered rule)`);
+    const rec = await page.evaluate((s) => {
+      const el = document.querySelector(`#canary-host ${s}`) as HTMLElement;
+      const cs = getComputedStyle(el);
+      return { overflowX: cs.overflowX, position: cs.position, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+    }, sel);
+    const st = await withPosition(page, `#canary-host ${sel}`, "static");
+    const rel = await withPosition(page, `#canary-host ${sel}`, "relative");
+    console.log(`S|${sel}|as shipped=${JSON.stringify(rec)}|forced static=${JSON.stringify(st)}|forced relative=${JSON.stringify(rel)}`);
+    await page.evaluate(() => document.getElementById("canary-host")?.remove());
+  }
+  await page.evaluate(() => {
+    const host = document.createElement("div");
+    host.id = "canary-host";
+    host.innerHTML = `<div style="overflow-x:auto"><table style="width:900px"><tbody><tr><td>cell</td><td>last<span class="sr-only">canary</span></td></tr></tbody></table></div>`;
+    (document.querySelector("main") as HTMLElement).appendChild(host);
+  });
+  console.log(`S|control: plain overflow-x:auto div, no position|${JSON.stringify(await mainWidth(page))}`);
+});

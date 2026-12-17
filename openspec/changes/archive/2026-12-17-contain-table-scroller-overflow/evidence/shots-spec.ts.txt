@@ -1,0 +1,69 @@
+import { test } from "@playwright/test";
+
+import { evidencePath } from "./support/evidencePath";
+import { loginFor, openBoard, seedBoard } from "./support/hel2029-backgrounds";
+import { pinFirstColumn, scrollTable, tableCard } from "./support/hel2029-pinned";
+import { post, seedPipeline, seedSource } from "./support/resourceFolders";
+
+// HEL-1026 THROWAWAY screenshot spec (source kept in the change's evidence dir). HEL1026_TAG = before | after.
+// Surfaces: a dashboard (markdown panel + table panel with a pinned first column, scrolled sideways, on a gradient
+// background), the pipelines list, the source detail page (DataGrid + schema table), the add-source dialog's field table.
+test.describe.configure({ mode: "serial", timeout: 240_000 });
+const TAG = process.env.HEL1026_TAG ?? "after";
+
+for (const theme of ["light", "dark"] as const) {
+  test(`shots ${TAG} ${theme}`, async ({ page, request }) => {
+    await loginFor(page, request, `shots-${theme}-${TAG}`);
+    const appearance = {
+      background: "transparent",
+      gridBackground: "transparent",
+      canvas: {
+        kind: "gradient",
+        stops: theme === "light" ? ["#fde8d8", "#f7d9e6"] : ["#232a45", "#3a2a4a"],
+        direction: "to-bottom",
+      },
+    };
+    const board = await seedBoard(request, appearance as never, `shots-${theme}-${TAG}`, 12, true);
+    const shot = async (name: string) =>
+      page.screenshot({ path: evidencePath("HEL-1026", `${TAG}-${theme}-${name}.png`) });
+
+    for (const width of [1280, 390]) {
+      await openBoard(page, theme, width, board.dashboardId);
+      await shot(`dashboard-${width}`);
+      await pinFirstColumn(page);
+      await scrollTable(page, "x", 400);
+      await tableCard(page).screenshot({ path: evidencePath("HEL-1026", `${TAG}-${theme}-table-panel-pinned-scrolled-${width}.png`) });
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const sourceIds: string[] = [];
+    for (let i = 0; i < 3; i++)
+      sourceIds.push(await seedSource(request, `Source ${i} ${"quarterly-revenue-reconciliation-".repeat(2)}`));
+    for (let i = 0; i < 3; i++)
+      await seedPipeline(request, `Pipeline ${i} ${"quarterly-revenue-reconciliation-".repeat(2)}`, sourceIds[i]);
+    await page.goto("/pipelines");
+    await page.locator(".pipeline-list-table__scroll").first().waitFor({ timeout: 20_000 });
+    await shot("pipelines-list-390");
+
+    const columns = Array.from({ length: 14 }, (_, i) => ({ name: `column_with_long_name_${i}`, type: "string" }));
+    const rows = Array.from({ length: 6 }, (_, r) => columns.map((_c, c) => `value ${r}-${c} ${"x".repeat(18)}`));
+    const wide = await post<{ id: string }>(request, "/api/data-sources", {
+      name: "HEL-1026 wide static source",
+      type: "static",
+      columns,
+      rows,
+    });
+    await page.goto(`/sources/${wide.id}`);
+    await page.locator(".ui-data-grid").first().waitFor({ timeout: 20_000 });
+    await page.waitForTimeout(500);
+    await shot("source-detail-390");
+    await page.locator(".ui-data-grid").first().evaluate((el) => (el.scrollLeft = 600));
+    await page.waitForTimeout(300);
+    await shot("source-detail-390-grid-scrolled");
+
+    await page.goto("/sources");
+    await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
+    await page.waitForTimeout(600);
+    await shot("add-source-dialog-390");
+  });
+}

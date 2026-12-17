@@ -109,6 +109,9 @@
 .panel-content--table {
   mask-image: none;
   animation: none;
+  /* HEL-1026: contains the table's overflow (see ConnectorsPage.css). Adds no stacking context (no z-index), so the
+     DataGrid's sticky cells and their backdrop-filter path are untouched. */
+  position: relative;
 }
 
 .panel-content--text {

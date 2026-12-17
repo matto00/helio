@@ -94,6 +94,7 @@
 }
 
 .live-output__table-scroll {
+  position: relative; /* HEL-1026: contains the table's overflow (see ConnectorsPage.css) */
   overflow: auto;
 }
 

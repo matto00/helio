@@ -53,25 +53,10 @@
    `.pipeline-list-table__scroll` / `.source-list-table__scroll`'s identical
    inset-box-shadow technique exactly (composites over whatever the real
    background is instead of having to match it).
-   HEL-1022 (adversarial review finding 1): `overflow-x: auto` alone does
-   NOT stop this table's intrinsic content width (`auto` table layout +
-   several nowrap cells, e.g. the 3-button Actions cell) from leaking into
-   `main.app-content`'s OWN horizontal scroll -- measured live at 430px:
-   `main.app-content.scrollWidth` was 1141 against a 430 viewport (711px of
-   page-body drag) even though THIS element's own `clientWidth` correctly
-   read 382. A `position: static` box with non-`visible` overflow can still
-   contribute its descendants' full preferred (max-content) width to an
-   ancestor's shrink-to-fit/intrinsic-size calculation in some engines --
-   `table` elements are exactly the case that triggers it, since a
-   `table-layout: auto` table's own intrinsic width is computed from its
-   columns' content regardless of an ancestor's `overflow`. `position:
-   relative` gives this element its own containing block / independent
-   formatting context, which stops that leak -- confirmed live
-   (`main.app-content.scrollWidth` 1141 -> 430 with this rule, 430 -> 1141
-   with it removed; `PipelineListTable` has the same latent gap, tracked
-   separately, not fixed here to keep this change scoped to Connectors).
-   The page body itself never scrolls horizontally: this container is the
-   only element with `overflow-x: auto`. */
+   `position: relative` is load-bearing (HEL-1022, HEL-1026): a scroller clips only descendants whose containing block
+   it is or contains, so an absolutely positioned `.sr-only` cell text widens `main.app-content` (probe-confirmed:
+   `openspec/changes/contain-table-scroller-overflow/evidence/measurements-list-pages.txt`). The guard
+   `shared/ui/tableScrollerContainment.css.test.ts` covers every table scroller. */
 .connectors-page__scroll {
   position: relative;
   overflow-x: auto;
