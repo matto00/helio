@@ -188,6 +188,8 @@ export function appearanceToEChartsOption(
   themeTokens: ChartThemeTokens = resolveChartTheme(),
 ): AppearanceResult {
   const chartType: ChartType = resolveChartType(chart);
+  // `buildChartOption` hides this legend again when none is stored and the chart draws at most one series.
+  const legend = chart.legend ?? { show: true, position: "top" };
   // F-024: gridlines/axis-lines/ticks were never theme-aware (no color at
   // all → ECharts' own default, which is a bright white/black streak
   // depending on theme). Wire them to the same subtle border token the rest
@@ -195,8 +197,8 @@ export function appearanceToEChartsOption(
   const axisLineStyle = { lineStyle: { color: themeTokens.borderSubtle } };
   const option: EChartsOption = {
     legend: {
-      show: chart.legend.show,
-      ...legendPositionProps(chart.legend.position),
+      show: legend.show,
+      ...legendPositionProps(legend.position),
     },
     // F-025: tooltip previously had no backgroundColor/borderColor/textStyle
     // — a stark unstyled white box in dark theme. HEL-566: `extraCssText`

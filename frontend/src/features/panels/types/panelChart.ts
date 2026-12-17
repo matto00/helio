@@ -23,7 +23,8 @@ export interface ChartAxisLabels {
 
 export interface ChartAppearance {
   seriesColors: string[];
-  legend: ChartLegend;
+  /** Absent: the legend is automatic (shown only when several series are drawn). A stored value is honoured exactly. */
+  legend?: ChartLegend;
   tooltip: ChartTooltip;
   axisLabels: ChartAxisLabels;
   chartType?: ChartType;

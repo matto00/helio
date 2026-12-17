@@ -20,7 +20,8 @@ import {
   COMPACT_AXIS_LABEL_FONT_SIZE,
   COMPACT_GRID_INSET_PX,
 } from "./compactChartMetrics";
-import { applyValueAxisSplitCap } from "./valueAxisLabels";
+import { applyLabelRoomPasses } from "./chartLabelRoomPass";
+import { hideAutomaticLegend, restoreAutomaticLegend } from "./automaticLegend";
 import { applyCompactMode, legendSide } from "./chartCompactPass";
 import { buildAggregateDataOption, buildDataOption } from "./chartDataOptions";
 import type { ChartOverlay } from "../history/chartOverlay";
@@ -89,9 +90,12 @@ export interface BuildChartOptionParams {
    *  (line, scatter, vertical bar); absent -> every chart keeps its category axis. */
   fieldTypes?: ChartFieldTypes | null;
   effectiveCompact: boolean;
-  /** HEL-1444: the most value-axis splits that fit the measured canvas (`valueAxisSplitCap`);
-   *  absent when the default split count fits. Only a value-type y axis is capped. */
-  valueAxisSplitCap?: number;
+  /** HEL-1444 / HEL-1566: the label rows the compact plot has room for (`valueAxisLabelRows`); absent when the
+   *  default split count fits. Only a value-type y axis is capped, and a second category-label line or a reference
+   *  label's room each take a row off it. */
+  valueAxisLabelRows?: number;
+  /** HEL-1566: the canvas width stepped to 32px, passed for bar charts only; absent or 0 builds the labels as before. */
+  barLabelWidth?: number;
   measuredPieLegendOverlap: boolean;
   themeTokens: ChartThemeTokens;
   theme: Theme;
@@ -151,18 +155,18 @@ export function buildChartOption({
   referenceMarks,
   fieldTypes,
   effectiveCompact,
-  valueAxisSplitCap,
+  valueAxisLabelRows,
+  barLabelWidth,
   measuredPieLegendOverlap,
   themeTokens,
   theme,
 }: BuildChartOptionParams): EChartsOption {
   // HEL-1178: an absent `appearance.chart` renders with the default chart
-  // appearance (what the appearance editor pre-fills) so tooltip/axes/fonts
-  // are themed. Render-time only — the stored appearance is never written.
-  const { option: appearanceOption } = appearanceToEChartsOption(
-    appearance?.chart ?? defaultChartAppearance,
-    themeTokens,
-  );
+  // appearance (`defaultChartAppearance`) so tooltip/axes/fonts are themed. Render-time only — the stored appearance is never written.
+  // HEL-1566: that default stores no legend, so the legend is automatic unless the stored appearance carries one.
+  const chartAppearance = appearance?.chart ?? defaultChartAppearance;
+  const automaticLegend = chartAppearance.legend === undefined;
+  const { option: appearanceOption } = appearanceToEChartsOption(chartAppearance, themeTokens);
 
   // HEL-1508 — chart type, aggregate-vs-raw and the time-axis decision come from the one resolver
   // `ChartRenderer` also calls for its "rows not shown" footnote, so the two can never disagree.
@@ -280,6 +284,13 @@ export function buildChartOption({
     };
   }
 
+  // Before the grid is sized, so a legend that is not drawn reserves no room (the "vs" overlay brings it back below).
+  let legendHiddenAutomatically = false;
+  if (!isPie && automaticLegend) {
+    const hidden = hideAutomaticLegend(built);
+    built = hidden.option;
+    legendHiddenAutomatically = hidden.hidden;
+  }
   if (!isPie) built = tightenGridEdges(built);
 
   // HEL-248 — apply the active chart type's persisted display options (line
@@ -306,6 +317,7 @@ export function buildChartOption({
   built = applyChartOverlay(built, chartType, chartOptions, overlay, themeTokens);
   // `applyChartOverlay` returns its input unchanged whenever it draws nothing.
   const overlayApplied = built !== beforeOverlay;
+  if (overlayApplied && legendHiddenAutomatically) built = restoreAutomaticLegend(built);
 
   // HEL-1424 -- an aggregate's null group shows as "(blank)". Done AFTER the overlay aligned on the raw
   // "null" key (so a history overlay keeps its blank-group point) and before every measuring/compact
@@ -345,6 +357,7 @@ export function buildChartOption({
 
   // HEL-1306 -- the reference marks' carrier series joins LAST among the series passes, so the overlay,
   // the tooltip trigger and hover emphasis above see exactly the series they always have.
+  const beforeMarks = built;
   built = applyReferenceMarks(
     built,
     chartType,
@@ -354,6 +367,7 @@ export function buildChartOption({
     textColor,
     !effectiveCompact,
   );
+  const marksDrawn = built !== beforeMarks;
 
   built = applyCompactMode(built, {
     effectiveCompact,
@@ -363,8 +377,16 @@ export function buildChartOption({
     chartType,
   });
 
-  // HEL-1444 -- a short canvas gets fewer value-axis labels instead of overprinted ones.
-  if (!isPie) built = applyValueAxisSplitCap(built, valueAxisSplitCap);
-
-  return built;
+  // HEL-1444 / HEL-1566 -- room for a reference label and bar category labels; a short canvas gets fewer value-axis
+  // labels instead of overprinted ones.
+  if (isPie) return built;
+  return applyLabelRoomPasses(built, {
+    chartType,
+    chartOptions,
+    referenceMarks,
+    marksDrawn,
+    effectiveCompact,
+    barLabelWidth,
+    valueAxisLabelRows,
+  });
 }

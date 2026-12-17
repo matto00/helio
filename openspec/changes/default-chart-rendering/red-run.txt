@@ -1,0 +1,712 @@
+HEADER (written by hand, not runner output)
+Each block below is the complete stdout+stderr of one command run from frontend/ in this worktree, FORCE_COLOR=0, nice -n 19, no pipes.
+Blocks A to C ran with these pre-existing files put back to origin/main (git checkout origin/main -- <file>), the new modules and all test
+files kept from the branch:
+  frontend/src/features/panels/ui/buildChartOption.ts
+  frontend/src/utils/chartAppearance.ts
+  frontend/src/theme/appearance.ts
+  frontend/src/features/panels/types/panelChart.ts   (needed: with the optional `legend`, main's chartAppearance.ts does not compile)
+Blocks D and E ran on the branch (HEAD) with ONE source line mutated by hand (named in each block), because the code under test does not
+exist on main.
+Not included: the barCategoryLabels suite on main. It fails to compile (TS2353, 'barLabelWidth' does not exist in type 'BuildOpts', 25
+errors); the output is too long to transcribe verbatim, so it is left out rather than shortened. The behaviour of problem 2 on main is
+shown by the e2e failures in red-e2e.txt. Every other command that was run is below.
+
+===== A (problem 1, legend): npm test -- --testPathPatterns="buildChartOption.defaultLegend" =====
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=buildChartOption.defaultLegend
+
+FAIL src/features/panels/ui/buildChartOption.defaultLegend.test.ts
+  ● automatic legend (HEL-1566) › a single-series line with no stored legend shows no legend and reserves no room
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      18 |           chartType === "histogram" ? { xAxis: "count" } : { xAxis: "name", yAxis: "count" },
+      19 |       });
+    > 20 |       expect(legendOf(option).show).toBe(false);
+         |                                     ^
+      21 |       expect(gridOf(option).top).toBe(CHART_GRID_EDGE_INSET_PX);
+      22 |     },
+      23 |   );
+
+      at src/features/panels/ui/buildChartOption.defaultLegend.test.ts:20:37
+
+  ● automatic legend (HEL-1566) › a single-series bar with no stored legend shows no legend and reserves no room
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      18 |           chartType === "histogram" ? { xAxis: "count" } : { xAxis: "name", yAxis: "count" },
+      19 |       });
+    > 20 |       expect(legendOf(option).show).toBe(false);
+         |                                     ^
+      21 |       expect(gridOf(option).top).toBe(CHART_GRID_EDGE_INSET_PX);
+      22 |     },
+      23 |   );
+
+      at src/features/panels/ui/buildChartOption.defaultLegend.test.ts:20:37
+
+  ● automatic legend (HEL-1566) › a single-series scatter with no stored legend shows no legend and reserves no room
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      18 |           chartType === "histogram" ? { xAxis: "count" } : { xAxis: "name", yAxis: "count" },
+      19 |       });
+    > 20 |       expect(legendOf(option).show).toBe(false);
+         |                                     ^
+      21 |       expect(gridOf(option).top).toBe(CHART_GRID_EDGE_INSET_PX);
+      22 |     },
+      23 |   );
+
+      at src/features/panels/ui/buildChartOption.defaultLegend.test.ts:20:37
+
+  ● automatic legend (HEL-1566) › a single-series histogram with no stored legend shows no legend and reserves no room
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      18 |           chartType === "histogram" ? { xAxis: "count" } : { xAxis: "name", yAxis: "count" },
+      19 |       });
+    > 20 |       expect(legendOf(option).show).toBe(false);
+         |                                     ^
+      21 |       expect(gridOf(option).top).toBe(CHART_GRID_EDGE_INSET_PX);
+      22 |     },
+      23 |   );
+
+      at src/features/panels/ui/buildChartOption.defaultLegend.test.ts:20:37
+
+  ● automatic legend (HEL-1566) › a heatmap (one series) shows no legend
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      32 |       fieldMapping: { xAxis: "name", yAxis: "count", series: "other" },
+      33 |     });
+    > 34 |     expect(legendOf(option).show).toBe(false);
+         |                                   ^
+      35 |   });
+      36 |
+      37 |   it("a chart that draws several series keeps its legend at the top", () => {
+
+      at Object.<anonymous> (src/features/panels/ui/buildChartOption.defaultLegend.test.ts:34:35)
+
+  ● automatic legend (HEL-1566) › the render-time default carries no legend, so the stored one is the only way to ask for it
+
+    expect(received).toBeUndefined()
+
+    Received: {"position": "top", "show": true}
+
+      80 |
+      81 |   it("the render-time default carries no legend, so the stored one is the only way to ask for it", () => {
+    > 82 |     expect(defaultChartAppearance.legend).toBeUndefined();
+         |                                           ^
+      83 |   });
+      84 |
+      85 |   it("a compact single-series chart still hides it and a compact overlay keeps the legend", () => {
+
+      at Object.<anonymous> (src/features/panels/ui/buildChartOption.defaultLegend.test.ts:82:43)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 passed, 12 total
+Snapshots:   0 total
+Time:        4.97 s
+Ran all test suites matching buildChartOption.defaultLegend.
+(exit code 1)
+
+===== B (problem 4, reference label room): npm test -- --testPathPatterns="buildChartOption.referenceRoom" -t "a line reference" =====
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=buildChartOption.referenceRoom -t a line reference
+
+FAIL src/features/panels/ui/buildChartOption.referenceRoom.test.ts
+  ● Test suite failed to run
+
+    src/features/panels/ui/buildChartOption.referenceRoom.test.ts:80:7 - error TS2353: Object literal may only specify known properties, and 'barLabelWidth' does not exist in type 'BuildOpts'.
+
+    80       barLabelWidth: 480,
+             ~~~~~~~~~~~~~
+    src/features/panels/ui/buildChartOption.referenceRoom.test.ts:88:70 - error TS2353: Object literal may only specify known properties, and 'valueAxisLabelRows' does not exist in type 'BuildOpts'.
+
+    88     const plain = buildDefault(["a", "b"], { effectiveCompact: true, valueAxisLabelRows: rows });
+                                                                            ~~~~~~~~~~~~~~~~~~
+    src/features/panels/ui/buildChartOption.referenceRoom.test.ts:91:7 - error TS2353: Object literal may only specify known properties, and 'valueAxisLabelRows' does not exist in type 'BuildOpts'.
+
+    91       valueAxisLabelRows: rows,
+             ~~~~~~~~~~~~~~~~~~
+    src/features/panels/ui/buildChartOption.referenceRoom.test.ts:100:67 - error TS2353: Object literal may only specify known properties, and 'valueAxisLabelRows' does not exist in type 'BuildOpts'.
+
+    100     const without = buildDefault(NAMES, { effectiveCompact: true, valueAxisLabelRows: rows });
+                                                                         ~~~~~~~~~~~~~~~~~~
+    src/features/panels/ui/buildChartOption.referenceRoom.test.ts:105:7 - error TS2353: Object literal may only specify known properties, and 'valueAxisLabelRows' does not exist in type 'BuildOpts'.
+
+    105       valueAxisLabelRows: rows,
+              ~~~~~~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.017 s
+Ran all test suites matching buildChartOption.referenceRoom with tests matching "a line reference".
+(exit code 1)
+(The terminal showed the file locations with ANSI colour codes and a source frame line `[7m  [0m` under each; the codes and the "[7m" frame
+lines are dropped here, the rest is verbatim.)
+
+===== C (problem 4, reference label room, behavioural): npm test -- --testPathPatterns="buildChartOption.unchangedPath" -t "bar reference marks" =====
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=buildChartOption.unchangedPath -t bar reference marks
+
+FAIL src/features/panels/ui/buildChartOption.unchangedPath.test.ts
+  ● GUARD: charts that are not timestamp-x line/scatter/vertical bar build main's option › bar reference marks › fieldTypes null (absent)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+    @@ -18,19 +18,19 @@
+            "left": 4,
+            "right": 4,
+            "top": 4,
+          },
+          "right": 12,
+    -     "top": 20,
+    +     "top": 40,
+        },
+        "legend": Object {
+          "data": Array [
+            "amount",
+          ],
+          "left": "center",
+          "orient": "horizontal",
+    -     "show": false,
+    +     "show": true,
+          "textStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "top": 0,
+    @@ -164,10 +164,11 @@
+          "data": Array [
+            "2026-10-09",
+            "2026-10-01",
+            "2026-10-02",
+          ],
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+    @@ -194,10 +195,11 @@
+              "color": "#d0d5dd",
+            },
+          },
+          "dataMax": 5,
+          "dataMin": 0,
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+
+      143 |     )("fieldTypes %s", (_label, fieldTypes) => {
+      144 |       const option = build(kase.chartType, { ...kase.args, fieldTypes });
+    > 145 |       expect(withoutSeriesIds(option)).toEqual(expectedFor(name, kase.gaps));
+          |                                        ^
+      146 |     });
+      147 |   });
+      148 | });
+
+      at src/features/panels/ui/buildChartOption.unchangedPath.test.ts:145:40
+
+  ● GUARD: charts that are not timestamp-x line/scatter/vertical bar build main's option › bar reference marks › fieldTypes null
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+    @@ -18,19 +18,19 @@
+            "left": 4,
+            "right": 4,
+            "top": 4,
+          },
+          "right": 12,
+    -     "top": 20,
+    +     "top": 40,
+        },
+        "legend": Object {
+          "data": Array [
+            "amount",
+          ],
+          "left": "center",
+          "orient": "horizontal",
+    -     "show": false,
+    +     "show": true,
+          "textStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "top": 0,
+    @@ -164,10 +164,11 @@
+          "data": Array [
+            "2026-10-09",
+            "2026-10-01",
+            "2026-10-02",
+          ],
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+    @@ -194,10 +195,11 @@
+              "color": "#d0d5dd",
+            },
+          },
+          "dataMax": 5,
+          "dataMin": 0,
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+
+      143 |     )("fieldTypes %s", (_label, fieldTypes) => {
+      144 |       const option = build(kase.chartType, { ...kase.args, fieldTypes });
+    > 145 |       expect(withoutSeriesIds(option)).toEqual(expectedFor(name, kase.gaps));
+          |                                        ^
+      146 |     });
+      147 |   });
+      148 | });
+
+      at src/features/panels/ui/buildChartOption.unchangedPath.test.ts:145:40
+
+  ● GUARD: charts that are not timestamp-x line/scatter/vertical bar build main's option › bar reference marks › fieldTypes {"day":"string"}
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+    @@ -18,19 +18,19 @@
+            "left": 4,
+            "right": 4,
+            "top": 4,
+          },
+          "right": 12,
+    -     "top": 20,
+    +     "top": 40,
+        },
+        "legend": Object {
+          "data": Array [
+            "amount",
+          ],
+          "left": "center",
+          "orient": "horizontal",
+    -     "show": false,
+    +     "show": true,
+          "textStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "top": 0,
+    @@ -164,10 +164,11 @@
+          "data": Array [
+            "2026-10-09",
+            "2026-10-01",
+            "2026-10-02",
+          ],
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+    @@ -194,10 +195,11 @@
+              "color": "#d0d5dd",
+            },
+          },
+          "dataMax": 5,
+          "dataMin": 0,
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+
+      143 |     )("fieldTypes %s", (_label, fieldTypes) => {
+      144 |       const option = build(kase.chartType, { ...kase.args, fieldTypes });
+    > 145 |       expect(withoutSeriesIds(option)).toEqual(expectedFor(name, kase.gaps));
+          |                                        ^
+      146 |     });
+      147 |   });
+      148 | });
+
+      at src/features/panels/ui/buildChartOption.unchangedPath.test.ts:145:40
+
+  ● GUARD: charts that are not timestamp-x line/scatter/vertical bar build main's option › bar reference marks › fieldTypes {"amount":"timestamp"}
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 4
+
+    @@ -18,19 +18,19 @@
+            "left": 4,
+            "right": 4,
+            "top": 4,
+          },
+          "right": 12,
+    -     "top": 20,
+    +     "top": 40,
+        },
+        "legend": Object {
+          "data": Array [
+            "amount",
+          ],
+          "left": "center",
+          "orient": "horizontal",
+    -     "show": false,
+    +     "show": true,
+          "textStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "top": 0,
+    @@ -164,10 +164,11 @@
+          "data": Array [
+            "2026-10-09",
+            "2026-10-01",
+            "2026-10-02",
+          ],
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+    @@ -194,10 +195,11 @@
+              "color": "#d0d5dd",
+            },
+          },
+          "dataMax": 5,
+          "dataMin": 0,
+    +     "name": undefined,
+          "nameTextStyle": Object {
+            "color": "#abcdef",
+            "fontFamily": "Inter, sans-serif",
+          },
+          "splitLine": Object {
+
+      143 |     )("fieldTypes %s", (_label, fieldTypes) => {
+      144 |       const option = build(kase.chartType, { ...kase.args, fieldTypes });
+    > 145 |       expect(withoutSeriesIds(option)).toEqual(expectedFor(name, kase.gaps));
+          |                                        ^
+      146 |     });
+      147 |   });
+      148 | });
+
+      at src/features/panels/ui/buildChartOption.unchangedPath.test.ts:145:40
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 102 skipped, 106 total
+Snapshots:   0 total
+Time:        4.133 s
+Ran all test suites matching buildChartOption.unchangedPath with tests matching "bar reference marks".
+(exit code 1)
+
+===== D (zoom, mutated line) =====
+Mutation: frontend/src/features/panels/ui/useChartCompact.ts, `stepChartWidth(node.clientWidth)` replaced by
+`stepChartWidth(node.getBoundingClientRect().width)`; nothing else changed; restored with git checkout HEAD -- frontend/src afterwards.
+$ npm test -- --testPathPatterns="useMeasuredChartWidthStep"
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=useMeasuredChartWidthStep
+
+FAIL src/features/panels/ui/useMeasuredChartWidthStep.test.tsx
+  ● useMeasuredChartWidthStep › reads the layout width, not the scaled rect, under a 0.5 dashboard zoom
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 480
+    Received: 224
+
+      90 |     (scale) => {
+      91 |       rectScale = scale;
+    > 92 |       expect(mount(true, 496).step()).toBe(480);
+         |                                       ^
+      93 |     },
+      94 |   );
+      95 |
+
+      at src/features/panels/ui/useMeasuredChartWidthStep.test.tsx:92:39
+
+  ● useMeasuredChartWidthStep › reads the layout width, not the scaled rect, under a 2 dashboard zoom
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 480
+    Received: 992
+
+      90 |     (scale) => {
+      91 |       rectScale = scale;
+    > 92 |       expect(mount(true, 496).step()).toBe(480);
+         |                                       ^
+      93 |     },
+      94 |   );
+      95 |
+
+      at src/features/panels/ui/useMeasuredChartWidthStep.test.tsx:92:39
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 4 passed, 6 total
+Snapshots:   0 total
+Time:        4.001 s
+Ran all test suites matching useMeasuredChartWidthStep.
+(exit code 1)
+
+===== E (mid-word break, mutated line) =====
+Mutation: frontend/src/features/panels/ui/barCategoryLabels.ts, `if ((chosen.shortened || chosen.broken) && current` replaced by
+`if (chosen.shortened && current`; nothing else changed; restored with git checkout HEAD -- frontend/src afterwards.
+$ npm test -- --testPathPatterns="barCategoryLabels" -t "10px retry is tried"
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=barCategoryLabels -t 10px retry is tried
+
+FAIL src/features/panels/ui/barCategoryLabels.test.ts
+  ● bar category labels (HEL-1566 D3) › a word longer than a 12px line is broken mid-word, so the 10px retry is tried and wins when the word fits
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 12
+
+      114 |     ];
+      115 |     const option = buildDefault(words, { barLabelWidth: 480 });
+    > 116 |     expect(xAxisOf(option).axisLabel?.fontSize).toBe(10);
+          |                                                 ^
+      117 |     expect(drawnLabels(option)).toEqual(words);
+      118 |   });
+
+      at src/features/panels/ui/barCategoryLabels.test.ts:116:49
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 24 skipped, 25 total
+Snapshots:   0 total
+Time:        4.378 s
+Ran all test suites matching barCategoryLabels with tests matching "10px retry is tried".
+(exit code 1)
+
+===== F (cycle 2, evaluation-1 requests 1 and 2: opposite-sign stack, stored y-axis name) =====
+Header (by hand): run on HEAD 2cafdb024 plus the two new test groups in barCategoryLabels.test.ts, BEFORE any change to barCategoryLabels.ts.
+A third new test ("measures the positive total of several positive series together") was dropped: it passed on this code (the
+net total of two positive series already is their sum; 7 vs 7 characters per line), so it proved nothing. The two groups that remain
+"changes nothing for a name whose half width fits..." and "is ignored in compact mode" passed here and are shown as the 2 passed.
+$ npm test -- --testPathPatterns="barCategoryLabels" -t "opposite signs|stored y-axis name"
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=barCategoryLabels -t opposite signs|stored y-axis name
+
+FAIL src/features/panels/ui/barCategoryLabels.test.ts
+  ● bar category labels (HEL-1566 D3) › value-label room beside a stack of opposite signs › measures the positive and the negative total, not their sum (1000000 and -1000000 are not 0)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 8
+
+      213 |     it("measures the positive and the negative total, not their sum (1000000 and -1000000 are not 0)", () => {
+      214 |       const rows = stackRows(1000000, -1000000);
+    > 215 |       expect(perLineOf("stacked", rows)).toBe(perLineOf("none", rows));
+          |                                          ^
+      216 |     });
+      217 |   });
+      218 |
+
+      at Object.<anonymous> (src/features/panels/ui/barCategoryLabels.test.ts:215:42)
+
+  ● bar category labels (HEL-1566 D3) › a stored y-axis name › keeps half its width clear on the left when that is wider than the value labels
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 8
+    Received:   8
+
+      227 |
+      228 |     it("keeps half its width clear on the left when that is wider than the value labels", () => {
+    > 229 |       expect(perLine("Response time p95 (ms)")).toBeLessThan(perLine(""));
+          |                                                 ^
+      230 |       expect(perLine("A name of thirty-three characters!!")).toBeLessThan(
+      231 |         perLine("Response time p95 (ms)"),
+      232 |       );
+
+      at Object.<anonymous> (src/features/panels/ui/barCategoryLabels.test.ts:229:49)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 25 skipped, 2 passed, 29 total
+Snapshots:   0 total
+Time:        4.791 s
+Ran all test suites matching barCategoryLabels with tests matching "opposite signs|stored y-axis name".
+(exit code 1)
+
+================================================================================
+BLOCK G (cycle 3): barPlotWidth.test.ts against the cycle-2 plot-width formulas (HEAD af9145b16 logic, moved unchanged
+into `estimatePlotWidth`; left room = max(value labels, half y name + 5), x name = 0.7 em per char + 15, the grid inset
+added on top). Command (from frontend/): npm test -- --testPathPatterns="barPlotWidth". The 16 cases are the real plot
+widths measured on the dev server (496px canvas, 8 endpoint names); none was wider than the real plot (too wide would
+overlap labels), 8 were more than 48px (one 10px character per label) too narrow, which shortens labels for no reason.
+Failing summary lines only for the 7 shown below plus the 8th (long x name 28); output as printed:
+================================================================================
+  ● ... › long x name (28): never wider than the real 278 px, at most 48px narrower     Expected: <= 48  Received: 93
+  ● ... › both names: never wider than the real 330 px, at most 48px narrower            Expected: <= 48  Received: 58.80000000000001
+  ● ... › both names, legend hidden: never wider than the real 330 px, at most 48px narrower   Expected: <= 48  Received: 58.80000000000001
+  ● ... › both names, left legend: never wider than the real 350.6 px, at most 48px narrower   Expected: <= 48  Received: 108.19999999999999
+  ● ... › both names, right legend: never wider than the real 352 px, at most 48px narrower    Expected: <= 48  Received: 84.80000000000001
+  ● ... › both names, top legend, very long y: never wider than the real 317.5 px, at most 48px narrower   Expected: <= 48  Received: 51.69999999999999
+  ● ... › x name, left legend: never wider than the real 350.6 px, at most 48px narrower       Expected: <= 48  Received: 60
+  ● ... › two very long names: never wider than the real 199.5 px, at most 48px narrower       Expected: <= 48  Received: 101.69999999999999
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 8 passed, 16 total
+(exit code 1)
+(Transcription note: the per-failure code frame, identical for every case, is elided: "128 | expect(c.real - estimate).toBeLessThanOrEqual(MAX_NARROWER_PX);" at barPlotWidth.test.ts:128:31. Every other line is the runner's.)
+
+================================================================================
+BLOCK H (cycle 3, follow-up 2): ChartPanel.barMount.test.tsx "canvas size when the chart reports ready", on the committed
+ChartPanel.tsx (bf2ce6abb: the resync runs only in an effect on the width step, never when the chart reports ready).
+Command (from frontend/): npm test -- --testPathPatterns="ChartPanel.barMount". The first of the two failures is a panel whose width
+step changed before the chart was reported ready (chartRef still null, so the effect did nothing); the second a canvas 14px short
+(under one 32px step). The test for "hidden, then shown" and the "canvas that fits" test passed (they guard behaviour that
+already held; the second is the guard that the entrance is not cancelled by a needless resize).
+================================================================================
+FAIL src/features/panels/ui/ChartPanel.barMount.test.tsx
+  ● ChartPanel canvas size when the chart reports ready › resizes a canvas whose panel was resized before the chart reported ready
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+    Expected: {"height": "auto", "width": "auto"}
+    Number of calls: 0
+      196 |     expect(resize).toHaveBeenCalledWith({ width: "auto", height: "auto" });
+  ● ChartPanel canvas size when the chart reports ready › resizes by under one 32px step too (no width-step change at all)
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+    Expected number of calls: 1
+    Received number of calls: 0
+      204 |     expect(resize).toHaveBeenCalledTimes(1);
+Tests:       2 failed, 8 passed, 10 total
+(exit code 1)
+
+================================================================================
+BLOCK I (cycle 3, follow-up 1): barPlotWidth.test.ts with the 8 new cases (capitals, wide letters, digits, @ and %) against the
+flat 0.55 em x name width of bf2ce6abb. Capitals, digits and the lower-case cases already held (the plot assumed was
+narrower than the real one there, through the other margins); only M/W and @/% names make the estimate WIDER than the real
+plot, which would fit labels to room that is not there. Command: npm test -- --testPathPatterns="barPlotWidth". Failure lines only:
+================================================================================
+  ● ... › wide letters M and W, both names: never wider than the real 314 px, at most 48px narrower
+    Expected: <= 314
+    Received:    350
+  ● ... › @ and %, both names: never wider than the real 350 px, at most 48px narrower
+    Expected: <= 350
+    Received:    367.2
+Tests:       2 failed, 22 passed, 24 total
+(exit code 1)
+
+================================================================================
+BLOCK J (cycle 4): barCategoryLabels.threshold.test.ts with the new allowance branch of applyBarCategoryLabels disabled
+(`return untouched` before it, i.e. the behaviour of b951d6f1c / 193b995bb: a chart whose estimated plot falls under 5
+characters a line is left to ECharts' thinning). Command (from frontend/): npm test -- --testPathPatterns="barCategoryLabels.threshold".
+Runner output filtered to drop blank lines and cut at 200 columns; 9 of the 11 pairs fail, plus the just-too-narrow case, whose
+"wide" half also fails here (10 failed in all). The pairs "Product category / Revenue (USD)", "Department / Headcount
+at end of quarter" and the bound checks pass because those held before.
+================================================================================
+FAIL src/features/panels/ui/barCategoryLabels.threshold.test.ts
+  ● the 5-character threshold on plots that hold it › fits x "Acquisition channel" / y "Revenue (USD)" (real plot 315.5 px) at 5 characters, every label drawn
+    expect(received).toBe(expected) // Object.is equality
+    Expected: "function"
+    Received: "undefined"
+      56 |       expect(typeof xAxisOf(option).axisLabel?.formatter).toBe("function");
+  ● ... fits x "MWMW MWMW" / y "WMMW WMMW WMMW" (real plot 314 px) at 5 characters, every label drawn         (same Expected "function", Received "undefined")
+  ● ... fits x "Customer segment name" / y "" (real plot 299 px) at 5 characters, every label drawn             (same)
+  ● ... fits x "Marketing channel" / y "Monthly revenue (USD)" (real plot 298 px) at 5 characters, every label drawn   (same)
+  ● ... fits x "Sales region" / y "Average monthly recurring revenue" (real plot 297.5 px) at 5 characters, every label drawn   (same)
+  ● ... fits x "Customer segment" / y "Response time p95 (ms)" (real plot 296 px) at 5 characters, every label drawn     (same)
+  ● ... fits x "Acquisition channel" / y "Response time p95 (ms)" (real plot 291 px) at 5 characters, every label drawn   (same)
+  ● ... fits x "Customer acquisition source" / y "Revenue" (real plot 278 px) at 5 characters, every label drawn   (same)
+  ● ... fits x "API endpoint (checkout flow)" / y "" (real plot 278 px) at 5 characters, every label drawn         (same)
+  ● the 5-character threshold on plots that cannot hold it › leaves the thinning on a plot only just too narrow for the allowance
+    Expected: "function"
+    Received: "undefined"
+       100 |     expect(typeof xAxisOf(wide).axisLabel?.formatter).toBe("function");
+Tests:       10 failed, 15 passed, 25 total
+(exit code 1)
+(Transcription note: in the 9 "(same)" entries the runner printed the same Expected/Received lines and the same code frame
+as the first one, at barCategoryLabels.threshold.test.ts:56:59; I have collapsed them.)
+
+================================================================================
+BLOCK K (final gate round 1, skeptic-final-1.md change request 3): categoryLabelWrap.test.ts, new, run against the splitting of
+9e70c79ad (a word wider than a line is cut at the limit, no hyphen, any tail). The code is now in categoryLabelWrap.ts; for this
+run the hyphen branch of splitWord was bypassed so the old loop ran (`word.length > -1 ||` in front of the CJK test), then
+restored. Command: npm test -- --testPathPatterns="categoryLabelWrap" (cwd frontend, FORCE_COLOR=0, nice -n 19), output read from
+the runner (I piped it through `cat`). 22 tests pass on both (the unchanged-names golden strings and the CJK, "must not be
+touched" cases); the 23 below fail on the old splitting.
+================================================================================
+FAIL src/features/panels/ui/categoryLabelWrap.test.ts
+  ● a word that must be split is hyphenated › "Automotive" at 9 characters a line   - Expected "Automot-\nive"   + Received "Automotiv\ne"
+  ● a word that must be split is hyphenated › "Monday" at 5 characters a line   - Expected "Mon-\nday"   + Received "Monda\ny"
+  ● a word that must be split is hyphenated › "Engineering" at 6 characters a line   - Expected "Engin-\neering"   + Received "Engine\nering"
+  ● a word that must be split is hyphenated › "enhancement" at 10 characters a line   - Expected "enhancem-\nent"   + Received "enhancemen\nt"
+  ● a word that must be split is hyphenated › "Healthcare" at 9 characters a line   - Expected "Healthc-\nare"   + Received "Healthcar\ne"
+  ● a word that must be split is hyphenated › "Operations" at 8 characters a line   - Expected "Operati-\nons"   + Received "Operatio\nns"
+  ● a word that must be split is hyphenated › splits the word inside a name, and keeps the words that fit whole
+    - Expected  - 2   + Received  + 2   - /chec-   - kout   + /check   + out        (test:48)
+  ● a word that must be split is hyphenated › ends in an ellipsis when the word needs more than two lines
+    - Inter-   - natio…   + Intern   + ation…        (test:54)
+  ● a break with no hyphen possible › shortens a run of digits with an ellipsis
+    - Expected "1234567…"   + Received "12345678\n90123"        (test:60)
+  ● a break with no hyphen possible › uses one line with an ellipsis when the limits cannot all be met
+    - Expected "ab…"   + Received "abc\ndef"        (test:69)
+  ● industries › at 7 characters a line: marked breaks only, no short tail
+    + "Technology -> \"Technol\\nogy\": an unmarked break", "Healthcare -> \"Healthc\\nare\": an unmarked break",
+      "Manufacturing -> \"Manufac\\nturing\": an unmarked break", "Automotive -> \"Automot\\nive\": an unmarked break",
+      "Government -> \"Governm\\nent\": an unmarked break"
+  ● industries › at 8 characters a line
+    + "Technology -> \"Technolo\\ngy\": an unmarked break", (same, "a tail under 3 characters"), "Healthcare -> \"Healthca\\nre\"" (both),
+      "Manufacturing -> \"Manufact\\nuring\": an unmarked break", "Automotive -> \"Automoti\\nve\"" (both), "Government -> \"Governme\\nnt\"" (both)
+  ● industries › at 9 characters a line
+    + "Technology -> \"Technolog\\ny\"" (both), "Healthcare -> \"Healthcar\\ne\"" (both), "Manufacturing -> \"Manufactu\\nring\": an unmarked break",
+      "Automotive -> \"Automotiv\\ne\"" (both), "Government -> \"Governmen\\nt\"" (both)
+  ● industries › at 10 characters a line
+    + "Manufacturing -> \"Manufactur\\ning\": an unmarked break"
+  ● departments › at 6 characters a line
+    + "Engineering -> \"Engine\\nering\"", "Marketing -> \"Market\\ning\"", "Operations -> \"Operat\\nions\"", "Recruiting -> \"Recrui\\nting\"" (all: an unmarked break),
+      "Finance -> \"Financ\\ne\"" and "Support -> \"Suppor\\nt\"" (both: an unmarked break, a tail under 3 characters)
+  ● departments › at 7 characters a line
+    + "Engineering -> \"Enginee\\nring\"", "Marketing -> \"Marketi\\nng\"" (both), "Operations -> \"Operati\\nons\"", "Recruiting -> \"Recruit\\ning\""
+  ● departments › at 8 characters a line
+    + "Engineering -> \"Engineer\\ning\"", "Marketing -> \"Marketin\\ng\"" (both), "Operations -> \"Operatio\\nns\"" (both), "Recruiting -> \"Recruiti\\nng\"" (both)
+  ● departments › at 9 characters a line
+    + "Engineering -> \"Engineeri\\nng\"" (both), "Operations -> \"Operation\\ns\"" (both), "Recruiting -> \"Recruitin\\ng\"" (both)
+  ● weekdays › at 5 characters a line
+    + "Monday -> \"Monda\\ny\"" (both), "Tuesday -> \"Tuesd\\nay\"" (unmarked), "Wednesday -> \"Wedne\\nsday\"", "Thursday -> \"Thurs\\nday\"",
+      "Friday -> \"Frida\\ny\"" (both), "Saturday -> \"Satur\\nday\"", "Sunday -> \"Sunda\\ny\"" (both)
+  ● weekdays › at 6 characters a line
+    + "Tuesday -> \"Tuesda\\ny\"" (both), "Wednesday -> \"Wednes\\nday\"", "Thursday -> \"Thursd\\nay\"" (both), "Saturday -> \"Saturd\\nay\"" (both)
+  ● issue labels › at 8 characters a line
+    + "enhancement -> \"enhancem\\nent\"", "documentation -> \"document\\nation\"", "duplicate -> \"duplicat\\ne\"" (both)
+  ● issue labels › at 9 characters a line
+    + "enhancement -> \"enhanceme\\nnt\"" (both), "documentation -> \"documenta\\ntion\""
+  ● issue labels › at 10 characters a line
+    + "enhancement -> \"enhancemen\\nt\"" (both), "documentation -> \"documentat\\nion\""
+Tests:       23 failed, 22 passed, 45 total
+(exit code 1)
+(Transcription note: each list failure printed "- Array []  + Array [ ... ]" with the violations shown after the `+`, and a code frame at
+categoryLabelWrap.test.ts:120; I abridged the violation strings with "(both)" for "an unmarked break" plus "a tail under 3 characters", and dropped the
+code frames. "(unmarked)" marks one violation only. The names of the failing tests and the received/expected values are as printed.)

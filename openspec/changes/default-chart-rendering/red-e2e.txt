@@ -1,0 +1,315 @@
+HEADER (written by hand, not runner output)
+Every block below is the complete stdout+stderr of one command run from the worktree root, one test per command, with
+`git checkout origin/main -- frontend/src` applied first (ALL of frontend/src is main's; the e2e files are the branch's) and the live dev
+server serving it. Each command was:
+  DATABASE_URL="jdbc:postgresql://localhost:5432/helio_hel1566?user=$USER" DB_USER=$USER DEV_PORT=6998 BACKEND_PORT=9905 FORCE_COLOR=0 \
+  nice -n 19 npx playwright test <spec> -g "<name>" --workers=1 --trace=off --reporter=line --output=<scratch>
+frontend/src was put back with `git checkout HEAD -- frontend/src` afterwards. In the text below, the ESC byte of each ANSI colour code
+did not survive being copied, so the code remnants such as `[2m` and `[22m` show as plain text; nothing else was changed.
+Problem 3 (empty space in a 5-row panel) is a regression guard only (fixed by HEL-2030) and is green on main: not run here.
+A first attempt at problem 4 in a 5-row panel (h: 5) PASSED on main, because on main a single-series chart still has its legend and so
+a 40px top inset; the label is only clipped once the legend is gone, as in a short panel. The test therefore uses a 3-row panel (h: 3),
+which is red on main (-1.5).
+
+===== problem 1 (legend): e2e/hel1566-chart-defaults.spec.ts -g "light 1440x720" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-defaults.spec.ts:39:7 › light 1440x720: single series has no legend, every bar label shows, the Goal label is inside
+[1A[2K  1) [dev] › e2e/hel1566-chart-defaults.spec.ts:39:7 › light 1440x720: single series has no legend, every bar label shows, the Goal label is inside
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mfalse[39m
+    Received: [31mtrue[39m
+
+      57 |
+      58 |     const five = await settled(cards.bar5);
+    > 59 |     expect(five.legend).toBe(false);
+         |                         ^
+      60 |     expect(five.grid!.y).toBeLessThanOrEqual(20);
+      61 |     expectAllLabels(five, ENDPOINTS).forEach((l, i) => expect(flat(l.text)).toBe(ENDPOINTS[i]));
+      62 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-defaults.spec.ts:59:25
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-defaults-lig-747b1-ws-the-Goal-label-is-inside-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-defaults.spec.ts:39:7 › light 1440x720: single series has no legend, every bar label shows, the Goal label is inside
+(exit code 1)
+
+===== problem 2 (category labels, phone): e2e/hel1566-chart-defaults.spec.ts -g "light 390x844" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-defaults.spec.ts:127:5 › light 390x844: labels all show, horizontal bars keep one line, 9+ categories are untouched
+[1A[2K  1) [dev] › e2e/hel1566-chart-defaults.spec.ts:127:5 › light 390x844: labels all show, horizontal bars keep one line, 9+ categories are untouched
+
+    Error: all 5 labels drawn; the canvas (336px) draws ["400\n300\n200\n100","0\nPOST /checkout","POST /login","PATCH /habits"]
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+       at support/hel1566-chart-defaults.ts:144
+
+      142 |     labels.every((l) => l !== undefined),
+      143 |     `all ${categories.length} labels drawn; the canvas (${m.w}px) draws ${JSON.stringify(m.texts.map((t) => t.text))}`,
+    > 144 |   ).toBe(true);
+          |     ^
+      145 |   expectInsideAndApart(m, labels as Rect[]);
+      146 |   return labels as Array<Rect & { text: string }>;
+      147 | }
+        at expectAllLabels (/home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/support/hel1566-chart-defaults.ts:144:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-defaults.spec.ts:147:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-defaults-lig-72473--9-categories-are-untouched-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-defaults.spec.ts:127:5 › light 390x844: labels all show, horizontal bars keep one line, 9+ categories are untouched
+(exit code 1)
+
+===== problem 4 (reference label clipped, short panel): e2e/hel1566-chart-labels-edge.spec.ts -g "axis maximum" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-labels-edge.spec.ts:125:5 › 1440x720: in a short panel a reference line at the axis maximum has its whole label inside the canvas
+[1A[2K  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:125:5 › 1440x720: in a short panel a reference line at the axis maximum has its whole label inside the canvas
+
+    Error: the Goal label's top edge is inside the canvas
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m0[39m
+    Received:    [31m-1.5[39m
+
+      151 |   const goal = m.texts.find((t) => t.text === "Goal");
+      152 |   expect(goal, "the Goal label is drawn").toBeDefined();
+    > 153 |   expect(goal!.y, "the Goal label's top edge is inside the canvas").toBeGreaterThanOrEqual(0);
+          |                                                                     ^
+      154 | });
+      155 |
+      156 | for (const theme of ["light", "dark"] as const) {
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-labels-edge.spec.ts:153:69
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-labels-edge--5dcc5-ole-label-inside-the-canvas-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-labels-edge.spec.ts:125:5 › 1440x720: in a short panel a reference line at the axis maximum has its whole label inside the canvas
+(exit code 1)
+
+===== zoom: e2e/hel1566-chart-labels-edge.spec.ts -g "dashboard zoom" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-labels-edge.spec.ts:45:5 › 1440x720: every label shows under a 0.5x and a 1.5x dashboard zoom
+[1A[2K  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:45:5 › 1440x720: every label shows under a 0.5x and a 1.5x dashboard zoom
+
+    Error: all 8 labels drawn; the canvas (659px) draws ["400\n300\n200\n100","0","POST /checkout","POST /login","PATCH /habits","GET /dashboards"]
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+       at support/hel1566-chart-defaults.ts:144
+
+      142 |     labels.every((l) => l !== undefined),
+      143 |     `all ${categories.length} labels drawn; the canvas (${m.w}px) draws ${JSON.stringify(m.texts.map((t) => t.text))}`,
+    > 144 |   ).toBe(true);
+          |     ^
+      145 |   expectInsideAndApart(m, labels as Rect[]);
+      146 |   return labels as Array<Rect & { text: string }>;
+      147 | }
+        at expectAllLabels (/home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/support/hel1566-chart-defaults.ts:144:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-labels-edge.spec.ts:64:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-labels-edge--fa0a8-x-and-a-1-5x-dashboard-zoom-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-labels-edge.spec.ts:45:5 › 1440x720: every label shows under a 0.5x and a 1.5x dashboard zoom
+(exit code 1)
+Note: this zoom test is red on main because main reads no canvas width at all (the labels are thinned); the specific guard against reading
+the CSS-scaled rect instead of clientWidth is the mutation in red-run.txt block D and mutations.md row 11 (a 659px canvas draws 6 of 8).
+
+HEADER (cycle 2, evaluation-1 requests 1 and 2; written by hand)
+The two blocks below ran on HEAD 2cafdb024 (the branch, NOT main) with the new tests added and barCategoryLabels.ts unchanged, i.e. the
+code before this cycle's fix. Same command shape as above (one test per command, --workers=1 --trace=off --reporter=line, FORCE_COLOR=0,
+the lane DB variables in the command). The first run of these tests was one combined test; it failed on the first assertion (the stack
+case) before reaching the y-axis name, so it was split into two tests and both were run. The failure message differs from the earlier
+blocks in the line numbers only because the support file gained the retry helper.
+
+===== evaluation request 1 (opposite-sign stack): e2e/hel1566-chart-labels-edge.spec.ts -g "opposite signs" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-labels-edge.spec.ts:101:5 › 1440x720: eight labels all show beside a stack of opposite signs
+[1A[2K  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:101:5 › 1440x720: eight labels all show beside a stack of opposite signs
+
+    Error: all 8 labels drawn; the canvas (496px) draws ["in","out","1000000","500000","0","-500000","-1000000","POST\n/checko…","GET\n/feed","POST\n/login","GET\n/search","PATCH\n/habits","DELETE\n/session","PUT\n/profile"]
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+       at support/hel1566-chart-defaults.ts:159
+
+      157 |     labels.every((l) => l !== undefined),
+      158 |     `all ${categories.length} labels drawn; the canvas (${m.w}px) draws ${JSON.stringify(m.texts.map((t) => t.text))}`,
+    > 159 |   ).toBe(true);
+          |     ^
+      160 |   expectInsideAndApart(m, labels as Rect[]);
+      161 |   return labels as Array<Rect & { text: string }>;
+      162 | }
+        at expectAllLabels (/home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/support/hel1566-chart-defaults.ts:159:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-labels-edge.spec.ts:121:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-labels-edge--bd83e-e-a-stack-of-opposite-signs-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-labels-edge.spec.ts:101:5 › 1440x720: eight labels all show beside a stack of opposite signs
+(exit code 1)
+
+===== evaluation request 2 (stored y-axis name, legend hidden): e2e/hel1566-chart-labels-edge.spec.ts -g "stored y-axis name" =====
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel1566-chart-labels-edge.spec.ts:124:5 › 1440x720: eight labels all show beside a stored y-axis name
+[1A[2K  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:124:5 › 1440x720: eight labels all show beside a stored y-axis name
+
+    Error: all 8 labels drawn; the canvas (496px) draws ["Response time p95 (ms)","400","300","200","100","0","POST\n/checko…","GET\n/feed","POST\n/login","GET\n/search","PATCH\n/habits","DELETE\n/session","PUT\n/profile"]
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+       at support/hel1566-chart-defaults.ts:159
+
+      157 |     labels.every((l) => l !== undefined),
+      158 |     `all ${categories.length} labels drawn; the canvas (${m.w}px) draws ${JSON.stringify(m.texts.map((t) => t.text))}`,
+    > 159 |   ).toBe(true);
+          |     ^
+      160 |   expectInsideAndApart(m, labels as Rect[]);
+      161 |   return labels as Array<Rect & { text: string }>;
+      162 | }
+        at expectAllLabels (/home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/support/hel1566-chart-defaults.ts:159:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/default-chart-rendering/hel-1566/e2e/hel1566-chart-labels-edge.spec.ts:145:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-1566/pw/hel1566-chart-labels-edge--eac65-beside-a-stored-y-axis-name-dev/error-context.md
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+[1A[2K  1 failed
+    [dev] › e2e/hel1566-chart-labels-edge.spec.ts:124:5 › 1440x720: eight labels all show beside a stored y-axis name
+(exit code 1)
+
+================================================================================
+CYCLE 3, RED 1 (entrance plays twice): e2e/hel1566-chart-entrance.spec.ts on the dev server, with ChartPanel.tsx's new
+"measured" gate neutralised (`useState(true)`, so the bar chart mounts in its first commit, as at af9145b16). Command:
+DATABASE_URL=... DB_USER=... DEV_PORT=6998 BACKEND_PORT=9905 FORCE_COLOR=0 nice -n 19 npx playwright test
+e2e/hel1566-chart-entrance.spec.ts --workers=1 --trace=off --reporter=line. The test stops at its first failed assertion
+(bar5, load 0); its bar4 and line5 checks run on the green run. The frames are the tallest bar's height in px each animation
+frame: 30 (axis) -> 133 (grown) -> 30 (second entrance starts) -> 133.
+================================================================================
+Running 1 test using 1 worker
+  1) [dev] › e2e/hel1566-chart-entrance.spec.ts:15:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's
+    Error: P bar5 load 0: the entrance dropped back at frame 19 of 153: 30,30,30,32,50,66,79,91,101,109,116,121,125,128,130,132,133,133,133,30,30,33,51,67,81,93,102,110,117,122,126,129,131,132,133,133,133,(133 repeated to the last frame)
+    Expected: -1
+    Received: 19
+      at e2e/hel1566-chart-entrance.spec.ts:60:9
+  1 failed
+(exit code 1)
+(Transcription note: the run printed 133 for every frame after the 36th; the repeats are summarised in the parentheses above, everything else is as printed.)
+
+================================================================================
+CYCLE 3, RED 2 (both axis names): e2e/hel1566-chart-labels-edge.spec.ts -g "beside both axis names" with the cycle-2
+plot-width formula temporarily restored inside estimatePlotWidth. Panel 1 (x "API endpoint", y "Response time p95 (ms)",
+legend hidden) fails first; the left- and right-legend panels are on the green run.
+================================================================================
+Running 1 test using 1 worker
+  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:148:5 › 1440x720: eight labels all show beside both axis names, with and without a side legend
+    Error: all 8 labels drawn; the canvas (496px) draws ["Response time p95 (ms)","400","300","200","100","API endpoint","0","POST /checkout","PATCH /habits"]
+    Expected: true
+    Received: false
+      at support/hel1566-chart-defaults.ts:159
+  1 failed
+(exit code 1)
+
+================================================================================
+CYCLE 3, RED 3 (names in wide letters): e2e/hel1566-chart-labels-edge.spec.ts "wide letters and capitals" with the per-class
+name width temporarily replaced by the flat 0.55 em of bf2ce6abb. The assertion at the time was expectAllLabels for both panels
+(it was later changed to "a fitted chart shows every label, an untouched one keeps ECharts' thinning", because those two names
+leave under 5 characters a line, so the fix leaves that panel untouched; the same flat-width run is red under the final
+assertion too, since the fit is applied there and labels are hidden). Panel 1 (x "MWMW MWMW", y "WMMW WMMW WMMW") draws 5 of 8:
+================================================================================
+Running 1 test using 1 worker
+  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:195:5 › 1440x720: eight labels all show beside axis names in wide letters and capitals
+    Error: all 8 labels drawn; the canvas (496px) draws ["p95_ms","WMMW WMMW WMMW","400","300","200","100","MWMW MWMW","0","POST\n/chec…","GET\n/feed","POST\n/login","PATCH\n/habits","GET\n/dash…"]
+    Expected: true
+    Received: false
+      at support/hel1566-chart-defaults.ts:162
+  1 failed
+(exit code 1)
+(I did not re-run the flat-width variant under the final assertion; that last claim follows from the drawn labels above: wrapped, ellipsised, 5 of 8.)
+
+================================================================================
+CYCLE 4, RED 4 (the 5-characters threshold): e2e/hel1566-chart-labels-edge.spec.ts, "every label shows wherever the real plot
+holds 5 characters a label ...", with the allowance branch of applyBarCategoryLabels disabled (`return untouched` in front of it:
+the behaviour of 193b995bb / b951d6f1c, which the evaluator reported). The four panels all have a measured plot of 299 to 315.5 px
+(slot >= 30), so each is required to draw 8 labels, and all four fail. Command: DATABASE_URL=... DB_USER=... DEV_PORT=6998
+BACKEND_PORT=9905 FORCE_COLOR=0 nice -n 19 npx playwright test e2e/hel1566-chart-labels-edge.spec.ts -g "holds 5 characters"
+--workers=1 --trace=off --reporter=line (ANSI escape bytes removed; blank lines removed).
+================================================================================
+Running 1 test using 1 worker
+  1) [dev] › e2e/hel1566-chart-labels-edge.spec.ts:195:5 › 1440x720: every label shows wherever the real plot holds 5 characters a label, beside ordinary and wide axis names
+    Error: expect(received).toEqual(expected) // deep equality
+    - Expected  - 1
+    + Received  + 6
+    - Array []
+    + Array [
+    +   "wideletters (plot 314px): Error: all 8 labels drawn; the canvas (496px) draws [\"p95_ms\",\"WMMW WMMW WMMW\",\"400\",\"300\",\"200\",\"100\",\"MWMW MWMW\",\"0\",\"POST /checkout\",\"PATCH /habits\"]",
+    +   "capitals (plot 311.5px): Error: all 8 labels drawn; the canvas (496px) draws [\"RESPONSE TIME P95 (MS)\",\"400\",\"300\",\"200\",\"100\",\"API ENDPOINT\",\"0\",\"POST /checkout\",\"PATCH /habits\"]",
+    +   "acquisition (plot 315.5px): Error: all 8 labels drawn; the canvas (496px) draws [\"Revenue (USD)\",\"400\",\"300\",\"200\",\"100\",\"Acquisition channel\",\"0\",\"POST /checkout\",\"PATCH /habits\"]",
+    +   "segment (plot 299px): Error: all 8 labels drawn; the canvas (496px) draws [\"400\",\"300\",\"200\",\"100\",\"Customer segment name\",\"0\",\"POST /checkout\",\"PATCH /habits\"]",
+    + ]
+      250 |     }
+      251 |   }
+    > 252 |   expect(failures).toEqual([]);
+          |                    ^
+  1 failed
+(exit code 1)
+
+================================================================================
+FINAL GATE ROUND 1 (skeptic-final-1.md change request 3): e2e/hel1566-chart-words.spec.ts (new), with labelsFor changed to reject an
+unmarked break, run against the splitting of 9e70c79ad (a word wider than a line is cut at the limit, no hyphen: for this run the
+hyphen branch of splitWord in categoryLabelWrap.ts was bypassed, then restored). Four lists (industries, departments, weekdays, issue
+labels) as default charts; the first failing list is reported per test. Command: DATABASE_URL=... DB_USER=... DEV_PORT=6998
+BACKEND_PORT=9905 FORCE_COLOR=0 nice -n 19 npx playwright test e2e/hel1566-chart-words.spec.ts --workers=2 --trace=off --reporter=line
+(I piped it through sed/grep/cut: ANSI bytes, blank lines and the code frames of the 4 identical stacks are removed; each error line is as printed.)
+================================================================================
+Running 4 tests using 1 worker
+  1) [dev] › e2e/hel1566-chart-words.spec.ts:62:9 › light 1440x720: split words are hyphenated, every label shows
+    Error: all 7 labels drawn; the canvas (496px) draws ["400","300","200","100","0","Technolog\ny","Healthcar\ne","Finance","Retail","Manufactu\nring","Automotiv\ne","Governmen\nt"]
+    Expected: true   Received: false   (at support/hel1566-chart-defaults.ts:177, called from hel1566-chart-words.spec.ts:82)
+  2) [dev] › e2e/hel1566-chart-words.spec.ts:62:9 › dark 1440x720: split words are hyphenated, every label shows
+    Error: all 7 labels drawn; the canvas (496px) draws ["400","300","200","100","0","Technolog\ny","Healthcar\ne","Finance","Retail","Manufactu\nring","Automotiv\ne","Governmen\nt"]
+  3) [dev] › e2e/hel1566-chart-words.spec.ts:62:9 › light 390x844: split words are hyphenated, every label shows
+    Error: all 7 labels drawn; the canvas (336px) draws ["400","200","0","Techn\nology","Healt\nhcare","Finan\nce","Retai\nl","Manuf\nactu…","Autom\notive","Gover\nnment"]
+  4) [dev] › e2e/hel1566-chart-words.spec.ts:62:9 › dark 390x844: split words are hyphenated, every label shows
+    Error: all 7 labels drawn; the canvas (336px) draws (same as 3)
+  4 failed
+(exit code 1)

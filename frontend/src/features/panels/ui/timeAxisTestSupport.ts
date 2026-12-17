@@ -36,6 +36,8 @@ export interface BuildArgs {
   overlay?: ChartOverlay | null;
   referenceMarks?: ReferenceMarks | null;
   chartAggregate?: GroupedAggregate | null;
+  /** A STORED legend setting; absent builds from the legend-less default (the legend is automatic). */
+  legend?: { show: boolean; position: "top" | "bottom" | "left" | "right" };
 }
 
 export function build(chartType: ChartType, a: BuildArgs): EChartsOption {
@@ -44,7 +46,7 @@ export function build(chartType: ChartType, a: BuildArgs): EChartsOption {
       background: "transparent",
       color: "inherit",
       transparency: 0,
-      chart: { ...defaultChartAppearance, chartType },
+      chart: { ...defaultChartAppearance, ...(a.legend ? { legend: a.legend } : {}), chartType },
     },
     rawRows: a.rows,
     headers: a.headers,
