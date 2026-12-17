@@ -2,7 +2,7 @@ package com.helio.services.patchsets
 
 import com.helio.api.protocols.dashboards.{DashboardLayoutItemResponse, DashboardAppearanceResponse, DashboardLayoutResponse, DashboardResponse}
 import com.helio.api.protocols.sources.DataSourceResponse
-import com.helio.api.protocols.pipelines.{PipelineStepConfigCodec, PipelineSummaryResponse}
+import com.helio.api.protocols.pipelines.{OutputResponse, PipelineStepConfigCodec, PipelineSummaryResponse}
 import com.helio.api.protocols.panels.PanelResponse
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, DashboardLayout, DashboardLayoutItem, DataSourceId, OutputId, PanelId, PipelineId, PipelineStep, PipelineStepId}
 import com.helio.domain.steps.SecondaryInput
@@ -35,7 +35,8 @@ private[services] object PatchSetUndoConflictCheck {
   private val log = LoggerFactory.getLogger(getClass)
 
   // HEL-904 task 3.3: `dataType` removed outright -- no longer a valid target.kind.
-  private val UnrecoverableDeleteKinds = Set("dashboard", "dataSource", "pipeline")
+  // HEL-2176: `output` joins them (its delete journal empties the config, and the delete cascades to every placement).
+  private val UnrecoverableDeleteKinds = Set("dashboard", "dataSource", "pipeline", "output")
 
   def checkAll(
       edits: Vector[JournaledEdit],
@@ -97,8 +98,30 @@ private[services] object PatchSetUndoConflictCheck {
       case ("pipelineStep", "update")         => checkPipelineStep(edit, ctx)
       case ("pipelineStep", "create")         => checkPipelineStepCreate(edit, ctx)
       case ("output", "create")               => checkOutputCreate(edit, user, ctx)
+      case ("output", "update")               => checkOutputUpdate(edit, user, ctx)
       case (kind, op)                          =>
-        Future.successful(Some(s"edit ${edit.index}: no undo path for target.kind '$kind' op '$op'"))
+        // Unreachable for every schema kind x op pair; the log line is the only trace if a new kind is added without an arm.
+        log.warn(s"undo conflict check has no arm for kind=$kind op=$op (edit ${edit.index})")
+        Future.successful(Some(s"edit ${edit.index}: this change can't be undone"))
+    }
+
+  /** HEL-2176: an Output `update` is undone by writing its prior name and config back, so the Output must still be as the
+   *  apply left it (same name, same stored config) and must still exist. The reason carries the id on purpose: the UI shows
+   *  its plain fallback sentence for it. */
+  private def checkOutputUpdate(edit: JournaledEdit, user: AuthenticatedUser, ctx: PatchSetUndoContext)(implicit ec: ExecutionContext): Future[Option[String]] =
+    edit.resultingState match {
+      case None => Future.successful(Some(missing(edit)))
+      case Some(json) =>
+        val journaled = json.convertTo[OutputResponse]
+        val id        = OutputId(journaled.id)
+        ctx.outputRepo.findById(id, user).flatMap {
+          case None => Future.successful(Some(changed(edit, s"output ${journaled.id} no longer exists")))
+          case Some(live) =>
+            ctx.outputRepo.findConfigById(id, user).map { liveConfig =>
+              if (live.name == journaled.name && liveConfig.contains(journaled.config.asJsObject)) None
+              else Some(changed(edit, s"output ${journaled.id} was changed since the patch set was applied"))
+            }
+        }
     }
 
   /** HEL-1639 D2: the Output an apply created must still exist for its undo to delete it. */

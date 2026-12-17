@@ -26,7 +26,11 @@ for (const row of [...ROWS, ...PIPELINE_PAGE_ROWS, ...STEP_ROWS]) {
     await shows(page, prep.undone ?? { present: prep.applied.absent });
     await applyInLauncher(page);
     await shows(page, prep.applied);
-    if (prep.undone === null) return;
+    if (prep.undone === null) {
+      // HEL-2176: no Undo is offered for a set the server cannot undo.
+      await expect(page.getByRole("button", UNDO)).toHaveCount(0);
+      return;
+    }
     await page.getByRole("button", UNDO).click();
     await shows(page, prep.undone);
   });

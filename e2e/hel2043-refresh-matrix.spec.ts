@@ -48,6 +48,8 @@ const DEFAULT_CELLS = new Set([
   "pipeline-update | undotoast",
   "datasource-update | undotoast",
   "output-create | undotoast",
+  "output-update | undotoast",
+  "output-delete | undotoast",
   "datasource-update | undoconv",
   "dashboard-update | late",
 ]);
@@ -102,6 +104,14 @@ for (const row of [...ROWS, ...PIPELINE_PAGE_ROWS, ...STEP_ROWS]) {
       await clientNavigate(page, prep.screen);
       // The screen must already show the applied state, or an "absent" check after Undo could pass before it has rendered.
       await shows(page, prep.applied, prep.applied);
+      if (prep.undone === null) {
+        // HEL-2176: a set the server cannot undo offers no Undo, and says why in plain words (no internal kind names).
+        await expect(
+          page.locator(".toast__message", { hasText: "Undo isn't available" }),
+        ).toBeVisible();
+        await expect(page.getByRole("button", UNDO)).toHaveCount(0);
+        return;
+      }
       await page.getByRole("button", UNDO).click();
       await expect(
         page.getByText("Undone.", { exact: false }).or(page.getByRole("alert")).first(),
@@ -115,6 +125,13 @@ for (const row of [...ROWS, ...PIPELINE_PAGE_ROWS, ...STEP_ROWS]) {
       const { prep } = await open(page, request, row, "undoconv");
       await applyHere(page);
       // The Undo is the toast's, offered on the chat screen too (the card itself has no Undo button).
+      if (prep.undone === null) {
+        await expect(
+          page.locator(".toast__message", { hasText: "Undo isn't available" }),
+        ).toBeVisible();
+        await expect(page.getByRole("button", UNDO)).toHaveCount(0);
+        return;
+      }
       await page.getByRole("button", UNDO).click();
       await expect(
         page.getByText("Undone.", { exact: false }).or(page.getByRole("alert")).first(),

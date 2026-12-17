@@ -2,14 +2,14 @@ package com.helio.services.patchsets
 
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.{LayoutWritePolicy, PanelService}
-import com.helio.services.pipelines.{LegacyOutputFormat, PipelineService, StepConfigWritePolicy}
+import com.helio.services.pipelines.{LegacyOutputFormat, OutputService, PipelineService, StepConfigWritePolicy}
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.dashboards.DashboardResponse
 import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
 import com.helio.api.protocols.pipelines.{OutputResponse, PipelineSummaryResponse, UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.patchsets.EditUndoOutcome
 import com.helio.api.protocols.panels.PanelResponse
-import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataFieldType, DataSourceId, OutputKind, PanelId, PipelineId, PipelineStepId}
+import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataFieldType, DataSourceId, OutputId, OutputKind, PanelId, PipelineId, PipelineStepId}
 import com.helio.domain.engine.SchemaField
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository.JournaledEdit
 import PatchSetApplyServiceJson._
@@ -26,8 +26,24 @@ private[patchsets] final class PatchSetUndoRestorers(
     dashboardService: DashboardService,
     dataSourceService: DataSourceService,
     pipelineService: PipelineService,
-    context: PatchSetUndoContext
+    context: PatchSetUndoContext,
+    outputService: OutputService = null
 )(implicit ec: ExecutionContext) {
+
+  /** HEL-2176: an Output `update` is undone by writing its journaled prior name and config back WHOLE
+   *  (`OutputService.restorePrior`), so a key the apply added is removed again. */
+  def restoreOutputUpdate(edit: JournaledEdit, user: AuthenticatedUser): Future[Either[String, EditUndoOutcome]] =
+    edit.priorState match {
+      case None => Future.successful(Left(missingPriorState(edit)))
+      case Some(_) if outputService == null => Future.successful(Left(restoreFailed(edit, "no Output service is wired")))
+      case Some(json) =>
+        val prior = json.convertTo[OutputResponse]
+        outputService.restorePrior(OutputId(prior.id), prior.name, prior.config.asJsObject, user).map {
+          case Right((output, config)) =>
+            Right(EditUndoOutcome(edit.index, "restored", None, Some(outputResponseFormat.write(outputResponseFrom(output, config)))))
+          case Left(err) => Left(restoreFailed(edit, err.message))
+        }
+    }
 
   def restorePanelUpdate(edit: JournaledEdit, user: AuthenticatedUser): Future[Either[String, EditUndoOutcome]] =
     edit.priorState match {

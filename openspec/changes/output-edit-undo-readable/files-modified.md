@@ -1,0 +1,21 @@
+- `backend/src/main/scala/com/helio/services/pipelines/OutputRestore.scala` — new: whole-config replace restore (normalised once, owner/editor check)
+- `backend/src/main/scala/com/helio/services/pipelines/OutputService.scala` — thin `restorePrior` forwarder (stays under 400 lines)
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetUndoService.scala` — `outputService` param, output-update restore arm, plain catch-all text + warn log
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetUndoRestorers.scala` — `restoreOutputUpdate`
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetUndoConflictCheck.scala` — output-update Phase-1 check, `output` unrecoverable delete, plain catch-all text + warn log
+- `backend/src/main/scala/com/helio/services/patchsets/PatchSetApplyRollback.scala` — Output update rollback now uses `restorePrior` (replace, not merge)
+- `backend/src/main/scala/com/helio/api/ApiRoutesPipelineWiring.scala` — pass `outputService` to the undo service
+- `backend/src/test/scala/com/helio/services/patchsets/PatchSetOutputUpdateUndoSpec.scala` — new: Output update/delete undo, restorePrior ACL
+- `backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyOutputRollbackReplaceSpec.scala` — new: rollback leaves no added key
+- `frontend/src/features/patchSets/undoSupport.ts` (+ test) — which patch sets the server can undo
+- `frontend/src/features/patchSets/undoRefusalText.ts` (+ test) — plain text for a refused undo
+- `frontend/src/features/patchSets/undoSupport.test.ts` — classification test (red commit 450ded7d7)
+- `frontend/src/features/patchSets/undoRefusalText.test.ts` — refusal-text test (red commit 450ded7d7)
+- `frontend/src/features/patchSets/ui/appliedToast.ts` — shared "Applied." toast, Undo only when undoable
+- `frontend/src/features/patchSets/ui/undoToast.ts` — export the 12000 ms long-toast constant
+- `frontend/src/features/patchSets/state/patchSetsSlice.ts` — undo rejection uses `undoRefusalText`
+- `frontend/src/features/patchSets/ui/PatchSetReviewPage.tsx` — uses `appliedToast`
+- `frontend/src/features/assistant/ui/proposalCard/useOnApplied.ts` — uses `appliedToast` (the only assistant file touched)
+- `frontend/src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx`, `PatchSetReviewPage.undoCache.test.tsx`, `frontend/src/features/assistant/ui/proposalCard/useOnApplied.test.tsx` — surface tests
+- `e2e/support/hel2043-matrix-rows.ts`, `e2e/hel2043-refresh-matrix.spec.ts`, `e2e/hel2043-output-board.spec.ts`, `e2e/hel2043-open-page.spec.ts` — Output update undoes; delete rows offer no Undo
+- `openspec/changes/output-edit-undo-readable/` — red-sbt.txt, red-jest.txt, screenshots, tasks

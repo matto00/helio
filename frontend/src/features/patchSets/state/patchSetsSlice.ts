@@ -12,6 +12,7 @@ import type { Dashboard } from "../../dashboards/types/dashboard";
 import { fetchPanels, markDashboardPanelsStale } from "../../panels/state/panelsSlice";
 import { fetchSourceReferences, fetchSources } from "../../sources/state/sourcesSlice";
 import type { RootState } from "../../../store/store";
+import { undoRefusalText } from "../undoRefusalText";
 import { refreshListsForEdits } from "./refreshListsForEdits";
 import {
   applyPatchSet as applyPatchSetRequest,
@@ -317,11 +318,14 @@ export const undoPatchSet = createAsyncThunk<
       refreshListsForEdits(patchSet.edits, dispatch, getState);
       return response;
     } catch (err) {
+      // HEL-2176: the server's reason names edit numbers and internal kinds; the user reads a plain sentence.
       const serverMessage =
         isAxiosError(err) && typeof err.response?.data?.message === "string"
           ? err.response.data.message
           : null;
-      return rejectWithValue(serverMessage ?? "Failed to undo the patch set.");
+      return rejectWithValue(
+        undoRefusalText(isAxiosError(err) ? err.response?.status : undefined, serverMessage),
+      );
     }
   },
 );

@@ -272,6 +272,12 @@ final class OutputService(
         }
     }
 
+  /** HEL-2176: writes journaled prior name and config back WHOLE (never merged); see [[OutputRestore]]. */
+  def restorePrior(id: OutputId, priorName: String, priorConfig: JsObject, user: AuthenticatedUser): Future[Either[ServiceError, (Output, JsObject)]] =
+    OutputRestore.restorePrior(outputRepo, id, priorName, priorConfig, user, { updated =>
+      audit("output.update", Some(updated.id.value), user); triggerBackfill(updated, user)
+    })
+
   /** HEL-1740 D4: the reads scoping of an insight PATCH. Only a validating write is judged; a rollback restoring
    *  previously stored state (RestorePriorStored) is never refused. */
   private def checkUpdateReads(
