@@ -58,6 +58,53 @@ describe("useOnApplied, the in-conversation Applied toast (HEL-2176)", () => {
     );
   });
 
+  it("does not say Undone. when the undo answers 200 with an edit not undone (HEL-2179)", async () => {
+    mockedUndo.mockResolvedValueOnce({
+      edits: [
+        { index: 0, status: "failed" },
+        { index: 1, status: "restored" },
+      ],
+    });
+    const store = setup({
+      edits: [
+        { target: { kind: "panel", id: "p1" }, op: "update", patch: { title: "Revenue" } },
+        { target: { kind: "panel", id: "p2" }, op: "update", patch: { title: "Costs" } },
+      ],
+    });
+    const action = store.getState().toasts.items[0].action;
+    if (!action) throw new Error("expected an Undo action");
+    await act(async () => {
+      action.onClick();
+    });
+    await waitFor(() => expect(mockedUndo).toHaveBeenCalled());
+    await waitFor(() => expect(store.getState().toasts.items.length).toBeGreaterThan(0));
+    const items = store.getState().toasts.items;
+    const toast = items[items.length - 1];
+    expect(toast.message).not.toBe("Undone.");
+    expect(toast.message).toContain("Partly undone");
+    expect(toast.message).toContain("Revenue");
+    expect(toast.message).not.toContain("Costs");
+  });
+
+  it("says nothing was undone when the only edit came back not undone (HEL-2179)", async () => {
+    mockedUndo.mockResolvedValueOnce({ edits: [{ index: 0, status: "notAttempted" }] });
+    const store = setup({
+      edits: [{ target: { kind: "panel", id: "p1" }, op: "update", patch: { title: "Revenue" } }],
+    });
+    const action = store.getState().toasts.items[0].action;
+    if (!action) throw new Error("expected an Undo action");
+    await act(async () => {
+      action.onClick();
+    });
+    await waitFor(() => expect(mockedUndo).toHaveBeenCalled());
+    await waitFor(() => expect(store.getState().toasts.items.length).toBeGreaterThan(0));
+    const items = store.getState().toasts.items;
+    const toast = items[items.length - 1];
+    expect(toast.message).not.toBe("Undone.");
+    expect(toast.message).toContain("Nothing was undone");
+    expect(toast.message).toContain("Revenue");
+  });
+
   it("offers no Undo for an applied Output delete", () => {
     const store = setup({ edits: [{ target: { kind: "output", id: "o1" }, op: "delete" }] });
     const toast = store.getState().toasts.items[0];
