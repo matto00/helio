@@ -102,6 +102,27 @@ the driver as follow-up triage; the driver files them.
 - A FAIL row is the record of a defect, not a lane failure; product code is never edited to turn it green.
 - Shared Playwright MCP browser: the runner launches its own browser.
 
+## Gate-Chain Implications Checklist
+
+Added at Delivery: `check-gate-chain-change.sh` classifies `e2e/tsconfig.json` as gate-chain-touching, because the
+pre-commit hook runs `npm run check:e2e-types` (`tsc --noEmit -p e2e/tsconfig.json`). The change adds one entry,
+`../playwright.devplan.config.ts`, to its `include` list.
+
+- **What does it execute?** Nothing new. `tsc --noEmit` reads the config and type-checks one more file, the new root
+  `playwright.devplan.config.ts`. A JSON config is not executable; the helper's transcript records exit 126 for that
+  reason, so it is not evidence of hook behaviour on its own. The real evidence is the hook-shaped run below.
+- **What environment does it inherit, and from where?** The hook's environment, as for every other `npm run` step:
+  git's `GIT_DIR`/`GIT_INDEX_FILE` from a linked worktree. `tsc` reads neither; it resolves paths from the
+  `-p e2e/tsconfig.json` argument relative to the working directory.
+- **Does it write anything outside its own sandbox?** No. `--noEmit` writes no output files, and the new entry only
+  widens what is read.
+- **Does it behave differently from a linked worktree than from a main checkout?** No. Measured: `npm run
+  check:e2e-types` run in this linked worktree with `GIT_DIR` and `GIT_INDEX_FILE` set to the worktree's git dir
+  exited 0, and `git rev-parse --is-bare-repository` was `false` before and after
+  (`.concertino/runs/HEL-450/evidence/.concertino/gate-chain-isolation-evidence/e2e__tsconfig.json.hook-shaped-check-e2e-types.txt`).
+- **What happens on its first run?** `tsc` type-checks `playwright.devplan.config.ts` along with the rest of `e2e/`. If
+  the file did not exist, `tsc` would fail with a missing-file error; it is added in the same commit.
+
 ## Planner Notes
 
 - Self-approved: runner location (D1), `skip_specs: true`, committing a subset of screenshots.
