@@ -23,7 +23,7 @@
 - [x] 2.1 Reset service module with typed outcomes; verify with the shared fixtures
 - [x] 2.2 `/forgot-password` page and the sign-in page link with the availability states (D8, D9); verify with component tests
 - [x] 2.3 `/reset-password` page with every state, session re-check after success; verify with component tests
-- [x] 2.4 `no-referrer` delivery for `/reset-password` in all four places, following HEL-1859's list if merged; verify with the header and denylist tests
+- [x] 2.4 `no-referrer` delivery for `/reset-password` in all four places, from HEL-1859's list (merged): verify with the header and denylist tests
 - [x] 2.5 `/verify-email` offers the reset to a signed-out verified visitor; verify with a component test
 
 ## 3. Tests
