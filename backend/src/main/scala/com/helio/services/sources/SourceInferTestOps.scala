@@ -70,7 +70,8 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
       case (Some(_), None) =>
         RestApiConfigPayload.toDomain(payload) match {
           case Left(err)         => Future.successful(Left(ServiceError.BadRequest(err)))
-          case Right(restConfig) => ConnectionTest.run(connector, restConfig, ConnectorResolveContext.Owned(user)).map(Right(_))
+          case Right(restConfig) =>
+            ConnectionTest.run(connector, restConfig, ConnectorResolveContext.Owned(user)).map(r => Right(r.copy(error = r.error.map(ConnectionTest.restUserFacing))))
         }
       case (None, Some(_)) =>
         RestEphemeral.from(payload) match {
@@ -78,7 +79,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
           case Right(ephemeral) =>
             connector.testConnectionEphemeral(ephemeral).map {
               case Right(())  => Right(TestConnectionResponse(ok = true, error = None))
-              case Left(err)  => Right(TestConnectionResponse(ok = false, error = Some(err)))
+              case Left(err)  => Right(TestConnectionResponse(ok = false, error = Some(ConnectionTest.restUserFacing(err))))
             }
         }
     }

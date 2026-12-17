@@ -21,7 +21,7 @@ object RestResponseReads {
     if (config.getString(key) == "infinite") Long.MaxValue else config.getBytes(key).longValue
   }
 
-  /** HEL-1877: the capped `HTTP <code>: <body>` text of a non-2xx response, reading at most
+  /** HEL-1877: the capped `HTTP <code>: <body>` text of a non-2xx response on a fetch (a connection test no longer uses it, HEL-1025), reading at most
    *  `RemoteErrorText.MaxBodyBytes` of the body, within the same 30 s ceiling as before. */
   def errorText(response: HttpResponse, code: Int)(implicit mat: Materializer, ec: ExecutionContext): Future[String] =
     RemoteErrorText

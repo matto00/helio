@@ -8,7 +8,8 @@ import scala.concurrent.duration.FiniteDuration
 import scala.concurrent.{ExecutionContext, Future}
 
 /** HEL-1841 (extends HEL-1727): the one cap on remote error text that embeds a response body. Applied where the text
- *  is built (the REST driver's non-2xx `HTTP <code>: <body>`), so every consumer (the source's stored `fetchError`,
+ *  is built (the REST driver's non-2xx `HTTP <code>: <body>` on a fetch; a connection test builds
+ *  [[ConnectionTestFailure]]'s readable message instead, HEL-1025), so every consumer (the source's stored `fetchError`,
  *  a run's `error_log`, the `test_connection` result, a proposal's blocked-run reason, the dry run's rejection) sees
  *  bounded text, and a large or hostile response cannot grow a tool result or the model's context. */
 object RemoteErrorText {
