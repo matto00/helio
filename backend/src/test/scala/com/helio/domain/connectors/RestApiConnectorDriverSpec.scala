@@ -116,9 +116,9 @@ class RestApiConnectorSpec extends AnyWordSpec with Matchers with HelioRouteTest
       result.left.getOrElse("") should include("500")
     }
 
-    "fail with the 'Request failed' category message when the connection cannot be made" in {
+    "fail with the readable 'refused' message when the connection cannot be made (HEL-1025)" in {
       val unreachable = EphemeralRestConfig(url = "http://localhost:1/unreachable", method = "GET")
-      await(connector.testConnectionEphemeral(unreachable)) shouldBe Left("Request failed")
+      await(connector.testConnectionEphemeral(unreachable)) shouldBe Left("The server refused the connection.")
     }
   }
 

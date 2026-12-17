@@ -1,7 +1,8 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.TestConnectionResponse
-import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext}
+import com.helio.domain.connectors.{ConnectionTestFailure, ConnectorDriver, ConnectorResolveContext, RemoteErrorText}
+import org.slf4j.LoggerFactory
 
 import java.net.InetAddress
 import scala.concurrent.{ExecutionContext, Future}
@@ -14,6 +15,20 @@ import scala.util.Try
  *  matching its two siblings' layering rationale (depends on nothing api/infra-specific beyond the
  *  wire response type). */
 object ConnectionTest {
+
+  private val log = LoggerFactory.getLogger(ConnectionTest.getClass)
+
+  private val Markup = "<[A-Za-z/!]".r
+
+  /** HEL-1025: the last guard of a REST test message. A curated or readable message passes unchanged; one with markup or longer
+   *  than `RemoteErrorText.MaxCodePoints` (a raw body that slipped through) becomes the generic line, the original logged at warn
+   *  as a bounded, markup-free excerpt. REST only: SQL messages never pass through here. */
+  def restUserFacing(err: String): String =
+    if (Markup.findFirstIn(err).isEmpty && err.codePointCount(0, err.length) <= RemoteErrorText.MaxCodePoints) err
+    else {
+      log.warn(s"""REST connection test message replaced by the generic line: excerpt="${ConnectionTestFailure.excerptOf(err)}"""")
+      ConnectionTestFailure.GenericMessage
+    }
 
   /** Calls `connector.testConnection(config)` and maps its `Either[String, Unit]` result to a
    *  `TestConnectionResponse`: `Right(())` becomes `ok = true, error = None`; `Left(err)` forwards

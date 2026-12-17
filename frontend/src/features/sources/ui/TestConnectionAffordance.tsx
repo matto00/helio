@@ -8,6 +8,7 @@ import { useState } from "react";
 
 import "./TestConnectionAffordance.css";
 import { InlineError } from "../../../shared/chrome/InlineError";
+import { connectionTestErrorText } from "../services/connectionTestErrorText";
 import { testConnection } from "../services/dataSourceService";
 import type { RestApiConfigBody, SqlSourceConfig } from "../services/dataSourceService";
 
@@ -48,11 +49,11 @@ export function TestConnectionAffordance({
         setState("success");
       } else {
         setState("error");
-        setError(result.error ?? "Connection test failed.");
+        setError(connectionTestErrorText(result));
       }
     } catch {
       setState("error");
-      setError("Connection test failed.");
+      setError(connectionTestErrorText(undefined));
     }
   }
 

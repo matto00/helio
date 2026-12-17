@@ -1,0 +1,17 @@
+[36mRun starting. Expected test count is: 0[0m
+[32mConnectionTestLateBodySpec:[0m
+[32ma response arriving after the test deadline[0m
+[32m- should have its endless body cancelled, so the connection is released (not drained without bound)[0m
+[32mConnectionTestFailureWireSpec:[0m
+[32mthe exceptions real servers make Pekko raise[0m
+[32m- should classify a closed port as refused[0m
+[32m- should classify an https request to a plain-HTTP server as a TLS failure[0m
+[32ma failed test[0m
+[32m- should log one warn line with host, connector id, status, content type and a markup-free excerpt, and nothing from the request[0m
+[32m- should redact the credential in the excerpt when the upstream echoes it[0m
+[32m- should answer the deadline message and discard a response that arrives later (no second answer, no raw body)[0m
+[36mRun completed in 9 seconds, 63 milliseconds.[0m
+[36mTotal number of tests run: 6[0m
+[36mSuites: completed 2, aborted 0[0m
+[36mTests: succeeded 6, failed 0, canceled 0, ignored 0, pending 0[0m
+[32mAll tests passed.[0m

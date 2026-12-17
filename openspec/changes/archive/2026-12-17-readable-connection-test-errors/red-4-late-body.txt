@@ -1,0 +1,10 @@
+[36mRun starting. Expected test count is: 0[0m
+[32mConnectionTestLateBodySpec:[0m
+[32ma response arriving after the test deadline[0m
+[31m- should have its endless body cancelled, so the connection is released (not drained without bound) *** FAILED ***[0m
+[31m  false was not equal to true (ConnectionTestLateBodySpec.scala:67)[0m
+[36mRun completed in 5 seconds, 306 milliseconds.[0m
+[36mTotal number of tests run: 1[0m
+[36mSuites: completed 1, aborted 0[0m
+[36mTests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0[0m
+[31m*** 1 TEST FAILED ***[0m

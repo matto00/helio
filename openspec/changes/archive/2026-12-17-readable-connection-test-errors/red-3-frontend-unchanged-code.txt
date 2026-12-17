@@ -1,0 +1,136 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=3 --testPathPatterns=connectionTestErrorText|TestConnectionAffordance|ConnectorsPage.testConnection|AddSourceModal.restApi
+
+FAIL src/features/connectors/ui/ConnectorsPage.testConnection.test.tsx (6.103 s)
+  ● ConnectorsPage folded Test connection (HEL-1025) › toasts the server's readable message, naming the connector
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Connection to \"Stripe\" failed: The server answered HTTP 301 (Moved Permanently). It redirects to https://api.example.com: check the base URL."
+    Received: "The server answered HTTP 301 (Moved Permanently). It redirects to https://api.example.com: check the base URL."
+
+       99 |     const toast = store.getState().toasts.items[0];
+      100 |     expect(toast.variant).toBe("error");
+    > 101 |     expect(toast.message).toBe(
+          |                           ^
+      102 |       'Connection to "Stripe" failed: The server answered HTTP 301 (Moved Permanently). It redirects to https://api.example.com: check the base URL.',
+      103 |     );
+      104 |   });
+
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorsPage.testConnection.test.tsx:101:27)
+
+  ● ConnectorsPage folded Test connection (HEL-1025) › uses the shared could-not-run line when the request throws
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Connection to \"Stripe\" failed: The connection test could not run. Try again."
+    Received: "Connection to \"Stripe\" failed."
+
+      109 |     await runMenuTest();
+      110 |     await waitFor(() => expect(store.getState().toasts.items).toHaveLength(1));
+    > 111 |     expect(store.getState().toasts.items[0].message).toBe(
+          |                                                      ^
+      112 |       'Connection to "Stripe" failed: The connection test could not run. Try again.',
+      113 |     );
+      114 |   });
+
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorsPage.testConnection.test.tsx:111:54)
+
+FAIL src/features/sources/ui/TestConnectionAffordance.test.tsx (6.131 s)
+  ● TestConnectionAffordance › shows the shared generic line when a failed REST test carries no message
+
+    Unable to find an element with the text: The connection test failed.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"test-connection-affordance"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance__row"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTest connection[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"inline-error"[39m
+          [36m>[39m
+            [0mConnection test failed.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      91 |     render(<TestConnectionAffordance type="rest_api" buildConfig={() => ({ url: "https://x" })} />);
+      92 |     fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    > 93 |     expect(await screen.findByText("The connection test failed.")).toHaveClass("inline-error");
+         |                         ^
+      94 |   });
+      95 |
+      96 |   it("shows the shared could-not-run line when the request itself throws", async () => {
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/TestConnectionAffordance.test.tsx:93:25)
+
+  ● TestConnectionAffordance › shows the shared could-not-run line when the request itself throws
+
+    Unable to find an element with the text: The connection test could not run. Try again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"test-connection-affordance"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance__row"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTest connection[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"inline-error"[39m
+          [36m>[39m
+            [0mConnection test failed.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+       98 |     render(<TestConnectionAffordance type="rest_api" buildConfig={() => ({ url: "https://x" })} />);
+       99 |     fireEvent.click(screen.getByRole("button", { name: "Test connection" }));
+    > 100 |     expect(await screen.findByText("The connection test could not run. Try again.")).toHaveClass(
+          |                         ^
+      101 |       "inline-error",
+      102 |     );
+      103 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/TestConnectionAffordance.test.tsx:100:25)
+
+FAIL src/features/sources/services/connectionTestErrorText.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/services/connectionTestErrorText.test.ts[0m:[93m1[0m:[93m41[0m - [91merror[0m[90m TS2307: [0mCannot find module './connectionTestErrorText' or its corresponding type declarations.
+
+    [7m1[0m import { connectionTestErrorText } from "./connectionTestErrorText";
+    [7m [0m [91m                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+Test Suites: 3 failed, 1 passed, 4 total
+Tests:       4 failed, 17 passed, 21 total
+Snapshots:   0 total
+Time:        7.11 s
+Ran all test suites matching connectionTestErrorText|TestConnectionAffordance|ConnectorsPage.testConnection|AddSourceModal.restApi.

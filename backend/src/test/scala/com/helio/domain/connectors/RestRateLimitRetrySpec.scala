@@ -282,7 +282,8 @@ class RestRateLimitRetrySpec extends AnyWordSpec with Matchers with HelioRouteTe
       val c = config("/plain", rateLimit = rl(maxRetries = 5, minInterval = 1000))
       Await.result(driver.fetch(c, ConnectorResolveContext.Internal), 30.seconds) shouldBe Left("HTTP 429: slow down")
       Await.result(driver.inferSchema(c, ConnectorResolveContext.Internal), 30.seconds) shouldBe Left("HTTP 429: slow down")
-      Await.result(driver.testConnection(c, ConnectorResolveContext.Internal), 30.seconds) shouldBe Left("HTTP 429: slow down")
+      Await.result(driver.testConnection(c, ConnectorResolveContext.Internal), 30.seconds) shouldBe
+        Left("The server answered HTTP 429 (Too Many Requests). It is limiting requests: try again later.")
       Await.result(driver.inferSchemaForConnector(c, connectorFor("c1", "localhost"), ""), 30.seconds) shouldBe Left("HTTP 429: slow down")
       requests should have size 4
       fake.sleeps shouldBe empty
