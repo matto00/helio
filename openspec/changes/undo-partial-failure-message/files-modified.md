@@ -1,0 +1,13 @@
+- `frontend/src/features/patchSets/undoChangeText.ts` — new: plain phrase for a change an undo did not undo
+- `frontend/src/features/patchSets/undoChangeText.test.ts` — new: its unit tests
+- `frontend/src/features/patchSets/ui/undoToast.ts` — undoSuccessToast replaced by undoResultToast (partial / nothing / full)
+- `frontend/src/features/patchSets/ui/undoToast.test.ts` — updated and extended for the new builder
+- `frontend/src/features/patchSets/ui/PatchSetReviewPage.tsx` — passes patchSet and nameIndex to the builder
+- `frontend/src/features/patchSets/ui/PatchSetReviewPage.partialUndo.test.tsx` — new: red-first review page tests
+- `frontend/src/features/assistant/ui/proposalCard/PatchCardBody.tsx` — hands its name index to actions.apply
+- `frontend/src/features/assistant/ui/proposalCard/useProposalActions.ts` — threads the optional name index to onApplied
+- `frontend/src/features/assistant/ui/proposalCard/useOnApplied.ts` — merges card index with store index, uses undoResultToast
+- `frontend/src/features/assistant/ui/proposalCard/useOnApplied.test.tsx` — new partial-undo cases
+- `frontend/src/features/assistant/ui/proposalCard/ProposalCard.actions.test.tsx` — card-level preview-only-name case
+- `e2e/hel2179-partial-undo-message.spec.ts` — new: running-app proof on both surfaces
+- `openspec/changes/undo-partial-failure-message/` — change artifacts, red-jest.json.txt (jest --json --outputFile on red commit a9060b043), red-sbt.xml.txt (sbt's own JUnit XML)
