@@ -275,14 +275,14 @@ object PanelRepository {
 
   /** Single source of truth for "the typed-config columns" — every column a
    *  panel subtype's config can populate via `PanelRowMapper.domainToRow`.
-   *  Both `PanelRepository.replace` and `PanelMutationOps.batchUpdate`'s
-   *  config-patch branch write back this exact set so the two paths cannot
+   *  Both the single-panel PATCH (`PanelPatchOps.applyPatchWithLayout`) and the batch config-patch
+   *  (`PanelMutationRepository`) write back this exact set so the two paths cannot
    *  silently diverge when a new config column is added (HEL-296).
    *
-   *  A config column present on `PanelRow` but absent from THIS tuple makes `replace()`/batch config-patch writes
-   *  silently keep the OLD value while returning the new one in the response body (found live with `output_id`,
-   *  HEL-909; the same discipline folded in `form_config` HEL-1083, `output_controls` HEL-1189 and, HEL-2028,
-   *  `group_config`). */
+   *  A config column present on `PanelRow` but absent from THIS tuple makes the PATCH / batch config-patch writes
+   *  silently keep the OLD value (found live with `output_id`, HEL-909; the same discipline folded in
+   *  `form_config` HEL-1083, `output_controls` HEL-1189, `group_config` HEL-2028 and `image_caption` HEL-1588).
+   *  `TypedConfigColumnsGuardSpec` fails when a panels column is neither here nor in its non-config allow-list. */
   def configColumnsOf(r: PanelTable): (
       Rep[Option[String]],
       Rep[Option[String]],
@@ -293,15 +293,17 @@ object PanelRepository {
       Rep[Option[String]],
       Rep[Option[String]],
       Rep[Option[String]],
+      Rep[Option[String]],
       Rep[Option[String]]
   ) =
-    (r.content, r.imageUrl, r.imageFit, r.dividerWeight, r.dividerOrientation, r.dividerColor, r.outputId, r.formConfig, r.outputControls, r.groupConfig)
+    (r.content, r.imageUrl, r.imageFit, r.dividerWeight, r.dividerOrientation, r.dividerColor, r.outputId, r.formConfig, r.outputControls, r.groupConfig, r.imageCaption)
 
   def configColumnValuesOf(row: PanelRow): (
       Option[String],
       Option[String],
       Option[String],
       Option[Int],
+      Option[String],
       Option[String],
       Option[String],
       Option[String],
@@ -319,7 +321,8 @@ object PanelRepository {
       row.outputId,
       row.formConfig,
       row.outputControls,
-      row.groupConfig
+      row.groupConfig,
+      row.imageCaption
     )
 
   case class PanelRow(
