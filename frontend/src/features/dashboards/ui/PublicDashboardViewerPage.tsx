@@ -21,6 +21,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useContainerWidth } from "react-grid-layout";
 import { useParams, useSearchParams } from "react-router-dom";
 
+import { useNoReferrer } from "../../../hosting/useNoReferrer";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageSuspenseFallback } from "../../../shared/ui/SuspenseFallback";
 import { fetchPublicDashboardPanels } from "../services/publicDashboardService";
@@ -56,6 +57,7 @@ type ViewState =
     };
 
 export function PublicDashboardViewerPage() {
+  useNoReferrer();
   const { dashboardId } = useParams<{ dashboardId: string }>();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");

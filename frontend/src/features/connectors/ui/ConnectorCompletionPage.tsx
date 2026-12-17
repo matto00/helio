@@ -25,6 +25,7 @@ import { isAxiosError } from "axios";
 import { type FormEvent, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import { useNoReferrer } from "../../../hosting/useNoReferrer";
 import { TextField } from "../../../shared/ui/index";
 import { OrbitMark } from "../../../shared/chrome/OrbitMark";
 import {
@@ -57,6 +58,7 @@ function tokenFromLocation(location: { hash: string; search: string }): string {
 }
 
 export function ConnectorCompletionPage() {
+  useNoReferrer();
   const location = useLocation();
   const navigate = useNavigate();
   // Captured in state: the strip below empties the URL, and the form must keep the token it read.

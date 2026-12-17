@@ -76,6 +76,8 @@
     "check:api-url-guard:selftest": "node scripts/check-api-url-guard.selftest.mjs",
     "check:landing-build": "node scripts/check-landing-build.mjs",
     "check:landing-build:selftest": "node scripts/check-landing-build.selftest.mjs",
+    "check:hosting-headers": "node scripts/check-hosting-headers.mjs",
+    "check:hosting-headers:selftest": "node scripts/check-hosting-headers.selftest.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:tokens:selftest": "node scripts/check-tokens.selftest.mjs",
     "check:e2e-types": "tsc --noEmit -p e2e/tsconfig.json",

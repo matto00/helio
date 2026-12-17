@@ -1,0 +1,31 @@
+{
+  "patterns": [
+    "/",
+    "/privacy",
+    "/terms",
+    "/sw.js",
+    "/login",
+    "/login/verify",
+    "/register",
+    "/auth/callback",
+    "/dashboards/:dashboardId/panels",
+    "/connectors/complete",
+    "/verify-email",
+    "/connect/mcp",
+    "/home",
+    "/dashboards",
+    "/dashboards/:id",
+    "/sources",
+    "/sources/:id",
+    "/pipelines",
+    "/pipelines/:id",
+    "/connectors",
+    "/chat",
+    "/settings",
+    "/admin/usage",
+    "/proposals/review",
+    "/patch-sets/review",
+    "/pipeline-proposals/review",
+    "/combined-proposals/review"
+  ]
+}
