@@ -59,7 +59,7 @@ export function PatchCardBody({ input, actions, failure, recordedReason }: Patch
     <button
       type="button"
       className="ui-modal-btn ui-modal-btn--primary"
-      onClick={() => void actions.apply({ patchSet: stampFingerprints(input, preview) })}
+      onClick={() => void actions.apply({ patchSet: stampFingerprints(input, preview) }, nameIndex)}
       disabled={actions.sending || preview.edits.length === 0}
     >
       Apply

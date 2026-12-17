@@ -11,6 +11,7 @@ import {
   stubDialog,
   CONVERSATION_ID,
   DASHBOARD_TOOL_USE,
+  PANEL_ID,
   PATCH_TOOL_USE,
 } from "../../test/proposalCardHarness";
 import type { ProposalDecision } from "../../services/proposalOutcomeService";
@@ -24,6 +25,7 @@ jest.mock("../../../pipelines/services/outputService", () => ({
 jest.mock("../../../patchSets/services/patchSetService", () => ({
   ...jest.requireActual("../../../patchSets/services/patchSetService"),
   previewPatchSet: jest.fn(),
+  undoPatchSet: jest.fn(),
 }));
 jest.mock("../../../dashboards/services/dashboardService", () => ({
   ...jest.requireActual("../../../dashboards/services/dashboardService"),
@@ -39,7 +41,7 @@ jest.mock("../../services/assistantConversationsService", () => ({
 }));
 
 import { fetchDashboards } from "../../../dashboards/services/dashboardService";
-import { previewPatchSet } from "../../../patchSets/services/patchSetService";
+import { previewPatchSet, undoPatchSet } from "../../../patchSets/services/patchSetService";
 import { listAllOutputs } from "../../../pipelines/services/outputService";
 import { getConversation } from "../../services/assistantConversationsService";
 import { applyProposalOutcome, rejectProposalOutcome } from "../../services/proposalOutcomeService";
@@ -47,6 +49,7 @@ import { applyProposalOutcome, rejectProposalOutcome } from "../../services/prop
 const apply = jest.mocked(applyProposalOutcome);
 const reject = jest.mocked(rejectProposalOutcome);
 const preview = jest.mocked(previewPatchSet);
+const undo = jest.mocked(undoPatchSet);
 
 beforeAll(stubDialog);
 beforeEach(() => {
@@ -56,6 +59,8 @@ beforeEach(() => {
   jest.mocked(fetchDashboards).mockResolvedValue([]);
   jest.mocked(listAllOutputs).mockResolvedValue([]);
   preview.mockResolvedValue(patchPreview);
+  // `resetAllMocks` also strips the undo mock, so it is installed again (HEL-2179).
+  undo.mockResolvedValue({ edits: [{ index: 0, status: "restored" }] });
 });
 
 const applied = (id: string, kind: "dashboard" | "patch") =>
@@ -195,6 +200,44 @@ describe("ProposalCard: patch actions", () => {
     const toasts = store.getState().toasts.items;
     expect(toasts).toHaveLength(1);
     expect(toasts[0]).toMatchObject({ message: "Applied.", action: { label: "Undo" } });
+  });
+
+  it("an undo that answers 200 with the edit not undone names the panel the preview knows, never Undone. (HEL-2179)", async () => {
+    // The edit's own patch carries no title: "Sales" is known only from the preview, so the card must hand its name
+    // index to the applied toast.
+    const unnamed = {
+      ...patchExtracted,
+      input: {
+        ...patchSet,
+        edits: [{ target: { kind: "panel", id: PANEL_ID }, op: "update", patch: { config: {} } }],
+      },
+    } as unknown as typeof patchExtracted;
+    preview.mockResolvedValue({
+      edits: [
+        {
+          ...patchPreview.edits[0],
+          before: { id: PANEL_ID, title: "Sales" },
+          after: { id: PANEL_ID, title: "Sales" },
+        },
+      ],
+    });
+    apply.mockResolvedValue(applied(PATCH_TOOL_USE, "patch"));
+    undo.mockResolvedValue({ edits: [{ index: 0, status: "failed" }] });
+    const { store } = renderCard(unnamed);
+    fireEvent.click(await screen.findByRole("button", { name: "Apply" }));
+    await screen.findByText("Applied");
+    const action = store.getState().toasts.items[0].action;
+    if (!action) throw new Error("expected an Undo action");
+    await act(async () => {
+      action.onClick();
+    });
+    await waitFor(() => expect(undo).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(store.getState().toasts.items.length).toBeGreaterThan(0));
+    const items = store.getState().toasts.items;
+    const toast = items[items.length - 1];
+    expect(toast.message).not.toBe("Undone.");
+    expect(toast.message).toContain("Nothing was undone");
+    expect(toast.message).toContain("the Sales panel");
   });
 
   it("a PATCH_SET_STALE 409 shows the conflict banner and Re-preview; Re-preview previews again", async () => {
