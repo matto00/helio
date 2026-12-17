@@ -77,7 +77,7 @@ The check protects against **mistakes in Helio's own four static pages** (`index
 - **Script origins:** every `src` of a script (and `href`/`xlink:href` of an SVG script), and the `href` of `<link rel="modulepreload">` or `rel=preload|prefetch` with `as=script|worker`, must be a path on our own site: one leading `/` and then not `/` or `\` (after the URL parser's stripping of control characters, tab and newlines). `data:`, `blob:`, protocol-relative (also written with backslashes or control characters), any other absolute URL (helioapp.dev included) and a relative path are refused.
 - **`<base>` is not listed**, deliberately: it would change what every relative path, and so every script path, means.
 
-Not covered, by design: styles, images, fonts, frames and connections (the browser walk in the `e2e-prod-build` job and the policy itself cover those), and any page other than the four.
+Not covered, by design: where styles, images, fonts and connections load from (the browser walk in the `e2e-prod-build` job and the policy itself cover those), and any page other than the four.
 
 ### D7 Tests against the production build
 `@prod-build` specs (CI job `e2e-prod-build`, already served by `vite preview`), one user per heavy test:
