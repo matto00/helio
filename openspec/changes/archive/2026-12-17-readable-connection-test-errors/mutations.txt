@@ -32,3 +32,7 @@ Not mutation-observable (stated, not hidden): the `expired` discard branch in Re
 timer before `expired` flips, so removing the discard changes no result; it only releases the late response's connection. The wire
 spec proves the late response never produces a second answer or log line.
 Not mutation-tested individually: hintFor branches (each hint is pinned by a literal in "give each class of status its hint").
+
+M10 (cycle 3, ConnectionTestLateBodySpec): in RestRequestIssuer.runTest, replace the late-response `response.entity.dataBytes.runWith(Sink.cancelled)`
+with `response.discardEntityBytes()`. Result: the spec FAILS ("false was not equal to true", ConnectionTestLateBodySpec.scala:67; pool log shows
+[WaitingForEndOfResponseEntity]), the endless body being drained. Fix restored (git checkout), spec green again.
