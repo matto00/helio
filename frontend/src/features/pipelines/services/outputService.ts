@@ -1,5 +1,6 @@
 // HEL-1392 design.md D4 -- a write invalidates the held metadata and rows of what it touched.
 import { invalidateOutput, invalidatePipeline } from "../../panels/state/outputFreshness";
+import { noteOutputSettingsSaved } from "../../panels/state/outputSettingsSaved";
 import { httpClient } from "../../../services/httpClient";
 import type {
   AssertionStatus,
@@ -55,7 +56,9 @@ export async function updateOutput(
 ): Promise<Output> {
   const response = await httpClient.patch<Output>(`/api/outputs/${outputId}`, payload);
   invalidateOutput(outputId);
-  return normalizeOutput(response.data);
+  const updated = normalizeOutput(response.data);
+  noteOutputSettingsSaved(updated);
+  return updated;
 }
 
 export async function deleteOutput(outputId: string): Promise<DeleteOutputResult> {

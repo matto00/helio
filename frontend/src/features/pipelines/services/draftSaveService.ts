@@ -1,6 +1,7 @@
 import { isAxiosError } from "axios";
 
 import { httpClient } from "../../../services/httpClient";
+import { noteOutputSettingsSaved } from "../../panels/state/outputSettingsSaved";
 import type { DraftSaveConflict, DraftSaveRequest, DraftSaveResponse } from "../types/draftSave";
 import type { PipelineSummary } from "../types/pipelineStep";
 
@@ -27,6 +28,11 @@ export async function saveDraft(
     `/api/pipelines/${pipelineId}/draft/save`,
     request,
   );
+  // HEL-2172 D4.2: the save rewrote the name and config of every surviving Output; record each saved Output from the response
+  // itself (never through a pipeline-to-Output registry, which only holds Outputs this session has read), here in the service so
+  // no hook unmount can skip it.
+  for (const output of response.data.saved.definition?.outputs ?? [])
+    noteOutputSettingsSaved(output);
   return response.data;
 }
 

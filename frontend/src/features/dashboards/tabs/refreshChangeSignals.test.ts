@@ -3,10 +3,17 @@ import { refreshChangeSignals } from "./refreshChangeSignals";
 import { dash, makeTabsStore, tab } from "../../../test/tabsTestStore";
 import { getServerOffsetMs, resetServerClock } from "./serverClock";
 import { httpClient } from "../../../services/httpClient";
+import { resetOutputFreshness, retain } from "../../panels/state/outputFreshness";
+import { fetchOutputMeta, getOutputMetaCached } from "../../panels/state/outputMetaCache";
+import { getOutputById } from "../../pipelines/services/outputService";
 
 jest.mock("./dashboardChangesService", () => ({
   ...jest.requireActual("./dashboardChangesService"),
   fetchDashboardChanges: jest.fn(),
+}));
+jest.mock("../../pipelines/services/outputService", () => ({
+  ...jest.requireActual("../../pipelines/services/outputService"),
+  getOutputById: jest.fn(),
 }));
 jest.mock("../../panels/services/panelService", () => ({ fetchPanels: jest.fn() }));
 
@@ -96,6 +103,58 @@ describe("refreshChangeSignals (HEL-1575 D7)", () => {
       dataUpdatedAt: null,
       outputs: [],
     });
+    get.mockRestore();
+  });
+
+  // HEL-2172 D3a: signals landing evict a held Output metadata entry saved before the signal's settings time.
+  it("evicts the held metadata of an Output whose settings were saved after it, and reads the new field from the wire", async () => {
+    const get = jest.spyOn(httpClient, "get");
+    const actual = jest.requireActual("./dashboardChangesService");
+    changesMock.mockImplementation(actual.fetchDashboardChanges);
+    resetOutputFreshness();
+    jest.mocked(getOutputById).mockResolvedValue({
+      id: "o1",
+      pipelineId: "pl",
+      ownerId: "me",
+      name: "o1",
+      kind: "chart",
+      config: {},
+      schema: [],
+      createdAt: "2026-01-01T00:00:00Z",
+      updatedAt: "2026-01-01T00:00:05Z",
+    });
+    await fetchOutputMeta("o1");
+    retain("o1");
+    expect(getOutputMetaCached("o1")?.id).toBe("o1");
+    get.mockResolvedValue({
+      data: {
+        serverNow: "2026-01-01T00:01:00Z",
+        items: [
+          {
+            dashboardId: "a",
+            contentUpdatedAt: "2026-01-01T00:00:00Z",
+            dataUpdatedAt: null,
+            outputs: [
+              {
+                outputId: "o1",
+                dataUpdatedAt: null,
+                settingsUpdatedAt: "2026-01-01T00:00:30Z",
+              },
+            ],
+          },
+        ],
+      },
+    });
+    const { dispatch, getState } = makeTabsStore({
+      dashboards: [dash("a")],
+      tabs: [tab("a")],
+      activeId: "a",
+    });
+    await dispatch(refreshChangeSignals(undefined));
+    expect(getState().dashboardTabs.changeSignals.a.outputs[0].settingsUpdatedAt).toBe(
+      "2026-01-01T00:00:30Z",
+    );
+    expect(getOutputMetaCached("o1")).toBeUndefined();
     get.mockRestore();
   });
 });

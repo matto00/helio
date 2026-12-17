@@ -139,7 +139,7 @@ class DashboardChangesRoutesSpec extends TwoUserRlsApiFixture with OutputHistory
       val outputs = item.fields("outputs").asInstanceOf[JsArray].elements.map(_.asJsObject)
       outputs.map(o => o.fields("outputId").convertTo[String] -> Instant.parse(o.fields("dataUpdatedAt").convertTo[String])).toMap shouldBe
         Map(o1 -> T1, o2 -> T2)
-      outputs.flatMap(_.fields.keys).toSet shouldBe Set("outputId", "dataUpdatedAt")
+      outputs.flatMap(_.fields.keys).toSet shouldBe Set("outputId", "dataUpdatedAt", "settingsUpdatedAt")
 
       val panelListOutputIds = req(HttpMethods.GET, s"/api/dashboards/$d/panels?limit=500", userB) ~> routes ~> check {
         status shouldBe StatusCodes.OK
@@ -211,6 +211,81 @@ class DashboardChangesRoutesSpec extends TwoUserRlsApiFixture with OutputHistory
       HttpRequest(HttpMethods.GET, "/api/dashboard-changes?ids=x") ~> routes ~> check {
         status shouldBe StatusCodes.Unauthorized
       }
+    }
+  }
+
+  // HEL-2172: each bound Output reports when its settings (name or configuration) were last saved, so a client can tell a
+  // stored copy of its metadata is out of date. `outputs.updated_at` is the one column the Output writers bump.
+  private def setOutputUpdated(outputId: String, at: Instant): Unit =
+    await(privilegedDb.run(sqlu"UPDATE outputs SET updated_at = ${Timestamp.from(at)} WHERE id = $outputId"))
+
+  private def outputUpdated(outputId: String): Instant =
+    await(privilegedDb.run(sql"SELECT updated_at FROM outputs WHERE id = $outputId".as[Timestamp].head)).toInstant
+
+  private def settingsAt(user: String, dashboardId: String): Map[String, Instant] =
+    items(user, dashboardId).head.fields("outputs").asInstanceOf[JsArray].elements.map(_.asJsObject).map { o =>
+      o.fields("outputId").convertTo[String] -> Instant.parse(o.fields("settingsUpdatedAt").convertTo[String])
+    }.toMap
+
+  "GET /api/dashboard-changes settingsUpdatedAt (HEL-2172)" should {
+
+    "report each bound Output's own settings time to the owner" in {
+      reset()
+      val (_, o1) = seedPipelineWithOutput(userA, "chart")
+      val (_, o2) = seedPipelineWithOutput(userA, "chart")
+      val d       = seedDashboard(userA, "Settings")
+      seedPanel(d, userA, Some(o1))
+      seedPanel(d, userA, Some(o2))
+      setOutputUpdated(o1, T1)
+      setOutputUpdated(o2, T2)
+      settingsAt(userA, d) shouldBe Map(o1 -> T1, o2 -> T2)
+    }
+
+    "advance after an ordinary Output save and leave contentUpdatedAt and dataUpdatedAt alone" in {
+      reset()
+      val (_, o) = seedPipelineWithOutput(userA, "chart", """{"annotation":"Old note"}""")
+      val d      = seedDashboard(userA, "Ordinary save")
+      setDashboardUpdated(d, T0)
+      seedPanel(d, userA, Some(o))
+      setOutputUpdated(o, T0)
+      val before = items(userA, d).head
+      req(HttpMethods.PATCH, s"/api/outputs/$o", userA, Some("""{"config":{"annotation":"New note"}}""")) ~> routes ~> check {
+        status shouldBe StatusCodes.OK
+      }
+      val after = items(userA, d).head
+      settingsAt(userA, d)(o) should be > T0
+      settingsAt(userA, d)(o) shouldBe outputUpdated(o)
+      after.fields("contentUpdatedAt") shouldBe before.fields("contentUpdatedAt")
+      after.fields("dataUpdatedAt") shouldBe before.fields("dataUpdatedAt")
+    }
+
+    "advance after an agent's applied patch set (the apply path of a proposal)" in {
+      reset()
+      val (_, o) = seedPipelineWithOutput(userA, "chart", """{"annotation":"Old note"}""")
+      val d      = seedDashboard(userA, "Patch set")
+      seedPanel(d, userA, Some(o))
+      setOutputUpdated(o, T0)
+      val body =
+        s"""{"edits":[{"target":{"kind":"output","id":"$o"},"op":"update","patch":{"config":{"annotation":"New note"}}}]}"""
+      req(HttpMethods.POST, "/api/patch-sets/apply", userA, Some(body)) ~> routes ~> check { status shouldBe StatusCodes.OK }
+      settingsAt(userA, d)(o) should be > T0
+    }
+
+    "give a dashboard-only grantee the settings time of the bound Outputs only, never a sibling Output of the same pipeline" in {
+      reset()
+      val (p, o)  = seedPipelineWithOutput(userA, "chart")
+      val sibling = UUID.randomUUID().toString
+      await(privilegedDb.run(
+        sqlu"""INSERT INTO outputs (id, pipeline_id, node_step_id, owner_id, name, kind, config, root_id)
+               VALUES ($sibling, $p, NULL, $userA::uuid, 'sibling', 'chart', '{}'::jsonb, $p)"""
+      ))
+      val d = seedDashboard(userA, "Shared settings")
+      seedPanel(d, userA, Some(o))
+      setOutputUpdated(o, T1)
+      setOutputUpdated(sibling, T2)
+      share("dashboard", d, userB, "viewer")
+      settingsAt(userB, d) shouldBe Map(o -> T1)
+      responseText(userB, d) should not include sibling
     }
   }
 

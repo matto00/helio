@@ -6,7 +6,7 @@ import spray.json._
 
 import java.time.Instant
 
-final case class DashboardChangeOutput(outputId: String, dataUpdatedAt: Option[String])
+final case class DashboardChangeOutput(outputId: String, dataUpdatedAt: Option[String], settingsUpdatedAt: String)
 final case class DashboardChangeItem(
     dashboardId: String,
     contentUpdatedAt: String,
@@ -24,7 +24,7 @@ object DashboardChangesResponse {
           c.dashboardId,
           c.contentUpdatedAt.toString,
           c.dataUpdatedAt.map(_.toString),
-          c.outputs.map(o => DashboardChangeOutput(o.outputId, o.dataUpdatedAt.map(_.toString)))
+          c.outputs.map(o => DashboardChangeOutput(o.outputId, o.dataUpdatedAt.map(_.toString), o.settingsUpdatedAt.toString))
         )
       }
     )
@@ -38,7 +38,11 @@ trait DashboardChangesProtocol extends SprayJsonSupport with DefaultJsonProtocol
   implicit val dashboardChangeOutputFormat: RootJsonFormat[DashboardChangeOutput] =
     new RootJsonFormat[DashboardChangeOutput] {
       def write(o: DashboardChangeOutput): JsValue =
-        JsObject("outputId" -> JsString(o.outputId), "dataUpdatedAt" -> nullable(o.dataUpdatedAt))
+        JsObject(
+          "outputId"          -> JsString(o.outputId),
+          "dataUpdatedAt"     -> nullable(o.dataUpdatedAt),
+          "settingsUpdatedAt" -> JsString(o.settingsUpdatedAt)
+        )
       def read(json: JsValue): DashboardChangeOutput = deserializationError("dashboard changes are write-only")
     }
 

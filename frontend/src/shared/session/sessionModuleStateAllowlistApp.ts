@@ -101,6 +101,11 @@ export const MODULE_STATE_NOT_USER_DATA_APP: readonly { id: string; reason: stri
       "Weak identity numbers of Output objects an apply re-read delivered; holds no user data.",
   },
   {
+    id: "features/panels/state/outputSettingsSaved.ts#writeThrough",
+    reason:
+      "Function pointer the Output metadata cache registers once at module load; holds no user data.",
+  },
+  {
     id: "features/patchSets/state/editsApplied.ts#listeners",
     reason: "Function pointers of the mounted screens that follow an apply; holds no user data.",
   },

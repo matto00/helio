@@ -82,16 +82,17 @@ describe("outputMetaCache", () => {
     return fetchOutputMeta("o1").then(() => expect(getOutputMetaCached("o1")?.id).toBe("o1"));
   });
 
-  it("an update then a remount issues one fresh request and renders the edited config", async () => {
+  // HEL-2172 D4.1: the saved Output the update returned is written straight through to the cache (at the generation the save's
+  // invalidation just opened), so a remount renders the edited config with no further request; the old config is never served.
+  it("an update then a remount renders the edited config from the Output the save returned, never the old one", async () => {
     http.get.mockResolvedValueOnce({ data: wire("o1", { chartType: "bar" }) });
     await fetchOutputMeta("o1");
     retain("o1");
     http.patch.mockResolvedValue({ data: wire("o1", { chartType: "line" }) });
     await outputService.updateOutput("o1", { config: { chartType: "line" } });
-    expect(getOutputMetaCached("o1")).toBeUndefined();
-    http.get.mockResolvedValueOnce({ data: wire("o1", { chartType: "line" }) });
+    expect(getOutputMetaCached("o1")?.config).toEqual({ chartType: "line" });
     const fresh = await fetchOutputMeta("o1");
-    expect(http.get).toHaveBeenCalledTimes(2);
+    expect(http.get).toHaveBeenCalledTimes(1);
     expect(fresh.config).toEqual({ chartType: "line" });
   });
 

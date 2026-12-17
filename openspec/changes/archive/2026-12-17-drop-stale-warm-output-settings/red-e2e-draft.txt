@@ -1,0 +1,94 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2172-1797533811044-40392@example.test
+  ✘  1 [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:44:5 › a pipeline draft save that changes the Output's note: opening A from inside the app shows the new note (42.0s)
+[HEL-1300 e2e] throwaway user: hel2172-1797533853531-97324@example.test
+  ✘  2 [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:61:5 › Undo of that draft save: opening A from inside the app shows the old note again (42.0s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:44:5 › a pipeline draft save that changes the Output's note: opening A from inside the app shows the new note 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteSales updated (refresh 1).InspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Timeout: 30000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    - locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m    - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+    [2m    31 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteSales updated (refresh 1).InspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+
+
+       at support/hel2172-output-settings.ts:128
+
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+          |                                  ^
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-draft.spec.ts:55:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-dd5c2--the-app-shows-the-new-note-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-dd5c2--the-app-shows-the-new-note-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-dd5c2--the-app-shows-the-new-note-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:61:5 › Undo of that draft save: opening A from inside the app shows the old note again 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('.react-grid-item').filter({ hasText: 'Sales' }).first()
+    Expected string: [32m"New note"[39m
+    Received string: [31m"SalesOld noteSales updated (refresh 1).InspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[39m
+    Timeout: 30000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 30000ms[22m
+    [2m  - waiting for locator('.react-grid-item').filter({ hasText: 'Sales' }).first()[22m
+    [2m    - locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m    - unexpected value "SalesOld noteInspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+    [2m    31 × locator resolved to <div class="react-grid-item cssTransforms react-resizable-hide react-resizable">…</div>[22m
+    [2m       - unexpected value "SalesOld noteSales updated (refresh 1).InspectNothing selectedClick a chart element to inspect its underlying rows.CloseSalesoutputoutputUpdated 12/17/2026"[22m
+
+
+       at support/hel2172-output-settings.ts:128
+
+      126 | export async function showsNote(page: Page, note: string, timeout = 15_000): Promise<void> {
+      127 |   const other = note === OLD ? NEW : OLD;
+    > 128 |   await expect(salesPanel(page)).toContainText(note, { timeout });
+          |                                  ^
+      129 |   await expect(salesPanel(page)).not.toContainText(other);
+      130 | }
+      131 |
+        at showsNote (/home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/support/hel2172-output-settings.ts:128:34)
+        at /home/matt/Development/helio/.claude/worktrees/bug/stale-output-settings-warm-copy/HEL-2172/e2e/hel2172-warm-output-settings-draft.spec.ts:72:18
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-79db6-pp-shows-the-old-note-again-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-79db6-pp-shows-the-old-note-again-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2172/flake/red-draft-results/hel2172-warm-output-settin-79db6-pp-shows-the-old-note-again-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:44:5 › a pipeline draft save that changes the Output's note: opening A from inside the app shows the new note 
+    [dev] › e2e/hel2172-warm-output-settings-draft.spec.ts:61:5 › Undo of that draft save: opening A from inside the app shows the old note again 

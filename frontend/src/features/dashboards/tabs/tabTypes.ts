@@ -29,7 +29,12 @@ export interface DashboardChange {
   dashboardId: string;
   contentUpdatedAt: string | null;
   dataUpdatedAt: string | null;
-  outputs: Array<{ outputId: string; dataUpdatedAt: string | null }>;
+  /** HEL-2172: `settingsUpdatedAt` is when the Output's name or configuration was last saved; absent or null reads as "no signal time". */
+  outputs: Array<{
+    outputId: string;
+    dataUpdatedAt: string | null;
+    settingsUpdatedAt?: string | null;
+  }>;
 }
 
 export function normalizeSavedTabs(wire: DashboardTabsWire | undefined | null): SavedTabs | null {

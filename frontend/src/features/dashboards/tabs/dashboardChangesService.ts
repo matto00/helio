@@ -7,7 +7,11 @@ interface DashboardChangesWire {
     dashboardId: string;
     contentUpdatedAt?: string | null;
     dataUpdatedAt?: string | null;
-    outputs?: Array<{ outputId: string; dataUpdatedAt?: string | null }> | null;
+    outputs?: Array<{
+      outputId: string;
+      dataUpdatedAt?: string | null;
+      settingsUpdatedAt?: string | null;
+    }> | null;
   }>;
 }
 
@@ -32,6 +36,8 @@ export async function fetchDashboardChanges(ids: string[]): Promise<DashboardCha
       outputs: (item.outputs ?? []).map((o) => ({
         outputId: o.outputId,
         dataUpdatedAt: o.dataUpdatedAt ?? null,
+        // HEL-2172: absent from an older server mid-deploy; the client then has no settings time for the Output.
+        settingsUpdatedAt: o.settingsUpdatedAt ?? null,
       })),
     })),
   };

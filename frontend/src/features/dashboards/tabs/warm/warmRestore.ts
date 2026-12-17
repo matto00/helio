@@ -13,7 +13,7 @@ import type { DashboardChange } from "../tabTypes";
 import { getOwnWriteAt, getWarmStore, retainTab, setListEntry, setOwnWriteAt } from "./warmCache";
 import type { WarmEntry } from "./warmStore";
 import { scopeOf, type WarmReadScope } from "./warmScope";
-import { isContentValid, isWindowFresh } from "./warmValidity";
+import { isContentValid, isMetaCurrent, isWindowFresh } from "./warmValidity";
 
 /** Reads a stored entry, waiting at most `timeoutMs` (a slow or unavailable store means cold). */
 export async function readStoredEntry(
@@ -60,7 +60,11 @@ export function applyWarmEntry(args: {
   // 2. output metadata (registers output -> pipeline and stamps the current generation)
   //    A `panel` copy never seeds metadata or a run baseline, even if its fields are non-empty (HEL-1783 D3).
   if (scope === "output") {
-    for (const [outputId, meta] of Object.entries(entry.outputMeta)) seedOutputMeta(outputId, meta);
+    // HEL-2172 D2 metadata rule: an Output saved after this copy's metadata was (known from the change signal or from a save
+    // made in this tab) is read fresh by its card, never seeded old. The rest of the copy still restores warm.
+    for (const [outputId, meta] of Object.entries(entry.outputMeta)) {
+      if (isMetaCurrent(outputId, meta.updatedAt, signal)) seedOutputMeta(outputId, meta);
+    }
     // 3. the run baseline, so the first reconcile after the reload is a real comparison
     for (const [pipelineId, runId] of Object.entries(entry.runBaseline)) {
       seedObservedRun(pipelineId, runId);

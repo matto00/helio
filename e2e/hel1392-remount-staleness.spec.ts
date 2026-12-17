@@ -175,7 +175,9 @@ test.describe("HEL-1392 staleness in the running app", () => {
         await spaNavigate(page, `/dashboards/${dash.id}`);
         await expect(page.locator(".mobile-panel-stack:not([aria-hidden='true'] *)")).toBeVisible();
         await expect.poll(() => seriesTypes(chartCard())).toEqual(["line"]);
-        expect(since(from, META), "metadata refetched after the edit").toBeGreaterThan(0);
+        // HEL-2172 D4.1: the save's own response is written through to the metadata cache, so the edited config is served with no
+        // metadata request at all (the render check above is what proves it is the new config, not the old one).
+        expect(since(from, META), "metadata requests after the edit (written through)").toBe(0);
 
         // 3. A source write the page never saw, then the in-app re-run, then back (no reload).
         await post(`/api/data-sources/${source.id}/rows`, { rows: [["North", 70]] });
