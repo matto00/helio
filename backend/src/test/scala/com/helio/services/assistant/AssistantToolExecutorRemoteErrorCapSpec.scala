@@ -26,6 +26,8 @@ class AssistantToolExecutorRemoteErrorCapSpec extends AnyWordSpec with Matchers 
   private var binding: Http.ServerBinding = _
   private var port: Int                   = _
 
+  private val Readable500 = "The server answered HTTP 500 (Internal Server Error). The server had an error: try again later."
+
   private val admitLocalhost: (String, InetAddress) => Boolean =
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
 
@@ -55,14 +57,15 @@ class AssistantToolExecutorRemoteErrorCapSpec extends AnyWordSpec with Matchers 
   }
 
   "execute(\"test_connection\") against a failing remote" should {
-    "cap an oversized error body in the tool result" in {
-      errorFor("big") shouldBe (false -> RemoteErrorBodyStub.ExpectedBig)
+    // HEL-1025: the tool result carries the readable connection-test message (status and hint), never any of the body.
+    "give the readable message, with none of an oversized error body, in the tool result" in {
+      errorFor("big") shouldBe (false -> Readable500)
     }
-    "not split a surrogate pair at the cut" in {
-      errorFor("surrogate") shouldBe (false -> RemoteErrorBodyStub.ExpectedSurrogate)
+    "give the readable message for a body with a surrogate pair at the old cut" in {
+      errorFor("surrogate") shouldBe (false -> Readable500)
     }
-    "leave a short error unchanged" in {
-      errorFor("short") shouldBe (false -> RemoteErrorBodyStub.ExpectedShort)
+    "give the readable message for a short error body" in {
+      errorFor("short") shouldBe (false -> Readable500)
     }
   }
 }

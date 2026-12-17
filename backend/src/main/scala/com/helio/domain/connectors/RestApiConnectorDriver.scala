@@ -57,7 +57,9 @@ class RestApiConnectorDriver(
     // HEL-1012 D5: the per-instance large-read permit pool; a test injects one with a short wait or a recording wrapper.
     largeReadGate: LargeReadGate = LargeReadGate.shared,
     // HEL-1961: the per-instance slots and body/parse pools of default-limit reads; a test injects its own.
-    defaultReadPools: DefaultReadPools = DefaultReadPools.shared
+    defaultReadPools: DefaultReadPools = DefaultReadPools.shared,
+    // HEL-1025: a test may shorten the connection-test deadline; production keeps `ConnectionTestFailure.TestDeadline`.
+    connectionTestDeadline: FiniteDuration = ConnectionTestFailure.TestDeadline
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[RestApiConfig] {
 
@@ -174,7 +176,7 @@ class RestApiConnectorDriver(
     limitOf(config).fold(err => Future.successful(Left(err)), limit =>
       buildResolvedRequest(config, resolveContext, ReadReservations.Off).flatMap {
         case Left(err)       => Future.successful(Left(err))
-        case Right(request)  => issuer.issueTest(request, limit)
+        case Right(request)  => issuer.issueTest(request, limit, Some(config.connectorId), connectionTestDeadline)
       })
 
   /** Forwards to the existing `fetch`/`toRows` methods, routing through the shared
@@ -354,7 +356,7 @@ class RestApiConnectorDriver(
   def testConnectionEphemeral(config: EphemeralRestConfig): Future[Either[String, Unit]] =
     RestRequestComposer.buildEphemeralRequest(config) match {
       case Left(err)      => Future.successful(Left(err))
-      case Right(request) => issuer.issueTest(request, config.maxResponseBytes.getOrElse(issuer.defaultLimit))
+      case Right(request) => issuer.issueTest(request, config.maxResponseBytes.getOrElse(issuer.defaultLimit), deadline = connectionTestDeadline)
     }
 
   /** `caller` is the principal whose slots a default-limit read takes (HEL-1961 D4a): the user who asked for the bare-URL infer. */
