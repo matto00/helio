@@ -19,6 +19,10 @@ Series colour is out of scope (HEL-498).
 - [ ] AC2 A category-axis bar chart with up to 8 categories shows every category label at the default half-width panel size: labels wrap, truncate with a tooltip, or rotate instead of being skipped. Covered by a unit test on the built ECharts option.
 - [ ] AC3 The plot area grows with the panel height. At 5 grid rows the plot fills the body down to the footer, with no empty band (checked by screenshot in light and dark).
 - [ ] AC4 A reference line or band at the value axis maximum shows its full label: the axis gets headroom, or the label is placed inside the plot. Covered by a unit test on the built option.
+- [ ] AC6 (added 2026-12-17, owner choice "fix-here-keep-existing", escalation HEL-1566-1797489557884-2cd9a1) A partial
+  appearance write (REST create, PATCH, batch update, and every helio-mcp tool that writes a panel appearance) stores no
+  `chart.legend` the caller did not send; `legend` is optional in the stored contract (schema, backend decoder, helio-mcp,
+  api-contract skill). Existing stored legends stay exactly as they are; there is no data migration.
 - [ ] AC5 Existing chart option tests stay green, and the unchanged-path snapshot is updated only for these deliberate changes.
 
 ## Premise check (2026-12-16, main d39464a79)

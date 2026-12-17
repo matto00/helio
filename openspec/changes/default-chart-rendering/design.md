@@ -18,8 +18,7 @@ Absent `appearance.chart` (every panel placed normally) -> automatic legend. A s
 default, is honoured exactly as today. A completed default cannot be told from a chosen one in stored data, so treating it as
 "not set" would silently override a caller who asked for a legend, and AC1 says explicit settings are unchanged. Consequence,
 to be stated in the PR: existing panels (and panels placed through helio-mcp with any chart appearance) that store a chart appearance keep their legend until it is cleared
-(`chart.legend` cannot be cleared to absent today; `chart: null` clears all of it). Making partial writes stop storing a legend is a
-stored-shape change (an older backend cannot decode it on rollback) and is a follow-up, not part of this change.
+(`chart.legend` cannot be cleared to absent today; `chart: null` clears all of it). Partial writes stop storing a legend (D8, added 2026-12-17).
 
 Mechanism: `ChartAppearance.legend` becomes optional in the TypeScript type, and the render-time `defaultChartAppearance` drops its
 `legend`. Places that spread that default (`resolveChartAppearance` for a bar Output, `OutputPreviewPane`, `HistoryChart`) therefore
@@ -162,6 +161,51 @@ font and insets), so there only the first half is asserted.
 `chartUnchangedPath.main.snapshot.json` stays frozen; deliberate differences are applied to the expected option in the test, as for HEL-2030:
 single-series non-pie cases get `legend.show: false` and no legend clearance; reference-line cases get the D4 top inset. Nothing else may
 differ. `buildChartOption.ts` is at 370 lines: the new passes live in their own modules and the file must end below 400.
+
+### D8. A partial appearance write stores no legend (added 2026-12-17, owner: fix-here-keep-existing)
+
+Before: the backend completed every chart patch over `ChartAppearance.Default` (legend `{show:true, position:"top"}`) and
+helio-mcp completed partial charts with the same legend (`helioApi/panels.ts`, `helioApi/placementAppearance.ts`), so a write
+that never mentioned a legend stored one. Stored data cannot tell that default from a chosen legend (nothing records who set it),
+so existing rows are left exactly as they are.
+
+- Backend: `ChartAppearance.legend` becomes `Option[ChartLegend]`; `ChartAppearance.Default.legend` is `None`. The spray format
+  omits an absent legend and decodes rows with or without one. A patch that omits `legend` keeps the stored value; `legend: null`
+  resets it to the default, which is now absent (the automatic legend), so the general "null resets to the default" rule holds
+  unchanged and `chartType` stays its one exception.
+- Create (single and batch, `POST /api/panels` and `POST /api/panels/batch`): only `legend` becomes optional. `seriesColors`,
+  `tooltip` and `axisLabels` stay required on create, exactly as today, so a create chart without them is still a 400. A create
+  chart that has the three and no `legend` stores no legend. Widening create to accept a partial chart is out of scope.
+- Patch-set undo and rollback: `PatchSetApplyRollback.fullPanelAppearancePatch` and `PatchSetUndoInverse.fullPanelAppearancePatch`
+  encode the prior chart with `chartAppearanceFormat.write`, which omits a `None` field, and an omitted key in a patch means "keep".
+  Both builders therefore add an explicit `null` for every `Option` chart field the prior chart lacks (`legend` and `chartType`), so
+  undoing an edit that added a legend (or a chart type) to a chart without one removes it again. This also closes the same
+  pre-existing gap for `chartType`.
+- Every other backend writer of a chart appearance (create, batch update, duplicate, export/import, patch sets, proposals) is
+  checked to pass an absent legend through and never to fill one in.
+- helio-mcp: the two completion bases drop `legend`; a tool that does not receive a legend sends none. Tool descriptions say so.
+- Schema: `legend` leaves `required` in `panel-appearance.schema.json` (and in any create-request schema that inlines or refs the
+  chart); the patch schema documents `null` as "automatic". `scripts/check-schema-drift` does not guard this (it skips
+  `PanelAppearance`, compares property names only and never sees `ChartAppearance`), so the guard is a seam test in the existing
+  shared-fixture pattern (`shared-test-fixtures/dashboard-background/`, `DashboardBackgroundSeamSpec`,
+  `preferences.contract.test.ts`): fixtures under `shared-test-fixtures/panel-appearance-legend/` for a stored chart with and
+  without a legend; a backend route spec asserts the real routes store and return exactly those shapes; a frontend contract test
+  validates both against `panel-appearance.schema.json` with Ajv and feeds them through the client's chart-appearance resolution.
+  Mutation: putting `legend` back into `required` makes the frontend test fail; making the backend fill a legend makes the backend
+  test fail.
+- The api-contract skill (`.claude/skills/helio-api-contract/SKILL.md`) documents the optional legend and `legend: null`.
+- Frontend: `ChartAppearance.legend` is already optional (D1); nothing in the web app writes a legend.
+
+- Stale comments fixed in the same change: `theme/appearance.ts` (backend completes a legend), `ChartAppearance.scala` (proposal base),
+  `helioApi/panels.ts` and `placementAppearance.ts` (legend required/completed), the `place_outputs` description ("completed with the
+  backend defaults"). `withCompleteChartAppearance` keeps its other defaults (content panels only) and only loses `legend`.
+- Frontend: `buildChartOption.ts` and `chartAppearance.ts` both test for an absent legend with `== null`.
+- `PanelAppearanceWireGoldenSpec` pins `ChartAppearance.Default`; it changes deliberately and is listed in `files-modified.md`.
+- First-run persona sample charts are created then PATCHed with a chart type, so after this they store no legend (good for HEL-1591).
+
+**Rollback:** a release with this change cannot be rolled back to a backend that requires `legend`. That older backend fails to
+decode a panel row whose chart has no legend, so any dashboard holding such a panel fails to load; export files and patch-set
+journals written after the release fail the same way.
 
 ## Risks / Trade-offs
 
