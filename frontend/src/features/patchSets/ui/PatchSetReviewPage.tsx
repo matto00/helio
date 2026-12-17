@@ -20,7 +20,7 @@ import { applyPatchSet, undoPatchSet } from "../state/patchSetsSlice";
 import { usePatchSetPreview } from "./usePatchSetPreview";
 import { PatchSetReview } from "./PatchSetReview";
 import { appliedToast } from "./appliedToast";
-import { undoSuccessToast } from "./undoToast";
+import { undoResultToast } from "./undoToast";
 import { isPatchSetAlreadyApplied, isPatchSetStale } from "../types/patchSet";
 import type { PatchSet, PatchSetStaleRejection } from "../types/patchSet";
 import { stampFingerprints } from "./stampFingerprints";
@@ -120,7 +120,7 @@ export function PatchSetReviewPage() {
             dispatch(undoPatchSet({ applicationId, patchSet }))
               .unwrap()
               .then((undone) => {
-                pushToast(undoSuccessToast(undone));
+                pushToast(undoResultToast(undone, patchSet, nameIndex));
               })
               .catch((err) => {
                 pushToast({
