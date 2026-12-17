@@ -213,8 +213,12 @@ export function FormPanelView({ title, panelId, config, formOwnerId }: FormPanel
       // rather than relying on `values.reset()` alone — a field the user never re-edited after a
       // prior server rejection must not carry a stale error onto a freshly reset form.
       values.setExternalErrors({});
+      // HEL-1880: with Enter, focus is still in an input. Moving it to the button AFTER the reset
+      // commits makes the input's focusout touch a now-empty required field ("Note is required"
+      // beside the success status). Move it first, while the field still holds its value; the reset
+      // that follows clears `touched`.
+      submitButtonRef.current?.focus();
       if (config.submit.resetOnSuccess !== false) values.reset();
-      requestFocus("button");
     } catch (err) {
       setSubmitState("failed");
       const serverFieldErrors = parseFieldErrors(err);

@@ -1,0 +1,4 @@
+- `frontend/src/features/panels/ui/form/FormPanelView.tsx` — success branch focuses Submit before `values.reset()`
+- `frontend/src/features/panels/ui/form/FormPanelView.enterSubmit.test.tsx` — new Enter/click/blur/invalid jest tests
+- `e2e/hel1880-form-enter-submit.spec.ts` — browser proof at 390/1280, light/dark, row counts via API
+- `openspec/changes/fix-enter-submit-stale-field-error/` — repro.md, red/mutation/green runner output, tasks
