@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import "./ActiveConversationPanel.css";
 import { selectConversation, TierRequestAccessCopy } from "../state/assistantConversationsSlice";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { AiNotice } from "../../../shared/ui/AiNotice";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { Spinner } from "../../../shared/ui/Spinner";
 import { selectStoreNameIndex } from "../../../shared/resourceNames/storeNameIndex";
@@ -170,6 +171,7 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
     (activeConversation.status !== "succeeded" || activeConversation.data?.id !== effectiveId);
 
   let panelContent: ReactNode;
+  let emptyNotice: ReactNode = null;
   if (effectiveId === null) {
     panelContent = (
       <EmptyState
@@ -179,6 +181,7 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
         description="Start a conversation to see it here."
       />
     );
+    emptyNotice = <AiNotice variant="conversation" />;
   } else if (isLoadingSelected) {
     panelContent = (
       <div className="active-conversation-panel__state-row" aria-label="Loading conversation">
@@ -224,6 +227,8 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
         >
           {transcript.length} messages
         </p>
+        {/* HEL-1875 — once per conversation, before the transcript and outside its live region. */}
+        <AiNotice variant="conversation" />
         {/* F-101 — `role="log"`/`aria-live="polite"` so a screen-reader user is told about a new
             reply as it arrives, instead of the transcript being silently invisible to them until
             they explicitly re-scan the region. */}
@@ -325,6 +330,7 @@ export function ActiveConversationPanel({ initialDraft }: { initialDraft?: strin
   return (
     <div className={rootClass} ref={panelRootRef}>
       {panelContent}
+      {emptyNotice}
       <MessageComposer conversationId={effectiveId} initialDraft={initialDraft} />
     </div>
   );

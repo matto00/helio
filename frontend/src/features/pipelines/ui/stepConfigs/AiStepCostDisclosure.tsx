@@ -7,6 +7,8 @@
 // since it's pipeline-level and a step downstream of a filter/limit/aggregate
 // issues fewer calls.
 
+import { AI_STEP_RESULT_NOTE } from "../../../../shared/ui/AiNotice";
+
 interface AiStepCostDisclosureProps {
   estimatedRows?: number;
 }
@@ -15,7 +17,7 @@ export function AiStepCostDisclosure({ estimatedRows }: AiStepCostDisclosureProp
   return (
     <p className="pipeline-detail-page__compute-fields-hint">
       This step calls the AI model once per input row. It never runs automatically, and each call
-      draws on your account&apos;s shared daily AI budget.
+      draws on your account&apos;s shared daily AI budget. {AI_STEP_RESULT_NOTE}
       {typeof estimatedRows === "number" && (
         <> The pipeline&apos;s current estimated row count is {estimatedRows}.</>
       )}

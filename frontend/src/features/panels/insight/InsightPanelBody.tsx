@@ -6,6 +6,7 @@ import type { Output, PublicOutputMeta } from "../../pipelines/types/output";
 import type { HistorySource } from "../history/useOutputHistory";
 import { InsightNotRenderedState } from "../ui/InsightNotRenderedState";
 import { InlineError } from "../../../shared/chrome/InlineError";
+import { AiNotice } from "../../../shared/ui/AiNotice";
 import { PanelBodySkeleton } from "../ui/PanelBodySkeleton";
 import { CitationChip, type CitationSource } from "./CitationChip";
 import { clearInsightChrome, setInsightChrome } from "./insightChromeStore";
@@ -223,6 +224,8 @@ export function InsightPanelBody({
           renderCitation={renderCitation}
         />
       )}
+      {/* HEL-1875: whenever the model's text is on screen (also a stale render during or after a failed update). */}
+      {render && <AiNotice variant="label" />}
       {state.kind === "rendering" && !refreshing && (
         <p className="insight-panel__note" role="status">
           Updating…

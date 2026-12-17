@@ -1,0 +1,17 @@
+- `frontend/src/shared/ui/AiNotice.tsx` — shared component + the three copy constants
+- `frontend/src/shared/ui/AiNotice.css` — token-only muted text styles
+- `frontend/src/shared/ui/index.ts` — barrel export
+- `DESIGN.md` — AiNotice entry in the shared primitives list
+- `frontend/src/features/assistant/ui/ActiveConversationPanel.tsx` — sentence once (empty state, before the log)
+- `frontend/src/features/dashboards/ui/RefinementDialog.tsx` — sentence once under the description
+- `frontend/src/features/ask/ui/AskAnswerCard.tsx` — AI-generated label under the answer
+- `frontend/src/features/panels/insight/InsightPanelBody.tsx` — label whenever a render is shown
+- `frontend/src/features/pipelines/ui/stepConfigs/AiStepCostDisclosure.tsx` — step note appended to the cost sentence
+- `frontend/src/shared/ui/AiNotice.test.tsx` — jest: AiNotice variants
+- `frontend/src/features/assistant/ui/ActiveConversationPanel.aiNotice.test.tsx` — jest: assistant sentence once
+- `frontend/src/features/dashboards/ui/RefinementDialog.aiNotice.test.tsx` — jest: Refine sentence once
+- `frontend/src/features/ask/ui/AskAnswerCard.aiNotice.test.tsx` — jest: Ask answer label
+- `frontend/src/features/panels/insight/InsightPanelBody.aiNotice.test.tsx` — jest: insight label
+- `frontend/src/features/pipelines/ui/stepConfigs/AiStepConfigs.aiNotice.test.tsx` — jest: AI step note
+- `e2e/hel1875-ai-disclosure.spec.ts` — Playwright, assistant + Refine at 390/1280, both themes
+- `openspec/changes/ai-disclosure-assistant-surfaces/red-jest.txt` — red-run evidence
