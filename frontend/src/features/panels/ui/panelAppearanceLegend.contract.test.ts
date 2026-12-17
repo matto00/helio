@@ -35,7 +35,7 @@ describe("a stored chart appearance without a legend (panel-appearance.schema.js
 
   it("renders the automatic legend: none on a single series, and no room reserved for one", () => {
     const { chart } = fixture("without-legend.json");
-    const option = buildDefault(NAMES, { chart: { ...chart, legend: undefined } });
+    const option = buildDefault(NAMES, { chart });
     expect(legendOf(option).show).toBe(false);
     expect(gridOf(option).top).toBe(CHART_GRID_EDGE_INSET_PX);
   });

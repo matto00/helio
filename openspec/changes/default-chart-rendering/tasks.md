@@ -40,4 +40,4 @@
 - [x] 7.5 A seam test: a panel created and patched through the real routes without a legend renders with the automatic legend in the frontend (no legend on a single series); a panel with a stored legend keeps it
 - [x] 7.7 Inverse builders emit explicit `null` for absent `Option` chart fields (D8); stale comments, `== null` checks, `PanelAppearanceWireGoldenSpec` per D8
 - [x] 7.8 Archive plan: the echarts-chart-panel and chart-reference-lines deltas were applied to `openspec/specs/` by the first archive and are removed from this change dir (kept in git history and the main specs); only the panel-appearance-settings delta remains, so `openspec archive` applies it normally; the OpenSpec hygiene hook must pass
-- [x] 7.9 Backend tests in shards (`nice -n 19 sbt -J-Xmx3g`), helio-mcp tests, affected jest and e2e; mutations recorded
+- [x] 7.9 Backend tests in shards (`nice -n 19 sbt -J-Xmx3g`), helio-mcp tests, affected jest and e2e (`e2e/hel1566-chart-labels-edge.spec.ts` and `e2e/hel1566-chart-defaults.spec.ts`, 14/14 passed, 2 workers, lane DB; run after the legend assertion fix); mutations recorded

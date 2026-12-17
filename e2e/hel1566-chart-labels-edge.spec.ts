@@ -34,7 +34,7 @@ const STEP_PX = 32;
 const bar = (cats: string[]): Array<[string, number]> =>
   cats.map((c, i) => [c, 100 + ((i * 70) % 290)] as [string, number]);
 const BAR = { chartType: "bar" };
-/** A stored chart appearance; the server adds a top legend unless `legend` is given. */
+/** A stored chart appearance; no legend is stored unless `legend` is given (design D8). */
 const stored = (xName: string, yName = "", legend?: { show: boolean; position: string }) => ({
   seriesColors: [],
   tooltip: { enabled: true },
@@ -91,8 +91,8 @@ test("1440x720: a stored x-axis name keeps all five labels and is drawn; eight d
     ],
   );
   const named = await settled(cards.named);
-  // The server stores a top legend with any chart appearance, and a stored legend is honoured (design D1).
-  expect(named.legend).toBe(true);
+  // A stored chart appearance without a `legend` keeps the automatic legend (design D8), so this single-series chart draws none.
+  expect(named.legend).toBe(false);
   expectAllLabels(named, ENDPOINTS);
   expect(named.texts.some((t) => t.text === "Endpoint")).toBe(true);
   expectAllLabels(await settled(cards.dates), DATES);

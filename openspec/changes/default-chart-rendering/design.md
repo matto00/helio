@@ -18,7 +18,7 @@ Absent `appearance.chart` (every panel placed normally) -> automatic legend. A s
 default, is honoured exactly as today. A completed default cannot be told from a chosen one in stored data, so treating it as
 "not set" would silently override a caller who asked for a legend, and AC1 says explicit settings are unchanged. Consequence,
 to be stated in the PR: existing panels (and panels placed through helio-mcp with any chart appearance) that store a chart appearance keep their legend until it is cleared
-(`chart.legend` cannot be cleared to absent today; `chart: null` clears all of it). Partial writes stop storing a legend (D8, added 2026-12-17).
+(`chart.legend: null` now clears it back to the automatic legend, D8; `chart: null` clears all of the chart). Partial writes stop storing a legend (D8, added 2026-12-17).
 
 Mechanism: `ChartAppearance.legend` becomes optional in the TypeScript type, and the render-time `defaultChartAppearance` drops its
 `legend`. Places that spread that default (`resolveChartAppearance` for a bar Output, `OutputPreviewPane`, `HistoryChart`) therefore

@@ -66,7 +66,11 @@ Each mutation was applied, the named tests were run and failed, and the line was
 | # | Rule | Mutation | Failing tests |
 | - | ---- | -------- | ------------- |
 | 13 | `ChartAppearance.Default.legend` is absent | `legend = Some(ChartLegend(show = true, position = "top"))` in `ChartAppearance.scala` | 8 of 17 in `PanelLegendOptionalRoutesSpec`, `PanelLegendSeamSpec`, `PanelAppearanceWireGoldenSpec`: PATCH, PATCH of a second field, updateBatch, `legend: null`, the PATCH seam test, and three goldens |
-| 14 | Rollback and undo write an explicit `null` for an absent `legend`/`chartType` | the `Seq("legend", "chartType")` replaced with an empty `Seq` in both `PatchSetApplyRollback.fullChartPatch` and `PatchSetUndoInverse.fullChartPatch` | both tests in `PatchSetLegendlessChartRestoreSpec` (rolling back, undoing) |
+| 14a | Rollback writes an explicit `null` for an absent `legend`/`chartType` | the `Seq("legend", "chartType")` replaced with an empty `Seq` in `PatchSetApplyRollback.fullChartPatch` ONLY | only the rollback test in `PatchSetLegendlessChartRestoreSpec` (the evaluator's run: `eval6-mutA.txt`) |
+| 14b | Undo writes an explicit `null` for an absent `legend`/`chartType` | the same change in `PatchSetUndoInverse.fullChartPatch` ONLY | only the undo test in `PatchSetLegendlessChartRestoreSpec` (`eval6-mutB.txt`) |
+
+Row 14 as first recorded (both builders emptied together, both tests failed) is superseded by 14a and 14b: each builder is failable on its own.
+The evaluator's per-builder runs are in `.concertino/runs/HEL-1566/evidence/.concertino/scratch/HEL-1566/`.
 | 15 | helio-mcp completes no legend | `legend: { show: true, position: "top" }` put back into both completion bases (`panels.ts`, `placementAppearance.ts`) | 5 of 14 in `helioApi.placementsAppearance.test.ts` (the three new tests, plus the two existing base-equality tests) |
 | 16 | `legend` is not required by the schema | `"legend"` put back into `required` of `panel-appearance.schema.json` | `panelAppearanceLegend.contract.test.ts` "validates against the schema" (Ajv rejects the legend-less fixture) |
 

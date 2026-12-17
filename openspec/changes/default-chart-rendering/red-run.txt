@@ -712,59 +712,35 @@ categoryLabelWrap.test.ts:120; I abridged the violation strings with "(both)" fo
 code frames. "(unmarked)" marks one violation only. The names of the failing tests and the received/expected values are as printed.)
 
 ==================================================================================================================
-Section 7 (D8, AC6) red run, 2026-12-17, before any implementation code. Output is verbatim runner stdout; the sbt block is
-the runner's [info]/[error] lines with the Flyway migration log lines filtered out by grep (the full run is 150+ lines of
-migration logging), and the stack frames ("at ...") removed.
+Section 7 (D8, AC6) red run, redone in cycle 6 against the pre-implementation code. Each block is the complete, unfiltered stdout
+of one command run in a scratch `git worktree add --detach` copy at 8e59facea (the main sources, the helio-mcp completion files and
+the schema as they were before section 7) plus ONLY the new or changed test files and fixtures of section 7. The ts-jest hybrid-module
+WARN lines are not repeated: with `-i` jest prints no WARN. The cycle-5 version of this block was filtered and is replaced.
 ==================================================================================================================
 
 --- backend: cd backend && nice -n 19 sbt -J-Xmx3g "testOnly *PanelLegendOptionalRoutesSpec *PanelLegendSeamSpec *PatchSetLegendlessChartRestoreSpec"
-[info] PanelLegendOptionalRoutesSpec:
-[info] a chart appearance write without a legend
-[info] - should PATCH of a chart type on a chartless panel stores no legend *** FAILED ***
-[info] - should PATCH of another chart field keeps a legend-less chart legend-less *** FAILED ***
-[info] - should updateBatch of a chart type stores no legend *** FAILED ***
-[info] - should POST create with seriesColors, tooltip, axisLabels and no legend stores no legend *** FAILED ***
-[info] - should POST batch create with no legend stores no legend *** FAILED ***
-[info] - should POST create still requires seriesColors, tooltip and axisLabels (only legend became optional)
-[info] a stored legend
-[info] - should be cleared by legend: null on PATCH, returning the panel to the automatic legend *** FAILED ***
-[info] - should stay exactly as stored through an unrelated PATCH
-[info] PanelLegendSeamSpec:
-[info] the real panel routes
-[info] - should create a chart without a legend and return exactly the without-legend fixture *** FAILED ***
-[info] - should create a chart with a legend and return exactly the with-legend fixture
-[info] - should PATCH the chart type onto a chartless panel and store no legend *** FAILED ***
-[info] PatchSetLegendlessChartRestoreSpec:
-[info] rolling back an edit that added a legend and a chart type to a legend-less chart
-[info] - should leave the chart without either *** FAILED ***
-[info]   spray.json.DeserializationException: Object is missing required member 'legend'
-[info]   Cause: java.util.NoSuchElementException: key not found: legend
-[info] undoing an edit that added a legend and a chart type to a legend-less chart
-[info] - should leave the chart without either *** FAILED ***
-[info]   spray.json.DeserializationException: Object is missing required member 'legend'
-[info]   Cause: java.util.NoSuchElementException: key not found: legend
-[info] [hel1468-guard] ScalaTest summary: failed=10 aborted=0 unreadable=0
-[info] Run completed in 15 seconds, 565 milliseconds.
-[info] Total number of tests run: 13
-[info] Suites: completed 3, aborted 0
-[info] Tests: succeeded 3, failed 10, canceled 0, ignored 0, pending 0
-[info] *** 10 TESTS FAILED ***
-(exit code 1)
-Note: the 3 passing tests pin behaviour that must NOT change (create still requires seriesColors/tooltip/axisLabels; a stored
-legend kept through an unrelated patch; create with a legend echoes the with-legend fixture).
+The raw sbt output is 867 lines (115 KB, mostly the Flyway migration log of the three embedded databases), too long to paste through the
+editing tool without losing lines. It is the file `red-backend-8e59facea.txt` in this directory, unfiltered, produced by the evaluator's
+independent run of the same command at the same code state (its scratch worktree was named eval6-mut, which shows in the first lines).
+My own run in the scratch worktree gave the same result: 3 succeeded, 10 failed, with the same ten failing test names
+(PanelLegendOptionalRoutesSpec 6, PanelLegendSeamSpec 2, PatchSetLegendlessChartRestoreSpec 2). Its summary lines:
+  [info] Tests: succeeded 3, failed 10, canceled 0, ignored 0, pending 0
+  [info] *** 10 TESTS FAILED ***
+The 3 passing tests pin behaviour that must NOT change (create still requires seriesColors/tooltip/axisLabels; a stored legend kept
+through an unrelated patch; create with a legend echoes the with-legend fixture).
 
---- helio-mcp: npx jest --maxWorkers=3 helio-mcp/src/helioApi.placementsAppearance.test.ts
-FAIL helio-mcp/src/helioApi.placementsAppearance.test.ts (5.581 s)
+--- helio-mcp: FORCE_COLOR=0 nice -n 19 npx jest -i helio-mcp/src/helioApi.placementsAppearance.test.ts   (from the scratch worktree root)
+FAIL helio-mcp/src/helioApi.placementsAppearance.test.ts
   HelioApi.placeOutputs appearance (HEL-1312)
-    ✓ sends no appearance key on items that carry none (3 ms)
+    ✓ sends no appearance key on items that carry none (2 ms)
     ✓ sends a non-chart appearance exactly as given
-    ✓ completes a partial chart on the backend default base and never sets chartType (2 ms)
-    ✕ keeps a caller-supplied chartType (2 ms)
+    ✓ completes a partial chart on the backend default base and never sets chartType
+    ✕ keeps a caller-supplied chartType (3 ms)
     ✓ drops a null chart entirely, keeping the other appearance keys (1 ms)
-    ✕ drops null-valued chart keys so create equals place-then-patch (1 ms)
+    ✕ drops null-valued chart keys so create equals place-then-patch
   a partial chart appearance sends no legend the caller did not give (HEL-1566 D8)
-    ✕ place_outputs sends no legend key for a chart without one (1 ms)
-    ✕ place_outputs sends no legend key when the caller's legend is null
+    ✕ place_outputs sends no legend key for a chart without one
+    ✕ place_outputs sends no legend key when the caller's legend is null (1 ms)
     ✕ create_content_panel completes a partial chart without a legend
     ✓ update_panel_appearance has no completion: the chart is sent exactly as given (1 ms)
   HelioApi.createContentPanel form (HEL-1312)
@@ -773,15 +749,157 @@ FAIL helio-mcp/src/helioApi.placementsAppearance.test.ts (5.581 s)
     ✓ sends only name when only name is supplied (1 ms)
     ✓ sends only appearance when only appearance is supplied
     ✓ sends both when both are supplied
-  (every failure received `"legend": Object { "position": "top", "show": true }` where the test expects it absent)
-Tests:       5 failed, 9 passed, 14 total
-(exit code 1)
-Note: update_panel_appearance has no completion today, so its test passes and pins that it stays that way.
 
---- frontend: npx jest --maxWorkers=3 src/features/panels/ui/panelAppearanceLegend.contract.test.ts
+  ● HelioApi.placeOutputs appearance (HEL-1312) › keeps a caller-supplied chartType
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 4
+
+    @@ -8,10 +8,14 @@
+            "label": "",
+            "show": true,
+          },
+        },
+        "chartType": "bar",
+    +   "legend": Object {
+    +     "position": "top",
+    +     "show": true,
+    +   },
+        "seriesColors": Array [
+          "#5470c6",
+          "#91cc75",
+          "#fac858",
+          "#ee6666",
+
+      69 |     ]);
+      70 |     const panels = sentPanels(calls[0]);
+    > 71 |     expect(panels[0]?.appearance?.chart).toEqual({ ...BASE_CHART, chartType: "bar" });
+         |                                          ^
+      72 |   });
+      73 |
+      74 |   it("drops a null chart entirely, keeping the other appearance keys", async () => {
+
+      at Object.<anonymous> (helio-mcp/src/helioApi.placementsAppearance.test.ts:71:42)
+
+  ● HelioApi.placeOutputs appearance (HEL-1312) › drops null-valued chart keys so create equals place-then-patch
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 4
+
+    @@ -7,10 +7,14 @@
+          "y": Object {
+            "label": "",
+            "show": true,
+          },
+        },
+    +   "legend": Object {
+    +     "position": "top",
+    +     "show": true,
+    +   },
+        "seriesColors": Array [
+          "#5470c6",
+          "#91cc75",
+          "#fac858",
+          "#ee6666",
+
+      86 |     ]);
+      87 |     const panels = sentPanels(calls[0]);
+    > 88 |     expect(panels[0]?.appearance?.chart).toEqual(BASE_CHART);
+         |                                          ^
+      89 |   });
+      90 | });
+      91 |
+
+      at Object.<anonymous> (helio-mcp/src/helioApi.placementsAppearance.test.ts:88:42)
+
+  ● a partial chart appearance sends no legend the caller did not give (HEL-1566 D8) › place_outputs sends no legend key for a chart without one
+
+    expect(received).not.toHaveProperty(path)
+
+    Expected path: not "legend"
+
+    Received value: {"position": "top", "show": true}
+
+       96 |       { outputId: "o1", appearance: { chart: { chartType: "bar" } } },
+       97 |     ]);
+    >  98 |     expect(sentPanels(calls[0])[0]?.appearance?.chart).not.toHaveProperty("legend");
+          |                                                            ^
+       99 |   });
+      100 |
+      101 |   it("place_outputs sends no legend key when the caller's legend is null", async () => {
+
+      at Object.<anonymous> (helio-mcp/src/helioApi.placementsAppearance.test.ts:98:60)
+
+  ● a partial chart appearance sends no legend the caller did not give (HEL-1566 D8) › place_outputs sends no legend key when the caller's legend is null
+
+    expect(received).not.toHaveProperty(path)
+
+    Expected path: not "legend"
+
+    Received value: {"position": "top", "show": true}
+
+      102 |     const { api, calls } = harness();
+      103 |     await api.placeOutputs("dash-1", [{ outputId: "o1", appearance: { chart: { legend: null } } }]);
+    > 104 |     expect(sentPanels(calls[0])[0]?.appearance?.chart).not.toHaveProperty("legend");
+          |                                                            ^
+      105 |   });
+      106 |
+      107 |   it("create_content_panel completes a partial chart without a legend", async () => {
+
+      at Object.<anonymous> (helio-mcp/src/helioApi.placementsAppearance.test.ts:104:60)
+
+  ● a partial chart appearance sends no legend the caller did not give (HEL-1566 D8) › create_content_panel completes a partial chart without a legend
+
+    expect(received).not.toHaveProperty(path)
+
+    Expected path: not "legend"
+
+    Received value: {"position": "top", "show": true}
+
+      115 |     });
+      116 |     const chart = (bodyOf(calls[0]).appearance as { chart: Record<string, unknown> }).chart;
+    > 117 |     expect(chart).not.toHaveProperty("legend");
+          |                       ^
+      118 |     expect(chart).toHaveProperty("seriesColors");
+      119 |     expect(chart).toHaveProperty("tooltip");
+      120 |     expect(chart).toHaveProperty("axisLabels");
+
+      at Object.<anonymous> (helio-mcp/src/helioApi.placementsAppearance.test.ts:117:23)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 9 passed, 14 total
+Snapshots:   0 total
+Time:        2.14 s, estimated 3 s
+Ran all test suites matching helio-mcp/src/helioApi.placementsAppearance.test.ts.
+(exit code 1)
+(update_panel_appearance has no completion today, so its test passes and pins that it stays that way.)
+
+--- frontend: cd frontend && FORCE_COLOR=0 nice -n 19 npx jest --maxWorkers=3 src/features/panels/ui/panelAppearanceLegend.contract.test.ts
 FAIL src/features/panels/ui/panelAppearanceLegend.contract.test.ts
   ● a stored chart appearance without a legend (panel-appearance.schema.json) › validates against the schema
+
+    expect(received).toBe(expected) // Object.is equality
+
     Expected: true
     Received: false
+
+      26 |   it("validates against the schema", () => {
+      27 |     const stored = fixture("without-legend.json");
+    > 28 |     expect(validate(stored)).toBe(true);
+         |                              ^
+      29 |     expect(stored.chart).not.toHaveProperty("legend");
+      30 |   });
+      31 |
+
+      at Object.<anonymous> (src/features/panels/ui/panelAppearanceLegend.contract.test.ts:28:30)
+
+Test Suites: 1 failed, 1 total
 Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        4.193 s
+Ran all test suites matching src/features/panels/ui/panelAppearanceLegend.contract.test.ts.
 (exit code 1)
