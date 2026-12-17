@@ -1,6 +1,7 @@
 @import "./panelScrollFade.css";
 
 .markdown-panel {
+  position: relative; /* HEL-1026: contains a GFM table's overflow (see ConnectorsPage.css) */
   overflow: auto;
   height: 100%;
   padding: var(--space-2) var(--space-3);

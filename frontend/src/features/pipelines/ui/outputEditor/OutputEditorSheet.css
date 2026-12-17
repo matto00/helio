@@ -157,6 +157,7 @@
 }
 
 .output-preview-pane__table-section {
+  position: relative; /* HEL-1026: contains the table's overflow (see ConnectorsPage.css) */
   overflow: auto;
   max-height: 240px;
 }

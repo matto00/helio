@@ -10,6 +10,15 @@
   gap: var(--space-3);
 }
 
+/* HEL-1026: the table (name, type, required, default, actions) is wider than a phone column; with no scroller it stuck
+   out of `main` and the page panned sideways on every static source's detail page. `position: relative` as on every
+   table scroller (ConnectorsPage.css). */
+.field-declaration-table__scroll {
+  position: relative;
+  overflow-x: auto;
+  min-width: 0;
+}
+
 .field-declaration-table__actions {
   display: flex;
   align-items: center;

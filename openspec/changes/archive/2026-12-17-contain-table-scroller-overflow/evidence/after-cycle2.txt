@@ -1,0 +1,44 @@
+HEL-1026 cycle 2, AFTER the fix (FieldDeclarationTable wrapped in `.field-declaration-table__scroll { position: relative; overflow-x: auto; min-width: 0 }`).
+
+1. Same spec and command as measurements-unscrolled-tables.txt (6 passed). `main` scrollWidth == clientWidth, scrollLeft 0, on every source detail row:
+   375/390/430 px, light and dark, wide (14 columns) and one-column static sources; the field-declaration table now reports clippedByAncestorBelowMain=true.
+   Before: scrollWidth 401 (wide) / 410 (one-column) at 375 and 390. The U| lines, grep'd from stdout (runner order, two workers):
+
+U|light|390|source-detail wide-14-columns|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["source-detail-panel__schema-table width=318 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|light|375|source-detail wide-14-columns|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["source-detail-panel__schema-table width=318 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|light|375|source-detail one-column|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["source-detail-panel__schema-table width=283 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=283 clippedByAncestorBelowMain=true"]}
+U|light|390|source-detail one-column|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["source-detail-panel__schema-table width=298 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=298 clippedByAncestorBelowMain=true"]}
+U|light|375|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["agent-memory-list-table width=327 clippedByAncestorBelowMain=false"]}
+U|light|390|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["agent-memory-list-table width=342 clippedByAncestorBelowMain=false"]}
+U|dark|375|source-detail wide-14-columns|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["source-detail-panel__schema-table width=318 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|light|430|source-detail wide-14-columns|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["source-detail-panel__schema-table width=338 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|dark|375|source-detail one-column|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["source-detail-panel__schema-table width=283 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=283 clippedByAncestorBelowMain=true"]}
+U|light|430|source-detail one-column|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["source-detail-panel__schema-table width=338 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=338 clippedByAncestorBelowMain=true"]}
+U|dark|375|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":375,"clientWidth":375,"scrollLeft":0,"mainRight":375,"tables":["agent-memory-list-table width=327 clippedByAncestorBelowMain=false","audit-event-table width=864 clippedByAncestorBelowMain=true"]}
+U|light|430|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["agent-memory-list-table width=382 clippedByAncestorBelowMain=false","audit-event-table width=864 clippedByAncestorBelowMain=true"]}
+U|dark|390|source-detail wide-14-columns|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["source-detail-panel__schema-table width=318 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|dark|430|source-detail wide-14-columns|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["source-detail-panel__schema-table width=338 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=356 clippedByAncestorBelowMain=true","ui-data-grid__table width=2277 clippedByAncestorBelowMain=true"]}
+U|dark|390|source-detail one-column|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["source-detail-panel__schema-table width=298 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=298 clippedByAncestorBelowMain=true"]}
+U|dark|430|source-detail one-column|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["source-detail-panel__schema-table width=338 clippedByAncestorBelowMain=true","add-source-modal__fields-table width=365 clippedByAncestorBelowMain=true","ui-data-grid__table width=338 clippedByAncestorBelowMain=true"]}
+U|dark|430|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":430,"clientWidth":430,"scrollLeft":0,"mainRight":430,"tables":["agent-memory-list-table width=382 clippedByAncestorBelowMain=false"]}
+U|dark|390|settings agent-memory (intercepted, 300-char unbroken word)|{"scrollWidth":390,"clientWidth":390,"scrollLeft":0,"mainRight":390,"tables":["agent-memory-list-table width=342 clippedByAncestorBelowMain=false"]}
+
+2. e2e on the changed surface, lane DB, 2 workers: `npx playwright test e2e/hel2010-source-warning-spacing.spec.ts e2e/hel2078-folder-header-pinned.spec.ts
+   --workers=2 --reporter=list` -> "26 passed (1.4m)": all 6 hel2010 tests (desktop 1280 and phone 390, incl. :145 source detail panel) and all 20 hel2078
+   tests. This is also the task 3.3 green run (the `.pipeline-list-table__scroll` rule restored after the M1 mutation; the 20 hel2078 tests include
+   "pipelines overview at 390 px ... the folder header stays reachable and pinned at both scroll ends", light and dark, red under M1 in mutations.txt).
+
+3. Guard mutation, real CSS: appending `@media (max-width: 600px) { .ui-data-grid { position: static; } }` to DataGrid.frame.css turned
+   tableScrollerContainment.css.test.ts red naming "shared/ui/DataGrid.frame.css: .ui-data-grid" (exit 1); removed again.
+
+4. `<table` render sites (git grep, non-test .tsx, comment-only mentions excluded; the new tableRenderSites.test.ts enumerates them and fails on an
+   unlisted file): 16 files, each in frontend/src/shared/ui/tableRenderSites.ts with its scroller. Only two had none: FieldDeclarationTable (fixed here)
+   and AgentMemoryList (measured above, does not leak; listed as `none` with this reason). The add-source dialog does not render FieldDeclarationTable
+   (only DatasetSchemaEditor on the source detail page does; the dialog uses InferredFieldsTable and StaticSourceForm inside `.ui-modal__body` /
+   `.add-source-modal__table-wrap`), so the dialog is unchanged.
+
+CORRECTION (orchestrator, after evaluation-2 and skeptic-final-1): the sentence above is wrong. The add-source dialog does
+render FieldDeclarationTable, through StaticSourceForm (AddSourceModal.tsx renders StaticSourceForm, which renders
+FieldDeclarationTable). The evaluator checked the dialog at 390 and 1280 px in both themes after the fix: the modal body
+no longer scrolls sideways (scrollWidth 350 = clientWidth 350), the table pans inside its own wrapper, and the hel1774
+modal-scroll specs pass (evaluation-2.md).

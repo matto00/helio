@@ -1,0 +1,83 @@
+HEL-1026 tasks 3.2 and 3.3: mutation runs. Each mutation was made with Edit, the run output read, then the line restored (git diff shows the final state).
+Unit runs: `cd frontend && nice -n 19 npm test -- --testPathPatterns=tableScrollerContainment`. The stdout shown is lines 4-16 of the runner output (the
+`> helio-frontend ...` banner lines and the trailing code frame and summary are omitted; each run ended "Tests: 1 failed, 12 passed, 13 total").
+
+== M1: remove `position: relative` from `.pipeline-list-table__scroll` (exit 1) ==
+FAIL src/shared/ui/tableScrollerContainment.css.test.ts
+  ● table scroller containment (HEL-1026) › gives every table scroller its own containing block (position: relative | absolute | fixed | sticky)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "features/pipelines/ui/PipelineListTable.css: .pipeline-list-table__scroll",
+    + ]
+
+== M2: remove it from `.source-list-table__scroll` (exit 1) ==
+FAIL src/shared/ui/tableScrollerContainment.css.test.ts
+  ● table scroller containment (HEL-1026) › gives every table scroller its own containing block (position: relative | absolute | fixed | sticky)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "features/sources/ui/SourceListTable.css: .source-list-table__scroll",
+    + ]
+
+== M3: remove it from `.connectors-page__scroll` (exit 1) ==
+FAIL src/shared/ui/tableScrollerContainment.css.test.ts
+  ● table scroller containment (HEL-1026) › gives every table scroller its own containing block (position: relative | absolute | fixed | sticky)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "features/connectors/ui/ConnectorsPage.css: .connectors-page__scroll",
+    + ]
+
+== M4: add src/features/sources/ui/FakeScroller.css with `.fake-new-table-scroller { overflow-y: auto; }` (single-axis rule), then delete it (exit 1) ==
+FAIL src/shared/ui/tableScrollerContainment.css.test.ts
+  ● table scroller containment (HEL-1026) › classifies every discovered scroller as a table scroller or a non-table scroller
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "features/sources/ui/FakeScroller.css: .fake-new-table-scroller",
+    + ]
+
+== M5: the existing HEL-2078 e2e check under M1 (rule removed from `.pipeline-list-table__scroll`) ==
+$ DATABASE_URL=<lane db> DB_USER=$USER DEV_PORT=6458 BACKEND_PORT=9365 nice -n 19 npx playwright test e2e/hel2078-folder-header-pinned.spec.ts --workers=2 --reporter=list
+Running 20 tests using 2 workers
+  (18 of 20 tests passed; the two failures, from the first 70 lines of stdout which is all that was read, follow)
+  ✘   4 [dev] › e2e/hel2078-folder-header-pinned.spec.ts:112:11 › pipelines overview at 390 px, light › the folder header stays reachable and pinned at both scroll ends (4.5s)
+  ✘  13 [dev] › e2e/hel2078-folder-header-pinned.spec.ts:112:11 › pipelines overview at 390 px, dark › the folder header stays reachable and pinned at both scroll ends (4.9s)
+
+  1) [dev] › e2e/hel2078-folder-header-pinned.spec.ts:112:11 › pipelines overview at 390 px, light › the folder header stays reachable and pinned at both scroll ends
+    Error: expect(received).toBe(expected) // Object.is equality
+    Expected: 0
+    Received: 368
+      139 |         }));
+      140 |         expect(pageOverflow.doc).toBe(0);
+      141 |         expect(pageOverflow.main).toBe(0);
+  2) [dev] › e2e/hel2078-folder-header-pinned.spec.ts:112:11 › pipelines overview at 390 px, dark › the folder header stays reachable and pinned at both scroll ends
+    Error: expect(received).toBe(expected)
+    Expected: 0
+    Received: 368
+
+Reading M5: the HEL-2078 check IS red under the mutation (main scrollWidth - clientWidth = 368 at 390 px, light and dark, pipelines only), so it
+catches a reintroduced leak on the pipelines list; its sources and connectors cases stay green under M1, as they should (the mutation touched only pipelines).
+Caveat found while measuring (measurements-list-pages.txt): the sources and connectors list scrollers do not leak with the seeded data even with the
+rule removed, so that spec's mutation proof for those two lists is the static guard (M2, M3), not this e2e.
