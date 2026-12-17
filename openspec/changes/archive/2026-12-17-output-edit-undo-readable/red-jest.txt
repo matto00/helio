@@ -1,0 +1,153 @@
+Command (from frontend/ of a detached worktree at 450ded7d7, run 2026-12-17, no pipe, no redirect, exit code 1):
+  nice -n 19 npx jest --silent --maxWorkers=3 src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx src/features/patchSets/ui/PatchSetReviewPage.undoCache.test.tsx src/features/assistant/ui/proposalCard/useOnApplied.test.tsx src/features/patchSets/undoSupport.test.ts src/features/patchSets/undoRefusalText.test.ts
+Everything after the delimiter line is the complete stdout/stderr exactly as the tool returned it (the tool result had already dropped the ESC bytes of the colour codes). These artifacts were regenerated from 450ded7d7 after the fact; the commit order is unchanged.
+=== BEGIN RUNNER OUTPUT ===
+FAIL src/features/assistant/ui/proposalCard/useOnApplied.test.tsx (6.326 s)
+  ● useOnApplied, the in-conversation Applied toast (HEL-2176) › shows a plain sentence, never target.kind, when the server refuses to undo an Output edit
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "target.kind"
+    Received string:        "edit 0: no undo path for target.kind 'output' op 'update'"
+
+      53 |     );
+      54 |     const error = store.getState().toasts.items.find((t) => t.variant === "error");
+    > 55 |     expect(error?.message).not.toContain("target.kind");
+         |                                ^
+      56 |     expect(error?.message).toBe(
+      57 |       "Nothing was undone: something this change touched has been edited or removed since.",
+      58 |     );
+
+      at Object.<anonymous> (src/features/assistant/ui/proposalCard/useOnApplied.test.tsx:55:32)
+
+  ● useOnApplied, the in-conversation Applied toast (HEL-2176) › offers no Undo for an applied Output delete
+
+    expect(received).toBeUndefined()
+
+    Received: {"label": "Undo", "onClick": [Function onClick]}
+
+      62 |     const store = setup({ edits: [{ target: { kind: "output", id: "o1" }, op: "delete" }] });
+      63 |     const toast = store.getState().toasts.items[0];
+    > 64 |     expect(toast.action).toBeUndefined();
+         |                          ^
+      65 |     expect(toast.message).toBe("Applied. Undo isn't available: removing an Output can't be undone.");
+      66 |   });
+      67 | });
+
+      at Object.<anonymous> (src/features/assistant/ui/proposalCard/useOnApplied.test.tsx:64:26)
+
+FAIL src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx (6.444 s)
+  ● PatchSetReviewPage undo of an Output edit (HEL-2176) › never shows the server's internal kind text when the undo is refused
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "target.kind"
+    Received string:        "edit 0: no undo path for target.kind 'output' op 'update'"
+
+      91 |       conflict("edit 0: no undo path for target.kind 'output' op 'update'"),
+      92 |     );
+    > 93 |     expect(message).not.toContain("target.kind");
+         |                         ^
+      94 |     expect(message).not.toContain("edit 0");
+      95 |     expect(message).toBe(
+      96 |       "Nothing was undone: something this change touched has been edited or removed since.",
+
+      at Object.<anonymous> (src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx:93:25)
+
+  ● PatchSetReviewPage undo of an Output edit (HEL-2176) › keeps the named detail of a refusal and drops the edit number and internal kind
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "Nothing was undone: 2 panel(s) were added to the Output \"Sales\" on dashboard \"Q3\"; remove or rebind them before undoing."
+    Received: "edit 0 (panel create): 2 panel(s) were added to the Output \"Sales\" on dashboard \"Q3\"; remove or rebind them before undoing"
+
+      105 |       ),
+      106 |     );
+    > 107 |     expect(message).toBe(
+          |                     ^
+      108 |       'Nothing was undone: 2 panel(s) were added to the Output "Sales" on dashboard "Q3"; remove or rebind them before undoing.',
+      109 |     );
+      110 |   });
+
+      at Object.<anonymous> (src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx:107:21)
+
+  ● PatchSetReviewPage undo of an Output edit (HEL-2176) › offers no Undo for an applied Output delete, and says why in plain words
+
+    expect(received).toBeUndefined()
+
+    Received: {"label": "Undo", "onClick": [Function onClick]}
+
+      113 |     const store = await applyOn(outputDeleteSet);
+      114 |     const toast = store.getState().toasts.items[0];
+    > 115 |     expect(toast.action).toBeUndefined();
+          |                          ^
+      116 |     expect(toast.message).toBe("Applied. Undo isn't available: removing an Output can't be undone.");
+      117 |   });
+      118 |
+
+      at Object.<anonymous> (src/features/patchSets/ui/PatchSetReviewPage.outputUndo.test.tsx:115:26)
+
+FAIL src/features/patchSets/undoRefusalText.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/patchSets/undoRefusalText.test.ts[0m:[93m1[0m:[93m33[0m - [91merror[0m[90m TS2307: [0mCannot find module './undoRefusalText' or its corresponding type declarations.
+
+    [7m1[0m import { undoRefusalText } from "./undoRefusalText";
+    [7m [0m [91m                                ~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/patchSets/undoSupport.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/patchSets/undoSupport.test.ts[0m:[93m5[0m:[93m56[0m - [91merror[0m[90m TS2307: [0mCannot find module './undoSupport' or its corresponding type declarations.
+
+    [7m5[0m import { canUndoPatchSet, undoUnavailableReason } from "./undoSupport";
+    [7m [0m [91m                                                       ~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/patchSets/ui/PatchSetReviewPage.undoCache.test.tsx (7.509 s)
+  ● PatchSetReviewPage › clicking the Undo toast action shows a plain error toast when the undo call is rejected with no status (HEL-2176)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mdata-testid[39m=[32m"home-route"[39m
+            [36m>[39m
+              [0m/dashboards[0m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mhistory back[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      131 |           .getState()
+      132 |           .toasts.items.some((t) => t.message === "Couldn't undo this change. Try again."),
+    > 133 |       ).toBe(true);
+          |         ^
+      134 |     });
+      135 |   });
+      136 |
+
+      at src/features/patchSets/ui/PatchSetReviewPage.undoCache.test.tsx:133:9
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 5 failed, 5 total
+Tests:       6 failed, 16 passed, 22 total
+Snapshots:   0 total
+Time:        8.063 s
+=== END RUNNER OUTPUT ===

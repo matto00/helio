@@ -121,105 +121,107 @@ export function FieldDeclarationTable({
 
   return (
     <div className="field-declaration-table">
-      <table className="add-source-modal__fields-table" aria-label="Field declarations">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Type</th>
-            <th>Required</th>
-            <th>Default</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, index) => {
-            const editorKind = getEditorKind(row.type);
-            const showDefault = editorKind !== "readonly";
-            return (
-              <tr key={row.id}>
-                <td>
-                  <TextField
-                    ref={(el) => {
-                      if (el) nameInputRefs.current.set(row.id, el);
-                      else nameInputRefs.current.delete(row.id);
-                    }}
-                    type="text"
-                    aria-label={`Field ${index + 1} name`}
-                    value={row.name}
-                    onChange={(e) => updateRow(row.id, { name: e.target.value })}
-                    placeholder="field_name"
-                  />
-                </td>
-                <td>
-                  <Select
-                    ariaLabel={`Field ${index + 1} type`}
-                    value={row.type}
-                    onChange={(v) => updateRow(row.id, { type: v as DatasetFieldType })}
-                    options={TYPE_OPTIONS}
-                  />
-                </td>
-                <td>
-                  <input
-                    type="checkbox"
-                    className="field-declaration-table__checkbox"
-                    aria-label={`Field ${index + 1} required`}
-                    checked={row.required}
-                    onChange={(e) => updateRow(row.id, { required: e.target.checked })}
-                  />
-                </td>
-                <td>
-                  {/* design.md Decision 5: `binary-ref` stores a JSON object reference, not an
-                      editable scalar -- no default input is offered for it. */}
-                  {showDefault ? (
+      <div className="field-declaration-table__scroll">
+        <table className="add-source-modal__fields-table" aria-label="Field declarations">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Required</th>
+              <th>Default</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, index) => {
+              const editorKind = getEditorKind(row.type);
+              const showDefault = editorKind !== "readonly";
+              return (
+                <tr key={row.id}>
+                  <td>
                     <TextField
+                      ref={(el) => {
+                        if (el) nameInputRefs.current.set(row.id, el);
+                        else nameInputRefs.current.delete(row.id);
+                      }}
                       type="text"
-                      aria-label={`Field ${index + 1} default value`}
-                      value={row.default}
-                      onChange={(e) => updateRow(row.id, { default: e.target.value })}
-                      placeholder="(none)"
+                      aria-label={`Field ${index + 1} name`}
+                      value={row.name}
+                      onChange={(e) => updateRow(row.id, { name: e.target.value })}
+                      placeholder="field_name"
                     />
-                  ) : (
-                    <span className="add-source-modal__optional">not applicable</span>
-                  )}
-                </td>
-                {/* HEL-2034: the flex row lives on an inner div; a `td` with `display: flex` stops being a table cell,
+                  </td>
+                  <td>
+                    <Select
+                      ariaLabel={`Field ${index + 1} type`}
+                      value={row.type}
+                      onChange={(v) => updateRow(row.id, { type: v as DatasetFieldType })}
+                      options={TYPE_OPTIONS}
+                    />
+                  </td>
+                  <td>
+                    <input
+                      type="checkbox"
+                      className="field-declaration-table__checkbox"
+                      aria-label={`Field ${index + 1} required`}
+                      checked={row.required}
+                      onChange={(e) => updateRow(row.id, { required: e.target.checked })}
+                    />
+                  </td>
+                  <td>
+                    {/* design.md Decision 5: `binary-ref` stores a JSON object reference, not an
+                      editable scalar -- no default input is offered for it. */}
+                    {showDefault ? (
+                      <TextField
+                        type="text"
+                        aria-label={`Field ${index + 1} default value`}
+                        value={row.default}
+                        onChange={(e) => updateRow(row.id, { default: e.target.value })}
+                        placeholder="(none)"
+                      />
+                    ) : (
+                      <span className="add-source-modal__optional">not applicable</span>
+                    )}
+                  </td>
+                  {/* HEL-2034: the flex row lives on an inner div; a `td` with `display: flex` stops being a table cell,
                     so it lost the row's vertical centring and its height. */}
-                <td>
-                  <div className="field-declaration-table__actions">
-                    <button
-                      type="button"
-                      className="add-source-modal__action-link"
-                      aria-label={`Move field ${index + 1} up`}
-                      onClick={() => moveRow(index, -1)}
-                      disabled={index === 0}
-                    >
-                      <ArrowUp size={ICON_SIZE.sm} />
-                    </button>
-                    <button
-                      type="button"
-                      className="add-source-modal__action-link"
-                      aria-label={`Move field ${index + 1} down`}
-                      onClick={() => moveRow(index, 1)}
-                      disabled={index === rows.length - 1}
-                    >
-                      <ArrowDown size={ICON_SIZE.sm} />
-                    </button>
-                    <button
-                      type="button"
-                      className="add-source-modal__action-link"
-                      aria-label={`Remove field ${index + 1}`}
-                      data-field-remove-for={row.id}
-                      onClick={() => removeRow(index)}
-                    >
-                      <X size={ICON_SIZE.sm} />
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+                  <td>
+                    <div className="field-declaration-table__actions">
+                      <button
+                        type="button"
+                        className="add-source-modal__action-link"
+                        aria-label={`Move field ${index + 1} up`}
+                        onClick={() => moveRow(index, -1)}
+                        disabled={index === 0}
+                      >
+                        <ArrowUp size={ICON_SIZE.sm} />
+                      </button>
+                      <button
+                        type="button"
+                        className="add-source-modal__action-link"
+                        aria-label={`Move field ${index + 1} down`}
+                        onClick={() => moveRow(index, 1)}
+                        disabled={index === rows.length - 1}
+                      >
+                        <ArrowDown size={ICON_SIZE.sm} />
+                      </button>
+                      <button
+                        type="button"
+                        className="add-source-modal__action-link"
+                        aria-label={`Remove field ${index + 1}`}
+                        data-field-remove-for={row.id}
+                        onClick={() => removeRow(index)}
+                      >
+                        <X size={ICON_SIZE.sm} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <button
         ref={addFieldButtonRef}
         type="button"

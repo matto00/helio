@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
+import type { NameIndex } from "../../../../shared/resourceNames";
 import type { PatchSetStaleRejection } from "../../../patchSets/types/patchSet";
 import {
   applyProposalOutcome,
@@ -15,8 +16,9 @@ import type { ExtractedProposal } from "../../proposalExtraction";
 interface UseProposalActionsArgs {
   conversationId: string;
   proposal: ExtractedProposal;
-  /** Called once with the outcome of an apply this tab just made that the server recorded as applied. */
-  onApplied?: (outcome: ProposalOutcome) => void;
+  /** Called once with the outcome of an apply this tab just made that the server recorded as applied, and the names the
+   *  card knew at that moment (client-side only; HEL-2179), when the click supplied them. */
+  onApplied?: (outcome: ProposalOutcome, nameIndex?: NameIndex) => void;
 }
 
 /** One click, one request (HEL-2043 D8): the apply and reject handlers of the card. A click sends once and holds both
@@ -37,13 +39,15 @@ export function useProposalActions({
   const inFlight = useRef(false);
 
   const settle = useCallback(
-    (decision: ProposalDecision, applied: boolean) => {
+    (decision: ProposalDecision, applied: boolean, nameIndex?: NameIndex) => {
       const record = (outcome: ProposalOutcome) =>
         dispatch(outcomeRecorded({ conversationId, outcome }));
       switch (decision.kind) {
         case "recorded":
           record(decision.outcome);
-          if (applied && decision.outcome.status === "applied") onApplied?.(decision.outcome);
+          if (applied && decision.outcome.status === "applied") {
+            onApplied?.(decision.outcome, nameIndex);
+          }
           break;
         case "decided":
           record(decision.outcome);
@@ -80,14 +84,14 @@ export function useProposalActions({
   );
 
   const run = useCallback(
-    async (request: () => Promise<ProposalDecision>, applied: boolean) => {
+    async (request: () => Promise<ProposalDecision>, applied: boolean, nameIndex?: NameIndex) => {
       if (inFlight.current) return;
       inFlight.current = true;
       setSending(true);
       setError(null);
       setStale(null);
       try {
-        settle(await request(), applied);
+        settle(await request(), applied, nameIndex);
       } finally {
         inFlight.current = false;
         setSending(false);
@@ -97,8 +101,8 @@ export function useProposalActions({
   );
 
   const apply = useCallback(
-    (body: ProposalApplyBody) =>
-      run(() => applyProposalOutcome(conversationId, proposal.toolUseId, body), true),
+    (body: ProposalApplyBody, nameIndex?: NameIndex) =>
+      run(() => applyProposalOutcome(conversationId, proposal.toolUseId, body), true, nameIndex),
     [conversationId, proposal.toolUseId, run],
   );
   const reject = useCallback(

@@ -19,7 +19,8 @@ import { useToast } from "../../toasts/hooks/useToast";
 import { applyPatchSet, undoPatchSet } from "../state/patchSetsSlice";
 import { usePatchSetPreview } from "./usePatchSetPreview";
 import { PatchSetReview } from "./PatchSetReview";
-import { undoSuccessToast } from "./undoToast";
+import { appliedToast } from "./appliedToast";
+import { undoResultToast } from "./undoToast";
 import { isPatchSetAlreadyApplied, isPatchSetStale } from "../types/patchSet";
 import type { PatchSet, PatchSetStaleRejection } from "../types/patchSet";
 import { stampFingerprints } from "./stampFingerprints";
@@ -112,28 +113,23 @@ export function PatchSetReviewPage() {
         // `prepare` callback, skeptic-final-1.md CR2) lets the Undo action dismiss THIS exact
         // toast itself, rather than leaving a stale, still-clickable "Undo" affordance around
         // (duration: 0 means it would otherwise never auto-dismiss).
-        const toastId = pushToast({
-          variant: "success",
-          message: "Applied.",
-          duration: 0,
-          action: {
-            label: "Undo",
-            onClick: () => {
-              dispatch(dismissToast(toastId));
-              dispatch(undoPatchSet({ applicationId, patchSet }))
-                .unwrap()
-                .then((undone) => {
-                  pushToast(undoSuccessToast(undone));
-                })
-                .catch((err) => {
-                  pushToast({
-                    variant: "error",
-                    message: typeof err === "string" ? err : "Failed to undo the patch set.",
-                  });
+        // HEL-2176: `appliedToast` offers Undo only for a patch set the server can undo (else it says why not).
+        const toastId = pushToast(
+          appliedToast(patchSet, () => {
+            dispatch(dismissToast(toastId));
+            dispatch(undoPatchSet({ applicationId, patchSet }))
+              .unwrap()
+              .then((undone) => {
+                pushToast(undoResultToast(undone, patchSet, nameIndex));
+              })
+              .catch((err) => {
+                pushToast({
+                  variant: "error",
+                  message: typeof err === "string" ? err : "Couldn't undo this change. Try again.",
                 });
-            },
-          },
-        });
+              });
+          }),
+        );
       }
       // HEL-1458: replace, so Back cannot restore this review (and its still-enabled Apply) after a successful apply.
       navigate("/dashboards", { replace: true });

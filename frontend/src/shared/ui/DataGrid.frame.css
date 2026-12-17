@@ -61,6 +61,9 @@
 }
 
 .ui-data-grid {
+  /* HEL-1026: contains the table's overflow (see ConnectorsPage.css). No z-index, so no stacking context: the sticky
+     header/pinned cells and their backdrop-filter path are unchanged. */
+  position: relative;
   border-radius: var(--app-radius-sm);
   overflow: auto;
 }

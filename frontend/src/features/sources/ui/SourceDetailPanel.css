@@ -179,6 +179,7 @@
 }
 
 .source-detail-panel__schema-table-wrapper {
+  position: relative; /* HEL-1026: contains the table's overflow (see ConnectorsPage.css) */
   border: 1px solid var(--app-border-subtle);
   border-radius: var(--app-radius-sm);
   overflow: auto;

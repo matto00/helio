@@ -101,7 +101,7 @@ test("output-update | another tab applied it first (409 here), the board is open
   await reloadShows(page, "New note");
 });
 
-test("output-update | Undo: the server has none for an Output update, the panel keeps the applied state, also after a reload", async ({
+test("output-update | Undo restores the Output's previous content on the panel, also after a reload", async ({
   page,
   request,
 }) => {
@@ -113,9 +113,9 @@ test("output-update | Undo: the server has none for an Output update, the panel 
   await applyInLauncher(page);
   await showsNote(page, "New note");
   await page.getByRole("button", UNDO).click();
-  await expect(page.getByRole("alert").or(page.getByText("Undone."))).toBeVisible();
-  await showsNote(page, "New note");
-  await reloadShows(page, "New note");
+  await expect(page.locator(".toast__message", { hasText: "Undone." })).toBeVisible();
+  await showsNote(page, "Old note");
+  await reloadShows(page, "Old note");
 });
 
 // The other screen that lists Outputs by name: the command palette (its list loads on the first open and is held after that).
