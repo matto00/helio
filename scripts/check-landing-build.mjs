@@ -14,6 +14,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import hostingHeaders from "./lib/hosting-headers.cjs";
+
+const { headerRuleMatches } = hostingHeaders;
+
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const REQUIRED_TAGS = [
@@ -44,16 +48,8 @@ export const LEGAL_PAGES = [
   ["terms.html", "/terms"],
 ];
 
-/** Same matching as Firebase Hosting: a glob `source` (`**` any, `*` within a segment) or an RE2 `regex`. */
-export function headerRuleMatches(rule, path) {
-  if (rule.regex !== undefined) return new RegExp(rule.regex).test(path);
-  const body = rule.source
-    .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-    .replace(/\*\*/g, "__ANY__")
-    .replace(/\*/g, "[^/]*")
-    .replace(/__ANY__/g, ".*");
-  return new RegExp(`^${body}$`).test(path);
-}
+// HEL-1859 D6: the matcher moved to scripts/lib/hosting-headers.cjs (shared with check-hosting-headers and the preview server).
+export { headerRuleMatches };
 
 const cacheControlsFor = (headers, path) =>
   headers

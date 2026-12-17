@@ -1,4 +1,4 @@
-before = local run of the same specs with the old rule (counter switch C6_LEGACY, since removed), after = local run with the new rule; both at CI defaults, 2 workers. Totals can also move by 1-2 with page timing (polling).
+before = local run of the same specs with the old rule (counter switch C6_LEGACY, since removed), after = local run with the new rule; both at CI defaults, 2 workers. Totals can also move by up to 4 with page timing (polling).
 label | before(charged) | after(charged) | newly uncharged
 HEL2103 requests dark 1280px colours, image, grid-colour-only: | 43 | 41 | 2
 HEL2103 requests dark 1280px default and first presets: | 53 | 51 | 2

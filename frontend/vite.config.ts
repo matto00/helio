@@ -6,6 +6,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import { visualizer } from "rollup-plugin-visualizer";
 
 import { abortOnUpstreamDrop } from "./src/devProxy/abortOnUpstreamDrop";
+import { fontPromotePlugin } from "./src/landing/fontPromotePlugin";
 import { planNumbersPlugin } from "./src/landing/planNumbersPlugin";
 import { shellRoutingPlugin } from "./src/landing/shellRoutingPlugin";
 import {
@@ -26,8 +27,9 @@ const analyzeBuild = process.env.ANALYZE === "true";
 
 export default defineConfig({
   plugins: [
-    shellRoutingPlugin(),
+    shellRoutingPlugin({ backendPort }),
     planNumbersPlugin(),
+    fontPromotePlugin(),
     react(),
     ...(analyzeBuild
       ? [

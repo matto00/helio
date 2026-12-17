@@ -67,6 +67,9 @@ const SKIP = new Set([
   // five DraftPreview*Line case classes are checked field-by-field by DraftPreviewSeamSpec.
   "UserEmailVerification", // HEL-1715: a bare string enum (the `emailVerification` field of UserResponse), no case class;
   // EmailVerificationSeamSpec asserts the server's states equal shared-test-fixtures/email-verification/user-states.json.
+  "CspReportRequest", // HEL-1859: the browser-written body of POST /api/csp-reports, read as raw JSON by CspReportSanitizer
+  // (every field untrusted, unknown keys ignored), so no case class exists; CspReportSanitizerSpec reads the real-browser
+  // sample shared-test-fixtures/csp-reports/chromium-inline-script-report.json, which the e2e spec compares to a live report.
   "DataSourceResponse", // HEL-933: response composed across the sealed trait's 7 case-class
   // subtypes (Csv/Rest/Sql/Static/Text/Pdf/Image), each with its own field list.
 ]);

@@ -128,10 +128,15 @@ describe("appearancePrefs", () => {
     const inlineScripts = [
       ...new DOMParser().parseFromString(html, "text/html").querySelectorAll("script:not([src])"),
     ];
-    const script = inlineScripts[0]?.textContent ?? "";
+    // HEL-1859: the font stylesheet's `onload` attribute became a second inline script (a handler attribute is blocked
+    // by the content policy), so the pre-paint script is the inline script that reads the appearance key.
+    const prePaint = inlineScripts.filter((s) => (s.textContent ?? "").includes("localStorage"));
+    const script = prePaint[0]?.textContent ?? "";
 
-    it("has exactly one inline pre-paint script", () => {
+    it("has exactly one inline pre-paint script in the source (the stylesheet-promotion script is inserted at build time)", () => {
+      expect(prePaint).toHaveLength(1);
       expect(inlineScripts).toHaveLength(1);
+      expect(html).toContain("<!-- @font-promote -->");
       expect(script).not.toBe("");
     });
 

@@ -61,7 +61,9 @@ describe("pwaConfig", () => {
 
     it("does not denylist look-alike app routes", () => {
       expect(denied("/connectors")).toBe(false);
-      expect(denied("/connectors/complete")).toBe(false);
+      // HEL-1859: the connector completion page carries a token, so it is a token page and IS denied now.
+      expect(denied("/connectors/complete")).toBe(true);
+      expect(denied("/connectors/completed")).toBe(false);
     });
   });
 

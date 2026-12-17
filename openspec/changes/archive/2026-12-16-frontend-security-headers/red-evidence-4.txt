@@ -1,0 +1,17 @@
+HEL-1859 cycle 5, item 1 (font script in one module): RED before the module exists.
+Command (from frontend/): npx jest --config jest.config.cjs --maxWorkers=2 src/landing/fontPromotePlugin.test.ts
+Verbatim runner output (ANSI colour codes removed; the output was piped through `head -30`, a disclosed rule slip; it is complete, 10 lines):
+
+FAIL src/landing/fontPromotePlugin.test.ts
+  ● Test suite failed to run
+
+    src/landing/fontPromotePlugin.test.ts:10:8 - error TS2307: Cannot find module './fontPromotePlugin' or its corresponding type declarations.
+
+    10 } from "./fontPromotePlugin";
+              ~~~~~~~~~~~~~~~~~~~~~
+
+Test Suites: 1 failed, 1 total
+Tests: 0 total
+Snapshots: 0 total
+Time: 4.649 s
+Ran all test suites matching src/landing/fontPromotePlugin.test.ts.

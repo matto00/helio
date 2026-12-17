@@ -132,9 +132,10 @@ the form. A failed check shows the link and the form (the POST still answers hon
   each with "Request a new link"), missing token, failed (retry keeps the token and the typed password). Done: "Sign
   in", plus the D6 sentences. The session is re-checked first: signed out -> "Sign in"; still signed
   in (another account) -> "Continue to Helio".
-- `no-referrer` as `/verify-email`: `firebase.json`, the dev/preview shell plugin, the page's own meta, and the
-  service-worker denylist. After HEL-1859 merges these come from its `tokenPages.json` list (one entry, one
-  `firebase.json` block, its route pattern).
+- `no-referrer` as `/verify-email`, from HEL-1859's `tokenPages.json` list: one entry for `/reset-password`, one
+  `firebase.json` block (`^/reset-password/?$`), the page's own meta through `useNoReferrer`, the service-worker denylist and
+  the dev/preview shell from that same list. Both `/reset-password` and `/forgot-password` are in the CSP route pattern fixture
+  (every route needs one); `/forgot-password` carries no token, so it is not in the token page list.
 - Components, tokens and states follow `DESIGN.md` and the existing auth card; both themes, 375 px and 1280 px.
 
 ### D10 Shared code

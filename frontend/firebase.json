@@ -4,6 +4,23 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
       {
+        "source": "**",
+        "headers": [
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" },
+          {
+            "key": "Content-Security-Policy-Report-Only",
+            "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; script-src 'self' 'sha256-0nGtQiqHsL64+TWzpe6hN5+tYiezuK/nvMfoz1qjqCA=' 'sha256-JIcrKd+1S4ZH06bm+PGA0k0+tIosgoGVmCS8dfSg5ys=' 'sha256-xlANv+Kbk+hbuUgPfWWo/cGhAeY1kQt3TwRKQvI01OM=' 'sha256-09LSR3DhLTv0H+UqYEyVQN0O6X02aDRU/M4GhK4IBHg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.helioapp.dev https://mcp.helioapp.dev https://fonts.googleapis.com https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; report-uri https://api.helioapp.dev/api/csp-reports"
+          },
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          {
+            "key": "Permissions-Policy",
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+          }
+        ]
+      },
+      {
         "source": "/index.html",
         "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
@@ -23,11 +40,23 @@
         ]
       },
       {
-        "source": "/verify-email",
+        "regex": "^/dashboards/[^/]+/panels/?$",
         "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
       },
       {
-        "source": "/reset-password",
+        "regex": "^/connectors/complete/?$",
+        "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
+      },
+      {
+        "regex": "^/verify-email/?$",
+        "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
+      },
+      {
+        "regex": "^/auth/callback/?$",
+        "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
+      },
+      {
+        "regex": "^/reset-password/?$",
         "headers": [{ "key": "Referrer-Policy", "value": "no-referrer" }]
       },
       {

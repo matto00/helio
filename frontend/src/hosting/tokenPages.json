@@ -1,0 +1,37 @@
+[
+  {
+    "name": "share viewer",
+    "routePath": "/dashboards/:dashboardId/panels",
+    "sampleUrl": "/dashboards/abc123/panels?token=t0k3n",
+    "hostingRegex": "^/dashboards/[^/]+/panels/?$",
+    "denylistPattern": "^/dashboards/[^/]+/panels/?(\\?.*)?$"
+  },
+  {
+    "name": "connector completion",
+    "routePath": "/connectors/complete",
+    "sampleUrl": "/connectors/complete#token=t0k3n",
+    "hostingRegex": "^/connectors/complete/?$",
+    "denylistPattern": "^/connectors/complete/?(\\?.*)?$"
+  },
+  {
+    "name": "email verification",
+    "routePath": "/verify-email",
+    "sampleUrl": "/verify-email#token=t0k3n",
+    "hostingRegex": "^/verify-email/?$",
+    "denylistPattern": "^/verify-email/?(\\?.*)?$"
+  },
+  {
+    "name": "password reset",
+    "routePath": "/reset-password",
+    "sampleUrl": "/reset-password#token=t0k3n",
+    "hostingRegex": "^/reset-password/?$",
+    "denylistPattern": "^/reset-password/?(\\?.*)?$"
+  },
+  {
+    "name": "OAuth callback",
+    "routePath": "/auth/callback",
+    "sampleUrl": "/auth/callback?code=c0de&state=st4te",
+    "hostingRegex": "^/auth/callback/?$",
+    "denylistPattern": "^/auth/callback/?(\\?.*)?$"
+  }
+]

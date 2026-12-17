@@ -1,34 +1,43 @@
-// HEL-1716: the shared hook that gives a token page its own `<meta name="referrer" content="no-referrer">` while mounted.
-
+// HEL-1859 D4: the shared referrer hook. It must set the meta before any child effect (so a page's own request effects
+// already carry no Referer) and restore the previous policy on leave.
+import { useEffect } from "react";
 import { render } from "@testing-library/react";
 
 import { useNoReferrer } from "./useNoReferrer";
 
-function Page() {
+const meta = () => document.head.querySelector<HTMLMetaElement>('meta[name="referrer"]');
+
+function Page({ seen }: { seen: string[] }) {
   useNoReferrer();
+  return <Child seen={seen} />;
+}
+function Child({ seen }: { seen: string[] }) {
+  useEffect(() => {
+    seen.push(meta()?.content ?? "none");
+  }, [seen]);
   return null;
 }
 
-const meta = () => document.head.querySelector<HTMLMetaElement>('meta[name="referrer"]');
+afterEach(() => meta()?.remove());
 
 describe("useNoReferrer", () => {
-  afterEach(() => meta()?.remove());
-
-  it("adds the meta tag while mounted and removes it after", () => {
-    const { unmount } = render(<Page />);
-    expect(meta()?.content).toBe("no-referrer");
+  it("is already no-referrer when a child's effect runs, and restores the previous policy", () => {
+    const m = document.createElement("meta");
+    m.name = "referrer";
+    m.content = "strict-origin";
+    document.head.append(m);
+    const seen: string[] = [];
+    const { unmount } = render(<Page seen={seen} />);
+    expect(seen).toEqual(["no-referrer"]);
     unmount();
-    expect(meta()).toBeNull();
+    expect(meta()?.content).toBe("strict-origin");
   });
 
-  it("restores a pre-existing policy on unmount", () => {
-    const existing = document.createElement("meta");
-    existing.name = "referrer";
-    existing.content = "origin";
-    document.head.append(existing);
-    const { unmount } = render(<Page />);
-    expect(meta()?.content).toBe("no-referrer");
+  it("creates the meta when absent and removes it on leave", () => {
+    const seen: string[] = [];
+    const { unmount } = render(<Page seen={seen} />);
+    expect(seen).toEqual(["no-referrer"]);
     unmount();
-    expect(meta()?.content).toBe("origin");
+    expect(meta()).toBeNull();
   });
 });

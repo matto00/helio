@@ -210,8 +210,12 @@ jobs:
       # `app.html`), and nothing else ever ran `vite build`. CI-only, not .husky: the same reasoning as HEL-913 above,
       # and it needs a full production build.
       - run: npm run check:landing-build:selftest
+      # HEL-1859: the response headers of every route and the script hashes, checked on the built html (the selftest
+      # mutates one header at a time, the whole block, a hash, a script source, a handler and form-action).
+      - run: npm run check:hosting-headers:selftest
       - run: npm --prefix frontend run build
       - run: npm run check:landing-build
+      - run: npm run check:hosting-headers
 
   # HEL-2076: root + frontend jest as 3 parallel shards (`npm test` -> scripts/run-jest-suites.cjs reads HELIO_JEST_SHARD).
   # Unsharded `npm test` was 336-491 s of a 864-1176 s `frontend` job that hit its 20 min limit twice (runs 48723777012,

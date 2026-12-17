@@ -30,6 +30,8 @@ import com.helio.services.telemetry.ProductTelemetryConfig
 import com.helio.api.routes.telemetry.ProductEventRoutes
 import com.helio.api.routes.admin.AdminUsageRoutes
 import com.helio.api.routes.testhooks.TestHookRoutes
+import com.helio.api.routes.security.CspReportRoutes
+import com.helio.services.security.CspReportLogger
 import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, UserRepository}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -87,8 +89,15 @@ private[api] final class ApiRoutesTree(
   // rejection is minted before control ever reaches the pair registered inside it.
   // See `TopLevelErrorHandlers.scala` for the handlers themselves (extracted, design.md D5).
 
+  // HEL-1859 D8: the browser's no-cors CSP report POST is mounted BEFORE (outside) `cors(...)`: from a `no-referrer` page it
+  // carries `Origin: null`, which `cors` rejects, and it never needs a cookie, CSRF header, the `/api` limiter or a session.
+  // Task 4.4: its own per-address budget (`csp_report`, `CSP_REPORT_IP_LIMIT`), counted before the body is looked at.
+  private val cspReportRoutes =
+    new CspReportRoutes(new CspReportLogger(() => System.currentTimeMillis()), clientIpLimiter, clientIp.config.cspReport)
+
   val routes: Route =
     handleRejections(TopLevelErrorHandlers.corsRejectionHandler) {
+    cspReportRoutes.routes ~
     cors(corsSettings) {
       handleExceptions(TopLevelErrorHandlers.topLevelExceptionHandler) {
       handleRejections(TopLevelErrorHandlers.topLevelRejectionHandler) {

@@ -1,0 +1,9 @@
+Cycle 7 (CodeQL js/bad-tag-filter). Raw output of `node scripts/check-hosting-headers.selftest.mjs` (filtered to FAIL and summary lines)
+with the three new selftest cases added and the OLD extractor (`/<script\b([^>]*)>([\s\S]*?)<\/script>/gi`, end tag `</script>` only) still in place:
+
+FAIL an inline script closed with `</script >`: expected the check to fail, it passed
+FAIL an inline script closed with `</script foo>`: expected the check to fail, it passed
+check-hosting-headers selftest: 2 failure(s)
+
+The upper-case `<SCRIPT>...</SCRIPT>` case already passed (the old pattern had the `i` flag); it is kept as a guard.
+After the fix (one extractor in scripts/lib/hosting-headers.cjs, end tag `<\/script\b[^>]*>`) all three cases pass.

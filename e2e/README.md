@@ -93,7 +93,7 @@ nothing else. `HELIO_E2E_PROD_BUILD` picks the projects (`playwright.config.ts`)
 untagged test, against the Vite dev server); set to `1`, the only projects are `prod-build-guard` (`prod-build.guard.ts`,
 fails closed unless `baseURL` serves a production build, not the dev server) and `prod-build` (only the tagged tests, service
 workers blocked). In CI the tagged tests run in the dedicated `e2e-prod-build` job (build, `vite preview`, same backend setup),
-not in a shard leg. `npm run check:e2e-prod-build-projects` keeps the partition honest; locally run `npm run e2e:prod-build`.
+not in a shard leg. HEL-1859: `vite preview` sends every response header `frontend/firebase.json` configures (the policy's API origin is swapped for `http://localhost:$BACKEND_PORT`), so `hel1859-security-headers*.spec.ts` run the production build under the content policy and fail on any `securitypolicyviolation`; the dev server sends only a Referrer-Policy. `npm run check:e2e-prod-build-projects` keeps the partition honest; locally run `npm run e2e:prod-build`.
 Current users: the burst test in `hel1631-draft-mode-burst-discard-save.spec.ts`, `hel1632-live-output-baseline-burst-and-stale.spec.ts`, and all three tests in
 `hel1683-regex-main-thread-*.spec.ts` (HEL-1816: the 100 ms long-task bound is asserted on the production build, not the dev server).
 
