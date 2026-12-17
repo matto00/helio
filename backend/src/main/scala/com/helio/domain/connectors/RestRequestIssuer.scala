@@ -7,6 +7,7 @@ import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.settings.ConnectionPoolSettings
 import org.apache.pekko.stream.Materializer
+import org.apache.pekko.stream.scaladsl.Sink
 import org.slf4j.LoggerFactory
 import spray.json._
 
@@ -225,7 +226,9 @@ private[connectors] final class RestRequestIssuer(
       .flatMap { response =>
         val code = response.status.intValue()
         if (expired.get) {
-          response.discardEntityBytes()
+          // The caller was already answered, so the body is never read: cancel it (the connection is released) rather than
+          // drain it, which an endless or slow upstream body would turn into an unbounded hold on a pool connection.
+          response.entity.dataBytes.runWith(Sink.cancelled)
           Future.successful(Left(""))
         } else if (code >= 200 && code < 300) RestResponseReads.countWithinLimit(response.entity, limit).map(_ => Right(()))
         else
