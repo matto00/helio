@@ -67,7 +67,9 @@ final case class RestApiConfig(
     rateLimit: Option[RestRateLimit] = None,
     // HEL-1012: per-source row cap and 2xx body limit; `None` is `SourceReadLimits.DefaultRowCap` and the server default. Range-checked at write and at read time.
     rowCap: Option[Int] = None,
-    maxResponseBytes: Option[Long] = None
+    maxResponseBytes: Option[Long] = None,
+    // HEL-504: how the value at `rootSelector` becomes row objects; `None` is today's behaviour (the rows as they are).
+    rowShape: Option[RowShape] = None
 )
 
 object RestApiConfig {

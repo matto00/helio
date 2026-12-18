@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
-import com.helio.domain.model.{Connector, EphemeralRestConfig, InferredSchema, RestApiConfig, UserId}
+import com.helio.domain.model.{Connector, EphemeralRestConfig, InferredSchema, RestApiConfig, RowShape, UserId}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.sources.ContentSourceSupport
@@ -60,7 +60,11 @@ class RestApiConnectorDriver(
     // HEL-1961: the per-instance slots and body/parse pools of default-limit reads; a test injects its own.
     defaultReadPools: DefaultReadPools = DefaultReadPools.shared,
     // HEL-1025: a test may shorten the connection-test deadline; production keeps `ConnectionTestFailure.TestDeadline`.
-    connectionTestDeadline: FiniteDuration = ConnectionTestFailure.TestDeadline
+    connectionTestDeadline: FiniteDuration = ConnectionTestFailure.TestDeadline,
+    // HEL-504 D5: where an `oauth2` Connector gets its bearer token; `None` fails such a read with a curated message.
+    tokenSource: Option[ConnectorTokenSource] = None,
+    // HEL-504 D7: the one base URL a Sheets Connector may point at; a spec points it at a local stub.
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[RestApiConfig] {
 
@@ -90,10 +94,10 @@ class RestApiConnectorDriver(
 
   private def limitOf(config: RestApiConfig): Either[String, Long] = SourceReadLimits.bodyLimit(config, issuer.defaultLimit)
 
-  private val resolver = new RestConnectorResolver(connectorRepoOpt, credentialRepoOpt)
+  private val resolver = new RestConnectorResolver(connectorRepoOpt, credentialRepoOpt, tokenSource, sheetsBaseUrl)
   private def resolveConnector(connectorId: String, resolveContext: ConnectorResolveContext): Future[Either[String, Connector]] =
     resolver.resolveConnector(connectorId, resolveContext)
-  private def credentialFor(connector: Connector): Future[Either[String, String]] = resolver.credentialFor(connector)
+  private def credentialFor(connector: Connector, config: RestApiConfig): Future[Either[String, String]] = resolver.credentialFor(connector, config)
 
   /** Joins `baseUrl` and `endpoint` without naive string concatenation (see [[RestRequestComposer.joinUrl]]); public here
    *  because `RestSourceConnectorMigration` round-trips its URL split through this same join. */
@@ -117,9 +121,9 @@ class RestApiConnectorDriver(
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
         reads.principal = connector.ownerId.value // HEL-1961 D4a: the tenant who configured the upstream owns the slots
-        credentialFor(connector).map {
+        credentialFor(connector, config).map {
           case Left(err)              => Left(err)
-          case Right(credentialValue) => RestRequestComposer.composeRequest(config, connector, credentialValue)
+          case Right(credentialValue) => RestRequestComposer.composeRequest(config, connector, credentialValue, sheetsBaseUrl)
         }
     }
 
@@ -160,8 +164,8 @@ class RestApiConnectorDriver(
    *  empty array, is `Right`; conflating "selector broken" with "selector matched nothing" would
    *  defeat the whole point of this criterion. The curated message names the selector and the
    *  failing segment only — no response body, no header, no credential (HEL-311 convention). */
-  def toRowsEither(json: JsValue, rootSelector: Option[String] = None): Either[String, Vector[JsValue]] =
-    RestRootSelector.rows(json, rootSelector)
+  def toRowsEither(json: JsValue, rootSelector: Option[String] = None, rowShape: Option[RowShape] = None): Either[String, Vector[JsValue]] =
+    RestRootSelector.rows(json, rootSelector, rowShape)
 
   /** Issues the same request/auth/header pipeline as `fetch`, but only inspects the response
    *  status — never calls `parseJson` on the body, so a non-JSON 200 response still succeeds. */
@@ -203,7 +207,7 @@ class RestApiConnectorDriver(
   /** Page one's rows to a schema. A configured source's page one is not its size, so `observedRowCount` is withheld (HEL-1013 D8) and the paging
    *  notice is only ever raised for an unconfigured response. */
   private def inferFromPage(config: RestApiConfig, page: PageResponse): Either[String, InferredSchema] =
-    toRowsEither(page.json, config.rootSelector).map { rows =>
+    toRowsEither(page.json, config.rootSelector, config.rowShape).map { rows =>
       SchemaInferenceEngine.inferSchemaFromRows(rows).copy(
         observedRowCount = if (config.pagination.isDefined) None else Some(rows.size.toLong),
         looksPaged       = config.pagination.isEmpty && RestPagination.looksPaged(page.headers, page.json)
@@ -222,7 +226,7 @@ class RestApiConnectorDriver(
     val page: Future[Either[String, PageResponse]] = fetchOverride match {
       case Some(fn) => fn(config).map(_.map(PageResponse(_, Nil)))
       case None =>
-        RestRequestComposer.composeRequest(config, connector, credentialValue) match {
+        RestRequestComposer.composeRequest(config, connector, credentialValue, sheetsBaseUrl) match {
           case Left(err)      => Future.successful(Left(err))
           case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
         }
@@ -234,7 +238,7 @@ class RestApiConnectorDriver(
   def inferSchemaForResolvedConnector(config: RestApiConfig, connector: Connector)(implicit
       ec: ExecutionContext
   ): Future[Either[String, InferredSchema]] =
-    credentialFor(connector).flatMap {
+    credentialFor(connector, config).flatMap {
       case Left(err)         => Future.successful(Left(err))
       case Right(credential) => inferSchemaForConnector(config, connector, credential)
     }
@@ -274,7 +278,7 @@ class RestApiConnectorDriver(
           case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit, reads, account)
           case _ =>
             // The page's kept rows are charged before its parse reservation is released (the read's scope ends after this map).
-            fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector)).flatMap { all =>
+            fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector, config.rowShape)).flatMap { all =>
               val kept = all.take(maxRows)
               if (account != null && !account.charge(RestRowEstimate.bytes(kept))) Left(SourceReadLimits.SourceRowsBusyMessage)
               else Right(FetchOutcome(kept, truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean)))
@@ -307,17 +311,17 @@ class RestApiConnectorDriver(
       case Left(err) => Future.successful(Left(err))
       case Right(connector) =>
         reads.principal = connector.ownerId.value
-        credentialFor(connector).flatMap {
+        credentialFor(connector, config).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(credentialValue) =>
-            RestRequestComposer.composeRequest(config, connector, credentialValue) match {
+            RestRequestComposer.composeRequest(config, connector, credentialValue, sheetsBaseUrl) match {
               case Left(err) => Future.successful(Left(err))
               case Right(request) =>
                 val authShape = ConnectorAuthShape.parse(connector.config)
                 new RestPagedFetch(
                   system,
                   retrier(config, limit, reads).issue,
-                  json => toRowsEither(json, config.rootSelector),
+                  json => toRowsEither(json, config.rootSelector, config.rowShape),
                   uri => RestRequestComposer.injectAuthQueryParam(uri, authShape, credentialValue),
                   pagingTotalTimeout,
                   nowMillis = timing.nowMillis,

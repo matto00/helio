@@ -13,9 +13,10 @@ import spray.json._
  *  present in the request body and set the field themselves.
  *
  *  {{{
- *  { "authType": "none" | "bearer" | "api_key",
+ *  { "authType": "none" | "bearer" | "api_key" | "oauth2",
  *    "apiKeyName": "<header/query param name>",  // present only when authType = "api_key"
  *    "apiKeyPlacement": "header" | "query",        // present only when authType = "api_key"
+ *    "oauthProvider": "google_sheets",             // present only when authType = "oauth2" (HEL-504)
  *    "defaultHeaders": { "...": "..." },           // optional, Decision 4
  *    "implicit": true | false                      // server-owned
  *  }
@@ -26,7 +27,9 @@ final case class ConnectorAuthShape(
     apiKeyName: Option[String] = None,
     apiKeyPlacement: Option[String] = None,
     defaultHeaders: Map[String, String] = Map.empty,
-    `implicit`: Boolean = false
+    `implicit`: Boolean = false,
+    // HEL-504: the token provider of an `oauth2` Connector (`google_sheets`); `None` for every other auth type.
+    oauthProvider: Option[String] = None
 )
 
 object ConnectorAuthShape extends DefaultJsonProtocol {
@@ -49,6 +52,7 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         "implicit"       -> JsBoolean(c.`implicit`)
       ) ++ c.apiKeyName.map("apiKeyName" -> JsString(_))
         ++ c.apiKeyPlacement.map("apiKeyPlacement" -> JsString(_))
+        ++ c.oauthProvider.map("oauthProvider" -> JsString(_))
     )
 
     override def read(json: JsValue): ConnectorAuthShape = {
@@ -57,6 +61,7 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         authType        = obj.fields.get("authType").collect { case JsString(s) => s }.getOrElse("none"),
         apiKeyName      = obj.fields.get("apiKeyName").collect { case JsString(s) => s },
         apiKeyPlacement = obj.fields.get("apiKeyPlacement").collect { case JsString(s) => s },
+        oauthProvider   = obj.fields.get("oauthProvider").collect { case JsString(s) => s },
         defaultHeaders  = readDefaultHeaders(obj.fields.get("defaultHeaders")),
         `implicit`      = obj.fields.get("implicit").collect { case JsBoolean(b) => b }.getOrElse(false)
       )

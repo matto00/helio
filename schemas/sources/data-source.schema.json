@@ -231,6 +231,11 @@
               "maximum": 16777216,
               "description": "HEL-1012: this source's 2xx response body limit in bytes; absent means the server default (8 MiB). Over 16777216 is a 400, never clamped. A value above the default also bounds the body by a JSON value count (see the source-read-limits spec)."
             },
+            "rowShape": {
+              "type": "string",
+              "enum": ["header_row"],
+              "description": "HEL-504: how the value at `rootSelector` becomes row objects. `header_row`: an array of arrays whose first array names the columns (a string is used trimmed, a number or boolean as its plain text; every name non-empty and unique) and whose later arrays are rows (a missing trailing cell is null, an extra cell is ignored); an empty array, or a root selector whose last segment is absent from an object, is zero rows. Absent: the value is read as before. Any other value is a 400, and `header_row` together with `pagination` is a 400."
+            },
             "parameters": { "type": "object", "additionalProperties": { "type": "string" } }
           },
           "additionalProperties": false

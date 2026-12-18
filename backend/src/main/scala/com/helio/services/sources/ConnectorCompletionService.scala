@@ -49,6 +49,9 @@ final class ConnectorCompletionService(
     val trimmedBaseUrl = baseUrl.trim
     if (trimmedName.isEmpty) Future.successful(Left(ServiceError.BadRequest("name is required")))
     else if (trimmedBaseUrl.isEmpty) Future.successful(Left(ServiceError.BadRequest("baseUrl is required")))
+    // HEL-504 D3: a human completion supplies a credential, which an `oauth2` connector never uses (its token is the owner's Google grant).
+    else if (authShape.authType == "oauth2")
+      Future.successful(Left(ServiceError.BadRequest("An oauth2 connector cannot be created pending: it takes no credential")))
     else
       DataSourceKind.parseKind(kind.trim) match {
         case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))

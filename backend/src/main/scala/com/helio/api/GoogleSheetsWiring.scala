@@ -48,8 +48,10 @@ private[api] final class GoogleSheetsWiring(
       }
     }
 
-  /** The seam the Sheets connector (HEL-504) reads access tokens through. */
-  val tokenProvider = new GoogleSheetsTokenProvider(grants, credentials, tokenClient, settings.clock)(ec)
+  /** The seam the Sheets connector (HEL-504) reads access tokens through. `Main` passes the ONE provider it also gives the driver
+   *  (`GoogleSheetsSettings.tokenProvider`, HEL-504 D6) so a refresh by either is seen by both; a spec passes none and gets its own. */
+  val tokenProvider: GoogleSheetsTokenProvider =
+    settings.tokenProvider.getOrElse(new GoogleSheetsTokenProvider(grants, credentials, tokenClient, settings.clock)(ec))
 
   private val service = new GoogleSheetsGrantService(config, states, grants, tokenClient, settings.clock)(ec)
 

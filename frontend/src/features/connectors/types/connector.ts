@@ -9,7 +9,7 @@
  *  `features/connectors/`, not re-exported from `features/sources/`, so a
  *  future SQL/S3/GCS/BigQuery/Sheets connector kind doesn't have to retrofit
  *  this module's shape. */
-export type ConnectorAuthType = "none" | "bearer" | "api_key";
+export type ConnectorAuthType = "none" | "bearer" | "api_key" | "oauth2";
 
 export type ApiKeyPlacement = "header" | "query";
 
@@ -18,6 +18,8 @@ export interface ConnectorConfig {
   /** Header or query-param name the api_key credential is attached under. */
   apiKeyName?: string;
   apiKeyPlacement?: ApiKeyPlacement;
+  /** HEL-504: the token provider of an `oauth2` connector (`google_sheets`); such a connector holds no credential of its own. */
+  oauthProvider?: string;
   /** HEL-1717: extra, non-secret request headers sent on every request to the host (validated server-side). */
   defaultHeaders?: Record<string, string>;
   /** Server-owned (HEL-822 design.md Decision 1a revised) — a synthesized

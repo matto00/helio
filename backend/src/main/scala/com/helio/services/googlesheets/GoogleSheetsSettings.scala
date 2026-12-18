@@ -1,5 +1,6 @@
 package com.helio.services.googlesheets
 
+import com.helio.domain.connectors.GoogleSheetsApi
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.auth.EncryptedSecretBackend
 
@@ -12,5 +13,9 @@ final case class GoogleSheetsSettings(
     secretBackend: Option[EncryptedSecretBackend] = None,
     clock: Clock = SystemClock,
     // Test seam: points the REAL token client (built when `tokenClient` is None) at a local server instead of Google.
-    tokenEndpoint: Option[String] = None
+    tokenEndpoint: Option[String] = None,
+    // HEL-504 D3/D6: the Sheets API base URL a Sheets Connector must carry (a spec points it at a local stub), and the one
+    // token provider `Main` shares between the driver and the grant routes (None: the wiring builds its own).
+    apiBaseUrl: String = GoogleSheetsApi.BaseUrl,
+    tokenProvider: Option[GoogleSheetsTokenProvider] = None
 )
