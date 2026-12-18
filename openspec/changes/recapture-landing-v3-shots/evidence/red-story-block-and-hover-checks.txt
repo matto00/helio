@@ -1,0 +1,39 @@
+helio-mcp: targeting http://localhost:9930
+helio-mcp: ready (stdio)
+  helio · create_dashboard
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+
+=== SHARED TITLE (old pipeline): story blocks = 1
+assertDashboard: REFUSED: news/SHARED TITLE (old pipeline): not the expected "News Overview" dashboard (3 panels, expected 4; 1 story block(s): same-title panels were merged); refusing to save a wrong capture
+  helio · create_dashboard
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+
+=== RETITLED (new pipeline): story blocks = 0
+assertDashboard: REFUSED: news/RETITLED (new pipeline): not the expected "News Overview" dashboard (tab strip ["News Overview","News Overview"], expected the six cases in order); refusing to save a wrong capture
+assertResting with the pointer left on the Dismiss spot: REFUSED: news/pointer left where Dismiss was clicked: panel(s) [2] show hover or focus controls (0 focused); refusing to save
+assertResting immediately after the pointer move: REFUSED: news/no wait: panel(s) [2] show hover or focus controls (0 focused); refusing to save
+assertResting after 1500ms: accepted
+red checks: removed 0 of 1 conversation folders, 0 failed
+cleanup {"removed":0,"failed":0,"total":1} 96a27da9-d601-4e81-bc62-9de16f149aed

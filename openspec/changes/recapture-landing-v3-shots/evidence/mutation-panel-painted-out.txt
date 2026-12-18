@@ -1,0 +1,52 @@
+
+Running 12 tests using 1 worker
+
+  ✘   1 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light (521ms)
+  ✓   2 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/dark (483ms)
+  ✓   3 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/light (108ms)
+  ✓   4 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/dark (113ms)
+  ✓   5 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/light (121ms)
+  ✓   6 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/dark (108ms)
+  ✓   7 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/light (105ms)
+  ✓   8 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/dark (100ms)
+  ✓   9 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/light (109ms)
+  ✓  10 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/dark (110ms)
+  ✓  11 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/light (107ms)
+  ✓  12 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/dark (105ms)
+[HEL-1301 e2e] deleted 0 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light 
+
+    Error: launch/light: assertion 4, rectangle index holds no panel content in its title band
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 3[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   1,[39m
+    [31m+ ][39m
+
+      57 |           report.emptyBands,
+      58 |           `${label}: assertion 4, rectangle index holds no panel content in its title band`,
+    > 59 |         ).toEqual([]);
+         |           ^
+      60 |         expect(report.inkBlocks, `${label}: the capture holds panel content`).toBeGreaterThan(20);
+      61 |       });
+      62 |     }
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:59:11
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--58ec7-es-pixel-check-launch-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--58ec7-es-pixel-check-launch-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light 
+  11 passed (3.2s)

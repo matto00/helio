@@ -22,7 +22,8 @@ import {
   TAGS,
 } from "./lib/config.mjs";
 import { startMcp } from "./lib/mcp.mjs";
-import { captureAll, writeOgImage, writeRects } from "./capture.mjs";
+import { CASES, captureAll, writeOgImage, writeRects } from "./capture.mjs";
+import { primeTabs, settleContextList } from "./lib/shell.mjs";
 import { buildLaunch } from "./steps/build-launch.mjs";
 import { buildReplicas } from "./steps/build-replicas.mjs";
 import { buildUsecases } from "./steps/build-usecases.mjs";
@@ -103,6 +104,16 @@ async function main() {
       httpOnly: true,
       sameSite: "Lax",
     };
+    // The v3 shell (HEL-1591): keep the board at `md` through the server-side context-list preference, then open the six
+    // dashboards by URL once so the server-side tab strip is the same in every capture.
+    const shell = await settleContextList(sessionRest, browser, cookie, ids.launch);
+    console.log(`shell: context list ${shell.option}, grid container ${shell.width}px`);
+    await primeTabs(
+      sessionRest,
+      browser,
+      cookie,
+      CASES.map(([key]) => [ids[key]]),
+    );
     const measured = await captureAll(browser, cookie, ids);
     console.log("panel rectangles:", JSON.stringify(writeRects(measured)));
     await writeOgImage(browser);

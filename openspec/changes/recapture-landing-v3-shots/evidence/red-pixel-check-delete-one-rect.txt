@@ -1,0 +1,343 @@
+
+Running 12 tests using 1 worker
+
+  ✘   1 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light (406ms)
+  ✘   2 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/dark (351ms)
+  ✘   3 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/light (352ms)
+  ✘   4 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/dark (361ms)
+  ✘   5 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/light (361ms)
+  ✘   6 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/dark (354ms)
+  ✘   7 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/light (360ms)
+  ✘   8 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/dark (364ms)
+  ✘   9 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/light (358ms)
+  ✘  10 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/dark (363ms)
+  ✘  11 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/light (351ms)
+  ✘  12 [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/dark (358ms)
+[HEL-1301 e2e] deleted 0 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light 
+
+    Error: launch/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--58ec7-es-pixel-check-launch-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--58ec7-es-pixel-check-launch-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/dark 
+
+    Error: launch/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--cfa9d-res-pixel-check-launch-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--cfa9d-res-pixel-check-launch-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/light 
+
+    Error: revenue/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--94a54-s-pixel-check-revenue-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--94a54-s-pixel-check-revenue-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/dark 
+
+    Error: revenue/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--c4568-es-pixel-check-revenue-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--c4568-es-pixel-check-revenue-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/light 
+
+    Error: oss/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--d0eac-tures-pixel-check-oss-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--d0eac-tures-pixel-check-oss-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/dark 
+
+    Error: oss/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--e1dd8-ptures-pixel-check-oss-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--e1dd8-ptures-pixel-check-oss-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/light 
+
+    Error: fantasy/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--d8576-s-pixel-check-fantasy-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--d8576-s-pixel-check-fantasy-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/dark 
+
+    Error: fantasy/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--af29d-es-pixel-check-fantasy-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--af29d-es-pixel-check-fantasy-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/light 
+
+    Error: news/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--7e5d5-ures-pixel-check-news-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--7e5d5-ures-pixel-check-news-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/dark 
+
+    Error: news/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--7f840-tures-pixel-check-news-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--7f840-tures-pixel-check-news-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/light 
+
+    Error: helio/light: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--cfc86-res-pixel-check-helio-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--cfc86-res-pixel-check-helio-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/dark 
+
+    Error: helio/dark: assertion 1, rects.json holds four rectangles
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m4[39m
+    Received: [31m3[39m
+
+      37 |       test(`${key}/${theme}`, async ({ page }) => {
+      38 |         const label = `${key}/${theme}`;
+    > 39 |         expect(rects.panels.length, `${label}: assertion 1, rects.json holds four rectangles`).toBe(
+         |                                                                                                ^
+      40 |           4,
+      41 |         );
+      42 |         const report = await inkReport(
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-rects.spec.ts:39:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-rects-HEL--e1cca-ures-pixel-check-helio-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-rects-HEL--e1cca-ures-pixel-check-helio-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12 failed
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › launch/dark 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › revenue/dark 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › oss/dark 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › fantasy/dark 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › news/dark 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/light 
+    [dev] › e2e/hel1591-landing-rects.spec.ts:37:11 › HEL-1591 landing rectangles match the committed captures (pixel check) › helio/dark 

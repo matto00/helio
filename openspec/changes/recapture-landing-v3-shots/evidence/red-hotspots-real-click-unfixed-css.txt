@@ -1,0 +1,547 @@
+
+Running 18 tests using 1 worker
+
+  ✘   1 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Launch week: real click opens each hint above its hotspot, at the rects.json box (645ms)
+  ✘   2 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Revenue: real click opens each hint above its hotspot, at the rects.json box (609ms)
+  ✘   3 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Open source: real click opens each hint above its hotspot, at the rects.json box (627ms)
+  ✘   4 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Fantasy league: real click opens each hint above its hotspot, at the rects.json box (580ms)
+  ✘   5 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Morning news: real click opens each hint above its hotspot, at the rects.json box (598ms)
+  ✘   6 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Building Helio: real click opens each hint above its hotspot, at the rects.json box (590ms)
+  ✘   7 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Launch week: real click opens each hint above its hotspot, at the rects.json box (591ms)
+  ✘   8 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Revenue: real click opens each hint above its hotspot, at the rects.json box (598ms)
+  ✘   9 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Open source: real click opens each hint above its hotspot, at the rects.json box (601ms)
+  ✘  10 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Fantasy league: real click opens each hint above its hotspot, at the rects.json box (635ms)
+  ✘  11 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Morning news: real click opens each hint above its hotspot, at the rects.json box (602ms)
+  ✘  12 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Building Helio: real click opens each hint above its hotspot, at the rects.json box (617ms)
+  ✘  13 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Launch week: real click opens each hint above its hotspot, at the rects.json box (577ms)
+  ✘  14 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Revenue: real click opens each hint above its hotspot, at the rects.json box (584ms)
+  ✘  15 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Open source: real click opens each hint above its hotspot, at the rects.json box (582ms)
+  ✘  16 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Fantasy league: real click opens each hint above its hotspot, at the rects.json box (578ms)
+  ✘  17 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Morning news: real click opens each hint above its hotspot, at the rects.json box (570ms)
+  ✘  18 [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Building Helio: real click opens each hint above its hotspot, at the rects.json box (583ms)
+[HEL-1301 e2e] deleted 0 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Launch week hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-28c02-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-28c02-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-28c02-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Revenue hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-a2d40-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-a2d40-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-a2d40-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Open source: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Open source hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-88d29-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-88d29-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-88d29-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Fantasy league hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-32780-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-32780-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-32780-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Morning news hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-fa837-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-fa837-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-fa837-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Building Helio hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-be600-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-be600-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-be600-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Launch week hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-18814-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-18814-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-18814-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Revenue hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-c6b08-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-c6b08-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-c6b08-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Open source: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Open source hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-57110-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-57110-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-57110-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Fantasy league hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-98c7b-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-98c7b-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-98c7b-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Morning news hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-6460c-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-6460c-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-6460c-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Building Helio hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-ade54-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-ade54-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-ade54-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Launch week hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-a6760-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-a6760-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-a6760-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Revenue hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-cae9e-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-cae9e-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-cae9e-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Open source: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Open source hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-e1696-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-e1696-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-e1696-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Fantasy league hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-5bef7-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-5bef7-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-5bef7-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Morning news hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-6fbe1-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-6fbe1-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-6fbe1-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
+
+    Error: Building Helio hotspot 1 is hit-testable
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      79 |             await topAtCentre(page, ".hot", p),
+      80 |             `${label} hotspot ${p + 1} is hit-testable`,
+    > 81 |           ).toBe(true);
+         |             ^
+      82 |           await hots.nth(p).click();
+      83 |           await expect(hots.nth(p)).toHaveAttribute("aria-expanded", "true");
+      84 |           const outline = await hots.nth(p).evaluate((el) => getComputedStyle(el).outlineStyle);
+        at /home/matt/Development/helio/.claude/worktrees/task/recapture-landing-v3-shots/hel-1591/e2e/hel1591-landing-hotspots.spec.ts:81:13
+
+    Error Context: test-results/hel1591-landing-hotspots-H-5b011-tspot-at-the-rects-json-box-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1591-landing-hotspots-H-5b011-tspot-at-the-rects-json-box-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1591-landing-hotspots-H-5b011-tspot-at-the-rects-json-box-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18 failed
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Open source: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Open source: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, desktop dark › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Launch week: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Revenue: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Open source: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Fantasy league: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Morning news: real click opens each hint above its hotspot, at the rects.json box 
+    [dev] › e2e/hel1591-landing-hotspots.spec.ts:68:11 › HEL-1591 rendering guard, phone › Building Helio: real click opens each hint above its hotspot, at the rects.json box 
