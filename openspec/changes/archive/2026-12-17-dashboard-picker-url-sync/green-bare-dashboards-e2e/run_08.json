@@ -1,0 +1,2383 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2111-contrast-guard-boot-wait.spec.ts",
+      "file": "hel2111-contrast-guard-boot-wait.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the app boots 7 s after load: the guard's boot wait outlasts the default 5 s window",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T19:14:12.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "28ce24c29c2414b8b44c-f80fc825d0a21a7baf4c",
+          "file": "hel2111-contrast-guard-boot-wait.spec.ts",
+          "line": 12,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-fast-back.spec.ts",
+      "file": "hel2185-picker-url-fast-back.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5716,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-1-1797621253020-76825@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:12.246Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-cf836ee26fc40a32252a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6334,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-1-1797621258045-96749@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:18.019Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-8431481185cd2ccb3559",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7431,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-2-1797621262098-24852@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:22.059Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-37be4612103c62e021bf",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7499,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-2-1797621264392-34156@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:24.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-48a15c4df0cd557eb28a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7151,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-3-1797621269544-85243@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:29.502Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-f0a0283431cbc47b76f8",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6149,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-3-1797621271911-93688@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:31.876Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-2b57b1fb3cfac53dbc08",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-lifecycle.spec.ts",
+      "file": "hel2185-picker-url-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "deleting the routed dashboard replaces the URL with its neighbour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6481,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-delete-1797621276688-67400@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 102
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:36.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5c955afae65506036385",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 26,
+          "column": 5
+        },
+        {
+          "title": "creating a dashboard moves the URL to it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6084,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-create-1797621278076-60944@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:38.040Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-641abe68c1b585263083",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 47,
+          "column": 5
+        },
+        {
+          "title": "closing the active tab moves to its neighbour; Back reopens the closed one; the last tab leaves the bare URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6627,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-tabs-1797621283183-91103@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:43.154Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5f7969a5b3776439abb8",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 62,
+          "column": 5
+        },
+        {
+          "title": "an unknown deep link stays Dashboard not found; a background-tab open keeps the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 11311,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-unknown-1797621284170-31468@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T19:14:44.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-6761173a86fd3d964e85",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "first run from the bare drop zone lands on /dashboards/<id> carrying the build result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8350,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-firstrun-1797621289830-199@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatch\"",
+                      "duration": 864
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:49.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-8cd658bc775641577704",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 112,
+          "column": 5
+        },
+        {
+          "title": "a layout drag on A, then a pick of B, still saves A",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6522,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-drag-1797621295501-31726@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:55.465Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-06255a921a064e1874d9",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 132,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-picks.spec.ts",
+      "file": "hel2185-picker-url-picks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (1280x800)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7767,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-1280-1797621298180-5788@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:14:58.150Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-212a1d7c9a52a467ebca",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 28,
+          "column": 7
+        },
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (915x412)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7509,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-915-1797621302023-9349@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:15:01.996Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-bbaf2253b095cb3b1b7a",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 28,
+          "column": 7
+        },
+        {
+          "title": "the phone title sheet pick changes the URL and one Back returns (412x915)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7784,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-sheet-1797621305951-3367@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:15:05.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-84915e2035c2684bc20e",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "a chip-row pick adds exactly one history entry; one Back returns (412x915)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5212,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-chip-1797621309541-25558@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:15:09.513Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-48174b0dfb8b87e868d3",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 80,
+          "column": 5
+        },
+        {
+          "title": "bare /dashboards with a dashboard selected becomes /dashboards/<id>; pick B, Back shows A",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5188,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-bare-1797621313745-35682@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 354
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:15:13.718Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-ae0b9916450ea1a5c8df",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 101,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel503-palette-global-resource-search.spec.ts",
+      "file": "hel503-palette-global-resource-search.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-503 global resource search — the / route, primary acceptance test",
+          "file": "hel503-palette-global-resource-search.spec.ts",
+          "line": 73,
+          "column": 6,
+          "specs": [
+            {
+              "title": "searching for a source and a pipeline on / with NO prior navigation finds both",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4689,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-root-search-1797621314762-42074@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 112
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:14.737Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-bba27b52e649fd1936d1",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 78,
+              "column": 7
+            },
+            {
+              "title": "searching for an output on / with NO prior navigation finds it, and selecting it opens the pipeline sheet",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5361,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-root-output-1797621319459-12198@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 165
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:19.434Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-f11a1abf7aaeecab85f0",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 99,
+              "column": 7
+            },
+            {
+              "title": "searching for a dashboard by name selects it without leaving /",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5313,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-root-dashboard-1797621324824-15138@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 39
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:24.802Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-09f6581ae11c2b02b3b3",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 123,
+              "column": 7
+            },
+            {
+              "title": "selecting a source result navigates to its detail page from /",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4667,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-root-source-nav-1797621330142-60707@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 49
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:30.120Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-5c86932dc27259a8b7a5",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 161,
+              "column": 7
+            },
+            {
+              "title": "the palette names which kinds are still loading immediately after opening, on a slow network",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4314,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-coverage-1797621334818-28890@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 44
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:34.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-ff6ede5d1c734fb54123",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 184,
+              "column": 7
+            },
+            {
+              "title": "the overflow notice is unreachable by keyboard, unclickable, and aligned with icon rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5320,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel503-overflow-1797621339155-50406@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 151
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:39.116Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8ca57ed5abfc9539e96a-81c6188acee4f7cc7def",
+              "file": "hel503-palette-global-resource-search.spec.ts",
+              "line": 207,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel510-keyboard-shortcuts.spec.ts",
+      "file": "hel510-keyboard-shortcuts.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-510 keyboard-shortcut help overlay",
+          "file": "hel510-keyboard-shortcuts.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "? opens the help overlay from an authenticated route",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3989,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-open-1797621318937-29302@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:18.914Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-f65d7d11cc476b139509",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 20,
+              "column": 7
+            },
+            {
+              "title": "? overlay's row list has no inherited UA list spacing (list-style/margin/padding reset)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4537,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-listreset-1797621322935-83137@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:22.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-fa53a077ae09d41a6176",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 35,
+              "column": 7
+            },
+            {
+              "title": "Esc closes the overlay and restores focus to the previously-focused element",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4156,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-escfocus-1797621327485-35719@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:27.456Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-b3d5a151a05d9b067a12",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 84,
+              "column": 7
+            },
+            {
+              "title": "Tab/Shift+Tab stay inside the overlay",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4317,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-trap-1797621331639-92669@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:31.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-fc25c678772594019ed1",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 103,
+              "column": 7
+            },
+            {
+              "title": "? does nothing while focus is in a text input",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4074,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-typing-1797621335966-86890@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:35.942Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-fb6d20812be96ea38f5e",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 141,
+              "column": 7
+            },
+            {
+              "title": "? does nothing while the command palette is already open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4249,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-guard-1797621340048-84505@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:40.022Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-eb22cd0b288b2ec33409",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 153,
+              "column": 7
+            },
+            {
+              "title": "Cmd/Ctrl+K still opens the palette while the palette is already open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4765,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel510-paletteguard-1797621344302-69463@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:15:44.279Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208ae26e03666be5f16f-fc62ce74a42688dc875a",
+              "file": "hel510-keyboard-shortcuts.spec.ts",
+              "line": 170,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel516-palette-quick-create.spec.ts",
+      "file": "hel516-palette-quick-create.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-516 palette quick-create — reach",
+          "file": "hel516-palette-quick-create.spec.ts",
+          "line": 49,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Add source opens in place from /pipelines (host NOT mounted there)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6566,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-source-reach-1797621344476-60247@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 228
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:44.454Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-4858ea99069e74b2431f",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 51,
+              "column": 7
+            },
+            {
+              "title": "Add panel opens in place from /pipelines (host NOT mounted there)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8070,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-panel-reach-1797621349099-43428@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 202
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:49.062Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-abfcdef3f1bd9b6cdec5",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 69,
+              "column": 7
+            },
+            {
+              "title": "New pipeline opens in place from /sources (host NOT mounted there)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6192,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-pipeline-reach-1797621351055-12010@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 235
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:51.026Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-61a3fcf4a2e594076020",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 93,
+              "column": 7
+            },
+            {
+              "title": "New dashboard creates immediately from /pipelines, with no navigation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6037,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-dashboard-reach-1797621357170-96918@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 598
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:57.144Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-17d7725faa8e76ce320b",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 108,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-516 palette quick-create — never presented twice",
+          "file": "hel516-palette-quick-create.spec.ts",
+          "line": 123,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Add source on ITS OWN route (/sources) still shows exactly one dialog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6155,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-source-owning-1797621357249-17908@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 799
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:15:57.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-af6957ce61545ea4e83a",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 124,
+              "column": 7
+            },
+            {
+              "title": "Add panel on ITS OWN route (/) still shows exactly one dialog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6280,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-panel-owning-1797621363219-38653@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 334
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:03.190Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-d9500e517538bcfac0ad",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 136,
+              "column": 7
+            },
+            {
+              "title": "Add source while a NESTED AddSourceModal (from CreatePipelineModal) is already open still shows exactly one dialog",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8836,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-source-nested-1797621363419-14839@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 470
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 66
+                        },
+                        {
+                          "title": "Expect \"toPass\"",
+                          "duration": 1883
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:03.387Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-12311c3ffbd20ecc09b2",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 160,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-516 design.md D3a — the StrictMode-masked production defect, positive direction",
+          "file": "hel516-palette-quick-create.spec.ts",
+          "line": 197,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Add source opens IN PLACE on /sources/:id (a sibling route, not a child of /sources)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7142,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-strictmode-positive-1797621369508-12385@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 320
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:09.478Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-1f358e365b89aad9576d",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 203,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-516 palette quick-create — section order determinism",
+          "file": "hel516-palette-quick-create.spec.ts",
+          "line": 238,
+          "column": 6,
+          "specs": [
+            {
+              "title": "section order is identical across 5 independent fresh page loads",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11906,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-order-0-1797621372237-53734@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-order-1-1797621374396-83067@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-order-2-1797621377030-22351@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-order-3-1797621379212-58262@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-order-4-1797621381433-63830@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 152
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 177
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 158
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 185
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 211
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:12.232Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-522b0bb160db4262b15e",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 239,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-516 design.md D3b — OutputPicker parity between / and off-route",
+          "file": "hel516-palette-quick-create.spec.ts",
+          "line": 288,
+          "column": 6,
+          "specs": [
+            {
+              "title": "an Output already placed via / shows the SAME 'On this board' marking when the picker is reopened off-route",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9725,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel516-parity-1797621376655@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 562
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:16.630Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5b33a5a1849f2646c3c-1ade337e0c7f1c3221d9",
+              "file": "hel516-palette-quick-create.spec.ts",
+              "line": 289,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel519-recent-navigation.spec.ts",
+      "file": "hel519-recent-navigation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-519 recent navigation — recording fires in a real browser",
+          "file": "hel519-recent-navigation.spec.ts",
+          "line": 71,
+          "column": 6,
+          "specs": [
+            {
+              "title": "visiting a source from its list records it under Recent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6782,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-source-list-1797621384196-96521@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 152
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:24.150Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-6535243d7adf99f86e68",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 73,
+              "column": 7
+            },
+            {
+              "title": "arriving at a pipeline via direct URL records it under Recent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8411,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-pipeline-url-1797621386399-37072@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 522
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:26.366Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-83b5b59e8b7bdadaef86",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 92,
+              "column": 7
+            },
+            {
+              "title": "back/forward between two pipelines records BOTH under Recent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10513,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-pipeline-bf-1797621390982-87949@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 69
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:30.944Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-6d1dbc80e5d30d09f617",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 110,
+              "column": 7
+            },
+            {
+              "title": "a full reload's auto-selected dashboard is recorded under Recent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8051,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-dashboard-reload-1797621394817-35283@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 329
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:34.788Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-210c6a463d2a64a43516",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 134,
+              "column": 7
+            },
+            {
+              "title": "selecting a recent entry from the palette navigates, and persists across reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8648,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-persist-1797621401509-4082@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 32
+                        },
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 196
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:41.466Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-6710bb72e3be8165ab2b",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 156,
+              "column": 7
+            },
+            {
+              "title": "a fresh profile shows no Recent section, and the default sections still render",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3846,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-fresh-1797621402875-64572@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 75
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:42.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-a9e392426f5de4b2fdc3",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 187,
+              "column": 7
+            },
+            {
+              "title": "typing a query hides the Recent section",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5499,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-typing-1797621406723-88948@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 31
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:46.700Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-b40c535b9ba53ea8438a",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 201,
+              "column": 7
+            },
+            {
+              "title": "a source visited earlier renders under Recent on / after a full reload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6563,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel519-root-landing-1797621410145-72399@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 134
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:16:50.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6bda9523ff3382649168-3cc4d82c3e8674be55fe",
+              "file": "hel519-recent-navigation.spec.ts",
+              "line": 226,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T19:14:11.619Z",
+    "duration": 165207.50900000002,
+    "expected": 49,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

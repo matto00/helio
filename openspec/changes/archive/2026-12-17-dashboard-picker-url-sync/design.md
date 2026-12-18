@@ -111,6 +111,17 @@ entry so Back returns to the previous dashboard; reload and copied links open wh
 - Four e2e assertions expect a bare `/dashboards` URL: `hel1577-session-check-failure.spec.ts:99`,
   `hel1578-home-page.spec.ts:57`, `hel1572-appearance-preferences-type-style-no-flash.spec.ts:83`,
   `hel1782-viewer-shell.spec.ts:277`. Each is re-checked: it stays bare only if nothing is selected at that moment.
+- Accepted behaviour change (owner ruling, escalation `HEL-2185-1797586272515-bec096`, answer `extend-final-gate`,
+  option (a) "Keep new behaviour"): clicking the sidebar "Dashboards" link while on a dashboard no longer flushes staged
+  edits on the spot. Bare `/dashboards` now renders the same `DashboardRoute` and redirects to `/dashboards/<selected>`
+  without unmounting the grid (the fix for the CI chart-spec remount), so the unmount flush in `usePanelUpdatesFlush` /
+  `useLayoutSave` does not run. This is not data loss: the edit stays staged, "Unsaved changes" and "Save now" stay on
+  screen, and the 30 s auto-save, Save now or a real leave writes it. Consequence for the suite:
+  `hel2043-open-page.spec.ts` ("panel-update | a title staged on the open page ...") relied on that flush, so it now
+  leaves the dashboard view for real (`/home`); its assertions are unchanged (red `red-hel2043-open-page-output.json`,
+  green `green-hel2043-open-page-output.json`). The gate defect that let this through (specs reaching bare
+  `/dashboards` were not all run) is closed by running every one: list in `e2e-bare-dashboards-spec-list.txt`, results
+  in `green-bare-dashboards-e2e/` (447 passed, 108 skipped by design, 0 failed, 0 flaky).
 
 ## Planner Notes
 

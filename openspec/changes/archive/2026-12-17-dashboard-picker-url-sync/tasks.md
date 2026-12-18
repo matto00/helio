@@ -31,4 +31,5 @@
 - [x] 3.2 Existing first-run, tab, chip, sheet, palette and hydration specs still pass
 - [x] 3.4 CI finding (grid remounted by the bare-to-id redirect): red jest committed first, `/dashboards` now renders `DashboardRoute` (one element type), redirect moved to `useBareRouteRedirect`, mount-count guard mutation-checked
 - [x] 3.5 Route-table guard made real: `/dashboards` and `/dashboards/:id` declared once in `app/dashboardViewRoutes.tsx` (AppRoutes and the jest harness both mount it); a `<div>` wrapper on the bare route is red (`red-route-table-mutation-jest-output.txt`), real code green
+- [x] 3.6 Owner-accepted behaviour change recorded in design.md (sidebar "Dashboards" no longer flushes on the spot); `hel2043-open-page` panel-update spec repointed to `/home` (red then green); every e2e spec reaching bare `/dashboards` run (`e2e-bare-dashboards-spec-list.txt`, `green-bare-dashboards-e2e/`)
 - [x] 3.3 Fast Back (a Back before the router renders a pushed pick or tab close): red jest + e2e committed first, `popstate` reconcile in `useRouteFollowsSelection`, green, known-id guard mutation-checked

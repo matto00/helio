@@ -1,0 +1,1790 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "state-surface-contrast-guard-narrow-1160.spec.ts",
+      "file": "state-surface-contrast-guard-narrow-1160.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard (mid-width disclosure at 1160px)",
+          "file": "state-surface-contrast-guard-narrow-1160.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pipeline-detail @1160px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "1160px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25566,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621664092-52897@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1160\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160:sidebar-rail\" (dark): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160\" (dark): 24 visible interactive element(s), sampled 24\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1160px (dark) in view \"/pipelines/:id@1160\" (doc id 23)\n"
+                        },
+                        {
+                          "text": "[HEL-2119 guard] Output disclosure toggle probed at 1160px (dark) in view \"/pipelines/:id@1160\" (doc id 40)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160:output-open\" (dark): 2 visible interactive element(s), sampled 2\n"
+                        },
+                        {
+                          "text": "[HEL-2119 guard] open disclosure: handle (doc id 40) and toggle (doc id 41) probed at 1160px (dark) in view \"/pipelines/:id@1160:output-open\"\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 85, resolved=85, unresolved=0, pass=40, fail=0, advisory=45 — 47% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@1160(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:03.349Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ec165ce99d508538e25-40f264110781406fc5e3",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "pipeline-detail @1160px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "1160px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 25377,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621664093-68542@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1160\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160:sidebar-rail\" (light): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160\" (light): 24 visible interactive element(s), sampled 24\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1160px (light) in view \"/pipelines/:id@1160\" (doc id 23)\n"
+                        },
+                        {
+                          "text": "[HEL-2119 guard] Output disclosure toggle probed at 1160px (light) in view \"/pipelines/:id@1160\" (doc id 40)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1160:output-open\" (light): 2 visible interactive element(s), sampled 2\n"
+                        },
+                        {
+                          "text": "[HEL-2119 guard] open disclosure: handle (doc id 40) and toggle (doc id 41) probed at 1160px (light) in view \"/pipelines/:id@1160:output-open\"\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 85, resolved=85, unresolved=0, pass=40, fail=0, advisory=45 — 47% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@1160(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:03.346Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ec165ce99d508538e25-53fa570360feac40ff42",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-narrow-390.spec.ts",
+      "file": "state-surface-contrast-guard-narrow-390.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard (narrow viewports)",
+          "file": "state-surface-contrast-guard-narrow-390.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pipeline-detail @390px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12572,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621688809-35283@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@390\" (dark): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 390px (dark) in view \"/pipelines/:id@390\" (doc id 11)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 45, resolved=45, unresolved=0, pass=18, fail=5, advisory=22 — 51% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#29) (hover)\n  [dark] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#30) (hover)\n  [dark] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#31) (hover)\n  [dark] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] [current] (#32) (hover)\n  [dark] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#33) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@390(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:28.772Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-45ae7dc1998bbccde259",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "pipeline-detail @390px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12631,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621688999-92058@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@390\" (light): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 390px (light) in view \"/pipelines/:id@390\" (doc id 11)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 45, resolved=45, unresolved=0, pass=18, fail=5, advisory=22 — 51% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#29) (hover)\n  [light] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#30) (hover)\n  [light] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#31) (hover)\n  [light] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] [current] (#32) (hover)\n  [light] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#33) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@390(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:28.968Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-b4e238ddcac9bb876b82",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/dashboards @390px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8115,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621701380-54403@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards@390\" (dark): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 23, resolved=23, unresolved=0, pass=7, fail=5, advisory=11 — 52% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#8) (hover)\n  [dark] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] [current] (#9) (hover)\n  [dark] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#10) (hover)\n  [dark] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#11) (hover)\n  [dark] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#12) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards@390(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:41.351Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-c7da2bc96168a419a9ab",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/dashboards @390px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8124,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621701636-82081@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards@390\" (light): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 23, resolved=23, unresolved=0, pass=7, fail=5, advisory=11 — 52% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#8) (hover)\n  [light] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] [current] (#9) (hover)\n  [light] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#10) (hover)\n  [light] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#11) (hover)\n  [light] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#12) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards@390(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:41.605Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-0c498678172f2b2f3615",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/home @390px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9122,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621709506-30826@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (dark): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@390\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 33, resolved=33, unresolved=0, pass=9, fail=5, advisory=19 — 42% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] [current] (#12) (hover)\n  [dark] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#13) (hover)\n  [dark] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#14) (hover)\n  [dark] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#15) (hover)\n  [dark] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@390(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:49.472Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-2eb28505160e6614d5a4",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/home @390px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9074,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621709764-98881@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (light): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@390\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 33, resolved=33, unresolved=0, pass=9, fail=5, advisory=19 — 42% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] [current] (#12) (hover)\n  [light] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#13) (hover)\n  [light] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#14) (hover)\n  [light] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#15) (hover)\n  [light] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@390(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:49.734Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-477778dab0fc4f010ebe",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @390px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10502,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621718632-61167@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (dark): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@390\" (dark): 13 visible interactive element(s), sampled 13\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@390\" at 390px: row=12, trigger=13 (Test connection is a menu item here, not mounted)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 41, resolved=41, unresolved=0, pass=9, fail=6, advisory=26 — 37% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 6 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#16) (hover)\n  [dark] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#17) (hover)\n  [dark] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] [current] (#18) (hover)\n  [dark] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#19) (hover)\n  [dark] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#20) (hover)\n  [dark] /connectors@390 :: div[role=region] \"NameKindBase URLCredentialDependentsUpda\" aria=\"Connectors table\" [connectors-page__scroll] (#2) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@390(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:58.602Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-df50f89f3fb48b144c6e",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @390px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "390px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10367,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621718844-36724@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@390\" (light): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@390\" (light): 13 visible interactive element(s), sampled 13\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@390\" at 390px: row=12, trigger=13 (Test connection is a menu item here, not mounted)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 41, resolved=41, unresolved=0, pass=9, fail=6, advisory=26 — 37% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 6 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@390 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#16) (hover)\n  [light] chrome@390 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#17) (hover)\n  [light] chrome@390 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] [current] (#18) (hover)\n  [light] chrome@390 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#19) (hover)\n  [light] chrome@390 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#20) (hover)\n  [light] /connectors@390 :: div[role=region] \"NameKindBase URLCredentialDependentsUpda\" aria=\"Connectors table\" [connectors-page__scroll] (#2) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@390(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:21:58.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "847aba07e77144ede47a-aa0bb261b45a9aa25e88",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+      "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard",
+          "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "overlays: command palette, modal and actions menu state backgrounds differ measurably from their backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 36024,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621729141-95508@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"command-palette\" (dark): 15 visible interactive element(s), sampled 15\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"modal:add-source\" (dark): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"actions-menu\" (dark): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 68, resolved=68, unresolved=0, pass=37, fail=1, advisory=30 — 56% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 1 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] command-palette :: button[role=option] \"HEL-866 Guard Dashboard\" [command-palette__item] [current] (#1) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"overlays(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 40
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:22:09.112Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da2eb04472123e0b121a-60384730328dd5548169",
+              "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+              "line": 31,
+              "column": 9
+            },
+            {
+              "title": "overlays: command palette, modal and actions menu state backgrounds differ measurably from their backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 36232,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621729216-3720@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"command-palette\" (light): 15 visible interactive element(s), sampled 15\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"modal:add-source\" (light): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"actions-menu\" (light): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 68, resolved=68, unresolved=0, pass=37, fail=1, advisory=30 — 56% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 1 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] command-palette :: button[role=option] \"HEL-866 Guard Dashboard\" [command-palette__item] [current] (#1) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"overlays(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:22:09.189Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da2eb04472123e0b121a-2609c122cfdb7ee1fa9b",
+              "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+              "line": 31,
+              "column": 9
+            },
+            {
+              "title": "chrome: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11971,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621765177-94381@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome\" (dark): 18 visible interactive element(s), sampled 18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 35, resolved=35, unresolved=0, pass=15, fail=1, advisory=19 — 46% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 1 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome :: button[role=tab] \"HEL-866 Guard Dashboard\" aria=\"HEL-866 Guard Dashboard\" [dashboard-tab__button] [current] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"chrome(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:22:45.143Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da2eb04472123e0b121a-57744a100c0454cc6688",
+              "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+              "line": 123,
+              "column": 9
+            },
+            {
+              "title": "chrome: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11769,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621765457-59461@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome\" (light): 18 visible interactive element(s), sampled 18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 35, resolved=35, unresolved=0, pass=15, fail=1, advisory=19 — 46% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 1 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome :: button[role=tab] \"HEL-866 Guard Dashboard\" aria=\"HEL-866 Guard Dashboard\" [dashboard-tab__button] [current] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"chrome(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:22:45.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "da2eb04472123e0b121a-f9aa3d2a2a09df491c6c",
+              "file": "state-surface-contrast-guard-overlays-chrome.spec.ts",
+              "line": 123,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-routes-dense.spec.ts",
+      "file": "state-surface-contrast-guard-routes-dense.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard",
+          "file": "state-surface-contrast-guard-routes-dense.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "/settings: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 14088,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621777151-37714@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/settings:sidebar-rail\" (dark): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/settings\" (dark): 44 visible interactive element(s), sampled 24\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 48, resolved=48, unresolved=0, pass=8, fail=5, advisory=35 — 27% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] /settings :: button \"\" aria=\"Orange\" [accent-picker__swatch] (#0) (hover)\n  [dark] /settings :: button \"\" aria=\"Red\" [accent-picker__swatch] (#1) (hover)\n  [dark] /settings :: button \"\" aria=\"Purple\" [accent-picker__swatch] (#3) (hover)\n  [dark] /settings :: button \"\" aria=\"Cyan\" [accent-picker__swatch] (#5) (hover)\n  [dark] /settings :: button \"\" aria=\"Yellow\" [accent-picker__swatch] (#7) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/settings(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:22:57.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-d73dbed385130c9c96a0",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/settings: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14369,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621777234-74507@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/settings:sidebar-rail\" (light): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/settings\" (light): 44 visible interactive element(s), sampled 24\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 48, resolved=48, unresolved=0, pass=8, fail=5, advisory=35 — 27% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] /settings :: button \"\" aria=\"Orange\" [accent-picker__swatch] (#0) (hover)\n  [light] /settings :: button \"\" aria=\"Red\" [accent-picker__swatch] (#1) (hover)\n  [light] /settings :: button \"\" aria=\"Purple\" [accent-picker__swatch] (#3) (hover)\n  [light] /settings :: button \"\" aria=\"Cyan\" [accent-picker__swatch] (#5) (hover)\n  [light] /settings :: button \"\" aria=\"Yellow\" [accent-picker__swatch] (#7) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/settings(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:22:57.204Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-f4ca324e571f15d77074",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "pipeline-detail: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 15823,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621791241-325@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id:sidebar-rail\" (dark): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id\" (dark): 22 visible interactive element(s), sampled 22\n"
+                        },
+                        {
+                          "text": "[HEL-1806 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1440px (dark) in view \"/pipelines/:id\" (doc id 23)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 56, resolved=56, unresolved=0, pass=26, fail=0, advisory=30 — 46% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:11.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-09f9edbfe53cff71da18",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "pipeline-detail: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 15902,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621791606-47642@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id:sidebar-rail\" (light): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id\" (light): 22 visible interactive element(s), sampled 22\n"
+                        },
+                        {
+                          "text": "[HEL-1806 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1440px (light) in view \"/pipelines/:id\" (doc id 23)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 56, resolved=56, unresolved=0, pass=26, fail=0, advisory=30 — 46% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:11.579Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-4fa7e653e5bce279622c",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/sources: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9528,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621807080-43116@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/sources:sidebar-rail\" (dark): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/sources\" (dark): 10 visible interactive element(s), sampled 10\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 30, resolved=30, unresolved=0, pass=9, fail=0, advisory=21 — 30% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/sources(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:27.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-76cdadcbaafbda4d400f",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/sources: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9541,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621807513-73829@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/sources:sidebar-rail\" (light): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/sources\" (light): 10 visible interactive element(s), sampled 10\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 30, resolved=30, unresolved=0, pass=9, fail=0, advisory=21 — 30% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/sources(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:27.488Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-723db843437dedeea4b7",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/pipelines: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9910,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621816605-64782@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines:sidebar-rail\" (dark): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines\" (dark): 12 visible interactive element(s), sampled 12\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 34, resolved=34, unresolved=0, pass=10, fail=0, advisory=24 — 29% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:36.579Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-e8c93e3257060de0dd1e",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/pipelines: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9987,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621817063-80150@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines:sidebar-rail\" (light): 5 visible interactive element(s), sampled 5\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines\" (light): 12 visible interactive element(s), sampled 12\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 34, resolved=34, unresolved=0, pass=10, fail=0, advisory=24 — 29% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:37.035Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f38df6fc3442089440f6-1c0d1b539ca06f8b53e9",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-routes-light.spec.ts",
+      "file": "state-surface-contrast-guard-routes-light.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard",
+          "file": "state-surface-contrast-guard-routes-light.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "/home: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6601,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621826523-75725@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home:sidebar-rail\" (dark): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 18, resolved=18, unresolved=0, pass=7, fail=0, advisory=11 — 39% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:46.496Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-714a5f4a9f4678f92b59",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/home: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6635,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621827054-15508@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home:sidebar-rail\" (light): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 18, resolved=18, unresolved=0, pass=7, fail=0, advisory=11 — 39% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:47.029Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-36070e4eb5363f8d905d",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/dashboards: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8760,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621833127-27913@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards:sidebar-rail\" (dark): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards\" (dark): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 18, resolved=18, unresolved=0, pass=9, fail=0, advisory=9 — 50% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:53.102Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-230a32c42ffedef93917",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/dashboards: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8756,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621833697-7907@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards:sidebar-rail\" (light): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards\" (light): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 18, resolved=18, unresolved=0, pass=9, fail=0, advisory=9 — 50% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:23:53.669Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-10c2ba924dcad0cc80f1",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/chat: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5797,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621841895-1254@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/chat:sidebar-rail\" (dark): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/chat\" (dark): 1 visible interactive element(s), sampled 1\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 8, resolved=8, unresolved=0, pass=4, fail=0, advisory=4 — 50% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/chat(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:24:01.867Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-d83c5e883dcf094808aa",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/chat: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5828,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621842456-37589@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/chat:sidebar-rail\" (light): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/chat\" (light): 1 visible interactive element(s), sampled 1\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 8, resolved=8, unresolved=0, pass=4, fail=0, advisory=4 — 50% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/chat(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:24:02.431Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-3212d3573a01228844f2",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/connectors: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7585,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621847698-86568@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors:sidebar-rail\" (dark): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors\" at 1440px: row=17, trigger=19, test-connection=18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 22, resolved=22, unresolved=0, pass=5, fail=0, advisory=17 — 23% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:24:07.669Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-a59c7ed8786a22ac49e4",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            },
+            {
+              "title": "/connectors: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7586,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621848289-2263@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors:sidebar-rail\" (light): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors\" at 1440px: row=17, trigger=19, test-connection=18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 22, resolved=22, unresolved=0, pass=5, fail=0, advisory=17 — 23% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:24:08.264Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "df9f2fbd22f1590f3a0e-b1cb82cea4c1e5987413",
+              "file": "support/state-surface-contrast-guard/routes.ts",
+              "line": 28,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T19:21:02.798Z",
+    "duration": 193205.242,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

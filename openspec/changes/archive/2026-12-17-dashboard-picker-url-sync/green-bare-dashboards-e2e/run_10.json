@@ -1,0 +1,2187 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel813-mobile-touch-target-floor.spec.ts",
+      "file": "hel813-mobile-touch-target-floor.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-813 mobile touch-target floor guard",
+          "file": "hel813-mobile-touch-target-floor.spec.ts",
+          "line": 82,
+          "column": 6,
+          "specs": [],
+          "suites": [
+            {
+              "title": "at 430px [sans]",
+              "file": "hel813-mobile-touch-target-floor.spec.ts",
+              "line": 85,
+              "column": 12,
+              "specs": [
+                {
+                  "title": "surface 1: mobile nav sheet / command bar",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 10234,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-nav-430-sans-1797621480602-20439@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:17:59.779Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-1e3686215189cc66a8e6",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 93,
+                  "column": 13
+                },
+                {
+                  "title": "surface 2 + D4 discriminator: settings preferences color swatch row",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 6253,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-settings-430-sans-1797621480612-96537@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:17:59.779Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-b93697a92acb73515f30",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 146,
+                  "column": 13
+                },
+                {
+                  "title": "surface 3: toast dismiss control",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5323,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-toast-430-sans-1797621486128-37985@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:06.091Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-5e35168a5c43c0d429f4",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 181,
+                  "column": 13
+                },
+                {
+                  "title": "surface 4: empty-state CTA",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4616,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-emptystate-430-sans-1797621490101-14128@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:10.071Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-fe2d029073cf6bb579da",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 200,
+                  "column": 13
+                },
+                {
+                  "title": "surface 5: ui-select trigger + option list",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4728,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-uiselect-430-sans-1797621491461-19720@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:11.422Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-a55d74c62a0aa6d5ce8a",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 257,
+                  "column": 13
+                },
+                {
+                  "title": "surface 6: panel-list zoom + dashboard-actions controls",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4819,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-panellist-430-sans-1797621494728-59489@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:14.696Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-15049b4624f52c741e77",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 294,
+                  "column": 13
+                },
+                {
+                  "title": "surface 7: Connectors page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5710,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-connectors-430-sans-1797621496191-57525@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:16.160Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-2834ab292dc64591355b",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 322,
+                  "column": 13
+                }
+              ]
+            },
+            {
+              "title": "at 768px [sans]",
+              "file": "hel813-mobile-touch-target-floor.spec.ts",
+              "line": 85,
+              "column": 12,
+              "specs": [
+                {
+                  "title": "surface 1: mobile nav sheet / command bar",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 8948,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-nav-768-sans-1797621499557-72468@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:19.522Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-ed92956788950edc9fe8",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 93,
+                  "column": 13
+                },
+                {
+                  "title": "surface 2 + D4 discriminator: settings preferences color swatch row",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5178,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-settings-768-sans-1797621501911-89601@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:21.881Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-74c0501088afec048d14",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 146,
+                  "column": 13
+                },
+                {
+                  "title": "surface 3: toast dismiss control",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5147,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-toast-768-sans-1797621507098-73188@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:27.069Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-80ad2852d98b00ab0a5b",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 181,
+                  "column": 13
+                },
+                {
+                  "title": "surface 4: empty-state CTA",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4903,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-emptystate-768-sans-1797621508532-32183@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:28.491Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-0aacc63969bb2ad26e9f",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 200,
+                  "column": 13
+                },
+                {
+                  "title": "surface 5: ui-select trigger + option list",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5159,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-uiselect-768-sans-1797621512265-74875@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:32.225Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-0591eaab70b04715e2db",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 257,
+                  "column": 13
+                },
+                {
+                  "title": "surface 6: panel-list zoom + dashboard-actions controls",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4979,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-panellist-768-sans-1797621513445-53424@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:33.411Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-a654d20b3122c64509cc",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 294,
+                  "column": 13
+                },
+                {
+                  "title": "surface 7: Connectors page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 6010,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-connectors-768-sans-1797621517419-25575@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:37.392Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-359832e1cca0114cadca",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 322,
+                  "column": 13
+                }
+              ]
+            },
+            {
+              "title": "at 430px [mono]",
+              "file": "hel813-mobile-touch-target-floor.spec.ts",
+              "line": 85,
+              "column": 12,
+              "specs": [
+                {
+                  "title": "surface 1: mobile nav sheet / command bar",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 9173,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-nav-430-mono-1797621518426-14132@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:38.398Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-665d34a1182b47abfde6",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 93,
+                  "column": 13
+                },
+                {
+                  "title": "surface 2 + D4 discriminator: settings preferences color swatch row",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4833,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-settings-430-mono-1797621523468-56378@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:43.416Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-466a4dc46aeeb99e05bf",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 146,
+                  "column": 13
+                },
+                {
+                  "title": "surface 3: toast dismiss control",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 5065,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-toast-430-mono-1797621527606-95362@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:47.577Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-5f57f4903e6a74d84136",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 181,
+                  "column": 13
+                },
+                {
+                  "title": "surface 4: empty-state CTA",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4589,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-emptystate-430-mono-1797621528309-49357@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:48.262Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-7008f84ecb1f890fdf0f",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 200,
+                  "column": 13
+                },
+                {
+                  "title": "surface 5: ui-select trigger + option list",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 5423,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-uiselect-430-mono-1797621532671-66796@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:52.649Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-ad2e3d9ffce3db4de5fc",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 257,
+                  "column": 13
+                },
+                {
+                  "title": "surface 6: panel-list zoom + dashboard-actions controls",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5367,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-panellist-430-mono-1797621532885-70415@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:52.861Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-ed044e62b4f9e65996ad",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 294,
+                  "column": 13
+                },
+                {
+                  "title": "surface 7: Connectors page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 5567,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-connectors-430-mono-1797621538115-99613@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:58.078Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-d8234b9d70918d773dd8",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 322,
+                  "column": 13
+                }
+              ]
+            },
+            {
+              "title": "at 768px [mono]",
+              "file": "hel813-mobile-touch-target-floor.spec.ts",
+              "line": 85,
+              "column": 12,
+              "specs": [
+                {
+                  "title": "surface 1: mobile nav sheet / command bar",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 8812,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-nav-768-mono-1797621538261-50247@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:18:58.236Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-9ae6cc7934316a6a3509",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 93,
+                  "column": 13
+                },
+                {
+                  "title": "surface 2 + D4 discriminator: settings preferences color swatch row",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4575,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-settings-768-mono-1797621543681-13109@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:03.655Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-6dc946b51a7de571d211",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 146,
+                  "column": 13
+                },
+                {
+                  "title": "surface 3: toast dismiss control",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4940,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-toast-768-mono-1797621547082-52011@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:07.056Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-5b60904eedb62578d7c5",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 181,
+                  "column": 13
+                },
+                {
+                  "title": "surface 4: empty-state CTA",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4297,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-emptystate-768-mono-1797621548270-72257@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:08.237Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-681bae7b40a59a5b004b",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 200,
+                  "column": 13
+                },
+                {
+                  "title": "surface 5: ui-select trigger + option list",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 4552,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-uiselect-768-mono-1797621552033-83802@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:12.004Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-cd05198173b13e1f8a3c",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 257,
+                  "column": 13
+                },
+                {
+                  "title": "surface 6: panel-list zoom + dashboard-actions controls",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 4510,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-panellist-768-mono-1797621552570-94446@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:12.542Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-40a46abfed822cb1e42c",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 294,
+                  "column": 13
+                },
+                {
+                  "title": "surface 7: Connectors page",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 30000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "parallelIndex": 1,
+                          "status": "passed",
+                          "duration": 5429,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel813-connectors-768-mono-1797621556588-27478@example.com\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:19:16.564Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "04df1592d3dcd5eea782-c3de2fec414161f66c22",
+                  "file": "hel813-mobile-touch-target-floor.spec.ts",
+                  "line": 322,
+                  "column": 13
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel910-pipeline-to-dashboard-flow.spec.ts",
+      "file": "hel910-pipeline-to-dashboard-flow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof)",
+          "file": "hel910-pipeline-to-dashboard-flow.spec.ts",
+          "line": 80,
+          "column": 6,
+          "specs": [
+            {
+              "title": "New pipeline with a manually-entered ('pasted') table -> three table Outputs -> all placed on a dashboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14097,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel910-full-flow-1797621557086-92824@example.com\n"
+                        },
+                        {
+                          "text": "HEL-910 flow: 25 interactions (see file header note on the budget).\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:17.064Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "73e1137e54253b8d6152-36c7876e3f6c091a91f0",
+              "file": "hel910-pipeline-to-dashboard-flow.spec.ts",
+              "line": 81,
+              "column": 7
+            }
+          ]
+        },
+        {
+          "title": "HEL-910 place an already-existing Output on a dashboard (<= 2 interactions)",
+          "file": "hel910-pipeline-to-dashboard-flow.spec.ts",
+          "line": 204,
+          "column": 6,
+          "specs": [
+            {
+              "title": "empty-state 'Add panel' CTA -> click the Output card places it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3022,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel910-existing-output-1797621571187-51405@example.com\n"
+                        },
+                        {
+                          "text": "HEL-910 existing-Output placement: 2 interactions.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:31.166Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "73e1137e54253b8d6152-50dbcb6af22ad07ef2d3",
+              "file": "hel910-pipeline-to-dashboard-flow.spec.ts",
+              "line": 205,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-hovered-ancestor.spec.ts",
+      "file": "state-surface-contrast-guard-hovered-ancestor.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2099 state-surface contrast guard: hovered ancestors",
+          "file": "state-surface-contrast-guard-hovered-ancestor.spec.ts",
+          "line": 30,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a hover wash equal to the hovered row surface fails; a visible hover passes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 487,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-866 guard] view \"hovered-ancestor fixture\" (light): 3 visible interactive element(s), sampled 3\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:22.003Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "208f9b00ddadb6ad5856-8001789a04c4e5aac767",
+              "file": "state-surface-contrast-guard-hovered-ancestor.spec.ts",
+              "line": 33,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-narrow-1000.spec.ts",
+      "file": "state-surface-contrast-guard-narrow-1000.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard (compact spine at 1000px)",
+          "file": "state-surface-contrast-guard-narrow-1000.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "1000px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 24234,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621562530-75838@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1000\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1000:sidebar-rail\" (dark): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1000\" (dark): 23 visible interactive element(s), sampled 23\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1000px (dark) in view \"/pipelines/:id@1000\" (doc id 22)\n"
+                        },
+                        {
+                          "text": "[HEL-2110 guard] unselected spine row menu trigger probed at 1000px (dark) in view \"/pipelines/:id@1000\" (doc id 28)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 79, resolved=79, unresolved=0, pass=38, fail=0, advisory=41 — 48% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@1000(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:22.500Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "52627bf82a9f81d2e539-a38258f0e63627ab9c72",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "pipeline-detail @1000px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "1000px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 23342,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621574229-45177@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1000\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1000:sidebar-rail\" (light): 6 visible interactive element(s), sampled 6\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@1000\" (light): 23 visible interactive element(s), sampled 23\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 1000px (light) in view \"/pipelines/:id@1000\" (doc id 22)\n"
+                        },
+                        {
+                          "text": "[HEL-2110 guard] unselected spine row menu trigger probed at 1000px (light) in view \"/pipelines/:id@1000\" (doc id 28)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 79, resolved=79, unresolved=0, pass=38, fail=0, advisory=41 — 48% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@1000(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:34.200Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "52627bf82a9f81d2e539-40ea192752f7bfa6e0f7",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "state-surface-contrast-guard-narrow-1100-768.spec.ts",
+      "file": "state-surface-contrast-guard-narrow-1100-768.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-866 state-surface contrast guard (narrow viewports)",
+          "file": "state-surface-contrast-guard-narrow-1100-768.spec.ts",
+          "line": 9,
+          "column": 6,
+          "specs": [
+            {
+              "title": "/home @1100px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "1100px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11871,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621586771-93794@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1100\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@1100:sidebar-rail\" (dark): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@1100\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 39, resolved=39, unresolved=0, pass=17, fail=0, advisory=22 — 44% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@1100(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:46.741Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-4865e2d259ef5ff85ef8",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/home @1100px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "1100px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12249,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621597594-41301@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1100\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@1100:sidebar-rail\" (light): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@1100\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 39, resolved=39, unresolved=0, pass=17, fail=0, advisory=22 — 44% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@1100(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:57.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-a93c01f9528862d49adb",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @1100px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "1100px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13160,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621598663-25656@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1100\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@1100:sidebar-rail\" (dark): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@1100\" (dark): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@1100\" at 1100px: row=17, trigger=19, test-connection=18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 43, resolved=43, unresolved=0, pass=15, fail=0, advisory=28 — 35% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@1100(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:19:58.619Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-b1cb01f95de30808766e",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @1100px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "1100px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13087,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621609841-11942@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@1100\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@1100:sidebar-rail\" (light): 0 visible interactive element(s), sampled 0\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@1100\" (light): 11 visible interactive element(s), sampled 11\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@1100\" at 1100px: row=17, trigger=19, test-connection=18\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 43, resolved=43, unresolved=0, pass=15, fail=0, advisory=28 — 35% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@1100(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:09.811Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-76897f7938d61a43e0c1",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "pipeline-detail @768px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 12797,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621611822-12003@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@768\" (dark): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 768px (dark) in view \"/pipelines/:id@768\" (doc id 11)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 45, resolved=45, unresolved=0, pass=18, fail=5, advisory=22 — 51% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#29) (hover)\n  [dark] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#30) (hover)\n  [dark] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#31) (hover)\n  [dark] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] [current] (#32) (hover)\n  [dark] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#33) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@768(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:11.788Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-92adef359c5a484ea69c",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "pipeline-detail @768px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13164,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621622934-10327@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/pipelines/:id@768\" (light): 14 visible interactive element(s), sampled 14\n"
+                        },
+                        {
+                          "text": "[HEL-1649 guard] \"Refresh sample of HEL-866 Guard Source\" probed at 768px (light) in view \"/pipelines/:id@768\" (doc id 11)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 45, resolved=45, unresolved=0, pass=18, fail=5, advisory=22 — 51% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#29) (hover)\n  [light] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#30) (hover)\n  [light] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#31) (hover)\n  [light] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] [current] (#32) (hover)\n  [light] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#33) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/pipelines/:id@768(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:22.905Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-1a61cabced9acc0b2864",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/dashboards @768px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8358,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621624633-82780@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards@768\" (dark): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 23, resolved=23, unresolved=0, pass=7, fail=5, advisory=11 — 52% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#8) (hover)\n  [dark] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] [current] (#9) (hover)\n  [dark] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#10) (hover)\n  [dark] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#11) (hover)\n  [dark] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#12) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards@768(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:24.593Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-eb7e7604950e0547f389",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/dashboards @768px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8430,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621632989-59489@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/dashboards@768\" (light): 3 visible interactive element(s), sampled 3\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 23, resolved=23, unresolved=0, pass=7, fail=5, advisory=11 — 52% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#8) (hover)\n  [light] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] [current] (#9) (hover)\n  [light] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#10) (hover)\n  [light] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#11) (hover)\n  [light] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#12) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/dashboards@768(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:32.959Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-c6bae6e881be3886a040",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/home @768px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9318,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621636109-51274@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (dark): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@768\" (dark): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 33, resolved=33, unresolved=0, pass=9, fail=5, advisory=19 — 42% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] [current] (#12) (hover)\n  [dark] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#13) (hover)\n  [dark] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#14) (hover)\n  [dark] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#15) (hover)\n  [dark] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@768(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:36.075Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-5fa420f59362841e9fdb",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/home @768px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9231,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621641424-48392@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (light): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/home@768\" (light): 9 visible interactive element(s), sampled 9\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 33, resolved=33, unresolved=0, pass=9, fail=5, advisory=19 — 42% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 5 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] [current] (#12) (hover)\n  [light] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#13) (hover)\n  [light] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] (#14) (hover)\n  [light] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#15) (hover)\n  [light] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#16) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/home@768(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:41.395Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-8cb9fd717dc3fea1757a",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @768px: every interactive state background differs measurably from its resolved backdrop (dark)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 11586,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621645427-53782@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (dark): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@768\" (dark): 13 visible interactive element(s), sampled 13\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@768\" at 768px: row=12, trigger=13 (Test connection is a menu item here, not mounted)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 41, resolved=41, unresolved=0, pass=9, fail=6, advisory=26 — 37% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 6 reviewed exemption(s) applied (see the isExempt comment above):\n  [dark] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#16) (hover)\n  [dark] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#17) (hover)\n  [dark] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] [current] (#18) (hover)\n  [dark] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#19) (hover)\n  [dark] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#20) (hover)\n  [dark] /connectors@768 :: div[role=region] \"NameKindBase URLCredentialDependentsUpda\" aria=\"Connectors table\" [connectors-page__scroll] (#2) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@768(dark)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:45.400Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-88038c50882192f9ca5c",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            },
+            {
+              "title": "/connectors @768px: every interactive state background differs measurably from its resolved backdrop (light)",
+              "ok": true,
+              "tags": [
+                "768px:"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11381,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel866-guard-1797621650666-41071@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"chrome@768\" (light): 8 visible interactive element(s), sampled 8\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] view \"/connectors@768\" (light): 13 visible interactive element(s), sampled 13\n"
+                        },
+                        {
+                          "text": "[HEL-1805 guard] connector controls probed in \"/connectors@768\" at 768px: row=12, trigger=13 (Test connection is a menu item here, not mounted)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] elements probed: 41, resolved=41, unresolved=0, pass=9, fail=6, advisory=26 — 37% of probes are pass/fail-ASSERTED (the rest is advisory: a channel other than background conveyed the state, gates nothing here).\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] 6 reviewed exemption(s) applied (see the isExempt comment above):\n  [light] chrome@768 :: a \"Home\" aria=\"Home\" [bottom-nav__tab] (#16) (hover)\n  [light] chrome@768 :: a \"Dashboards\" aria=\"Dashboards\" [bottom-nav__tab] (#17) (hover)\n  [light] chrome@768 :: a \"Data\" aria=\"Data\" [bottom-nav__tab] [current] (#18) (hover)\n  [light] chrome@768 :: a \"Pipelines\" aria=\"Pipelines\" [bottom-nav__tab] (#19) (hover)\n  [light] chrome@768 :: button \"Me\" aria=\"Me\" [bottom-nav__tab] (#20) (hover)\n  [light] /connectors@768 :: div[role=region] \"NameKindBase URLCredentialDependentsUpda\" aria=\"Connectors table\" [connectors-page__scroll] (#2) (hover)\n"
+                        },
+                        {
+                          "text": "[HEL-866 guard] cell \"/connectors@768(light)\" unresolvedFraction=0.000\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:20:50.633Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4a51b14e21cd098e9f7f-5d4be4ab27bf218741d5",
+              "file": "support/state-surface-contrast-guard-narrow.ts",
+              "line": 105,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T19:17:59.032Z",
+    "duration": 183149.753,
+    "expected": 45,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

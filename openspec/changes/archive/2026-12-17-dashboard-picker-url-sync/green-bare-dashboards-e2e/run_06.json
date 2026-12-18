@@ -1,0 +1,2388 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1750-actions-menu-viewport-fit.spec.ts",
+      "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "rail: no phantom page scroll and no row shift on hover (1280x400, dark)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7874,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1750-guard-dark-1797620755819-74901@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 877
+                    },
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 368
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:05:55.138Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5785759176ca2dc042a-b011ae1e194c03d5c6b5",
+          "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+          "line": 102,
+          "column": 7
+        },
+        {
+          "title": "rail: hovering the last row, scrolled to its end, does not shift it (1280x400, dark)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7284,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1750-guard-last-dark-1797620763087-14891@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 874
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 366
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:06:03.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5785759176ca2dc042a-870f0ac0b1eb7da76843",
+          "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+          "line": 146,
+          "column": 7
+        },
+        {
+          "title": "rail: no phantom page scroll and no row shift on hover (1280x400, light)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7124,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1750-guard-light-1797620770373-50634@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 876
+                    },
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 366
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:06:10.350Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5785759176ca2dc042a-e4562f6a293223998789",
+          "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+          "line": 102,
+          "column": 7
+        },
+        {
+          "title": "rail: hovering the last row, scrolled to its end, does not shift it (1280x400, light)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7114,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1750-guard-last-light-1797620777509-60314@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 872
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 14
+                    },
+                    {
+                      "title": "the dashboard list's entrance animations settle",
+                      "duration": 122
+                    }
+                  ],
+                  "startTime": "2026-12-18T19:06:17.480Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c5785759176ca2dc042a-a276a0e76cd3d7468b2b",
+          "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+          "line": 146,
+          "column": 7
+        }
+      ],
+      "suites": [
+        {
+          "title": "HEL-1750 actions menu fits the viewport",
+          "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+          "line": 191,
+          "column": 6,
+          "specs": [
+            {
+              "title": "desktop: last dashboard-list row's menu is fully reachable in a short viewport",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6686,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1750-rail-1797620784627-6502@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "the dashboard list's entrance animations settle",
+                          "duration": 434
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:24.601Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c5785759176ca2dc042a-f2232a30e0297dd7fff9",
+              "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+              "line": 192,
+              "column": 7
+            }
+          ],
+          "suites": [
+            {
+              "title": "phone",
+              "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+              "line": 221,
+              "column": 8,
+              "specs": [
+                {
+                  "title": "phone (short, touch-sized): the step sheet's Step actions menu is fully reachable",
+                  "ok": true,
+                  "tags": [],
+                  "tests": [
+                    {
+                      "timeout": 120000,
+                      "annotations": [],
+                      "expectedStatus": "passed",
+                      "projectId": "dev",
+                      "projectName": "dev",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "parallelIndex": 0,
+                          "status": "passed",
+                          "duration": 5047,
+                          "errors": [],
+                          "stdout": [
+                            {
+                              "text": "[HEL-1300 e2e] throwaway user: hel1750-phone-1797620791320-69007@example.test\n"
+                            }
+                          ],
+                          "stderr": [],
+                          "retry": 0,
+                          "startTime": "2026-12-18T19:06:31.293Z",
+                          "annotations": [],
+                          "attachments": []
+                        }
+                      ],
+                      "status": "expected"
+                    }
+                  ],
+                  "id": "c5785759176ca2dc042a-14eda8e046a89bff6515",
+                  "file": "hel1750-actions-menu-viewport-fit.spec.ts",
+                  "line": 226,
+                  "column": 9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1759-popover-keyboard-focus.spec.ts",
+      "file": "hel1759-popover-keyboard-focus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "phone light: the appearance editor trigger is hidden, so the editor cases run on desktop only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 4569,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1759-hidden-light-1797620755811-55429@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T19:05:55.140Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cbc3efca37a888d404b-5b5ab0846955991ad4ca",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 107,
+          "column": 7
+        },
+        {
+          "title": "phone dark: the appearance editor trigger is hidden, so the editor cases run on desktop only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 3843,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel1759-hidden-dark-1797620792689-85916@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T19:06:32.663Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3cbc3efca37a888d404b-296f8c6488c7c9090bd7",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 107,
+          "column": 7
+        }
+      ],
+      "suites": [
+        {
+          "title": "HEL-1759 desktop light",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 119,
+          "column": 10,
+          "specs": [
+            {
+              "title": "appearance editor: a failed keyboard save keeps it open, the pick intact and focus on Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5099,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-save-desktop-light-1797620759784-22180@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 8
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:05:59.756Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-85050890e0614d10baca",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 125,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: Shift+Tab from the first preset closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4058,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-back-desktop-light-1797620764887-41982@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 4
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:04.862Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-be2bb6704beecd956b47",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 190,
+              "column": 11
+            },
+            {
+              "title": "actions menu: Shift+Tab from the first item closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5200,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-menu-desktop-light-1797620768960-77849@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:08.926Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-40f657531070e5e46625",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 209,
+              "column": 11
+            },
+            {
+              "title": "actions menu: forward Tab off the last item closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5503,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-menu-desktop-light-1797620774163-59587@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 4
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:14.138Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-4a31dc19e79cd60a0d9a",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 261,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: forward Tab off Save closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4061,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-editor-desktop-light-1797620779674-35106@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 5
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:19.648Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-5c38f0685a99e3870d1b",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 305,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1759 phone light",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 119,
+          "column": 10,
+          "specs": [
+            {
+              "title": "appearance editor: a failed keyboard save keeps it open, the pick intact and focus on Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 129,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:23.716Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 129,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-075b41293c2f7897c879",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 125,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: Shift+Tab from the first preset closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 194,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 22,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:23.744Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 194,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-629e72e728d7f36bc9ac",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 190,
+              "column": 11
+            },
+            {
+              "title": "actions menu: Shift+Tab from the first item closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4369,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-menu-phone-light-1797620783795-32389@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:23.773Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-58ec189afe45d8f85ec3",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 209,
+              "column": 11
+            },
+            {
+              "title": "actions menu: forward Tab off the last item closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4467,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-menu-phone-light-1797620788178-56166@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:28.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-9c31e3c31575a8086aa9",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 261,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: forward Tab off Save closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 309,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 30,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:32.624Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 309,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-d2af5f727bd6f2120ff9",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 305,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1759 desktop dark",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 119,
+          "column": 10,
+          "specs": [
+            {
+              "title": "appearance editor: a failed keyboard save keeps it open, the pick intact and focus on Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5261,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-save-desktop-dark-1797620796534-26865@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 7
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:36.512Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-bcce68d0ab5860ad2cca",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 125,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: Shift+Tab from the first preset closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4064,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-back-desktop-dark-1797620801814-2016@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 11
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:41.781Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-e825831a8dec934c3c9e",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 190,
+              "column": 11
+            },
+            {
+              "title": "actions menu: Shift+Tab from the first item closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5485,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-menu-desktop-dark-1797620805881-4964@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:45.854Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-4d229fbe2c0909bd98a3",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 209,
+              "column": 11
+            },
+            {
+              "title": "actions menu: forward Tab off the last item closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5570,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-menu-desktop-dark-1797620811371-68570@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:51.345Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-6b097b9898bc2e0ad7f0",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 261,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: forward Tab off Save closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4195,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-editor-desktop-dark-1797620816951-94870@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 10
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:06:56.922Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-2490e0102d7ff43240c4",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 305,
+              "column": 11
+            }
+          ]
+        },
+        {
+          "title": "HEL-1759 phone dark",
+          "file": "hel1759-popover-keyboard-focus.spec.ts",
+          "line": 119,
+          "column": 10,
+          "specs": [
+            {
+              "title": "appearance editor: a failed keyboard save keeps it open, the pick intact and focus on Save",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 129,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 28,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:01.124Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 129,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-55ab62d41927fee216d5",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 125,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: Shift+Tab from the first preset closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 194,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 26,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:01.158Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 194,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-d59b3c1debb0192da395",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 190,
+              "column": 11
+            },
+            {
+              "title": "actions menu: Shift+Tab from the first item closes it and focuses its trigger",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4663,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-menu-phone-dark-1797620821217-74539@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:01.191Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-b620bcafd1c6862c1ac1",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 209,
+              "column": 11
+            },
+            {
+              "title": "actions menu: forward Tab off the last item closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4382,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1759-fwd-menu-phone-dark-1797620825888-39202@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 9
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:07:05.861Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-b3826e4bec115191d5be",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 261,
+              "column": 11
+            },
+            {
+              "title": "appearance editor: forward Tab off Save closes it and moves on to the next control",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                        "line": 309,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "skipped",
+                      "duration": 28,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:10.250Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "the appearance editor trigger is rendered but hidden at 768 and 390, so there is no phone editor to drive",
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel1759-popover-keyboard-focus.spec.ts",
+                            "line": 309,
+                            "column": 14
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "3cbc3efca37a888d404b-a2e399cf7669560d95a4",
+              "file": "hel1759-popover-keyboard-focus.spec.ts",
+              "line": 305,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+      "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1773 dashboard grantees open a shared dashboard",
+          "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+          "line": 53,
+          "column": 6,
+          "specs": [
+            {
+              "title": "viewer grantee: signing in lands on their own dashboard, not a newer shared one",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1975,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1773-owner-1797620796359-98666@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1773-viewer-1797620796615-97898@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1773-editor-1797620796891-211@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1773-stranger-1797620797173-43921@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:36.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e50fea9dc3833d078169-b26507cdb7c371d403b4",
+              "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+              "line": 262,
+              "column": 7
+            },
+            {
+              "title": "viewer grantee opens the shared dashboard read-only, through per-panel routes only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [
+                    {
+                      "type": "viewer-list",
+                      "description": "includes=2"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2803,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:40.573Z",
+                      "annotations": [
+                        {
+                          "type": "viewer-list",
+                          "description": "includes=2"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e50fea9dc3833d078169-f5e973998e47d0498e60",
+              "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+              "line": 270,
+              "column": 7
+            },
+            {
+              "title": "viewer grantee: Home lists the shared dashboard with the Shared marker",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1734,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:43.386Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e50fea9dc3833d078169-a653cf8af3d48ae11d3b",
+              "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+              "line": 346,
+              "column": 7
+            },
+            {
+              "title": "viewer grantee opens the shared dashboard on a phone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2219,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:45.133Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e50fea9dc3833d078169-0e93b821d33d03d0b364",
+              "file": "hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts",
+              "line": 356,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1782-viewer-shell.spec.ts",
+      "file": "hel1782-viewer-shell.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1782 read-only viewer shell",
+          "file": "hel1782-viewer-shell.spec.ts",
+          "line": 126,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a user who owns nothing lands on the newest shared dashboard, read-only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2071,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1782-owner-1797620807401-41111@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1782-viewer-1797620807672-1571@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1782-editor-1797620807931-80674@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:47.395Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a201c632705b1b6d026-02be55ce163df409dcb7",
+              "file": "hel1782-viewer-shell.spec.ts",
+              "line": 207,
+              "column": 7
+            },
+            {
+              "title": "Home and the sidebar entry offer the first-run drop zone to a shared-only user",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4583,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:50.979Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a201c632705b1b6d026-ccb50f6e55e57a6fee39",
+              "file": "hel1782-viewer-shell.spec.ts",
+              "line": 251,
+              "column": 7
+            },
+            {
+              "title": "viewer on a phone: View only on the meta line, one Shared badge, refresh on per-panel routes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:06:55.572Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a201c632705b1b6d026-cff935d55db1e32f2221",
+              "file": "hel1782-viewer-shell.spec.ts",
+              "line": 297,
+              "column": 7
+            },
+            {
+              "title": "editor on a phone: no View only, no Share on the shared row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2107,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:00.358Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a201c632705b1b6d026-da69581f8ec688fadae0",
+              "file": "hel1782-viewer-shell.spec.ts",
+              "line": 346,
+              "column": 7
+            },
+            {
+              "title": "the owner sees no View only and no Build your own entry",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1827,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:02.475Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8a201c632705b1b6d026-cf61d5e4301ecfebc2dc",
+              "file": "hel1782-viewer-shell.spec.ts",
+              "line": 371,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1818-compact-counter-single-error.spec.ts",
+      "file": "hel1818-compact-counter-single-error.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1818 compact counter rejection shows and announces once (real backend)",
+          "file": "hel1818-compact-counter-single-error.spec.ts",
+          "line": 83,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a rejected step renders the message once (dark, 390px)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4896,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1818-once-dark-390-1797620824419-83909@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:04.379Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0e3a76930480398ca468-028ec743aeaa59ad4673",
+              "file": "hel1818-compact-counter-single-error.spec.ts",
+              "line": 88,
+              "column": 11
+            },
+            {
+              "title": "a rejected step renders the message once (dark, 1440px)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4954,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1818-once-dark-1440-1797620829308-67375@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:09.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0e3a76930480398ca468-b03d6865762fc5b540be",
+              "file": "hel1818-compact-counter-single-error.spec.ts",
+              "line": 88,
+              "column": 11
+            },
+            {
+              "title": "a rejected step renders the message once (light, 390px)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6101,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1818-once-light-390-1797620834267-58940@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:14.242Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0e3a76930480398ca468-6f6806f74525ea23c64a",
+              "file": "hel1818-compact-counter-single-error.spec.ts",
+              "line": 88,
+              "column": 11
+            },
+            {
+              "title": "a rejected step renders the message once (light, 1440px)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6234,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1818-once-light-1440-1797620840374-30710@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:20.350Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0e3a76930480398ca468-3c65c96223b6e4208710",
+              "file": "hel1818-compact-counter-single-error.spec.ts",
+              "line": 88,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1880-form-enter-submit.spec.ts",
+      "file": "hel1880-form-enter-submit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1880 Enter submit (390x844 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5909,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-390-light-1797620830312-92105@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:10.289Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-30c13eddb7b86fe39d42",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5640,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-390-light-1797620836226-65110@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:16.204Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-bcd3219e675ee3a47e04",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 Enter submit (390x844 dark)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5956,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-390-dark-1797620841874-30772@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:21.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-9d6487657442b7eef562",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5891,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-390-dark-1797620847834-34053@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:27.812Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-1b912ec91e96dec4cbb0",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 Enter submit (1280x800 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 98,
+          "column": 8,
+          "specs": [
+            {
+              "title": "valid Enter adds one row and shows no field error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6064,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-valid-1280-light-1797620853732-48350@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:33.709Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-c18dfbbfd4339629df76",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 102,
+              "column": 9
+            },
+            {
+              "title": "Enter on an empty required field adds no row and shows no success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5579,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-empty-1280-light-1797620859802-50683@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:39.779Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-6932c2f5490817b2c4e0",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 125,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-1880 two quick Enters (1280x800 light)",
+          "file": "hel1880-form-enter-submit.spec.ts",
+          "line": 151,
+          "column": 6,
+          "specs": [
+            {
+              "title": "exactly one row while the first request is pending",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7710,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1880-double-1797620865384-48532@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:45.364Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f85cd92fa7c8fea20864-56282165f0875fd7bc67",
+              "file": "hel1880-form-enter-submit.spec.ts",
+              "line": 155,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1899-rest-form-pagination.spec.ts",
+      "file": "hel1899-rest-form-pagination.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1899 REST form pagination, live",
+          "file": "hel1899-rest-form-pagination.spec.ts",
+          "line": 89,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a configured style reaches infer, create and the stored row exactly; no key when unset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8995,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1899-paging-1797620846613-73103@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:26.594Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c6937cc6121006e3f110-05997f96a12a375fe9e0",
+              "file": "hel1899-rest-form-pagination.spec.ts",
+              "line": 90,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1907-edit-source-settings.spec.ts",
+      "file": "hel1907-edit-source-settings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1907 edit source settings, live",
+          "file": "hel1907-edit-source-settings.spec.ts",
+          "line": 59,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a tuning edit sends only the touched key; an endpoint edit confirms first; untouched keys survive",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6441,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1907-edit-1797620855618-65268@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:07:35.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aa030acff3a56abfd4ff-eff2850d5b5383192741",
+              "file": "hel1907-edit-source-settings.spec.ts",
+              "line": 60,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T19:05:54.503Z",
+    "duration": 118706.625,
+    "expected": 44,
+    "skipped": 6,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

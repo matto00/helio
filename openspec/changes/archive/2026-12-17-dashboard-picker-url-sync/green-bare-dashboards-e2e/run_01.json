@@ -1,0 +1,1541 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+      "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1090 assembled form panel — keyboard + screen-reader audit (real backend)",
+          "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the panel exposes a computed role and accessible name in the dashboard grid, distinct from the form's own",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5023,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-panel-role-1797619854737-65258@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:54.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-d093da1ae63d886d56a9",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 23,
+              "column": 7
+            },
+            {
+              "title": "an asynchronously-arriving server error is measured for live-region text change",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4906,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-live-region-1797619859234-74708@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:59.210Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-1359b62a3b1448582aea",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 68,
+              "column": 7
+            },
+            {
+              "title": "HEL-1158 re-measurement: submit-button fold position, same-frame re-announcement, and error-text duplication on the assembled panel",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5605,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-hel1158-remeasure-1797619864143-15916@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure][dark] submit button bottom vs panel body bottom: overflowPx=403.19\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure][light] submit button bottom vs panel body bottom: overflowPx=-11.81\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure] same-frame clear/refill: still unmeasurable-by-this-harness whether a real AT re-announces identical text; DOM-level clear-then-reset via flushSync is unchanged from HEL-1158's original finding — STILL HOLDS (unchanged).\n"
+                        },
+                        {
+                          "text": "[HEL-1158 remeasure] duplicated error text: summary=\"Note is required Quantity is required Tally is required\" fieldError=\"Note is required\" duplicated=true — STILL HOLDS (unchanged) if true.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:04.124Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b782b8beada184742ee-2513eb6317a2b45259c4",
+              "file": "hel1090-form-panel-assembled-a11y-aria-live.spec.ts",
+              "line": 124,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+      "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1090 assembled form panel — keyboard + screen-reader audit (real backend)",
+          "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "tab order matches authored field order across every control type, keyboard-only submit succeeds",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5649,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-tab-order-1797619854737-91904@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:54.140Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8642203cbcb93273dbc5-546a4b65fefa79fa0146",
+              "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "focus stays on submit while pending, moves predictably on success, and lands on the invalid field after a genuine server rejection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5514,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1090-focus-management-1797619859859-50729@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:59.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8642203cbcb93273dbc5-745944c806e71184a371",
+              "file": "hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts",
+              "line": 134,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1094-sse-fan-out-panel-refresh.spec.ts",
+      "file": "hel1094-sse-fan-out-panel-refresh.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1094 SSE fan-out panel refresh (real backend, default tick interval)",
+          "file": "hel1094-sse-fan-out-panel-refresh.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a form panel submit's downstream auto-run visibly refreshes a bound table panel, with a computed a11y announcement, and survives a second run",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 16591,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1094-fanout-1797619865382-1707@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:05.360Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "4ba4d6a6f3689e3165b2-bdce288b911deace7c66",
+              "file": "hel1094-sse-fan-out-panel-refresh.spec.ts",
+              "line": 32,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+      "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1095 optimistic pending/rollback ARIA state (real backend)",
+          "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+          "line": 103,
+          "column": 6,
+          "specs": [
+            {
+              "title": "aria-busy is true while pending and clears on reconciliation (dark theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4410,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1095-busy-dark-1797619869757-2138@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:09.737Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bb110b2d42eb43eef041-286954c3ac4db7c3a25c",
+              "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+              "line": 107,
+              "column": 9
+            },
+            {
+              "title": "rejected submit rolls back with an announced error, computed ARIA only (dark theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4360,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1095-rollback-dark-1797619874172-60103@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:14.152Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bb110b2d42eb43eef041-af1c33a9c96ea808f6c3",
+              "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+              "line": 185,
+              "column": 9
+            },
+            {
+              "title": "aria-busy is true while pending and clears on reconciliation (light theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5468,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1095-busy-light-1797619878536-19888@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:18.518Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bb110b2d42eb43eef041-66c0b891ad7e9f8e67e3",
+              "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+              "line": 107,
+              "column": 9
+            },
+            {
+              "title": "rejected submit rolls back with an announced error, computed ARIA only (light theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6150,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1095-rollback-light-1797619884012-13851@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:23.991Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bb110b2d42eb43eef041-16bc49262ab2f16a5c2b",
+              "file": "hel1095-optimistic-pending-writing-panel-a11y.spec.ts",
+              "line": 185,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1096-run-to-update-affordance.spec.ts",
+      "file": "hel1096-run-to-update-affordance.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1096 run-to-update affordance (real backend)",
+          "file": "hel1096-run-to-update-affordance.spec.ts",
+          "line": 15,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a denied form submit shows the specific-rule toast; clicking 'Run to update' submits a real run that refreshes the bound panel via the existing SSE fan-out",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6317,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1096-success-1797619881987-38806@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 51
+                        }
+                      ],
+                      "startTime": "2026-12-18T18:51:21.961Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "24200ec2e1eed957697f-a8d63169afb056d77ddb",
+              "file": "hel1096-run-to-update-affordance.spec.ts",
+              "line": 131,
+              "column": 7
+            },
+            {
+              "title": "a guard-rejected 'Run to update' (429) shows a distinct rate/concurrency-limited message, never the gate-denial copy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6320,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1096-guard-429-1797619888310-66727@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:28.286Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "24200ec2e1eed957697f-6de6088ea603c4a4408b",
+              "file": "hel1096-run-to-update-affordance.spec.ts",
+              "line": 187,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+      "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1169 network-vs-rejection reconcile ARIA state (real backend)",
+          "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+          "line": 90,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a definite (400) rejection rolls back, marks the control invalid, and survives its own successful reconciliation (dark theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5263,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1169-definite-dark-1797619890168-98077@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:30.150Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b6bc40695def74590e-59ccd64b4d6ee79a4abb",
+              "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+              "line": 94,
+              "column": 9
+            },
+            {
+              "title": "an indeterminate failure whose reconciliation also fails does not roll back and announces \"couldn't confirm\", distinct from a rejection (dark theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6383,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1169-indeterminate-dark-1797619895443-39149@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:35.418Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b6bc40695def74590e-ff5812b20d26584d9aa3",
+              "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+              "line": 154,
+              "column": 9
+            },
+            {
+              "title": "a definite (400) rejection rolls back, marks the control invalid, and survives its own successful reconciliation (light theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6464,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1169-definite-light-1797619901831-11785@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:41.809Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b6bc40695def74590e-8fec6d57622bf926a23b",
+              "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+              "line": 94,
+              "column": 9
+            },
+            {
+              "title": "an indeterminate failure whose reconciliation also fails does not roll back and announces \"couldn't confirm\", distinct from a rejection (light theme)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7311,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1169-indeterminate-light-1797619908302-11743@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:48.279Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "19b6bc40695def74590e-9dbca9963117c629a83a",
+              "file": "hel1169-network-vs-rejection-reconcile-a11y.spec.ts",
+              "line": 154,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+      "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1172 multi-denial toast (real backend)",
+          "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+          "line": 11,
+          "column": 6,
+          "specs": [
+            {
+              "title": "390px light: an overflowing list shows the fade until scrolled to its end, and never paints over the toast border",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6145,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-overflow-light-1797619894640-13644@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:34.617Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-265600fde188debbbf31",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 19,
+              "column": 9
+            },
+            {
+              "title": "390px dark: an overflowing list shows the fade until scrolled to its end, and never paints over the toast border",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6057,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-overflow-dark-1797619900792-50713@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:40.770Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-a9adbfd8ffad7054485e",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 19,
+              "column": 9
+            },
+            {
+              "title": "390px: every Tab stop in an overflowing list is clear of the fade while the fade shows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 240000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5159,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-focus-fade-1797619906856-63608@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Tab stop 0 (HEL-1172 A) sits under the fade",
+                          "duration": 5
+                        },
+                        {
+                          "title": "Tab stop 1 (Run to update) sits under the fade",
+                          "duration": 5
+                        },
+                        {
+                          "title": "Tab stop 2 (HEL-1172 B) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 3 (Run to update) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 4 (HEL-1172 C) sits under the fade",
+                          "duration": 7
+                        },
+                        {
+                          "title": "Tab stop 5 (Run to update) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 6 (HEL-1172 D) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 7 (Run to update) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 8 (HEL-1172 E) sits under the fade",
+                          "duration": 7
+                        },
+                        {
+                          "title": "Tab stop 9 (Run to update) sits under the fade",
+                          "duration": 5
+                        },
+                        {
+                          "title": "Tab stop 10 (HEL-1172 F) sits under the fade",
+                          "duration": 6
+                        },
+                        {
+                          "title": "Tab stop 11 (Run to update) sits under the fade",
+                          "duration": 5
+                        }
+                      ],
+                      "startTime": "2026-12-18T18:51:46.834Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-5527205a2a8bb4e1f779",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 73,
+              "column": 7
+            },
+            {
+              "title": "1366x640 with 6 rows, light: the overflow cue has an edge treatment distinct from the card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6002,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-edge-0-light-1797619912023-65806@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 1366x640 with 6 rows light cue {\"boxShadow\":\"color(srgb 0.129412 0.113725 0.0980392 / 0.35) 0px -12px 12px -12px inset\",\"gradient\":\"linear-gradient(rgba(0, 0, 0, 0), rgb(255, 255, 255))\",\"surface\":\"rgb(255, 255, 255)\",\"frameBottom\":603,\"listBottom\":603}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:52.000Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-7480c6a2592fb9ef297d",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 149,
+              "column": 11
+            },
+            {
+              "title": "1366x640 with 6 rows, dark: the overflow cue has an edge treatment distinct from the card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5855,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-edge-0-dark-1797619918033-51428@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 1366x640 with 6 rows dark cue {\"boxShadow\":\"color(srgb 0.94902 0.937255 0.913725 / 0.35) 0px -12px 12px -12px inset\",\"gradient\":\"linear-gradient(rgba(0, 0, 0, 0), rgb(38, 35, 32))\",\"surface\":\"rgb(38, 35, 32)\",\"frameBottom\":603,\"listBottom\":603}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:51:58.010Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-95d461c165494856cbaa",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 149,
+              "column": 11
+            },
+            {
+              "title": "1440x900 after running the first two rows, light: the overflow cue has an edge treatment distinct from the card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6366,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-edge-2-light-1797619923892-78800@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 1440x900 after running the first two rows light cue {\"boxShadow\":\"color(srgb 0.129412 0.113725 0.0980392 / 0.35) 0px -12px 12px -12px inset\",\"gradient\":\"linear-gradient(rgba(0, 0, 0, 0), rgb(255, 255, 255))\",\"surface\":\"rgb(255, 255, 255)\",\"frameBottom\":863,\"listBottom\":863}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:03.871Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-0cc80625a26015e79e6d",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 149,
+              "column": 11
+            },
+            {
+              "title": "1440x900 after running the first two rows, dark: the overflow cue has an edge treatment distinct from the card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 300000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6870,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-edge-2-dark-1797619930267-6677@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 1440x900 after running the first two rows dark cue {\"boxShadow\":\"color(srgb 0.94902 0.937255 0.913725 / 0.35) 0px -12px 12px -12px inset\",\"gradient\":\"linear-gradient(rgba(0, 0, 0, 0), rgb(38, 35, 32))\",\"surface\":\"rgb(38, 35, 32)\",\"frameBottom\":863,\"listBottom\":863}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:10.243Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-23e03546c4ae7aacfaad",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 149,
+              "column": 11
+            },
+            {
+              "title": "1280px: a list that fits shows no fade",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4589,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-fits-1797619937145-31981@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:17.119Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5fda2fb55dd32be34929-4d0bf082d1a9657c9a9b",
+              "file": "hel1172-multi-denial-toast-overflow-fade.spec.ts",
+              "line": 211,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+      "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1172 multi-denial toast (real backend)",
+          "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "one toast lists every pipeline in name order, persists, exposes computed ARIA, and each row runs only its pipeline; focus never drops to body",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10807,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-rows-1797619915621-38111@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 0
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 103
+                        },
+                        {
+                          "title": "Expect \"poll toEqual\"",
+                          "duration": 102
+                        }
+                      ],
+                      "startTime": "2026-12-18T18:51:55.600Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-4b30f44d1ee51a38b053",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 34,
+              "column": 7
+            },
+            {
+              "title": "a row's pipeline link opens that pipeline's page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4966,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-link-1797619926432-4451@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:06.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-8cb1ec9bf8668eff29c4",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 117,
+              "column": 7
+            },
+            {
+              "title": "rapid identical writes leave one toast",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5237,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-storm-1797619931406-3407@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:11.384Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-8d87e15f9e9b10868377",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 129,
+              "column": 7
+            },
+            {
+              "title": "390px: every in-toast link and run action has a 44px hit region on the y axis",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5043,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-touch-1797619936645-79138@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:16.627Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-f13dbc7f8ef1613d30da",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 145,
+              "column": 7
+            },
+            {
+              "title": "390px: the single-pipeline toast's 'Run to update' has a 44px hit region",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4458,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-touch-single-1797619941699-36695@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:21.675Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-f8d34924a2951a9ef4ca",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 169,
+              "column": 7
+            },
+            {
+              "title": "390px light: the first row lines up with the icon as a single-message toast's text does",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9442,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-ref-1797619946185-69768@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-1797619949948-20513@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 390px light single=-1 multi=-1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:26.139Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-f8d6f1363b61cd15286c",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 191,
+              "column": 9
+            },
+            {
+              "title": "390px dark: the first row lines up with the icon as a single-message toast's text does",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9279,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-ref-1797619955621-63242@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-1797619959286-47085@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 390px dark single=-1 multi=-1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:35.588Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-17d710e31237eee49750",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 191,
+              "column": 9
+            },
+            {
+              "title": "1280px light: the first row lines up with the icon as a single-message toast's text does",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9141,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-ref-1797619964907-13363@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1172-align-1797619968681-24331@example.com\n"
+                        },
+                        {
+                          "text": "[HEL-1840] 1280px light single=-1 multi=-1\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:52:44.873Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1e02fb1ae51e86aa75cd-c22a4e49a24f47d45c46",
+              "file": "hel1172-multi-denial-toast-rows-and-alignment.spec.ts",
+              "line": 191,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T18:50:53.518Z",
+    "duration": 120633.123,
+    "expected": 32,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

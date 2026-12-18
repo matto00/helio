@@ -156,7 +156,9 @@ test("panel-update | a title staged on the open page is still shown, and saved, 
   // The refetch after the apply must not hide the staged title: the screen shows what the next flush writes.
   await expect(page.getByRole("heading", { name: typed }).first()).toBeVisible();
   await expect(page.getByText(prep.applied.present?.[0] ?? "", { exact: true })).toHaveCount(0);
-  await clientNavigate(page, "/dashboards");
+  // HEL-2185: bare /dashboards now redirects back to the open dashboard without unmounting the grid, so it
+  // no longer flushes staged edits. Leave the dashboard view for real so the unmount flush runs.
+  await clientNavigate(page, "/home");
   await expect
     .poll(
       async () => {
