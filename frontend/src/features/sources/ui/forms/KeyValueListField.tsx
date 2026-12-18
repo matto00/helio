@@ -5,6 +5,8 @@
 // (that collapse is deferred, filed separately); a duplicate key is flagged
 // here, non-blocking, instead.
 
+import { useId } from "react";
+
 import { TextField } from "../../../../shared/ui/TextField";
 import { IconButton } from "../../../../shared/ui/IconButton";
 import type { KeyValueEntry } from "../../hooks/useRestSourceForm";
@@ -19,6 +21,9 @@ interface KeyValueListFieldProps {
   keyPlaceholder?: string;
   valuePlaceholder?: string;
   addLabel?: string;
+  /** HEL-1717: a caller's own per-row message (null = valid). When given it REPLACES the built-in "only the last value is used"
+   *  duplicate hint, in the same `role="alert"` slot and with `aria-invalid` on the name input. Source forms pass nothing. */
+  rowError?: (entry: KeyValueEntry, index: number, entries: KeyValueEntry[]) => string | null;
 }
 
 export function KeyValueListField({
@@ -28,7 +33,9 @@ export function KeyValueListField({
   keyPlaceholder = "Name",
   valuePlaceholder = "Value",
   addLabel = "Add row",
+  rowError,
 }: KeyValueListFieldProps) {
+  const idBase = useId();
   const keyCounts = new Map<string, number>();
   for (const entry of entries) {
     const trimmedKey = entry.key.trim();
@@ -54,6 +61,9 @@ export function KeyValueListField({
       {entries.map((entry, index) => {
         const trimmedKey = entry.key.trim();
         const isDuplicate = trimmedKey !== "" && (keyCounts.get(trimmedKey) ?? 0) > 1;
+        const customError = rowError ? rowError(entry, index, entries) : null;
+        const isInvalid = rowError ? customError !== null : isDuplicate;
+        const errorId = `${idBase}-error-${index}`;
         return (
           <div className="key-value-list-field__row" key={index}>
             <TextField
@@ -61,7 +71,8 @@ export function KeyValueListField({
               onChange={(e) => updateEntry(index, "key", e.target.value)}
               placeholder={keyPlaceholder}
               aria-label={`${label} name`}
-              aria-invalid={isDuplicate}
+              aria-invalid={isInvalid}
+              aria-describedby={customError !== null ? errorId : undefined}
             />
             <TextField
               value={entry.value}
@@ -76,11 +87,17 @@ export function KeyValueListField({
               variant="ghost"
               size="sm"
             />
-            {isDuplicate && (
-              <span className="key-value-list-field__duplicate" role="alert">
-                Duplicate name &quot;{trimmedKey}&quot; — only the last value is used.
-              </span>
-            )}
+            {rowError
+              ? customError !== null && (
+                  <span id={errorId} className="key-value-list-field__error" role="alert">
+                    {customError}
+                  </span>
+                )
+              : isDuplicate && (
+                  <span className="key-value-list-field__duplicate" role="alert">
+                    Duplicate name &quot;{trimmedKey}&quot; — only the last value is used.
+                  </span>
+                )}
           </div>
         );
       })}

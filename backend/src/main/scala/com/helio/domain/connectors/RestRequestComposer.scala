@@ -49,7 +49,19 @@ private[connectors] object RestRequestComposer {
       val withQueryParams = baseUri.withQuery(Uri.Query(combinedPairs: _*))
       val uri             = injectAuthQueryParam(withQueryParams, authShape, credentialValue)
 
-      val mergedHeaders = authShape.defaultHeaders ++ resolvedHeaders // Decision 4: source wins
+      // HEL-1717 D2a: connector and source headers merge case-insensitively, the source winning (HEL-822 Decision 4), so a connector
+      // `X-A` and a source `x-a` never both go out. With no name collision the merge is the old `defaultHeaders ++ resolvedHeaders`.
+      val sourceNames       = resolvedHeaders.keySet.map(_.toLowerCase)
+      val connectorDefaults = authShape.defaultHeaders.filterNot { case (k, _) => sourceNames.contains(k.toLowerCase) }
+      // HEL-1717 D3: the connector default `Content-Type` is the body's entity content type (Pekko drops a raw `Content-Type` header),
+      // never a raw header. Read after the D2a merge, so a source `Content-Type` header removes it; used only when the request has a
+      // body and the source set no `bodyContentType`; one that does not parse falls back to `application/json`.
+      val isContentType   = (name: String) => name.equalsIgnoreCase("content-type")
+      val connectorCtType = connectorDefaults.collectFirst { case (k, v) if isContentType(k) => v }
+      val entityContentType: ContentType =
+        if (config.bodyContentType.isDefined) parsedCt
+        else connectorCtType.flatMap(v => ContentType.parse(v.trim).toOption).getOrElse(parsedCt)
+      val mergedHeaders = connectorDefaults.filterNot { case (k, _) => isContentType(k) } ++ resolvedHeaders
       val authHeaders: List[HttpHeader] = buildAuthHeaders(authShape, credentialValue)
       // Cycle-2 skeptic non-blocking note (a): a source/Connector-default header
       // colliding with the auth header's own name (e.g. "Authorization", or the
@@ -63,7 +75,7 @@ private[connectors] object RestRequestComposer {
         .toList
 
       val baseRequest = HttpRequest(method = method, uri = uri, headers = authHeaders ++ baseHeaders)
-      resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(parsedCt, b.getBytes(StandardCharsets.UTF_8))))
+      resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(entityContentType, b.getBytes(StandardCharsets.UTF_8))))
     }
   }
 

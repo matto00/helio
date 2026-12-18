@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/google-sheets-grant-status-response.schema.json",
+  "title": "GoogleSheetsGrantStatusResponse",
+  "description": "HEL-492: GET /api/google-sheets/oauth — whether the caller has a read-only Google Sheets grant. Answers { connected: false } with no other field when there is none. Never carries a token.",
+  "type": "object",
+  "properties": {
+    "connected": {
+      "type": "boolean"
+    },
+    "scopes": {
+      "description": "The Google scopes the grant holds (always includes the read-only Sheets scope).",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "grantedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": ["connected"],
+  "additionalProperties": false
+}

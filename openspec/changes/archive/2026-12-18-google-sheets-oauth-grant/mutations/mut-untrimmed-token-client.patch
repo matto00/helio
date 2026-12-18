@@ -1,0 +1,5 @@
+--- a/backend/src/main/scala/com/helio/api/GoogleSheetsWiring.scala
++++ b/backend/src/main/scala/com/helio/api/GoogleSheetsWiring.scala
+@@ -1,1 +1,1 @@
+-      new GoogleTokenClient(googleClientId, googleClientSecret, redirectUri.getOrElse("")) {
++      new GoogleTokenClient(googleClientId, googleClientSecret, settings.redirectUri.getOrElse("")) {

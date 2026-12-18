@@ -73,6 +73,9 @@ final case class GoogleProfile(sub: String, email: Option[String], name: Option[
 final case class AuthErrorResponse(message: String, code: String)
 /** HEL-1857: the body of `POST /api/auth/google/start`. Contract: `schemas/auth/google-oauth-start-response.schema.json`. */
 final case class GoogleOAuthStartResponse(authorizationUrl: String)
+/** HEL-492: `GET /api/google-sheets/oauth`. `{connected: false}` or, once connected, the granted scopes and timestamps (absent
+ *  fields are omitted). Never a token. Contract: `schemas/auth/google-sheets-grant-status-response.schema.json`. */
+final case class GoogleSheetsGrantStatusResponse(connected: Boolean, scopes: Option[Vector[String]], grantedAt: Option[String], updatedAt: Option[String])
 final case class UserPreferencePayload(zoomLevel: Option[Double], accentColor: Option[String], dashboardId: Option[String])
 final case class UpdateUserPreferenceRequest(fields: Vector[String], user: UserPreferencePayload)
 
@@ -107,6 +110,7 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val authResponseFormat: RootJsonFormat[AuthResponse]       = jsonFormat2(AuthResponse.apply)
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
   implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)
+  implicit val googleSheetsGrantStatusResponseFormat: RootJsonFormat[GoogleSheetsGrantStatusResponse] = jsonFormat4(GoogleSheetsGrantStatusResponse.apply)
 
   // Google OAuth — read-only since we only ingest Google's userinfo payload.
   implicit val googleProfileFormat: RootJsonReader[GoogleProfile] = new RootJsonReader[GoogleProfile] {

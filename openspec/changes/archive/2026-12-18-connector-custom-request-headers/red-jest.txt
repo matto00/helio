@@ -1,0 +1,1638 @@
+FAIL src/features/sources/ui/forms/KeyValueListField.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/forms/KeyValueListField.test.tsx[0m:[93m23[0m:[93m82[0m - [91merror[0m[90m TS2322: [0mType '{ label: string; entries: { key: string; value: string; }[]; onChange: Mock<any, any, any>; rowError: Mock<"Refused: duplicate." | null, [_entry: any, index: number], any>; }' is not assignable to type 'IntrinsicAttributes & KeyValueListFieldProps'.
+      Property 'rowError' does not exist on type 'IntrinsicAttributes & KeyValueListFieldProps'.
+
+    [7m23[0m     render(<KeyValueListField label="Headers" entries={dup} onChange={jest.fn()} rowError={rowError} />);
+    [7m  [0m [91m                                                                                 ~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/KeyValueListField.test.tsx[0m:[93m35[0m:[93m86[0m - [91merror[0m[90m TS2322: [0mType '{ label: string; entries: { key: string; value: string; }[]; onChange: Mock<any, any, any>; rowError: () => null; }' is not assignable to type 'IntrinsicAttributes & KeyValueListFieldProps'.
+      Property 'rowError' does not exist on type 'IntrinsicAttributes & KeyValueListFieldProps'.
+
+    [7m35[0m     render(<KeyValueListField label="Headers" entries={[dup[0]]} onChange={onChange} rowError={() => null} />);
+    [7m  [0m [91m                                                                                     ~~~~~~~~[0m
+
+FAIL src/features/connectors/ui/ConnectorAdvancedSection.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/connectors/ui/ConnectorAdvancedSection.test.tsx[0m:[93m7[0m:[93m42[0m - [91merror[0m[90m TS2307: [0mCannot find module './ConnectorAdvancedSection' or its corresponding type declarations.
+
+    [7m7[0m import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
+    [7m [0m [91m                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/connectors/connectorHeaders.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/connectors/connectorHeaders.test.ts[0m:[93m10[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module './connectorHeaders' or its corresponding type declarations.
+
+    [7m10[0m } from "./connectorHeaders";
+    [7m  [0m [91m       ~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/connectors/ui/ConnectorModals.headers.test.tsx (6.649 s)
+  ● CreateConnectorModal Advanced headers › shows a collapsed Advanced section
+
+    TestingLibraryElementError: Unable to find an element with the text: Advanced. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Add connector"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mAdd connector[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-modal__description"[39m
+            [36m>[39m
+              [0mA saved, reusable credentialed host — the credential is entered once and never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"create-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-name"[39m
+                [33mplaceholder[39m=[32m"e.g. Stripe"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-base-url"[39m
+                [33mplaceholder[39m=[32m"https://api.example.com"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"connector-credential-field"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"create-connector-auth-type"[39m
+                [36m>[39m
+                  [0mAuthentication[0m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_3_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Authentication type"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mNo auth[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mdisabled[39m=[32m""[39m
+            [33mform[39m=[32m"create-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mCreate connector[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      85 |   it("shows a collapsed Advanced section", () => {
+      86 |     renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    > 87 |     expect((within(dialog()).getByText("Advanced").closest("details") as HTMLDetailsElement).open).toBe(false);
+         |                              ^
+      88 |   });
+      89 |
+      90 |   it("sends config.defaultHeaders (trimmed, blank rows ignored) with the auth shape", async () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:87:30)
+
+  ● CreateConnectorModal Advanced headers › sends config.defaultHeaders (trimmed, blank rows ignored) with the auth shape
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Add connector"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mAdd connector[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-modal__description"[39m
+            [36m>[39m
+              [0mA saved, reusable credentialed host — the credential is entered once and never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"create-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-name"[39m
+                [33mplaceholder[39m=[32m"e.g. Stripe"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-base-url"[39m
+                [33mplaceholder[39m=[32m"https://api.example.com"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"connector-credential-field"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"create-connector-auth-type"[39m
+                [36m>[39m
+                  [0mAuthentication[0m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_7_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Authentication type"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mNo auth[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"create-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mCreate connector[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:94:5)
+
+  ● CreateConnectorModal Advanced headers › disables Create while a header row is invalid
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Add connector"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mAdd connector[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-modal__description"[39m
+            [36m>[39m
+              [0mA saved, reusable credentialed host — the credential is entered once and never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"create-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-name"[39m
+                [33mplaceholder[39m=[32m"e.g. Stripe"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-base-url"[39m
+                [33mplaceholder[39m=[32m"https://api.example.com"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"connector-credential-field"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"create-connector-auth-type"[39m
+                [36m>[39m
+                  [0mAuthentication[0m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_f_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Authentication type"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mNo auth[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"create-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mCreate connector[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:120:5)
+
+  ● CreateConnectorModal Advanced headers › shows the server's 400 message inline
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Add connector"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mAdd connector[0m
+            [36m</h2>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-modal__description"[39m
+            [36m>[39m
+              [0mA saved, reusable credentialed host — the credential is entered once and never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"create-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-name"[39m
+                [33mplaceholder[39m=[32m"e.g. Stripe"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"create-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"create-connector-base-url"[39m
+                [33mplaceholder[39m=[32m"https://api.example.com"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"connector-credential-field"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"create-connector-auth-type"[39m
+                [36m>[39m
+                  [0mAuthentication[0m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_j_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Authentication type"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mNo auth[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"create-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mCreate connector[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:129:5)
+
+  ● EditConnectorModal Advanced headers › shows the stored string headers (not a non-string entry) and the count on the summary
+
+    TestingLibraryElementError: Unable to find an element with the text: Advanced - 1 request header. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Edit Linear"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mEdit Linear[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"edit-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-base-url"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mCredential[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connectors-page__credential-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"connectors-page__credential-mask"[39m
+                [36m>[39m
+                  [0m••••••••[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mReplace credential[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe credential is never shown after creation.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"edit-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSave changes[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      137 |   it("shows the stored string headers (not a non-string entry) and the count on the summary", () => {
+      138 |     renderWithStore(<EditConnectorModal connector={stored} onClose={jest.fn()} />);
+    > 139 |     expect(within(dialog()).getByText("Advanced - 1 request header")).toBeInTheDocument();
+          |                             ^
+      140 |     openAdvanced();
+      141 |     expect(within(dialog()).getByDisplayValue("X-A")).toBeInTheDocument();
+      142 |     expect(within(dialog()).queryByDisplayValue("X-N")).not.toBeInTheDocument();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:139:29)
+
+  ● EditConnectorModal Advanced headers › keeps the auth shape, drops implicit, and sends the new headers when they changed
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Edit Linear"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mEdit Linear[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"edit-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-base-url"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mCredential[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connectors-page__credential-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"connectors-page__credential-mask"[39m
+                [36m>[39m
+                  [0m••••••••[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mReplace credential[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe credential is never shown after creation.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"edit-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSave changes[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:157:5)
+
+  ● EditConnectorModal Advanced headers › sends defaultHeaders: {} when the list is emptied
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Edit Linear"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mEdit Linear[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"edit-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-base-url"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mCredential[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connectors-page__credential-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"connectors-page__credential-mask"[39m
+                [36m>[39m
+                  [0m••••••••[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mReplace credential[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe credential is never shown after creation.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"edit-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSave changes[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:174:5)
+
+  ● EditConnectorModal Advanced headers › sends no config when the headers are only reformatted (blank row, spaces)
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Edit Linear"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mEdit Linear[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"edit-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-base-url"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mCredential[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connectors-page__credential-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"connectors-page__credential-mask"[39m
+                [36m>[39m
+                  [0m••••••••[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mReplace credential[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe credential is never shown after creation.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"edit-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSave changes[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:189:5)
+
+  ● EditConnectorModal Advanced headers › disables Save while a header row is invalid, including the api_key header name
+
+    TestingLibraryElementError: Unable to find an element with the text: /^Advanced/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<dialog[39m
+      [33maria-label[39m=[32m"Edit Linear"[39m
+      [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+      [33mopen[39m=[32m""[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"ui-modal__inner"[39m
+      [36m>[39m
+        [36m<header[39m
+          [33mclass[39m=[32m"ui-modal__header"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__header-text"[39m
+          [36m>[39m
+            [36m<h2[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"ui-modal__title"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [0mEdit Linear[0m
+            [36m</h2>[39m
+          [36m</div>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Close"[39m
+            [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+            [33mtitle[39m=[32m"Close"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-x"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M18 6 6 18"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 6 12 12"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+          [36m</button>[39m
+        [36m</header>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"ui-modal__body"[39m
+        [36m>[39m
+          [36m<form[39m
+            [33mid[39m=[32m"edit-connector-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-name"[39m
+              [36m>[39m
+                [0mName[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Linear"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"edit-connector-base-url"[39m
+              [36m>[39m
+                [0mBase URL[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"edit-connector-base-url"[39m
+                [33mtype[39m=[32m"url"[39m
+                [33mvalue[39m=[32m"https://api.example.invalid"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+              [36m>[39m
+                [0mCredential[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connectors-page__credential-row"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"connectors-page__credential-mask"[39m
+                [36m>[39m
+                  [0m••••••••[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mReplace credential[0m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe credential is never shown after creation.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+        [36m<footer[39m
+          [33mclass[39m=[32m"ui-modal__footer"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0mCancel[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"connectors-page__btn connectors-page__btn--primary"[39m
+            [33mform[39m=[32m"edit-connector-form"[39m
+            [33mtype[39m=[32m"submit"[39m
+          [36m>[39m
+            [0mSave changes[0m
+          [36m</button>[39m
+        [36m</footer>[39m
+      [36m</div>[39m
+    [36m</dialog>[39m
+
+      55 |
+      56 | const dialog = () => screen.getByRole("dialog");
+    > 57 | const openAdvanced = () => fireEvent.click(within(dialog()).getByText(/^Advanced/));
+         |                                                             ^
+      58 | const addHeader = (name: string, value: string) => {
+      59 |   fireEvent.click(within(dialog()).getByRole("button", { name: "Add header" }));
+      60 |   const names = within(dialog()).getAllByLabelText("Request headers name");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at openAdvanced (src/features/connectors/ui/ConnectorModals.headers.test.tsx:57:61)
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:199:5)
+
+Test Suites: 4 failed, 4 total
+Tests:       9 failed, 2 passed, 11 total
+Snapshots:   0 total
+Time:        7.202 s
+Ran all test suites matching src/features/connectors/connectorHeaders.test.ts|src/features/connectors/ui/ConnectorAdvancedSection.test.tsx|src/features/connectors/ui/ConnectorModals.headers.test.tsx|src/features/sources/ui/forms/KeyValueListField.test.tsx.
+Test results written to: ../../../../../../.concertino/scratch/HEL-1717/red-jest.json

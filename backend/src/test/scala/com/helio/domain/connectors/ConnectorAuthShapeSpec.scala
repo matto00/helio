@@ -47,4 +47,38 @@ class ConnectorAuthShapeSpec extends AnyWordSpec with Matchers {
       ConnectorAuthShape.parse("[1,2,3]").authType shouldBe "none"
     }
   }
+
+  // HEL-1717 task 4.3: read-back of every existing row shape of `defaultHeaders`; one bad entry never drops the auth shape.
+  "ConnectorAuthShape.parse defaultHeaders read-back (HEL-1717 D4)" should {
+
+    "keep the auth shape and only the string entries when a header value is numeric" in {
+      val parsed = ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":{"X-N":1,"X-S":"s"}}""")
+      parsed.authType shouldBe "bearer"
+      parsed.defaultHeaders shouldBe Map("X-S" -> "s")
+    }
+
+    "keep the api_key shape when defaultHeaders is null" in {
+      val parsed = ConnectorAuthShape.parse("""{"authType":"api_key","apiKeyName":"X-K","apiKeyPlacement":"header","defaultHeaders":null}""")
+      parsed.authType shouldBe "api_key"
+      parsed.apiKeyName shouldBe Some("X-K")
+      parsed.apiKeyPlacement shouldBe Some("header")
+      parsed.defaultHeaders shouldBe Map.empty
+    }
+
+    "keep the auth shape when defaultHeaders is not an object" in {
+      ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":["a"]}""").authType shouldBe "bearer"
+      ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":"x"}""").defaultHeaders shouldBe Map.empty
+    }
+
+    "read an empty object and an absent key as no headers, keeping authType" in {
+      ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":{}}""").defaultHeaders shouldBe Map.empty
+      ConnectorAuthShape.parse("""{"authType":"bearer"}""").authType shouldBe "bearer"
+    }
+
+    "drop a null, boolean, nested-object or array entry and keep the string ones" in {
+      val parsed = ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":{"A":null,"B":true,"C":{"x":1},"D":[1],"E":"ok"}}""")
+      parsed.authType shouldBe "bearer"
+      parsed.defaultHeaders shouldBe Map("E" -> "ok")
+    }
+  }
 }

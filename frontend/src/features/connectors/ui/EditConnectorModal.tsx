@@ -12,7 +12,16 @@ import { useToast } from "../../toasts/hooks/useToast";
 import { FormField, Modal, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { updateConnector } from "../state/connectorsSlice";
-import type { Connector } from "../types/connector";
+import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
+import {
+  hasHeaderError,
+  headerEntriesFromConfig,
+  normalizeHeaders,
+  reservedHeaderName,
+  sameHeaders,
+} from "../connectorHeaders";
+import type { Connector, UpdateConnectorRequest } from "../types/connector";
+import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
 import { RotateCredentialModal } from "./RotateCredentialModal";
 
 interface EditConnectorModalProps {
@@ -33,18 +42,31 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
   const authType = connector.config.authType;
   const canRotate = authType !== "none";
 
+  // HEL-1717 D6: headers are sent only when they changed (compared normalised), so a rename never rewrites the stored config and a
+  // legacy row holding a now-reserved header can still be renamed. A row error blocks Save only for an edit that changes the headers.
+  const [headerEntries, setHeaderEntries] = useState<KeyValueEntry[]>(() =>
+    headerEntriesFromConfig(connector.config),
+  );
+  const headersChanged = !sameHeaders(
+    normalizeHeaders(headerEntries),
+    normalizeHeaders(headerEntriesFromConfig(connector.config)),
+  );
+  const reservedName = reservedHeaderName(connector.config);
+  const headersBlocked = headersChanged && hasHeaderError(headerEntries, reservedName);
+
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (name.trim() === "" || baseUrl.trim() === "") return;
+    if (name.trim() === "" || baseUrl.trim() === "" || headersBlocked) return;
 
     setIsSubmitting(true);
     setError(null);
-    const result = await dispatch(
-      updateConnector({
-        id: connector.id,
-        request: { name: name.trim(), baseUrl: baseUrl.trim() },
-      }),
-    );
+    const request: UpdateConnectorRequest = { name: name.trim(), baseUrl: baseUrl.trim() };
+    if (headersChanged) {
+      // Keep the auth shape and every other stored key; `implicit` is server-owned and never sent.
+      const { implicit: _serverOwned, ...kept } = connector.config;
+      request.config = { ...kept, defaultHeaders: normalizeHeaders(headerEntries) };
+    }
+    const result = await dispatch(updateConnector({ id: connector.id, request }));
     setIsSubmitting(false);
 
     if (updateConnector.fulfilled.match(result)) {
@@ -73,7 +95,7 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
             type="submit"
             form="edit-connector-form"
             className="connectors-page__btn connectors-page__btn--primary"
-            disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === ""}
+            disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === "" || headersBlocked}
           >
             {isSubmitting ? "Saving…" : "Save changes"}
           </button>
@@ -120,6 +142,14 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
             )}
           </div>
         </FormField>
+        <ConnectorAdvancedSection
+          entries={headerEntries}
+          onChange={(next) => {
+            setHeaderEntries(next);
+            setError(null); // a stale server message no longer describes what is on screen
+          }}
+          reservedName={reservedName}
+        />
         <InlineError error={error} />
       </form>
     </Modal>

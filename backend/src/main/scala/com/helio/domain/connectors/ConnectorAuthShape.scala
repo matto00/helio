@@ -57,10 +57,17 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         authType        = obj.fields.get("authType").collect { case JsString(s) => s }.getOrElse("none"),
         apiKeyName      = obj.fields.get("apiKeyName").collect { case JsString(s) => s },
         apiKeyPlacement = obj.fields.get("apiKeyPlacement").collect { case JsString(s) => s },
-        defaultHeaders  = obj.fields.get("defaultHeaders").map(_.convertTo[Map[String, String]]).getOrElse(Map.empty),
+        defaultHeaders  = readDefaultHeaders(obj.fields.get("defaultHeaders")),
         `implicit`      = obj.fields.get("implicit").collect { case JsBoolean(b) => b }.getOrElse(false)
       )
     }
+  }
+
+  /** HEL-1717 D4: keeps only the string-valued entries of a stored `defaultHeaders`; a non-object value reads as empty. Never throws, so
+   *  one bad header can no longer collapse the whole shape to `authType = "none"` (which silently stopped the credential being sent). */
+  private def readDefaultHeaders(raw: Option[JsValue]): Map[String, String] = raw match {
+    case Some(JsObject(fields)) => fields.collect { case (k, JsString(v)) => k -> v }
+    case _                      => Map.empty
   }
 
   /** Parses a Connector's stored `config` JSON into a `ConnectorAuthShape`, defaulting to

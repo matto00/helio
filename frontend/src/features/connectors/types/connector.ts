@@ -18,6 +18,8 @@ export interface ConnectorConfig {
   /** Header or query-param name the api_key credential is attached under. */
   apiKeyName?: string;
   apiKeyPlacement?: ApiKeyPlacement;
+  /** HEL-1717: extra, non-secret request headers sent on every request to the host (validated server-side). */
+  defaultHeaders?: Record<string, string>;
   /** Server-owned (HEL-822 design.md Decision 1a revised) — a synthesized
    *  Connector from the legacy bare-`url` dual-support create path. Never
    *  client-settable; present here only to read and badge it. */

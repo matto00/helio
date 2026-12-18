@@ -1,0 +1,104 @@
+package com.helio.api.routes.googlesheets
+
+import com.helio.api.JsonProtocols
+import com.helio.api.http.{AuthDirectives, RedirectIdentity}
+import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse, GoogleSheetsGrantStatusResponse}
+import com.helio.domain.model.AuthenticatedUser
+import com.helio.infrastructure.email.AppOrigin
+import com.helio.services.googlesheets.{GoogleSheetsGrantService, GoogleSheetsScopes}
+import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.http.scaladsl.model.StatusCodes
+import org.apache.pekko.http.scaladsl.model.headers.{`Cache-Control`, CacheDirectives, RawHeader}
+import org.apache.pekko.http.scaladsl.server.{Directives, Route}
+
+import scala.concurrent.ExecutionContextExecutor
+
+/** HEL-492: the Sheets grant's four routes.
+ *
+ *  - `POST /api/google-sheets/oauth/start` (session only, a personal access token is `403`), `GET` and `DELETE`
+ *    `/api/google-sheets/oauth` (status, disconnect): mounted under `authenticate` ([[routes]]).
+ *  - `GET /api/google-sheets/oauth/callback`: mounted in the PUBLIC part of the tree on that exact path ([[callback]]),
+ *    because Google sends the browser back to it and `authenticate` would answer a stale cookie with a JSON `401`.
+ *
+ *  No response type carries a token: start answers the consent URL, status answers `connected`, scopes and timestamps, and
+ *  the callback answers a redirect carrying only a fixed status code. */
+final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin: Option[AppOrigin])(implicit system: ActorSystem[_])
+    extends Directives
+    with JsonProtocols {
+
+  private implicit val ec: ExecutionContextExecutor = system.executionContext
+
+  private val Unavailable: Route =
+    complete(StatusCodes.ServiceUnavailable, AuthErrorResponse("Google Sheets connection is not available", "GOOGLE_SHEETS_UNAVAILABLE"))
+
+  def routes(user: AuthenticatedUser): Route =
+    concat(startRoute(user), statusRoute(user), disconnectRoute(user))
+
+  private def startRoute(user: AuthenticatedUser): Route =
+    path("google-sheets" / "oauth" / "start") {
+      post {
+        // Consent needs a browser; an agent must not be able to mint a consent URL for a user.
+        if (user.tokenId.isDefined)
+          complete(StatusCodes.Forbidden, AuthErrorResponse("Connecting Google Sheets requires signing in", "SESSION_REQUIRED"))
+        else if (appOrigin.isEmpty) Unavailable
+        else
+          onSuccess(service.start(user.id)) {
+            case Right(url) => complete(StatusCodes.OK, GoogleOAuthStartResponse(url))
+            case Left(_)    => Unavailable
+          }
+      }
+    }
+
+  private def statusRoute(user: AuthenticatedUser): Route =
+    path("google-sheets" / "oauth") {
+      get {
+        onSuccess(service.status(user.id)) {
+          case None => complete(StatusCodes.OK, GoogleSheetsGrantStatusResponse(connected = false, None, None, None))
+          case Some(grant) =>
+            complete(
+              StatusCodes.OK,
+              GoogleSheetsGrantStatusResponse(
+                connected = true,
+                scopes    = Some(GoogleSheetsScopes.split(grant.scopes).toVector.sorted),
+                grantedAt = Some(grant.createdAt.toString),
+                updatedAt = Some(grant.updatedAt.toString)
+              )
+            )
+        }
+      }
+    }
+
+  private def disconnectRoute(user: AuthenticatedUser): Route =
+    path("google-sheets" / "oauth") {
+      delete {
+        onSuccess(service.disconnect(user.id))(complete(StatusCodes.NoContent))
+      }
+    }
+
+  /** The callback, on its exact path only. When the app origin (or the flow itself) is not configured it answers a fixed
+   *  `503` before anything else, with no redirect and no state consumed (C5: a redirect needs `HELIO_APP_URL`). */
+  def callback(directives: AuthDirectives): Route =
+    path("google-sheets" / "oauth" / "callback") {
+      get {
+        appOrigin match {
+          case Some(origin) if service.available =>
+            directives.sessionRedirectIdentity {
+              case RedirectIdentity.SignedOut    => redirectTo(origin, "signed_out")
+              case RedirectIdentity.LookupFailed => redirectTo(origin, "unavailable")
+              case RedirectIdentity.SignedIn(user) =>
+                parameters("code".?, "state".?, "error".?) { (code, state, error) =>
+                  onSuccess(service.complete(user.id, code, state, error))(status => redirectTo(origin, status))
+                }
+            }
+          case _ => Unavailable
+        }
+      }
+    }
+
+  /** `302` to the app with a status code only. `no-store` and `Referrer-Policy: no-referrer`: the URL the browser came from
+   *  carries Google's authorization code and must not be cached or leak to the app in a `Referer`. */
+  private def redirectTo(origin: AppOrigin, statusCode: String): Route =
+    respondWithHeaders(`Cache-Control`(CacheDirectives.`no-store`), RawHeader("Referrer-Policy", "no-referrer")) {
+      redirect(origin.url(s"/?googleSheets=$statusCode"), StatusCodes.Found)
+    }
+}
