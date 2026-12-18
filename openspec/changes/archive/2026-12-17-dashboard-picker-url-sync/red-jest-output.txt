@@ -1,0 +1,1076 @@
+FAIL src/features/dashboards/ui/DashboardsIndexRoute.test.tsx (6.72 s)
+  ● DashboardsIndexRoute › RED: bare /dashboards with A selected is replaced by /dashboards/A; pick B then Back shows A
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/A"
+    Received: "/dashboards"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      35 |     const h = mountRoutes({ path: "/dashboards", selected: "A" });
+      36 |     const start = window.history.length;
+    > 37 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/A"));
+         |                                           ^
+      38 |     expect(window.history.length).toBe(start); // replace, not push
+      39 |     await click("list B");
+      40 |     await routerShows("/dashboards/B");
+
+      at src/features/dashboards/ui/DashboardsIndexRoute.test.tsx:37:43
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● DashboardsIndexRoute › RED: the redirect forwards location.state
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /dashboards/A
+    Received:
+      /dashboards
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      116 |
+      117 | export async function routerShows(pathname: string) {
+    > 118 |   await waitFor(() => expect(screen.getByTestId("router-path")).toHaveTextContent(pathname));
+          |                                                                 ^
+      119 | }
+      120 |
+      121 | export const urlPath = () => window.location.pathname;
+
+      at src/test/dashboardRouteHarness.tsx:118:65
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● hydration on bare /dashboards › RED: saved tabs [A, C] active C, landing default D, signals held: ends at /dashboards/C, tabs [A, C], no preference write
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/C"
+    Received: "/dashboards"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      100 |       await h.dispatch(fetchDashboards());
+      101 |     });
+    > 102 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/C"));
+          |                                           ^
+      103 |     await act(async () => release());
+      104 |     await waitFor(() => expect(h.getState().dashboardTabs.hydrated).toBe(true));
+      105 |     expect(urlPath()).toBe("/dashboards/C");
+
+      at src/features/dashboards/ui/DashboardsIndexRoute.test.tsx:102:43
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+FAIL src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx (10.85 s)
+  ● a pick changes the URL by one history entry › RED: a list pick from /dashboards/A lands on /dashboards/B and one Back returns to A
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/B"
+    Received: "/dashboards/A"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      37 |       const start = window.history.length;
+      38 |       await click(`${picker} B`);
+    > 39 |       await waitFor(() => expect(urlPath()).toBe("/dashboards/B"));
+         |                                             ^
+      40 |       await routerShows("/dashboards/B");
+      41 |       expect(window.history.length).toBe(start + 1);
+      42 |       expect(selectedId(h)).toBe("B");
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx:39:45
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● a pick changes the URL by one history entry › RED: a palette pick from /dashboards/A lands on /dashboards/B and one Back returns to A
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/B"
+    Received: "/dashboards"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      37 |       const start = window.history.length;
+      38 |       await click(`${picker} B`);
+    > 39 |       await waitFor(() => expect(urlPath()).toBe("/dashboards/B"));
+         |                                             ^
+      40 |       await routerShows("/dashboards/B");
+      41 |       expect(window.history.length).toBe(start + 1);
+      42 |       expect(selectedId(h)).toBe("B");
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx:39:45
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● a pick changes the URL by one history entry › RED: a double pick (B, then C before the router renders B) ends at C with two entries; one Back gives B
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/C"
+    Received: "/dashboards/A"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      57 |       h.dispatch(setSelectedDashboardId("C"));
+      58 |     });
+    > 59 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/C"));
+         |                                           ^
+      60 |     await routerShows("/dashboards/C");
+      61 |     expect(selectedId(h)).toBe("C");
+      62 |     expect(window.history.length).toBe(start + 2);
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx:59:43
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● a pick changes the URL by one history entry › RED on main (its first pick needs the URL to follow); GUARD (mutation: make Back/Forward navigate): Back and Forward only follow the URL
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /dashboards/B
+    Received:
+      /dashboards/A
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      116 |
+      117 | export async function routerShows(pathname: string) {
+    > 118 |   await waitFor(() => expect(screen.getByTestId("router-path")).toHaveTextContent(pathname));
+          |                                                                 ^
+      119 | }
+      120 |
+      121 | export const urlPath = () => window.location.pathname;
+
+      at src/test/dashboardRouteHarness.tsx:118:65
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● disappearance and emptiness replace › RED: removing the routed dashboard moves to its neighbour by replace
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      /dashboards/B
+    Received:
+      /dashboards/A
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      116 |
+      117 | export async function routerShows(pathname: string) {
+    > 118 |   await waitFor(() => expect(screen.getByTestId("router-path")).toHaveTextContent(pathname));
+          |                                                                 ^
+      119 | }
+      120 |
+      121 | export const urlPath = () => window.location.pathname;
+
+      at src/test/dashboardRouteHarness.tsx:118:65
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● disappearance and emptiness replace › RED: the selection becoming empty replaces the URL with /dashboards
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards"
+    Received: "/dashboards/A"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      111 |       h.dispatch(setSelectedDashboardId(null));
+      112 |     });
+    > 113 |     await waitFor(() => expect(urlPath()).toBe("/dashboards"));
+          |                                           ^
+      114 |     expect(window.history.length).toBe(length);
+      115 |   });
+      116 | });
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx:113:43
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● unknown and left URLs › RED: a pick made on the not-found page navigates to it
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/dashboards/B"
+    Received: "/dashboards/X"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/X[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"Dashboard not found"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--main"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-compass"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mDashboard not found[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mThat dashboard doesn't exist or you don't have access to it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mBack to dashboards[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      130 |     expect(screen.getByText("Dashboard not found")).toBeInTheDocument();
+      131 |     await click("list B");
+    > 132 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/B"));
+          |                                           ^
+      133 |     await routerShows("/dashboards/B");
+      134 |     expect(screen.getByText("panel list")).toBeInTheDocument();
+      135 |   });
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.test.tsx:132:43
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 2 failed, 2 total
+Tests:       10 failed, 7 passed, 17 total
+Snapshots:   0 total
+Time:        11.352 s, estimated 13 s
+Ran all test suites matching useRouteFollowsSelection|DashboardsIndexRoute.

@@ -18,7 +18,12 @@ function protectedRoutePaths(): string[] {
   const end = src.indexOf('path="*"');
   expect(start, "AppRoutes.tsx: ProtectedRoute block start").toBeGreaterThan(-1);
   expect(end, "AppRoutes.tsx: fallback route").toBeGreaterThan(start);
-  return [...src.slice(start, end).matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
+  // HEL-2185: the two dashboard-view routes (`{dashboardViewRoutes}` inside that block) are declared in their own module.
+  const dashboardSrc = readFileSync(
+    resolve(__dirname, "../frontend/src/app/dashboardViewRoutes.tsx"),
+    "utf8",
+  );
+  return [...(src.slice(start, end) + dashboardSrc).matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
 }
 
 test.describe("HEL-1585 guard preconditions", () => {

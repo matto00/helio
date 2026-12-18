@@ -1,0 +1,2056 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1305-chart-time-axis-dashboard.spec.ts",
+      "file": "hel1305-chart-time-axis-dashboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "time axis and gaps render on a dashboard (light-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11404,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1305 e2e] created user a5003f82-6efa-481a-b14e-ef2cea52c8a1\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source d0d61c78-12b8-4a28-a417-0feb40fcb15e\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline 5180f685-ee26-45bb-b1ac-375acd02c691\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source b1d20159-7379-4ba3-b3fe-94728979653d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline d4351bf4-3535-482a-b0ec-1069ee846abb\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 1033243b-b9f8-46c1-b81e-382bc325be1a\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 4dfafb17-486d-4142-8933-490c3b23b12c\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 710a004a-3255-43c0-88c2-edf74e94c3d3\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 9429cdde-f6a9-42ae-be95-13d95ad02ce3\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 712df1d6-5cb5-4adc-9815-9b24e7a5b9b7\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 903feafb-5e86-4c55-8f0f-3e4557a7eaa7\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 23fe4097-b479-4c7d-9a6a-c87ea6ab0df0\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created dashboard 96681216-5f4b-4405-a361-e5816dd33810\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel e6542c54-a120-4c28-814c-2d4db3fe5262\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel c0a2ac04-881d-4e39-9bd9-f1753e0a87fb\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel c392442c-4464-4623-816b-d8b9e32944aa\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel cac19ddd-382b-4b11-94ea-15c80211840e\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 028994ab-ef4a-444e-b771-fa1710a5542e\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 9eb6fd62-3596-4980-93d1-2030bb27ffdc\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel d9e7cbcd-3880-48c0-bf05-9c81af3c0a50\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 multi {\"axis\":\"time\",\"useUTC\":true,\"aLen\":6,\"bValues\":[4,5,null,6,null,7],\"xs\":{\"0\":29,\"1\":72.6956558227539,\"2\":116.39130401611328,\"3\":422.2608642578125,\"4\":465.9565124511719,\"5\":1034}}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 day gaps 1,1,7,1,13 px gaps 43.70000076293945,43.70000076293945,305.8999938964844,43.70000076293945,568\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 gap tooltip \"2026-09-03 A: 16 B: —\"\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 overlay {\"axis\":\"time\",\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\",\"__helio_reference_band_labels__\"]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 stacked {\"axis\":\"time\",\"stacks\":[\"total\",\"total\"],\"lens\":[6,6]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 bar axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 scatter axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-1440 text axis category\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/dashboards/96681216-5f4b-4405-a361-e5816dd33810 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/5180f685-ee26-45bb-b1ac-375acd02c691 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/d4351bf4-3535-482a-b0ec-1069ee846abb -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/d0d61c78-12b8-4a28-a417-0feb40fcb15e -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/b1d20159-7379-4ba3-b3fe-94728979653d -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 19
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 15
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 14
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:09:58.711Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "381a7fd355550858c0d7-485d902d3df7f67c9ec0",
+          "file": "hel1305-chart-time-axis-dashboard.spec.ts",
+          "line": 46,
+          "column": 7
+        },
+        {
+          "title": "time axis and gaps render on a dashboard (dark-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9556,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1305 e2e] created user 44162907-df8f-4657-951b-29c40f8edd75\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source 3f732260-b263-4983-b431-5f5b53a44e96\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline fbd183c4-605a-4f65-8334-849a9572b828\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source 0d5c19c6-7c78-4eb5-aba3-cb1475e28cfd\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline 9638b87f-8024-49bd-b7c9-26871f9c58bb\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 156cf908-8027-4633-be85-f02743d6b0a6\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 550454b7-df5e-4c9a-be49-c9720b846853\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 6d4a964e-6017-458d-b151-a42d12c68a57\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output d77cfa8a-d098-47e1-a399-3c3eecef340f\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 605dabd0-ebb2-4650-9e3a-436a7a39017a\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 9c2e9f7a-09c8-43cb-b19e-78bd82385994\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output ea7ae693-f297-453a-ad82-adbc3e126587\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created dashboard 285f0bbb-07e6-42ed-bbc6-63e57b05053b\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel f23ef24a-94c2-47df-abf2-3e86c6d7f480\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel cb7fef1c-1a47-4a30-9a93-a12821e77f6e\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel eb083a37-b965-4b50-abbc-b8fef66ee91d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 78d9b6c1-7118-4654-8163-9e6b9acbd3c6\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 19edd185-13d1-4c73-bf58-eeed1d5f456f\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel ede9eb83-875e-4a65-b85e-3b339c18ef9a\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel a9c4dff5-ae0a-4903-9716-a7e6a531ba38\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 multi {\"axis\":\"time\",\"useUTC\":true,\"aLen\":6,\"bValues\":[4,5,null,6,null,7],\"xs\":{\"0\":29,\"1\":72.6956558227539,\"2\":116.39130401611328,\"3\":422.2608642578125,\"4\":465.9565124511719,\"5\":1034}}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 day gaps 1,1,7,1,13 px gaps 43.70000076293945,43.70000076293945,305.8999938964844,43.70000076293945,568\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 gap tooltip \"2026-09-03 A: 16 B: —\"\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 overlay {\"axis\":\"time\",\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\",\"__helio_reference_band_labels__\"]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 stacked {\"axis\":\"time\",\"stacks\":[\"total\",\"total\"],\"lens\":[6,6]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 bar axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 scatter axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-1440 text axis category\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/dashboards/285f0bbb-07e6-42ed-bbc6-63e57b05053b -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/fbd183c4-605a-4f65-8334-849a9572b828 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/9638b87f-8024-49bd-b7c9-26871f9c58bb -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/3f732260-b263-4983-b431-5f5b53a44e96 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/0d5c19c6-7c78-4eb5-aba3-cb1475e28cfd -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 14
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 10
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 10
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 11
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:10.161Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "381a7fd355550858c0d7-a35d9c3255ccd5ad8332",
+          "file": "hel1305-chart-time-axis-dashboard.spec.ts",
+          "line": 46,
+          "column": 7
+        },
+        {
+          "title": "time axis and gaps render on a dashboard (light-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9553,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1305 e2e] created user 7dd2c4b5-b320-4f2c-b5cf-e68bf4e61910\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source f931118d-078d-4786-83fb-6114fa85bd3c\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline 73749ef1-0222-48cc-9760-6683bc475e44\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source c825162d-e105-4656-91b2-82ec5c8b36dd\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline 84d8ea55-f5c8-4130-9928-0244a6cd8e7d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 67306223-1857-4cc0-b298-0c15e5d1696f\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output e0dc9407-fa4f-440f-bf02-18a2726d15db\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 4155474a-0adb-40ec-88ad-897773b62296\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 58d7f769-c2c7-45b2-8eb4-fba92b9e3055\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 7d523b00-1a64-4140-aedf-2291af33ca1d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output e1279127-692f-4c12-9f5e-9b14d1cd7bdb\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output a2f2bea8-13e6-4cd0-80da-d5b09ed8f95d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created dashboard 4f23cb7c-1de7-48c1-bf9c-f743a2a82087\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel ed5fc1e7-4a09-4109-8a1f-d7833301639b\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel bded4bf4-c3aa-4008-a52c-4419a2833c05\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 4e735dce-359f-4258-a448-8b1f06e9af2d\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 10719880-c4ae-403a-903a-54fe1daca0c4\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 5b77bddd-6fc7-4d31-9d17-4ad133afca74\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel f19188fd-a227-4691-a370-63c8d78251ca\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel e2dccf1b-f707-4807-8bb9-8496bebed1b3\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 multi {\"axis\":\"time\",\"useUTC\":true,\"aLen\":6,\"bValues\":[4,5,null,6,null,7],\"xs\":{\"0\":31,\"1\":43.260868072509766,\"2\":55.5217399597168,\"3\":141.3478240966797,\"4\":153.6086883544922,\"5\":313}}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 day gaps 1,1,7,1,13 px gaps 12.300000190734863,12.300000190734863,85.80000305175781,12.300000190734863,159.39999389648438\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 gap tooltip \"2026-09-03 A: 16 B: —\"\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 overlay {\"axis\":\"time\",\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 stacked {\"axis\":\"time\",\"stacks\":[\"total\",\"total\"],\"lens\":[6,6]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 bar axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 scatter axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] light-375 text axis category\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/dashboards/4f23cb7c-1de7-48c1-bf9c-f743a2a82087 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/73749ef1-0222-48cc-9760-6683bc475e44 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/84d8ea55-f5c8-4130-9928-0244a6cd8e7d -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/f931118d-078d-4786-83fb-6114fa85bd3c -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/c825162d-e105-4656-91b2-82ec5c8b36dd -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:19.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "381a7fd355550858c0d7-b34ffe4b305837be8ff9",
+          "file": "hel1305-chart-time-axis-dashboard.spec.ts",
+          "line": 46,
+          "column": 7
+        },
+        {
+          "title": "time axis and gaps render on a dashboard (dark-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9183,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1305 e2e] created user 57355c33-a282-41b4-8e1f-e32ec5080639\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source 054e4719-b7bc-4bf2-b2ed-2f6dc59fcb14\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline 5fa4e40f-2fe0-4182-afee-c4631a142080\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created data-source 508ae150-76ec-450d-acaf-efaef33c7c3a\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created pipeline f7ea0541-cb86-4a67-8191-a7529ed0b142\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 32a95d4b-1f9e-444d-b980-faf18ef33966\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output fa6bcf91-4fd9-4d2e-99ef-ada3e8120e69\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output df8eacbe-1de6-4a9e-92db-aeaeeacb8d7c\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output f18f1e98-a444-4fad-ba6d-39f0c993cec6\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 36fa59d8-c873-4f43-8b8a-803dcec16223\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 6cceeac8-ebf2-45f0-970b-2047c15fb344\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created output 625c841e-6e44-4630-83b9-83e4b5dfe072\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created dashboard 6dc768f8-a4a9-4c91-82c9-2e7d6ca34ccc\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel cc2ae64f-3de2-439c-a161-9cf136cfc3c2\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 14c2b5f3-7a39-4fec-8b3b-daef8f8153cd\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel fd197b5e-26dd-4dc2-a1cc-f1ad16eb9ccf\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 4efadbd2-a735-4747-8040-743c07876059\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 2916f288-46d6-45fa-8b38-8934d918912c\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel 8cd89a27-2b36-4e1a-b7b8-f7905f20e898\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] created panel e954681e-9966-44f6-b42a-60b622332eea\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 multi {\"axis\":\"time\",\"useUTC\":true,\"aLen\":6,\"bValues\":[4,5,null,6,null,7],\"xs\":{\"0\":31,\"1\":43.260868072509766,\"2\":55.5217399597168,\"3\":141.3478240966797,\"4\":153.6086883544922,\"5\":313}}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 day gaps 1,1,7,1,13 px gaps 12.300000190734863,12.300000190734863,85.80000305175781,12.300000190734863,159.39999389648438\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 gap tooltip \"2026-09-03 A: 16 B: —\"\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 overlay {\"axis\":\"time\",\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 stacked {\"axis\":\"time\",\"stacks\":[\"total\",\"total\"],\"lens\":[6,6]}\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 bar axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 scatter axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] dark-375 text axis category\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/dashboards/6dc768f8-a4a9-4c91-82c9-2e7d6ca34ccc -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/5fa4e40f-2fe0-4182-afee-c4631a142080 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/pipelines/f7ea0541-cb86-4a67-8191-a7529ed0b142 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/054e4719-b7bc-4bf2-b2ed-2f6dc59fcb14 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1305 e2e] DELETE /api/data-sources/508ae150-76ec-450d-acaf-efaef33c7c3a -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 8
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:29.284Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "381a7fd355550858c0d7-a0e9d1f6ccee54314979",
+          "file": "hel1305-chart-time-axis-dashboard.spec.ts",
+          "line": 46,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel1306-chart-reference-lines-render.spec.ts",
+      "file": "hel1306-chart-reference-lines-render.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reference lines and bands render on a dashboard (light-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 10673,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1306 e2e] created user 6166d811-0615-42eb-9178-71c4704b5f4e\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created data-source 48eeae5f-55e4-4c8a-84e9-c4bd468bd1f6\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created pipeline 47ee11ca-ed72-49d6-bba3-f86533f406d3\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 099e7cc3-3496-4d38-b46b-8482a3b01117\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 460f649a-a1ab-467d-a890-9ce9f57a9aba\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 90eb5024-8d45-4b12-a88f-a0e1e8df4f0a\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created dashboard efdb56b7-6417-4da9-bdf5-1f87ff83ccf6\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel bb0d50e2-8c97-4445-9e33-8490602a2336\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel dee18641-a326-4b79-8ee7-45c5106fdd5c\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 274fe620-d77f-43b8-bb93-0e747d38782f\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 marked bar {\"hasCarrier\":true,\"lineColour\":\"#85551a\",\"bandColour\":\"#166d43\",\"extent\":[0,100],\"barWidth\":137.724,\"plotWidth\":998,\"plotLeft\":35.999999999999986,\"plotRight\":1034,\"labelWidth\":21,\"labelCount\":6,\"legendData\":\"[\\\"value\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 plain bar {\"extent\":[0,40],\"barWidth\":138.69,\"plotWidth\":1005,\"plotLeft\":28.999999999999996,\"plotRight\":1034,\"labelWidth\":14,\"labelCount\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 band label z {\"labelZ\":5,\"barZs\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 overlay line {\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"],\"trigger\":\"axis\",\"legend\":\"[\\\"value\\\",\\\"vs previous\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 hover opacities {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-1440 after legend toggle {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/dashboards/efdb56b7-6417-4da9-bdf5-1f87ff83ccf6 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/pipelines/47ee11ca-ed72-49d6-bba3-f86533f406d3 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/data-sources/48eeae5f-55e4-4c8a-84e9-c4bd468bd1f6 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 45
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 68
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 50
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:09:58.706Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84fb0cc5329e1a360492-166e1bed2a1827d19581",
+          "file": "hel1306-chart-reference-lines-render.spec.ts",
+          "line": 45,
+          "column": 7
+        },
+        {
+          "title": "reference lines and bands render on a dashboard (dark-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9525,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1306 e2e] created user c608de7a-38d5-4742-a588-f8e88a268179\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created data-source d4b26d2d-a34e-444f-be0f-2f46bea029b9\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created pipeline 33a323f3-dc64-4010-af62-da5bb1502637\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 7400fd32-9fe7-4e6b-bb1d-22cbd78d9b45\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 66097f29-bce6-4982-9ee7-0da44a60582a\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 23c744eb-df02-4c31-9b3d-c088c91e1ab7\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created dashboard 7c571e7a-3f46-43f1-8bcf-4362292b75c4\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 309b7dc0-9425-46b3-9ad1-4fd06d83c8ac\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 5393576a-396c-43db-9056-7a430a1e11e9\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 8256b54c-6a12-41df-aeb2-b1b01894223a\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 marked bar {\"hasCarrier\":true,\"lineColour\":\"#f5b944\",\"bandColour\":\"#4cc38a\",\"extent\":[0,100],\"barWidth\":137.724,\"plotWidth\":998,\"plotLeft\":35.999999999999986,\"plotRight\":1034,\"labelWidth\":21,\"labelCount\":6,\"legendData\":\"[\\\"value\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 plain bar {\"extent\":[0,40],\"barWidth\":138.69,\"plotWidth\":1005,\"plotLeft\":28.999999999999996,\"plotRight\":1034,\"labelWidth\":14,\"labelCount\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 band label z {\"labelZ\":5,\"barZs\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 overlay line {\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"],\"trigger\":\"axis\",\"legend\":\"[\\\"value\\\",\\\"vs previous\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 hover opacities {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-1440 after legend toggle {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/dashboards/7c571e7a-3f46-43f1-8bcf-4362292b75c4 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/pipelines/33a323f3-dc64-4010-af62-da5bb1502637 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/data-sources/d4b26d2d-a34e-444f-be0f-2f46bea029b9 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 54
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 32
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 10
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:09.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84fb0cc5329e1a360492-13f4eee3abae0d03f6cc",
+          "file": "hel1306-chart-reference-lines-render.spec.ts",
+          "line": 45,
+          "column": 7
+        },
+        {
+          "title": "reference lines and bands render on a dashboard (light-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8387,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1306 e2e] created user a4c4351b-26a4-488d-a9cc-e26bf446145f\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created data-source 5f5b1aca-da79-4298-9e4f-ae90b87b61e0\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created pipeline f7a3ea32-6461-4a05-8e12-37aee4a43925\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 1ee901f4-db2c-400f-b5f8-b6a3ade8078a\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output e2f57933-4d72-4871-aa07-a059e05050c5\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 6a13caf8-4e50-40c7-ba2b-058a6a58af15\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created dashboard d1f25b26-82f8-4030-8a95-f18c6fe22677\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel b8bc8f8e-ee7e-4600-b6d0-6a0c3f99d5ef\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 13e39e46-5959-4b57-879c-b298a48eb617\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 9281db1f-10d0-41f2-b943-bdd92fba79d9\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 marked bar {\"hasCarrier\":true,\"lineColour\":\"#85551a\",\"bandColour\":\"#166d43\",\"extent\":[0,100],\"barWidth\":38.088,\"plotWidth\":276,\"plotLeft\":37,\"plotRight\":313,\"labelWidth\":18,\"labelCount\":3,\"legendData\":\"[\\\"value\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 plain bar {\"extent\":[0,40],\"barWidth\":38.916,\"plotWidth\":282,\"plotLeft\":31,\"plotRight\":313,\"labelWidth\":12,\"labelCount\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 band label z {\"barZs\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 overlay line {\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"],\"trigger\":\"axis\",\"legend\":\"[\\\"value\\\",\\\"vs previous\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 hover opacities {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] light-375 after legend toggle {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/dashboards/d1f25b26-82f8-4030-8a95-f18c6fe22677 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/pipelines/f7a3ea32-6461-4a05-8e12-37aee4a43925 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/data-sources/5f5b1aca-da79-4298-9e4f-ae90b87b61e0 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 8
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:18.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84fb0cc5329e1a360492-c43dc72353cf10da794b",
+          "file": "hel1306-chart-reference-lines-render.spec.ts",
+          "line": 45,
+          "column": 7
+        },
+        {
+          "title": "reference lines and bands render on a dashboard (dark-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8600,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1306 e2e] created user 9cc05d23-9df3-4138-ba83-b597d4fb46e3\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created data-source 01e8731f-9cdd-4c7b-9431-e9231c950407\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created pipeline 9863e564-9bda-46ff-b5a6-2035e6822ae6\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output e3d2d50e-3490-4999-8b6d-a112d0d509cd\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 35f138fc-9910-4e9d-96db-77ebbed07d90\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created output 132f9d6f-ff77-41f5-b2be-1d43decd3689\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created dashboard a7cfb686-4142-4521-854b-a4689511f2b6\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 737e177e-3a92-428f-ade4-c915690965ef\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 38ed04ad-fbb3-49b4-b48c-bee29dad002a\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] created panel 9c3403e3-6cff-427a-a97f-f58b8c617b1b\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 marked bar {\"hasCarrier\":true,\"lineColour\":\"#f5b944\",\"bandColour\":\"#4cc38a\",\"extent\":[0,100],\"barWidth\":38.088,\"plotWidth\":276,\"plotLeft\":37,\"plotRight\":313,\"labelWidth\":18,\"labelCount\":3,\"legendData\":\"[\\\"value\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 plain bar {\"extent\":[0,40],\"barWidth\":38.916,\"plotWidth\":282,\"plotLeft\":31,\"plotRight\":313,\"labelWidth\":12,\"labelCount\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 band label z {\"barZs\":5}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 overlay line {\"names\":[\"value\",\"vs previous\",\"__helio_reference_marks__\"],\"trigger\":\"axis\",\"legend\":\"[\\\"value\\\",\\\"vs previous\\\"]\"}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 hover opacities {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] dark-375 after legend toggle {\"line\":[1],\"band\":[0.12]}\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/dashboards/a7cfb686-4142-4521-854b-a4689511f2b6 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/pipelines/9863e564-9bda-46ff-b5a6-2035e6822ae6 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1306 e2e] DELETE /api/data-sources/01e8731f-9cdd-4c7b-9431-e9231c950407 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 4
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 7
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:27.351Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84fb0cc5329e1a360492-3e8fd47a4b2511849350",
+          "file": "hel1306-chart-reference-lines-render.spec.ts",
+          "line": 45,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel1508-chart-time-axis-followups.spec.ts",
+      "file": "hel1508-chart-time-axis-followups.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "time-axis follow-ups render on a dashboard (light-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8859,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1508 e2e] created user ce8aa75e-8760-4b0e-8f5b-a1086e5fe958\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created data-source 701eba89-d6d1-4449-a9dc-bfc3ad205ac1\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created pipeline 684c3b8d-c1cb-44e1-871f-f681ad36cdd2\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output b8250126-d3bb-4a93-952f-4cb7ed69928d\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 0eaa8f08-ddde-4236-9882-1391d5969b6b\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output f800a3ac-cc63-4b49-9ee3-eca6793dfd4b\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 659e3b8f-33e6-455e-b746-6fe7019130a3\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output b239af8a-0de0-4e19-80d0-7daf2f7de0ee\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created dashboard fe6a6c16-1159-490a-94a8-4d77f391763e\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel c1bbb644-f479-4427-82cd-ff6c37064c7b\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel e0acdc8d-5958-4e0a-a9b5-0d905afa10b1\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 125d92ba-68bc-4479-9fd7-66bd1d2a41ea\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 9f4ebe85-8aad-43de-a53d-2e79ec11803e\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 00555fab-b0a3-43ae-84d9-6a5ce1c8261a\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 bar {\"axis\":\"category\",\"xs\":[\"2026-09-01\",\"2026-09-01\",\"2026-09-02\",\"2026-09-04\",\"\"],\"values\":[5,9,null,7,3],\"barX\":[60.155,261.155]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 line {\"axis\":\"time\",\"ys\":[5,9,null,7]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 gap tooltip \"\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 real-point tooltip \"2026-09-01 value: 5\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 scatter {\"axis\":\"time\",\"points\":3}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-1440 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/dashboards/fe6a6c16-1159-490a-94a8-4d77f391763e -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/pipelines/684c3b8d-c1cb-44e1-871f-f681ad36cdd2 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/data-sources/701eba89-d6d1-4449-a9dc-bfc3ad205ac1 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 15
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 13
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 11
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:35.963Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9cecba33774323ae5d5-12980125937b0260b7bc",
+          "file": "hel1508-chart-time-axis-followups.spec.ts",
+          "line": 119,
+          "column": 7
+        },
+        {
+          "title": "time-axis follow-ups render on a dashboard (dark-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8794,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1508 e2e] created user f1081382-1f4e-497b-9b9b-990e60edebb1\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created data-source f9278ab5-6017-482a-9a13-a1a1f198bdef\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created pipeline fe8618c6-ef30-43a5-83c8-a1d436cbbc4b\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 4b389622-69d5-4f94-9b1a-23fc64c480d0\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output d5b07363-54fb-4c89-8c26-4e14eb0c0701\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output c20ba4b1-9f73-40e5-8be7-7d5e843c92c0\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output e83fb5c1-b533-4d70-9e09-8bcdd40fcf6b\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 2cb03d81-36a3-4f2f-9c77-2bcd4656163c\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created dashboard 6a0154ee-b63f-441c-bd65-afc3f9bbcb1d\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 3ba59e2e-8d63-45c0-997d-622474dbc960\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 85a8d255-8439-47fa-9aaa-5358353d6b60\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel a6a534a0-e140-41d6-89b3-6f8f1271504c\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 0b5a89a2-a7ea-493d-bce2-3b1fa3b239e3\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 13dd9c01-589c-4ad1-984e-8256e980b4fc\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 bar {\"axis\":\"category\",\"xs\":[\"2026-09-01\",\"2026-09-01\",\"2026-09-02\",\"2026-09-04\",\"\"],\"values\":[5,9,null,7,3],\"barX\":[60.155,261.155]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 line {\"axis\":\"time\",\"ys\":[5,9,null,7]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 gap tooltip \"\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 real-point tooltip \"2026-09-01 value: 5\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 scatter {\"axis\":\"time\",\"points\":3}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-1440 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/dashboards/6a0154ee-b63f-441c-bd65-afc3f9bbcb1d -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/pipelines/fe8618c6-ef30-43a5-83c8-a1d436cbbc4b -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/data-sources/f9278ab5-6017-482a-9a13-a1a1f198bdef -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 14
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 11
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 12
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 9
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:44.829Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9cecba33774323ae5d5-8010bf65805ea46db881",
+          "file": "hel1508-chart-time-axis-followups.spec.ts",
+          "line": 119,
+          "column": 7
+        },
+        {
+          "title": "time-axis follow-ups render on a dashboard (light-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8511,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1508 e2e] created user c638e464-5a3c-4f30-95d5-1f399fd39d29\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created data-source 2598ed1b-341b-4ce9-b4a9-54906cf09766\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created pipeline a2172821-a390-40ad-8b65-a513662056ad\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 232f1ed9-445b-48bb-b6ea-13664e71ce08\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 22f83168-427a-4229-bca2-9ac18cb70e21\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 2a849188-d1b5-47af-a53e-bc984c1cdeb2\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output ee7606f6-a71e-4f1b-9d55-1c88798ba75c\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output c5525b65-dc73-4097-8dda-9ab6ac88c5e7\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created dashboard 852f44aa-44af-45a9-9a22-f7a40a7a6e05\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 1c7e4929-b22c-4e32-9909-60658e57c874\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 1caf27a0-d71d-4cd7-8179-e8cb0d43427f\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 64cf6f91-a889-43bc-8975-b0ba47ec4798\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 6f5a57fa-2890-4ee6-937f-a7565947a226\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 3d966d17-7732-4740-9932-e5a687c5ef93\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 bar {\"axis\":\"category\",\"xs\":[\"2026-09-01\",\"2026-09-01\",\"2026-09-02\",\"2026-09-04\",\"\"],\"values\":[5,9,null,7,3],\"barX\":[39.74199999999999,96.142]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 line {\"axis\":\"time\",\"ys\":[5,9,null,7]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 gap tooltip \"\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 real-point tooltip \"2026-09-01 value: 5\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 scatter {\"axis\":\"time\",\"points\":3}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] light-375 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/dashboards/852f44aa-44af-45a9-9a22-f7a40a7a6e05 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/pipelines/a2172821-a390-40ad-8b65-a513662056ad -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/data-sources/2598ed1b-341b-4ce9-b4a9-54906cf09766 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 10
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 4
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:53.629Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9cecba33774323ae5d5-bf9d388f94a73431130c",
+          "file": "hel1508-chart-time-axis-followups.spec.ts",
+          "line": 119,
+          "column": 7
+        },
+        {
+          "title": "time-axis follow-ups render on a dashboard (dark-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8522,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1508 e2e] created user b1918e35-46c8-480a-932b-b201f8184483\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created data-source c8391be2-47ae-471e-976a-10c6be10eb29\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created pipeline 8d03e03c-5331-4033-b3b4-4c7c868e99e4\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output fc396f78-877a-4f3f-b13a-a809c8b645a4\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 7232de1d-3887-4094-b821-860b56491a62\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 754673e7-42ec-4dc5-bb01-aa56270238d1\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output b0fb6232-31e2-4c4e-a124-6165a3850a5e\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created output 56a57baa-313c-434e-86bb-fecec00a4203\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created dashboard 2ea208dc-b242-41a2-8d9b-93a6a2276fa0\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 3c3e4425-5268-46ce-92c8-254e15ce7161\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 936fb3c2-6a68-462d-b40b-8779cebc910e\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel 02b1ee67-0844-413c-8897-8543db868c40\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel c782d6a3-99a4-4285-9867-2a236e0f65a6\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] created panel d88a0eb4-6da3-4977-8d98-46df4961c4ec\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 bar {\"axis\":\"category\",\"xs\":[\"2026-09-01\",\"2026-09-01\",\"2026-09-02\",\"2026-09-04\",\"\"],\"values\":[5,9,null,7,3],\"barX\":[39.74199999999999,96.142]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 line {\"axis\":\"time\",\"ys\":[5,9,null,7]}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 gap tooltip \"\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 real-point tooltip \"2026-09-01 value: 5\"\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 scatter {\"axis\":\"time\",\"points\":3}\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] dark-375 agg axis time\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/dashboards/2ea208dc-b242-41a2-8d9b-93a6a2276fa0 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/pipelines/8d03e03c-5331-4033-b3b4-4c7c868e99e4 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1508 e2e] DELETE /api/data-sources/c8391be2-47ae-471e-976a-10c6be10eb29 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 4
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 4
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:11:02.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e9cecba33774323ae5d5-924bdd6558100d06d617",
+          "file": "hel1508-chart-time-axis-followups.spec.ts",
+          "line": 119,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel1517-chart-followups.spec.ts",
+      "file": "hel1517-chart-followups.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "chart follow-ups render on a dashboard (light-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6736,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1517 e2e] created user 506b956c-17cc-44b0-82b7-7a320faafe4e\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created data-source 159d29a5-7dc6-45e7-ac12-383b8aea9096\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created pipeline 5550b663-1792-4ab7-9e13-838644f6cd8c\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output 2c1a3da6-6721-465a-a2d2-86945240cfe4\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output 34817edc-39a2-4910-b182-fdb3308f48ae\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created dashboard 93562986-f813-4f98-b62e-a23052caad09\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel 6aa5a068-2585-4382-8871-79ecebf8c7eb\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel 41092eec-832f-4a0b-90ea-1f4b07ee5f78\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-1440 axis {\"type\":\"time\",\"minInterval\":86400000,\"ticks\":[1788220800000,1788307200000,1788393600000,1788480000000,1788566400000]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-1440 marks {\"coords\":[[1788393600000,5],[1788566400000,2]],\"pixels\":[[528,12],[1034,148.2]],\"nearby\":[[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}],[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}]]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-1440 sum series A [7,null,5,null,2]\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/dashboards/93562986-f813-4f98-b62e-a23052caad09 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/pipelines/5550b663-1792-4ab7-9e13-838644f6cd8c -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/data-sources/159d29a5-7dc6-45e7-ac12-383b8aea9096 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 7
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 10
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:38.479Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d29a11ebc82793c0d55c-211c35716e3515b747c7",
+          "file": "hel1517-chart-followups.spec.ts",
+          "line": 112,
+          "column": 7
+        },
+        {
+          "title": "chart follow-ups render on a dashboard (dark-1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6845,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1517 e2e] created user be6fc41d-00c5-4967-8816-c08fc1442f08\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created data-source 8789e8d3-c01c-4c1d-ad42-b4e9bbb75338\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created pipeline cf7be90e-f8d4-46d7-a817-951648c0b749\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output 7e0a04ca-d71c-45a3-87d9-fb82c2361049\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output 2fceef75-a9e4-41a2-98f2-b227c2e08f35\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created dashboard eaaeb1d1-37ee-437c-a6b0-3c5f49cebff4\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel f4ff1be7-93ef-4782-a63a-789c9f4600ee\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel d03f2391-95e5-4de0-bc77-027716731174\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-1440 axis {\"type\":\"time\",\"minInterval\":86400000,\"ticks\":[1788220800000,1788307200000,1788393600000,1788480000000,1788566400000]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-1440 marks {\"coords\":[[1788393600000,5],[1788566400000,2]],\"pixels\":[[528,12],[1034,148.2]],\"nearby\":[[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}],[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}]]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-1440 sum series A [7,null,5,null,2]\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/dashboards/eaaeb1d1-37ee-437c-a6b0-3c5f49cebff4 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/pipelines/cf7be90e-f8d4-46d7-a817-951648c0b749 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/data-sources/8789e8d3-c01c-4c1d-ad42-b4e9bbb75338 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 11
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 6
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:45.222Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d29a11ebc82793c0d55c-1f04df43e818c48c410b",
+          "file": "hel1517-chart-followups.spec.ts",
+          "line": 112,
+          "column": 7
+        },
+        {
+          "title": "chart follow-ups render on a dashboard (light-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6682,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1517 e2e] created user cc084d83-0d81-4d5e-b4f4-be75039f2009\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created data-source 0b9078c9-401e-4e4f-a93f-c98baaedcd71\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created pipeline d742f58a-7df9-4fa3-b607-9f3e2fa91c89\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output a91da987-2908-4712-9211-0efb534bb5d6\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output b6331467-fba9-4973-8567-d10798b4b1e9\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created dashboard d43a368f-ed85-4945-8187-4b403a664c2f\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel b5e37554-e471-4631-be2e-b94bae86e4d2\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel 9462b7c2-4dc1-412c-8fbb-30506668af05\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-375 axis {\"type\":\"time\",\"minInterval\":86400000,\"ticks\":[1788220800000,1788307200000,1788393600000,1788480000000,1788566400000]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-375 marks {\"coords\":[[1788393600000,5],[1788566400000,2]],\"pixels\":[[166,11],[307,51.2]],\"nearby\":[[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}],[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}]]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] light-375 sum series A [7,null,5,null,2]\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/dashboards/d43a368f-ed85-4945-8187-4b403a664c2f -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/pipelines/d742f58a-7df9-4fa3-b607-9f3e2fa91c89 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/data-sources/0b9078c9-401e-4e4f-a93f-c98baaedcd71 -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 7
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:52.073Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d29a11ebc82793c0d55c-cb830a74fa182404a042",
+          "file": "hel1517-chart-followups.spec.ts",
+          "line": 112,
+          "column": 7
+        },
+        {
+          "title": "chart follow-ups render on a dashboard (dark-375)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6433,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1517 e2e] created user 865d95ee-7328-4eb1-8451-fb38ad646e27\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created data-source 3a1ef17e-7180-4329-a939-363b3b3dd5af\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created pipeline 4d339094-7b20-4fa5-bddf-e3d4bcabbd0e\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output ab470b52-0e77-49e8-af24-f37b4261ef68\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created output baaea378-2dab-4cec-9f57-6e1d4928b0f2\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created dashboard 4d792723-3d95-4843-89e5-33ceeab86e57\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel b242411a-0e0e-482a-8bf3-3f19b9e54c13\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] created panel df3cd493-e597-4107-8d7b-081ceee1e711\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-375 axis {\"type\":\"time\",\"minInterval\":86400000,\"ticks\":[1788220800000,1788307200000,1788393600000,1788480000000,1788566400000]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-375 marks {\"coords\":[[1788393600000,5],[1788566400000,2]],\"pixels\":[[166,11],[307,51.2]],\"nearby\":[[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}],[{\"type\":\"path\",\"stroke\":\"#5470c6\",\"fill\":\"#fff\"}]]}\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] dark-375 sum series A [7,null,5,null,2]\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/dashboards/4d792723-3d95-4843-89e5-33ceeab86e57 -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/pipelines/4d339094-7b20-4fa5-bddf-e3d4bcabbd0e -> 204\n"
+                    },
+                    {
+                      "text": "[HEL-1517 e2e] DELETE /api/data-sources/3a1ef17e-7180-4329-a939-363b3b3dd5af -> 204\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 7
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 7
+                    }
+                  ],
+                  "startTime": "2026-12-18T08:10:58.761Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d29a11ebc82793c0d55c-eff12eb7ad53869ec3ee",
+          "file": "hel1517-chart-followups.spec.ts",
+          "line": 112,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T08:09:58.034Z",
+    "duration": 72733.239,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

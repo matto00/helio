@@ -1,0 +1,208 @@
+FAIL src/features/dashboards/hooks/useRouteFollowsSelection.fastBack.test.tsx (5.588 s)
+  ● a Back before the router has rendered the pushed location › RED: after a list pick of B and an immediate Back the URL is A and A is the selection
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "A"
+    Received: "B"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      40 |     });
+      41 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/A"));
+    > 42 |     await waitFor(() => expect(selectedId(h)).toBe("A"));
+         |                                               ^
+      43 |   });
+      44 |
+      45 |   it("RED: after a tab close to B and an immediate Back the URL is A and A is the selection", async () => {
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.fastBack.test.tsx:42:47
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● a Back before the router has rendered the pushed location › RED: after a tab close to B and an immediate Back the URL is A and A is the selection
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "A"
+    Received: "B"
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<p[39m
+            [33mdata-state[39m=[32m"null"[39m
+            [33mdata-testid[39m=[32m"router-path"[39m
+          [36m>[39m
+            [0m/dashboards/A[0m
+          [36m</p>[39m
+          [36m<div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mA[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mA[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mB[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mB[0m
+              [36m</button>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mlist [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mchip [0m
+                [0mC[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mpalette [0m
+                [0mC[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p>[39m
+            [0mpanel list[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      59 |     });
+      60 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/A"));
+    > 61 |     await waitFor(() => expect(selectedId(h)).toBe("A"));
+         |                                               ^
+      62 |   });
+      63 | });
+      64 |
+
+      at src/features/dashboards/hooks/useRouteFollowsSelection.fastBack.test.tsx:61:47
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 2 total
+Snapshots:   0 total
+Time:        6.077 s
+Ran all test suites matching fastBack.

@@ -52,8 +52,8 @@ export function hrefFor(ref: ResourceRef): string | null {
 
 /**
  * The opaque "take me to this resource" dispatcher HEL-503 inherits (design.md D1). The caller
- * never learns whether a kind is route-expressed (`source`/`pipeline`/`output`) or
- * state-expressed (`dashboard`, which has no route id at all — selection lives purely in Redux).
+ * never learns how a kind is reached. A `dashboard` is selected in Redux AND routed to
+ * `/dashboards/<id>` (HEL-2185), the URL `DashboardRoute` serves.
  * Must be called from within a component mounted under both the app's `<Provider>` and its
  * router.
  */
@@ -66,8 +66,10 @@ export function useResourceNavigator(): (ref: ResourceRef) => void {
     switch (ref.kind) {
       case "dashboard":
         dispatch(setSelectedDashboardId(ref.id));
-        if (location.pathname !== "/dashboards") {
-          navigate("/dashboards");
+        // HEL-2185: dispatch THEN navigate in one handler, so the route's follow-the-selection hook sees a URL that already
+        // names the new selection and adds nothing.
+        if (location.pathname !== `/dashboards/${ref.id}`) {
+          navigate(`/dashboards/${ref.id}`);
         }
         return;
       case "source":

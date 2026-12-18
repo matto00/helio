@@ -1,0 +1,882 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2185-picker-url-fast-back.spec.ts",
+      "file": "hel2185-picker-url-fast-back.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6138,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-1-1797576347654-11554@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:46.966Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-cf836ee26fc40a32252a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 1)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6185,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-1-1797576347652-66704@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:46.970Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-8431481185cd2ccb3559",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5914,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-2-1797576353185-75400@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:53.158Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-37be4612103c62e021bf",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 2)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5940,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-2-1797576353233-20489@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:53.211Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-48a15c4df0cd557eb28a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6278,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-3-1797576359113-31576@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:59.080Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-f0a0283431cbc47b76f8",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 3)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6430,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-3-1797576359183-60421@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:45:59.160Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-2b57b1fb3cfac53dbc08",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-lifecycle.spec.ts",
+      "file": "hel2185-picker-url-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "deleting the routed dashboard replaces the URL with its neighbour",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6331,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-delete-1797576365403-13164@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 356
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:05.371Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5c955afae65506036385",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 27,
+          "column": 5
+        },
+        {
+          "title": "creating a dashboard moves the URL to it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5491,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-create-1797576365624-86044@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:05.601Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-641abe68c1b585263083",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 48,
+          "column": 5
+        },
+        {
+          "title": "closing the active tab moves to its neighbour; Back reopens the closed one; the last tab leaves the bare URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6366,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-tabs-1797576371120-70848@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:11.099Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5f7969a5b3776439abb8",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 63,
+          "column": 5
+        },
+        {
+          "title": "an unknown deep link stays Dashboard not found; a background-tab open keeps the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9071,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-unknown-1797576371739-44173@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T06:46:11.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-6761173a86fd3d964e85",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 92,
+          "column": 5
+        },
+        {
+          "title": "first run from the bare drop zone lands on /dashboards/<id> carrying the build result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7495,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-firstrun-1797576377513-96390@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatch\"",
+                      "duration": 1857
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:17.471Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-8cd658bc775641577704",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 114,
+          "column": 5
+        },
+        {
+          "title": "a layout drag on A, then a pick of B, still saves A",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6415,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-drag-1797576380815-62944@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBeGreaterThan\"",
+                      "duration": 5
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:20.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-06255a921a064e1874d9",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 134,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-picks.spec.ts",
+      "file": "hel2185-picker-url-picks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (1280x800)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 9681,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-1280-1797576385006-90362@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:24.976Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-212a1d7c9a52a467ebca",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 29,
+          "column": 7
+        },
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (915x412)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8609,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-915-1797576387266-10513@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:27.215Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-bbaf2253b095cb3b1b7a",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 29,
+          "column": 7
+        },
+        {
+          "title": "the phone title sheet pick changes the URL and one Back returns (412x915)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 6710,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-sheet-1797576394698-3961@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:34.666Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-84915e2035c2684bc20e",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 55,
+          "column": 5
+        },
+        {
+          "title": "a chip-row pick adds exactly one history entry; one Back returns (412x915)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6244,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-chip-1797576395880-18889@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:35.833Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-48174b0dfb8b87e868d3",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 78,
+          "column": 5
+        },
+        {
+          "title": "bare /dashboards with a dashboard selected becomes /dashboards/<id>; pick B, Back shows A",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5737,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-bare-1797576401410-14563@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 353
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:46:41.383Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-ae0b9916450ea1a5c8df",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 100,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T06:45:46.370Z",
+    "duration": 60863.414000000004,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

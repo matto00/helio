@@ -1,0 +1,562 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2185-picker-url-fast-back.spec.ts",
+      "file": "hel2185-picker-url-fast-back.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 1)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22154,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-1-1797576222805-5729@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:43:42.159Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-70874-shows-A-at-A-s-URL-round-1--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-70874-shows-A-at-A-s-URL-round-1--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-cf836ee26fc40a32252a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 1)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 22173,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-1-1797576222805-26520@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:43:42.163Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-e7070-opens-A-at-A-s-URL-round-1--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-e7070-opens-A-at-A-s-URL-round-1--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-8431481185cd2ccb3559",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 2)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20700,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-2-1797576245424-6383@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:44:04.781Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-e58d2-shows-A-at-A-s-URL-round-2--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-e58d2-shows-A-at-A-s-URL-round-2--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-37be4612103c62e021bf",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 2)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 20743,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-2-1797576245424-21650@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 1
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:44:04.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-1d79d-opens-A-at-A-s-URL-round-2--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-1d79d-opens-A-at-A-s-URL-round-2--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-48a15c4df0cd557eb28a",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        },
+        {
+          "title": "a list pick then an immediate Back shows A at A's URL (round 3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20404,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:33:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastpick-3-1797576266521-59746@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:44:25.935Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-95b58-shows-A-at-A-s-URL-round-3--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-95b58-shows-A-at-A-s-URL-round-3--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-f0a0283431cbc47b76f8",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "a tab close then an immediate Back reopens A at A's URL (round 3)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 20484,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                      "column": 65,
+                      "line": 44
+                    },
+                    "snippet": "   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                        "column": 65,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m()\u001b[22m failed\n\nLocator:  getByText('Pick A body', { exact: true })\nExpected: visible\nReceived: <element(s) not found>\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Pick A body', { exact: true })\u001b[22m\n\n\n   at support/hel2185-picker-url.ts:44\n\n  42 | /** The note body of the dashboard on screen: the one place that says which dashboard is shown. */\n  43 | export async function expectShown(page: Page, name: Name) {\n> 44 |   await expect(page.getByText(`${name} body`, { exact: true })).toBeVisible({ timeout: 15_000 });\n     |                                                                 ^\n  45 |   for (const other of NAMES.filter((n) => n !== name)) {\n  46 |     await expect(page.getByText(`${other} body`, { exact: true })).toHaveCount(0);\n  47 |   }\n    at expectShown (/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts:44:65)\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-fast-back.spec.ts:50:22"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-fastclose-3-1797576266576-21446@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:44:25.998Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-432df-opens-A-at-A-s-URL-round-3--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-fast-ba-432df-opens-A-at-A-s-URL-round-3--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/hel2185-picker-url.ts",
+                    "column": 65,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "48882e69e95c05003d1c-2b57b1fb3cfac53dbc08",
+          "file": "hel2185-picker-url-fast-back.spec.ts",
+          "line": 36,
+          "column": 7
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T06:43:41.674Z",
+    "duration": 65011.265999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

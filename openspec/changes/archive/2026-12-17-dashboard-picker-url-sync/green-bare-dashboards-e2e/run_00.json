@@ -1,0 +1,1633 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "focus-presence-guard.spec.ts",
+      "file": "focus-presence-guard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-520 focus-presence guard (AC2)",
+          "file": "focus-presence-guard.spec.ts",
+          "line": 147,
+          "column": 6,
+          "specs": [
+            {
+              "title": "every focusable element on /home presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8424,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619728207-75813@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/home(dark)\": 21 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:48:47.613Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-3cb8a5e75c84d9f97078",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /dashboards presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9258,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619728208-52766@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/dashboards(dark)\": 28 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:48:47.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-b2e144b0c75a7234bdf2",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /sources presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8184,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619736108-84072@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/sources(dark)\": 26 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:48:56.084Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-f4940c36be965168a06e",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on source-detail presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9455,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619736942-48837@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"source-detail(dark)\": 29 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:48:56.918Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-ebce9136abda0993a2b1",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on pipeline-detail presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10105,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619744296-96548@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"pipeline-detail(dark)\": 32 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:04.275Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-c7afd2435a12d3fe08f7",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /settings presents an unclipped, conforming focus indicator (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13844,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619746402-24275@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/settings(dark)\": 54 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:06.381Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-c9225d31ed538e7ee026",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /home presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7536,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619754406-45581@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/home(light)\": 20 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:14.386Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-b4b2b5662f8005b23c04",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /dashboards presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8544,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619760253-8778@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/dashboards(light)\": 28 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:20.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-52a66fb1f973315df6d8",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /sources presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8406,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619761950-60066@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/sources(light)\": 26 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:21.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-9ed58b0f87e1a88097b6",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on source-detail presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9430,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619768801-44563@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"source-detail(light)\": 29 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:28.780Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-aaf58e8aeb9d7c9f2bb2",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on pipeline-detail presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9956,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619770362-68162@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"pipeline-detail(light)\": 32 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:30.341Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-52eb181bea28dd324766",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            },
+            {
+              "title": "every focusable element on /settings presents an unclipped, conforming focus indicator (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 13949,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel520-focus-presence-1797619778239-74415@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-520 focus-presence guard] view \"/settings(light)\": 54 focusable element(s) measured (uncapped)\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:38.216Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b7fd69b36d4a4c1c3dfb-877b532a92336f5ceeb9",
+              "file": "focus-presence-guard.spec.ts",
+              "line": 153,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1003-actions-menu-keyboard-reach.spec.ts",
+      "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1003 dashboard-row ActionsMenu keyboard reachability (desktop)",
+          "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "negative control: probe reports not-found against a name with no rendered row",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3349,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1003-negctrl-1797619780327-78245@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:40.305Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "092687780c0b3f4ffcec-70385330256e01a8e718",
+              "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+              "line": 29,
+              "column": 7
+            },
+            {
+              "title": "resting trigger is a real focus target: .focus() lands on the trigger, not <body>",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3898,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1003-focus-1797619783685-65407@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:43.661Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "092687780c0b3f4ffcec-ce435e98d7846104beac",
+              "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+              "line": 42,
+              "column": 7
+            },
+            {
+              "title": "resting geometry unchanged and reveal paints correctly (position/clip/size/reflow)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4098,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1003-geometry-1797619787586-63991@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:47.565Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "092687780c0b3f4ffcec-acd06c3df750667a68df",
+              "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+              "line": 79,
+              "column": 7
+            },
+            {
+              "title": "keyboard: Tab reaches trigger, Enter opens menu, Escape restores focus (no-regression, not the red-arm proof)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4115,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1003-keyboard-1797619791687-87808@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:51.668Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "092687780c0b3f4ffcec-25f8b6b9cac67bc7f6dc",
+              "file": "hel1003-actions-menu-keyboard-reach.spec.ts",
+              "line": 134,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1065-pin-toggle-css-fixes.spec.ts",
+      "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1065 pin-toggle CSS fixes (rendered geometry)",
+          "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+          "line": 183,
+          "column": 6,
+          "specs": [
+            {
+              "title": "issue 1: header label ellipsizes before the pin icon, no overlap, with columns pinned (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6603,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1065-overlap-light-1797619792198-32006@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:52.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7543ca53e287ca61bf7d-25b3a9142cde8797e667",
+              "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+              "line": 185,
+              "column": 9
+            },
+            {
+              "title": "issue 1: header label ellipsizes before the pin icon, no overlap, with columns pinned (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6381,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1065-overlap-dark-1797619798805-25645@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:58.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7543ca53e287ca61bf7d-03766b9aefe031a81a31",
+              "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+              "line": 185,
+              "column": 9
+            },
+            {
+              "title": "issue 2: pin-toggle button + focus ring stay fully inside the header cell at <=430px (light)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6825,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1065-coarse-light-1797619805193-18966@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:05.171Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7543ca53e287ca61bf7d-1f49487440ace92f120c",
+              "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+              "line": 209,
+              "column": 9
+            },
+            {
+              "title": "issue 2: pin-toggle button + focus ring stay fully inside the header cell at <=430px (dark)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6895,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1065-coarse-dark-1797619812025-84164@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:12.003Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7543ca53e287ca61bf7d-7d2b15071ce4006c246e",
+              "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+              "line": 209,
+              "column": 9
+            },
+            {
+              "title": "desktop/fine-pointer control: header row height is unaffected outside the coarse-pointer/<=430px media query",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4270,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1065-desktop-control-1797619818922-8466@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:18.904Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7543ca53e287ca61bf7d-25831bcc63b528bcee8e",
+              "file": "hel1065-pin-toggle-css-fixes.spec.ts",
+              "line": 278,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1079-dataset-management-ui-live.spec.ts",
+      "file": "hel1079-dataset-management-ui-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1079 dataset management UI — real backend",
+          "file": "hel1079-dataset-management-ui-live.spec.ts",
+          "line": 35,
+          "column": 6,
+          "specs": [
+            {
+              "title": "creates a dataset with 3 fields via keyboard input and the declared schema matches",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5984,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-create-1797619795813-49589@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:49:55.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-f767d69dbf6e963b8028",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 40,
+              "column": 7
+            },
+            {
+              "title": "retyping a field to an incompatible type surfaces the 409 reason inline, editor stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5603,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-retype-reject-1797619801802-15095@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:01.781Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-28a48377a7b6fe783751",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "dropping a field on a non-empty dataset requires confirmation, then the field's data is gone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5703,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-drop-confirm-1797619807410-13451@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:07.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-54c98d124ff15df06c50",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 129,
+              "column": 7
+            },
+            {
+              "title": "adding a required field with no default to a non-empty dataset blocks submit, no request sent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5948,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-block-required-1797619813120-70204@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:13.098Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-6526574179e1fd37ce93",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 186,
+              "column": 7
+            },
+            {
+              "title": "a confirmed drop combined with a rejected retype in the same submission leaves BOTH fields on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5788,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-combined-retype-drop-reject-1797619819070-88768@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:19.052Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-d7698b7506c25bf3d992",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 228,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1080-dataset-row-grid-live.spec.ts",
+      "file": "hel1080-dataset-row-grid-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1080 dataset row grid — real backend (skeptic-final-3.md CR-G)",
+          "file": "hel1080-dataset-row-grid-live.spec.ts",
+          "line": 45,
+          "column": 6,
+          "specs": [
+            {
+              "title": "editing a row concurrently deleted by another client shows the 404 'already deleted' recovery UI, not a 409 conflict",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5664,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1080-concurrent-delete-1797619823203-95424@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 4
+                        }
+                      ],
+                      "startTime": "2026-12-18T18:50:23.182Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "622516e8fc18ee7f1938-c3b528bc63fdf011d448",
+              "file": "hel1080-dataset-row-grid-live.spec.ts",
+              "line": 52,
+              "column": 7
+            },
+            {
+              "title": "add row succeeds on a schema with a required field and no default, driven entirely by keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5695,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1080-add-row-required-1797619828871-44419@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:28.852Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "622516e8fc18ee7f1938-91c7064fd148e704034d",
+              "file": "hel1080-dataset-row-grid-live.spec.ts",
+              "line": 116,
+              "column": 7
+            },
+            {
+              "title": "pager state stays correct after an add-row lands on page 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6102,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1080-pager-after-add-1797619834575-67004@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:34.553Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "622516e8fc18ee7f1938-795401494a932f2225db",
+              "file": "hel1080-dataset-row-grid-live.spec.ts",
+              "line": 200,
+              "column": 7
+            },
+            {
+              "title": "a successful add-row Save under injected network latency still leaves focus on the 'Add row' button (CR-J)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5914,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1080-add-row-latency-1797619840684-93500@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:40.662Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "622516e8fc18ee7f1938-05c8bd2190f78b3c2fcb",
+              "file": "hel1080-dataset-row-grid-live.spec.ts",
+              "line": 252,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1085-form-field-renderers-keyboard.spec.ts",
+      "file": "hel1085-form-field-renderers-keyboard.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1085 form field renderers — keyboard completion (real backend)",
+          "file": "hel1085-form-field-renderers-keyboard.spec.ts",
+          "line": 105,
+          "column": 6,
+          "specs": [
+            {
+              "title": "all six controls are reachable and completable by keyboard alone, with computed name/description and error association",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6028,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1085-keyboard-1797619824871-32102@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:24.849Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2bc6a395c6ceb16ffd2e-165f67739df0b8230326",
+              "file": "hel1085-form-field-renderers-keyboard.spec.ts",
+              "line": 108,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1087-form-submit-path.spec.ts",
+      "file": "hel1087-form-submit-path.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1087 form submit path (real backend)",
+          "file": "hel1087-form-submit-path.spec.ts",
+          "line": 94,
+          "column": 6,
+          "specs": [
+            {
+              "title": "API-bypass client-blocked payloads are rejected server-side, writing nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2462,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-api-bypass-1797619830906-10317@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:30.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-26e496cb1616b12e4c29",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "UI server rejection is announced, associates the invalid control, preserves input, and focuses it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4385,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-server-rejection-1797619833376-97828@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:33.352Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-884a7f7553a67cad3df7",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 129,
+              "column": 7
+            },
+            {
+              "title": "a transport failure announces, preserves input, and leaves focus on the submit button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6278,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-transport-1797619837763-95002@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:37.743Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-545a21b38260eda74bc8",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 187,
+              "column": 7
+            },
+            {
+              "title": "a successful submit appends exactly one row to the bound source, none to another, and announces success",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6519,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1087-success-1797619844048-69653@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T18:50:44.026Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1d95afb9286ed289c3c1-7e5234e132b9522faa45",
+              "file": "hel1087-form-submit-path.spec.ts",
+              "line": 227,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1088-compact-counter-chrome.spec.ts",
+      "file": "hel1088-compact-counter-chrome.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1088 compact single-counter-field layout (real backend)",
+          "file": "hel1088-compact-counter-chrome.spec.ts",
+          "line": 99,
+          "column": 6,
+          "specs": [
+            {
+              "title": "computed ARIA, keyboard operability, immediate submit landing on the bound source, and rejection writes nothing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6310,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1088-compact-1797619846604-26332@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 187
+                        },
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 181
+                        }
+                      ],
+                      "startTime": "2026-12-18T18:50:46.585Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "af96db7f425e1c5282d7-81930f20bc4c8716f990",
+              "file": "hel1088-compact-counter-chrome.spec.ts",
+              "line": 102,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T18:48:46.957Z",
+    "duration": 126061.405,
+    "expected": 36,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

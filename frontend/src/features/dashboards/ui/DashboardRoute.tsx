@@ -8,6 +8,8 @@ import { PanelList } from "../../panels/ui/PanelList";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageStatus } from "../../../shared/ui/PageStatus";
+import { useBareRouteRedirect } from "../hooks/useBareRouteRedirect";
+import { useRouteFollowsSelection } from "../hooks/useRouteFollowsSelection";
 import { setSelectedDashboardId } from "../state/dashboardsSlice";
 
 function firstRunResultFor(state: unknown, dashboardId: string): FirstRunBuildResult | null {
@@ -16,12 +18,20 @@ function firstRunResultFor(state: unknown, dashboardId: string): FirstRunBuildRe
 }
 
 /** The authenticated `/dashboards/:id` route (HEL-1209): a stable URL to land on after the first
- *  run. Selection stays Redux-only (the sidebar still drives it), so this only selects the routed
- *  dashboard when the id changes or the dashboard first becomes known — never on every selection
- *  change, which would fight the sidebar. The public viewer is the different, longer
- *  `/dashboards/:id/panels`. */
+ *  run. It selects the routed dashboard only when the id changes or the dashboard first becomes
+ *  known — never on every selection change, which would undo a selection made elsewhere (a
+ *  picker, a tab). HEL-2185: the other direction is `useRouteFollowsSelection`, which moves the
+ *  URL to a selection made elsewhere. The public viewer is the different, longer
+ *  `/dashboards/:id/panels`.
+ *
+ *  It also serves the bare `/dashboards` (no id). Both routes use this one element type so react-router keeps the instance
+ *  (and the panel grid under it) when the bare URL is replaced by `/dashboards/<id>` (`useBareRouteRedirect`); two different
+ *  element types would unmount and remount the grid at that moment. */
 export function DashboardRoute() {
+  useRouteFollowsSelection();
+  useBareRouteRedirect();
   const { id = "" } = useParams();
+  const bare = id === "";
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const location = useLocation();
@@ -32,13 +42,13 @@ export function DashboardRoute() {
     if (known) dispatch(setSelectedDashboardId(id));
   }, [dispatch, id, known]);
 
-  if (!known && (status === "idle" || status === "loading")) {
+  if (!bare && !known && (status === "idle" || status === "loading")) {
     return <PageStatus status="loading" loadingLabel="Loading dashboard" />;
   }
-  if (!known && status === "failed") {
+  if (!bare && !known && status === "failed") {
     return <PageStatus status="failed" message={error ?? "Failed to load dashboards."} />;
   }
-  if (!known) {
+  if (!bare && !known) {
     return (
       <EmptyState
         icon={<Compass />}
@@ -49,7 +59,7 @@ export function DashboardRoute() {
     );
   }
 
-  const firstRun = firstRunResultFor(location.state, id);
+  const firstRun = bare ? null : firstRunResultFor(location.state, id);
   return (
     <>
       {firstRun ? <FirstRunRefineBar result={firstRun} /> : null}

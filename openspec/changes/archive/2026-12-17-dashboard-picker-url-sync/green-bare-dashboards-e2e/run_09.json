@@ -1,0 +1,869 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel572-chart-click-drilldown.spec.ts",
+      "file": "hel572-chart-click-drilldown.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-572 chart click drilldown (real backend, real browser)",
+          "file": "hel572-chart-click-drilldown.spec.ts",
+          "line": 179,
+          "column": 6,
+          "specs": [
+            {
+              "title": "keyboard-only: ActionsMenu Inspect opens the view with focus inside it (tasks.md 5.2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5560,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel572-keyboard-1797621418567-10895@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:16:57.937Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5e4be12f49d1816186f-66a08639064b0620a2d2",
+              "file": "hel572-chart-click-drilldown.spec.ts",
+              "line": 182,
+              "column": 7
+            },
+            {
+              "title": "clicking inside Fullscreen opens Inspect nested on top; Escape closes only Inspect (tasks.md 4.3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4562,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel572-stacking-1797621423585-40073@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:03.549Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5e4be12f49d1816186f-635b09e0cfbf40c02ba6",
+              "file": "hel572-chart-click-drilldown.spec.ts",
+              "line": 224,
+              "column": 7
+            },
+            {
+              "title": "ActionsMenu Inspect entry still works with NO stored appearance.chart (tasks.md 6.5, HEL-1178)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4926,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel572-noappearance-1797621428145-99705@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:08.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e5e4be12f49d1816186f-2b9ed1f1c319a4c57a87",
+              "file": "hel572-chart-click-drilldown.spec.ts",
+              "line": 268,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel588-cross-filter-panels-fullscreen-inspect.spec.ts",
+      "file": "hel588-cross-filter-panels-fullscreen-inspect.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-588 cross-filter panels (real backend, real browser)",
+          "file": "hel588-cross-filter-panels-fullscreen-inspect.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "grid and Fullscreen Inspect agree on row content for a dimension-mismatch panel under an active cross-filter (evaluation-3.md CR1-CR3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11727,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel588-dim-mismatch-1797621418567-72813@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:16:57.943Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7821cb8d5f2360d4190e-e5f5ec42f0abc946fe75",
+              "file": "hel588-cross-filter-panels-fullscreen-inspect.spec.ts",
+              "line": 32,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts",
+      "file": "hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-588 cross-filter panels (real backend, real browser)",
+          "file": "hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts",
+          "line": 200,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filtering by a chart selection narrows a Table-kind sibling panel's ACTUAL rendered rows (evaluation-1.md CR1/CR2)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7454,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel588-table-narrow-1797621429744-95862@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:09.721Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d4dd4623a0cc772e939f-abafe76d1ce27aabe90e",
+              "file": "hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts",
+              "line": 203,
+              "column": 7
+            },
+            {
+              "title": "CrossFilterIndicator renders correctly across breakpoints and both themes (evaluation-1.md CR3)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9209,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel588-cr3-sweep-1797621433082-16990@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBeGreaterThan\"",
+                          "duration": 129
+                        }
+                      ],
+                      "startTime": "2026-12-18T19:17:13.059Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d4dd4623a0cc772e939f-76b0a118b4245294e022",
+              "file": "hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts",
+              "line": 283,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel588-cross-filter-panels-truncation-disclosure.spec.ts",
+      "file": "hel588-cross-filter-panels-truncation-disclosure.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-588 cross-filter panels (real backend, real browser)",
+          "file": "hel588-cross-filter-panels-truncation-disclosure.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a cross-filtered Table panel's truncation disclosure matches its actually-rendered rows when > 200 rows are loaded",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7417,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel588-truncation-1797621437209-58060@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:17.185Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "fbd9967b5898ea01f2f0-24364e9ab05131ed77f6",
+              "file": "hel588-cross-filter-panels-truncation-disclosure.spec.ts",
+              "line": 30,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+      "file": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-773 top-anchored mobile nav sheet — live verification",
+          "file": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "sheet top tracks --app-safe-top at 0/47/59px, forced on document.documentElement only",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4219,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-safearea-1797621442300-63599@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:22.277Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1617526ff6dafcbf02b7-360ccd4708be3f6c1532",
+              "file": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "every row, the header create action, the empty-branch CTA, and the drag strip compute to >=44px at 430 and 768",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10124,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-44px-1797621444648-10331@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:24.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1617526ff6dafcbf02b7-0419c25b87d49b7ed7fa",
+              "file": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+              "line": 83,
+              "column": 7
+            },
+            {
+              "title": "the header create action's icon renders at ~1em, not the lucide SVG's intrinsic 24px, in both themes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7435,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-iconsize-1797621446525-96029@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:26.502Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1617526ff6dafcbf02b7-b2f2f1ddd9a60964d3d1",
+              "file": "hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts",
+              "line": 185,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+      "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-773 top-anchored mobile nav sheet — live verification",
+          "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+          "line": 22,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the command bar is never overlapped or dimmed by the sheet or its scrim, at any frame",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4166,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-stacking-1797621453972-44575@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:33.947Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-c5c5dce41b932d81a590",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "the drag strip's bottom edge sits above the floating bottom nav's top edge at 430px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4409,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-clearance-1797621454783-61882@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:34.752Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-8bfdb5cb07d93f5cb1d4",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 83,
+              "column": 7
+            },
+            {
+              "title": "prefers-reduced-motion: reduce disables the entrance on the panel, wrapper, and backdrop",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3890,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-reducedmotion-1797621458147-28005@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:38.119Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-fbf5b4ad1650b0bf6a80",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 118,
+              "column": 7
+            },
+            {
+              "title": "the sheet reopens on the first tap after a create action fires from it (dashboards and sources)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7083,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-reopen-1797621459198-1195@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:39.170Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-35533ccdaf4ed01f3516",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 159,
+              "column": 7
+            },
+            {
+              "title": "direction change reads as anchored on a create-action section at 430px, dark theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4453,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-matrix-430-dark-1797621462043-50931@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:42.016Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-17e24fbeb242d20beec6",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 234,
+              "column": 11
+            },
+            {
+              "title": "direction change reads as anchored on a create-action section at 430px, light theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4292,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-matrix-430-light-1797621466284-96139@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:46.260Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-42d68488000e154e5413",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 234,
+              "column": 11
+            },
+            {
+              "title": "direction change reads as anchored on a create-action section at 375px, dark theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4496,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-matrix-375-dark-1797621466503-964@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:46.476Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-e09d9b7804284dd7f05f",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 234,
+              "column": 11
+            },
+            {
+              "title": "direction change reads as anchored on a create-action section at 375px, light theme",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4110,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel773-matrix-375-light-1797621470583-28428@example.com\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T19:17:50.558Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7b13afed93a6db8e1f33-fa8d0e0ddc265cb8cbf2",
+              "file": "hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts",
+              "line": 234,
+              "column": 11
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T19:16:57.343Z",
+    "duration": 57432.737,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
