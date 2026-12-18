@@ -1,0 +1,144 @@
+# google-sheets-source Specification
+
+## Purpose
+Read a range of a Google Sheets spreadsheet as a data source, authenticated by the owner's read-only Google grant, on the
+same REST transport and run path every REST source uses.
+
+## Requirements
+
+### Requirement: Google Sheets connector shape
+
+A `rest_api` Connector SHALL accept `config.authType: "oauth2"` with `config.oauthProvider: "google_sheets"` on
+`POST /api/connectors` and `PATCH /api/connectors/:id`. Such a Connector MUST take no credential, MUST have the Sheets
+API base URL (`https://sheets.googleapis.com/v4`) as its `baseUrl`, and is never pending. `oauth2` with any other or no
+`oauthProvider`, a credential sent with it, or another base URL MUST be refused with `400` and nothing written. The
+stored `oauthProvider` MUST survive every later read and update of the Connector. An update is checked on the merged
+result (a `PATCH` that changes only `baseUrl` is checked too), a credential rotation on a Sheets Connector is refused
+with `400`, the pending-connector create route MUST refuse `oauth2`, and `oauth2` on a Connector of any kind other than
+`rest_api` MUST be a `400`.
+
+#### Scenario: Create a Sheets connector
+
+- **WHEN** the owner posts a `rest_api` connector with `authType: "oauth2"`, `oauthProvider: "google_sheets"`, the
+  Sheets base URL and no credential
+- **THEN** the connector is created, is not pending, and `GET /api/connectors` returns its `oauthProvider`
+
+#### Scenario: Refused shapes
+
+- **WHEN** the request has `authType: "oauth2"` with no `oauthProvider`, another provider, a credential, or a base URL
+  other than the Sheets API
+- **THEN** the answer is `400` naming the problem and no connector or credential row exists
+
+#### Scenario: Provider survives an update
+
+- **WHEN** the owner renames a Sheets connector through `PATCH /api/connectors/:id`
+- **THEN** a later read still returns `authType: "oauth2"` and `oauthProvider: "google_sheets"`
+
+### Requirement: Token from the owner's Google grant
+
+Every request issued for a source on a Sheets Connector SHALL carry `Authorization: Bearer <token>`, where the token is
+the Connector owner's Google Sheets access token from the HEL-492 grant, refreshed first when it expires within 60
+seconds. No other credential store SHALL be read for it. A missing grant, a revoked grant and an unavailable token
+service MUST each become a curated, token-free read error on every read surface (create `fetchError`, config-edit
+`fetchError`, preview, refresh, infer, connection test, pipeline run), never a `500`.
+
+#### Scenario: Missing grant on create
+
+- **WHEN** a user with no Google Sheets grant creates a source on their Sheets connector
+- **THEN** the answer is the create envelope with the source saved, `inferredSchema` null and `fetchError` saying
+  Google Sheets is not connected
+
+#### Scenario: Revoked grant
+
+- **WHEN** the refresh answers `invalid_grant`
+- **THEN** the grant is removed and the read fails with a message asking the user to connect Google Sheets again
+
+#### Scenario: Run reads with the owner's token
+
+- **WHEN** a pipeline whose root is a Sheets source runs
+- **THEN** the request carries the connector owner's access token and the run's rows come from the sheet
+
+### Requirement: Sheets source creation from a range
+
+`POST /api/sources` for a `rest_api` source whose Connector is a Sheets Connector SHALL take
+`config.parameters` `spreadsheetId`, `tab` and `range`, all non-empty, `spreadsheetId` only letters, digits, `-` and `_`.
+The server MUST derive the request from them: path `/spreadsheets/{spreadsheetId}/values/{A1}` with the A1 range
+`'<tab>'!<range>` (a quote in the tab doubled), each path segment percent-encoded, query `majorDimension=ROWS`,
+`valueRenderOption=UNFORMATTED_VALUE` and `dateTimeRenderOption=FORMATTED_STRING`, `GET`, no body, `rootSelector`
+`values`, row shape `header_row`, no pagination. Client values for those derived fields are replaced. A missing or
+invalid parameter MUST be a `400` naming it. Editing a Sheets source's config through `PATCH /api/data-sources/:id` is
+not re-derived in this change (no create or edit UI exists yet); the read-only pin still applies to whatever is stored.
+
+#### Scenario: Create reads the range and stores the inferred schema
+
+- **WHEN** the owner (with a grant) creates a source with `spreadsheetId`, `tab: "Q1 Sales"` and `range: "A1:C10"`
+- **THEN** the request path is `/v4/spreadsheets/<id>/values/'Q1%20Sales'!A1:C10`, the envelope's `inferredSchema`
+  fields are the header row's names with inferred types, and the source's stored `inferred_schema` holds the same fields
+
+#### Scenario: Empty range
+
+- **WHEN** Google answers a range with no cells, a body with no `values` key
+- **THEN** the source is created with zero rows and an empty schema, and no read error
+
+#### Scenario: Bad parameters
+
+- **WHEN** `spreadsheetId` holds a `/` or `tab` is empty
+- **THEN** the answer is `400` naming the parameter and no source is saved
+
+### Requirement: Header-row row shape
+
+A REST source config SHALL accept an optional `rowShape` of `"header_row"`; any other value MUST be a `400`. With
+`header_row`, the value at the root selector MUST be an array of arrays: the first array names the columns and
+each later array becomes one row object keyed by those names. A header cell that is a string is used trimmed; a number
+or boolean is used as its plain text (`2024` → `"2024"`, `true` → `"true"`); `null`, an object or an array is invalid;
+every name MUST be non-empty and unique. In a row, a missing trailing cell becomes `null` and a cell past the last column ignored. An empty array, a header row with no cells, or
+a root selector whose last segment is absent from an object (Google omits `values` for an empty range), yields zero
+rows. A body of another shape or an invalid header row MUST be a curated read error naming the problem. `rowShape`
+together with `pagination` MUST be a `400` (each page would start with a header). A source without `rowShape` MUST
+read exactly as before.
+
+#### Scenario: Short rows
+
+- **WHEN** the values are `[["name","qty"],["a",1],["b"]]`
+- **THEN** the rows are `{"name":"a","qty":1}` and `{"name":"b","qty":null}`
+
+#### Scenario: Numeric header cells
+
+- **WHEN** the values are `[[2023,2024],[1,2]]`
+- **THEN** the row is `{"2023":1,"2024":2}`
+
+#### Scenario: Row shape survives an unrelated edit
+
+- **WHEN** the owner changes only `rowCap` on a source with `rowShape: "header_row"`
+- **THEN** the stored config still has `rowShape: "header_row"` and reads still return row objects
+
+#### Scenario: Duplicate header
+
+- **WHEN** the header row is `["id","id"]`
+- **THEN** the read fails with a message naming the duplicate column `id`
+
+### Requirement: Read-only and pinned
+
+A request for a source on a Sheets Connector MUST be a `GET` with no body, to the Sheets API base URL over HTTPS,
+whatever the stored source config says; anything else MUST fail before any token is read or any request is sent. A
+stored `oauth2` Connector without the `google_sheets` provider MUST fail every read with a curated error, with no
+token read and no request sent. The
+Google grant SHALL only ever hold the `spreadsheets.readonly` scope, and no code path SHALL issue a write to the Sheets
+API.
+
+#### Scenario: Edited method is refused
+
+- **WHEN** a Sheets source's stored config has `method: "POST"` or a body
+- **THEN** every read fails with a curated message and no request reaches the network
+
+### Requirement: Token redaction
+
+The Google access or refresh token MUST NOT appear in any API response (connector, source, create envelope, preview,
+connection test, run record) or in any log line written while reading a Sheets source, including when Google answers
+an error: for a Sheets Connector, the access token in an upstream error text is replaced by `[redacted]`. Error text of
+every other connector is unchanged.
+
+#### Scenario: Error body echoes the header
+
+- **WHEN** the Sheets API answers `401` with a body that contains the request's bearer token
+- **THEN** neither the response nor the logs contain the token
