@@ -34,59 +34,36 @@ export function connectorEntityServiceMock() {
   };
 }
 
+function brand(
+  id: string,
+  displayName: string,
+  transport: string,
+  authTypes: string[],
+  iconKey: string,
+) {
+  return {
+    id,
+    displayName,
+    kind: id,
+    transport,
+    authTypes,
+    icon: { type: "generic", key: iconKey },
+  };
+}
+
 export function connectorServiceMock() {
   return {
-    listConnectors: jest.fn().mockResolvedValue([
-      {
-        kind: "rest_api",
-        displayName: "REST API",
-        supportsIncremental: false,
-        authKind: "configurable",
-        requiredFields: [{ name: "url", label: "URL", secret: false }],
-      },
-      {
-        kind: "csv",
-        displayName: "CSV File",
-        supportsIncremental: false,
-        authKind: "none",
-        requiredFields: [{ name: "path", label: "Path", secret: false }],
-      },
-      {
-        kind: "dataset",
-        displayName: "Manual",
-        supportsIncremental: false,
-        authKind: "none",
-        requiredFields: [],
-      },
-      {
-        kind: "sql",
-        displayName: "SQL Database",
-        supportsIncremental: false,
-        authKind: "basic",
-        requiredFields: [],
-      },
-      {
-        kind: "text",
-        displayName: "Text/Markdown",
-        supportsIncremental: false,
-        authKind: "none",
-        requiredFields: [],
-      },
-      {
-        kind: "pdf",
-        displayName: "PDF",
-        supportsIncremental: false,
-        authKind: "none",
-        requiredFields: [],
-      },
-      {
-        kind: "image",
-        displayName: "Image",
-        supportsIncremental: false,
-        authKind: "none",
-        requiredFields: [],
-      },
-    ]),
+    listConnectorBrands: jest
+      .fn()
+      .mockResolvedValue([
+        brand("rest_api", "REST API", "http", ["none", "bearer", "api_key"], "globe"),
+        brand("csv", "CSV File", "file", ["none"], "file-spreadsheet"),
+        brand("dataset", "Manual", "manual", ["none"], "table"),
+        brand("sql", "SQL Database", "sql", ["basic"], "database"),
+        brand("text", "Text/Markdown", "file", ["none"], "file-text"),
+        brand("pdf", "PDF", "file", ["none"], "file"),
+        brand("image", "Image", "file", ["none"], "image"),
+      ]),
   };
 }
 

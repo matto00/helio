@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/connector-brand-response.schema.json",
+  "title": "ConnectorBrandResponse",
+  "description": "One element of the array GET /api/connector-brands returns (HEL-2181): a connector brand, the thin config layer (name, auth types, icon) over a transport, in picker order. The brand's logo-usage record is server-side only and never on the wire. Pinned by shared-test-fixtures/connector-brands/brands.json, which the backend route test and the frontend fallback test both read.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Stable snake_case brand id; the picker's selection value."
+    },
+    "displayName": { "type": "string" },
+    "kind": {
+      "type": "string",
+      "description": "The source kind a tile creates (a kind in GET /api/connector-types)."
+    },
+    "transport": { "type": "string", "enum": ["http", "sql", "file", "manual"] },
+    "authTypes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["none", "bearer", "api_key", "basic", "oauth2"] }
+    },
+    "icon": {
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["generic", "logo"] },
+        "key": {
+          "type": "string",
+          "description": "An icon key (generic) or a logo asset key (logo)."
+        }
+      },
+      "required": ["type", "key"],
+      "additionalProperties": false
+    },
+    "defaultBaseUrl": { "type": "string" }
+  },
+  "required": ["id", "displayName", "kind", "transport", "authTypes", "icon"],
+  "additionalProperties": false
+}

@@ -10,9 +10,9 @@ package com.helio.domain.connectors
  *  `ConnectorDriver[Config]` implementation, get static `ConnectorMetadata` values registered directly
  *  below. `DataSourceKind.All` derives its accepted-kind set from `all` (`DataSource.scala`).
  *
- *  Entry order matches `SourceTypeToggle.tsx`'s pre-registry button order (REST API, CSV, Manual/Dataset,
- *  SQL, Text, PDF, Image) so the frontend renders byte-for-byte the same toggle it did before this
- *  ticket (design.md Decision 6).
+ *  Entry order is the pre-registry source-type picker order (REST API, CSV, Manual/Dataset, SQL, Text,
+ *  PDF, Image); `ConnectorBrandRegistry` (HEL-2181) keeps the same order for the tiles. Every entry names its
+ *  `transport`, the base layer it reads through.
  *
  *  '''requiredFields for the content kinds''': hand-drawn from each kind's config payload shape in
  *  `api/protocols/DataSourceProtocol.scala` — these describe the *stored* config shape (e.g. the
@@ -34,6 +34,7 @@ object ConnectorRegistry {
     displayName = "CSV File",
     supportsIncremental = false,
     authKind = "none",
+    transport = ConnectorTransport.File,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -42,6 +43,7 @@ object ConnectorRegistry {
     displayName = "Manual",
     supportsIncremental = false,
     authKind = "none",
+    transport = ConnectorTransport.Manual,
     // No config payload exists for DatasetSource (DatasetSourceResponse carries
     // no `config` field) — drawn instead from StaticDataPayload, the closest
     // analog ("Static connector API types" section of DataSourceProtocol.scala).
@@ -56,6 +58,7 @@ object ConnectorRegistry {
     displayName = "Text/Markdown",
     supportsIncremental = false,
     authKind = "none",
+    transport = ConnectorTransport.File,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -64,6 +67,7 @@ object ConnectorRegistry {
     displayName = "PDF",
     supportsIncremental = false,
     authKind = "none",
+    transport = ConnectorTransport.File,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
@@ -72,6 +76,7 @@ object ConnectorRegistry {
     displayName = "Image",
     supportsIncremental = false,
     authKind = "none",
+    transport = ConnectorTransport.File,
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 

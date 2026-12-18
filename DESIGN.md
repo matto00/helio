@@ -683,7 +683,10 @@ structural loads with a predictable resolved size; `Spinner` remains for
 short in-place work over already-rendered structure — see §7),
 **ConfirmInline** (inline confirm/cancel for destructive row actions — Helio
 never uses `window.confirm`), **useScrollEdges** (scroll-shadow edge state
-for overflowing lists/grids).
+for overflowing lists/grids), **TileRadioGroup** (HEL-2181: a wrapping grid of
+icon tiles with single-choice radio semantics — roving tabindex, arrows move
+and select, decorative icon, tokens only; for choices that have a picture, like
+a connector brand. `SegmentedRadioGroup` stays the one text-only choice).
 Chrome in `frontend/src/shared/chrome/`: **Popover** (opaque
 `--app-surface-strong`), **ActionsMenu**, **SidebarItemList**,
 **StatusMessage**, **InlineError**, **SaveStateIndicator**, **AccentPicker**.

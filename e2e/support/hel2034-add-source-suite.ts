@@ -30,7 +30,7 @@ export type Viewport = (typeof VIEWPORTS)[keyof typeof VIEWPORTS];
 const typeField = (page: Page): Locator =>
   page
     .locator(".add-source-modal__field")
-    .filter({ has: page.getByRole("group", { name: "Source type" }) });
+    .filter({ has: page.getByRole("radiogroup", { name: "Source type" }) });
 const nameField = (page: Page): Locator =>
   page
     .locator(".add-source-modal__field")
@@ -61,7 +61,7 @@ async function openModal(page: Page, theme: Theme): Promise<void> {
 }
 
 async function selectType(page: Page, type: SourceType): Promise<void> {
-  await page.getByRole("button", { name: type, exact: true }).click();
+  await page.getByRole("radio", { name: type, exact: true }).click();
   await expect(typeField(page)).toBeVisible();
 }
 
@@ -72,25 +72,26 @@ async function openModalOfType(page: Page, theme: Theme, type: SourceType): Prom
 
 async function measureRhythm(page: Page, viewport: Viewport, theme: Theme, type: SourceType) {
   const tag = `${viewport.name} ${theme} ${type}`;
-  const nameToType = await gapBetween(nameField(page), typeField(page));
-  const typeToNext = await gapBetween(
-    typeField(page),
-    typeField(page).locator("xpath=following-sibling::*[1]"),
+  // HEL-2181: the picker is mounted once above the name field (choose the source, then name it).
+  const typeToName = await gapBetween(typeField(page), nameField(page));
+  const nameToNext = await gapBetween(
+    nameField(page),
+    nameField(page).locator("xpath=following-sibling::*[1]"),
   );
   const nameLabelToInput = await gapBetween(
     nameField(page).locator("label"),
     nameField(page).locator("input"),
   );
-  log(`${tag}|name->type, type->next, label->input`, [nameToType, typeToNext, nameLabelToInput]);
-  near(nameToType, FIELD_GAP, `${tag} Source name field to Source type field`);
-  near(typeToNext, FIELD_GAP, `${tag} Source type field to the form below`);
+  log(`${tag}|type->name, name->next, label->input`, [typeToName, nameToNext, nameLabelToInput]);
+  near(typeToName, FIELD_GAP, `${tag} Source type field to Source name field`);
+  near(nameToNext, FIELD_GAP, `${tag} Source name field to the form below`);
   near(nameLabelToInput, LABEL_GAP, `${tag} Source name label to its input`);
   if (type === "Text/Markdown" || type === "PDF" || type === "Image") {
     const method = page.locator(".add-source-modal__field").filter({ hasText: "Ingestion method" });
     near(
-      await gapBetween(typeField(page), method),
+      await gapBetween(nameField(page), method),
       FIELD_GAP,
-      `${tag} Ingestion method field to the Source type field`,
+      `${tag} Ingestion method field to the Source name field`,
     );
   }
 }
@@ -98,7 +99,7 @@ async function measureRhythm(page: Page, viewport: Viewport, theme: Theme, type:
 async function measureDatasetForm(page: Page, viewport: Viewport, theme: Theme): Promise<void> {
   const tag = `${viewport.name} ${theme}`;
   const hint = page.getByText("Declare the fields for your dataset.");
-  near(await gapBetween(typeField(page), hint), FIELD_GAP, `${tag} chips to hint`);
+  near(await gapBetween(nameField(page), hint), FIELD_GAP, `${tag} name field to hint`);
   await page.getByRole("button", { name: "+ Add field" }).click();
   const actions = page.locator(".field-declaration-table__actions").first();
   const row = await page.evaluate(() => {

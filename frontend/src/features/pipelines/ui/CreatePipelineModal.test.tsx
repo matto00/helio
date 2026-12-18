@@ -40,12 +40,12 @@ jest.mock("../../connectors/services/connectorEntityService", () => ({
   ),
 }));
 
-// HEL-1600 -- stands in for GET /api/connector-types, which this test reaches but does not exercise
+// HEL-1600 -- stands in for GET /api/connector-brands, which this test reaches but does not exercise
 // (the network guard fails an unmocked request); rejects (a plain Error) in place of the AxiosError network failure.
 jest.mock("../../sources/services/connectorService", () => ({
   ...jest.requireActual("../../sources/services/connectorService"),
-  listConnectors: jest.fn(() =>
-    Promise.reject(new Error("listConnectors: unmocked request stubbed (HEL-1600)")),
+  listConnectorBrands: jest.fn(() =>
+    Promise.reject(new Error("listConnectorBrands: unmocked request stubbed (HEL-1600)")),
   ),
 }));
 

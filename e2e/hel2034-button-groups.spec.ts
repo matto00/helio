@@ -84,7 +84,7 @@ test.describe("HEL-2034 button groups", () => {
       await page.goto("/sources");
       await setTheme(page, theme);
       await openAddSource(page);
-      await page.getByRole("button", { name: "SQL Database", exact: true }).click();
+      await page.getByRole("radio", { name: "SQL Database", exact: true }).click();
       await expect(page.locator("#sql-host")).toBeVisible();
       const geometry = await page.evaluate(() => {
         const field = document.querySelector("#sql-host")?.closest(".add-source-modal__field");

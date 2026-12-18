@@ -81,7 +81,7 @@ export async function deletePipelineSchedule(pipelineId: string): Promise<void> 
 /** GET /api/pipeline-shapes — the registry of smart-pipeline-shape kinds
  *  (`passthrough`, `single-row`, `top-n`, `time-series`, `pivot-matrix` at
  *  time of writing). Registry-style reference data, not app state — mirrors
- *  `connectorService.listConnectors()`'s direct-service-call pattern (no
+ *  `connectorService.listConnectorBrands()`'s direct-service-call pattern (no
  *  Redux slice). */
 export async function getPipelineShapeCatalog(): Promise<PipelineShapeCatalogEntry[]> {
   const response = await httpClient.get<PipelineShapeCatalogEntry[]>("/api/pipeline-shapes");
