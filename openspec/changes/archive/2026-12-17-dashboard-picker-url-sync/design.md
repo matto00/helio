@@ -120,8 +120,11 @@ entry so Back returns to the previous dashboard; reload and copied links open wh
   `hel2043-open-page.spec.ts` ("panel-update | a title staged on the open page ...") relied on that flush, so it now
   leaves the dashboard view for real (`/home`); its assertions are unchanged (red `red-hel2043-open-page-output.json`,
   green `green-hel2043-open-page-output.json`). The gate defect that let this through (specs reaching bare
-  `/dashboards` were not all run) is closed by running every one: list in `e2e-bare-dashboards-spec-list.txt`, results
-  in `green-bare-dashboards-e2e/` (447 passed, 108 skipped by design, 0 failed, 0 flaky).
+  `/dashboards` were not all run) was closed as follows. The executor ran the specs listed in
+  `e2e-bare-dashboards-spec-list.txt`, with results in `green-bare-dashboards-e2e/` (447 passed, 108 skipped by
+  design, 0 failed, 0 flaky). That list missed three specs: hel2043-proposal-card-refresh,
+  hel2078-desktop-unchanged and hel2078-folder-header-pinned. evaluation-5 ran all three green, as did the full PR CI
+  on 4a0e85ea0.
 
 ## Planner Notes
 
