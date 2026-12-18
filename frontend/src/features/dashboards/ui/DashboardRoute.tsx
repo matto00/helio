@@ -8,6 +8,7 @@ import { PanelList } from "../../panels/ui/PanelList";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageStatus } from "../../../shared/ui/PageStatus";
+import { useRouteFollowsSelection } from "../hooks/useRouteFollowsSelection";
 import { setSelectedDashboardId } from "../state/dashboardsSlice";
 
 function firstRunResultFor(state: unknown, dashboardId: string): FirstRunBuildResult | null {
@@ -16,11 +17,13 @@ function firstRunResultFor(state: unknown, dashboardId: string): FirstRunBuildRe
 }
 
 /** The authenticated `/dashboards/:id` route (HEL-1209): a stable URL to land on after the first
- *  run. Selection stays Redux-only (the sidebar still drives it), so this only selects the routed
- *  dashboard when the id changes or the dashboard first becomes known — never on every selection
- *  change, which would fight the sidebar. The public viewer is the different, longer
+ *  run. It selects the routed dashboard only when the id changes or the dashboard first becomes
+ *  known — never on every selection change, which would undo a selection made elsewhere (a
+ *  picker, a tab). HEL-2185: the other direction is `useRouteFollowsSelection`, which moves the
+ *  URL to a selection made elsewhere. The public viewer is the different, longer
  *  `/dashboards/:id/panels`. */
 export function DashboardRoute() {
+  useRouteFollowsSelection();
   const { id = "" } = useParams();
   const dispatch = useAppDispatch();
   const navigate = useNavigate();

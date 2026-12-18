@@ -21,9 +21,9 @@ import { SourceDetailPage } from "../features/sources/ui/SourceDetailPage";
 import { SourcesPage } from "../features/sources/ui/SourcesPage";
 import { PatchSetReviewPage } from "../features/patchSets/ui/PatchSetReviewPage";
 import { DashboardRoute } from "../features/dashboards/ui/DashboardRoute";
+import { DashboardsIndexRoute } from "../features/dashboards/ui/DashboardsIndexRoute";
 import { PublicDashboardViewerPage } from "../features/dashboards/ui/PublicDashboardViewerPage";
 import { HomePage } from "../features/home/ui/HomePage";
-import { PanelList } from "../features/panels/ui/PanelList";
 import { EmptyState } from "../shared/ui/EmptyState";
 import { RouteSuspense } from "../shared/ui/SuspenseFallback";
 import { OwnerOnly } from "../features/adminUsage/ui/OwnerOnly";
@@ -129,7 +129,7 @@ export function AppRoutes() {
         <Route element={<AppShell />}>
           <Route path="/home" element={<HomePage />} />
           {/* HEL-1578: the dashboard view (the selected dashboard) moved here from `/home`. */}
-          <Route path="/dashboards" element={<PanelList />} />
+          <Route path="/dashboards" element={<DashboardsIndexRoute />} />
           {/* HEL-1209: the first-run landing URL; the public viewer is the longer
               `/dashboards/:id/panels`, registered above outside ProtectedRoute. */}
           <Route path="/dashboards/:id" element={<DashboardRoute />} />

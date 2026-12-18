@@ -98,17 +98,25 @@ describe("useResourceNavigator — task 1.1", () => {
     expect(getPathname()).toBe("/pipelines/p1");
   });
 
-  it("selects the dashboard in Redux AND navigates to /dashboards from a non-/dashboards route", () => {
+  // HEL-2185: the dashboard's own route, so the address bar names what the palette opened.
+  it("selects the dashboard in Redux AND navigates to /dashboards/:id from a non-dashboard route", () => {
     const { navigate, store, getPathname } = renderNavigator("/sources");
     act(() => navigate({ kind: "dashboard", id: "d1" }));
     expect(store.getState().dashboards.selectedDashboardId).toBe("d1");
-    expect(getPathname()).toBe("/dashboards");
+    expect(getPathname()).toBe("/dashboards/d1");
   });
 
-  it("selects the dashboard without an extra navigate call when already at /dashboards", () => {
+  it("selects the dashboard and routes the bare /dashboards to /dashboards/:id", () => {
     const { navigate, store, getPathname } = renderNavigator("/dashboards");
     act(() => navigate({ kind: "dashboard", id: "d1" }));
     expect(store.getState().dashboards.selectedDashboardId).toBe("d1");
-    expect(getPathname()).toBe("/dashboards");
+    expect(getPathname()).toBe("/dashboards/d1");
+  });
+
+  it("selects the dashboard without an extra navigate call when already at /dashboards/:id", () => {
+    const { navigate, store, getPathname } = renderNavigator("/dashboards/d1");
+    act(() => navigate({ kind: "dashboard", id: "d1" }));
+    expect(store.getState().dashboards.selectedDashboardId).toBe("d1");
+    expect(getPathname()).toBe("/dashboards/d1");
   });
 });

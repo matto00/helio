@@ -1,0 +1,938 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "line"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2185-picker-url-lifecycle.spec.ts",
+      "file": "hel2185-picker-url-lifecycle.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "deleting the routed dashboard replaces the URL with its neighbour",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10486,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m8d494953-7c74-4f90-b64f-9aad57a5202f\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m7b744e70-8621-4c5f-a10d-ae9e8e5e3010\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m8d494953-7c74-4f90-b64f-9aad57a5202f\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m7b744e70-8621-4c5f-a10d-ae9e8e5e3010\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:42:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                      "column": 3,
+                      "line": 42
+                    },
+                    "snippet": "  40 |   await page.getByRole(\"menuitem\", { name: /^Delete/ }).click();\n  41 |   await page.getByRole(\"button\", { name: \"Confirm\", exact: true }).click();\n> 42 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  43 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  44 |   expect(await historyLength(page)).toBe(before); // replaced, not pushed\n  45 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                        "column": 3,
+                        "line": 42
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m8d494953-7c74-4f90-b64f-9aad57a5202f\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m7b744e70-8621-4c5f-a10d-ae9e8e5e3010\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  40 |   await page.getByRole(\"menuitem\", { name: /^Delete/ }).click();\n  41 |   await page.getByRole(\"button\", { name: \"Confirm\", exact: true }).click();\n> 42 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  43 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  44 |   expect(await historyLength(page)).toBe(before); // replaced, not pushed\n  45 | });\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:42:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-delete-1797574542733-87449@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4859,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m8d494953-7c74-4f90-b64f-9aad57a5202f\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m7b744e70-8621-4c5f-a10d-ae9e8e5e3010\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m8d494953-7c74-4f90-b64f-9aad57a5202f\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m7b744e70-8621-4c5f-a10d-ae9e8e5e3010\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:42:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                          "column": 3,
+                          "line": 42
+                        },
+                        "snippet": "  40 |   await page.getByRole(\"menuitem\", { name: /^Delete/ }).click();\n  41 |   await page.getByRole(\"button\", { name: \"Confirm\", exact: true }).click();\n> 42 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  43 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  44 |   expect(await historyLength(page)).toBe(before); // replaced, not pushed\n  45 | });"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:15:42.145Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-7e87b--the-URL-with-its-neighbour-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-7e87b--the-URL-with-its-neighbour-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                    "column": 3,
+                    "line": 42
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5c955afae65506036385",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 26,
+          "column": 5
+        },
+        {
+          "title": "creating a dashboard moves the URL to it",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10128,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"/dashboards/1e7edf21-8672-4e4d-ae36-c6afcc669185\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"/dashboards/1e7edf21-8672-4e4d-ae36-c6afcc669185\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:57:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                      "column": 3,
+                      "line": 57
+                    },
+                    "snippet": "  55 |   await page.getByRole(\"button\", { name: \"Create dashboard\" }).click();\n  56 |   await expect(listRow(page, \"Pick C\")).toBeVisible();\n> 57 |   await expect.poll(() => path(page)).not.toBe(`/dashboards/${ids[\"Pick A\"]}`);\n     |   ^\n  58 |   expect(path(page)).toMatch(/^\\/dashboards\\/[^/]+$/);\n  59 |   await expect(listRow(page, \"Pick C\")).toHaveAttribute(\"aria-pressed\", \"true\");\n  60 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                        "column": 3,
+                        "line": 57
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"/dashboards/1e7edf21-8672-4e4d-ae36-c6afcc669185\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  55 |   await page.getByRole(\"button\", { name: \"Create dashboard\" }).click();\n  56 |   await expect(listRow(page, \"Pick C\")).toBeVisible();\n> 57 |   await expect.poll(() => path(page)).not.toBe(`/dashboards/${ids[\"Pick A\"]}`);\n     |   ^\n  58 |   expect(path(page)).toMatch(/^\\/dashboards\\/[^/]+$/);\n  59 |   await expect(listRow(page, \"Pick C\")).toHaveAttribute(\"aria-pressed\", \"true\");\n  60 | });\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:57:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-create-1797574542733-43620@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toBe\"",
+                      "duration": 4855,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"/dashboards/1e7edf21-8672-4e4d-ae36-c6afcc669185\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: not \u001b[32m\"/dashboards/1e7edf21-8672-4e4d-ae36-c6afcc669185\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:57:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                          "column": 3,
+                          "line": 57
+                        },
+                        "snippet": "  55 |   await page.getByRole(\"button\", { name: \"Create dashboard\" }).click();\n  56 |   await expect(listRow(page, \"Pick C\")).toBeVisible();\n> 57 |   await expect.poll(() => path(page)).not.toBe(`/dashboards/${ids[\"Pick A\"]}`);\n     |   ^\n  58 |   expect(path(page)).toMatch(/^\\/dashboards\\/[^/]+$/);\n  59 |   await expect(listRow(page, \"Pick C\")).toHaveAttribute(\"aria-pressed\", \"true\");\n  60 | });"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:15:42.144Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-faa62-shboard-moves-the-URL-to-it-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-faa62-shboard-moves-the-URL-to-it-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                    "column": 3,
+                    "line": 57
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-641abe68c1b585263083",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 47,
+          "column": 5
+        },
+        {
+          "title": "closing the active tab moves to its neighbour; Back reopens the closed one; the last tab leaves the bare URL",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10369,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mb28a614e-a6d1-4b6e-9d64-2635a1cc172c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me5f4102c-3a18-42a2-b21b-989146498707\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mb28a614e-a6d1-4b6e-9d64-2635a1cc172c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me5f4102c-3a18-42a2-b21b-989146498707\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:75:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                      "column": 3,
+                      "line": 75
+                    },
+                    "snippet": "  73 |   await tabNamed(page, \"Pick A\").hover();\n  74 |   await closeTab(page, \"Pick A\");\n> 75 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  76 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  77 |\n  78 |   await page.goBack();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                        "column": 3,
+                        "line": 75
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mb28a614e-a6d1-4b6e-9d64-2635a1cc172c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me5f4102c-3a18-42a2-b21b-989146498707\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  73 |   await tabNamed(page, \"Pick A\").hover();\n  74 |   await closeTab(page, \"Pick A\");\n> 75 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  76 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  77 |\n  78 |   await page.goBack();\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:75:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-tabs-1797574553204-36140@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4860,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mb28a614e-a6d1-4b6e-9d64-2635a1cc172c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me5f4102c-3a18-42a2-b21b-989146498707\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mb28a614e-a6d1-4b6e-9d64-2635a1cc172c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me5f4102c-3a18-42a2-b21b-989146498707\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:75:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                          "column": 3,
+                          "line": 75
+                        },
+                        "snippet": "  73 |   await tabNamed(page, \"Pick A\").hover();\n  74 |   await closeTab(page, \"Pick A\");\n> 75 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  76 |   await expect(page.getByText(\"Pick B body\", { exact: true })).toBeVisible();\n  77 |\n  78 |   await page.goBack();"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:15:52.777Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-59231-ast-tab-leaves-the-bare-URL-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-59231-ast-tab-leaves-the-bare-URL-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                    "column": 3,
+                    "line": 75
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-5f7969a5b3776439abb8",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 62,
+          "column": 5
+        },
+        {
+          "title": "an unknown deep link stays Dashboard not found; a background-tab open keeps the URL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8430,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-unknown-1797574553563-54148@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T06:15:53.111Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-6761173a86fd3d964e85",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "first run from the bare drop zone lands on /dashboards/<id> carrying the build result",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5903,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-firstrun-1797574561613-45402@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toMatch\"",
+                      "duration": 853
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:01.589Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-8cd658bc775641577704",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 112,
+          "column": 5
+        },
+        {
+          "title": "a layout drag on A, then a pick of B, still saves A",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10878,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mf422178d-99f0-4991-b858-73638ae3a738\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m8cc53da8-d3af-42fe-94dd-a8242c861ced\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mf422178d-99f0-4991-b858-73638ae3a738\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m8cc53da8-d3af-42fe-94dd-a8242c861ced\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:156:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                      "column": 3,
+                      "line": 156
+                    },
+                    "snippet": "  154 |\n  155 |   await listRow(page, \"Pick B\").click();\n> 156 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n      |   ^\n  157 |   await expect.poll(() => patches.length, { timeout: 15_000 }).toBeGreaterThan(0);\n  158 |   const body = JSON.parse(patches[0]) as { dashboard: { layout: { lg: { x: number }[] } } };\n  159 |   expect(body.dashboard.layout.lg[0].x).toBeGreaterThan(0);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                        "column": 3,
+                        "line": 156
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mf422178d-99f0-4991-b858-73638ae3a738\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m8cc53da8-d3af-42fe-94dd-a8242c861ced\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  154 |\n  155 |   await listRow(page, \"Pick B\").click();\n> 156 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n      |   ^\n  157 |   await expect.poll(() => patches.length, { timeout: 15_000 }).toBeGreaterThan(0);\n  158 |   const body = JSON.parse(patches[0]) as { dashboard: { layout: { lg: { x: number }[] } } };\n  159 |   expect(body.dashboard.layout.lg[0].x).toBeGreaterThan(0);\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:156:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-drag-1797574564122-22954@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4862,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mf422178d-99f0-4991-b858-73638ae3a738\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m8cc53da8-d3af-42fe-94dd-a8242c861ced\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7mf422178d-99f0-4991-b858-73638ae3a738\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m8cc53da8-d3af-42fe-94dd-a8242c861ced\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts:156:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                          "column": 3,
+                          "line": 156
+                        },
+                        "snippet": "  154 |\n  155 |   await listRow(page, \"Pick B\").click();\n> 156 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n      |   ^\n  157 |   await expect.poll(() => patches.length, { timeout: 15_000 }).toBeGreaterThan(0);\n  158 |   const body = JSON.parse(patches[0]) as { dashboard: { layout: { lg: { x: number }[] } } };\n  159 |   expect(body.dashboard.layout.lg[0].x).toBeGreaterThan(0);"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:03.630Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-d3cee-n-a-pick-of-B-still-saves-A-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-lifecyc-d3cee-n-a-pick-of-B-still-saves-A-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-lifecycle.spec.ts",
+                    "column": 3,
+                    "line": 156
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dffa773bfeee208126e3-06255a921a064e1874d9",
+          "file": "hel2185-picker-url-lifecycle.spec.ts",
+          "line": 132,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "hel2185-picker-url-picks.spec.ts",
+      "file": "hel2185-picker-url-picks.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (1280x800)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9803,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m1d8b766c-895f-425a-8c74-3392afeb0c0\u001b[27m9\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m3f6dbec6-a99d-4734-b6b3-6718a4c0ea6\u001b[27m9\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m1d8b766c-895f-425a-8c74-3392afeb0c0\u001b[27m9\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m3f6dbec6-a99d-4734-b6b3-6718a4c0ea6\u001b[27m9\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                      "column": 5,
+                      "line": 41
+                    },
+                    "snippet": "  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                        "column": 5,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m1d8b766c-895f-425a-8c74-3392afeb0c0\u001b[27m9\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m3f6dbec6-a99d-4734-b6b3-6718a4c0ea6\u001b[27m9\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-1280-1797574567530-30426@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4858,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m1d8b766c-895f-425a-8c74-3392afeb0c0\u001b[27m9\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m3f6dbec6-a99d-4734-b6b3-6718a4c0ea6\u001b[27m9\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m1d8b766c-895f-425a-8c74-3392afeb0c0\u001b[27m9\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m3f6dbec6-a99d-4734-b6b3-6718a4c0ea6\u001b[27m9\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                          "column": 5,
+                          "line": 41
+                        },
+                        "snippet": "  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:07.503Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-7f5f6-s-reload-keeps-it-1280x800--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-7f5f6-s-reload-keeps-it-1280x800--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                    "column": 5,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-212a1d7c9a52a467ebca",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 28,
+          "column": 7
+        },
+        {
+          "title": "the Dashboards list pick changes the URL, Back returns, reload keeps it (915x412)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10216,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m369e97af-f838-46e3-8664-c27518cf5c3c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m553da70e-45bc-4e67-8773-9816243bb26a\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m369e97af-f838-46e3-8664-c27518cf5c3c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m553da70e-45bc-4e67-8773-9816243bb26a\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                      "column": 5,
+                      "line": 41
+                    },
+                    "snippet": "  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                        "column": 5,
+                        "line": 41
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m369e97af-f838-46e3-8664-c27518cf5c3c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m553da70e-45bc-4e67-8773-9816243bb26a\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-list-915-1797574575415-8371@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4858,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m369e97af-f838-46e3-8664-c27518cf5c3c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m553da70e-45bc-4e67-8773-9816243bb26a\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7m369e97af-f838-46e3-8664-c27518cf5c3c\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7m553da70e-45bc-4e67-8773-9816243bb26a\u001b[27m\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:41:5",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                          "column": 5,
+                          "line": 41
+                        },
+                        "snippet": "  39 |     await listRow(page, \"Pick B\").click();\n  40 |     await expectShown(page, \"Pick B\");\n> 41 |     await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |     ^\n  42 |     expect(await historyLength(page)).toBe(before + 1);\n  43 |\n  44 |     await page.reload();"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:14.968Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-38ea1-ns-reload-keeps-it-915x412--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-38ea1-ns-reload-keeps-it-915x412--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                    "column": 5,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-bbaf2253b095cb3b1b7a",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 28,
+          "column": 7
+        },
+        {
+          "title": "the phone title sheet pick changes the URL and one Back returns (412x915)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10674,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7ma7da9a80-52ff-4013-8264-54b2bce8110\u001b[27m5\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me00d4c80-104b-4452-9110-4d229382d8a\u001b[27m5\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7ma7da9a80-52ff-4013-8264-54b2bce8110\u001b[27m5\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me00d4c80-104b-4452-9110-4d229382d8a\u001b[27m5\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:68:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                      "column": 3,
+                      "line": 68
+                    },
+                    "snippet": "  66 |   await sheetRow(page, \"Pick B\").click();\n  67 |   await expectShown(page, \"Pick B\");\n> 68 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  69 |   expect(await historyLength(page)).toBe(before + 1);\n  70 |\n  71 |   await page.goBack();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                        "column": 3,
+                        "line": 68
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7ma7da9a80-52ff-4013-8264-54b2bce8110\u001b[27m5\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me00d4c80-104b-4452-9110-4d229382d8a\u001b[27m5\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  66 |   await sheetRow(page, \"Pick B\").click();\n  67 |   await expectShown(page, \"Pick B\");\n> 68 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  69 |   expect(await historyLength(page)).toBe(before + 1);\n  70 |\n  71 |   await page.goBack();\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:68:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-sheet-1797574578216-20714@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4859,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7ma7da9a80-52ff-4013-8264-54b2bce8110\u001b[27m5\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me00d4c80-104b-4452-9110-4d229382d8a\u001b[27m5\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards/\u001b[7ma7da9a80-52ff-4013-8264-54b2bce8110\u001b[27m5\"\u001b[39m\nReceived: \u001b[31m\"/dashboards/\u001b[7me00d4c80-104b-4452-9110-4d229382d8a\u001b[27m5\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:68:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                          "column": 3,
+                          "line": 68
+                        },
+                        "snippet": "  66 |   await sheetRow(page, \"Pick B\").click();\n  67 |   await expectShown(page, \"Pick B\");\n> 68 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick B\"]}`);\n     |   ^\n  69 |   expect(await historyLength(page)).toBe(before + 1);\n  70 |\n  71 |   await page.goBack();"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:17.745Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-e27a5-d-one-Back-returns-412x915--dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-t-e27a5-d-one-Back-returns-412x915--dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                    "column": 3,
+                    "line": 68
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-84915e2035c2684bc20e",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "a chip-row pick adds exactly one history entry; one Back returns (412x915)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 5210,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-chip-1797574586134-25184@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    },
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 0
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:25.667Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-48174b0dfb8b87e868d3",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 76,
+          "column": 5
+        },
+        {
+          "title": "bare /dashboards with a dashboard selected becomes /dashboards/<id>; pick B, Back shows A",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8914,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards\u001b[7m/3ea89581-3c7a-431d-82f4-45359cbcde47\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards\u001b[7m/3ea89581-3c7a-431d-82f4-45359cbcde47\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:106:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                      "column": 3,
+                      "line": 106
+                    },
+                    "snippet": "  104 |   await page.goto(\"/dashboards\");\n  105 |   // The landing default is the most recently created dashboard.\n> 106 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick C\"]}`);\n      |   ^\n  107 |   await expectShown(page, \"Pick C\");\n  108 |\n  109 |   await listRow(page, \"Pick B\").click();"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                        "column": 3,
+                        "line": 106
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards\u001b[7m/3ea89581-3c7a-431d-82f4-45359cbcde47\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n\n  104 |   await page.goto(\"/dashboards\");\n  105 |   // The landing default is the most recently created dashboard.\n> 106 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick C\"]}`);\n      |   ^\n  107 |   await expectShown(page, \"Pick C\");\n  108 |\n  109 |   await listRow(page, \"Pick B\").click();\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:106:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1300 e2e] throwaway user: hel2185-bare-1797574589361-20499@example.test\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 4859,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards\u001b[7m/3ea89581-3c7a-431d-82f4-45359cbcde47\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"/dashboards\u001b[7m/3ea89581-3c7a-431d-82f4-45359cbcde47\u001b[27m\"\u001b[39m\nReceived: \u001b[31m\"/dashboards\"\u001b[39m\n\nCall Log:\n- Timeout 5000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts:106:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                          "column": 3,
+                          "line": 106
+                        },
+                        "snippet": "  104 |   await page.goto(\"/dashboards\");\n  105 |   // The landing default is the most recently created dashboard.\n> 106 |   await expect.poll(() => path(page)).toBe(`/dashboards/${ids[\"Pick C\"]}`);\n      |   ^\n  107 |   await expectShown(page, \"Pick C\");\n  108 |\n  109 |   await listRow(page, \"Pick B\").click();"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T06:16:28.898Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-b-050dc-ards-id-pick-B-Back-shows-A-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2185-picker-url-picks-b-050dc-ards-id-pick-B-Back-shows-A-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2185-picker-url-picks.spec.ts",
+                    "column": 3,
+                    "line": 106
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "a3494a47262fb1da4b7c-ae0b9916450ea1a5c8df",
+          "file": "hel2185-picker-url-picks.spec.ts",
+          "line": 97,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T06:15:41.702Z",
+    "duration": 56322.863,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}
