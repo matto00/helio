@@ -16,6 +16,7 @@ import com.helio.services.alerts.{AlertEventService, AlertRuleService}
 import com.helio.services.auth.{ApiTokenService, BetaAccessService, ChatAccessService, McpRefreshFamilyService, PermissionService, PipelinePermissionService}
 import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService, RepositorySavedHostLookup, SavedHostLookup}
 import com.helio.services.ask.{AskAccess, AskDataService, AskReads}
+import com.helio.services.googlesheets.GoogleSheetsSettings
 import com.helio.services.proposals.DashboardAuthoringService
 import com.helio.services.sources.{ConnectorCompletionService, ConnectorEntityService, ImageUploadService}
 import com.helio.infrastructure.persistence.sources.ConnectorCompletionTokenRepository
@@ -72,6 +73,7 @@ private[api] final class ApiRoutesServiceWiring(
     agentPreferencesRepo: AgentPreferencesRepository,
     agentMemoryRepo: AgentMemoryRepository,
     claudeConfigProvider: () => Either[String, ClaudeConfig],
+    googleSheets: GoogleSheetsSettings,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -306,6 +308,9 @@ private[api] final class ApiRoutesServiceWiring(
   private[api] val passwordResetRoutes = new PasswordResetRoutes(passwordResetService, clientIpLimiter, clientIp.config)
   private[api] val oauth =
     new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig, clientIpLimiter, clientIp.config)
+  // HEL-492: the read-only Google Sheets grant (start/status/disconnect behind `authenticate`, the callback in the public tree).
+  private[api] val googleSheetsWiring =
+    new GoogleSheetsWiring(dbContext, googleClientId, googleClientSecret, core.emailProvider.appOrigin, googleSheets)
   // HEL-702: constructed once (like auth/oauth above), not per-request — its
   // public `verifyRoute` has no identity to resolve, and its authenticated
   // `authenticatedRoutes(user)` is a method taking the identity the

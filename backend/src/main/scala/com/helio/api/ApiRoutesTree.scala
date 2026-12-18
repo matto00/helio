@@ -147,6 +147,9 @@ private[api] final class ApiRoutesTree(
               // exists on this request yet, so requireCsrfHeader above is
               // naturally inert.
               pathPrefix("auth") { concat(auth.routes, oauth.routes, mfaRoutesOpt.fold(reject: Route)(_.verifyRoute), emailVerificationRoutes.confirmRoute, passwordResetRoutes.routes) },
+              // HEL-492 D2a: the Google Sheets OAuth callback, on its EXACT path only, with its own redirecting identity (a stale
+              // cookie is a redirect, not the JSON 401 `authenticate` / `optionalAuthenticate` would answer to a browser navigation).
+              googleSheetsWiring.routes.callback(authDirectives),
               // HEL-955 design.md D5 / HEL-1923: the connector completion routes, so an unauthenticated human (or one
               // whose browser holds a stale session cookie) can complete a pending Connector out-of-band, while a VALID
               // session is still checked against ownership inside the service. Mounted ahead of
@@ -324,6 +327,8 @@ private[api] final class ApiRoutesTree(
                   new PipelinePermissionRoutes(pipelinePermissionService, authenticatedUser).routes,
                   apiTokenServiceOpt.fold(reject: Route)(svc => new ApiTokenRoutes(svc, authenticatedUser).routes),
                   new McpRefreshFamilyRoutes(mcpRefreshFamilyService, authenticatedUser).routes,
+                  // HEL-492: start (session only), status, disconnect of the Google Sheets read-only grant.
+                  googleSheetsWiring.routes.routes(authenticatedUser),
                   // HEL-369: the only route family that consumes `tokenScope`
                   // (extracted by confineScopedToken above the branch split).
                   // Every other route class in this list keeps taking a bare

@@ -1,0 +1,269 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:250:8 [0m[0m
+[33m250 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:257:8 [0m[0m
+[33m257 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:258:8 [0m[0m
+[33m258 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:259:8 [0m[0m
+[33m259 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:260:8 [0m[0m
+[33m260 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/build.sbt:261:8 [0m[0m
+[33m261 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1414 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:4:45: object googlesheets is not a member of package com.helio.infrastructure.persistence
+[error] import com.helio.infrastructure.persistence.googlesheets.GrantStoreOutcome
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:5:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenProvider, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:13:45: object googlesheets is not a member of package com.helio.infrastructure.persistence
+[error] import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrantRepository, GoogleSheetsGrantStateRepository}
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:105:28: not found: type GoogleSheetsGrantRepository
+[error]   protected var grantRepo: GoogleSheetsGrantRepository        = _
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:19:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleTokenClient, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:55:13: not found: type GoogleTokenClient
+[error]     extends GoogleTokenClient("test-client", "test-secret", redirectUri) {
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:19:35: not found: type GoogleSheetsTokenProvider
+[error]   private lazy val provider = new GoogleSheetsTokenProvider(grantRepo, credentialRepo, stub, clock)(typedSystem.executionContext)
+[error]                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:61:45: not found: type GoogleTokenGrant
+[error]   @volatile var onRefresh: String => Future[GoogleTokenGrant]            = StubGoogleTokenClient.defaultRefresh
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:47:26: not found: type GoogleTokenGrant
+[error]       val gate = Promise[GoogleTokenGrant]()
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:61:26: not found: type GoogleTokenGrant
+[error]       val gate = Promise[GoogleTokenGrant]()
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantConcurrencySpec.scala:77:26: not found: type GoogleTokenGrant
+[error]       val gate = Promise[GoogleTokenGrant]()
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:55:31: no arguments allowed for nullary constructor Object: (): Object
+[error]     extends GoogleTokenClient("test-client", "test-secret", redirectUri) {
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:60:56: not found: type GoogleTokenGrant
+[error]   @volatile var onExchange: (String, String) => Future[GoogleTokenGrant] = StubGoogleTokenClient.defaultExchange
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:86:51: not found: type GoogleTokenGrant
+[error]   val defaultExchange: (String, String) => Future[GoogleTokenGrant] =
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:88:40: not found: type GoogleTokenGrant
+[error]   val defaultRefresh: String => Future[GoogleTokenGrant] =
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:63:87: not found: type GoogleTokenGrant
+[error]   override protected def exchangeCodeImpl(code: String, codeVerifier: String): Future[GoogleTokenGrant] = {
+[error]                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:68:68: not found: type GoogleTokenGrant
+[error]   override protected def refreshImpl(refreshToken: String): Future[GoogleTokenGrant] = {
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:87:33: not found: value GoogleTokenGrant
+[error]     (_, _) => Future.successful(GoogleTokenGrant(AccessToken1, Some(RefreshToken1), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:87:92: not found: value GoogleSheetsScopes
+[error]     (_, _) => Future.successful(GoogleTokenGrant(AccessToken1, Some(RefreshToken1), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:89:28: not found: value GoogleTokenGrant
+[error]     _ => Future.successful(GoogleTokenGrant(AccessToken2, None, 3600L, GoogleSheetsScopes.Readonly))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:89:72: not found: value GoogleSheetsScopes
+[error]     _ => Future.successful(GoogleTokenGrant(AccessToken2, None, 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:104:28: not found: type GoogleSheetsGrantStateRepository
+[error]   protected var stateRepo: GoogleSheetsGrantStateRepository   = _
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:171:20: unknown parameter name: googleSheets
+[error]       googleSheets = GoogleSheetsSettings(redirectUri = redirect, tokenClient = Some(stub), secretBackend = Some(backend), clock = clock)
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:217:26: not found: type GoogleSheetsGrantStateRepository
+[error]     stateRepo      = new GoogleSheetsGrantStateRepository(ctx)(ec)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:218:26: not found: type GoogleSheetsGrantRepository
+[error]     grantRepo      = new GoogleSheetsGrantRepository(ctx, credentialRepo)(ec)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:260:93: Cannot find JsonReader or JsonFormat type class for String
+[error]       val url = responseAs[String].parseJson.asJsObject.fields("authorizationUrl").convertTo[String]
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:5:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleTokenException, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:49:99: could not find implicit value for parameter getResult: slick.jdbc.GetResult[Array[Byte]] (No implicit view available from slick.jdbc.PositionedResult => Array[Byte].)
+[error]       val blobs = await(ctx.withSystemContext(sql"SELECT ciphertext FROM connector_credentials".as[Array[Byte]]))
+[error]                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:99:53: not found: value GoogleTokenGrant
+[error]       stub.onExchange = (_, _) => Future.successful(GoogleTokenGrant("a", Some("r"), 3600L, "openid email"))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:108:27: not found: value GoogleTokenGrant
+[error]         Future.successful(GoogleTokenGrant("a", Some("r"), 3600L, s"${GoogleSheetsScopes.Readonly} https://www.googleapis.com/auth/drive"))
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:108:71: not found: value GoogleSheetsScopes
+[error]         Future.successful(GoogleTokenGrant("a", Some("r"), 3600L, s"${GoogleSheetsScopes.Readonly} https://www.googleapis.com/auth/drive"))
+[error]                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:116:27: not found: value GoogleTokenGrant
+[error]         Future.successful(GoogleTokenGrant("a", Some("r"), 3600L, s"openid email profile https://www.googleapis.com/auth/userinfo.email ${GoogleSheetsScopes.Readonly}"))
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:116:139: not found: value GoogleSheetsScopes
+[error]         Future.successful(GoogleTokenGrant("a", Some("r"), 3600L, s"openid email profile https://www.googleapis.com/auth/userinfo.email ${GoogleSheetsScopes.Readonly}"))
+[error]                                                                                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:122:53: not found: value GoogleTokenGrant
+[error]       stub.onExchange = (_, _) => Future.successful(GoogleTokenGrant("a", None, 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:122:88: not found: value GoogleSheetsScopes
+[error]       stub.onExchange = (_, _) => Future.successful(GoogleTokenGrant("a", None, 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:129:49: not found: value GoogleTokenException
+[error]       stub.onExchange = (_, _) => Future.failed(GoogleTokenException(400, Some("invalid_grant")))
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:144:53: not found: value GoogleTokenGrant
+[error]       stub.onExchange = (_, _) => Future.successful(GoogleTokenGrant("a-2", Some("r-2"), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala:144:97: not found: value GoogleSheetsScopes
+[error]       stub.onExchange = (_, _) => Future.successful(GoogleTokenGrant("a-2", Some("r-2"), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthStartSpec.scala:5:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.GoogleSheetsScopes
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthStartSpec.scala:32:27: not found: value GoogleSheetsScopes
+[error]       q("scope") shouldBe GoogleSheetsScopes.Readonly
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthStartSpec.scala:107:47: not found: value GoogleSheetsScopes
+[error]         f("scopes") shouldBe JsArray(JsString(GoogleSheetsScopes.Readonly))
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRedactionSpec.scala:7:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleSheetsTokenProvider, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRedactionSpec.scala:45:28: not found: type GoogleSheetsTokenProvider
+[error]         val provider = new GoogleSheetsTokenProvider(grantRepo, credentialRepo, stub, clock)(typedSystem.executionContext)
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRedactionSpec.scala:47:49: not found: value GoogleTokenGrant
+[error]         stub.onRefresh = _ => Future.successful(GoogleTokenGrant(StubGoogleTokenClient.AccessToken2, Some("rotated-refresh-secret"), 3600L, "x"))
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:4:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenError, GoogleSheetsTokenProvider, GoogleTokenException, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:16:35: not found: type GoogleSheetsTokenProvider
+[error]   private lazy val provider = new GoogleSheetsTokenProvider(grantRepo, credentialRepo, stub, clock)(typedSystem.executionContext)
+[error]                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:57:47: not found: value GoogleTokenGrant
+[error]       stub.onRefresh = _ => Future.successful(GoogleTokenGrant("a-new", Some("r-rotated"), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:57:99: not found: value GoogleSheetsScopes
+[error]       stub.onRefresh = _ => Future.successful(GoogleTokenGrant("a-new", Some("r-rotated"), 3600L, GoogleSheetsScopes.Readonly))
+[error]                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:68:43: not found: value GoogleTokenException
+[error]       stub.onRefresh = _ => Future.failed(GoogleTokenException(400, Some("invalid_grant")))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsTokenProviderSpec.scala:76:43: not found: value GoogleTokenException
+[error]       stub.onRefresh = _ => Future.failed(GoogleTokenException(503, None))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:3:27: object googlesheets is not a member of package com.helio.services
+[error] import com.helio.services.googlesheets.{GoogleTokenClient, GoogleTokenException, GoogleTokenGrant}
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:38:19: ambiguous implicit values:
+[error]  both value classic in class GoogleTokenClientSpec of type org.apache.pekko.actor.ActorSystem
+[error]  and value typed in class GoogleTokenClientSpec of type org.apache.pekko.actor.typed.ActorSystem[Nothing]
+[error]  match expected type org.apache.pekko.actor.ClassicActorSystemProvider
+[error]     binding = Http().newServerAt("127.0.0.1", 0).bind(route).futureValue
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:46:28: not found: type GoogleTokenClient
+[error]   private def client = new GoogleTokenClient("cid", "csecret", "https://api.helio.test/cb") {
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:84:31: not found: type GoogleTokenException
+[error]       val g = ex.asInstanceOf[GoogleTokenException]
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:94:67: not found: type GoogleTokenException
+[error]       val g = client.refresh("r").failed.futureValue.asInstanceOf[GoogleTokenException]
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:118:15: not found: value GoogleTokenGrant
+[error]       val s = GoogleTokenGrant("ACCESS-VALUE", Some("REFRESH-VALUE"), 1L, "s").toString
+[error]               ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleTokenClientSpec.scala:22:24: Implicit definition should have explicit type (inferred org.apache.pekko.actor.typed.ActorSystem[Nothing]) [quickfixable]
+[warn]   private implicit val typed                = classic.toTyped
+[warn]                        ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-oauth-tokens/hel-492/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] three warnings found
+[error] 56 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.api.routes.googlesheets.*, com.helio.infrastructure.persistence.RlsPolicyGuardSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.api.routes.googlesheets.*
+[error]   - com.helio.infrastructure.persistence.RlsPolicyGuardSpec
+[error] Available tests:

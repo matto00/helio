@@ -23,6 +23,7 @@ import com.helio.infrastructure.persistence.{Database, DbContext}
 import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteGuard}
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
+import com.helio.services.googlesheets.GoogleSheetsSettings
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
 import com.helio.infrastructure.storage.{GcsFileSystem, LocalFileSystem}
@@ -284,7 +285,9 @@ object Main {
         pipelineRunNotifyBus = pipelineRunNotifyBus,
         outputHistoryRepo = outputHistoryRepo,
         nodePayloadHistoryRepo = nodePayloadHistoryRepo,
-        payloadHistoryConfig = payloadHistoryConfig
+        payloadHistoryConfig = payloadHistoryConfig,
+        // HEL-492: optional; the Sheets grant is off (503 GOOGLE_SHEETS_UNAVAILABLE) while this is unset.
+        googleSheets = GoogleSheetsSettings(redirectUri = sys.env.get("GOOGLE_SHEETS_REDIRECT_URI"))
       )
 
       // HEL-415: scheduler runtime — reuses apiRoutes.pipelineRunService so

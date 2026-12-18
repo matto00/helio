@@ -139,6 +139,25 @@ class AuthDirectives(
       case None => provide(None)
     }
 
+  /** HEL-492 D2a: identity for the Google Sheets OAuth callback ONLY (the tree mounts it on the exact callback path and
+   *  nowhere else). That request is a top-level browser navigation back from Google, so a missing or stale session must end in
+   *  a redirect to the app, never in a JSON `401` the browser would render. It reads the session COOKIE only (an
+   *  `Authorization` header is ignored: a personal access token is not a browser session): a session that resolves is
+   *  `SignedIn`; no cookie, or a cookie that does not resolve (unknown, expired, revoked), is `SignedOut`; a lookup that
+   *  FAILS is `LookupFailed`, kept distinct because it is an outage, not a sign-out. */
+  val sessionRedirectIdentity: Directive1[RedirectIdentity] =
+    optionalCookie(SessionCookies.Name).flatMap {
+      case None => provide(RedirectIdentity.SignedOut)
+      case Some(cookie) =>
+        onComplete(userSessionRepo.findValidSession(cookie.value)).flatMap {
+          case Success(Some(user)) => provide(RedirectIdentity.SignedIn(user.copy(source = AuditSource.Ui, tokenId = None)))
+          case Success(None)       => provide(RedirectIdentity.SignedOut)
+          case Failure(cause) =>
+            log.warn("Session lookup failed on the Google Sheets callback ({})", cause.getClass.getName)
+            provide(RedirectIdentity.LookupFailed)
+        }
+    }
+
   /** Single chokepoint (HEL-369 design.md Decision 2) wrapping the ENTIRE
    *  three-way `pathPrefix("auth")` / `optionalAuthenticate` / `authenticate`
    *  `concat(...)` in `ApiRoutes.scala`, between `requireCsrfHeader` and that
@@ -222,6 +241,14 @@ class AuthDirectives(
             }
         }
     }
+}
+
+/** Who the Google Sheets callback is answering (see [[AuthDirectives.sessionRedirectIdentity]]). */
+sealed trait RedirectIdentity
+object RedirectIdentity {
+  final case class SignedIn(user: AuthenticatedUser) extends RedirectIdentity
+  case object SignedOut                              extends RedirectIdentity
+  case object LookupFailed                           extends RedirectIdentity
 }
 
 object AuthDirectives {

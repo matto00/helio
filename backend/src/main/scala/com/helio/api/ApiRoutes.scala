@@ -29,6 +29,7 @@ import com.helio.infrastructure.persistence.sources.{DataSourceRepository, Image
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.auth.LoginThrottleConfig
+import com.helio.services.googlesheets.GoogleSheetsSettings
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import org.slf4j.LoggerFactory
@@ -202,7 +203,9 @@ final class ApiRoutes(
     // its own map, a controllable clock and a capturing log sink.
     clientIpEnv: Map[String, String] = sys.env,
     clientIpClock: Clock = SystemClock,
-    clientIpTopologyLog: Option[TopologyLog] = None
+    clientIpTopologyLog: Option[TopologyLog] = None,
+    // HEL-492: Main passes only `GOOGLE_SHEETS_REDIRECT_URI`; a spec passes its own token client, key backend and clock.
+    googleSheets: GoogleSheetsSettings = GoogleSheetsSettings()
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -230,7 +233,7 @@ final class ApiRoutes(
     pipelineStepRepo, pipelineRunRepo, apiTokenRepo, imageUploadRepo, googleClientId, googleClientSecret,
     googleRedirectUri, corsAllowedOrigins, cookieConfig, dataSourceUrlResolveHost, dataSourceUrlIsBlocked,
     alertRuleRepo, alertEventRepo, pipelineScheduleRepo, dbContext, agentPreferencesRepo, agentMemoryRepo,
-    claudeConfigProvider, log
+    claudeConfigProvider, googleSheets, log
   )
 
   // The six public members of the former class body, forwarded to the same instances.

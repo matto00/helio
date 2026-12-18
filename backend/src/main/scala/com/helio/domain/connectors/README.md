@@ -40,7 +40,7 @@ read the brand's published usage guidelines, link them, and date the check. The 
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`. Only `oauth2` is not
-implemented (`implemented = false`; HEL-595 and HEL-492 fill it). Declaring a value changes no create path.
+implemented (`implemented = false`; HEL-595 fills it for REST sources; the Google Sheets token is the HEL-492 grant, see the worked example). Declaring a value changes no create path.
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key, `apiKeyName`, `apiKeyPlacement`, `defaultHeaders`, `implicit`); the secret is encrypted in
@@ -100,13 +100,18 @@ the brand's auth types, write `config.brand`).
 **Stored brand warning.** `config.brand` is not part of `ConnectorAuthShape`, whose `encode` rewrites `config` from the
 keys it knows. Add the field there first, with a read-back test of existing rows, or a save will silently drop it.
 
-## Worked example: Google Sheets (not built)
+## Worked example: Google Sheets (token built, connector not)
 
 1. Brand `google_sheets`: kind `rest_api`, transport `Http`, auth `OAuth2`, `BrandIcon.Logo("google-sheets")`,
    `defaultBaseUrl` `https://sheets.googleapis.com/v4`, `LogoUsage.Checked(<Google's brand guidelines URL>, <date>, ...)`.
 2. The SVG and one `brandIcons` line.
 3. Brand-aware create sites, as above.
-4. OAuth token issuance and refresh (HEL-595) behind `OAuth2`.
+4. The user's Google token (HEL-492, built): `GoogleSheetsTokenProvider.accessTokenFor(userId)` returns a valid read-only
+   access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
+   `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
+   `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
+   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A future credentials list
+   route must filter those two names out. `OAuth2` stays `implemented = false` until a create path uses it.
 5. Format: Sheets answers `values`, a header row plus row arrays, which row shaping does not map to objects. That ticket
    adds a row-shape option to the REST source config and applies it in `RestRootSelector.rows`, widening its signature
    and call sites. Flattening stays in `JsonFlattener`.
