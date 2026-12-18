@@ -10,7 +10,7 @@ import { Provider } from "react-redux";
 import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 
 import { useAppDispatch } from "../hooks/reduxHooks";
-import { DashboardRoute } from "../features/dashboards/ui/DashboardRoute";
+import { dashboardViewRoutes } from "../app/dashboardViewRoutes";
 import { setSelectedDashboardId } from "../features/dashboards/state/dashboardsSlice";
 import { useResourceNavigator } from "../shared/chrome/resourceNavigation";
 import { dash, makeTabsStore, tab, type TabsStoreOptions } from "./tabsTestStore";
@@ -62,8 +62,7 @@ function Routed({ children }: { children?: ReactNode }) {
       <RouterProbe />
       <Pickers />
       <Routes>
-        <Route path="/dashboards" element={<DashboardRoute />} />
-        <Route path="/dashboards/:id" element={<DashboardRoute />} />
+        {dashboardViewRoutes}
         <Route path="*" element={<p>elsewhere</p>} />
       </Routes>
       {children}

@@ -88,7 +88,12 @@ entry so Back returns to the previous dashboard; reload and copied links open wh
   1 on the old code). Fix: `/dashboards` and `/dashboards/:id` render the SAME element type, `DashboardRoute`, so
   react-router keeps the instance and the grid under it across the redirect. The redirect effect lives in
   `useBareRouteRedirect` (D2 unchanged otherwise); `DashboardRoute` skips its loading / failed / not-found branches when
-  there is no id. Mutation: giving the bare route a different tree turns `DashboardRoute.bare.mount.test.tsx` red.
+  there is no id. Both routes are declared once in `app/dashboardViewRoutes.tsx`, mounted by `AppRoutes` and by the jest
+  harness, so the guard cannot test a copy; mutation: giving the bare route a `<div>` wrapper there turns
+  `DashboardRoute.bare.mount.test.tsx` red (`red-route-table-mutation-jest-output.txt`). The first e2e witness
+  (`hel2185-picker-url-grid-mounted`) was dropped in f86c3a4f6 because it counted the loading-placeholder cards as well as
+  real ones, so it was red for the wrong reason; the shared route declaration plus the mount-count test replaced it. (An
+  unkeyed `<>...</>` wrapper is NOT a mutation: React unwraps it, so it changes nothing.)
 - **Hydration on bare `/dashboards`.** The redirect runs while hydration may still be waiting on change signals, so
   hydration takes its re-plan branch (`hydrateTabs.ts:170-196`); it converges on the same target with nothing new
   to save. Covered by the D7 hydration test.

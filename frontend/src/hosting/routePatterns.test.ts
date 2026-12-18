@@ -12,7 +12,10 @@ describe("shared-test-fixtures/csp-reports/route-patterns.json", () => {
       "utf8",
     ),
   ) as { patterns: string[] };
-  const routes = readFileSync(resolve(__dirname, "../app/AppRoutes.tsx"), "utf8");
+  // HEL-2185: the two dashboard-view routes are declared in their own module (shared with the jest route harness).
+  const routes = ["../app/AppRoutes.tsx", "../app/dashboardViewRoutes.tsx"]
+    .map((file) => readFileSync(resolve(__dirname, file), "utf8"))
+    .join("\n");
   const routerPaths = [...routes.matchAll(/<Route\s+path="([^"]+)"/g)]
     .map((m) => m[1])
     .filter((p) => p !== "*");

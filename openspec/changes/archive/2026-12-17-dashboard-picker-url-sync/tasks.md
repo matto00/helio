@@ -30,4 +30,5 @@
 - [x] 3.1 Jest and the new e2e green; mutation-check each guard and the push/replace branches
 - [x] 3.2 Existing first-run, tab, chip, sheet, palette and hydration specs still pass
 - [x] 3.4 CI finding (grid remounted by the bare-to-id redirect): red jest committed first, `/dashboards` now renders `DashboardRoute` (one element type), redirect moved to `useBareRouteRedirect`, mount-count guard mutation-checked
+- [x] 3.5 Route-table guard made real: `/dashboards` and `/dashboards/:id` declared once in `app/dashboardViewRoutes.tsx` (AppRoutes and the jest harness both mount it); a `<div>` wrapper on the bare route is red (`red-route-table-mutation-jest-output.txt`), real code green
 - [x] 3.3 Fast Back (a Back before the router renders a pushed pick or tab close): red jest + e2e committed first, `popstate` reconcile in `useRouteFollowsSelection`, green, known-id guard mutation-checked

@@ -1,0 +1,30 @@
+FAIL src/features/dashboards/ui/DashboardRoute.bare.mount.test.tsx
+  ● the bare /dashboards redirect keeps the panel list mounted › RED: bare /dashboards with A selected redirects to /dashboards/A with one mount and no unmount
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "mounts": 1,
+    -   "unmounts": 0,
+    +   "mounts": 2,
+    +   "unmounts": 1,
+      }
+
+      39 |     mountRoutes({ path: "/dashboards", selected: "A" });
+      40 |     await waitFor(() => expect(urlPath()).toBe("/dashboards/A"));
+    > 41 |     expect(mockPanelList).toEqual({ mounts: 1, unmounts: 0 });
+         |                           ^
+      42 |   });
+      43 | });
+      44 |
+
+      at Object.<anonymous> (src/features/dashboards/ui/DashboardRoute.bare.mount.test.tsx:41:27)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        3.882 s, estimated 4 s
+Ran all test suites matching DashboardRoute.bare.mount.
