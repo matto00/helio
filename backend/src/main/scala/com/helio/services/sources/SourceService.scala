@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.connectors.{ConnectorResolveContext, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -48,10 +48,14 @@ final class SourceService(
     val sqlResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
     val sqlIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
     // HEL-2000 D2: the pool and budget every direct SQL read of this service claims its own request-bound unit from; production keeps the default.
-    val sqlRowsClaim: SqlRowsClaim = SqlRowsClaim.default
+    val sqlRowsClaim: SqlRowsClaim = SqlRowsClaim.default,
+    // HEL-527: the BigQuery driver (it carries the credential repository the key is stored and read through); `null` degrades every BigQuery
+    // method to a curated 500, never a source created without its key.
+    private[sources] val bigQuery: BigQueryConnectorDriver = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
-    with SourceRefreshPreviewOps {
+    with SourceRefreshPreviewOps
+    with SourceBigQueryOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)
@@ -73,7 +77,7 @@ final class SourceService(
    *  failed Future leaves a row nothing can ever clean up. Deletes it (repository-level, as the user -- nothing can
    *  reference an id that was never returned) and re-raises the ORIGINAL failure; a cleanup failure is logged and
    *  never replaces it. A `Left`/`fetchError` result is a success, not a failure, and keeps the source. */
-  private def cleaningUpOnFailure[T](inserted: DataSource, user: AuthenticatedUser)(body: => Future[T]): Future[T] =
+  private[sources] def cleaningUpOnFailure[T](inserted: DataSource, user: AuthenticatedUser)(body: => Future[T]): Future[T] =
     Future.unit.flatMap(_ => body).transformWith {
       case Success(value) => Future.successful(value)
       case Failure(ex) =>

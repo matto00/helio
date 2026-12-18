@@ -3,12 +3,13 @@ import type { ChangeEvent, Dispatch, FormEvent, RefObject, SetStateAction } from
 import {
   createStaticSource,
   createSqlSource,
+  createBigQuerySource,
   fetchSources,
   setSelectedSourceId,
 } from "../state/sourcesSlice";
 import type { AppDispatch } from "../../../store/store";
 import type { useToast } from "../../toasts/hooks/useToast";
-import type { InferredField, StaticColumn } from "../types/dataSource";
+import type { BigQuerySourceConfigBody, InferredField, StaticColumn } from "../types/dataSource";
 import {
   createImageSourceUpload,
   createImageSourceUrl,
@@ -227,6 +228,26 @@ export function useAddSourceModalHandlers({
     }
   }
 
+  // HEL-527: the key travels in `config` once; the form clears its copy after this resolves either way.
+  async function handleBigQuerySave(sourceName: string, config: BigQuerySourceConfigBody) {
+    setIsLoading(true);
+    setError(null);
+    try {
+      const created = await dispatch(createBigQuerySource({ name: sourceName, config })).unwrap();
+      finishCreate(created, { toast: false });
+    } catch (err: unknown) {
+      setError(
+        typeof err === "string" && err
+          ? err
+          : err instanceof Error
+            ? err.message
+            : "Failed to create BigQuery source.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
   async function handleCreateText(mode: TextIngestMode, file: File | null, textUrl: string) {
     if (!name.trim()) {
       flagNameInvalid("Name is required.");
@@ -321,6 +342,7 @@ export function useAddSourceModalHandlers({
     handleCreate,
     handleCreateStatic,
     handleSqlSave,
+    handleBigQuerySave,
     handleCreateText,
     handleCreatePdf,
     handleCreateImage,

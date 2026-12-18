@@ -314,6 +314,10 @@ lazy val root = (project in file("."))
       // protobuf-java's) are cleared by the dependencyOverrides pins below instead
       // (design D2.4a fallback).
       "com.google.cloud" % "google-cloud-storage" % "2.40.1",
+      // HEL-527: the BigQuery connector signs its service-account token request with this library. It was already on
+      // the classpath transitively (via google-cloud-storage); declaring it pins the version the connector's API
+      // (ServiceAccountCredentials.newBuilder) is written against. Same version as the resolved one: no new artifact.
+      "com.google.auth" % "google-auth-library-oauth2-http" % "1.27.0",
       "org.apache.pdfbox" % "pdfbox" % "3.0.3",
       "com.knuddels" % "jtokkit" % "1.1.0",
       // Spark -- compile scope (driver runs in this JVM); exclude Akka/Pekko and logging conflicts

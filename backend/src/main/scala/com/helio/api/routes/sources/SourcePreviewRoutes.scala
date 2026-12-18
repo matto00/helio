@@ -8,6 +8,7 @@ import org.apache.pekko.http.scaladsl.server.{Directive0, Directives}
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
+import com.helio.api.protocols.sources.BigQueryInferRequest
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
 import spray.json._
@@ -53,7 +54,12 @@ final class SourcePreviewRoutes(
                 .collect { case JsString(s) => s }
                 .getOrElse(DataSourceKind.RestApi)
 
-              if (typeStr == DataSourceKind.Sql) {
+              if (typeStr == DataSourceKind.BigQuery) {
+                Try(json.convertTo[BigQueryInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.inferBigQuery(request))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
+              } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
                     ServiceResponse.run(sourceService.inferSql(request))(identity)
@@ -78,7 +84,12 @@ final class SourcePreviewRoutes(
                 .collect { case JsString(s) => s }
                 .getOrElse(DataSourceKind.RestApi)
 
-              if (typeStr == DataSourceKind.Sql) {
+              if (typeStr == DataSourceKind.BigQuery) {
+                Try(json.convertTo[BigQueryInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.testBigQuery(request))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
+              } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
                     ServiceResponse.run(sourceService.testSql(request))(identity)

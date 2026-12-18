@@ -2,7 +2,7 @@ package com.helio.domain.connectors
 
 import com.helio.domain.connectors.{ConnectorAuthType => Auth}
 
-/** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The seven shipped brands are
+/** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The eight shipped brands are
  *  generic, one per source kind, with plain icons: no third-party logo ships until its connector exists.
  *
  *  Reads `ConnectorRegistry` only through [[violations]] (a lazy call), so it adds no initialisation cycle with
@@ -25,7 +25,9 @@ object ConnectorBrandRegistry {
     generic("sql", "SQL Database", ConnectorTransport.Sql, Vector(Auth.Basic), "database"),
     generic("text", "Text/Markdown", ConnectorTransport.File, Vector(Auth.NoAuth), "file-text"),
     generic("pdf", "PDF", ConnectorTransport.File, Vector(Auth.NoAuth), "file"),
-    generic("image", "Image", ConnectorTransport.File, Vector(Auth.NoAuth), "image")
+    generic("image", "Image", ConnectorTransport.File, Vector(Auth.NoAuth), "image"),
+    // HEL-527: no Google logo ships (Google Cloud's brand rules were not checked for this use), so a generic icon.
+    generic("bigquery", "Google BigQuery", ConnectorTransport.Http, Vector(Auth.ServiceAccount), "warehouse")
   )
 
   /** Every broken invariant in `brands`, as readable messages; empty when the list is sound. The invariant test runs

@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.connectors.{LargeReadGate, SqlTls}
-import com.helio.domain.model.{DataSource, RestApiConfig, RestSource, SqlSource}
+import com.helio.domain.model.{BigQuerySource, DataSource, RestApiConfig, RestSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
 /** HEL-1012 D1: the one home of every source-read limit. `DefaultRowCap` is the only definition of the default row cap: the engine, the
@@ -238,6 +238,7 @@ object SourceReadLimits {
     val configured = ds match {
       case r: RestSource => r.config.rowCap
       case s: SqlSource  => s.config.rowCap
+      case b: BigQuerySource => b.config.rowCap
       case _             => None
     }
     configured.fold[Either[String, Int]](Right(DefaultRowCap))(n =>

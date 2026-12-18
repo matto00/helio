@@ -18,18 +18,22 @@ engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or sourc
 
 **Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`), required on every
 `ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
+Two kinds ride `http`: `rest_api` and `bigquery` (HEL-527). The BigQuery driver sends its requests through
+`RestRequestIssuer`'s SSRF-guarded `issueAndParse`, but it does not take part in REST retries, paging or rate
+limits: it has its own `pageToken` paging, one 30 s total deadline and a fixed 1 GiB billing cap.
 
-| Transport | Files                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `http`    | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, and the SSRF guard in `services/sources/ContentSourceSupport` |
-| `sql`     | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`                                                                                                                        |
-| `file`    | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                            |
-| `manual`  | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                        |
+| Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, and the SSRF guard in `services/sources/ContentSourceSupport` |
+| `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`                                                                                                                        |
+| `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                            |
+| `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                            |
+| `manual`          | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                        |
 
 Object storage (S3, GCS) will be the next transport. It is documented, not declared, until it exists.
 
 **Brand** is `ConnectorBrand` in `ConnectorBrandRegistry.all`, served by `GET /api/connector-brands` and rendered as
-a tile in the Add source picker. Seven generic brands ship, one per kind, with plain icons. A brand names the source
+a tile in the Add source picker. Eight generic brands ship, one per kind, with plain icons. A brand names the source
 `kind` a tile creates and that kind's `transport` (the invariant test fails if they differ), its `authTypes`
 (`ConnectorAuthType`), an icon (`BrandIcon.Generic(key)` or `BrandIcon.Logo(assetKey)`), an optional
 `defaultBaseUrl`, and a `LogoUsage` record. A `Logo` requires `LogoUsage.Checked(guidelinesUrl, checkedOn, notes)`:
@@ -39,13 +43,27 @@ read the brand's published usage guidelines, link them, and date the check. The 
 
 ## Where auth lives
 
-`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`. Only `oauth2` is not
+`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account`. Only `oauth2` is not
 implemented (`implemented = false`; HEL-595 fills it for REST sources; the Google Sheets token is the HEL-492 grant, see the worked example). Declaring a value changes no create path.
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key, `apiKeyName`, `apiKeyPlacement`, `defaultHeaders`, `implicit`); the secret is encrypted in
   `connector_credentials` and `RestConnectorResolver` joins the two per read.
 - SQL: on the source's own config (`user`, `password`, redacted through `HasSecrets`). `basic` means this today.
+- BigQuery (`service_account`, HEL-527): a Google service-account key, stored whole in one `connector_credentials` row
+  named `bigquery:<sourceId>` (envelope-encrypted, owner-only), written in the same transaction as the source row
+  (`DataSourceRepository.insertWithCredential`) and deleted in the same transaction as the source
+  (`DataSourceWriteOps.delete`, and `WorkspaceTeardownRepository`'s tagged teardown; a user's deletion cascades both
+  tables, V92), so no credential outlives or precedes its source. The source config keeps only
+  `credentialId` and the key's `clientEmail`; the key is never in a response, an error, a log line or an MCP result
+  (`ServiceAccountKey.toString` is redacted). The driver never calls `ServiceAccountCredentials.fromStream` (it would honour
+  the key's own `token_uri`): `ServiceAccountKey.parse` accepts only Google's token endpoint and the default universe
+  domain, and `scopedCredentials` pins both. The scope is `cloud-platform.read-only`.
+  Read-only is two layers: `ReadOnlySqlGuard.check(query, "bigquery")` first, then the dry run's
+  `statementType == SELECT` is authoritative (a script, DDL or DML is refused before any billed request). A query whose
+  dry run estimates more than 1 GiB billed is refused; the cap is fixed and also sent as `maximumBytesBilled`. Known
+  guard limitation: it scans words, so an identifier containing a whole-word `update`, `delete` or `create` (for example
+  `p.update-logs.t`) is refused (pinned by `ReadOnlySqlGuardBigQuerySpec`).
 - File kinds and `dataset`: none.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
@@ -126,4 +144,5 @@ keys it knows. Add the field there first, with a read-back test of existing rows
    adds a row-shape option to the REST source config and applies it in `RestRootSelector.rows`, widening its signature
    and call sites. Flattening stays in `JsonFlattener`.
 
-Retries, rate limits and timeouts come from the HTTP transport for free.
+Retries, rate limits and timeouts come from the HTTP transport for free for a `rest_api` brand (not for `bigquery`, see
+the transport section above).

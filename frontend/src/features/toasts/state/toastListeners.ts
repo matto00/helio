@@ -39,6 +39,7 @@ import {
 } from "../../panels/state/panelsSlice";
 
 import {
+  createBigQuerySource,
   createSqlSource,
   createStaticSource,
   deleteSource,
@@ -125,6 +126,7 @@ const SUCCESS_TOASTS: SuccessToastEntry[] = [
   // exactly (previously the SQL create path was the only one of the add-
   // source modal's seven paths to read differently).
   success(createSqlSource.fulfilled, (payload) => `Data source "${payload.name}" created.`),
+  success(createBigQuerySource.fulfilled, (payload) => `Data source "${payload.name}" created.`),
   success(createStaticSource.fulfilled, (payload) => `Data source "${payload.name}" created.`),
   success(deleteSource.fulfilled, () => "Data source deleted."),
   success(createPipeline.fulfilled, (payload) => `Pipeline "${payload.name}" created.`),
@@ -150,6 +152,7 @@ const ERROR_TOASTS: ErrorToastEntry[] = [
   error(duplicatePanel.rejected, "Failed to duplicate panel."),
   error(fetchPanels.rejected, "Failed to load panels."),
   error(createSqlSource.rejected, "Failed to create SQL source."),
+  error(createBigQuerySource.rejected, "Failed to create BigQuery source."),
   error(createStaticSource.rejected, "Failed to create static source."),
   // HEL-989: a 409 conflict is reported inline (naming the pipelines, with links) by both dispatching
   // surfaces (SidebarBody, EmptySchemaAffordance); only the generic failure still toasts.

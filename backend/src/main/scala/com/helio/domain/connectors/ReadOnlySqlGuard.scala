@@ -36,6 +36,10 @@ object ReadOnlySqlGuard {
 
   private val PostgreSql = "postgresql"
   private val MySql      = "mysql"
+  /** HEL-527: GoogleSQL, lexed with the mysql scanners (backtick identifiers, `#` comments, double-quoted strings). The mysql lexer is
+   *  not GoogleSQL (e.g. `--` without a following space, triple-quoted and raw literals), so this is layer 1 only: the dry run's
+   *  statement type is the authoritative check (see `BigQueryConnectorDriver`). */
+  val BigQuery = "bigquery"
 
   /** First keywords that make a statement a write, privilege, session or administrative command (D4). Deliberately a
    *  leading-position denylist: several are unreserved and may be unquoted column names (`SELECT copy FROM t`). */
@@ -45,7 +49,9 @@ object ReadOnlySqlGuard {
     "CHECKPOINT", "PURGE", "ANALYZE", "OPTIMIZE", "REPAIR",
     "EXECUTE", "DEALLOCATE", "FETCH", "MOVE", "CLOSE", "HANDLER", "RELEASE",
     "SET", "RESET", "PREPARE", "BEGIN", "START", "COMMIT", "ROLLBACK", "SAVEPOINT", "DECLARE", "DISCARD", "LISTEN",
-    "NOTIFY", "UNLISTEN", "USE", "SIGNAL", "RESIGNAL"
+    "NOTIFY", "UNLISTEN", "USE", "SIGNAL", "RESIGNAL",
+    // HEL-527: BigQuery's `EXPORT DATA` writes to Cloud Storage.
+    "EXPORT"
   )
 
   def check(query: String, dialect: String): Either[String, Unit] =
@@ -76,6 +82,7 @@ object ReadOnlySqlGuard {
         Vector(Scanner(postgres = false, ReadOnlySqlLexer.mysqlMode(nbe, ansi, mssql)))
       case (PostgreSql, _) => Vector(Scanner(postgres = true, ReadOnlySqlLexer.PgDefault))
       case (MySql, _)      => Vector(Scanner(postgres = false, ReadOnlySqlLexer.MysqlDefault))
+      case (BigQuery, _)   => Vector(Scanner(postgres = false, ReadOnlySqlLexer.MysqlDefault))
       case _ => Vector(Scanner(postgres = true, ReadOnlySqlLexer.PgDefault), Scanner(postgres = false, ReadOnlySqlLexer.MysqlDefault))
     }
 
@@ -90,6 +97,7 @@ object ReadOnlySqlGuard {
     dialect match {
       case PostgreSql => pgAll
       case MySql      => mysqlAll
+      case BigQuery   => Vector(Scanner(postgres = false, ReadOnlySqlLexer.MysqlDefault))
       case _          => pgAll ++ mysqlAll
     }
   }

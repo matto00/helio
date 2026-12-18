@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
 import com.helio.api.protocols.sources.SourceSampleResponse
-import com.helio.domain.connectors.{RestApiConnectorDriver, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, RestApiConnectorDriver, WeightedReadPool}
 import com.helio.domain.engine.{InProcessPipelineEngine, PipelineAnalyzeService, SourceReadLimitException}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
@@ -53,7 +53,9 @@ final class SourceSampleService(
     pipelineStepRepo: PipelineStepRepository,
     clock: Clock = SystemClock,
     // HEL-1987: the rows pool the sample's unit claims from; a spec injects its own full pool.
-    rowsPool: WeightedReadPool = null
+    rowsPool: WeightedReadPool = null,
+    // HEL-527: the driver a sample of a BigQuery source reads through (the engine's `bigQuery`).
+    bigQuery: BigQueryConnectorDriver = null
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -64,7 +66,8 @@ final class SourceSampleService(
     SourceUrlFetch.seam(system, resolveHost, isBlocked),
     resolveHost,
     isBlocked,
-    rowsPoolOverride = rowsPool
+    rowsPoolOverride = rowsPool,
+    bigQuery = bigQuery
   )
 
   private val notFound = Left(ServiceError.NotFound("Data source not found"))
@@ -179,6 +182,7 @@ object SourceSampleService {
   def isLive(ds: DataSource): Boolean = ds match {
     case _: RestSource => true
     case _: SqlSource  => true
+    case _: BigQuerySource => true
     case c: CsvSource  => c.config.sourceUrl.isDefined
     case t: TextSource => t.config.sourceUrl.isDefined
     case p: PdfSource  => p.config.sourceUrl.isDefined
