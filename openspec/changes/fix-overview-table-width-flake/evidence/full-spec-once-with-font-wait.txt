@@ -1,0 +1,133 @@
+
+Running 12 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2078w-w390-light-1797557123252-89271@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-w700-light-1797557123252-88562@example.test
+M|light|700|sources|page overflow doc=0 main=0
+M|light|390|sources|page overflow doc=0 main=0
+M|light|700|sources|scroll-start|trigger 640.0..668.0|scroller 24.0..676.0 sw=682 cw=652
+M|light|390|sources|scroll-start|trigger 330.0..358.0|scroller 24.0..366.0 sw=840 cw=342
+M|light|700|sources|scroll-end|trigger 610.0..638.0|scroller 24.0..676.0 sw=682 cw=652
+M|light|390|sources|scroll-end|trigger 330.0..358.0|scroller 24.0..366.0 sw=840 cw=342
+M|light|700|pipelines|page overflow doc=0 main=0
+M|light|700|pipelines|scroll-start|trigger 636.0..664.0|scroller 24.0..676.0 sw=772 cw=652
+M|light|390|pipelines|page overflow doc=0 main=0
+M|light|700|pipelines|scroll-end|trigger 636.0..664.0|scroller 24.0..676.0 sw=772 cw=652
+M|light|390|pipelines|scroll-start|trigger 326.0..354.0|scroller 24.0..366.0 sw=772 cw=342
+M|light|390|pipelines|scroll-end|trigger 326.0..354.0|scroller 24.0..366.0 sw=772 cw=342
+M|light|700|connectors|page overflow doc=0 main=0
+M|light|700|connectors|scroll-start|trigger 636.0..664.0|scroller 24.0..676.0 sw=880 cw=652
+M|light|700|connectors|scroll-end|trigger 636.0..664.0|scroller 24.0..676.0 sw=880 cw=652
+M|light|390|connectors|page overflow doc=0 main=0
+  ✓   2 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 700 px, light › no page scrolls sideways, and the folder menu stays inside its scroller (8.6s)
+M|light|390|connectors|scroll-start|trigger 326.0..354.0|scroller 24.0..366.0 sw=880 cw=342
+M|light|390|connectors|scroll-end|trigger 326.0..354.0|scroller 24.0..366.0 sw=880 cw=342
+  ✓   1 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 390 px, light › no page scrolls sideways, and the folder menu stays inside its scroller (8.6s)
+[HEL-1300 e2e] throwaway user: hel2078w-w768-light-1797557131302-71679@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-w1100-light-1797557131320-84198@example.test
+M|light|768|sources|page overflow doc=0 main=0
+M|light|768|sources|scroll-start|trigger 708.0..736.0|scroller 24.0..744.0 sw=739 cw=720
+M|light|768|sources|scroll-end|trigger 689.0..717.0|scroller 24.0..744.0 sw=739 cw=720
+M|light|1100|sources|page overflow doc=0 main=0
+M|light|1100|sources|scroll-start|trigger 1040.0..1068.0|scroller 328.0..1076.0 sw=762 cw=748
+M|light|1100|sources|scroll-end|trigger 1026.0..1054.0|scroller 328.0..1076.0 sw=762 cw=748
+M|light|768|pipelines|page overflow doc=0 main=0
+M|light|768|pipelines|scroll-start|trigger 704.0..732.0|scroller 24.0..744.0 sw=772 cw=720
+M|light|768|pipelines|scroll-end|trigger 704.0..732.0|scroller 24.0..744.0 sw=772 cw=720
+M|light|1100|pipelines|page overflow doc=0 main=0
+M|light|1100|pipelines|scroll-start|trigger 1036.0..1064.0|scroller 328.0..1076.0 sw=772 cw=748
+M|light|1100|pipelines|scroll-end|trigger 1036.0..1064.0|scroller 328.0..1076.0 sw=772 cw=748
+M|light|768|connectors|page overflow doc=0 main=0
+M|light|768|connectors|scroll-start|trigger 704.0..732.0|scroller 24.0..744.0 sw=880 cw=720
+M|light|768|connectors|scroll-end|trigger 704.0..732.0|scroller 24.0..744.0 sw=880 cw=720
+M|light|1100|connectors|page overflow doc=0 main=0
+M|light|1100|connectors|scroll-start|trigger 1036.0..1064.0|scroller 80.0..1076.0 sw=996 cw=996
+M|light|1100|connectors|scroll-end|trigger 1036.0..1064.0|scroller 80.0..1076.0 sw=996 cw=996
+M|light|1100|sources|row-actions Move to/Delete|last right=1090.3|scroller right=1076.0|scrollable=14
+  ✓   4 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 1100 px, light › no page scrolls sideways, and the folder menu stays inside its scroller (9.1s)
+[HEL-1300 e2e] throwaway user: hel2078w-w1280-light-1797557140456-7140@example.test
+M|light|768|sources|row-actions Move to/Delete|last right=762.8|scroller right=744.0|scrollable=19
+  ✓   3 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 768 px, light › no page scrolls sideways, and the folder menu stays inside its scroller (9.2s)
+[HEL-1300 e2e] throwaway user: hel2078w-w390-dark-1797557140541-39970@example.test
+M|dark|390|sources|page overflow doc=0 main=0
+M|dark|390|sources|scroll-start|trigger 330.0..358.0|scroller 24.0..366.0 sw=840 cw=342
+M|dark|390|sources|scroll-end|trigger 330.0..358.0|scroller 24.0..366.0 sw=840 cw=342
+M|light|1280|sources|page overflow doc=0 main=0
+M|light|1280|sources|scroll-start|trigger 1220.0..1248.0|scroller 328.0..1256.0 sw=928 cw=928
+M|light|1280|sources|scroll-end|trigger 1220.0..1248.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|390|pipelines|page overflow doc=0 main=0
+M|dark|390|pipelines|scroll-start|trigger 326.0..354.0|scroller 24.0..366.0 sw=772 cw=342
+M|dark|390|pipelines|scroll-end|trigger 326.0..354.0|scroller 24.0..366.0 sw=772 cw=342
+M|light|1280|pipelines|page overflow doc=0 main=0
+M|light|1280|pipelines|scroll-start|trigger 1216.0..1244.0|scroller 328.0..1256.0 sw=928 cw=928
+M|light|1280|pipelines|scroll-end|trigger 1216.0..1244.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|390|connectors|page overflow doc=0 main=0
+M|dark|390|connectors|scroll-start|trigger 326.0..354.0|scroller 24.0..366.0 sw=880 cw=342
+M|dark|390|connectors|scroll-end|trigger 326.0..354.0|scroller 24.0..366.0 sw=880 cw=342
+  ✓   6 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 390 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller (7.5s)
+M|light|1280|connectors|page overflow doc=0 main=0
+M|light|1280|connectors|scroll-start|trigger 1216.0..1244.0|scroller 80.0..1256.0 sw=1176 cw=1176
+M|light|1280|connectors|scroll-end|trigger 1216.0..1244.0|scroller 80.0..1256.0 sw=1176 cw=1176
+[HEL-1300 e2e] throwaway user: hel2078w-w700-dark-1797557148070-82758@example.test
+M|light|1280|sources|row-actions Move to/Delete|last right=1241.5|scroller right=1256.0|scrollable=0
+  ✓   5 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 1280 px, light › no page scrolls sideways, and the folder menu stays inside its scroller (9.5s)
+[HEL-1300 e2e] throwaway user: hel2078w-w768-dark-1797557149921-33690@example.test
+M|dark|700|sources|page overflow doc=0 main=0
+M|dark|700|sources|scroll-start|trigger 640.0..668.0|scroller 24.0..676.0 sw=682 cw=652
+M|dark|700|sources|scroll-end|trigger 610.0..638.0|scroller 24.0..676.0 sw=682 cw=652
+M|dark|700|pipelines|page overflow doc=0 main=0
+M|dark|700|pipelines|scroll-start|trigger 636.0..664.0|scroller 24.0..676.0 sw=772 cw=652
+M|dark|700|pipelines|scroll-end|trigger 636.0..664.0|scroller 24.0..676.0 sw=772 cw=652
+M|dark|768|sources|page overflow doc=0 main=0
+M|dark|768|sources|scroll-start|trigger 708.0..736.0|scroller 24.0..744.0 sw=739 cw=720
+M|dark|768|sources|scroll-end|trigger 689.0..717.0|scroller 24.0..744.0 sw=739 cw=720
+M|dark|700|connectors|page overflow doc=0 main=0
+M|dark|700|connectors|scroll-start|trigger 636.0..664.0|scroller 24.0..676.0 sw=880 cw=652
+M|dark|700|connectors|scroll-end|trigger 636.0..664.0|scroller 24.0..676.0 sw=880 cw=652
+  ✓   7 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 700 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller (7.9s)
+[HEL-1300 e2e] throwaway user: hel2078w-w1100-dark-1797557155939-83755@example.test
+M|dark|768|pipelines|page overflow doc=0 main=0
+M|dark|768|pipelines|scroll-start|trigger 704.0..732.0|scroller 24.0..744.0 sw=772 cw=720
+M|dark|768|pipelines|scroll-end|trigger 704.0..732.0|scroller 24.0..744.0 sw=772 cw=720
+M|dark|768|connectors|page overflow doc=0 main=0
+M|dark|768|connectors|scroll-start|trigger 704.0..732.0|scroller 24.0..744.0 sw=880 cw=720
+M|dark|768|connectors|scroll-end|trigger 704.0..732.0|scroller 24.0..744.0 sw=880 cw=720
+M|dark|768|sources|row-actions Move to/Delete|last right=762.8|scroller right=744.0|scrollable=19
+  ✓   8 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 768 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller (9.5s)
+[HEL-1300 e2e] throwaway user: hel2078w-w1280-dark-1797557159468-50728@example.test
+M|dark|1100|sources|page overflow doc=0 main=0
+M|dark|1100|sources|scroll-start|trigger 1040.0..1068.0|scroller 328.0..1076.0 sw=762 cw=748
+M|dark|1100|sources|scroll-end|trigger 1026.0..1054.0|scroller 328.0..1076.0 sw=762 cw=748
+M|dark|1100|pipelines|page overflow doc=0 main=0
+M|dark|1100|pipelines|scroll-start|trigger 1036.0..1064.0|scroller 328.0..1076.0 sw=772 cw=748
+M|dark|1100|pipelines|scroll-end|trigger 1036.0..1064.0|scroller 328.0..1076.0 sw=772 cw=748
+M|dark|1100|connectors|page overflow doc=0 main=0
+M|dark|1100|connectors|scroll-start|trigger 1036.0..1064.0|scroller 80.0..1076.0 sw=996 cw=996
+M|dark|1100|connectors|scroll-end|trigger 1036.0..1064.0|scroller 80.0..1076.0 sw=996 cw=996
+M|dark|1280|sources|page overflow doc=0 main=0
+M|dark|1280|sources|scroll-start|trigger 1220.0..1248.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|1280|sources|scroll-end|trigger 1220.0..1248.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|1100|sources|row-actions Move to/Delete|last right=1090.3|scroller right=1076.0|scrollable=14
+  ✓   9 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 1100 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller (9.4s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557165362-25586@example.test
+M|dark|1280|pipelines|page overflow doc=0 main=0
+M|dark|1280|pipelines|scroll-start|trigger 1216.0..1244.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|1280|pipelines|scroll-end|trigger 1216.0..1244.0|scroller 328.0..1256.0 sw=928 cw=928
+M|dark|1280|connectors|page overflow doc=0 main=0
+M|dark|1280|connectors|scroll-start|trigger 1216.0..1244.0|scroller 80.0..1256.0 sw=1176 cw=1176
+M|dark|1280|connectors|scroll-end|trigger 1216.0..1244.0|scroller 80.0..1256.0 sw=1176 cw=1176
+M|dark|1280|sources|row-actions Move to/Delete|last right=1241.5|scroller right=1256.0|scrollable=0
+  ✓  10 [dev] › e2e/hel2078-overview-widths.spec.ts:40:11 › overview pages at 1280 px, dark › no page scrolls sideways, and the folder menu stays inside its scroller (9.4s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557168867-22936@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  11 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.2s)
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  12 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.0s)
+userCleanup: removed 0 of 12 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 12 recorded throwaway user(s)
+
+  12 passed (53.7s)

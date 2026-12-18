@@ -1,0 +1,207 @@
+
+Running 40 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556956132-40641@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556956132-50204@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓   1 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.9s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓   2 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.9s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556964403-71978@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556964403-55968@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓   3 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.3s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓   4 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.4s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556973125-21302@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556973125-59700@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓   6 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.4s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓   5 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.4s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556981832-60126@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556981880-46643@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓   7 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.8s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓   8 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556990036-38621@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556990078-67390@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓   9 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.0s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  10 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.2s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556998428-11924@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556998566-20597@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  11 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.2s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  12 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.2s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557007016-73282@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557007136-46308@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  13 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.8s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  14 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557015176-8861@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557015268-24936@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  15 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.8s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  16 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557023534-86574@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557023589-86529@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  18 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  17 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.9s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557031736-58318@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557031739-53472@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  19 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.9s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  20 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.0s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557040002-80143@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557040085-89537@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  22 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.7s)
+  ✓  21 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.8s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557048249-8873@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557048249-56879@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  24 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.1s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  23 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.3s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557056574-29063@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557056737-58054@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  25 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.7s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  26 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.7s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557064667-78824@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557064812-10495@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  27 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.7s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  28 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.7s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557072807-92911@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557072903-65231@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  30 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.9s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  29 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.0s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557081271-84666@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557081271-10840@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  31 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.8s)
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  32 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557089487-34447@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557089487-52033@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  34 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  33 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.9s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557097671-8808@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557097679-90354@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  36 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (8.1s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  35 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (8.1s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557106187-43947@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557106187-55341@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  38 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.7s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  37 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.7s)
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797557114266-47005@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797557114386-42272@example.test
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=700 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=700 wrapper=327 rows=1
+M|nofolder|390|connectors|table=880 wrapper=342 rows=1
+  ✓  39 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (7.8s)
+M|nofolder|375|connectors|table=880 wrapper=327 rows=1
+  ✓  40 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (7.7s)
+userCleanup: removed 0 of 40 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 40 recorded throwaway user(s)
+
+  40 passed (2.8m)

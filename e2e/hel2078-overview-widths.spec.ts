@@ -147,13 +147,22 @@ for (const theme of THEMES) {
 // For a user with NO folders each table keeps its base geometry at 375 and 390 px: the table's width relative to its
 // scroll wrapper's visible width. The numbers are the base geometry of this branch before any HEL-2097 change.
 /** The table's offsetWidth with no folders, as a function of its scroll wrapper's clientWidth: the sources table fits
- *  its wrapper (a folder-only 840 px rule must not reach it); pipelines and connectors keep their own base min-widths
- *  (measured on this branch's HEAD before any HEL-2097 change: 700 and 880 px at both widths). */
+ *  its wrapper (a folder-only 840 px rule must not reach it); the connectors table keeps its 880 px min-width.
+ *  The pipelines table has NO min-width: 700 px is its content width (nowrap columns), and the "Updated" cell is a
+ *  relative time, so the width follows the label (HEL-2143, unrounded probe: "just now" 674, "5 seconds ago" 700,
+ *  "7 seconds ago" 699 (the 699 CI measured: "7" is narrower), "10 seconds ago" 706, "22 seconds ago" 708,
+ *  "2 minutes ago" 697; the single-digit labels are NOT all 700). It also depends on the face: in the fallback face
+ *  (web font not yet applied) "5 seconds ago" is 705. So the test pins the page clock to PINNED_AGE_MS after the
+ *  pipeline's own `updatedAt`, making the label always "5 seconds ago", and waits for the web font before measuring;
+ *  700 is the width of that label in the web font. */
 const BASE_TABLE_WIDTH: Record<string, (wrapper: number) => number> = {
   sources: (wrapper) => wrapper,
   pipelines: () => 700,
   connectors: () => 880,
 };
+/** How long after the seeded pipeline's server `updatedAt` the page clock is pinned. Stability comes from the fixed
+ *  clock (the label is always "5 seconds ago"), not from a range of labels sharing a width. */
+const PINNED_AGE_MS = 5_000;
 
 for (const width of [375, 390] as const) {
   test.describe(`overview tables with no folders at ${width} px`, () => {
@@ -171,9 +180,38 @@ for (const width of [375, 390] as const) {
         credential: "",
         config: { authType: "none" },
       });
+      // HEL-2143: pin the page clock (after login, anchored to the server's own timestamp) so the relative-time cells
+      // read the same on every run; a wall-clock label made the pipelines table's width depend on the runner's speed.
+      const pipelines = (await (await api.get("/api/pipelines")).json()) as { updatedAt: string }[];
+      await page.clock.setFixedTime(new Date(pipelines[0].updatedAt).getTime() + PINNED_AGE_MS);
       for (const path of ["sources", "pipelines", "connectors"] as const) {
         await page.goto(`/${path}`);
         await expect(page.locator("main table").first()).toBeVisible();
+        if (path === "pipelines") {
+          await expect(page.locator("main table tbody tr").first()).toContainText("5 seconds ago");
+        }
+        // HEL-2143: never measure in the fallback face (the pipelines table is 705 px in it, 700 in the web font).
+        await page.evaluate(() => document.fonts.ready);
+        await expect
+          .poll(
+            () =>
+              page.evaluate(() =>
+                // `check` on the cell's PRIMARY family (the web font) is false while that face is unloaded or failed.
+                // The `... Fallback` metric faces after it stay "unloaded" by design, so the whole stack is not checked.
+                ["main table thead th", "main table tbody td"].every((selector) => {
+                  const cell = document.querySelector(selector);
+                  if (!cell) return false;
+                  const s = getComputedStyle(cell);
+                  const primary = s.fontFamily.split(",")[0].trim();
+                  return document.fonts.check(
+                    `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${primary}`,
+                    cell.textContent ?? "",
+                  );
+                }),
+              ),
+            { message: "the web font the table's cells use has loaded before any width is read" },
+          )
+          .toBe(true);
         const g = await page
           .locator("main table")
           .first()

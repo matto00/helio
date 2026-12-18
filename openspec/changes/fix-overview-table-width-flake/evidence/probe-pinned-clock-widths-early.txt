@@ -1,0 +1,92 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2143p-p-375-1797554648095-44701@example.test
+P|375|updatedAt=2026-12-18T00:44:10.097699Z
+P|375|0.5s|pipelines|{"tableRect":674,"offsetWidth":674,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":674,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","just now","ShareDelete"]}
+P|375|0.5s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","just now",""]}
+P|375|0.5s|sources|{"tableRect":327,"offsetWidth":327,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":337,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","just now","Delete"]}
+P|375|2s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","2 seconds ago","ShareDelete"]}
+P|375|2s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","just now",""]}
+P|375|2s|sources|{"tableRect":327,"offsetWidth":327,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":337,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","2 seconds ago","Delete"]}
+P|375|3s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","3 seconds ago","ShareDelete"]}
+P|375|3s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","2 seconds ago",""]}
+P|375|3s|sources|{"tableRect":327,"offsetWidth":327,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":337,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","3 seconds ago","Delete"]}
+P|375|5s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","5 seconds ago","ShareDelete"]}
+P|375|5s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","4 seconds ago",""]}
+P|375|5s|sources|{"tableRect":327,"offsetWidth":327,"scrollerRect":327,"scrollerClient":327,"scrollerScrollW":337,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","5 seconds ago","Delete"]}
+  ✘  1 [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 375 (4.7m)
+[HEL-1300 e2e] throwaway user: hel2143p-p-390-1797554929217-22513@example.test
+P|390|updatedAt=2026-12-18T00:48:51.229573Z
+P|390|0.5s|pipelines|{"tableRect":674,"offsetWidth":674,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":674,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","just now","ShareDelete"]}
+P|390|0.5s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","just now",""]}
+P|390|0.5s|sources|{"tableRect":342,"offsetWidth":342,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":349,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","just now","Delete"]}
+P|390|2s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","2 seconds ago","ShareDelete"]}
+P|390|2s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","just now",""]}
+P|390|2s|sources|{"tableRect":342,"offsetWidth":342,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":349,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","2 seconds ago","Delete"]}
+P|390|3s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","3 seconds ago","ShareDelete"]}
+P|390|3s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","2 seconds ago",""]}
+P|390|3s|sources|{"tableRect":342,"offsetWidth":342,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":349,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","3 seconds ago","Delete"]}
+P|390|5s|pipelines|{"tableRect":700,"offsetWidth":700,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":700,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["Never run","—","—","5 seconds ago","ShareDelete"]}
+P|390|5s|connectors|{"tableRect":880,"offsetWidth":880,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":880,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["https://stripe.invalid","No auth","0 sources","4 seconds ago",""]}
+P|390|5s|sources|{"tableRect":342,"offsetWidth":342,"scrollerRect":342,"scrollerClient":342,"scrollerScrollW":349,"fonts":"loaded","family":"\"Schibsted Grotesk\", \"Schibsted Grotesk Fallback Arial\", \"Schibsted Grotesk Fallback DejaVu\", system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif","cells":["—","1 pipeline","5 seconds ago","Delete"]}
+  ✘  2 [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 390 (4.7m)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 375 ─────────────────────────────────────────────
+
+    [31mTest timeout of 280000ms exceeded.[39m
+
+    Error: locator.waitFor: Test timeout of 280000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('main table').first() to be visible[22m
+
+
+      34 |       for (const path of ["pipelines", "connectors", "sources"]) {
+      35 |         await page.goto(`/${path}`);
+    > 36 |         await page.locator("main table").first().waitFor();
+         |                                                  ^
+      37 |         const g = await page
+      38 |           .locator("main table")
+      39 |           .first()
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2143-probe.spec.ts:36:50
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2143-probe-probe-375-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2143-probe-probe-375-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 390 ─────────────────────────────────────────────
+
+    [31mTest timeout of 280000ms exceeded.[39m
+
+    Error: locator.waitFor: Test timeout of 280000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('main table').first() to be visible[22m
+
+
+      34 |       for (const path of ["pipelines", "connectors", "sources"]) {
+      35 |         await page.goto(`/${path}`);
+    > 36 |         await page.locator("main table").first().waitFor();
+         |                                                  ^
+      37 |         const g = await page
+      38 |           .locator("main table")
+      39 |           .first()
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2143-probe.spec.ts:36:50
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2143-probe-probe-390-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2143-probe-probe-390-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 375 ──────────────────────────────────────────────
+    [dev] › e2e/hel2143-probe.spec.ts:8:7 › probe 390 ──────────────────────────────────────────────
