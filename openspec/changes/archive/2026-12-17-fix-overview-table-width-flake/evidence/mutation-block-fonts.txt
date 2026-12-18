@@ -1,0 +1,76 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797556939956-54473@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797556939957-83210@example.test
+  ✘  1 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry (10.0s)
+  ✘  2 [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry (10.1s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry › the web font the table's cells use has loaded before any width is read 
+
+    Error: the web font the table's cells use has loaded before any width is read
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      194 |         // HEL-2143: never measure in the fallback face (the pipelines table is 705 px in it, 700 in the web font).
+      195 |         await page.evaluate(() => document.fonts.ready);
+    > 196 |         await expect
+          |         ^
+      197 |           .poll(
+      198 |             () =>
+      199 |               page.evaluate(() =>
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2078-overview-widths.spec.ts:196:9
+
+    Error Context: test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry › the web font the table's cells use has loaded before any width is read 
+
+    Error: the web font the table's cells use has loaded before any width is read
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      194 |         // HEL-2143: never measure in the fallback face (the pipelines table is 705 px in it, 700 in the web font).
+      195 |         await page.evaluate(() => document.fonts.ready);
+    > 196 |         await expect
+          |         ^
+      197 |           .poll(
+      198 |             () =>
+      199 |               page.evaluate(() =>
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2078-overview-widths.spec.ts:196:9
+
+    Error Context: test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 375 px › each table keeps its base geometry 
+    [dev] › e2e/hel2078-overview-widths.spec.ts:171:9 › overview tables with no folders at 390 px › each table keeps its base geometry 

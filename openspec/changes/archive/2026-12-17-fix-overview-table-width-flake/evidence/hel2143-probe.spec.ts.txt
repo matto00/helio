@@ -1,0 +1,71 @@
+import { test } from "@playwright/test";
+
+import { registerAndLogin } from "./support/auth";
+import { post, seedPipeline, seedSource } from "./support/resourceFolders";
+
+// TEMPORARY HEL-2143 probe (not committed): unrounded pipelines-table width at pinned elapsed times.
+for (const width of [375, 390] as const) {
+  test(`probe ${width}`, async ({ page, request }) => {
+    test.setTimeout(280_000);
+    await page.setViewportSize({ width, height: 900 });
+    await registerAndLogin(page, request, {
+      prefix: "hel2143p",
+      displayName: "HEL-2143 probe",
+      label: `p-${width}`,
+      isolate: true,
+    });
+    const api = page.request;
+    const source = await seedSource(api, "Orders source");
+    await seedPipeline(api, "Revenue pipeline", source);
+    await post(api, "/api/connectors", {
+      name: "Stripe conn",
+      kind: "rest_api",
+      baseUrl: "https://stripe.invalid",
+      credential: "",
+      config: { authType: "none" },
+    });
+    const list = (await (await api.get("/api/pipelines")).json()) as unknown;
+    const items = Array.isArray(list) ? list : ((list as { items?: unknown[] }).items ?? []);
+    const updatedAt = (items[0] as { updatedAt: string }).updatedAt;
+    console.log(`P|${width}|updatedAt=${updatedAt}`);
+    const base = new Date(updatedAt).getTime();
+    for (const secs of [6, 8, 9, 10, 11, 12, 22, 33, 44, 59, 120, 7200]) {
+      await page.clock.setFixedTime(base + secs * 1000);
+      for (const path of ["pipelines"]) {
+        await page.goto(`/${path}`);
+        const ok = await page
+          .locator("main table")
+          .first()
+          .waitFor({ timeout: 8000 })
+          .then(() => true)
+          .catch(() => false);
+        if (!ok) {
+          console.log(`P|${width}|${secs}s|${path}|NO TABLE url=${page.url()}`);
+          continue;
+        }
+        const g = await page
+          .locator("main table")
+          .first()
+          .evaluate((table) => {
+            let node: HTMLElement | null = table.parentElement;
+            while (node && getComputedStyle(node).overflowX !== "auto") node = node.parentElement;
+            const s = node as HTMLElement;
+            const cells = [...table.querySelectorAll("tbody tr:first-child td")]
+              .filter((_, i) => i >= 2)
+              .map((c) => (c.textContent ?? "").trim());
+            return {
+              tableRect: table.getBoundingClientRect().width,
+              offsetWidth: (table as HTMLElement).offsetWidth,
+              scrollerRect: s.getBoundingClientRect().width,
+              scrollerClient: s.clientWidth,
+              scrollerScrollW: s.scrollWidth,
+              fonts: document.fonts.status,
+              family: getComputedStyle(table).fontFamily,
+              cells,
+            };
+          });
+        console.log(`P|${width}|${secs}s|${path}|${JSON.stringify(g)}`);
+      }
+    }
+  });
+}

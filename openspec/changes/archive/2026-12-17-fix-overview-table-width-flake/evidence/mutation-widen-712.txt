@@ -1,0 +1,74 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-375-1797555513552-7203@example.test
+[HEL-1300 e2e] throwaway user: hel2078w-nofolder-390-1797555513552-60611@example.test
+M|nofolder|375|sources|table=327 wrapper=327 rows=1
+M|nofolder|390|sources|table=342 wrapper=342 rows=1
+M|nofolder|375|pipelines|table=712 wrapper=327 rows=1
+M|nofolder|390|pipelines|table=712 wrapper=342 rows=1
+  ✘  2 [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 375 px › each table keeps its base geometry (6.2s)
+  ✘  1 [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 390 px › each table keeps its base geometry (6.2s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 375 px › each table keeps its base geometry 
+
+    Error: pipelines table width relative to its scroller
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m700[39m
+    Received: [31m712[39m
+
+      206 |         );
+      207 |         expect(g.rows, `${path} rows`).toBeGreaterThan(0);
+    > 208 |         expect(g.table, `${path} table width relative to its scroller`).toBe(
+          |                                                                         ^
+      209 |           BASE_TABLE_WIDTH[path](g.wrapper),
+      210 |         );
+      211 |       }
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2078-overview-widths.spec.ts:208:73
+
+    Error Context: test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2078-overview-widths-ov-3eb6b-ble-keeps-its-base-geometry-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 390 px › each table keeps its base geometry 
+
+    Error: pipelines table width relative to its scroller
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m700[39m
+    Received: [31m712[39m
+
+      206 |         );
+      207 |         expect(g.rows, `${path} rows`).toBeGreaterThan(0);
+    > 208 |         expect(g.table, `${path} table width relative to its scroller`).toBe(
+          |                                                                         ^
+      209 |           BASE_TABLE_WIDTH[path](g.wrapper),
+      210 |         );
+      211 |       }
+        at /home/matt/Development/helio/.claude/worktrees/bug/overview-table-width-flake/hel-2143/e2e/hel2078-overview-widths.spec.ts:208:73
+
+    Error Context: test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2078-overview-widths-ov-27dd8-ble-keeps-its-base-geometry-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 375 px › each table keeps its base geometry 
+    [dev] › e2e/hel2078-overview-widths.spec.ts:168:9 › overview tables with no folders at 390 px › each table keeps its base geometry 
