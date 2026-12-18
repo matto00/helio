@@ -30,7 +30,7 @@ jest.mock("../../panels/services/panelService", () => ({ fetchPanels: jest.fn() 
 
 afterEach(() => window.history.pushState({}, "", "/"));
 
-describe("DashboardsIndexRoute", () => {
+describe("DashboardRoute on the bare /dashboards", () => {
   it("RED: bare /dashboards with A selected is replaced by /dashboards/A; pick B then Back shows A", async () => {
     const h = mountRoutes({ path: "/dashboards", selected: "A" });
     const start = window.history.length;

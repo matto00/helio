@@ -49,8 +49,9 @@ entry so Back returns to the previous dashboard; reload and copied links open wh
    Alternatives rejected: explicit `navigate` at every picker (eight sites, misses reducer-driven selection);
    removing the dispatch from chip row/palette/first run (touches HEL-1209/HEL-1634 epoch-guarded code); turning
    router transitions off (app-wide timing change).
-2. **Bare `/dashboards` redirects when something is selected.** `DashboardsIndexRoute` replaces the `/dashboards`
-   element. In an effect, when `selectedDashboardId` is non-null and in `items` AND `window.location.pathname` is
+2. **Bare `/dashboards` redirects when something is selected.** `DashboardRoute` serves `/dashboards` too (same element
+   type as `/dashboards/:id`, so the redirect does not remount the grid; see Risks) and runs `useBareRouteRedirect`. In
+   an effect, when `selectedDashboardId` is non-null and in `items` AND `window.location.pathname` is
    still `/dashboards` (the app has not already left), it navigates `replace` to `/dashboards/<id>` forwarding
    `location.state`; it always renders `PanelList`. A first run from the bare drop zone has already pushed
    `/dashboards/<new>` with `state.firstRun`, so the guard skips and the refine bar shows. Back from `/dashboards/B`
@@ -79,10 +80,15 @@ entry so Back returns to the previous dashboard; reload and copied links open wh
 - **Reading `window.location`** couples the hook to the browser history; it is the only committed location during
   a router transition. Under `MemoryRouter` the guard sees jsdom's own URL, so tests that need it use
   `BrowserRouter`.
-- **Grid remount on the bare-route redirect.** `/dashboards` and `/dashboards/:id` mount `PanelList` from different
-  route elements, so the redirect remounts it once, at landing, before any edit; staged layout edits flush on unmount
-  (`usePanelUpdatesFlush.ts`, `useLayoutSave`). Between two `/dashboards/:id` URLs the element does not remount. The
-  e2e drag-then-pick check guards A's pending layout.
+- **Grid remount on the bare-route redirect (found in CI, fixed).** The first version gave `/dashboards` its own element
+  (`DashboardsIndexRoute`), so the redirect unmounted one `PanelList` and mounted another. Under CI timing the grid had
+  already rendered cards when that happened (CI trace: the cards resolve about 100 ms after the URL changes), and four
+  chart specs failed with "Element is not attached to the DOM". Not reproduced locally (fast machine, CPU throttling
+  up to 8x, one core), so the evidence is the CI trace plus a deterministic jest witness (`PanelList` mounts 2, unmounts
+  1 on the old code). Fix: `/dashboards` and `/dashboards/:id` render the SAME element type, `DashboardRoute`, so
+  react-router keeps the instance and the grid under it across the redirect. The redirect effect lives in
+  `useBareRouteRedirect` (D2 unchanged otherwise); `DashboardRoute` skips its loading / failed / not-found branches when
+  there is no id. Mutation: giving the bare route a different tree turns `DashboardRoute.bare.mount.test.tsx` red.
 - **Hydration on bare `/dashboards`.** The redirect runs while hydration may still be waiting on change signals, so
   hydration takes its re-plan branch (`hydrateTabs.ts:170-196`); it converges on the same target with nothing new
   to save. Covered by the D7 hydration test.
