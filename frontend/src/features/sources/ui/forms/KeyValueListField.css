@@ -24,6 +24,14 @@
   color: var(--app-warning);
 }
 
+/* HEL-1717: a refusal that blocks submit (a caller's `rowError`), in the same error intent as FormField's error and the
+   input's invalid outline; `__duplicate` above stays the source forms' non-blocking warning. */
+.key-value-list-field__error {
+  grid-column: 1 / -1;
+  font-size: var(--text-xs);
+  color: var(--app-error);
+}
+
 .key-value-list-field__add {
   align-self: flex-start;
   display: inline-flex;

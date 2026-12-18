@@ -1,0 +1,57 @@
+FAIL src/features/connectors/ui/ConnectorModals.headers.test.tsx
+  ● a stale server error › clears from the Create modal once the user edits a header row
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <p class="inline-error">Header 'X-A' is not allowed</p> instead
+
+      162 |     expect(await within(dialog()).findByText(/Header 'X-A' is not allowed/)).toBeInTheDocument();
+      163 |     fireEvent.change(within(dialog()).getByLabelText("Request headers name"), { target: { value: "X-B" } });
+    > 164 |     expect(within(dialog()).queryByText(/Header 'X-A' is not allowed/)).not.toBeInTheDocument();
+          |                                                                             ^
+      165 |   });
+      166 |
+      167 |   it("clears from the Edit modal once the user edits a header row", async () => {
+
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:164:77)
+
+  ● a stale server error › clears from the Edit modal once the user edits a header row
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <p class="inline-error">Header 'X-A' is not allowed</p> instead
+
+      173 |     expect(await within(dialog()).findByText(/Header 'X-A' is not allowed/)).toBeInTheDocument();
+      174 |     fireEvent.change(within(dialog()).getAllByLabelText("Request headers value")[0], { target: { value: "z" } });
+    > 175 |     expect(within(dialog()).queryByText(/Header 'X-A' is not allowed/)).not.toBeInTheDocument();
+          |                                                                             ^
+      176 |   });
+      177 | });
+      178 |
+
+      at Object.<anonymous> (src/features/connectors/ui/ConnectorModals.headers.test.tsx:175:77)
+
+FAIL src/features/connectors/connectorHeaders.test.ts
+  ● headerRowError › agrees with the server on Content-Type parameters: a parameter without a value is refused
+
+    TypeError: expect(received).toMatch(expected)
+
+    Matcher error: received value must be a string
+
+    Received has value: null
+
+      112 |
+      113 |   it("agrees with the server on Content-Type parameters: a parameter without a value is refused", () => {
+    > 114 |     expect(error([row("Content-Type", "application/json; charset")])).toMatch(/Content-Type/);
+          |                                                                       ^
+      115 |     expect(error([row("Content-Type", "application/json; charset=utf-8")])).toBeNull();
+      116 |     expect(error([row("Content-Type", 'multipart/form-data; boundary="a b"')])).toBeNull();
+      117 |   });
+
+      at Object.<anonymous> (src/features/connectors/connectorHeaders.test.ts:114:71)
+
+Test Suites: 2 failed, 10 passed, 12 total
+Tests:       3 failed, 93 passed, 96 total
+Snapshots:   0 total
+Time:        5.332 s
+Ran all test suites matching src/features/connectors.

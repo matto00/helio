@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.ConnectorAuthShape
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorHeaders}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
@@ -52,7 +52,10 @@ final class ConnectorEntityService(
     val kind       = req.kind.trim
     val baseUrl    = req.baseUrl.trim
     val cred       = req.credential
-    val configJObj = req.config.getOrElse(JsObject.empty).asJsObject
+    val rawConfig  = req.config.getOrElse(JsObject.empty).asJsObject
+    // HEL-1717 D1/D2: `config.defaultHeaders` is validated (and its values trimmed) before anything is written.
+    val validatedConfig = ConnectorHeaders.validate(rawConfig)
+    val configJObj      = validatedConfig.getOrElse(rawConfig)
     // HEL-822 design.md Decision 6 revised (CR6): a no-auth Connector (authType = "none") is
     // allowed an explicitly-empty credential -- bearer/api_key still require a non-empty one.
     val authType = configJObj.fields.get("authType").collect { case JsString(t) => t }.getOrElse("")
@@ -63,6 +66,8 @@ final class ConnectorEntityService(
       Future.successful(Left(ServiceError.BadRequest("baseUrl is required")))
     else if (cred.isEmpty && authType != "none")
       Future.successful(Left(ServiceError.BadRequest("credential is required")))
+    else if (validatedConfig.isLeft)
+      Future.successful(Left(ServiceError.BadRequest(validatedConfig.left.getOrElse(""))))
     else
       // HEL-879 design.md Decision 4: egress-validate baseUrl AFTER the
       // non-empty check, BEFORE anything is persisted -- a refusal here
@@ -107,13 +112,17 @@ final class ConnectorEntityService(
         // EXISTING row's `implicit` value (parsed from its own stored config), not a hardcoded
         // `false` -- a synthesized implicit Connector must stay `implicit: true` across updates.
         val existingImplicit = ConnectorAuthShape.parse(existing.config).`implicit`
-        val config = req.config
-          .map(c => withServerOwnedImplicit(c.asJsObject, existingImplicit))
+        // HEL-1717 D1/D2: the replacement config's `defaultHeaders` is validated before any write.
+        val validatedConfig = req.config.map(c => ConnectorHeaders.validate(c.asJsObject))
+        val config = validatedConfig
+          .map(v => withServerOwnedImplicit(v.getOrElse(JsObject.empty), existingImplicit))
           .getOrElse(existing.config)
         if (name.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("name must not be empty")))
         else if (baseUrl.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("baseUrl must not be empty")))
+        else if (validatedConfig.exists(_.isLeft))
+          Future.successful(Left(ServiceError.BadRequest(validatedConfig.flatMap(_.left.toOption).getOrElse(""))))
         else
           // HEL-879 design.md Decision 4: same egress validation as create --
           // a refusal leaves the stored row unchanged. Same unresolvable-is-OK
