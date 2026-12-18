@@ -1,0 +1,1354 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27617",
+      "url": "https://127.0.0.1:27617/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2043-open-page.spec.ts",
+      "file": "hel2043-open-page.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dashboard-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 388,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.362Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-9a9f637bbe6afe77d9e3",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "dashboard-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.808Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-05f7bc08c9bd87345e86",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "dashboard-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.839Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-055d4b7f076e582ea35b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "panel-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.868Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-dcb052d0d5f91b172300",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "panel-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 22,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.895Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-1f53cef707db329a693b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "panel-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.922Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d0335a3fc7ebca3547f0",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "pipeline-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 20,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.948Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d3a7db692212f482009c",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "pipeline-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.972Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-b1a005dd899dec5f9249",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "pipeline-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 21,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:02.996Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-db3aff8841e0e1073d9d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "datasource-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 20,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.023Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-8bc89ae6b1c09a92c040",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "datasource-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.048Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-0b875948d35eaf39c5fd",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "datasource-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.072Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-d145ec0ba4e92dbd5bfb",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "output-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 20,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.096Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-9c0c8e9b5a1177f8e390",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "output-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.120Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-b337916ad6f550c9ed86",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "output-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 24,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 18,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.144Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 24,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-67aceb5f8fb4a4810c37",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "step-update | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8377,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 9e7ccb40-424b-4a23-8b52-1d26854a5444 pipeline 805a4d7c-e436-490a-88b4-57217df45b09 outputs 3bd737cf-75c0-448a-9c37-2a0bde294333 836488ce-a434-45e1-8d61-90209eb74579 dashboard 4ab97d9e-cae6-4ddf-9a7c-423ab7c40cf3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:03.167Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-f1af992743c37bd8472d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "step-create | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6130,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source e5f8a008-6b68-47e5-abdc-81c21b4edc75 pipeline 799734b5-4036-4689-b04c-94fd9db42561 outputs 097602ff-b7bc-41b9-83fd-f7fa2e3bb4de d9a26916-ce4a-4ef6-b1ac-fa54eec2d99a dashboard ab3393cb-037d-4872-8a0f-8362c6b5b8d6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:11.549Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-876f03efe813bc9d018d",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "step-delete | applied from the assistant, over the open page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6256,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 7e9ebf85-ce83-4881-baa6-71c4ccae3d52 pipeline fbcd9470-f277-448b-8bc7-ab96f2ff0b08 outputs d16f081e-2436-417f-a960-06bfe5cad779 2c46baf4-0cb2-46a7-85ac-a8ea3dae7f38 dashboard 24a58c13-6607-48ed-bfe7-8da43197f7b3\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:17.685Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-1f2e1fb321d80439162f",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 22,
+          "column": 7
+        },
+        {
+          "title": "step-update | answered late, with the pipeline page open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8731,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 2b8c74b9-1086-4f2f-b6f2-a86f992ba80c pipeline 3843343c-0758-47a6-be75-961cf756d5f0 outputs 85ac8319-d2ff-436f-8098-d9566faeb640 4445c58f-6f23-4401-8858-b86a7fb949d0 dashboard c6e156ff-e969-4f59-8710-6e879c8ec8ed\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:23.947Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-2a6d79f6a0dba3458163",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "step-update | a draft is open when it lands: the draft stays, the stale notice shows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6293,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source de8e68a8-7297-4900-acec-02bb578fa3d6 pipeline f49a539f-e4c0-449b-aed0-383cdbfdc271 outputs 6b0b4d7f-b821-4375-a142-361e28cceedf 9c4f1ae6-be79-433f-90b3-1904f8fc3b4b dashboard 0eb8f396-7042-45eb-a893-1518cc8b1efa\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:32.683Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-02fb1ee25744e41050fb",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 55,
+          "column": 5
+        },
+        {
+          "title": "step-update | a draft is open when it lands, then Discard (desktop): the page shows the applied step",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5832,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source cd2f4131-5e76-4956-a79b-254ee53eb9e8 pipeline a6fb4e78-eba1-4949-8505-3a7851c52913 outputs 9619b451-0eca-4c21-a352-ec78c1d66184 3b7170aa-acd9-4766-820b-1d14920f3f87 dashboard 9008d47a-9ed3-4403-8cb9-5dfbc55bd69d\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:38.981Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-cc3a60ba3ef8c92bc71f",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 73,
+          "column": 7
+        },
+        {
+          "title": "step-update | a draft is open when it lands, then Discard (phone): the page shows the applied step",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                  "location": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "line": 78,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 19,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-18T18:46:44.819Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "full refresh grid is opt-in: HELIO_REFRESH_MATRIX=1 (the default run keeps the cells that prove evaluation-5, see refresh-matrix.md)",
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "line": 78,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-5473f44cb9aae639bcb2",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 73,
+          "column": 7
+        },
+        {
+          "title": "layout | a drag that is not saved survives an apply from the assistant, and is saved",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5928,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source c5b13b83-20d1-4f31-8f0c-ebe64ec465bc pipeline 9271214f-e3f4-4a06-bd7c-6102c4dad833 outputs 5fa083fb-c1ed-4079-b08b-cac1a4230a47 1e7a3386-3e98-4d68-9b35-f3c59f733e26 dashboard 0d7d7e6d-a5e1-4820-9749-313c74fbf3e9\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll not toBe\"",
+                      "duration": 44
+                    }
+                  ],
+                  "startTime": "2026-12-18T18:46:44.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-e1324661106600cfffd3",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 95,
+          "column": 5
+        },
+        {
+          "title": "layout | a drag that is not saved, then a panel is created by the assistant: saved or told, never lost",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6020,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source b36bed2d-06db-451d-b434-a1d3b903c87d pipeline 7e8ee6da-29bf-4f09-b563-75db073cb2ed outputs abaa28a1-4ffe-4bc0-83f8-40cd1931dc53 9dab6b97-da31-4514-b164-5426f8733d61 dashboard 47c91c62-a5d2-4200-bb91-bbd03bd9e81e\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toBe\"",
+                      "duration": 208
+                    }
+                  ],
+                  "startTime": "2026-12-18T18:46:50.777Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-dbd4f85a7c4741efbb1b",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 118,
+          "column": 5
+        },
+        {
+          "title": "panel-update | a title staged on the open page is still shown, and saved, after the assistant renames the panel",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 150000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "dev",
+              "projectName": "dev",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 20515,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Staged by the reader\"\u001b[39m\nReceived string:    \u001b[31m\"[\\\"Renamed panel-update-staged\\\",\\\"Total\\\"]\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Staged by the reader\"\u001b[39m\nReceived string:    \u001b[31m\"[\\\"Renamed panel-update-staged\\\",\\\"Total\\\"]\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts:160:3",
+                    "location": {
+                      "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                      "column": 3,
+                      "line": 160
+                    },
+                    "snippet": "  158 |   await expect(page.getByText(prep.applied.present?.[0] ?? \"\", { exact: true })).toHaveCount(0);\n  159 |   await clientNavigate(page, \"/dashboards\");\n> 160 |   await expect\n      |   ^\n  161 |     .poll(\n  162 |       async () => {\n  163 |         const list = await ("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                        "column": 3,
+                        "line": 160
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Staged by the reader\"\u001b[39m\nReceived string:    \u001b[31m\"[\\\"Renamed panel-update-staged\\\",\\\"Total\\\"]\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n\n  158 |   await expect(page.getByText(prep.applied.present?.[0] ?? \"\", { exact: true })).toHaveCount(0);\n  159 |   await clientNavigate(page, \"/dashboards\");\n> 160 |   await expect\n      |   ^\n  161 |     .poll(\n  162 |       async () => {\n  163 |         const list = await (\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts:160:3"
+                    }
+                  ],
+                  "stdout": [
+                    {
+                      "text": "[HEL-1746 e2e] created source 3cc4db39-56ae-4c5c-b3a0-64358be133ac pipeline 9f53186a-ac08-412c-84dc-c99cbc6ab9ea outputs f3b62e9c-ec11-41e0-9562-61d6f60a1074 1f8886e7-732b-4b7f-a206-f9daeca5454e dashboard f23192c6-0a97-4a18-a38b-dc6e0ed86f59\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "Expect \"poll toContain\"",
+                      "duration": 14045,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Staged by the reader\"\u001b[39m\nReceived string:    \u001b[31m\"[\\\"Renamed panel-update-staged\\\",\\\"Total\\\"]\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoContain\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // indexOf\u001b[22m\n\nExpected substring: \u001b[32m\"Staged by the reader\"\u001b[39m\nReceived string:    \u001b[31m\"[\\\"Renamed panel-update-staged\\\",\\\"Total\\\"]\"\u001b[39m\n\nCall Log:\n- Timeout 15000ms exceeded while waiting on the predicate\n    at /home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts:160:3",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                          "column": 3,
+                          "line": 160
+                        },
+                        "snippet": "  158 |   await expect(page.getByText(prep.applied.present?.[0] ?? \"\", { exact: true })).toHaveCount(0);\n  159 |   await clientNavigate(page, \"/dashboards\");\n> 160 |   await expect\n      |   ^\n  161 |     .poll(\n  162 |       async () => {\n  163 |         const list = await ("
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-18T18:46:56.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2043-open-page-panel-up-c8a93-assistant-renames-the-panel-dev/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/test-results/hel2043-open-page-panel-up-c8a93-assistant-renames-the-panel-dev/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/home/matt/Development/helio/.claude/worktrees/bug/dashboard-picker-url-sync/HEL-2185/e2e/hel2043-open-page.spec.ts",
+                    "column": 3,
+                    "line": 160
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "be3634f44b41412fb4e8-636f3e1fb19487d17784",
+          "file": "hel2043-open-page.spec.ts",
+          "line": 142,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T18:46:01.918Z",
+    "duration": 75609.518,
+    "expected": 8,
+    "skipped": 16,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}
