@@ -39,7 +39,7 @@ test.describe("HEL-968 multi-root editor (live UI proof)", () => {
     await pipelineModal.getByRole("button", { name: "Create a new source" }).click();
 
     const sourceModal = page.getByRole("dialog", { name: "Add data source" });
-    await sourceModal.getByRole("button", { name: "Manual" }).click();
+    await sourceModal.getByRole("radio", { name: "Manual" }).click();
     await sourceModal.locator("#source-name-static").fill("HEL-968 Root One");
     await sourceModal.getByLabel("Field 1 name").fill("label");
     await sourceModal.getByRole("button", { name: "Next: Add rows" }).click();
@@ -64,7 +64,7 @@ test.describe("HEL-968 multi-root editor (live UI proof)", () => {
     await addRootModal.getByRole("button", { name: "Create a new source" }).click();
 
     const rootTwoSourceModal = page.getByRole("dialog", { name: "Add data source" });
-    await rootTwoSourceModal.getByRole("button", { name: "Manual" }).click();
+    await rootTwoSourceModal.getByRole("radio", { name: "Manual" }).click();
     await rootTwoSourceModal.locator("#source-name-static").fill("HEL-968 Root Two");
     await rootTwoSourceModal.getByLabel("Field 1 name").fill("category");
     await rootTwoSourceModal.getByRole("button", { name: "Next: Add rows" }).click();

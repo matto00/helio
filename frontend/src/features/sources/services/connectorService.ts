@@ -1,23 +1,10 @@
+import type { ConnectorBrand } from "../../connectors/connectorBrands";
 import { httpClient } from "../../../services/httpClient";
 
-// HEL-484: GET /api/connector-types — the registry of connector kinds, driving
-// SourceTypeToggle and (via helio-mcp) the agent's list_connector_types tool.
+// HEL-2181: GET /api/connector-brands — the brands behind the Add source picker's tiles. (GET /api/connector-types,
+// the per-kind capability registry, is for agents via helio-mcp's list_connector_types; the app no longer reads it.)
 
-export interface ConnectorFieldDescriptor {
-  name: string;
-  label: string;
-  secret: boolean;
-}
-
-export interface ConnectorMetadata {
-  kind: string;
-  displayName: string;
-  supportsIncremental: boolean;
-  authKind: string;
-  requiredFields: ConnectorFieldDescriptor[];
-}
-
-export async function listConnectors(): Promise<ConnectorMetadata[]> {
-  const response = await httpClient.get<ConnectorMetadata[]>("/api/connector-types");
+export async function listConnectorBrands(): Promise<ConnectorBrand[]> {
+  const response = await httpClient.get<ConnectorBrand[]>("/api/connector-brands");
   return response.data;
 }

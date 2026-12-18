@@ -71,15 +71,17 @@ final case class FetchOutcome(
  *  @param authKind            coarse auth model descriptor, e.g. `"basic"`, `"configurable"` —
  *                             kept as a plain `String` here; HEL-484 may widen this to a sealed
  *                             trait once the full set of connector auth needs is known
+ *  @param transport           the base transport this kind reads through (HEL-2181); required, so a new
+ *                             kind cannot be registered without naming its layer
  *  @param requiredFields      the connector kind's required config fields (HEL-484) — descriptors
- *                             only, never values; defaults to `Vector.empty` so every pre-HEL-484
- *                             4-arg construction site keeps compiling unchanged
+ *                             only, never values; defaults to `Vector.empty`
  */
 final case class ConnectorMetadata(
     kind: String,
     displayName: String,
     supportsIncremental: Boolean,
     authKind: String,
+    transport: ConnectorTransport,
     requiredFields: Vector[ConnectorFieldDescriptor] = Vector.empty
 )
 
@@ -165,12 +167,16 @@ trait ConnectorDriver[Config] {
 
   /** Fetches up to `maxRows` normalized rows (one `JsObject` per row), plus whether the cap
    *  truncated the read and the true total when it is known for free (HEL-861: see
-   *  `FetchOutcome`). See `testConnection` for `resolveContext`/`resolveHost`/`isBlocked`. */
+   *  `FetchOutcome`). See `testConnection` for `resolveContext`/`resolveHost`/`isBlocked`.
+   *
+   *  `syncMarker` (HEL-2181) is the seam for incremental sync (HEL-606): where to resume. No driver uses it yet;
+   *  every implementation accepts and ignores it, so a read with a marker equals one without. */
   def fetch(
       config: Config,
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]]
 }

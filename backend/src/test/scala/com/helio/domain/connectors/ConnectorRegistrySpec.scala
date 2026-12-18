@@ -45,6 +45,34 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "ConnectorRegistry transport" should {
+
+    "declare http for rest_api, sql for sql, file for the four file kinds and manual for dataset" in {
+      ConnectorRegistry.all.map(m => m.kind -> m.transport.wire) shouldBe Vector(
+        "rest_api" -> "http",
+        "csv"      -> "file",
+        "dataset"  -> "manual",
+        "sql"      -> "sql",
+        "text"     -> "file",
+        "pdf"      -> "file",
+        "image"    -> "file"
+      )
+    }
+
+    // Pre-change values, written out independently: transport is additive.
+    "leave kind, displayName, supportsIncremental and authKind at their pre-change values" in {
+      ConnectorRegistry.all.map(m => (m.kind, m.displayName, m.supportsIncremental, m.authKind)) shouldBe Vector(
+        ("rest_api", "REST API", false, "configurable"),
+        ("csv", "CSV File", false, "none"),
+        ("dataset", "Manual", false, "none"),
+        ("sql", "SQL Database", false, "basic"),
+        ("text", "Text/Markdown", false, "none"),
+        ("pdf", "PDF", false, "none"),
+        ("image", "Image", false, "none")
+      )
+    }
+  }
+
   "ConnectorRegistry SQL/REST requiredFields" should {
 
     // Explicit lists (not reflection) — matches SqlSourceConfigPayload's 7

@@ -1,6 +1,6 @@
 // HEL-824: `/api/connectors` (HEL-821 entity CRUD) — distinct from
-// `features/sources/services/connectorService.ts`'s `GET /api/connector-types`
-// metadata registry, same distinction the backend keeps between
+// `features/sources/services/connectorService.ts`'s `GET /api/connector-brands`
+// brand list, same distinction the backend keeps between
 // `ConnectorEntityRoutes` and `ConnectorRoutes`.
 
 import { httpClient } from "../../../services/httpClient";

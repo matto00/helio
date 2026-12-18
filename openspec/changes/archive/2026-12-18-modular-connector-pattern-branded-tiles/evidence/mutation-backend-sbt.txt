@@ -1,0 +1,114 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/)
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+21:30:57,834 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:30:57,835 |-INFO in ch.qos.logback.classic.util.ContextInitializer@414d655 - No custom configurators were discovered as a service.
+21:30:57,835 |-INFO in ch.qos.logback.classic.util.ContextInitializer@414d655 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:30:57,835 |-INFO in ch.qos.logback.classic.util.ContextInitializer@414d655 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:30:57,836 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:30:57,838 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:30:57,866 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:30:57,868 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4de3aaf4 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:30:57,868 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:30:57,870 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:30:57,870 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4de3aaf4 - value "plain" substituted for "${LOG_APPENDER}"
+21:30:57,871 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:30:57,871 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:30:57,871 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:30:57,874 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:30:57,889 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:30:57,889 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:30:57,889 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:30:57,889 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4de3aaf4 - value "INFO" substituted for "${LOG_LEVEL}"
+21:30:57,890 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:30:57,890 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4de3aaf4 - value "plain" substituted for "${LOG_APPENDER}"
+21:30:57,890 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:30:57,890 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3397d9d6 - End of configuration.
+21:30:57,890 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@694ffa49 - Registering current configuration as safe fallback point
+21:30:57,892 |-INFO in ch.qos.logback.classic.util.ContextInitializer@414d655 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 55 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:30:57.895 INFO  [com-helio-domain-connectors-SyncMarkerRunPathSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SyncMarkerRunPathSpec:
+21:30:58.212 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+21:30:58.223 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+21:30:58.224 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+21:30:58.250 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg12674307344398668047 ... ok
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+21:30:58.256 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+21:30:58.263 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+21:30:58.272 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+21:30:58.278 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+21:30:58.278 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+21:30:58.337 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+21:30:58.524 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+21:30:58.528 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+21:30:58.528 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.529 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+21:30:58.529 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.529 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg12674307344398668047 -l logfile start
+21:30:58.529 INFO  [initdb:pid(3082825)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+21:30:58.529 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 22c2f6a0-da76-4f9d-9636-0838e2fdc3a3 initdb completed in 00:00:00.278
+21:30:58.532 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 22c2f6a0-da76-4f9d-9636-0838e2fdc3a3 postmaster started as Process[pid=3082836, exitValue="not exited"] on port 33135.  Waiting up to PT10S for server startup to finish.
+21:30:58.547 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-17 21:30:58.547 PST [3082839] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+21:30:58.548 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.548 PST [3082839] LOG:  listening on IPv6 address "::1", port 33135
+21:30:58.548 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.548 PST [3082839] LOG:  listening on IPv4 address "127.0.0.1", port 33135
+21:30:58.548 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.548 PST [3082839] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33135"
+21:30:58.548 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.548 PST [3082840] LOG:  database system was shut down at 2026-12-17 21:30:58 PST
+21:30:58.550 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.550 PST [3082839] LOG:  database system is ready to accept connections
+21:30:58.636 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+21:30:58.636 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+21:30:58.673 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 22c2f6a0-da76-4f9d-9636-0838e2fdc3a3 postmaster startup finished in 00:00:00.142
+[info] The REST run path (fetchInUnit)
+[info] - should send the identical request and return the same rows with and without a sync marker *** FAILED ***
+[info]   Vector(Seen("GET", "http://localhost:39867/items?a=1&since=1", Vector(("host", "localhost:39867"), ("user-agent", "pekko-http/1.1.0")), "")) was not equal to Vector(Seen("GET", "http://localhost:39867/items?a=1", Vector(("host", "localhost:39867"), ("user-agent", "pekko-http/1.1.0")), "")) (SyncMarkerRunPathSpec.scala:87)
+[info] The SQL run path (fetchPooled)
+[info] - should run the identical query and return the same rows with and without a sync marker *** FAILED ***
+[info]   Right(FetchOutcome(Vector({"id":1}, {"id":2}), false, None, None, None)) was not equal to Right(FetchOutcome(Vector({"id":1}, {"id":2}, {"id":3}, {"id":4}, {"id":5}), false, None, None, None)) (SyncMarkerRunPathSpec.scala:111)
+[info] The engine load
+[info] - should pass no sync marker to the REST read *** FAILED ***
+[info]   Vector(Some(Cursor("x"))) was not equal to Vector(None) (SyncMarkerRunPathSpec.scala:131)
+21:30:58.869 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.869 PST [3082839] LOG:  received fast shutdown request
+21:30:58.869 INFO  [postgres:pid(3082836)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-17 21:30:58.869 PST [3082839] LOG:  aborting any active transactions
+21:30:58.969 INFO  [pg_ctl:pid(3082859)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+21:30:58.969 INFO  [pg_ctl:pid(3082859)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+21:30:58.969 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 22c2f6a0-da76-4f9d-9636-0838e2fdc3a3 shut down postmaster in 00:00:00.102
+21:30:59.006 INFO  [com-helio-domain-connectors-SyncMarkerRunPathSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConnectorBrandRegistrySpec:
+[info] ConnectorBrandRegistry.all
+[info] - should hold the 7 generic brands in picker order with their auth types
+[info] - should give every shipped brand a generic icon and a no-third-party-mark usage record
+[info] - should have unique ids, each naming a registered kind with the same transport
+[info] ConnectorBrandRegistry.violations
+[info] - should reject a third-party logo with no checked usage record *** FAILED ***
+[info]   Vector() was empty (ConnectorBrandRegistrySpec.scala:47)
+[info] - should accept a third-party logo with a checked usage record
+[info] - should reject duplicate ids and an unknown kind
+[info] - should reject a transport that differs from the kind's
+[info] [hel1468-guard] ScalaTest summary: failed=4 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 61 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 6, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ConnectorBrandRegistrySpec
+[error] 	com.helio.domain.connectors.SyncMarkerRunPathSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

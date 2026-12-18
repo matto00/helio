@@ -1,0 +1,231 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:250:8 [0m[0m
+[33m250 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:257:8 [0m[0m
+[33m257 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:258:8 [0m[0m
+[33m258 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:259:8 [0m[0m
+[33m259 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:260:8 [0m[0m
+[33m260 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/build.sbt:261:8 [0m[0m
+[33m261 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1405 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorAuthTypeSpec.scala:11:7: not found: value ConnectorAuthType
+[error]       ConnectorAuthType.all.map(_.wire) shouldBe Vector("none", "bearer", "api_key", "basic", "oauth2")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorAuthTypeSpec.scala:12:7: not found: value ConnectorAuthType
+[error]       ConnectorAuthType.OAuth2.implemented shouldBe false
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorAuthTypeSpec.scala:13:7: not found: value ConnectorAuthType
+[error]       ConnectorAuthType.all.filterNot(_ == ConnectorAuthType.OAuth2).foreach(_.implemented shouldBe true)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:13:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.all.map(b => (b.id, b.authTypes.map(_.wire))) shouldBe Vector(
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:25:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.all.foreach { b =>
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:32:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.all.map(_.id).distinct should have size ConnectorBrandRegistry.all.size.toLong
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:32:70: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.all.map(_.id).distinct should have size ConnectorBrandRegistry.all.size.toLong
+[error]                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:33:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.all.foreach { b =>
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:37:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(ConnectorBrandRegistry.all) shouldBe empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:37:41: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(ConnectorBrandRegistry.all) shouldBe empty
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:43:16: not found: value ConnectorBrandRegistry
+[error]     val base = ConnectorBrandRegistry.all.head
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:47:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(Vector(bad)) should not be empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:56:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(Vector(ok)) shouldBe empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:60:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(Vector(base, base)) should not be empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:61:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(Vector(base.copy(kind = "nope"))) should not be empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala:65:7: not found: value ConnectorBrandRegistry
+[error]       ConnectorBrandRegistry.violations(Vector(base.copy(transport = ConnectorTransport.Sql))) should not be empty
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorRegistrySpec.scala:51:50: value transport is not a member of com.helio.domain.connectors.ConnectorMetadata
+[error]       ConnectorRegistry.all.map(m => m.kind -> m.transport.wire) shouldBe Vector(
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorSpec.scala:29:15: unknown parameter name: transport
+[error]     transport = ConnectorTransport.Manual
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorSpec.scala:56:26: not found: type SyncMarker
+[error]       syncMarker: Option[SyncMarker] = None
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorSpec.scala:87:19: unknown parameter name: transport
+[error]         transport = ConnectorTransport.Manual
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/ConnectorSpec.scala:94:124: unknown parameter name: syncMarker
+[error]       val marked = await(asConnector.fetch(cfg, maxRows = 5, resolveContext = ConnectorResolveContext.Internal, syncMarker = Some(SyncMarker.Cursor("c1"))))
+[error]                                                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/NewConnectorInferenceSpec.scala:35:15: unknown parameter name: transport
+[error]     transport = ConnectorTransport.Manual
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/NewConnectorInferenceSpec.scala:52:26: not found: type SyncMarker
+[error]       syncMarker: Option[SyncMarker] = None
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/NewConnectorInferenceSpec.scala:65:5: ambiguous reference to overloaded definition,
+[error] both method fetch in object RowSupplyingConnector of type (config: com.helio.domain.connectors.RowSupplyingConfig, maxRows: Int, resolveContext: com.helio.domain.connectors.ConnectorResolveContext, resolveHost: String => scala.util.Try[Array[java.net.InetAddress]], isBlocked: (String, java.net.InetAddress) => Boolean, syncMarker: Option[<error>])(implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,com.helio.domain.connectors.FetchOutcome]]
+[error] and  method fetch in trait ConnectorDriver of type (config: com.helio.domain.connectors.RowSupplyingConfig, maxRows: Int, resolveContext: com.helio.domain.connectors.ConnectorResolveContext, resolveHost: String => scala.util.Try[Array[java.net.InetAddress]], isBlocked: (String, java.net.InetAddress) => Boolean)(implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,com.helio.domain.connectors.FetchOutcome]]
+[error] match argument types (com.helio.domain.connectors.RowSupplyingConfig,maxRows: Int,com.helio.domain.connectors.ConnectorResolveContext.Internal.type)
+[error]     fetch(config, maxRows = 100, ConnectorResolveContext.Internal).map(_.map(outcome => SchemaInferenceEngine.inferSchemaFromRows(outcome.rows)))
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverSpec.scala:102:19: unknown parameter name: transport
+[error]         transport = ConnectorTransport.Http,
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverSpec.scala:97:54: too many arguments (found 6, expected 5) for method apply: (kind: String, displayName: String, supportsIncremental: Boolean, authKind: String, requiredFields: Vector[com.helio.domain.connectors.ConnectorFieldDescriptor]): com.helio.domain.connectors.ConnectorMetadata in object ConnectorMetadata
+[error]       asConnector.metadata shouldBe ConnectorMetadata(
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SqlConnectorDriverSpec.scala:140:19: unknown parameter name: transport
+[error]         transport = ConnectorTransport.Sql,
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SqlConnectorDriverSpec.scala:135:54: too many arguments (found 6, expected 5) for method apply: (kind: String, displayName: String, supportsIncremental: Boolean, authKind: String, requiredFields: Vector[com.helio.domain.connectors.ConnectorFieldDescriptor]): com.helio.domain.connectors.ConnectorMetadata in object ConnectorMetadata
+[error]       asConnector.metadata shouldBe ConnectorMetadata(
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:77:30: not found: type SyncMarker
+[error]       def run(marker: Option[SyncMarker]) = {
+[error]                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:79:93: too many arguments (found 5, expected 4) for method fetchInUnit: (config: com.helio.domain.model.RestApiConfig, maxRows: Int, resolveContext: com.helio.domain.connectors.ConnectorResolveContext, rows: com.helio.domain.connectors.RowsHold)(implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,com.helio.domain.connectors.FetchOutcome]]
+[error]         val out = await(driver.fetchInUnit(cfg, 10, ConnectorResolveContext.Internal, null, marker))
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:83:44: not found: value SyncMarker
+[error]       val (sinceOut, sinceReqs) = run(Some(SyncMarker.Since(Instant.parse("2026-01-01T00:00:00Z"))))
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:84:44: not found: value SyncMarker
+[error]       val (curOut, curReqs)     = run(Some(SyncMarker.Cursor("abc")))
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:86:16: value map is not a member of Any
+[error]       plainOut.map(_.rows.size) shouldBe Right(3)
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:107:30: not found: type SyncMarker
+[error]       def run(marker: Option[SyncMarker]) =
+[error]                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:108:115: unknown parameter name: syncMarker
+[error]         await(SqlConnectorDriver.fetchPooled(src, 10, isBlocked = admitLocalhost, registry = registry, syncMarker = marker))
+[error]                                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:111:16: not found: value SyncMarker
+[error]       run(Some(SyncMarker.Cursor("abc"))) shouldBe plain
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:112:16: not found: value SyncMarker
+[error]       run(Some(SyncMarker.Since(Instant.parse("2026-01-01T00:00:00Z")))) shouldBe plain
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:119:51: not found: type SyncMarker
+[error]       val seen = new ConcurrentLinkedQueue[Option[SyncMarker]]()
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:121:147: not found: type SyncMarker
+[error]         override def fetchInUnit(config: RestApiConfig, maxRows: Int, resolveContext: ConnectorResolveContext, rows: RowsHold, syncMarker: Option[SyncMarker])(
+[error]                                                                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:125:68: too many arguments (found 5, expected 4) for method fetchInUnit: (config: com.helio.domain.model.RestApiConfig, maxRows: Int, resolveContext: com.helio.domain.connectors.ConnectorResolveContext, rows: com.helio.domain.connectors.RowsHold)(implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,com.helio.domain.connectors.FetchOutcome]]
+[error]           super.fetchInUnit(config, maxRows, resolveContext, rows, syncMarker)
+[error]                                                                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/services/sources/CreateSourceEnvelopeSpec.scala:6:8: object ConnectorTransport is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata, ConnectorResolveContext, ConnectorTransport, FetchOutcome, SyncMarker}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/services/sources/CreateSourceEnvelopeSpec.scala:43:15: unknown parameter name: transport
+[error]     transport = ConnectorTransport.Manual
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/backend/src/test/scala/com/helio/services/sources/CreateSourceEnvelopeSpec.scala:60:26: not found: type SyncMarker
+[error]       syncMarker: Option[SyncMarker] = None
+[error]                          ^
+[warn] two warnings found
+[error] 43 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.ConnectorBrandRegistrySpec, com.helio.domain.connectors.ConnectorAuthTypeSpec, com.helio.domain.connectors.ConnectorRegistrySpec, com.helio.api.routes.sources.ConnectorRoutesSpec, com.helio.domain.connectors.SyncMarkerRunPathSpec, com.helio.domain.connectors.ConnectorSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.ConnectorBrandRegistrySpec
+[error]   - com.helio.domain.connectors.ConnectorAuthTypeSpec
+[error]   - com.helio.domain.connectors.ConnectorRegistrySpec
+[error]   - com.helio.api.routes.sources.ConnectorRoutesSpec
+[error]   - com.helio.domain.connectors.SyncMarkerRunPathSpec
+[error]   - com.helio.domain.connectors.ConnectorSpec
+[error] Available tests:

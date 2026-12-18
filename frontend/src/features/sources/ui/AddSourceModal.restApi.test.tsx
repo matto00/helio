@@ -18,10 +18,9 @@ jest.mock("../../connectors/services/connectorEntityService", () =>
   require("../test/AddSourceModalMockFactories").connectorEntityServiceMock(),
 );
 
-// HEL-484: SourceTypeToggle fetches GET /api/connector-types on mount. Resolve
-// with the same 7-kind/order/label set the pre-registry hardcoded toggle
-// rendered, so every existing assertion here (which locates buttons by their
-// pre-registry labels) keeps passing unchanged.
+// HEL-2181: the modal loads GET /api/connector-brands on mount. Resolve
+// with the same 7-kind/order/label set the pre-brand picker rendered, so every
+// assertion here keeps locating tiles by their original labels.
 jest.mock("../services/connectorService", () =>
   require("../test/AddSourceModalMockFactories").connectorServiceMock(),
 );
@@ -256,7 +255,7 @@ describe("AddSourceModal — CSV source data-type lock (HEL-893)", () => {
       { name: "is_epic", displayName: "Is Epic", dataType: "string", nullable: false },
     ]);
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /csv file/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /csv file/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Issues" } });
     const file = new File(["id,is_epic\n1,0\n"], "issues.csv", { type: "text/csv" });
@@ -284,7 +283,7 @@ describe("AddSourceModal — CSV source data-type lock (HEL-893)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /csv file/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /csv file/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Issues" } });
     const file = new File(["id\n1\n"], "issues.csv", { type: "text/csv" });
@@ -310,7 +309,7 @@ describe("AddSourceModal — CSV size rejection (HEL-1221)", () => {
       response: { status: 413, data: { message: "CSV is too large: files are limited to 15 MiB" } },
     });
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /csv file/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /csv file/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Issues" } });
     const file = new File(["id\n1\n"], "issues.csv", { type: "text/csv" });
@@ -355,7 +354,7 @@ describe("AddSourceModal — static source (thunk-dispatched create path, F-008)
     const { store } = renderWithStore(<AddSourceModal onClose={onClose} />, undefined, "/", {
       withToastListeners: true,
     });
-    fireEvent.click(screen.getByRole("button", { name: /manual/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /manual/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Ref table" } });
     fireEvent.change(screen.getByLabelText(/field 1 name/i), { target: { value: "id" } });

@@ -172,6 +172,7 @@ export function registerReadTools(server: McpServer, api: HelioApi): void {
       description:
         "List every registered connector kind (csv/rest_api/sql/static/text/pdf/image) with its " +
         "capability metadata: displayName, whether it supports incremental refresh, its auth model, " +
+        "its transport (http/sql/file/manual, the base layer it reads through), " +
         "and requiredFields (name/label/secret descriptors, no values). Call this before a " +
         "create_*_data_source tool to learn what a connector kind needs.",
       inputSchema: {},

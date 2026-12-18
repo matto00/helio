@@ -19,3 +19,4 @@ export { PageShell } from "./PageShell";
 export { PageHeader } from "./PageHeader";
 export { PageStatus } from "./PageStatus";
 export { SegmentedRadioGroup, type SegmentedOption } from "./SegmentedRadioGroup";
+export { TileRadioGroup, type TileOption } from "./TileRadioGroup";

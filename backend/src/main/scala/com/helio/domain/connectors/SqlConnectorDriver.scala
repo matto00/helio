@@ -12,27 +12,6 @@ import scala.concurrent.{ExecutionContext, Future, blocking}
 import scala.util.Try
 import scala.collection.mutable
 
-/** HEL-952: thrown by [[SqlConnectorDriver.connect]] when [[SqlConnectorDriver.checkConfigEgress]]
- *  refuses the config's host — a typed refusal (not a bare `RuntimeException`) so the task-7
- *  mutation check can assert the test fails for the RIGHT reason (this exception, not a timeout /
- *  missing driver / fixture error), and so a later ticket (HEL-953) has a typed thing to map to a
- *  4xx. `execute`/`testConnection`'s `.toEither.left.map` handlers special-case this one exception
- *  type to surface its (non-sensitive — hostname/address-class only, never a credential) refusal
- *  message verbatim rather than the generic "SQL execution failed"/"SQL connection failed"
- *  category message every OTHER connection failure still gets — this is what lets a caller (and
- *  the task-7 mutation check) tell "the guard refused this" apart from "the driver/network
- *  failed" without message-substring-matching a raw JDBC exception. */
-final case class SqlEgressRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
-
-/** HEL-998: a SQL config this connector will not open a connection for (unsupported dialect, or a
- *  database name that could smuggle a JDBC URL parameter). Typed, like [[SqlEgressRefusedException]],
- *  so `execute`/`testConnection` surface its non-sensitive message verbatim. */
-final case class SqlConfigRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
-
-/** HEL-547: thrown by [[SqlConnectorDriver.execute]] when [[ReadOnlySqlGuard]] refuses the stored query (before
- *  connecting in the default mode, or after connecting in the session's mode). The message is the guard's curated text. */
-final case class SqlQueryRefusedException(refusalMessage: String) extends RuntimeException(refusalMessage)
-
 object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
 
   val metadata: ConnectorMetadata = ConnectorMetadata(
@@ -40,6 +19,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
     displayName = "SQL Database",
     supportsIncremental = false,
     authKind = "basic",
+    transport = ConnectorTransport.Sql,
     // Matches SqlSourceConfigPayload's fields (DataSourceProtocol.scala) — all
     // seven are required on that payload; `password` is the one secret field.
     requiredFields = Vector(
@@ -315,7 +295,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
       registry: SqlPoolRegistry = SqlPoolRegistry.default,
       caps: SqlReadCaps = SqlReadCaps.default,
-      rowsHold: RowsHold = null
+      rowsHold: RowsHold = null,
+      @annotation.unused syncMarker: Option[SyncMarker] = None // HEL-606's seam: the query is the same with or without one
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
     executePooledRaw(source, maxRows + 1, resolveHost, isBlocked, registry, caps, rowsHold, SqlRowsClaim.default).flatMap {
       case Right(rows)                      => Future.successful(Right(outcomeOf(rows, maxRows)))
@@ -385,7 +366,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      @annotation.unused syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext)
       : Future[Either[String, FetchOutcome]] =
     execute(config, maxRows + 1, resolveHost, isBlocked).map(_.map(outcomeOf(_, maxRows)))

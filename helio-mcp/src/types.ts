@@ -38,6 +38,8 @@ export interface ConnectorMetadataResponse {
   displayName: string;
   supportsIncremental: boolean;
   authKind: string;
+  /** The base layer the kind reads through (HEL-2181): `http`, `sql`, `file` or `manual`. */
+  transport: "http" | "sql" | "file" | "manual";
   requiredFields: ConnectorFieldDescriptorResponse[];
 }
 

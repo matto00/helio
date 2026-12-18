@@ -25,7 +25,8 @@ object FixtureConnector extends ConnectorDriver[FixtureConfig] {
     kind = "fixture",
     displayName = "Fixture Connector",
     supportsIncremental = false,
-    authKind = "none"
+    authKind = "none",
+    transport = ConnectorTransport.Manual
   )
 
   def testConnection(
@@ -51,7 +52,8 @@ object FixtureConnector extends ConnectorDriver[FixtureConfig] {
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext)
       : Future[Either[String, FetchOutcome]] = {
     val all = (1 to config.rowCount).map(i => JsObject("id" -> JsNumber(i))).toVector
@@ -81,8 +83,16 @@ class ConnectorSpec extends AnyWordSpec with Matchers {
         kind = "fixture",
         displayName = "Fixture Connector",
         supportsIncremental = false,
-        authKind = "none"
+        authKind = "none",
+        transport = ConnectorTransport.Manual
       )
+    }
+
+    "accept a sync marker on fetch and ignore it" in {
+      val cfg = FixtureConfig(reachable = true, rowCount = 3)
+      val plain  = await(asConnector.fetch(cfg, maxRows = 5, resolveContext = ConnectorResolveContext.Internal))
+      val marked = await(asConnector.fetch(cfg, maxRows = 5, resolveContext = ConnectorResolveContext.Internal, syncMarker = Some(SyncMarker.Cursor("c1"))))
+      marked shouldBe plain
     }
 
     "return Right(()) from testConnection when the fixture reports reachable" in {

@@ -1,13 +1,114 @@
 # Connectors
 
-The `ConnectorDriver[Config]` trait and its two implementations (`SqlConnectorDriver`,
-`RestApiConnectorDriver`), plus the static `ConnectorRegistry` that lists every
-supported connector kind and its field descriptors for the UI. Connectors
-fetch/infer-schema/execute against an external data source given its config
-type (defined in `domain/model/`).
+How helio reads data from outside, in three layers (HEL-2181). Adding a SaaS connector should be mostly config.
 
-Does NOT hold: the config case classes themselves (`SqlSourceConfig`,
-`RestApiConfig`, etc. — those are data, and live in `domain/model/`), the
-in-process pipeline execution engine that calls connectors
-(`domain/engine/InProcessPipelineEngine`), or source-ingestion service logic
+```
+Source       owns the data format, flattening and the sync marker
+  ^
+Brand        a thin config entry: id, name, kind, transport, auth types, icon or logo
+  ^
+Transport    owns auth, retries, rate limits and timeouts
+```
+
+Does NOT hold: the config case classes (`SqlSourceConfig`, `RestApiConfig`, ... in `domain/model/`), the pipeline
+engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or source-ingestion services
 (`services/sources/`).
+
+## The layers, as code
+
+**Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`), required on every
+`ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
+
+| Transport | Files                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `http`    | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, and the SSRF guard in `services/sources/ContentSourceSupport` |
+| `sql`     | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`                                                                                                                        |
+| `file`    | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                            |
+| `manual`  | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                        |
+
+Object storage (S3, GCS) will be the next transport. It is documented, not declared, until it exists.
+
+**Brand** is `ConnectorBrand` in `ConnectorBrandRegistry.all`, served by `GET /api/connector-brands` and rendered as
+a tile in the Add source picker. Seven generic brands ship, one per kind, with plain icons. A brand names the source
+`kind` a tile creates and that kind's `transport` (the invariant test fails if they differ), its `authTypes`
+(`ConnectorAuthType`), an icon (`BrandIcon.Generic(key)` or `BrandIcon.Logo(assetKey)`), an optional
+`defaultBaseUrl`, and a `LogoUsage` record. A `Logo` requires `LogoUsage.Checked(guidelinesUrl, checkedOn, notes)`:
+read the brand's published usage guidelines, link them, and date the check. The record never goes on the wire.
+
+**Source** is everything above the connector: its config, its rows and the sync marker.
+
+## Where auth lives
+
+`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`. Only `oauth2` is not
+implemented (`implemented = false`; HEL-595 and HEL-492 fill it). Declaring a value changes no create path.
+
+- REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
+  api_key, `apiKeyName`, `apiKeyPlacement`, `defaultHeaders`, `implicit`); the secret is encrypted in
+  `connector_credentials` and `RestConnectorResolver` joins the two per read.
+- SQL: on the source's own config (`user`, `password`, redacted through `HasSecrets`). `basic` means this today.
+- File kinds and `dataset`: none.
+
+## Two read paths
+
+The SPI methods (`ConnectorDriver.testConnection`, `inferSchema`, `fetch`) serve connection tests and schema
+inference. A pipeline run does not call SPI `fetch`: `EngineSourceLoadOps` calls `RestApiConnectorDriver.fetchInUnit`
+and `SqlConnectorDriver.fetchPooled`, which take the rows pool claim first. A guard on a driver has to hold on both.
+
+## Format and flattening
+
+Row shaping from a response sits in the connector package: `RestRootSelector.rows(json, rootSelector)` is the
+row-shape seam. The in-unit run path, the paged path (through `toRowsEither`), schema inference and the source preview
+all reach it. `rows` takes no config today; a row-shape option has to widen its signature and its call sites.
+Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
+
+## Sync marker
+
+`SyncMarker` (`Since(Instant)` or `Cursor(String)`) is an optional trailing parameter, default none, on SPI `fetch`,
+`fetchInUnit` and `fetchPooled`. The engine passes none. No driver uses it: a read with a marker sends the same
+request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental sync (HEL-606) reads the marker
+from the source and fills it in without changing these signatures again.
+
+## How to add a connector
+
+**A brand only (a new SaaS on an existing transport and kind).**
+
+1. Add a `ConnectorBrand` to `ConnectorBrandRegistry.all`: `kind` and `transport` of the existing kind, `authTypes`,
+   `defaultBaseUrl`.
+2. For a logo: put the SVG in `frontend/src/assets/connector-logos/`, add one line to
+   `frontend/src/features/connectors/brandIcons.tsx`, and set `LogoUsage.Checked`. Do not ship a logo for a connector
+   that does not work yet.
+3. Update `shared-test-fixtures/connector-brands/brands.json` and `FALLBACK_CONNECTOR_BRANDS`
+   (`frontend/src/features/connectors/connectorBrands.ts`); both are pinned to each other by tests.
+4. Make the create sites brand-aware (below).
+
+**A new kind on an existing transport.** Add the `ConnectorMetadata` (with `transport`) to `ConnectorRegistry.all`
+(`DataSourceKind.All` derives from it), a driver for the SPI if the kind is read, the per-kind payload in
+`DataSourceProtocol` and `schemas/sources/data-source.schema.json`, the `SourceService` and engine loader, and a
+frontend form. Then add its brand.
+
+**A new transport.** Add a `ConnectorTransport` value, name its files in the table above, and give it a driver that
+owns its auth, retries, rate limits and timeouts so brands never have to.
+
+## Brand-aware create sites (not built yet)
+
+Only REST connectors are stored today, so the Add Connector modal and the inline setup still create a plain
+`rest_api` connector. When a second HTTP brand ships, `AddSourceModal` passes the selected brand to `RestApiForm`, then
+`ConnectorSelectField` (shows only connectors whose `config.brand` is that brand; generic REST shows unbranded ones),
+then `CreateConnectorModal` and `InlineConnectorSetup` (pre-fill `defaultBaseUrl`, limit `ConnectorCredentialField` to
+the brand's auth types, write `config.brand`).
+
+**Stored brand warning.** `config.brand` is not part of `ConnectorAuthShape`, whose `encode` rewrites `config` from the
+keys it knows. Add the field there first, with a read-back test of existing rows, or a save will silently drop it.
+
+## Worked example: Google Sheets (not built)
+
+1. Brand `google_sheets`: kind `rest_api`, transport `Http`, auth `OAuth2`, `BrandIcon.Logo("google-sheets")`,
+   `defaultBaseUrl` `https://sheets.googleapis.com/v4`, `LogoUsage.Checked(<Google's brand guidelines URL>, <date>, ...)`.
+2. The SVG and one `brandIcons` line.
+3. Brand-aware create sites, as above.
+4. OAuth token issuance and refresh (HEL-595) behind `OAuth2`.
+5. Format: Sheets answers `values`, a header row plus row arrays, which row shaping does not map to objects. That ticket
+   adds a row-shape option to the REST source config and applies it in `RestRootSelector.rows`, widening its signature
+   and call sites. Flattening stays in `JsonFlattener`.
+
+Retries, rate limits and timeouts come from the HTTP transport for free.

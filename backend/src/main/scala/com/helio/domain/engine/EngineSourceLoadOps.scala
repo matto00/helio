@@ -102,7 +102,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           )
         )
       else
-        withRowCap(r) { cap => connector.fetchInUnit(r.config, cap, ConnectorResolveContext.Internal, rowsHold).flatMap {
+        withRowCap(r) { cap => connector.fetchInUnit(r.config, cap, ConnectorResolveContext.Internal, rowsHold, syncMarker = None).flatMap {
           case Left(err)      => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(r.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
             // HEL-1901: a conclusive read is observed (set or clear); an inconclusive one records nothing.
@@ -120,7 +120,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
             }
         } }
     case s: SqlSource =>
-      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold).flatMap {
+      withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold, syncMarker = None).flatMap {
         case Left(err)      => Future.failed(new IllegalArgumentException(err))
         case Right(outcome) =>
           Future.successful {
