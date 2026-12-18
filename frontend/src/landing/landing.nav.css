@@ -313,6 +313,8 @@ body.landing {
 }
 .hot {
   position: absolute;
+  /* Above the active shot (z-index 1, or 2 mid-transition); the hint (3) comes later and draws over it. */
+  z-index: 3;
   border: 0;
   padding: 0;
   background: transparent;

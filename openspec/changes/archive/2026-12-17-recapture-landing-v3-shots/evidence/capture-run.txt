@@ -1,0 +1,129 @@
+
+> helio-mcp@0.1.0 build
+> tsc -p tsconfig.build.json
+
+throwaway account landing-captures-1797559134252-602e8a@example.test (id 1aabd4df-6a66-4510-afc7-ac9e7755c976)
+helio-mcp: targeting http://localhost:9930
+helio-mcp: ready (stdio)
+  helio · create_pipeline
+  helio · create_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · run_pipeline
+  helio · run_pipeline
+  helio · set_pipeline_schedule
+  helio · create_dashboard
+  helio · place_outputs
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_dashboard
+  helio · place_outputs
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_dashboard
+  helio · place_outputs
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · create_dashboard
+  helio · place_outputs
+  history: Daily signups <- earlier run recorded
+  history: API p95 latency <- earlier run recorded
+  history: Daily revenue <- earlier run recorded
+  history: Daily stars <- earlier run recorded
+  history: Weekly scores <- earlier run recorded
+  history: Daily signups <- current run recorded
+  history: API p95 latency <- current run recorded
+  history: Daily revenue <- current run recorded
+  history: Daily stars <- current run recorded
+  history: Weekly scores <- current run recorded
+  config: Signups, last 30 days <- compare
+  config: Daily signups <- referenceLines
+  config: API p95 latency (ms) <- compare, referenceLines
+  config: Revenue, last 30 days <- compare
+  config: Daily revenue <- referenceLines
+  config: MRR by plan <- chartType
+  config: New stars, last 30 days <- compare
+  config: Stars per day <- annotation
+  config: Points this season <- compare
+  config: Weekly score <- referenceLines
+  helio · create_dashboard
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_content_panel
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_dashboard
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  helio · create_pipeline
+  helio · run_pipeline: rate limited, waiting 35s
+  helio · run_pipeline
+  helio · place_outputs
+  helio · update_panel_appearance
+  shell probe: context list expanded, default width: grid container 1088px at 1440x720
+  shell probe: context list expanded, 200px minimum: grid container 1136px at 1440x720
+shell: context list expanded, 200px minimum, grid container 1136px
+  tab primed 1/6: server holds 1 tab(s), page http://localhost:7023/dashboards/4bec766b-d05d-478a-b591-409611dd4215
+  tab primed 2/6: server holds 2 tab(s), page http://localhost:7023/dashboards/89e1b074-250f-4e56-bc95-f782ec71cf7f
+  tab primed 3/6: server holds 3 tab(s), page http://localhost:7023/dashboards/8f2f7f94-3fca-4ec1-88cc-7b77c96c1449
+  tab primed 4/6: server holds 4 tab(s), page http://localhost:7023/dashboards/5cc0ea9a-b1ee-449e-a650-9c1cb02a4400
+  tab primed 5/6: server holds 5 tab(s), page http://localhost:7023/dashboards/85720aed-33d2-4d47-99e7-1be9221164ef
+  tab primed 6/6: server holds 6 tab(s), page http://localhost:7023/dashboards/6c480e28-c8dc-42ca-9947-432af5076329
+  tab strip primed: 6 tabs in case order
+  measured launch/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured launch/light
+  measured revenue/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured revenue/light
+  measured oss/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured oss/light
+  measured fantasy/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured fantasy/light
+  measured news/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured news/light
+  measured helio/light: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured helio/light
+  measured launch/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured launch/dark
+  measured revenue/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured revenue/dark
+  measured oss/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured oss/dark
+  measured fantasy/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured fantasy/dark
+  measured news/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured news/dark
+  measured helio/dark: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+  captured helio/dark
+panel rectangles: [[280,121,447,244],[739,121,677,244],[280,377,562,308],[854,377,562,308]]
+done: shots, rects.json and og.jpg written
+landing-captures cleanup: removed 0 of 1 conversation folders, 0 failed
+deleted throwaway user 1aabd4df-6a66-4510-afc7-ac9e7755c976
