@@ -23,5 +23,7 @@ export function labelForKind(kind: DataSourceKind): string {
       return "PDF";
     case "image":
       return "Image";
+    case "bigquery":
+      return "BigQuery";
   }
 }

@@ -60,6 +60,8 @@ function locationFor(source: DataSource): string | null {
     case "pdf":
     case "image":
       return source.config.path;
+    case "bigquery":
+      return source.config.projectId;
     case "dataset":
       return null;
   }

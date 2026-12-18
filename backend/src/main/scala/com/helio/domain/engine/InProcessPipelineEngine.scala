@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.{RestApiConnectorDriver, RowsHold, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, RestApiConnectorDriver, RowsHold, WeightedReadPool}
 import com.helio.domain.model.{PagingSink, AssertionSink, DataSource, PipelineExecutionContext, PipelineStep, TruncatedRead, TruncationSink, WriteBackSink}
 import com.helio.domain.steps.{JoinStep, LimitLabel, LookupStep, SecondaryInput, StepConfigError, UnionStep}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -118,7 +118,10 @@ class InProcessPipelineEngine(
     // AiStepClient.Unavailable so every existing test fixture that omits it keeps compiling.
     aiStepClient: AiStepClient = AiStepClient.Unavailable,
     // HEL-1987: the rows pool this engine's units claim from; `null` is the instance's shared pool. A spec injects its own (the route specs hold it full).
-    private[engine] val rowsPoolOverride: WeightedReadPool = null
+    private[engine] val rowsPoolOverride: WeightedReadPool = null,
+    // HEL-527: the BigQuery driver, null-by-default like `connector` (the draft-preview engine stays without it, as with REST): a
+    // BigQuery root then fails fast with a named message instead of silently reading nothing.
+    private[engine] val bigQuery: BigQueryConnectorDriver = null
 )(implicit private[engine] val ec: ExecutionContext) extends EngineTreeWalkOps with EngineSourceLoadOps with EngineFileParseOps with EnginePreReadOps {
 
   /** Row bound for a real `rest_api`/`sql` run (design.md D2) — distinct from

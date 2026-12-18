@@ -5,7 +5,7 @@ import org.apache.pekko.stream.{Materializer, SystemMaterializer}
 import com.helio.domain.insights.InsightModelClient
 import com.helio.infrastructure.ai.{ClaudeAiStepClient, ClaudeClient, ClaudeConfig, ClaudeInsightClient, ClaudeModelCatalog}
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{BigQueryConnectorDriver, RestApiConnectorDriver}
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.alerts.AlertEvaluationService
 import com.helio.services.auth.AiPipelineQuotaGate
@@ -89,12 +89,12 @@ private[api] final class ApiRoutesPipelineWiring(
   // through; reused (not re-constructed) at connectorEntityServiceOpt's site below.
   // HEL-1497: declared BEFORE `dataSourceService`, which takes it; a `private val` read before its initializer has
   // run is `null` (no compile error), which would silently disable the source-delete Connector cleanup.
-  private[api] val connectorRepo: ConnectorRepository = {
-    val masterKeyProvider = new EnvMasterKeyProvider()
-    val secretBackend     = new EncryptedSecretBackend(masterKeyProvider)
-    val connectorCredentialRepo = new ConnectorCredentialRepository(dbContext, secretBackend)
-    new ConnectorRepository(dbContext, connectorCredentialRepo)
-  }
+  private[api] val connectorCredentialRepo: ConnectorCredentialRepository =
+    new ConnectorCredentialRepository(dbContext, new EncryptedSecretBackend(new EnvMasterKeyProvider()))
+  private[api] val connectorRepo: ConnectorRepository = new ConnectorRepository(dbContext, connectorCredentialRepo)
+  // HEL-527: the one BigQuery driver, over the credential repository the key is stored and read through. Declared before every service that
+  // takes it (a `val` read before its initializer has run is `null`, which would silently disable the BigQuery reads).
+  private[api] val bigQuery: BigQueryConnectorDriver = new BigQueryConnectorDriver(connectorCredentialRepo, sqlUrlResolveHost, sqlUrlIsBlocked)
   // HEL-1087: constructed ahead of `panelService` (moved up from its former position below
   // `autoLayoutService`) so `panelService` can wire it in for `submitForm` — no behavior change
   // to `dataSourceService` itself, only its construction ORDER.
@@ -115,8 +115,8 @@ private[api] final class ApiRoutesPipelineWiring(
   // is invoked internally, no extra wiring needed here.
   private[api] val autoLayoutService = new AutoLayoutService(dashboardRepo, panelRepo, accessChecker, auditService)
   // HEL-1628: owns its own engine; shares the run's URL-fetch seam and host guards but never PipelineRunService.
-  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo)
-  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked)
+  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery)
+  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery)
   // HEL-904 task 4.1: `DataTypeService`/`DataTypeRoutes` deleted outright —
   // DataTypes no longer exist.
   // HEL-365: builds the panel-capabilities report from Outputs/node
@@ -210,6 +210,7 @@ private[api] final class ApiRoutesPipelineWiring(
     // run agrees with create-time validation on what counts as a blocked host.
     resolveHost = sqlUrlResolveHost,
     isBlocked = sqlUrlIsBlocked,
+    bigQuery = bigQuery,
     // HEL-904 (task 3.1/3.14): resolves per-Output alert evaluation +
     // node_snapshots dual-write (`outputRepo`/`nodeSnapshotRepo` above).
     executionBackend = null,

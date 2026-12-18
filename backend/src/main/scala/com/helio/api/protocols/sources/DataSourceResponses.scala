@@ -111,6 +111,19 @@ final case class SqlSourceResponse(
   def `type`: String = DataSourceKind.Sql
 }
 
+/** HEL-527: `config` is the redacted projection: `clientEmail` and `hasServiceAccountKey`, never the key or its credential id. */
+final case class BigQuerySourceResponse(
+    id: String,
+    name: String,
+    createdAt: String,
+    updatedAt: String,
+    config: BigQuerySourceConfigPayload,
+    tag: Option[String] = None,
+    inferredSchema: Vector[InferredFieldResponse] = Vector.empty
+) extends DataSourceResponse {
+  def `type`: String = DataSourceKind.BigQuery
+}
+
 final case class StaticSourceResponse(
     id: String,
     name: String,
@@ -200,6 +213,16 @@ object DataSourceResponse {
         config    = SecretRedaction.redact(SqlSourceConfigPayload.fromDomain(s.config)),
         tag       = s.tag,
         inferredSchema = InferredFieldResponse.fromDomain(s.inferredSchema, legacyNullable = false)
+      )
+    case b: BigQuerySource =>
+      BigQuerySourceResponse(
+        id        = b.id.value,
+        name      = b.name,
+        createdAt = b.createdAt.toString,
+        updatedAt = b.updatedAt.toString,
+        config    = SecretRedaction.redact(BigQuerySourceConfigPayload.fromDomain(b.config)),
+        tag       = b.tag,
+        inferredSchema = InferredFieldResponse.fromDomain(b.inferredSchema, legacyNullable = false)
       )
     case s: DatasetSource =>
       StaticSourceResponse(

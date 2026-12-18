@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.model.{BigQuerySource, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.JsObject
@@ -128,11 +128,29 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
             (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap))
           }
       } }
+    case b: BigQuerySource =>
+      if (bigQuery == null)
+        Future.failed(
+          new IllegalArgumentException(
+            "BigQuery data source '" + b.name + "' (id=" + b.id.value +
+              ") cannot be executed: no BigQueryConnectorDriver was configured for this pipeline engine"
+          )
+        )
+      else
+        // The rows claim, then the read (`fetchInUnit` takes the claim in the run's unit), inside the source's row cap.
+        withRowCap(b) { cap => bigQuery.fetchInUnit(b.config, cap, b.ownerId, rowsHold).flatMap {
+          case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(b.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
+          case Right(outcome) =>
+            Future.successful {
+              val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
+              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap))
+            }
+        } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, and sql are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, and bigquery are supported."
         )
       )
   }

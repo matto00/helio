@@ -37,6 +37,20 @@ final case class SqlSourceConfig(
 )
 
 
+/** HEL-527: a BigQuery source. Exactly one read mode: `query` (a read-only `SELECT`) or `dataset` + `table` (read with `tabledata.list`).
+ *  The service-account key is NOT here: it is a `connector_credentials` row, linked by `credentialId` (never on the wire) and read
+ *  back with the owner's id on every read. `clientEmail` is the key's non-secret identity, shown in the UI. `rowCap`: as `SqlSourceConfig`. */
+final case class BigQuerySourceConfig(
+    projectId: String,
+    dataset: Option[String] = None,
+    table: Option[String] = None,
+    query: Option[String] = None,
+    location: Option[String] = None,
+    rowCap: Option[Int] = None,
+    credentialId: ConnectorCredentialId,
+    clientEmail: String
+)
+
 /** HEL-822: `RestApiConfig` no longer carries a host or credential — both live on the
  *  referenced Connector (`connectorId`). `auth` is removed entirely (not defaulted, not
  *  left as a vestigial `Option`) so "no credential remains on the source" is enforced by

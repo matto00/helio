@@ -18,6 +18,7 @@ const TYPES = [
   "Text/Markdown",
   "PDF",
   "Image",
+  "Google BigQuery",
 ] as const;
 type SourceType = (typeof TYPES)[number];
 

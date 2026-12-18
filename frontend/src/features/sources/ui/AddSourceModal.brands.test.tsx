@@ -75,16 +75,24 @@ describe("AddSourceModal brand picker (HEL-2181)", () => {
     expect(screen.getByLabelText("Endpoint path")).toBeInTheDocument();
   });
 
-  it("keeps the 7 fallback tiles when the brand fetch fails", async () => {
+  it("keeps the 8 fallback tiles when the brand fetch fails", async () => {
     listConnectorBrandsMock.mockRejectedValueOnce(new Error("network error"));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
     await waitFor(() => expect(listConnectorBrandsMock).toHaveBeenCalled());
-    expect(screen.getAllByRole("radio")).toHaveLength(7);
+    expect(screen.getAllByRole("radio")).toHaveLength(8);
   });
 
-  it("renders the 7 fallback tiles before the fetch resolves", () => {
+  it("renders the 8 fallback tiles before the fetch resolves", () => {
     listConnectorBrandsMock.mockReturnValueOnce(new Promise(() => {}));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    expect(screen.getAllByRole("radio")).toHaveLength(7);
+    expect(screen.getAllByRole("radio")).toHaveLength(8);
+  });
+
+  it("shows the BigQuery form, with no Preview schema footer, for the BigQuery tile", async () => {
+    renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+    fireEvent.click(await screen.findByRole("radio", { name: "Google BigQuery" }));
+    expect(screen.getByLabelText("Project ID")).toBeInTheDocument();
+    expect(screen.getByLabelText("Service account key (JSON)")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Preview schema" })).not.toBeInTheDocument();
   });
 });

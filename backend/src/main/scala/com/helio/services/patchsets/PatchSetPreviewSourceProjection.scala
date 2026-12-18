@@ -21,6 +21,7 @@ private[patchsets] object PatchSetPreviewSourceProjection {
       case c: CsvSource    => c.copy(name = newName)
       case r: RestSource   => r.copy(name = newName)
       case s: SqlSource    => s.copy(name = newName)
+      case b: BigQuerySource => b.copy(name = newName)
       case s: DatasetSource => s.copy(name = newName)
       case t: TextSource   => t.copy(name = newName)
       case p: PdfSource    => p.copy(name = newName)

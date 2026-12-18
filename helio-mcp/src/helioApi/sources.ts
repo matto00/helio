@@ -286,6 +286,41 @@ export class HelioApiSources extends HelioApiPanels {
     };
   }
 
+  /** HEL-527: create a `bigquery` data source. Same create → initial-read → inferredSchema-or-fetchError contract as
+   *  `createSqlDataSource`. The service-account key travels once, in the request, and is stored encrypted server-side; no
+   *  response carries it, and the backend refuses a malformed key or a non-SELECT query without echoing either. */
+  async createBigQueryDataSource(input: {
+    name: string;
+    projectId: string;
+    serviceAccountKey: string;
+    dataset?: string;
+    table?: string;
+    query?: string;
+    location?: string;
+    rowCap?: number;
+  }): Promise<CreateSourceResult> {
+    const raw = await this.http.post<RawCreateSourceResponse>("/api/sources", {
+      name: input.name,
+      type: "bigquery",
+      config: {
+        projectId: input.projectId,
+        serviceAccountKey: input.serviceAccountKey,
+        dataset: input.dataset,
+        table: input.table,
+        query: input.query,
+        location: input.location,
+        rowCap: input.rowCap,
+      },
+    });
+    return {
+      source: raw.source,
+      inferredSchema: raw.inferredSchema ?? null,
+      rowCapNotice: raw.rowCapNotice ?? null,
+      pagingNotice: null,
+      fetchError: raw.fetchError ?? null,
+    };
+  }
+
   // ── Edit-in-place (HEL-328) ──────────────────────────────────────────────
   // Each PATCHes an existing, unmodified backend endpoint (no backend changes
   // in this ticket). Following `updateMetric`'s convention: the `patch`

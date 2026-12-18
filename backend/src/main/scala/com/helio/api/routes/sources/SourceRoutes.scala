@@ -7,6 +7,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
+import com.helio.api.protocols.sources.BigQueryCreateSourceRequest
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
 import spray.json._
@@ -35,7 +36,16 @@ final class SourceRoutes(
               .collect { case JsString(s) => s }
               .getOrElse(DataSourceKind.RestApi)
 
-            if (typeStr == DataSourceKind.Sql) {
+            if (typeStr == DataSourceKind.BigQuery) {
+              // HEL-527: its own dispatch, so a `bigquery` body can never fall through to the REST decode below.
+              Try(json.convertTo[BigQueryCreateSourceRequest]) match {
+                case Success(request) =>
+                  ServiceResponse.run(sourceService.createBigQuery(request, user)) { resp =>
+                    StatusCodes.Created -> resp
+                  }
+                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+              }
+            } else if (typeStr == DataSourceKind.Sql) {
               Try(json.convertTo[SqlCreateSourceRequest]) match {
                 case Success(request) =>
                   ServiceResponse.run(sourceService.createSql(request, user)) { resp =>

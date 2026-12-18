@@ -1,0 +1,20 @@
+/* HEL-527: the BigQuery form stacks its fields with the same gap as every other add-source form. */
+.bigquery-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.bigquery-form__actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 430px) {
+  .bigquery-form .add-source-modal__actions,
+  .bigquery-form__actions-group {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+}

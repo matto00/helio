@@ -29,6 +29,7 @@ export {
   testConnection,
 } from "./dataSourceServiceCreate";
 export type { RestApiConfigBody, TestConnectionResult } from "./dataSourceServiceCreate";
+export { createBigQuerySource, inferBigQuerySource } from "./dataSourceServiceBigQuery";
 export {
   appendSourceRows,
   deleteSourceRow,
@@ -73,9 +74,16 @@ export async function deleteSource(sourceId: string): Promise<void> {
   await httpClient.delete(`/api/data-sources/${sourceId}`);
 }
 
+/** The kinds whose refresh route is under `/api/sources` (the others use `/api/data-sources`). */
+const SOURCES_ROUTE_KINDS: ReadonlySet<DataSourceKind> = new Set<DataSourceKind>([
+  "rest_api",
+  "sql",
+  "bigquery",
+]);
+
 export async function refreshSource(sourceId: string, kind: DataSourceKind): Promise<DataSource> {
   // eslint-disable-next-line no-restricted-syntax -- HEL-2117: passed to httpClient (axios applies the baseURL)
-  const base = kind === "rest_api" || kind === "sql" ? "/api/sources" : "/api/data-sources";
+  const base = SOURCES_ROUTE_KINDS.has(kind) ? "/api/sources" : "/api/data-sources";
   const response = await httpClient.post<DataSource>(`${base}/${sourceId}/refresh`);
   return response.data;
 }

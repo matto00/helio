@@ -24,6 +24,7 @@ import {
 import { guarded } from "./writeResult.js";
 import { registerWriteSourceTools } from "./writeSources.js";
 import { registerWritePipelineStepTools } from "./writePipelineSteps.js";
+import { registerBigQuerySourceTools } from "./bigQuerySource.js";
 import { registerWriteDashboardTools } from "./writeDashboards.js";
 import { registerWriteEditTools } from "./writeEdits.js";
 import { registerWriteLayoutTools } from "./writeDeletesLayout.js";
@@ -160,6 +161,7 @@ export function registerWriteTools(server: McpServer, api: HelioApi): void {
   );
 
   registerWritePipelineStepTools(server, api);
+  registerBigQuerySourceTools(server, api);
   registerWriteDashboardTools(server, api);
 
   server.registerTool(

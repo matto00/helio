@@ -12,6 +12,7 @@ import { RestApiForm } from "./forms/RestApiForm";
 import { SourceBrandPicker } from "./SourceBrandPicker";
 import { StaticSourceForm } from "./forms/StaticSourceForm";
 import { SqlTab } from "./forms/SqlTab";
+import { BigQueryForm } from "./forms/BigQueryForm";
 import { TextSourceForm } from "./forms/TextSourceForm";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { Modal } from "../../../shared/ui/Modal";
@@ -70,6 +71,7 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
     handleCreate,
     handleCreateStatic,
     handleSqlSave,
+    handleBigQuerySave,
     handleCreateText,
     handleCreatePdf,
     handleCreateImage,
@@ -103,6 +105,7 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
     step === "configure" &&
     sourceType !== "dataset" &&
     sourceType !== "sql" &&
+    sourceType !== "bigquery" &&
     sourceType !== "text" &&
     sourceType !== "pdf" &&
     sourceType !== "image" ? (
@@ -279,6 +282,8 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
                   onSave={(n, cfg, inferred) => void handleSqlSave(n, cfg, inferred)}
                   isSaving={isLoading}
                 />
+              ) : sourceType === "bigquery" ? (
+                <BigQueryForm name={name.trim()} onSave={handleBigQuerySave} isSaving={isLoading} />
               ) : sourceType === "rest_api" ? (
                 <RestApiForm form={restForm} />
               ) : (

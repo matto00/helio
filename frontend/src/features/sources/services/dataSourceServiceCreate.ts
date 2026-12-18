@@ -1,4 +1,10 @@
-import type { DataSource, InferredField, SqlSourceConfig, StaticColumn } from "../types/dataSource";
+import type {
+  BigQuerySourceConfigBody,
+  DataSource,
+  InferredField,
+  SqlSourceConfig,
+  StaticColumn,
+} from "../types/dataSource";
 import { httpClient } from "../../../services/httpClient";
 import type { RestPaginationBody } from "../pagination/restPagination";
 
@@ -239,10 +245,10 @@ interface TestConnectionWireResponse {
  *  for an absent/unrecognized `type`). Normalizes the response's possibly-absent `error` key to
  *  `null` so callers never have to distinguish "key omitted" from "key null". */
 export async function testConnection(
-  type: "sql" | "rest_api",
-  config: SqlSourceConfig | RestApiConfigBody,
+  type: "sql" | "rest_api" | "bigquery",
+  config: SqlSourceConfig | RestApiConfigBody | BigQuerySourceConfigBody,
 ): Promise<TestConnectionResult> {
-  const body = type === "sql" ? { type: "sql", config } : config;
+  const body = type === "rest_api" ? config : { type, config };
   const response = await httpClient.post<TestConnectionWireResponse>("/api/sources/test", body);
   return { ok: response.data.ok, error: response.data.error ?? null };
 }

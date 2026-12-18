@@ -18,7 +18,10 @@
     "authTypes": {
       "type": "array",
       "minItems": 1,
-      "items": { "type": "string", "enum": ["none", "bearer", "api_key", "basic", "oauth2"] }
+      "items": {
+        "type": "string",
+        "enum": ["none", "bearer", "api_key", "basic", "oauth2", "service_account"]
+      }
     },
     "icon": {
       "type": "object",

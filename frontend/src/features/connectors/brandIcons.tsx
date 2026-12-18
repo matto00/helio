@@ -7,6 +7,7 @@ import {
   ImageIcon,
   Plug,
   Table,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -23,6 +24,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   "file-text": FileText,
   file: File,
   image: ImageIcon,
+  warehouse: Warehouse,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {
