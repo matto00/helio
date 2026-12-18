@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/googlesheets/GoogleSheetsGrantStateRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/googlesheets/GoogleSheetsGrantStateRepository.scala
+index 528dc0ccd..06499fd7d 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/googlesheets/GoogleSheetsGrantStateRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/googlesheets/GoogleSheetsGrantStateRepository.scala
+@@ -53,7 +53,7 @@ class GoogleSheetsGrantStateRepository(ctx: DbContext)(implicit ec: ExecutionCon
+     val uid = userId.value
+     ctx.withUserContext(uid)(
+       sql"""DELETE FROM google_sheets_grant_states
+-            WHERE state = $state AND user_id = $uid::uuid AND expires_at > now()
++            WHERE state = $state AND expires_at > now()
+             RETURNING code_verifier""".as[String]
+     ).map(_.headOption)
+   }
