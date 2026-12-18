@@ -1,0 +1,78 @@
+
+Running 3 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel1717-disclosure-1797589604238-87830@example.test
+  ✘  1 [dev] › e2e/hel1717-connector-custom-headers.spec.ts:48:7 › HEL-1717 connector Advanced headers › Advanced is collapsed, opens by keyboard, and sits inside the modal in both themes (6.2s)
+[HEL-1300 e2e] throwaway user: hel1717-phone-1797589610969-28392@example.test
+  ✓  2 [dev] › e2e/hel1717-connector-custom-headers.spec.ts:85:7 › HEL-1717 connector Advanced headers › 390px: the open Advanced section does not scroll sideways, both themes (8.9s)
+[HEL-1300 e2e] throwaway user: hel1717-store-1797589619566-15471@example.test
+  ✘  3 [dev] › e2e/hel1717-connector-custom-headers.spec.ts:107:7 › HEL-1717 connector Advanced headers › create stores the headers, edit changes them keeping the auth shape, a rename alone leaves them (10.6s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1717-connector-custom-headers.spec.ts:48:7 › HEL-1717 connector Advanced headers › Advanced is collapsed, opens by keyboard, and sits inside the modal in both themes 
+
+    Error: light summary vs heading
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: < [32m16[39m
+    Received:   [31m16[39m
+
+      64 |         heading: parseFloat(getComputedStyle(d.querySelector("h2")!).fontSize),
+      65 |       }));
+    > 66 |       expect(sizes.summary, `${theme} summary vs heading`).toBeLessThan(sizes.heading);
+         |                                                            ^
+      67 |       await expect(dialog.getByLabel("Request headers name")).toHaveCount(0);
+      68 |       await dialog.getByText("Advanced", { exact: true }).focus();
+      69 |       await page.keyboard.press("Enter");
+        at /home/matt/Development/helio/.claude/worktrees/feature/connector-custom-request-headers/hel-1717/e2e/hel1717-connector-custom-headers.spec.ts:66:60
+
+    Error Context: test-results/hel1717-connector-custom-h-9221e-de-the-modal-in-both-themes-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1717-connector-custom-h-9221e-de-the-modal-in-both-themes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1717-connector-custom-h-9221e-de-the-modal-in-both-themes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel1717-connector-custom-headers.spec.ts:107:7 › HEL-1717 connector Advanced headers › create stores the headers, edit changes them keeping the auth shape, a rename alone leaves them 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('dialog', { name: 'Edit hel1717-conn-1797589622638' }).getByText('Advanced — 1 request header')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog', { name: 'Edit hel1717-conn-1797589622638' }).getByText('Advanced — 1 request header')[22m
+
+
+      135 |       await page.getByRole("menuitem", { name: "Edit" }).click();
+      136 |       const edit = page.getByRole("dialog", { name: `Edit ${name}` });
+    > 137 |       await expect(edit.getByText("Advanced — 1 request header")).toBeVisible();
+          |                                                                   ^
+      138 |       await edit.getByText(/^Advanced/).click();
+      139 |       await edit.getByRole("button", { name: "Add header" }).click();
+      140 |       const names = edit.getByLabel("Request headers name");
+        at /home/matt/Development/helio/.claude/worktrees/feature/connector-custom-request-headers/hel-1717/e2e/hel1717-connector-custom-headers.spec.ts:137:67
+
+    Error Context: test-results/hel1717-connector-custom-h-b63c9--a-rename-alone-leaves-them-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel1717-connector-custom-h-b63c9--a-rename-alone-leaves-them-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel1717-connector-custom-h-b63c9--a-rename-alone-leaves-them-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel1717-connector-custom-headers.spec.ts:48:7 › HEL-1717 connector Advanced headers › Advanced is collapsed, opens by keyboard, and sits inside the modal in both themes 
+    [dev] › e2e/hel1717-connector-custom-headers.spec.ts:107:7 › HEL-1717 connector Advanced headers › create stores the headers, edit changes them keeping the auth shape, a rename alone leaves them 
+  1 passed (27.0s)

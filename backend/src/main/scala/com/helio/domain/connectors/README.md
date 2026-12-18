@@ -48,6 +48,16 @@ implemented (`implemented = false`; HEL-595 fills it for REST sources; the Googl
 - SQL: on the source's own config (`user`, `password`, redacted through `HasSecrets`). `basic` means this today.
 - File kinds and `dataset`: none.
 
+### Custom request headers (`defaultHeaders`, HEL-1717)
+
+`ConnectorHeaders.validate` is the one validator, called by `ConnectorEntityService.create` and `update` before any write
+(rules and the `400` wording: the helio-api-contract skill). `ConnectorAuthShape.read` keeps only string-valued entries, so
+one bad stored entry never collapses the auth shape. `RestRequestComposer.composeRequest` merges connector and source headers
+case-insensitively (the source wins); the credential header is added last-wins as before. A connector default `Content-Type`
+is the entity content type of a request with a body (`bodyContentType`, else the default, else `application/json`; one that
+does not parse falls back to `application/json`), never a raw header: Pekko drops a raw `Content-Type`. Header values are
+not secret, but `ConnectionTestFailure` redacts every request header value of 4 or more characters from an echoed error.
+
 ## Two read paths
 
 The SPI methods (`ConnectorDriver.testConnection`, `inferSchema`, `fetch`) serve connection tests and schema

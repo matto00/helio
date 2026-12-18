@@ -9,7 +9,10 @@ import { useToast } from "../../toasts/hooks/useToast";
 import { FormField, Modal, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
+import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
+import { hasHeaderError, normalizeHeaders } from "../connectorHeaders";
 import type { Connector, ConnectorConfig } from "../types/connector";
+import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
 import {
   ConnectorCredentialField,
   emptyConnectorCredentialFieldValue,
@@ -32,8 +35,16 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
   const [name, setName] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
   const [credentialValue, setCredentialValue] = useState(emptyConnectorCredentialFieldValue());
+  const [headerEntries, setHeaderEntries] = useState<KeyValueEntry[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // HEL-1717: an api_key header-placed connector's own header name is not reusable as an extra header.
+  const reservedName =
+    credentialValue.authType === "api_key" && credentialValue.apiKeyPlacement === "header"
+      ? credentialValue.apiKeyName
+      : undefined;
+  const headersInvalid = hasHeaderError(headerEntries, reservedName);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -48,7 +59,7 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
     // selected). Stop it here so this modal's submit never leaks to an
     // ancestor form regardless of where it's mounted.
     e.stopPropagation();
-    if (name.trim() === "" || baseUrl.trim() === "") return;
+    if (name.trim() === "" || baseUrl.trim() === "" || headersInvalid) return;
     if (credentialValue.authType !== "none" && credentialValue.credential.trim() === "") {
       setError("A credential is required for this authentication type.");
       return;
@@ -57,6 +68,7 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
     setIsSubmitting(true);
     setError(null);
 
+    const defaultHeaders = normalizeHeaders(headerEntries);
     const config: ConnectorConfig = {
       authType: credentialValue.authType,
       ...(credentialValue.authType === "api_key"
@@ -65,6 +77,7 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
             apiKeyPlacement: credentialValue.apiKeyPlacement,
           }
         : {}),
+      ...(Object.keys(defaultHeaders).length > 0 ? { defaultHeaders } : {}),
     };
 
     const result = await dispatch(
@@ -104,7 +117,7 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
             type="submit"
             form="create-connector-form"
             className="connectors-page__btn connectors-page__btn--primary"
-            disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === ""}
+            disabled={isSubmitting || name.trim() === "" || baseUrl.trim() === "" || headersInvalid}
           >
             {isSubmitting ? "Creating…" : "Create connector"}
           </button>
@@ -135,6 +148,14 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
           onChange={setCredentialValue}
           mode="create"
           idPrefix="create-connector"
+        />
+        <ConnectorAdvancedSection
+          entries={headerEntries}
+          onChange={(next) => {
+            setHeaderEntries(next);
+            setError(null); // a stale server message no longer describes what is on screen
+          }}
+          reservedName={reservedName}
         />
         <InlineError error={error} />
       </form>
