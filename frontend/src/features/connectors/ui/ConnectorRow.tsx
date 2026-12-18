@@ -26,6 +26,8 @@ export function authTypeLabel(connector: Connector): string {
       return "Bearer token";
     case "api_key":
       return "API key";
+    case "oauth2":
+      return connector.config.oauthProvider === "google_sheets" ? "Google Sheets" : "OAuth";
     default:
       return "No auth";
   }

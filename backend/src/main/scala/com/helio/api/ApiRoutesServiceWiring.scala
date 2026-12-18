@@ -176,7 +176,9 @@ private[api] final class ApiRoutesServiceWiring(
       connectorRepo,
       dependentCount = (id: ConnectorId) => dataSourceRepo.countRestSourcesReferencing(id),
       resolveHost = dataSourceUrlResolveHost,
-      isBlocked = dataSourceUrlIsBlocked
+      isBlocked = dataSourceUrlIsBlocked,
+      // HEL-504 D3: the same Sheets base URL `Main` pins the driver's reads to.
+      sheetsBaseUrl = googleSheets.apiBaseUrl
     )
   // HEL-955: completion routes.
   // Expiry read once from env (design.md D9: min(configured, 24h)) -- fromEnv-once convention.

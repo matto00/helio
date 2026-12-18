@@ -23,10 +23,11 @@ object RestResponseReads {
 
   /** HEL-1877: the capped `HTTP <code>: <body>` text of a non-2xx response on a fetch (a connection test no longer uses it, HEL-1025), reading at most
    *  `RemoteErrorText.MaxBodyBytes` of the body, within the same 30 s ceiling as before. */
-  def errorText(response: HttpResponse, code: Int)(implicit mat: Materializer, ec: ExecutionContext): Future[String] =
+  def errorText(response: HttpResponse, code: Int, redact: String => String = identity)(implicit mat: Materializer, ec: ExecutionContext): Future[String] =
     RemoteErrorText
       .readBodyPrefix(response.entity.dataBytes, RemoteErrorText.MaxBodyBytes, 30.seconds)
-      .map(prefix => RemoteErrorText.cap(s"HTTP $code: ${prefix.utf8String}"))
+      // HEL-504 D9: `redact` runs BEFORE the cap, so a token the cap would cut in half is never left behind as a readable prefix.
+      .map(prefix => RemoteErrorText.cap(redact(s"HTTP $code: ${prefix.utf8String}")))
 
   /** True only for a 2xx body that went past its size limit (HEL-1964): pekko's `toStrict(timeout, maxBytes)` fails both a declared Content-Length over the
    *  limit and streamed bytes past it with `EntityStreamException("Request too large")`; [[countWithinLimit]] raises [[ResponseBodyTooLargeException]].

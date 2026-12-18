@@ -29,7 +29,7 @@ import com.helio.infrastructure.persistence.sources.{DataSourceRepository, Image
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.auth.LoginThrottleConfig
-import com.helio.services.googlesheets.GoogleSheetsSettings
+import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenProvider}
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import org.slf4j.LoggerFactory
@@ -246,6 +246,8 @@ final class ApiRoutes(
   // HEL-415: exposed (not private) so Main.scala can hand the same instance to PipelineSchedulerService.
   val insightRenderService: InsightRenderService = pipelines.insightRenderService
   val pipelineRunService = pipelines.pipelineRunService
+  // HEL-504 D6: the provider the Sheets grant routes read tokens through (a spec asserts it is the one `Main` shares with the driver).
+  val googleSheetsTokenProvider: GoogleSheetsTokenProvider = services.googleSheetsWiring.tokenProvider
 
   // Evaluated last, exactly as the old `val routes` was the last val of the class body.
   val routes: Route = new ApiRoutesTree(

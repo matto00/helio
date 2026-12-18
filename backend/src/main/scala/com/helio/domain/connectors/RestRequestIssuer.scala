@@ -135,7 +135,7 @@ private[connectors] final class RestRequestIssuer(
               response.discardEntityBytes()
               Future.successful(PageOutcome.Retryable(code, PageOutcome.retryAfterOf(response)))
             } else {
-              RestResponseReads.errorText(response, code).map(text => PageOutcome.Completed(Left(text)))
+              RestResponseReads.errorText(response, code, RestTokenRedaction.scrub(request, _)).map(text => PageOutcome.Completed(Left(text)))
             }
           }
           .recover {

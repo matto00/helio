@@ -39,8 +39,11 @@ read the brand's published usage guidelines, link them, and date the check. The 
 
 ## Where auth lives
 
-`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`. Only `oauth2` is not
-implemented (`implemented = false`; HEL-595 fills it for REST sources; the Google Sheets token is the HEL-492 grant, see the worked example). Declaring a value changes no create path.
+`ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`. `oauth2` is implemented for the
+`google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
+HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
+with a clear error.
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
   api_key, `apiKeyName`, `apiKeyPlacement`, `defaultHeaders`, `implicit`); the secret is encrypted in
@@ -110,20 +113,33 @@ the brand's auth types, write `config.brand`).
 **Stored brand warning.** `config.brand` is not part of `ConnectorAuthShape`, whose `encode` rewrites `config` from the
 keys it knows. Add the field there first, with a read-back test of existing rows, or a save will silently drop it.
 
-## Worked example: Google Sheets (token built, connector not)
+## Worked example: Google Sheets (HEL-504, built; no brand, no tile)
 
-1. Brand `google_sheets`: kind `rest_api`, transport `Http`, auth `OAuth2`, `BrandIcon.Logo("google-sheets")`,
-   `defaultBaseUrl` `https://sheets.googleapis.com/v4`, `LogoUsage.Checked(<Google's brand guidelines URL>, <date>, ...)`.
-2. The SVG and one `brandIcons` line.
-3. Brand-aware create sites, as above.
+Sheets is a plain `rest_api` Connector, not a new kind and not a `ConnectorBrandRegistry` entry (no logo is shipped: the
+logo-usage check needs a reviewed brand-guidelines URL, so a tile waits for that).
+
+1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
+   `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.
+2. Source: `parameters {spreadsheetId, tab, range}` on a source of that connector; `GoogleSheetsSourceConfig.normalize`
+   derives the endpoint `/spreadsheets/{id}/values/'{tab}'!{range}`, the query, `rootSelector` `values` and `rowShape`
+   `header_row` at create, so a client never chooses the request.
+3. Read-only guard: `GoogleSheetsRequestGuard` (GET, no body, no pagination, pinned base URL, `google_sheets` provider) runs
+   before the token is read and again in `RestRequestComposer.composeRequest`.
+4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its
+   `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
+5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
+   rows, short rows pad with null, a missing last selector segment is zero rows. Not combinable with pagination.
+6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
+
+Background on the token, kept from before:
+
 4. The user's Google token (HEL-492, built): `GoogleSheetsTokenProvider.accessTokenFor(userId)` returns a valid read-only
    access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
    `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
    `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
    `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A future credentials list
-   route must filter those two names out. `OAuth2` stays `implemented = false` until a create path uses it.
-5. Format: Sheets answers `values`, a header row plus row arrays, which row shaping does not map to objects. That ticket
-   adds a row-shape option to the REST source config and applies it in `RestRootSelector.rows`, widening its signature
-   and call sites. Flattening stays in `JsonFlattener`.
+   route must filter those two names out.
+
+Flattening stays in `JsonFlattener`.
 
 Retries, rate limits and timeouts come from the HTTP transport for free.

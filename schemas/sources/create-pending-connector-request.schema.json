@@ -11,7 +11,7 @@
     "authType": {
       "type": "string",
       "minLength": 1,
-      "description": "e.g. \"bearer\" or \"api_key\" -- never \"none\" (a no-auth Connector is created complete via POST /api/connectors instead)."
+      "description": "e.g. \"bearer\" or \"api_key\" -- never \"none\" (a no-auth Connector is created complete via POST /api/connectors instead) and never \"oauth2\" (HEL-504: its token is the owner's Google grant, so it takes no credential and is a 400 here)."
     },
     "apiKeyName": {
       "type": "string",

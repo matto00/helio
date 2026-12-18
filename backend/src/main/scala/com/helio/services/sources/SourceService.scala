@@ -135,9 +135,9 @@ final class SourceService(
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
             case Right(restConfig) => checkConnectorKind(restConfig.connectorId, user).flatMap {
               case Left(err) => Future.successful(Left(err))
-              case Right(()) => checkConnectorPending(restConfig.connectorId, user).map {
-                case Left(err) => Left(err)
-                case Right(()) => Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = None))
+              case Right(()) => checkConnectorPending(restConfig.connectorId, user).flatMap {
+                case Left(err) => Future.successful(Left(err))
+                case Right(()) => normalizeForConnector(restConfig, user).map(_.map(config => SourceService.RestCreatePlan(config, implicitBaseUrl = None)))
               }
             }
           }
@@ -150,9 +150,10 @@ final class SourceService(
             // HEL-826 evaluation-1.md cycle-2 CR1: the belt-and-braces rejectBodyOnSafeMethod check must run BEFORE
             // anything is persisted — otherwise a rejected GET+body request still persists an orphaned implicit Connector.
             RestApiConfig.rejectBodyOnSafeMethod(request.config.method.getOrElse("GET"), request.config.body)
-              .flatMap(_ => RestApiConfigPayload.validateTuning(request.config)) match {
+              .flatMap(_ => RestApiConfigPayload.validateTuning(request.config))
+              .flatMap(tuning => RestApiConfigPayload.validateRowShape(request.config).map(rowShape => (tuning, rowShape))) match {
               case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
-              case Right((pagination, rateLimit, rowCap, maxResponseBytes)) =>
+              case Right(((pagination, rateLimit, rowCap, maxResponseBytes), rowShape)) =>
                 val (baseUrl, endpoint, urlQueryParams) = RestSourceConnectorMigration.splitUrl(url)
                 // HEL-844 design.md D6a: the pairs `splitUrl` pulled off the bare URL's own query string are carried
                 // through (concatenated with any explicit `request.config.queryParams`).
@@ -172,7 +173,8 @@ final class SourceService(
                   pagination      = pagination,
                   rateLimit       = rateLimit,
                   rowCap          = rowCap,
-                  maxResponseBytes = maxResponseBytes
+                  maxResponseBytes = maxResponseBytes,
+                  rowShape        = rowShape
                 )
                 Future.successful(Right(SourceService.RestCreatePlan(restConfig, implicitBaseUrl = Some(baseUrl))))
             }
@@ -254,6 +256,14 @@ final class SourceService(
           case Left(err)     => Right(SourceService.InlineDryRunSchema(Vector.empty, Some(err)))
           case Right(schema) => Right(SourceService.InlineDryRunSchema(SchemaInferenceFacade.toSchemaFields(schema), None))
         }
+    }
+
+  /** HEL-504 D8: a source on a Google Sheets connector has its whole request derived from `parameters` (`spreadsheetId`, `tab`, `range`); any
+   *  other connector's config passes through. `checkConnectorKind` just proved the connector exists and is owned, so a miss is not an error here. */
+  private def normalizeForConnector(config: RestApiConfig, user: AuthenticatedUser): Future[Either[ServiceError, RestApiConfig]] =
+    connectorRepo.findByIdOwned(ConnectorId(config.connectorId), user).map {
+      case Some(c) => GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_))
+      case None    => Right(config)
     }
 
   /** HEL-845 design.md Decision 2a: the create-time guarantee against binding a REST source to

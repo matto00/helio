@@ -25,12 +25,19 @@ private[connectors] object RestRequestComposer {
    *  run composes the IDENTICAL request (templating with `parameters`, `joinUrl`, ordered query merge, headers, auth) from a
    *  `Connector` value and the credential value as an argument. `resolveConnector`, the pending guard and credential decrypt
    *  stay in the persisted caller; the unpersisted NoAuth Auto connector passes `""`. */
-  private[connectors] def composeRequest(config: RestApiConfig, connector: Connector, credentialValue: String): Either[String, HttpRequest] = {
+  private[connectors] def composeRequest(
+      config: RestApiConfig,
+      connector: Connector,
+      credentialValue: String,
+      sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
+  ): Either[String, HttpRequest] = {
     val authShape = ConnectorAuthShape.parse(connector.config)
     // HEL-826 design.md Decision 3 — the structural safety guards, checked FIRST,
     // before any templating/URI/entity work: a body on GET/HEAD, or an unparseable
     // bodyContentType, short-circuits before any HttpRequest is built.
     for {
+      // HEL-504 D7: defence in depth: the resolver already ran this before reading the token; a caller that skipped it is held to it here.
+      _            <- GoogleSheetsRequestGuard.check(connector, config, sheetsBaseUrl)
       _            <- RestApiConfig.rejectBodyOnSafeMethod(config.method, config.body)
       parsedCt     <- RestApiConfig.parseBodyContentType(config.bodyContentType)
       resolvedBits <- resolveTemplatedRequestParts(config)
@@ -75,7 +82,9 @@ private[connectors] object RestRequestComposer {
         .toList
 
       val baseRequest = HttpRequest(method = method, uri = uri, headers = authHeaders ++ baseHeaders)
-      resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(entityContentType, b.getBytes(StandardCharsets.UTF_8))))
+      val request = resolvedBody.fold(baseRequest)(b => baseRequest.withEntity(HttpEntity(entityContentType, b.getBytes(StandardCharsets.UTF_8))))
+      // HEL-504 D9: the token travels with the request (in memory only) so an upstream error text can have it removed where it is built.
+      if (authShape.authType == "oauth2") RestTokenRedaction.attach(request, credentialValue) else request
     }
   }
 
@@ -135,7 +144,8 @@ private[connectors] object RestRequestComposer {
 
   private def buildAuthHeaders(authShape: ConnectorAuthShape, credentialValue: String): List[HttpHeader] =
     authShape.authType match {
-      case "bearer"  => List(Authorization(OAuth2BearerToken(credentialValue)))
+      // HEL-504: an `oauth2` credential is the owner's access token from the token source; sent exactly like a bearer one.
+      case "bearer" | "oauth2" => List(Authorization(OAuth2BearerToken(credentialValue)))
       case "api_key" if authShape.apiKeyPlacement.contains("header") =>
         List(RawHeader(authShape.apiKeyName.getOrElse(""), credentialValue))
       case _ => Nil

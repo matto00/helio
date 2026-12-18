@@ -1,0 +1,36 @@
+api exit=0
+domain exit=0
+services exit=0
+infrastructure exit=0
+eval exit=0
+logging exit=0
+spark exit=0
+testkit exit=0
+testsupport exit=0
+full-api.txt:[info] Suites: completed 403, aborted 0
+full-api.txt:[info] Tests: succeeded 3902, failed 0, canceled 0, ignored 0, pending 0
+full-api.txt:[info] All tests passed.
+full-domain.txt:[info] Suites: completed 251, aborted 0
+full-domain.txt:[info] Tests: succeeded 4620, failed 0, canceled 10, ignored 0, pending 0
+full-domain.txt:[info] All tests passed.
+full-eval.txt:[info] Suites: completed 1, aborted 0
+full-eval.txt:[info] Tests: succeeded 5, failed 0, canceled 0, ignored 0, pending 0
+full-eval.txt:[info] All tests passed.
+full-infrastructure.txt:[info] Suites: completed 162, aborted 0
+full-infrastructure.txt:[info] Tests: succeeded 1358, failed 0, canceled 0, ignored 0, pending 0
+full-infrastructure.txt:[info] All tests passed.
+full-logging.txt:[info] Suites: completed 1, aborted 0
+full-logging.txt:[info] Tests: succeeded 4, failed 0, canceled 0, ignored 0, pending 0
+full-logging.txt:[info] All tests passed.
+full-services.txt:[info] Suites: completed 392, aborted 0
+full-services.txt:[info] Tests: succeeded 3762, failed 0, canceled 6, ignored 0, pending 0
+full-services.txt:[info] All tests passed.
+full-spark.txt:[info] Suites: completed 5, aborted 0
+full-spark.txt:[info] Tests: succeeded 31, failed 0, canceled 0, ignored 0, pending 0
+full-spark.txt:[info] All tests passed.
+full-testkit.txt:[info] Suites: completed 4, aborted 0
+full-testkit.txt:[info] Tests: succeeded 31, failed 0, canceled 0, ignored 0, pending 0
+full-testkit.txt:[info] All tests passed.
+full-testsupport.txt:[info] Suites: completed 4, aborted 0
+full-testsupport.txt:[info] Tests: succeeded 40, failed 0, canceled 0, ignored 0, pending 0
+full-testsupport.txt:[info] All tests passed.

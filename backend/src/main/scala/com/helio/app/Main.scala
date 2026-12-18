@@ -23,7 +23,8 @@ import com.helio.infrastructure.persistence.{Database, DbContext}
 import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, DashboardWriteGuard}
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
-import com.helio.services.googlesheets.GoogleSheetsSettings
+import com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository
+import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenWiring, GoogleTokenClient}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
 import com.helio.infrastructure.storage.{GcsFileSystem, LocalFileSystem}
@@ -219,11 +220,22 @@ object Main {
       // egress guard is wired HERE, its sole production construction site --
       // ApiRoutes receives a ready-made driver as a constructor param and
       // cannot reach this seam.
+      // HEL-504 D6: the ONE Google Sheets token provider of this process. The driver reads Sheets tokens through it and `ApiRoutes` hands the
+      // same instance to the grant routes (`GoogleSheetsSettings.tokenProvider`), so a refresh by either is seen by both. Built from the same
+      // inputs `GoogleSheetsWiring` uses: the grant repository, the credential repository, a token client, the clock.
+      val sheetsRedirectUri = sys.env.get("GOOGLE_SHEETS_REDIRECT_URI")
+      val sheetsTokenWiring = GoogleSheetsTokenWiring.build(
+        connectorCredentialRepo,
+        new GoogleSheetsGrantRepository(ctx, connectorCredentialRepo),
+        new GoogleTokenClient(googleClientId, googleClientSecret, sheetsRedirectUri.map(_.trim).filter(_.nonEmpty).getOrElse("")),
+        SystemClock
+      )
       val connector = new RestApiConnectorDriver(
         connectorRepoOpt = Some(connectorRepo),
         credentialRepoOpt = Some(connectorCredentialRepo),
         resolveHost = ContentSourceSupport.defaultResolveHost,
-        isBlocked = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+        isBlocked = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+        tokenSource = Some(sheetsTokenWiring.tokenSource)
       )
 
       // HEL-822 design.md Decision 7: idempotent startup migration, after Flyway
@@ -287,7 +299,7 @@ object Main {
         nodePayloadHistoryRepo = nodePayloadHistoryRepo,
         payloadHistoryConfig = payloadHistoryConfig,
         // HEL-492: optional; the Sheets grant is off (503 GOOGLE_SHEETS_UNAVAILABLE) while this is unset.
-        googleSheets = GoogleSheetsSettings(redirectUri = sys.env.get("GOOGLE_SHEETS_REDIRECT_URI"))
+        googleSheets = GoogleSheetsSettings(redirectUri = sheetsRedirectUri, tokenProvider = Some(sheetsTokenWiring.provider))
       )
 
       // HEL-415: scheduler runtime — reuses apiRoutes.pipelineRunService so

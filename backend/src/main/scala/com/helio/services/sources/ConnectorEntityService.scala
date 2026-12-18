@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorHeaders}
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorHeaders, GoogleSheetsApi}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
@@ -29,7 +29,9 @@ final class ConnectorEntityService(
     // hostile value at write time -- the fetch-time guard in the driver is
     // what's actually authoritative.
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-    isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+    isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+    // HEL-504 D3: the one base URL a Google Sheets Connector may carry (the same value the driver pins its reads to).
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
 )(implicit ec: ExecutionContext) {
 
   /** Returns `(Connector, dependentCount)` pairs -- HEL-824 design.md Decision 1b. Deliberately
@@ -59,15 +61,19 @@ final class ConnectorEntityService(
     // HEL-822 design.md Decision 6 revised (CR6): a no-auth Connector (authType = "none") is
     // allowed an explicitly-empty credential -- bearer/api_key still require a non-empty one.
     val authType = configJObj.fields.get("authType").collect { case JsString(t) => t }.getOrElse("")
+    val oauthRules = GoogleSheetsConnectorRules.validate(kind, baseUrl, configJObj, cred.nonEmpty, sheetsBaseUrl)
 
     if (name.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("name is required")))
     else if (baseUrl.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("baseUrl is required")))
-    else if (cred.isEmpty && authType != "none")
+    else if (cred.isEmpty && authType != "none" && authType != "oauth2")
       Future.successful(Left(ServiceError.BadRequest("credential is required")))
     else if (validatedConfig.isLeft)
       Future.successful(Left(ServiceError.BadRequest(validatedConfig.left.getOrElse(""))))
+    // HEL-504 D3: an `oauth2` connector takes no credential, only the google_sheets provider and only the Sheets base URL.
+    else if (oauthRules.isLeft)
+      Future.successful(Left(ServiceError.BadRequest(oauthRules.left.getOrElse(""))))
     else
       // HEL-879 design.md Decision 4: egress-validate baseUrl AFTER the
       // non-empty check, BEFORE anything is persisted -- a refusal here
@@ -117,12 +123,21 @@ final class ConnectorEntityService(
         val config = validatedConfig
           .map(v => withServerOwnedImplicit(v.getOrElse(JsObject.empty), existingImplicit))
           .getOrElse(existing.config)
+        // HEL-504 D3: the rules apply to the MERGED connector (stored values overlaid by the patch), so a baseUrl-only patch is checked too. A
+        // connector that is `oauth2` stays `oauth2`: switching it away would leave a credential-less connector sending an empty token.
+        val merged         = Try(config.parseJson.asJsObject).getOrElse(JsObject.empty)
+        val oauthRules     = GoogleSheetsConnectorRules.validate(existing.kind, baseUrl, merged, hasCredential = false, sheetsBaseUrl)
+        val leavesOAuth    = Try(existing.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) && !GoogleSheetsConnectorRules.isOAuth2(merged)
         if (name.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("name must not be empty")))
         else if (baseUrl.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("baseUrl must not be empty")))
         else if (validatedConfig.exists(_.isLeft))
           Future.successful(Left(ServiceError.BadRequest(validatedConfig.flatMap(_.left.toOption).getOrElse(""))))
+        else if (oauthRules.isLeft)
+          Future.successful(Left(ServiceError.BadRequest(oauthRules.left.getOrElse(""))))
+        else if (leavesOAuth)
+          Future.successful(Left(ServiceError.BadRequest("An oauth2 connector cannot change its authType")))
         else
           // HEL-879 design.md Decision 4: same egress validation as create --
           // a refusal leaves the stored row unchanged. Same unresolvable-is-OK
@@ -150,23 +165,29 @@ final class ConnectorEntityService(
     if (newCredentialPlaintext.trim.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("credential is required")))
     else
-      connectorRepo
-        .rotateCredential(
-          id                     = id,
-          newCredentialPlaintext = newCredentialPlaintext,
-          credentialName         = "Connector credential (rotated)",
-          user                   = user
-        )
-        .flatMap {
-          case Right(connector)                => dependentCount(id).map(n => Right((connector, n)))
-          case Left(ConnectorRotationNotFound) => Future.successful(Left(ServiceError.NotFound("Connector not found")))
-          // HEL-955 design.md D4a: rotation refuses a pending Connector -- named 400-class error
-          // directing the caller to the completion path (rotation is not completion).
-          case Left(ConnectorRotationPending) =>
-            Future.successful(Left(ServiceError.BadRequest(
-              "This Connector is pending completion; use the completion link to bind its credential, not rotation"
-            )))
-        }
+      // HEL-504 D3: an `oauth2` connector's token comes from the owner's Google grant, so a rotated credential would be silently ignored.
+      connectorRepo.findByIdOwned(id, user).flatMap {
+        case Some(c) if Try(c.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
+          Future.successful(Left(ServiceError.BadRequest("This connector has no credential to rotate: its token comes from the owner's Google grant")))
+        case _ =>
+          connectorRepo
+            .rotateCredential(
+              id                     = id,
+              newCredentialPlaintext = newCredentialPlaintext,
+              credentialName         = "Connector credential (rotated)",
+              user                   = user
+            )
+            .flatMap {
+              case Right(connector)                => dependentCount(id).map(n => Right((connector, n)))
+              case Left(ConnectorRotationNotFound) => Future.successful(Left(ServiceError.NotFound("Connector not found")))
+              // HEL-955 design.md D4a: rotation refuses a pending Connector -- named 400-class error
+              // directing the caller to the completion path (rotation is not completion).
+              case Left(ConnectorRotationPending) =>
+                Future.successful(Left(ServiceError.BadRequest(
+                  "This Connector is pending completion; use the completion link to bind its credential, not rotation"
+                )))
+            }
+      }
 
   def delete(id: ConnectorId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
     connectorRepo.delete(id, user, dependentCount).map {

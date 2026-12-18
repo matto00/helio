@@ -1,0 +1,147 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-source-connector/hel-504/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-source-connector/hel-504/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-source-connector/hel-504/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+11:33:32,410 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:33:32,411 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6e68f549 - No custom configurators were discovered as a service.
+11:33:32,411 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6e68f549 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:33:32,411 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6e68f549 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:33:32,413 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:33:32,414 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-source-connector/hel-504/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:33:32,457 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:33:32,459 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f38f382 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:33:32,459 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:33:32,462 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:33:32,463 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f38f382 - value "plain" substituted for "${LOG_APPENDER}"
+11:33:32,464 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:33:32,464 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:33:32,464 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:33:32,468 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:33:32,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:33:32,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:33:32,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:33:32,482 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f38f382 - value "INFO" substituted for "${LOG_LEVEL}"
+11:33:32,482 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:33:32,482 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4f38f382 - value "plain" substituted for "${LOG_APPENDER}"
+11:33:32,482 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:33:32,482 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@63cb1b18 - End of configuration.
+11:33:32,483 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5b744f2c - Registering current configuration as safe fallback point
+11:33:32,485 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6e68f549 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 72 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:33:32.489 INFO  [google-sheets-driver-read-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GoogleSheetsDriverReadSpec:
+[info] a Sheets read
+[info] - should send the OWNER's token as a Bearer header and return the shaped rows, for an Owned and an Internal read
+[info] - should read a connector whose base URL carries a trailing slash
+[info] - should infer the schema from the header names
+[info] - should answer a curated, token-free error for each token failure and for a missing token source
+[info] the read-only pin
+[info] - should refuse a POST before any token is read or request is sent *** FAILED ***
+[info]   false was not equal to true (GoogleSheetsDriverReadSpec.scala:162)
+[info] - should refuse a body before any token is read or request is sent
+[info] - should refuse pagination before any token is read or request is sent
+[info] - should refuse another base URL before any token is read or request is sent
+[info] - should refuse an oauth2 connector without a provider before any token is read or request is sent
+[info] - should refuse an oauth2 connector with another provider before any token is read or request is sent
+[info] token redaction
+11:33:32.959 WARN  [google-sheets-driver-read-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=localhost connector=sheets status=401 contentType="application/json" excerpt="{"error":"bad header [redacted]"}"
+[info] - should replace the access token in an upstream error text and keep it out of every log line
+[info] - should leave a bearer connector's error text byte-identical
+11:33:32.975 INFO  [google-sheets-driver-read-spec-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] GoogleSheetsShapeAndGuardSpec:
+[info] ConnectorAuthShape.oauthProvider
+[info] - should survive encode and parse, and an update that copies the shape
+[info] - should read as None from a stored row written before the field existed
+[info] - should not write the key for a connector without a provider
+[info] ConnectorAuthType.OAuth2
+[info] - should be implemented, and the grant scope stays read-only
+[info] GoogleSheetsConnectorRules
+[info] - should accept the Sheets shape, with or without a trailing slash on the base URL
+[info] - should refuse oauth2 with no provider, another provider, a credential, another base URL or another kind
+[info] - should leave every other auth type alone
+[info] GoogleSheetsRequestGuard
+[info] - should accept a body-less, un-paged GET to the Sheets base URL, with or without a trailing slash on either side
+[info] - should refuse POST, a body, pagination, another base URL and a missing or unknown provider *** FAILED ***
+[info]   false was not equal to true (GoogleSheetsShapeAndGuardSpec.scala:99)
+[info] - should not apply to a connector that is not oauth2
+[info] RestRequestComposer.composeRequest
+[info] - should send an oauth2 credential as a Bearer header
+[info] - should run the guard again for an oauth2 shape, even when the caller skipped the resolver *** FAILED ***
+[info]   false was not equal to true (GoogleSheetsShapeAndGuardSpec.scala:121)
+[info] the header_row row shape
+11:33:33,542 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:33:33,543 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e1a2077 - No custom configurators were discovered as a service.
+11:33:33,543 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e1a2077 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:33:33,543 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e1a2077 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:33:33,546 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:33:33,550 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-source-connector/hel-504/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:33:33,609 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:33:33,611 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@45a3b3fc - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:33:33,611 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:33:33,617 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:33:33,618 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@45a3b3fc - value "plain" substituted for "${LOG_APPENDER}"
+11:33:33,619 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:33:33,619 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:33:33,619 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:33:33,624 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:33:33,647 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:33:33,647 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:33:33,647 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:33:33,648 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@45a3b3fc - value "INFO" substituted for "${LOG_LEVEL}"
+11:33:33,648 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:33:33,648 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@45a3b3fc - value "plain" substituted for "${LOG_APPENDER}"
+11:33:33,648 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:33:33,648 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3fad828a - End of configuration.
+11:33:33,649 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1418d85e - Registering current configuration as safe fallback point
+11:33:33,651 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e1a2077 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 106 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should turn a short row's missing trailing cell into null and ignore a cell past the last column
+[info] - should yield zero rows for an empty array, a header with no rows and a header with no cells
+[info] - should yield zero rows when the last selector segment is absent from an object (Google omits values for an empty range)
+11:33:33.666 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsShapeAndGuardSpec] c.h.d.c.RestApiConnectorDriver - REST source rootSelector 'a.values' did not match the response shape; yielding zero rows
+11:33:33.667 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsShapeAndGuardSpec] c.h.d.c.RestApiConnectorDriver - REST source rootSelector 'values' did not match the response shape; yielding zero rows
+[info] - should still fail for a missing intermediate segment or a non-object
+[info] - should keep the selector error for a missing segment when no row shape is set
+11:33:33.669 WARN  [pool-1-thread-1-ScalaTest-running-GoogleSheetsShapeAndGuardSpec] c.h.d.c.RestApiConnectorDriver - REST source rootSelector 'values' did not match the response shape; yielding zero rows
+[info] - should name numeric and boolean header cells by their plain text
+[info] - should render a numeric header with toPlainString, never as 1E+3
+[info] - should trim a string header cell
+[info] - should fail with a message naming the problem for a duplicate, blank or null header cell and for an array or object cell
+[info] - should fail for a body that is not an array of arrays
+[info] - should leave a source without a row shape reading exactly as before
+[info] the rowShape config field
+[info] - should be accepted on write and read back from the domain config
+[info] - should refuse an unknown value and rowShape together with pagination
+[info] - should survive a rowCap-only edit (payload round trip) and a stored read
+[info] - should decode a stored config that has no rowShape, and one with an unknown value, without failing
+[info] GoogleSheetsSourceConfig
+[info] - should recognise a Sheets connector by its auth shape only
+[info] - should derive the request: path, query, method, no body, root selector, row shape, no paging
+[info] - should double a quote in the tab and percent-encode a slash or a template brace
+[info] - should name the parameter in a refusal
+[info] - should leave a config on a connector that is not Sheets untouched
+[info] GoogleSheetsConnectorTokenSource
+[info] - should hand out the provider's token
+[info] - should curate each token error
+[info] - should refuse a provider it does not serve without asking for a token
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 1 second, 928 milliseconds.
+[info] Total number of tests run: 47
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 44, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.GoogleSheetsShapeAndGuardSpec
+[error] 	com.helio.domain.connectors.GoogleSheetsDriverReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks
