@@ -1,4 +1,0 @@
-- `e2e/hel2078-overview-widths.spec.ts` — pin the page clock to the seeded pipeline's server updatedAt + 5 s in the no-folder test, assert the "5 seconds ago" label, wait for the table's primary web font before reading widths, correct the width comments
-- `openspec/changes/fix-overview-table-width-flake/design.md` — D4 probe outcome (H1 main cause, H4 second contributor)
-- `openspec/changes/fix-overview-table-width-flake/tasks.md` — checkboxes, cycle 2 tasks
-- `openspec/changes/fix-overview-table-width-flake/evidence/*` — runner output (red run, probes, mutations, 20x green runs) and mutations.md
