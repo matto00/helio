@@ -308,7 +308,7 @@ for (const viewport of WIDTHS) {
         await setTheme(page, theme);
         await page.goto("/sources");
         await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
-        await page.getByRole("button", { name: /SQL/ }).first().click();
+        await page.getByRole("radio", { name: /SQL/ }).first().click();
         await expect(page.locator("#sql-verify-tls")).toBeAttached();
         await page.locator("#sql-verify-tls").uncheck({ force: true });
         await expect(page.locator(".sql-tab .sql-tls-warning")).toBeVisible();

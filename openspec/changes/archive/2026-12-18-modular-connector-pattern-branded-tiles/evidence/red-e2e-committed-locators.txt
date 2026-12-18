@@ -1,0 +1,602 @@
+userCleanup: removed 0 of 7 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 7 recorded throwaway user(s)
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27613",
+      "url": "https://127.0.0.1:27613/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel2034-add-source-spacing.desktop.spec.ts",
+      "file": "hel2034-add-source-spacing.desktop.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2034 add-source modal spacing, desktop 1280px",
+          "file": "support/hel2034-add-source-suite.ts",
+          "line": 173,
+          "column": 8,
+          "specs": [
+            {
+              "title": "every source type: name, type toggle and the form below use one gap",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 180126,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts",
+                            "column": 62,
+                            "line": 64
+                          },
+                          "message": "Error: locator.click: Test timeout of 180000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('radio', { name: 'REST API', exact: true })\u001b[22m\n\n\n  62 |\n  63 | async function selectType(page: Page, type: SourceType): Promise<void> {\n> 64 |   await page.getByRole(\"radio\", { name: type, exact: true }).click();\n     |                                                              ^\n  65 |   await expect(typeField(page)).toBeVisible();\n  66 | }\n  67 |\n    at selectType (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:64:62)\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:186:17"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-rhythm1280-1797571061419-43483@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:40.791Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-c8a88--the-form-below-use-one-gap-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-c8a88--the-form-below-use-one-gap-dev/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "59574aeeac552b601a74-8c80c732eb621e21583f",
+              "file": "support/hel2034-add-source-suite.ts",
+              "line": 176,
+              "column": 9
+            },
+            {
+              "title": "dataset: hint clears the chips, action column is centred, action row reaches the edges",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 120123,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts",
+                            "column": 62,
+                            "line": 64
+                          },
+                          "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('radio', { name: 'Manual', exact: true })\u001b[22m\n\n\n  62 |\n  63 | async function selectType(page: Page, type: SourceType): Promise<void> {\n> 64 |   await page.getByRole(\"radio\", { name: type, exact: true }).click();\n     |                                                              ^\n  65 |   await expect(typeField(page)).toBeVisible();\n  66 | }\n  67 |\n    at selectType (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:64:62)\n    at openModalOfType (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:70:9)\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:202:9"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-dataset1280-1797571241826-28658@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:20:41.382Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-91823-ction-row-reaches-the-edges-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-91823-ction-row-reaches-the-edges-dev/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "59574aeeac552b601a74-0a3db1af9bccb0238108",
+              "file": "support/hel2034-add-source-suite.ts",
+              "line": 195,
+              "column": 9
+            },
+            {
+              "title": "SQL tab: no 0px pair, role note attached to the TLS group",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 120136,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts",
+                            "column": 62,
+                            "line": 64
+                          },
+                          "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('radio', { name: 'SQL Database', exact: true })\u001b[22m\n\n\n  62 |\n  63 | async function selectType(page: Page, type: SourceType): Promise<void> {\n> 64 |   await page.getByRole(\"radio\", { name: type, exact: true }).click();\n     |                                                              ^\n  65 |   await expect(typeField(page)).toBeVisible();\n  66 | }\n  67 |\n    at selectType (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:64:62)\n    at openModalOfType (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:70:9)\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:213:9"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-sql1280-1797571362374-88561@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:22:41.975Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-1ee90-e-attached-to-the-TLS-group-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-add-source-spacing-1ee90-e-attached-to-the-TLS-group-dev/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "59574aeeac552b601a74-4248624f26633b191c72",
+              "file": "support/hel2034-add-source-suite.ts",
+              "line": 209,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel2034-button-groups.spec.ts",
+      "file": "hel2034-button-groups.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2034 button groups",
+          "file": "hel2034-button-groups.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dataset schema Save and the Rows toolbar are one height with one gap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 16011,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-groups-1797571061419-86647@example.test\n"
+                        },
+                        {
+                          "text": "M|light|group boxes|{\"Save schema\":{\"left\":1114,\"right\":1235,\"top\":483,\"bottom\":515,\"width\":121,\"height\":32},\"Add row\":{\"left\":349,\"right\":430,\"top\":561,\"bottom\":593,\"width\":81,\"height\":32},\"Refresh\":{\"left\":438,\"right\":515,\"top\":561,\"bottom\":593,\"width\":77,\"height\":32},\"Prev\":{\"left\":1063,\"right\":1120,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32},\"Next\":{\"left\":1178,\"right\":1235,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|light|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|light|group boxes|{\"Save schema\":{\"left\":224,\"right\":345,\"top\":527,\"bottom\":559,\"width\":121,\"height\":32},\"Add row\":{\"left\":45,\"right\":126,\"top\":605,\"bottom\":637,\"width\":81,\"height\":32},\"Refresh\":{\"left\":134,\"right\":211,\"top\":605,\"bottom\":637,\"width\":77,\"height\":32},\"Prev\":{\"left\":173,\"right\":230,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32},\"Next\":{\"left\":288,\"right\":345,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|light|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|dark|group boxes|{\"Save schema\":{\"left\":1114,\"right\":1235,\"top\":483,\"bottom\":515,\"width\":121,\"height\":32},\"Add row\":{\"left\":349,\"right\":430,\"top\":561,\"bottom\":593,\"width\":81,\"height\":32},\"Refresh\":{\"left\":438,\"right\":515,\"top\":561,\"bottom\":593,\"width\":77,\"height\":32},\"Prev\":{\"left\":1063,\"right\":1120,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32},\"Next\":{\"left\":1178,\"right\":1235,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|dark|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|dark|group boxes|{\"Save schema\":{\"left\":224,\"right\":345,\"top\":527,\"bottom\":559,\"width\":121,\"height\":32},\"Add row\":{\"left\":45,\"right\":126,\"top\":605,\"bottom\":637,\"width\":81,\"height\":32},\"Refresh\":{\"left\":134,\"right\":211,\"top\":605,\"bottom\":637,\"width\":77,\"height\":32},\"Prev\":{\"left\":173,\"right\":230,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32},\"Next\":{\"left\":288,\"right\":345,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|dark|schema section to rows section|12\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:40.790Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7f830951df313bcc0c54-8ccd637d8e476a5b51fc",
+              "file": "hel2034-button-groups.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "SQL form: three buttons at one height, row aligned to the fields' edges",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 120124,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2034-button-groups.spec.ts",
+                            "column": 76,
+                            "line": 87
+                          },
+                          "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('radio', { name: 'SQL Database', exact: true })\u001b[22m\n\n\n  85 |       await setTheme(page, theme);\n  86 |       await openAddSource(page);\n> 87 |       await page.getByRole(\"radio\", { name: \"SQL Database\", exact: true }).click();\n     |                                                                            ^\n  88 |       await expect(page.locator(\"#sql-host\")).toBeVisible();\n  89 |       const geometry = await page.evaluate(() => {\n  90 |         const field = document.querySelector(\"#sql-host\")?.closest(\".add-source-modal__field\");\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2034-button-groups.spec.ts:87:76"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-sqlrow-1797571076871-77119@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:17:56.848Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-button-groups-HEL--46196-aligned-to-the-fields-edges-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2034-button-groups-HEL--46196-aligned-to-the-fields-edges-dev/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "7f830951df313bcc0c54-52bbbea002480faa9ac0",
+              "file": "hel2034-button-groups.spec.ts",
+              "line": 74,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel2181-add-source-brand-tiles.spec.ts",
+      "file": "hel2181-add-source-brand-tiles.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2181 add-source brand tiles",
+          "file": "hel2181-add-source-brand-tiles.spec.ts",
+          "line": 27,
+          "column": 6,
+          "specs": [
+            {
+              "title": "loads the brands (never connector-types) and arrows CSV, Manual, SQL keep focus, both themes",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 10048,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts:43:46",
+                        "location": {
+                          "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts",
+                          "column": 46,
+                          "line": 43
+                        },
+                        "snippet": "  41 |       await openAddSource(page);\n  42 |       const group = page.getByRole(\"radiogroup\", { name: \"Source type\" });\n> 43 |       await expect(group.getByRole(\"radio\")).toHaveCount(7);\n     |                                              ^\n  44 |       await group.getByRole(\"radio\", { name: \"CSV File\" }).click();\n  45 |       await group.getByRole(\"radio\", { name: \"CSV File\" }).focus();\n  46 |       await page.keyboard.press(\"ArrowRight\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts",
+                            "column": 46,
+                            "line": 43
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\nExpected: \u001b[32m7\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('radiogroup', { name: 'Source type' }).getByRole('radio')\u001b[22m\n\u001b[2m    9 × locator resolved to 0 elements\u001b[22m\n\u001b[2m      - unexpected value \"0\"\u001b[22m\n\n\n  41 |       await openAddSource(page);\n  42 |       const group = page.getByRole(\"radiogroup\", { name: \"Source type\" });\n> 43 |       await expect(group.getByRole(\"radio\")).toHaveCount(7);\n     |                                              ^\n  44 |       await group.getByRole(\"radio\", { name: \"CSV File\" }).click();\n  45 |       await group.getByRole(\"radio\", { name: \"CSV File\" }).focus();\n  46 |       await page.keyboard.press(\"ArrowRight\");\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts:43:46"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2181-arrows-1797571197806-98333@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:19:57.396Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2181-add-source-brand-t-f8f9b--SQL-keep-focus-both-themes-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2181-add-source-brand-t-f8f9b--SQL-keep-focus-both-themes-dev/trace.zip"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts",
+                        "column": 46,
+                        "line": 43
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "693e044b6a3f48096612-043c98ad2f98d7fd0aa5",
+              "file": "hel2181-add-source-brand-tiles.spec.ts",
+              "line": 28,
+              "column": 7
+            },
+            {
+              "title": "390px: every tile is visible and neither the picker nor the REST form scrolls sideways",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 120133,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 120000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts",
+                            "column": 60,
+                            "line": 73
+                          },
+                          "message": "Error: locator.click: Test timeout of 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'REST API' })\u001b[22m\n\n\n  71 |       for (const radio of await group.getByRole(\"radio\").all()) await expect(radio).toBeVisible();\n  72 |       expect(await horizontalOverflow(page), `${theme} picker`).toBeLessThanOrEqual(0);\n> 73 |       await group.getByRole(\"radio\", { name: \"REST API\" }).click();\n     |                                                            ^\n  74 |       await expect(page.getByLabel(\"Source name\")).toBeVisible();\n  75 |       expect(await horizontalOverflow(page), `${theme} REST form`).toBeLessThanOrEqual(0);\n  76 |       await page.keyboard.press(\"Escape\");\n    at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/hel2181-add-source-brand-tiles.spec.ts:73:60"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2181-phone-1797571208300-53114@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-18T05:20:07.905Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2181-add-source-brand-t-3c3ec--REST-form-scrolls-sideways-dev/error-context.md"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/test-results/hel2181-add-source-brand-t-3c3ec--REST-form-scrolls-sideways-dev/trace.zip"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "693e044b6a3f48096612-66629f01d9c840ee9772",
+              "file": "hel2181-add-source-brand-tiles.spec.ts",
+              "line": 59,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-18T05:17:40.248Z",
+    "duration": 422098.019,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

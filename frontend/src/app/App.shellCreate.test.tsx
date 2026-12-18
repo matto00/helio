@@ -29,7 +29,7 @@ jest.mock("../features/connectors/services/connectorEntityService", () =>
   require("./test/AppMockFactories").connectorEntityServiceMock(),
 );
 
-// HEL-1600 -- stands in for GET /api/connector-types, which these tests reach (AddSourceModal) but do not exercise.
+// HEL-1600 -- stands in for GET /api/connector-brands, which these tests reach (AddSourceModal) but do not exercise.
 jest.mock("../features/sources/services/connectorService", () =>
   require("./test/AppMockFactories").connectorServiceMock(),
 );

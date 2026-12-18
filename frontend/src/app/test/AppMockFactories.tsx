@@ -39,8 +39,8 @@ export function connectorEntityServiceMock() {
 export function connectorServiceMock() {
   return {
     ...jest.requireActual("../../features/sources/services/connectorService"),
-    listConnectors: jest.fn(() =>
-      Promise.reject(new Error("listConnectors: unmocked request stubbed (HEL-1600)")),
+    listConnectorBrands: jest.fn(() =>
+      Promise.reject(new Error("listConnectorBrands: unmocked request stubbed (HEL-1600)")),
     ),
   };
 }

@@ -1,0 +1,30 @@
+FAIL src/shared/ui/TileRadioGroup.test.tsx
+  ● TileRadioGroup › makes the first tile the tab stop when the value matches no option, so the group stays reachable
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+    -   "0",
+    +   "-1",
+        "-1",
+        "-1",
+      ]
+
+      27 |     render(<Harness initial="gone" />);
+      28 |     const radios = screen.getAllByRole("radio");
+    > 29 |     expect(radios.map((r) => r.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
+         |                                                           ^
+      30 |     expect(radios.map((r) => r.getAttribute("aria-checked"))).toEqual(["false", "false", "false"]);
+      31 |   });
+      32 |
+
+      at Object.<anonymous> (src/shared/ui/TileRadioGroup.test.tsx:29:59)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        3.767 s
+Ran all test suites matching TileRadioGroup.test.

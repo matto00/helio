@@ -17,10 +17,9 @@ jest.mock("../../connectors/services/connectorEntityService", () =>
   require("../test/AddSourceModalMockFactories").connectorEntityServiceMock(),
 );
 
-// HEL-484: SourceTypeToggle fetches GET /api/connector-types on mount. Resolve
-// with the same 7-kind/order/label set the pre-registry hardcoded toggle
-// rendered, so every existing assertion here (which locates buttons by their
-// pre-registry labels) keeps passing unchanged.
+// HEL-2181: the modal loads GET /api/connector-brands on mount. Resolve with the
+// same 7-kind/order/label set the pre-brand picker rendered, so every assertion
+// here keeps locating tiles by their original labels.
 jest.mock("../services/connectorService", () =>
   require("../test/AddSourceModalMockFactories").connectorServiceMock(),
 );
@@ -52,7 +51,7 @@ describe("AddSourceModal — text/Markdown source (HEL-215)", () => {
 
   function openTextTab() {
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /text\/markdown/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /text\/markdown/i }));
   }
 
   it("shows the text source name field and ingestion-method toggle when selected", () => {
@@ -74,7 +73,7 @@ describe("AddSourceModal — text/Markdown source (HEL-215)", () => {
     });
     const onClose = jest.fn();
     const { store } = renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /text\/markdown/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /text\/markdown/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Notes" } });
     const file = new File(["hello"], "notes.txt", { type: "text/plain" });
@@ -109,7 +108,7 @@ describe("AddSourceModal — text/Markdown source (HEL-215)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /text\/markdown/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /text\/markdown/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "URL Notes" } });
     fireEvent.click(screen.getByRole("button", { name: /from url/i }));
@@ -130,7 +129,7 @@ describe("AddSourceModal — text/Markdown source (HEL-215)", () => {
   it("shows an error and does not close when name is missing", async () => {
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /text\/markdown/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /text\/markdown/i }));
 
     const file = new File(["hello"], "notes.txt", { type: "text/plain" });
     fireEvent.change(screen.getByLabelText(/text\/markdown file/i), {
@@ -167,7 +166,7 @@ describe("AddSourceModal — PDF source (HEL-214)", () => {
 
   function openPdfTab() {
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /^pdf$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^pdf$/i }));
   }
 
   it("shows the pdf source name field and ingestion-method toggle when selected", () => {
@@ -189,7 +188,7 @@ describe("AddSourceModal — PDF source (HEL-214)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^pdf$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^pdf$/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Report" } });
     const file = new File(["%PDF-1.4"], "report.pdf", { type: "application/pdf" });
@@ -214,7 +213,7 @@ describe("AddSourceModal — PDF source (HEL-214)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^pdf$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^pdf$/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "URL Report" } });
     fireEvent.click(screen.getByRole("button", { name: /from url/i }));
@@ -235,7 +234,7 @@ describe("AddSourceModal — PDF source (HEL-214)", () => {
   it("shows an error and does not close when name is missing", async () => {
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^pdf$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^pdf$/i }));
 
     const file = new File(["%PDF-1.4"], "report.pdf", { type: "application/pdf" });
     fireEvent.change(screen.getByLabelText(/pdf file/i), {
@@ -272,7 +271,7 @@ describe("AddSourceModal — image source (HEL-216)", () => {
 
   function openImageTab() {
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: /^image$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^image$/i }));
   }
 
   it("shows the image source name field and ingestion-method toggle when selected", () => {
@@ -294,7 +293,7 @@ describe("AddSourceModal — image source (HEL-216)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^image$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^image$/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Photo" } });
     const file = new File(["fake-bytes"], "photo.png", { type: "image/png" });
@@ -319,7 +318,7 @@ describe("AddSourceModal — image source (HEL-216)", () => {
     });
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^image$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^image$/i }));
 
     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "URL Photo" } });
     fireEvent.click(screen.getByRole("button", { name: /from url/i }));
@@ -340,7 +339,7 @@ describe("AddSourceModal — image source (HEL-216)", () => {
   it("shows an error and does not close when name is missing", async () => {
     const onClose = jest.fn();
     renderWithStore(<AddSourceModal onClose={onClose} />);
-    fireEvent.click(screen.getByRole("button", { name: /^image$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^image$/i }));
 
     const file = new File(["fake-bytes"], "photo.png", { type: "image/png" });
     fireEvent.change(screen.getByLabelText(/image file/i), {

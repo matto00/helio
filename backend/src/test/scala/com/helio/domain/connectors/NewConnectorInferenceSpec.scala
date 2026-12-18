@@ -31,7 +31,8 @@ object RowSupplyingConnector extends ConnectorDriver[RowSupplyingConfig] {
     kind = "row-supplying-fixture",
     displayName = "Row-Supplying Fixture Connector",
     supportsIncremental = false,
-    authKind = "none"
+    authKind = "none",
+    transport = ConnectorTransport.Manual
   )
 
   def testConnection(
@@ -47,7 +48,8 @@ object RowSupplyingConnector extends ConnectorDriver[RowSupplyingConfig] {
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext)
       : Future[Either[String, FetchOutcome]] =
     Future.successful(

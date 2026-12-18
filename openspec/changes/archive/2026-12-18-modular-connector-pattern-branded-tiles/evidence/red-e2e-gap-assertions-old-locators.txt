@@ -1,0 +1,437 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2034-rhythm1280-1797571498626-54110@example.test
+M|desktop light REST API|type->name, name->next, label->input|[-148,16,8]
+M|desktop light CSV File|type->name, name->next, label->input|[-148,16,8]
+M|desktop light Manual|type->name, name->next, label->input|[-148,16,8]
+M|desktop light SQL Database|type->name, name->next, label->input|[-148,16,8]
+M|desktop light Text/Markdown|type->name, name->next, label->input|[-148,16,8]
+M|desktop light PDF|type->name, name->next, label->input|[-148,16,8]
+M|desktop light Image|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark REST API|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark CSV File|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark Manual|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark SQL Database|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark Text/Markdown|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark PDF|type->name, name->next, label->input|[-148,16,8]
+M|desktop dark Image|type->name, name->next, label->input|[-148,16,8]
+  ✘  1 [dev] › e2e/support/hel2034-add-source-suite.ts:176:9 › HEL-2034 add-source modal spacing, desktop 1280px › every source type: name, type toggle and the form below use one gap (10.6s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/support/hel2034-add-source-suite.ts:176:9 › HEL-2034 add-source modal spacing, desktop 1280px › every source type: name, type toggle and the form below use one gap 
+
+    Error: desktop light REST API Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light CSV File Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light Manual Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light SQL Database Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light Text/Markdown Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light Text/Markdown Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light PDF Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light PDF Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light Image Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop light Image Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark REST API Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark CSV File Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark Manual Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark SQL Database Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark Text/Markdown Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark Text/Markdown Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark PDF Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark PDF Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark Image Source type field to Source name field: expected 16, measured -148
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m164[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:86:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error: desktop dark Image Ingestion method field to the Source name field: expected 16, measured 109
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m93[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:91:9)
+        at /home/matt/Development/helio/.claude/worktrees/feature/modular-connector-pattern-tiles/hel-2181/e2e/support/hel2034-add-source-suite.ts:187:11
+
+    Error Context: test-results/hel2034-add-source-spacing-c8a88--the-form-below-use-one-gap-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2034-add-source-spacing-c8a88--the-form-below-use-one-gap-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2034-add-source-spacing-c8a88--the-form-below-use-one-gap-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/support/hel2034-add-source-suite.ts:176:9 › HEL-2034 add-source modal spacing, desktop 1280px › every source type: name, type toggle and the form below use one gap 

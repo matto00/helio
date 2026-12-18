@@ -1,0 +1,28 @@
+package com.helio.domain.connectors
+
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+
+class ConnectorAuthTypeSpec extends AnyWordSpec with Matchers {
+
+  "ConnectorAuthType" should {
+
+    "declare oauth2 as not implemented and every other value as implemented" in {
+      ConnectorAuthType.all.map(_.wire) shouldBe Vector("none", "bearer", "api_key", "basic", "oauth2")
+      ConnectorAuthType.OAuth2.implemented shouldBe false
+      ConnectorAuthType.all.filterNot(_ == ConnectorAuthType.OAuth2).foreach(_.implemented shouldBe true)
+    }
+  }
+
+  // GUARD, not a red test: ConnectorAuthShape is untouched by this change, so these pass before and after.
+  "ConnectorAuthShape (stored rows)" should {
+
+    "read every pre-change row shape back unchanged" in {
+      ConnectorAuthShape.parse("""{"authType":"none"}""") shouldBe ConnectorAuthShape("none")
+      ConnectorAuthShape.parse("""{"authType":"bearer","defaultHeaders":{"X":"1"},"implicit":true}""") shouldBe
+        ConnectorAuthShape("bearer", defaultHeaders = Map("X" -> "1"), `implicit` = true)
+      ConnectorAuthShape.parse("""{"authType":"api_key","apiKeyName":"k","apiKeyPlacement":"query"}""") shouldBe
+        ConnectorAuthShape("api_key", Some("k"), Some("query"))
+    }
+  }
+}

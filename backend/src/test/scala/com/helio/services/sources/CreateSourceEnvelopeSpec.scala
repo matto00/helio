@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.testsupport.UserSeeding
 import com.helio.services.sources.CreateSourceEnvelope
 import com.helio.api.protocols.sources.DataSourceProtocol
-import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata, ConnectorResolveContext, FetchOutcome}
+import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata, ConnectorResolveContext, ConnectorTransport, FetchOutcome, SyncMarker}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.DbContext
@@ -39,7 +39,8 @@ object EnvelopeFixtureConnector extends ConnectorDriver[EnvelopeFixtureConfig] {
     kind = "envelope-fixture",
     displayName = "Envelope Fixture Connector",
     supportsIncremental = false,
-    authKind = "none"
+    authKind = "none",
+    transport = ConnectorTransport.Manual
   )
 
   def testConnection(
@@ -55,7 +56,8 @@ object EnvelopeFixtureConnector extends ConnectorDriver[EnvelopeFixtureConfig] {
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
     Future.successful(Right(FetchOutcome(Vector.empty, truncated = false, availableRowCount = None)))
 

@@ -97,7 +97,7 @@ test.describe("HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof
 
     // ── "New pipeline" with a manually-entered table (the shipped
     // "paste-a-table" source kind is the Manual/dataset connector -- see
-    // SourceTypeToggle.tsx's `displayName: "Manual"` for `kind: "dataset"`
+    // the connector brand registry's `displayName: "Manual"` for `kind: "dataset"`
     // (HEL-1073: renamed from "static", still accepted as a write-side
     // alias), and hel908-full-flow.spec.ts's own precedent for calling this
     // the "paste-table" shape) ──
@@ -113,7 +113,7 @@ test.describe("HEL-910 source -> pipeline -> Outputs -> dashboard (live UI proof
     await io.click(pipelineModal.getByRole("button", { name: "Create a new source" }));
 
     const sourceModal = page.getByRole("dialog", { name: "Add data source" });
-    await io.click(sourceModal.getByRole("button", { name: "Manual" }));
+    await io.click(sourceModal.getByRole("radio", { name: "Manual" }));
     await sourceModal.locator("#source-name-static").fill("HEL-910 Flow Source");
     // Default single column ("", type "string") is renamed via typing only
     // (not counted) -- no "+ Add column" click needed for a minimal source.

@@ -48,7 +48,7 @@ test.describe("HEL-1079 dataset management UI — real backend", () => {
     try {
       await page.goto("/sources");
       await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
-      await page.getByRole("button", { name: "Manual" }).click();
+      await page.getByRole("radio", { name: "Manual" }).click();
 
       await page.getByLabel("Source name").fill(datasetName);
 

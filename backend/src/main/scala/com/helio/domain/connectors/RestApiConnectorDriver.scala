@@ -26,6 +26,7 @@ object RestApiConnectorDriver {
     displayName = "REST API",
     supportsIncremental = false,
     authKind = "configurable",
+    transport = ConnectorTransport.Http,
     // HEL-822 design.md Decision 10: advertises the primary (new) required field.
     // The legacy bare-`url` alternative is dual-supported (design.md Decision 1) but not
     // also listed here — a "required fields" list describing two mutually-exclusive
@@ -251,12 +252,20 @@ class RestApiConnectorDriver(
       maxRows: Int,
       resolveContext: ConnectorResolveContext,
       @annotation.unused overrideResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
-      @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
+      @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
+      syncMarker: Option[SyncMarker] = None
   )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
-    fetchInUnit(config, maxRows, resolveContext, null)
+    fetchInUnit(config, maxRows, resolveContext, null, syncMarker)
 
-  /** [[fetch]] inside the caller's rows unit (a run's group, a secondary's, or `null` for a standalone unit on the shared rows pool). */
-  def fetchInUnit(config: RestApiConfig, maxRows: Int, resolveContext: ConnectorResolveContext, rows: RowsHold)(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
+  /** [[fetch]] inside the caller's rows unit (a run's group, a secondary's, or `null` for a standalone unit on the shared rows pool).
+   *  `syncMarker` is HEL-606's seam and is ignored here: the request is the same with or without one. */
+  def fetchInUnit(
+      config: RestApiConfig,
+      maxRows: Int,
+      resolveContext: ConnectorResolveContext,
+      rows: RowsHold,
+      @annotation.unused syncMarker: Option[SyncMarker] = None
+  )(implicit ec: ExecutionContext): Future[Either[String, FetchOutcome]] =
     // HEL-1987 D2/C1: the rows claim is taken before the read's first slot/body acquisition (rows pool first, then slot, body, parse).
     RowsUnit.run(rows, SourceReadLimits.restClaimBytes(maxRows)) { account => // D4a: inside a run's group it starts once the free share covers its whole claim (or it is the only root running)
       limited(config) { (limit, reads) =>

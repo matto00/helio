@@ -31,13 +31,14 @@ jest.mock("../../connectors/services/connectorEntityService", () => ({
   rotateConnectorCredential: jest.fn(),
 }));
 jest.mock("../services/connectorService", () => ({
-  listConnectors: jest.fn().mockResolvedValue([
+  listConnectorBrands: jest.fn().mockResolvedValue([
     {
-      kind: "rest_api",
+      id: "rest_api",
       displayName: "REST API",
-      supportsIncremental: false,
-      authKind: "configurable",
-      requiredFields: [],
+      kind: "rest_api",
+      transport: "http",
+      authTypes: ["none", "bearer", "api_key"],
+      icon: { type: "generic", key: "globe" },
     },
   ]),
 }));

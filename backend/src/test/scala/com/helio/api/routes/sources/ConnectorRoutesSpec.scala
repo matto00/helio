@@ -9,6 +9,7 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
+import java.nio.file.{Files, Paths}
 import java.util.UUID
 
 /** HEL-484 — `GET /api/connector-types` HTTP-layer coverage. No DB dependency (unlike most route
@@ -20,7 +21,39 @@ class ConnectorRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest 
   private val user  = AuthenticatedUser(UserId(UUID.randomUUID().toString))
   private val routes = new ConnectorRoutes(user).routes
 
+  "GET /connector-brands" should {
+
+    "equal the shared fixture the frontend tests read" in {
+      val fixture = JsonParser(Files.readString(Paths.get("../shared-test-fixtures/connector-brands/brands.json")))
+      Get("/connector-brands") ~> routes ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[JsValue] shouldBe fixture
+      }
+    }
+
+    "never put the logo-usage record on the wire" in {
+      Get("/connector-brands") ~> routes ~> check {
+        responseAs[JsValue].compactPrint.toLowerCase should not include "logousage"
+      }
+    }
+  }
+
   "GET /connector-types" should {
+
+    "carry the transport of every kind" in {
+      Get("/connector-types") ~> routes ~> check {
+        val entries = responseAs[JsValue].asInstanceOf[JsArray].elements.map(_.asJsObject)
+        entries.map(e => e.fields("kind") -> e.fields("transport")) shouldBe Vector(
+          JsString("rest_api") -> JsString("http"),
+          JsString("csv")      -> JsString("file"),
+          JsString("dataset")  -> JsString("manual"),
+          JsString("sql")      -> JsString("sql"),
+          JsString("text")     -> JsString("file"),
+          JsString("pdf")      -> JsString("file"),
+          JsString("image")    -> JsString("file")
+        )
+      }
+    }
 
     "return 200 with exactly 7 entries, one per source kind" in {
       Get("/connector-types") ~> routes ~> check {

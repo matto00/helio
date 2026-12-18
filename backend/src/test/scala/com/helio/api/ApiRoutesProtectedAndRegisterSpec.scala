@@ -86,6 +86,13 @@ class ApiRoutesProtectedAndRegisterSpec
       }
     }
 
+    "return 401 for GET /api/connector-brands without Authorization (HEL-2181)" in {
+      Get("/api/connector-brands") ~> rawRoutes() ~> check {
+        status shouldBe StatusCodes.Unauthorized
+        responseAs[ErrorResponse].message shouldBe "Unauthorized"
+      }
+    }
+
     // HEL-391: composed-route-tree coverage for GET /api/pipeline-shapes. This is the test that
     // would have caught the round-1 design-gate routing collision (design.md Risks;
     // skeptic-design-1.md change request 2) — it drives the request through the fully composed

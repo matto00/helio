@@ -1,6 +1,6 @@
 package com.helio.api.protocols.sources
 
-import com.helio.domain.connectors.ConnectorMetadata
+import com.helio.domain.connectors.{BrandIcon, ConnectorBrand, ConnectorMetadata}
 import org.apache.pekko.http.scaladsl.marshallers.sprayjson.SprayJsonSupport
 import spray.json._
 
@@ -16,6 +16,7 @@ final case class ConnectorMetadataResponse(
     displayName: String,
     supportsIncremental: Boolean,
     authKind: String,
+    transport: String,
     requiredFields: Vector[ConnectorFieldDescriptorResponse]
 )
 
@@ -26,9 +27,41 @@ object ConnectorMetadataResponse {
       displayName         = metadata.displayName,
       supportsIncremental = metadata.supportsIncremental,
       authKind            = metadata.authKind,
+      transport           = metadata.transport.wire,
       requiredFields      = metadata.requiredFields.map(f =>
         ConnectorFieldDescriptorResponse(name = f.name, label = f.label, secret = f.secret)
       )
+    )
+}
+
+/** `icon.type` is `generic` (key = an icon key) or `logo` (key = an asset key). */
+final case class BrandIconResponse(`type`: String, key: String)
+
+/** Wire shape for one `ConnectorBrand`, as returned by `GET /api/connector-brands` (HEL-2181). The logo-usage record
+ *  is server-side only and never appears here. */
+final case class ConnectorBrandResponse(
+    id: String,
+    displayName: String,
+    kind: String,
+    transport: String,
+    authTypes: Vector[String],
+    icon: BrandIconResponse,
+    defaultBaseUrl: Option[String]
+)
+
+object ConnectorBrandResponse {
+  def fromDomain(brand: ConnectorBrand): ConnectorBrandResponse =
+    ConnectorBrandResponse(
+      id             = brand.id,
+      displayName    = brand.displayName,
+      kind           = brand.kind,
+      transport      = brand.transport.wire,
+      authTypes      = brand.authTypes.map(_.wire),
+      icon           = brand.icon match {
+        case BrandIcon.Generic(key)   => BrandIconResponse("generic", key)
+        case BrandIcon.Logo(assetKey) => BrandIconResponse("logo", assetKey)
+      },
+      defaultBaseUrl = brand.defaultBaseUrl
     )
 }
 
@@ -36,5 +69,9 @@ trait ConnectorProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val connectorFieldDescriptorResponseFormat: RootJsonFormat[ConnectorFieldDescriptorResponse] =
     jsonFormat3(ConnectorFieldDescriptorResponse.apply)
   implicit val connectorMetadataResponseFormat: RootJsonFormat[ConnectorMetadataResponse] =
-    jsonFormat5(ConnectorMetadataResponse.apply)
+    jsonFormat6(ConnectorMetadataResponse.apply)
+  implicit val brandIconResponseFormat: RootJsonFormat[BrandIconResponse] =
+    jsonFormat2(BrandIconResponse.apply)
+  implicit val connectorBrandResponseFormat: RootJsonFormat[ConnectorBrandResponse] =
+    jsonFormat7(ConnectorBrandResponse.apply)
 }
