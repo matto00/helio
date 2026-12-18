@@ -1,0 +1,27 @@
+# Files modified (HEL-1717)
+
+- `.claude/skills/helio-api-contract/SKILL.md`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorAuthShape.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorHeaders.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/README.md`
+- `backend/src/main/scala/com/helio/domain/connectors/RestRequestComposer.scala`
+- `backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorCustomHeadersDoneWhenSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorEntityRoutesHeadersSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/ConnectionTestCustomHeaderRedactionSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/ConnectorAuthShapeSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/ConnectorHeadersSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/RestRequestComposerHeadersSpec.scala`
+- `e2e/hel1717-connector-custom-headers.spec.ts`
+- `frontend/src/features/connectors/connectorHeaders.test.ts`
+- `frontend/src/features/connectors/connectorHeaders.ts`
+- `frontend/src/features/connectors/types/connector.ts`
+- `frontend/src/features/connectors/ui/ConnectorAdvancedSection.css`
+- `frontend/src/features/connectors/ui/ConnectorAdvancedSection.test.tsx`
+- `frontend/src/features/connectors/ui/ConnectorAdvancedSection.tsx`
+- `frontend/src/features/connectors/ui/ConnectorModals.headers.test.tsx`
+- `frontend/src/features/connectors/ui/CreateConnectorModal.tsx`
+- `frontend/src/features/connectors/ui/EditConnectorModal.tsx`
+- `frontend/src/features/sources/ui/forms/KeyValueListField.css`
+- `frontend/src/features/sources/ui/forms/KeyValueListField.test.tsx`
+- `frontend/src/features/sources/ui/forms/KeyValueListField.tsx`
