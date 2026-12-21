@@ -1,0 +1,37 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryTypesBoundsSpec:
+[info] INT64
+[info] - should accept the whole Long range and nothing else
+[info] - should refuse a huge exponent without expanding it
+[info] - should keep the existing fallback for a value that does not parse
+[info] FLOAT64, NUMERIC and BIGNUMERIC
+[info] - should accept every legal value, including the extremes
+[info] - should refuse a huge or tiny exponent with the null an unparseable value already gets
+[info] - should keep the existing fallback for a value that does not parse
+[info] a raw string longer than any legal number
+[info] - should be refused for every numeric type before it is parsed, and fast
+[info] - should still accept a legal value written at the edge of the limit *** FAILED ***
+[info]   "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000042" was not equal to 42 (BigQueryTypesBoundsSpec.scala:74)
+[info] TIMESTAMP
+[info] - should accept years 0001 to 9999 and nothing else
+[info] - should refuse a huge exponent without expanding it or wrapping
+[info] - should keep the existing fallback for a value that does not parse
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 614 milliseconds.
+[info] Total number of tests run: 11
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 10, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryTypesBoundsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

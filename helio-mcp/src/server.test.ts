@@ -64,6 +64,7 @@ const EXPECTED_TOOL_NAMES = [
   "apply_proposal",
   "ask_dashboard",
   "auto_layout_dashboard",
+  "create_bigquery_data_source",
   "create_connector",
   "create_content_panel",
   "create_csv_data_source",

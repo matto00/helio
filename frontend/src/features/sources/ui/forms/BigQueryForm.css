@@ -1,0 +1,27 @@
+/* HEL-527: the BigQuery form stacks its fields with the same gap as every other add-source form. */
+.bigquery-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* The form sits on the Add source modal, an `--app-surface-strong` interior, where DESIGN.md section 3 (HEL-866) gives a selected
+   state `--app-surface-soft`; the shared indicator's `--app-surface-raised` is invisible on it (1.00:1 light, 1.04:1 dark).
+   This selector (two classes) outranks the shared one (one class), so it wins whatever the stylesheet order. */
+.bigquery-form .ui-segmented__indicator {
+  background: var(--app-surface-soft);
+}
+
+.bigquery-form__actions-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (max-width: 430px) {
+  .bigquery-form .add-source-modal__actions,
+  .bigquery-form__actions-group {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+}

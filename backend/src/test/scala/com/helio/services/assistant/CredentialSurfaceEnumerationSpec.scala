@@ -108,10 +108,15 @@ class CredentialSurfaceEnumerationSpec extends AnyWordSpec with Matchers {
       "helio-mcp/src/oauth/patCheck.ts"                    -> "doc comment on the PatStatus 'refused' case ('not a usable connector credential'); the function sends the PAT only as the Authorization header of one GET /api/auth/me and returns a status enum, never the token or a response body",
       "helio-mcp/src/oauth/routes.ts"                      -> "the CORS option 'credentials: false' on /oauth/pending (browsers may not send cookies), its doc comment, and three user-facing error-page sentences ('the credential supplied was not valid'); the PAT arrives in the POST body, is checked and sealed into a code, and is never placed in a URL or log",
       "helio-mcp/src/oauth/oauthFlow.test.ts"              -> "asserts the response header access-control-allow-credentials is ABSENT on /oauth/pending (no credentialed CORS); the test PATs are inert fixture literals",
+      // HEL-527: `create_bigquery_data_source` takes the service-account key as a write-only input (the one tool that
+      // does carry a secret value in). The match is the doc comment 'the key is a credential'; the key is sent once in the
+      // POST body, stored encrypted by the backend, never part of any result, and a refusal message names the rule only
+      // (bigQuerySource.test.ts asserts no 'PRIVATE KEY' text in a result or an error).
+      "helio-mcp/src/tools/bigQuerySource.ts"              -> "write-only service-account key input: sent once in the request body, stored encrypted server-side, never in a result; refusal messages name the rule only and never the input (asserted by bigQuerySource.test.ts)",
       "helio-mcp/src/testing/httpHarness.ts"               -> "doc comment stating 'nothing here is a real credential' -- keys are generated per run and the PATs are inert stub literals for a local stub backend"
     )
 
-    "match exactly the nineteen allow-listed files, each for its documented reason" in {
+    "match exactly the twenty allow-listed files, each for its documented reason" in {
       val actual = filesContainingToken(new File(root, "helio-mcp/src"), "credential").toSet
       actual shouldBe allowedMatches.keySet
 

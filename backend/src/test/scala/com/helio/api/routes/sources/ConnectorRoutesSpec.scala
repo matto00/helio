@@ -50,17 +50,18 @@ class ConnectorRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest 
           JsString("sql")      -> JsString("sql"),
           JsString("text")     -> JsString("file"),
           JsString("pdf")      -> JsString("file"),
-          JsString("image")    -> JsString("file")
+          JsString("image")    -> JsString("file"),
+          JsString("bigquery") -> JsString("http")
         )
       }
     }
 
-    "return 200 with exactly 7 entries, one per source kind" in {
+    "return 200 with exactly 8 entries, one per source kind" in {
       Get("/connector-types") ~> routes ~> check {
         status shouldBe StatusCodes.OK
         val entries = responseAs[Vector[ConnectorMetadataResponse]]
-        entries.map(_.kind).toSet shouldBe Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image")
-        entries should have size 7
+        entries.map(_.kind).toSet shouldBe Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image", "bigquery")
+        entries should have size 8
       }
     }
 

@@ -63,6 +63,7 @@ export function connectorServiceMock() {
         brand("text", "Text/Markdown", "file", ["none"], "file-text"),
         brand("pdf", "PDF", "file", ["none"], "file"),
         brand("image", "Image", "file", ["none"], "image"),
+        brand("bigquery", "Google BigQuery", "http", ["service_account"], "warehouse"),
       ]),
   };
 }
@@ -81,6 +82,8 @@ export function dataSourceServiceMock() {
     createStaticSource: jest.fn(),
     createSqlSource: jest.fn(),
     inferSqlSource: jest.fn(),
+    createBigQuerySource: jest.fn(),
+    inferBigQuerySource: jest.fn(),
     inferFromCsv: jest.fn(),
     inferFromJson: jest.fn(),
     testConnection: jest.fn(),

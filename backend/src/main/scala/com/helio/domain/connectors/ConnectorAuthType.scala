@@ -18,6 +18,8 @@ object ConnectorAuthType {
   /** Implemented for the `google_sheets` provider ONLY (HEL-504): a `rest_api` Connector with `config.oauthProvider: "google_sheets"` takes its
    *  bearer token from the owner's Google Sheets grant (HEL-492). Any other provider is refused at create and at read; generic OAuth2 is HEL-595. */
   case object OAuth2 extends ConnectorAuthType("oauth2", true)
+  /** HEL-527: a Google service-account JSON key, stored encrypted as a `connector_credentials` row; only the `bigquery` kind uses it. */
+  case object ServiceAccount extends ConnectorAuthType("service_account", true)
 
-  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2)
+  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount)
 }

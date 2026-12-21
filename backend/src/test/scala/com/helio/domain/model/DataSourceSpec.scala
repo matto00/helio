@@ -59,11 +59,12 @@ class DataSourceSpec extends AnyWordSpec with Matchers {
       ds.kind shouldBe "image"
     }
 
-    "exhaustive pattern matching covers all 7 subtypes" in {
+    "exhaustive pattern matching covers all 8 subtypes" in {
       def describe(ds: DataSource): String = ds match {
         case c: CsvSource    => s"csv:${c.config.path}"
         case r: RestSource   => s"rest:${r.config.connectorId}"
         case s: SqlSource    => s"sql:${s.config.query}"
+        case b: BigQuerySource => s"bigquery:${b.config.projectId}"
         case _: DatasetSource => "dataset"
         case t: TextSource   => s"text:${t.config.path}"
         case p: PdfSource    => s"pdf:${p.config.path}"

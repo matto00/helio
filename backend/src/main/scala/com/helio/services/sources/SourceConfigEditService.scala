@@ -68,6 +68,7 @@ final class SourceConfigEditService(
             Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false)
           }
         }
+      case _: BigQuerySource => Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
       case _ => Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources"))
     }
   }

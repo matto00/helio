@@ -8,6 +8,8 @@ import {
   createStaticSource as createStaticSourceRequest,
   inferSqlSource as inferSqlSourceRequest,
   createSqlSource as createSqlSourceRequest,
+  inferBigQuerySource as inferBigQuerySourceRequest,
+  createBigQuerySource as createBigQuerySourceRequest,
   updateSource as updateSourceRequest,
 } from "../services/dataSourceService";
 import {
@@ -15,6 +17,7 @@ import {
   type RequestErrorKind,
 } from "../../../services/classifyRequestError";
 import type {
+  BigQuerySourceConfigBody,
   DataSource,
   InferredField,
   SourceReferenceSummary,
@@ -105,6 +108,31 @@ export const createSqlSource = createAsyncThunk<
     return result.source;
   } catch (err: unknown) {
     return rejectWithValue(extractErrorMessage(err, "Failed to create SQL source."));
+  }
+});
+
+export const inferBigQuerySource = createAsyncThunk<
+  InferredField[],
+  BigQuerySourceConfigBody,
+  { rejectValue: string }
+>("sources/inferBigQuerySource", async (config, { rejectWithValue }) => {
+  try {
+    return await inferBigQuerySourceRequest(config);
+  } catch (err: unknown) {
+    return rejectWithValue(extractErrorMessage(err, "Failed to read from BigQuery."));
+  }
+});
+
+export const createBigQuerySource = createAsyncThunk<
+  DataSource,
+  { name: string; config: BigQuerySourceConfigBody },
+  { rejectValue: string }
+>("sources/createBigQuerySource", async ({ name, config }, { rejectWithValue }) => {
+  try {
+    const result = await createBigQuerySourceRequest(name, config);
+    return result.source;
+  } catch (err: unknown) {
+    return rejectWithValue(extractErrorMessage(err, "Failed to create BigQuery source."));
   }
 });
 
@@ -287,6 +315,9 @@ const sourcesSlice = createSlice({
         state.items = [...state.items, action.payload];
       })
       .addCase(createSqlSource.fulfilled, (state, action) => {
+        state.items = [...state.items, action.payload];
+      })
+      .addCase(createBigQuerySource.fulfilled, (state, action) => {
         state.items = [...state.items, action.payload];
       })
       .addCase(updateSource.fulfilled, (state, action) => {

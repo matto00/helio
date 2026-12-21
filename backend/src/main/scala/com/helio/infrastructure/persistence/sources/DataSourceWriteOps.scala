@@ -1,7 +1,8 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
-import com.helio.api.protocols.sources.DataSourceConfigCodec
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec}
+import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
 import com.helio.domain.model._
@@ -13,6 +14,7 @@ import spray.json.DefaultJsonProtocol._
 import java.time.Instant
 import java.util.UUID
 import scala.concurrent.Future
+import scala.util.{Failure, Success, Try}
 
 private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
 
@@ -48,6 +50,7 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case c: CsvSource    => DataSourceConfigCodec.encodeCsv(c.config)
       case r: RestSource   => DataSourceConfigCodec.encodeRest(r.config)
       case s: SqlSource    => DataSourceConfigCodec.encodeSql(s.config)
+      case b: BigQuerySource => BigQueryConfigCodec.encode(b.config)
       case _: DatasetSource => "{}"
       case t: TextSource   => DataSourceConfigCodec.encodeText(t.config)
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
@@ -76,16 +79,46 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
     // first: a root add's FK key-share on it conflicts, so the set of pipelines rooted on it is frozen before it is read.
     // (1) the panels. (3) every pipeline rooted on the source, read and locked in one privileged statement because the
     // source's owner cannot see, under RLS, a pipeline another user owns.
-    val action = owned.map(_.id).result.headOption.flatMap {
+    val action = owned.map(r => (r.id, r.sourceType, r.config)).result.headOption.flatMap {
       case None      => DBIO.successful(0)
-      case Some(sid) =>
+      case Some((sid, sourceType, config)) =>
         locks.choose(LockSite.SourceDeleteSourceRow, owned.map(_.id).forUpdate.result.map(_ => ()), DBIO.successful(())) andThen
           PanelRowLocks.lockForDeletion(dataSources = Seq(sid)) andThen
           locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)) andThen
-          owned.delete
+          owned.delete.flatMap(n => deleteBigQueryCredential(n, sourceType, config))
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
   }
+
+  /** HEL-527: a BigQuery source's encrypted key is deleted in the SAME transaction as its row, so no key row outlives its source. Built from the
+   *  public `ConnectorCredentialTable` (no repository instance is needed, so no construction site can skip it). Three paths remove a
+   *  `data_sources` row, and each removes the key: this [[delete]], `WorkspaceTeardownRepository`'s tagged teardown (same transaction), and a user's
+   *  deletion, which cascades both tables (V92). */
+  private def deleteBigQueryCredential(deleted: Int, sourceType: String, config: String): DBIO[Int] =
+    if (deleted > 0 && sourceType == DataSourceKind.BigQuery)
+      Try(UUID.fromString(BigQueryConfigCodec.decode(config).credentialId.value)).toOption match {
+        case Some(credentialId) =>
+          TableQuery[ConnectorCredentialRepository.ConnectorCredentialTable].filter(_.id === credentialId).delete.map(_ => deleted)
+        case None => DBIO.successful(deleted)
+      }
+    else DBIO.successful(deleted)
+
+  /** HEL-527: inserts a source together with its encrypted key in ONE user-context transaction, so a failed source insert leaves no key row
+   *  and a failed key insert leaves no source. `build` makes the source from the new credential's id. The credential repository is a
+   *  parameter (never a defaulted field), so no construction site can silently skip the key. A missing master key fails the Future with
+   *  `ConnectorCredentialEncryptionFailed` before anything is written. */
+  def insertWithCredential[S <: DataSource](user: AuthenticatedUser, credentialRepo: ConnectorCredentialRepository, keyJson: String, sourceId: DataSourceId)(
+      build: ConnectorCredentialId => S
+  ): Future[S] =
+    credentialRepo.insertAction(user.id, s"bigquery:${sourceId.value}", keyJson) match {
+      case Left(err) => Future.failed(ConnectorCredentialEncryptionFailed(err))
+      case Right((credentialInsert, meta)) =>
+        Try(build(meta.id)) match {
+          case Failure(e)      => Future.failed(e)
+          case Success(source) =>
+            ctx.withUserContext(user.id.value)(credentialInsert.andThen(insertRowAction(source)).transactionally).map(_ => source)
+        }
+    }
 
   /** HEL-1796: what has happened to a dataset source's rows and schema since `threshold`, for the patch-set undo's
    *  later-work guard. Counts only (never a row value or id), on the privileged pool so RLS cannot hide a row, like

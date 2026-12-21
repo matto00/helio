@@ -1,0 +1,9 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=BigQueryForm.test
+
+Test Suites: 1 passed, 1 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        4.455 s, estimated 8 s
+Ran all test suites matching BigQueryForm.test.

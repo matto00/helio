@@ -9,7 +9,7 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
 
   "ConnectorBrandRegistry.all" should {
 
-    "hold the 7 generic brands in picker order with their auth types" in {
+    "hold the 8 generic brands in picker order with their auth types" in {
       ConnectorBrandRegistry.all.map(b => (b.id, b.authTypes.map(_.wire))) shouldBe Vector(
         "rest_api" -> Vector("none", "bearer", "api_key"),
         "csv"      -> Vector("none"),
@@ -17,7 +17,8 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
         "sql"      -> Vector("basic"),
         "text"     -> Vector("none"),
         "pdf"      -> Vector("none"),
-        "image"    -> Vector("none")
+        "image"    -> Vector("none"),
+        "bigquery" -> Vector("service_account")
       )
     }
 

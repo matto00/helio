@@ -26,8 +26,10 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         refreshSql(s, user)
       case Some(r: RestSource) =>
         refreshRest(r, user)
+      case Some(b: BigQuerySource) =>
+        refreshBigQuery(b, user)
       case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api and sql sources via this endpoint")))
+        Future.successful(Left(ServiceError.BadRequest("refresh is only supported for rest_api, sql and bigquery sources via this endpoint")))
     }.map {
       case r @ Right(_) =>
         audit(Some(sourceId.value), user, "data_source.refresh")
@@ -73,8 +75,10 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         previewSql(s, user)
       case Some(r: RestSource) =>
         previewRest(r, user)
+      case Some(b: BigQuerySource) =>
+        previewBigQuery(b)
       case Some(_) =>
-        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api and sql sources via this endpoint")))
+        Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api, sql and bigquery sources via this endpoint")))
     }
 
   private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =

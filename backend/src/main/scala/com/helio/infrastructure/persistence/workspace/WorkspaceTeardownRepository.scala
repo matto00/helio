@@ -1,6 +1,9 @@
 package com.helio.infrastructure.persistence.workspace
 
+import com.helio.api.protocols.sources.BigQueryConfigCodec
+import com.helio.domain.model.DataSourceKind
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinitionLocks}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
@@ -14,6 +17,7 @@ import slick.jdbc.PostgresProfile.api._
 
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.Try
 
 /** HEL-366: tag-scoped bulk teardown — plan computation AND execution inside
  *  a single app-pool DB transaction (design.md Decision 3's hard constraint).
@@ -161,7 +165,13 @@ class WorkspaceTeardownRepository(
           val sourceIds    = taggedSources.map(_.id).toSet
           val dashboardIds = taggedDashboards.map(_.id).toSet
           val deletePipelines  = pipelinesTable.filter(_.id.inSet(pipelineIds)).delete
-          val deleteSources    = dataSourcesTable.filter(_.id.inSet(sourceIds)).delete
+          // HEL-527: a tagged BigQuery source's encrypted key goes in the same transaction as its row (no orphaned key).
+          val bigQueryCredentialIds = taggedSources.filter(_.sourceType == DataSourceKind.BigQuery).flatMap { s =>
+            Try(UUID.fromString(BigQueryConfigCodec.decode(s.config).credentialId.value)).toOption
+          }.toSet
+          val deleteSources    =
+            dataSourcesTable.filter(_.id.inSet(sourceIds)).delete andThen
+              TableQuery[ConnectorCredentialRepository.ConnectorCredentialTable].filter(_.id.inSet(bigQueryCredentialIds)).delete
           // Dashboards have no cross-resource dependent to sequence around
           // (see the constructor-site comment above) -- deleted alongside
           // the other two, panels cascade via their own pre-existing FK.

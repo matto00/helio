@@ -10,7 +10,8 @@
     { "$ref": "#/$defs/StaticSourceResponse" },
     { "$ref": "#/$defs/TextSourceResponse" },
     { "$ref": "#/$defs/PdfSourceResponse" },
-    { "$ref": "#/$defs/ImageSourceResponse" }
+    { "$ref": "#/$defs/ImageSourceResponse" },
+    { "$ref": "#/$defs/BigQuerySourceResponse" }
   ],
   "$defs": {
     "RestRateLimit": {
@@ -257,6 +258,42 @@
         "reason": { "enum": ["page_size_clamped", "next_path_missing"] },
         "message": { "type": "string" },
         "observedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "BigQuerySourceResponse": {
+      "description": "HEL-527: a Google BigQuery source. The service-account key is never returned: config carries the key's clientEmail and hasServiceAccountKey instead.",
+      "type": "object",
+      "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "type": { "const": "bigquery" },
+        "config": {
+          "type": "object",
+          "required": ["projectId", "clientEmail", "hasServiceAccountKey"],
+          "properties": {
+            "projectId": { "type": "string" },
+            "dataset": {
+              "type": "string",
+              "description": "Table mode: with table; exclusive with query."
+            },
+            "table": { "type": "string" },
+            "query": {
+              "type": "string",
+              "description": "Query mode: a read-only SELECT; exclusive with dataset and table."
+            },
+            "location": { "type": "string" },
+            "rowCap": { "type": "integer", "minimum": 1, "maximum": 25000 },
+            "clientEmail": { "type": "string" },
+            "hasServiceAccountKey": { "const": true }
+          },
+          "additionalProperties": false
+        },
+        "tag": { "type": "string" },
+        "inferredSchema": { "type": "array" }
       },
       "additionalProperties": false
     },

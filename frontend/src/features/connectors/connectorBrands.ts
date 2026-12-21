@@ -41,4 +41,5 @@ export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
   generic("text", "Text/Markdown", "file", ["none"], "file-text"),
   generic("pdf", "PDF", "file", ["none"], "file"),
   generic("image", "Image", "file", ["none"], "image"),
+  generic("bigquery", "Google BigQuery", "http", ["service_account"], "warehouse"),
 ];

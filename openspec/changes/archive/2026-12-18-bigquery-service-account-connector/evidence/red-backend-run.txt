@@ -1,0 +1,212 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/)
+[info] compiling 918 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:83:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/api/http/RateLimitDirective.scala:52:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(key: String) extends Credential
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/domain/connectors/SqlConnectionPool.scala:26:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Idle(pooled: PooledConnection, returnedAt: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/dashboards/DashboardPanelStatusService.scala:48:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Resolved(panelId: String, output: Output, pipeline: Pipeline)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/patchsets/RefinementService.scala:55:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class AttemptOutcome(patchSet: PatchSet, finalResponseText: String, tokens: TokenUsage)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:69:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class GroundedContext(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/proposals/DashboardAuthoringService.scala:81:39: The outer reference in this type test cannot be checked at run time.
+[warn]   private[proposals] final case class AttemptOutcome(proposal: DashboardProposal, warnings: Vector[String], finalResponseText: String, tokens: TokenUsage)
+[warn]                                       ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextComputations.scala:193:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ColumnFold(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/main/scala/com/helio/services/workspace/WorkspaceContextJoinHints.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class JoinCandidate(outputId: String, column: WorkspaceContextColumn, stats: WorkspaceContextColumnStats)
+[warn]                            ^
+[warn] 3 deprecations (since 1.0.0)
+[warn] 5 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 10 deprecations (since Akka HTTP 10.1.11)
+[warn] 19 deprecations in total; re-run with -deprecation for details
+[warn] 14 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1425 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:5:8: object BigQuerySourceConfig is not a member of package com.helio.domain.model
+[error] import com.helio.domain.model.{BigQuerySourceConfig, DataFieldType}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:25:13: not found: type BigQueryConnectorDriver
+[error]   ) extends BigQueryConnectorDriver(null, (_: String) => scala.util.Success(Array(java.net.InetAddress.getByName("127.0.0.1"))), (_, _) => false, total)(bqSystem) {
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:25:37: no arguments allowed for nullary constructor Object: (): Object
+[error]   ) extends BigQueryConnectorDriver(null, (_: String) => scala.util.Success(Array(java.net.InetAddress.getByName("127.0.0.1"))), (_, _) => false, total)(bqSystem) {
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:27:129: not found: type ServiceAccountKey
+[error]     override protected def loadKey(config: BigQuerySourceConfig, ownerId: com.helio.domain.model.UserId): Future[Either[String, ServiceAccountKey]] =
+[error]                                                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:27:44: not found: type BigQuerySourceConfig
+[error]     override protected def loadKey(config: BigQuerySourceConfig, ownerId: com.helio.domain.model.UserId): Future[Either[String, ServiceAccountKey]] =
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:28:25: not found: value ServiceAccountKey
+[error]       Future.successful(ServiceAccountKey.parse(keyText))
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:29:45: not found: type ServiceAccountKey
+[error]     override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = token
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:3:8: object BigQuerySourceConfig is not a member of package com.helio.domain.model
+[error] import com.helio.domain.model.{AuthenticatedUser, BigQuerySourceConfig, ConnectorCredentialId, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:34:24: not found: type BigQueryConnectorDriver
+[error]   private def fetch(d: BigQueryConnectorDriver, c: BigQuerySourceConfig, max: Int = 100) = await(d.fetch(c, max, ConnectorResolveContext.Owned(caller)))
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:34:52: not found: type BigQuerySourceConfig
+[error]   private def fetch(d: BigQueryConnectorDriver, c: BigQuerySourceConfig, max: Int = 100) = await(d.fetch(c, max, ConnectorResolveContext.Owned(caller)))
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:35:24: not found: type BigQueryConnectorDriver
+[error]   private def infer(d: BigQueryConnectorDriver, c: BigQuerySourceConfig) = await(d.inferSchema(c, ConnectorResolveContext.Owned(caller)))
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:35:52: not found: type BigQuerySourceConfig
+[error]   private def infer(d: BigQueryConnectorDriver, c: BigQuerySourceConfig) = await(d.inferSchema(c, ConnectorResolveContext.Owned(caller)))
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:48:15: not found: value ServiceAccountKey
+[error]       val k = ServiceAccountKey.parse(validKeyJson).toOption.get
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:54:17: not found: value ServiceAccountKey
+[error]         val r = ServiceAccountKey.parse(bad)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:60:7: not found: value ServiceAccountKey
+[error]       ServiceAccountKey.parse(keyJson(Map("token_uri" -> JsString("http://169.254.169.254/token")))).isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:61:7: not found: value ServiceAccountKey
+[error]       ServiceAccountKey.parse(keyJson(Map("universe_domain" -> JsString("evil.example")))).isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:62:7: not found: value ServiceAccountKey
+[error]       ServiceAccountKey.parse(keyJson(Map("token_uri" -> JsString("https://oauth2.googleapis.com/token"), "universe_domain" -> JsString("googleapis.com")))).isRight shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:68:19: not found: value BigQueryConnectorDriver
+[error]       val creds = BigQueryConnectorDriver.scopedCredentials(ServiceAccountKey.parse(validKeyJson).toOption.get)
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:68:61: not found: value ServiceAccountKey
+[error]       val creds = BigQueryConnectorDriver.scopedCredentials(ServiceAccountKey.parse(validKeyJson).toOption.get)
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:83:6: not found: type BigQuerySourceConfig
+[error]   ): BigQuerySourceConfig =
+[error]      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:205:19: not found: type BigQueryConnectorDriver
+[error]       val d = new BigQueryConnectorDriver(null, (_: String) => scala.util.Success(Array(java.net.InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds)(bqSystem) {
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:207:48: not found: type BigQuerySourceConfig
+[error]         override protected def loadKey(config: BigQuerySourceConfig, ownerId: com.helio.domain.model.UserId) = Future.successful(ServiceAccountKey.parse(validKeyJson))
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:207:130: not found: value ServiceAccountKey
+[error]         override protected def loadKey(config: BigQuerySourceConfig, ownerId: com.helio.domain.model.UserId) = Future.successful(ServiceAccountKey.parse(validKeyJson))
+[error]                                                                                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryConnectorDriverSpec.scala:250:30: value testConnection is not a member of BigQueryConnectorDriverSpec.this.TestDriver
+[error]       await(new TestDriver().testConnection(cfg(), ConnectorResolveContext.Owned(caller))) shouldBe Right(())
+[error]                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:84:5: not found: value BigQuerySourceConfig
+[error]     BigQuerySourceConfig("my-project", dataset, table, query, location, rowCap, ConnectorCredentialId("cred-1"), "sa@my-project.iam.gserviceaccount.com")
+[error]     ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:3:8: object BigQueryCreateSourceRequest is not a member of package com.helio.api.protocols.sources
+[error] import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, BigQuerySourceConfigPayload, DataSourceProtocol, DataSourceResponse}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:4:8: object BigQueryConnectorDriver is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.{BigQueryConnectorDriver, BigQueryStub, ServiceAccountKey}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:40:23: not found: type BigQueryConnectorDriver
+[error]   private var driver: BigQueryConnectorDriver = _
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:56:18: not found: type BigQueryConnectorDriver
+[error]     driver = new BigQueryConnectorDriver(creds, (_: String) => scala.util.Success(Array(java.net.InetAddress.getByName("127.0.0.1"))), (_, _) => false)(bqSystem) {
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:58:47: not found: type ServiceAccountKey
+[error]       override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:60:57: unknown parameter name: bigQuery
+[error]     service = new SourceService(sources, null, bigQuery = driver)
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:5: not found: value BigQuerySourceConfigPayload
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:33: not found: value projectId
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:67: reassignment to val
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:84: reassignment to val
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:99: reassignment to val
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:78:108: not found: value serviceAccountKey
+[error]     BigQuerySourceConfigPayload(projectId = "my-project", dataset = dataset, table = table, query = query, serviceAccountKey = Some(key))
+[error]                                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:80:25: not found: type BigQuerySourceConfigPayload
+[error]   private def create(p: BigQuerySourceConfigPayload, name: String = "bq") =
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:81:19: value createBigQuery is not a member of com.helio.services.sources.SourceService
+[error]     await(service.createBigQuery(BigQueryCreateSourceRequest(name, "bigquery", p), user))
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:81:34: not found: value BigQueryCreateSourceRequest
+[error]     await(service.createBigQuery(BigQueryCreateSourceRequest(name, "bigquery", p), user))
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:139:25: not found: type BigQueryConnectorDriver
+[error]       val failing = new BigQueryConnectorDriver(creds, (_: String) => scala.util.Success(Array(java.net.InetAddress.getByName("127.0.0.1"))), (_, _) => false)(bqSystem) {
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:141:49: not found: type ServiceAccountKey
+[error]         override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] =
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:144:59: unknown parameter name: bigQuery
+[error]       val svc = new SourceService(sources, null, bigQuery = failing)
+[error]                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:171:22: not found: type BigQuerySource
+[error]       src shouldBe a[BigQuerySource]
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:180:77: not found: type BigQuerySource
+[error]       val credId  = await(sources.findByIdOwned(id, user)).get.asInstanceOf[BigQuerySource].config.credentialId
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:190:49: value insertWithCredential is not a member of com.helio.infrastructure.persistence.sources.DataSourceRepository
+[error]       val failed = scala.util.Try(await(sources.insertWithCredential(user, creds, validKeyJson) { cid =>
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:192:9: not found: value BigQuerySource
+[error]         BigQuerySource(DataSourceId(UUID.randomUUID().toString), "bad-owner", UserId("not-a-uuid"), now, now,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:193:11: not found: value BigQuerySourceConfig
+[error]           BigQuerySourceConfig("p", None, None, Some("SELECT 1"), None, None, cid, "e@x"))
+[error]           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:205:95: unknown parameter name: bigQuery
+[error]       val engine  = new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/")), bigQuery = driver)(scala.concurrent.ExecutionContext.global)
+[error]                                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:208:13: value truncated is not a member of Any
+[error]       stats.truncated shouldBe false
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/src/test/scala/com/helio/services/sources/BigQuerySourceServiceSpec.scala:214:186: unknown parameter name: bigQuery
+[error]       val sampler = new SourceSampleService(sources, new LocalFileSystem(Paths.get("/")), null, bqSystem, ContentSourceSupport.defaultResolveHost, (_, _) => false, null, null, bigQuery = driver)(bqEc)
+[error]                                                                                                                                                                                          ^
+[warn] two warnings found
+[error] 51 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.BigQueryConnectorDriverSpec, com.helio.domain.connectors.ReadOnlySqlGuardBigQuerySpec, com.helio.services.sources.BigQuerySourceServiceSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.BigQueryConnectorDriverSpec
+[error]   - com.helio.domain.connectors.ReadOnlySqlGuardBigQuerySpec
+[error]   - com.helio.services.sources.BigQuerySourceServiceSpec
+[error] Available tests:

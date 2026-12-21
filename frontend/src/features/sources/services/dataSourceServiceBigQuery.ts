@@ -1,0 +1,37 @@
+import type { BigQuerySourceConfigBody, DataSource, InferredField } from "../types/dataSource";
+import { httpClient } from "../../../services/httpClient";
+
+// HEL-527: the BigQuery requests. The service-account key travels in `config.serviceAccountKey` on each of these
+// requests (write-only: no response ever carries it), so the form clears it after a save. The connection test is
+// `testConnection("bigquery", config)` in dataSourceServiceCreate.ts (a dry run, which bills nothing).
+
+interface CreateBigQueryResponse {
+  source: DataSource;
+  fetchError: string | null;
+}
+
+interface InferBigQueryResponse {
+  fields: InferredField[];
+}
+
+export async function inferBigQuerySource(
+  config: BigQuerySourceConfigBody,
+): Promise<InferredField[]> {
+  const response = await httpClient.post<InferBigQueryResponse>("/api/sources/infer", {
+    type: "bigquery",
+    config,
+  });
+  return response.data.fields;
+}
+
+export async function createBigQuerySource(
+  name: string,
+  config: BigQuerySourceConfigBody,
+): Promise<CreateBigQueryResponse> {
+  const response = await httpClient.post<CreateBigQueryResponse>("/api/sources", {
+    name,
+    type: "bigquery",
+    config,
+  });
+  return response.data;
+}

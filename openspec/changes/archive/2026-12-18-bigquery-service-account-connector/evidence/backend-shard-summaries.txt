@@ -1,0 +1,19 @@
+# backend shard summaries (full logs in lane scratch; each line is the runner's own summary)
+## shard-domain
+[info] - should declare oauth2 as not implemented and every other value as implemented *** FAILED ***
+[info] Suites: completed 266, aborted 0
+[info] Tests: succeeded 4710, failed 1, canceled 10, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+## shard-services
+[info] - should match exactly the nineteen allow-listed files, each for its documented reason *** FAILED ***
+[info] - should reports accurate passed/warnFailed/errorFailed counts and only the FAILED results' details
+[info] Suites: completed 393, aborted 0
+[info] Tests: succeeded 3768, failed 1, canceled 6, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+## shard-api-infra
+[info] - should recover a FAILED inner Future from the executor as an isError tool_result and continue the loop to FinalResponse
+[info] Suites: completed 564, aborted 0
+[info] Tests: succeeded 5248, failed 0, canceled 0, ignored 0, pending 0
+## cred
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0

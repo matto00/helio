@@ -10,10 +10,19 @@
 // HEL-1096: `DeniedPipelineResponse.reasons` reuses the pipelines feature's `CostReason` type
 // verbatim -- see that type's own doc for why (one shape, one deny-copy mapping).
 import type { CostReason } from "../../pipelines/types/pipelineStep";
+import type { BigQuerySourceConfig, BigQuerySourceConfigBody } from "./bigQuerySourceConfig";
 
 // HEL-1073: the API returns "dataset" on read; "static" is still accepted on
 // write for one minor release as a legacy alias (backend `DataSourceKind.canonicalize`).
-export type DataSourceKind = "csv" | "rest_api" | "sql" | "dataset" | "text" | "pdf" | "image";
+export type DataSourceKind =
+  | "csv"
+  | "rest_api"
+  | "sql"
+  | "dataset"
+  | "text"
+  | "pdf"
+  | "image"
+  | "bigquery";
 
 export interface CsvSourceConfig {
   path: string;
@@ -101,6 +110,14 @@ export interface SqlSource extends DataSourceBase {
   config: SqlSourceConfig;
 }
 
+export type { BigQuerySourceConfig, BigQuerySourceConfigBody };
+
+// HEL-527: a Google BigQuery source (config in `bigQuerySourceConfig.ts`).
+export interface BigQuerySource extends DataSourceBase {
+  type: "bigquery";
+  config: BigQuerySourceConfig;
+}
+
 export interface DatasetSource extends DataSourceBase {
   type: "dataset";
 }
@@ -151,7 +168,8 @@ export type DataSource =
   | DatasetSource
   | TextSource
   | PdfSource
-  | ImageSource;
+  | ImageSource
+  | BigQuerySource;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we
 // lift them out of the call sites.

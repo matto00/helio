@@ -1,0 +1,19 @@
+
+Running 5 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel527-indicator-light-1797840691183-75203@example.test
+HEL527-INDICATOR {"theme":"light","indicator":"rgb(239, 236, 230)","backdrop":"rgb(255, 255, 255)","ratio":1.1790493202689154}
+  ✓  1 [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light (5.4s)
+[HEL-1300 e2e] throwaway user: hel527-indicator-dark-1797840696134-94971@example.test
+HEL527-INDICATOR {"theme":"dark","indicator":"rgb(22, 21, 20)","backdrop":"rgb(38, 35, 32)","ratio":1.1669164125647125}
+  ✓  2 [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark (4.8s)
+[HEL-1300 e2e] throwaway user: hel527-failsave-1797840700987-49964@example.test
+  ✓  3 [dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input (5.9s)
+[HEL-1300 e2e] throwaway user: hel527-form-1797840706914-53239@example.test
+  ✓  4 [dev] › e2e/hel527-bigquery-source.spec.ts:91:7 › HEL-527 BigQuery source form › the BigQuery tile shows the BigQuery form with no Preview schema step (5.3s)
+[HEL-1300 e2e] throwaway user: hel527-badkey-1797840712218-1158@example.test
+  ✓  5 [dev] › e2e/hel527-bigquery-source.spec.ts:109:7 › HEL-527 BigQuery source form › a malformed key gets a 400 that does not echo it (5.1s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+  5 passed (27.4s)

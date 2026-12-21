@@ -42,6 +42,9 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val csvSourceUrlConfigPayloadFormat: RootJsonFormat[CsvSourceUrlConfigPayload] = jsonFormat1(CsvSourceUrlConfigPayload.apply)
   implicit val csvSourceUrlRequestFormat: RootJsonFormat[CsvSourceUrlRequest]             = jsonFormat4(CsvSourceUrlRequest.apply)
   implicit val sqlSourceConfigPayloadFormat: RootJsonFormat[SqlSourceConfigPayload]   = jsonFormat9(SqlSourceConfigPayload.apply)
+  implicit val bigQuerySourceConfigPayloadFormat: RootJsonFormat[BigQuerySourceConfigPayload] = jsonFormat9(BigQuerySourceConfigPayload.apply)
+  implicit val bigQueryCreateSourceRequestFormat: RootJsonFormat[BigQueryCreateSourceRequest] = jsonFormat3(BigQueryCreateSourceRequest.apply)
+  implicit val bigQueryInferRequestFormat: RootJsonFormat[BigQueryInferRequest] = jsonFormat2(BigQueryInferRequest.apply)
   implicit val restApiAuthPayloadFormat: RootJsonFormat[RestApiAuthPayload]           = jsonFormat5(RestApiAuthPayload.apply)
   implicit val restApiConfigPayloadFormat: RootJsonFormat[RestApiConfigPayload]       = jsonFormat16(RestApiConfigPayload.apply)
   implicit val fieldOverridePayloadFormat: RootJsonFormat[FieldOverridePayload]       = jsonFormat3(FieldOverridePayload.apply)
@@ -60,6 +63,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   private implicit val pagingWarningResponseFormat: RootJsonFormat[PagingWarningResponse] = jsonFormat3(PagingWarningResponse.apply)
   private val restSourceResponseFormat: RootJsonFormat[RestSourceResponse]     = jsonFormat8(RestSourceResponse.apply)
   private val sqlSourceResponseFormat: RootJsonFormat[SqlSourceResponse]       = jsonFormat7(SqlSourceResponse.apply)
+  private val bigQuerySourceResponseFormat: RootJsonFormat[BigQuerySourceResponse] = jsonFormat7(BigQuerySourceResponse.apply)
   private val staticSourceResponseFormat: RootJsonFormat[StaticSourceResponse] = jsonFormat6(StaticSourceResponse.apply)
   private val textSourceResponseFormat: RootJsonFormat[TextSourceResponse]     = jsonFormat7(TextSourceResponse.apply)
   private val pdfSourceResponseFormat: RootJsonFormat[PdfSourceResponse]       = jsonFormat7(PdfSourceResponse.apply)
@@ -77,6 +81,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
         case c: CsvSourceResponse    => csvSourceResponseFormat.write(c).asJsObject
         case r: RestSourceResponse   => restSourceResponseFormat.write(r).asJsObject
         case s: SqlSourceResponse    => sqlSourceResponseFormat.write(s).asJsObject
+        case b: BigQuerySourceResponse => bigQuerySourceResponseFormat.write(b).asJsObject
         case s: StaticSourceResponse => staticSourceResponseFormat.write(s).asJsObject
         case t: TextSourceResponse   => textSourceResponseFormat.write(t).asJsObject
         case p: PdfSourceResponse    => pdfSourceResponseFormat.write(p).asJsObject
@@ -89,6 +94,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
       case Some(JsString(DataSourceKind.Csv))     => csvSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.RestApi)) => restSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Sql))     => sqlSourceResponseFormat.read(json)
+      case Some(JsString(DataSourceKind.BigQuery)) => bigQuerySourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Static | DataSourceKind.Dataset)) => staticSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Text))    => textSourceResponseFormat.read(json)
       case Some(JsString(DataSourceKind.Pdf))     => pdfSourceResponseFormat.read(json)
