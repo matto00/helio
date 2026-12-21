@@ -29,12 +29,14 @@ challenge, and SHALL answer `503` with code `GOOGLE_SHEETS_UNAVAILABLE` when the
 
 The callback SHALL consume a state only for the signed-in user who started it, once, before its expiry, and before
 any call to Google; it SHALL store tokens only when Google granted the read-only scope, granted no scope outside the
-allowed set, and returned a refresh token; and it SHALL redirect to the app origin with a status code, never a token.
+allowed set, and returned a refresh token; and it SHALL redirect to the app's `/home` route on the app origin with a
+status code (`/home?googleSheets=<status>`), never a token. The target SHALL be a path the single-page app serves, so
+the status survives the landing; `/` is the static landing page and drops the query.
 
 #### Scenario: Successful grant
 - **WHEN** the user who started the flow returns with a valid state and code, and Google grants the read-only scope
   with a refresh token
-- **THEN** the tokens are stored encrypted for that user and the response is a `302` to the app with
+- **THEN** the tokens are stored encrypted for that user and the response is a `302` to `<app origin>/home` with
   `googleSheets=connected`
 
 #### Scenario: State from another user
@@ -61,6 +63,10 @@ allowed set, and returned a refresh token; and it SHALL redirect to the app orig
 #### Scenario: Login flow unchanged
 - **WHEN** a user signs in with Google after this change
 - **THEN** the login consent URL still requests `openid email profile` and login behaves exactly as before
+
+#### Scenario: The status survives the landing
+- **WHEN** a signed-in browser follows the callback's redirect
+- **THEN** the single-page app loads at `/home` with the `googleSheets` parameter still in the URL
 
 ### Requirement: Token refresh helper
 
