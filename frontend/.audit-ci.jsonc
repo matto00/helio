@@ -65,5 +65,18 @@
     "GHSA-fc5q-39xc-vjpf|vite>*",
     "GHSA-fc5q-39xc-vjpf|vite-plugin-pwa>*",
     "GHSA-fc5q-39xc-vjpf|workbox-build>*",
+    // HEL-2220: GHSA-wp8c-jm64-5g84 (parse5 denial of service through incorrect low-surrogate pairing,
+    // >=7.0.0 <8.1.1) -- dev-only: `npm audit --omit=dev` is unaffected. Two routes reach parse5 7.3.0:
+    // jest-environment-jsdom (30.5.2, the latest, still requires jsdom ^26, which needs parse5 7, so no
+    // patched path exists), and the direct exact dev pin used by scripts/lib/hosting-headers.cjs (HEL-1859),
+    // which parses only Helio's own built HTML. Moving that pin to 8.x (ESM-only, tokenizer subclass) is its
+    // own change with the hosting-headers selftest. Entries are path-scoped as for picomatch above; the bare
+    // "parse5" entry is the direct dependency only (no wildcard). Review-by 2027-01-31; remove once
+    // jest-environment-jsdom moves to parse5 >= 8.1.1 and the direct pin is bumped.
+    "GHSA-wp8c-jm64-5g84|jest-environment-jsdom>*",
+    "GHSA-wp8c-jm64-5g84|@jest/environment-jsdom-abstract>*",
+    "GHSA-wp8c-jm64-5g84|@types/jsdom>*",
+    "GHSA-wp8c-jm64-5g84|jsdom>*",
+    "GHSA-wp8c-jm64-5g84|parse5",
   ],
 }
