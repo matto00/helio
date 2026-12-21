@@ -2,6 +2,7 @@ package com.helio.spark
 
 import com.helio.domain._
 import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadStats}
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.steps.SecondaryInput
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository

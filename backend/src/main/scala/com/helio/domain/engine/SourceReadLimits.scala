@@ -22,6 +22,32 @@ object SourceReadLimits {
   /** D11: the JSON-value budget of an opt-in (raised body limit) 2xx body, from `LargeReadHeapSpec` (`measurements.md`). */
   val MaxJsonValues: Long = 750000L
 
+  /** HEL-2205 D1: the characters of a flattened name that cost nothing (a name is already priced by the reply that spells its parts). */
+  val NestedNameFreeChars: Long = 64L
+
+  /** HEL-2205 D1: the most counted characters past [[NestedNameFreeChars]] that the nested names of one batch may repeat (summed over every name and row). */
+  val MaxNestedNameExcessChars: Long = 4L * 1024L * 1024L
+
+  /** The most counted characters (none free) that the distinct nested names of one batch may hold: the longest reply that could spell them out. */
+  val MaxDistinctNestedNameChars: Long = MaxResponseBytesCeiling
+
+  /** HEL-2205: the fixed message of a batch whose nested names are over a limit; it quotes no key. */
+  val NestedNamesTooLongMessage: String =
+    "The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); " +
+      "set the root selector below the long names, or select fewer records"
+
+  /** HEL-2205 D1: the length of `s` as written in JSON, at most: a control character counts 6, a quote or backslash 2, any other character 1. */
+  def jsonCountedLength(s: String): Long = {
+    var total = 0L
+    var i     = 0
+    while (i < s.length) {
+      val c = s.charAt(i)
+      total += (if (c < ' ') 6L else if (c == '"' || c == '\\') 2L else 1L)
+      i += 1
+    }
+    total
+  }
+
   /** D5: concurrent opt-in reads per instance: max(1, min(4, floor(192 MB / worst in-permit))), `measurements.md`. */
   val LargeReadPermits: Int = 1
 
@@ -85,7 +111,7 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e == NestedNamesTooLongMessage || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix)
   }

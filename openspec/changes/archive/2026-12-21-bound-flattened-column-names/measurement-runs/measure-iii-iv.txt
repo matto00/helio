@@ -1,0 +1,9 @@
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+rows=1 detectMapPaths=accepted (0 map paths)
+file schema body=14664964 chars threads=1 live=0MB heapBefore=146MB -> HashMap(ok -> 1) in 3365 ms
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+classify before 382 ms; detectMapPaths now 462 ms; leaves 193 ms; added 13.8% of flattening
+classify before 364 ms; detectMapPaths now 433 ms; leaves 191 ms; added 12.5% of flattening
+classify before 329 ms; detectMapPaths now 467 ms; leaves 196 ms; added 26.3% of flattening
+classify before 391 ms; detectMapPaths now 421 ms; leaves 186 ms; added 5.2% of flattening
+sink=10500000

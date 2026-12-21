@@ -1,0 +1,10 @@
+flat fields=930000 parent=0 schema body=8370003 chars threads=1 live=0MB heapBefore=15MB -> HashMap(ok -> 1) in 4190 ms
+letters fields=930000 parent=13 schema body=8370021 chars threads=1 live=0MB heapBefore=15MB -> HashMap(ok -> 1) in 4580 ms
+cjk fields=930000 parent=13 schema body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 4410 ms
+caps fields=930000 parent=13 schema body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 4841 ms
+ctl fields=930000 parent=13 schema body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 3919 ms
+flat fields=930000 parent=0 rows body=8370003 chars threads=1 live=0MB heapBefore=15MB -> HashMap(ok -> 1) in 2168 ms
+letters fields=930000 parent=13 rows body=8370021 chars threads=1 live=0MB heapBefore=15MB -> HashMap(ok -> 1) in 2213 ms
+cjk fields=930000 parent=13 rows body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 2478 ms
+caps fields=930000 parent=13 rows body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 2535 ms
+ctl fields=930000 parent=13 rows body=8370021 chars threads=1 live=0MB heapBefore=23MB -> HashMap(ok -> 1) in 2447 ms

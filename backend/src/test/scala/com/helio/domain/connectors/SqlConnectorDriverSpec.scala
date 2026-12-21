@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.connectors.ConnectorFieldDescriptor
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.connectors.ConnectorMetadata
 import com.helio.domain.connectors.{ConnectorDriver, SqlConnectorDriver}
 import com.helio.domain.model.SqlSourceConfig
