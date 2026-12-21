@@ -97,21 +97,21 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
   private def previewRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
     // HEL-1012 D5: the head of rows is extracted INSIDE the large-read permit (`fetchExtract`), so the full body and parsed document are
     // released only once the 10 displayed rows exist. HEL-311: a `Left` is already a curated category message, passed through as-is.
-    connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.rowsForConfig(json, source.config).map(previewHead)).map {
+    connector.fetchExtract(source.config, ConnectorResolveContext.Owned(user))(json => connector.rowsForConfig(json, source.config).flatMap(previewHead)).map {
       case Left(err)   => Left(SourceReadRefusal.namedConnectorFailure(err, source.name)) // HEL-1961: a limit message names the source
       case Right(rows) => Right(PreviewSourceResponse(rows, Vector.empty))
     }
 
   /** HEL-599 D5 / HEL-1015 D1/D6: the 10 displayed rows, flattened over the classification of the FULL batch (classifying only the displayed rows
    *  would re-create the three-way divergence with inference, which always classifies over the full batch). A broken `rootSelector` is a `Left`
-   *  upstream. Non-object rows pass through unchanged, as in `jsRowToRow`. */
-  private def previewHead(jsRows: Vector[JsValue]): Vector[JsValue] = {
-    val mapPaths = JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o })
-    jsRows.take(10).map {
-      case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
-      case other         => other
+   *  upstream. Non-object rows pass through unchanged, as in `jsRowToRow`. A batch whose nested names are over the limit is the limit's `Left` (HEL-2205). */
+  private def previewHead(jsRows: Vector[JsValue]): Either[String, Vector[JsValue]] =
+    JsonFlattener.detectMapPaths(jsRows.collect { case o: JsObject => o }).map { mapPaths =>
+      jsRows.take(10).map {
+        case obj: JsObject => JsonFlattener.flattenJsObject(obj, mapPaths)
+        case other         => other
+      }
     }
-  }
 
   /** HEL-904 (design.md line 92): writes the re-inferred schema straight onto the source's own
    *  `inferred_schema` column via `DataSourceRepository.upsertInferredSchema` — there is no

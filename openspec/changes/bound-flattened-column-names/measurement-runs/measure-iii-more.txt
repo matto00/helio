@@ -1,0 +1,10 @@
+classify before 366 ms; detectMapPaths now 399 ms; leaves 175 ms; added 5.9% of flattening
+classify before 357 ms; detectMapPaths now 441 ms; leaves 183 ms; added 15.6% of flattening
+classify before 340 ms; detectMapPaths now 388 ms; leaves 176 ms; added 9.3% of flattening
+classify before 359 ms; detectMapPaths now 427 ms; leaves 185 ms; added 12.6% of flattening
+sink=10500000
+classify before 395 ms; detectMapPaths now 412 ms; leaves 181 ms; added 3.0% of flattening
+classify before 359 ms; detectMapPaths now 434 ms; leaves 181 ms; added 13.9% of flattening
+classify before 360 ms; detectMapPaths now 413 ms; leaves 183 ms; added 9.8% of flattening
+classify before 337 ms; detectMapPaths now 464 ms; leaves 188 ms; added 24.2% of flattening
+sink=10500000

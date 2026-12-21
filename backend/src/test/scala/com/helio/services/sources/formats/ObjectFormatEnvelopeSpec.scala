@@ -2,6 +2,7 @@ package com.helio.services.sources.formats
 
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata, ConnectorResolveContext, ConnectorTransport, FetchOutcome, SyncMarker}
 import com.helio.domain.engine.SchemaInferenceEngine
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
@@ -73,7 +74,7 @@ class ObjectFormatEnvelopeSpec extends AnyWordSpec with Matchers {
 
   "inference over parsed rows" should {
     def schemaOf(bytes: Array[Byte], key: String) =
-      ObjectFormatParser.parse(bytes, ObjectFormat.resolve(None, key).toOption.get, Caps.Default, settings).map(rows => SchemaInferenceEngine.inferSchemaFromRows(rows)).map(_.fields.map(f => (f.name, f.dataType, f.nullable)).toSet)
+      ObjectFormatParser.parse(bytes, ObjectFormat.resolve(None, key).toOption.get, Caps.Default, settings).map(rows => unwrap(SchemaInferenceEngine.inferSchemaFromRows(rows))).map(_.fields.map(f => (f.name, f.dataType, f.nullable)).toSet)
 
     "name the columns, their types and nullability for JSON, NDJSON and Parquet alike" in {
       val json   = schemaOf("""[{"id":1,"name":"a"},{"id":2,"name":null}]""".getBytes("UTF-8"), "x.json")

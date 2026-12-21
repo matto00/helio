@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.model.DataFieldType
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata}
 import com.helio.domain.engine.SchemaInferenceEngine
 import com.helio.domain.model.InferredSchema

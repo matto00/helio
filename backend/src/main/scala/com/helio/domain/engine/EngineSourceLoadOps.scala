@@ -5,7 +5,7 @@ import com.helio.domain.connectors.PagingCheck
 import com.helio.domain.model.{BigQuerySource, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
-import spray.json.JsObject
+import spray.json.{JsObject, JsValue}
 import java.time.Instant
 import scala.concurrent.Future
 
@@ -36,6 +36,14 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
       val own = newRunHold(ClaimBudget.request())
       loadInUnit(ds, dataSourceRepo, pagingSink, own, pre).transform { r => own.close(); r }
     } else loadInUnit(ds, dataSourceRepo, pagingSink, rowsHold, pre)
+
+  /** HEL-2205 D3: a connector batch to engine rows. HEL-1015 D1/D6: classify over the FULL batch once and pass that same set to every row, so this consumer
+   *  agrees with `SchemaInferenceEngine`, which infers over the same batch. A batch whose nested names are over the limit fails the load as any read limit does. */
+  private def flattenedRows(sourceName: String, rows: Vector[JsValue]): Future[Vector[Row]] =
+    JsonFlattener.detectMapPaths(rows.collect { case o: JsObject => o }) match {
+      case Left(err)       => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, err)))
+      case Right(mapPaths) => Future.successful(rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)))
+    }
 
   private def loadInUnit(
       ds: DataSource,
@@ -111,22 +119,15 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
               case PagingCheck.Stopped(stop) => pagingSink.record(PagingObservation(r.id, r.name, Some(stop), Instant.now()))
               case PagingCheck.Inconclusive  => ()
             }
-            Future.successful {
-              // HEL-1015 design D1/D6: classify over the FULL `outcome.rows` batch once, then
-              // pass that same set to every row -- classifying over a subset would let this
-              // consumer disagree with `SchemaInferenceEngine`, which infers over the same batch.
-              val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck, cap))
-            }
+            flattenedRows(r.name, outcome.rows).map(rows =>
+              (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, outcome.pagesFetched, outcome.pagingCheck, cap))
+            )
         } }
     case s: SqlSource =>
       withRowCap(s) { cap => SqlConnectorDriver.fetchPooled(s, cap, sqlResolveHost, sqlIsBlocked, rowsHold = rowsHold, syncMarker = None).flatMap {
         case Left(err)      => Future.failed(new IllegalArgumentException(err))
         case Right(outcome) =>
-          Future.successful {
-            val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-            (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap))
-          }
+          flattenedRows(s.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
       } }
     case b: BigQuerySource =>
       if (bigQuery == null)
@@ -141,10 +142,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(b) { cap => bigQuery.fetchInUnit(b.config, cap, b.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(b.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            Future.successful {
-              val mapPaths = JsonFlattener.detectMapPaths(outcome.rows.collect { case o: JsObject => o })
-              (outcome.rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)), SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap))
-            }
+            flattenedRows(b.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
     case other =>
       Future.failed(

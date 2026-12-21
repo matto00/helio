@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.model.CsvSourceConfig
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.model.{CsvSource, UserId}
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.CsvLimits

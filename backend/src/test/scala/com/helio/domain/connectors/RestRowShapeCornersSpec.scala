@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.engine.{JsonFlattener, PipelineRowJson, SchemaInferenceEngine, SourceReadLimits}
 import com.helio.domain.model.RowShape
 import com.helio.testsupport.AllocationProbe
+import com.helio.testsupport.InferenceResults.unwrap
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -44,7 +45,7 @@ class RestRowShapeCornersSpec extends AnyWordSpec with Matchers {
     val start  = System.nanoTime()
     val (read, allocated) = AllocationProbe.onThisThread {
       val read     = RestRootSelector.bounded(input, Some("values"), Some(RowShape.HeaderRow), SourceReadLimits.RowCapCeiling).toOption.get
-      val mapPaths = JsonFlattener.detectMapPaths(read.rows.collect { case o: JsObject => o })
+      val mapPaths = unwrap(JsonFlattener.detectMapPaths(read.rows.collect { case o: JsObject => o }))
       read.rows.foreach(PipelineRowJson.jsRowToRow(_, mapPaths))
       SchemaInferenceEngine.inferSchemaFromRows(read.rows)
       read

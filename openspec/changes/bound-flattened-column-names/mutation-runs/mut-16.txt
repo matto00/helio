@@ -1,0 +1,31 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] FlattenedNameUnchangedSpec:
+[info] The bounded flattening
+[info] - should classify, flatten, infer and materialise as the unbounded code did on 600 generated batches
+[info] Colliding paths
+[info] - should keep the last pair in walk order, as before, in either order of keys *** FAILED ***
+[info]   List(("a.b", 2)) was not equal to List(("a.b", 1)) (FlattenedNameUnchangedSpec.scala:93)
+[info] - should match the old code on 500 generated rows whose keys collide with different values *** FAILED ***
+[info]   seed 2: List(("x", 416), ("y.a.b", 69), ("y.b", 599), ("y.x", 411), ("y.x.y", 7), ("y.y.z", 706), ("y.z", 130)) was not equal to List(("x", 416), ("y.a.b", 69), ("y.b", 599), ("y.x", 411), ("y.x.y", 7), ("y.y.z", 706), ("y.z", 529)) (FlattenedNameUnchangedSpec.scala:106)
+[info] displayName
+[info] - should match the per-character version on edge cases
+[info] - should match the per-character version on 20,000 random names
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 960 milliseconds.
+[info] Total number of tests run: 5
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.FlattenedNameUnchangedSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

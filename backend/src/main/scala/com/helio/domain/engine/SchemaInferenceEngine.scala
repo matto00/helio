@@ -10,7 +10,8 @@ object SchemaInferenceEngine {
 
   // Public API
 
-  def fromJson(json: JsValue): InferredSchema = InferredSchema(inferFromObjects(jsonRows(json)))
+  /** A `Left` is the read-limit refusal of a batch whose nested names are too long (HEL-2205, [[JsonFlattener.detectMapPaths]]). */
+  def fromJson(json: JsValue): Either[String, InferredSchema] = inferFromObjects(jsonRows(json)).map(InferredSchema(_))
 
   /** The rows schema inference reads from a JSON document (HEL-578 extracted this from `fromJson`, which calls it): the
    *  object elements of a top-level array (other elements are ignored), or a top-level object as the only row (HEL-858
@@ -26,7 +27,7 @@ object SchemaInferenceEngine {
    *  `JsArray` `fromJson` expects, so new connectors get correct inference without hand-rolling the
    *  wrap themselves. A thin delegate, not a new inference path: identical output to
    *  `fromJson(JsArray(rows))` for any input. */
-  def inferSchemaFromRows(rows: Vector[JsValue]): InferredSchema = fromJson(JsArray(rows))
+  def inferSchemaFromRows(rows: Vector[JsValue]): Either[String, InferredSchema] = fromJson(JsArray(rows))
 
   def fromCsv(csv: String): InferredSchema = fromCsvLines(csvLines(csv))
 
@@ -94,13 +95,30 @@ object SchemaInferenceEngine {
     (headers, rows)
   }
 
+  /** Words split at `.` and `_` (empty ones dropped) and before each capital, each lower-cased as a whole word and capitalised, joined by spaces: one pass, so
+   *  time and memory are proportional to the name (HEL-2205). */
   def displayName(name: String): String = {
-    // Split on dots first, then on snake_case underscores, then camelCase boundaries
-    val parts = name
-      .split('.')
-      .flatMap(_.split('_'))
-      .flatMap(splitCamel)
-    parts.map(_.toLowerCase.capitalize).mkString(" ")
+    val out   = new StringBuilder(name.length + 8)
+    var start = 0
+    def word(end: Int): Unit =
+      if (end > start) {
+        if (out.length > 0) out.append(' ')
+        out.append(name.substring(start, end).toLowerCase.capitalize)
+      }
+    var i = 0
+    while (i < name.length) {
+      val ch = name.charAt(i)
+      if (ch == '.' || ch == '_') {
+        word(i)
+        start = i + 1
+      } else if (ch.isUpper && i > start) {
+        word(i)
+        start = i
+      }
+      i += 1
+    }
+    word(name.length)
+    out.toString
   }
 
   // JSON helpers
@@ -126,11 +144,13 @@ object SchemaInferenceEngine {
   // compared against a constant total is order-independent by construction (addition commutes).
   private case class PathAcc(dataType: Option[DataFieldType], presentNonNullCount: Int)
 
-  private def inferFromObjects(objects: Seq[JsObject]): Seq[InferredField] = {
+  private def inferFromObjects(objects: Seq[JsObject]): Either[String, Seq[InferredField]] =
     // HEL-1015 design D1: classify map-vs-struct ONCE over the whole batch and pass the same
     // set to every per-object `leaves` call, so the schema this method returns and the rows
     // `PipelineRowJson.jsRowToRow` materialises from the same batch always agree.
-    val mapPaths = JsonFlattener.detectMapPaths(objects)
+    JsonFlattener.detectMapPaths(objects).map(fieldsOver(objects, _))
+
+  private def fieldsOver(objects: Seq[JsObject], mapPaths: Set[String]): Seq[InferredField] = {
     val accByPath = objects.foldLeft(Map.empty[String, PathAcc]) { (acc, obj) =>
       JsonFlattener.leaves(obj, mapPaths).foldLeft(acc) { case (m, (path, value)) =>
         val prior = m.getOrElse(path, PathAcc(None, presentNonNullCount = 0))
@@ -310,13 +330,4 @@ object SchemaInferenceEngine {
     fields += buf.toString.trim
     fields.toVector
   }
-
-  // displayName helpers
-
-  private def splitCamel(s: String): Seq[String] =
-    s.foldLeft(Vector.empty[String]) { (acc, ch) =>
-      if (ch.isUpper && acc.nonEmpty) acc :+ ch.toString
-      else if (acc.isEmpty) Vector(ch.toString)
-      else acc.init :+ (acc.last + ch)
-    }
 }

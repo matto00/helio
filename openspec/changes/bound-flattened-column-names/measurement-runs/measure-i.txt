@@ -1,0 +1,8 @@
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+cjk parent=4000 fields=1064 schema body=13584 chars threads=16 live=256MB heapBefore=263MB -> HashMap(ok -> 16) in 669 ms
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+cjk parent=4000 fields=1064 rows body=13584 chars threads=16 live=256MB heapBefore=263MB -> HashMap(ok -> 16) in 343 ms
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+ctl parent=4000 fields=1065 schema body=13590 chars threads=16 live=256MB heapBefore=263MB -> HashMap(ok -> 16) in 479 ms
+java 21.0.13.0.3 cpus=12 maxHeap=1536MB
+ctl parent=4000 fields=1065 rows body=13590 chars threads=16 live=256MB heapBefore=263MB -> HashMap(ok -> 16) in 337 ms

@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.engine.PipelineRowJson.Row
+import com.helio.testsupport.InferenceResults._
 import spray.json._
 
 import java.lang.management.ManagementFactory

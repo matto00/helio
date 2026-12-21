@@ -1,5 +1,6 @@
 package com.helio.domain.engine
 
+import com.helio.testsupport.InferenceResults._
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import com.helio.domain.model.DataFieldType
@@ -142,7 +143,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
 
   "4.4 AC5: the D2 table pinned on real staged data, both conjuncts explicit" should {
     "classify players_points (matchups.json) as MAP: coverage 0.083, intersection 0" in {
-      val mapPaths = JsonFlattener.detectMapPaths(matchupsRows)
+      val mapPaths = unwrap(JsonFlattener.detectMapPaths(matchupsRows))
       mapPaths should contain("players_points")
       val objs = matchupsRows.flatMap(_.fields.get("players_points").collect { case o: JsObject => o })
       val union = objs.flatMap(_.fields.keySet).toSet
@@ -153,7 +154,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
     }
 
     "classify drops and adds (tx.json) as MAP: intersection 0 in both cases" in {
-      val mapPaths = JsonFlattener.detectMapPaths(txRows)
+      val mapPaths = unwrap(JsonFlattener.detectMapPaths(txRows))
       mapPaths should contain("drops")
       mapPaths should contain("adds")
     }
@@ -194,10 +195,10 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
         playerStats._2 shouldBe 14
       }
 
-      JsonFlattener.detectMapPaths(txRows) should not contain "settings"
-      JsonFlattener.detectMapPaths(txRows) should not contain "metadata"
-      JsonFlattener.detectMapPaths(projRows) should not contain "stats"
-      JsonFlattener.detectMapPaths(projRows) should not contain "player"
+      unwrap(JsonFlattener.detectMapPaths(txRows)) should not contain "settings"
+      unwrap(JsonFlattener.detectMapPaths(txRows)) should not contain "metadata"
+      unwrap(JsonFlattener.detectMapPaths(projRows)) should not contain "stats"
+      unwrap(JsonFlattener.detectMapPaths(projRows)) should not contain "player"
     }
 
     "boundary case: 5 rows each with one distinct key out of a 5-key union classifies MAP (coverage 0.2, empty intersection)" in {
@@ -206,7 +207,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
       val rows = (0 until 5).map { i =>
         JsObject("m" -> JsObject(s"key$i" -> JsNumber(i)))
       }.toVector
-      val mapPaths = JsonFlattener.detectMapPaths(rows)
+      val mapPaths = unwrap(JsonFlattener.detectMapPaths(rows))
       mapPaths should contain("m")
     }
 
@@ -234,7 +235,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
         coverage shouldBe 0.5 +- 0.001
         intersection shouldBe empty
       }
-      JsonFlattener.detectMapPaths(rows) should not contain "m"
+      unwrap(JsonFlattener.detectMapPaths(rows)) should not contain "m"
     }
   }
 
@@ -247,7 +248,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
       JsObject((variantFields + ("type" -> JsString("kind"))))
     }.toVector
     val wrapped = rows.map(r => JsObject("payload" -> r))
-    val mapPaths = JsonFlattener.detectMapPaths(wrapped)
+    val mapPaths = unwrap(JsonFlattener.detectMapPaths(wrapped))
 
     val payloadObjs = wrapped.flatMap(_.fields.get("payload").collect { case o: JsObject => o })
     val union = payloadObjs.flatMap(_.fields.keySet).toSet
@@ -265,7 +266,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
     val rows = (0 until 5).map { i =>
       JsObject("m" -> JsObject(s"key$i" -> JsObject("nested" -> JsNumber(i), "other" -> JsString("x"))))
     }.toVector
-    val mapPaths = JsonFlattener.detectMapPaths(rows)
+    val mapPaths = unwrap(JsonFlattener.detectMapPaths(rows))
     mapPaths should contain("m")
     // Nothing beneath "m" is classified or emitted: leaves() treats "m" as a single leaf
     // carrying the whole nested object, never recursing into "m.key0.nested" etc.
@@ -284,7 +285,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
     val wrapped = rows.map(r => JsObject("payload" -> r))
 
     // Pre-deletion: classifies STRUCT (4.4a).
-    JsonFlattener.detectMapPaths(wrapped) should not contain "payload"
+    unwrap(JsonFlattener.detectMapPaths(wrapped)) should not contain "payload"
 
     // Delete "type" from exactly one row's payload -> intersection flips from 1 to 0.
     val mutatedFirst = JsObject((rows.head.fields - "type"))
@@ -303,7 +304,7 @@ class MapAwareJsonFlatteningSpec extends AnyWordSpec with Matchers {
     // Accepted, deliberate limitation (design.md Risks): a single row missing the shared
     // discriminator flips the classification, silently collapsing columns. Asserted here so it
     // is deliberate and visible, not incidental.
-    JsonFlattener.detectMapPaths(mutatedWrapped) should contain("payload")
+    unwrap(JsonFlattener.detectMapPaths(mutatedWrapped)) should contain("payload")
   }
 
   // evaluation-1.md non-blocking suggestion: this test guards DIVERGENCE (do the three

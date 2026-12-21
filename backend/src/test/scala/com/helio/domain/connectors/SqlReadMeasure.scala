@@ -2,6 +2,7 @@ package com.helio.domain.connectors
 
 import com.helio.domain.engine.{JsonFlattener, PipelineRowJson, SourceReadLimits}
 import com.helio.domain.model.SqlSourceConfig
+import com.helio.testsupport.InferenceResults._
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.testsupport.SqlTestTls
 import spray.json._

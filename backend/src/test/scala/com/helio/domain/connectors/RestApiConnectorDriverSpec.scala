@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.services.sources.ContentSourceSupport
+import com.helio.testsupport.InferenceResults._
 import java.net.InetAddress
 import com.helio.domain.connectors.ConnectorFieldDescriptor
 import com.helio.domain.connectors.ConnectorMetadata
