@@ -249,3 +249,26 @@ describe("returnNotice: a message for every callback status", () => {
     expect(notice.message).toMatch(/could not connect/i);
   });
 });
+
+describe("the brand id kept in the record", () => {
+  it("keeps only a brand id shaped like a registry id; anything else saves nothing", () => {
+    saveValuesRecord(USER, "/sources", "Acme <Sheets> with spaces", values, NOW);
+    expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+    saveValuesRecord(USER, "/sources", "acme_sheets", values, NOW);
+    expect(window.sessionStorage.getItem(RETURN_KEY)).not.toBeNull();
+  });
+
+  it("reads a record whose brand id is not shaped like a registry id as nothing saved", () => {
+    window.sessionStorage.setItem(
+      RETURN_KEY,
+      JSON.stringify({
+        userId: USER,
+        returnPath: "/sources",
+        brandId: "a b",
+        values,
+        savedAt: NOW,
+      }),
+    );
+    expect(takeReturnRecord(USER, NOW)).toBeNull();
+  });
+});

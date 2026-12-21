@@ -43,6 +43,10 @@ export interface ReturnNotice {
   message: string;
 }
 
+/** A brand id as the registry spells it (`google_sheets`, `rest_api`): lower-case letters, digits and underscores. The record keeps nothing
+ *  else from a brand, and an id of any other shape is neither saved nor read back. */
+const BRAND_ID = /^[a-z][a-z0-9_]{0,63}$/;
+
 function write(record: object): void {
   try {
     window.sessionStorage.setItem(RETURN_KEY, JSON.stringify(record));
@@ -59,6 +63,7 @@ export function saveValuesRecord(
   now: number = Date.now(),
   nested = false,
 ): void {
+  if (!BRAND_ID.test(brandId)) return;
   write({ userId, returnPath, brandId, values, savedAt: now, ...(nested ? { nested: true } : {}) });
 }
 
@@ -126,7 +131,7 @@ function parse(raw: string, userId: string): SavedReturn | null {
     return { kind: "createdSource", returnPath, createdSource: { id, name }, savedAt };
   }
   const values = parseValues(json.values);
-  if (!values || typeof json.brandId !== "string") return null;
+  if (!values || typeof json.brandId !== "string" || !BRAND_ID.test(json.brandId)) return null;
   return {
     kind: "values",
     returnPath,
