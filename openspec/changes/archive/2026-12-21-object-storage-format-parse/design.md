@@ -148,3 +148,20 @@ other test can see (an older snappy-java fails there and only there, measured).
 ## Risks / Trade-offs
 
 - [Memory change ships with the next release] -> flag, percentages and their parity check land together in this PR.
+
+## Gate-Chain Implications Checklist
+
+Added at Delivery: the pre-commit hook runs `check:cloud-run-cpu` and its `:selftest`, and this change edits both scripts
+(the memory constant, the new heap check, its test cases). `.husky/` itself is unchanged.
+
+- **What does it execute?** Plain Node, no child process and no network. The check reads `cd-backend.yml`,
+  `infra/deploy-backend.sh`, `infra/deploy-mcp.sh` and, new here, the `Dockerfile`, and matches text in them.
+- **What environment does it inherit, and from where?** The hook's, git's `GIT_DIR` and `GIT_INDEX_FILE` included. Neither
+  script runs git or reads an environment variable; the self-test only uses the system temp dir.
+- **Does it write anything outside its own sandbox?** The check writes nothing. The self-test makes one `check-cpu-*` temp
+  dir and removes it in a `finally`; this change does not touch that part.
+- **Does it behave differently from a linked worktree than from a main checkout?** No: paths come from the script's own
+  location. Both exited 0 in this linked worktree with `GIT_DIR` and `GIT_INDEX_FILE` set to its git dir, the repo stayed
+  non-bare, and `test-gate-in-isolation.sh` passed for both.
+- **What happens on its first run?** It passes, since the flag, the percentage and the check land in one PR. A branch cut
+  before it keeps its own old script and files; a merge that takes only one side fails with the resulting heap named.
