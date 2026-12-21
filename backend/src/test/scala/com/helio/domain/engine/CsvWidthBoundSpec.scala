@@ -38,6 +38,10 @@ class CsvWidthBoundSpec extends AnyWordSpec with Matchers with HelioRouteTest wi
       CsvRowParser.parseCsvLine("\"x,y\",2,\"p,q\",\"unclosed, ", 2) shouldBe Vector("x,y", "2")
       CsvRowParser.parseCsvLine("\"x,", 1) shouldBe Vector("x,") // the cut-off cell itself is still read to its end
     }
+    "keep, for a data line, no more cells than the header is wide" in {
+      CsvRowParser.dataLineCells(manyCommas, 1).size shouldBe 1
+      CsvRowParser.dataLineCells("1,2,3", 2) shouldBe Vector("1", "2")
+    }
     "read a one-column file with a line of millions of commas as one row" in {
       val rows = engineRows(bytes("a\n" + manyCommas + "\n")).get
       rows should have size 1
@@ -49,6 +53,11 @@ class CsvWidthBoundSpec extends AnyWordSpec with Matchers with HelioRouteTest wi
     "store only the header's width per data line" in {
       SchemaInferenceEngine.parseRfc4180Row(manyCommas, 1).size shouldBe 1
       SchemaInferenceEngine.parseRfc4180Row(" a , b ,c", 2) shouldBe Vector("a", "b")
+    }
+    "keep, for a data line, no more cells than the header is wide, padded to it" in {
+      SchemaInferenceEngine.csvDataCells(manyCommas, 1).size shouldBe 1
+      SchemaInferenceEngine.csvDataCells("1", 3) shouldBe Vector("1", "", "")
+      SchemaInferenceEngine.csvDataCells("1,2,3", 2) shouldBe Vector("1", "2")
     }
     "infer the same schema from a ragged file as before" in {
       val schema = SchemaInferenceEngine.fromCsvBytes(bytes("a,b\n1,2,3,4\n5\n"))

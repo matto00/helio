@@ -65,6 +65,18 @@ class ParquetRowsSpec extends AnyWordSpec with Matchers {
       left(parse("types_brotli.parquet")) should (include("Parquet") and include("not supported"))
     }
 
+    "refuse an encrypted file, with an encrypted footer or with a plaintext footer, as an unsupported feature" in {
+      for (name <- Seq("enc_footer.parquet", "enc_plain_footer.parquet"))
+        withClue(name) {
+          // the child's own exit code (a footer the parent refused before starting it would also be a Left, so look at the child)
+          ParquetChildProcess.launch(fixture(name), ParquetRows.childArgs(Caps.Default), Caps.Default.maxChildOutputBytes, settings) match {
+            case ParquetChildProcess.Exited(code, _) => code shouldBe ParquetChildMain.ExitUnsupported
+            case other                               => fail(s"child outcome $other")
+          }
+          left(parse(name)) should (include("Parquet") and include("not supported"))
+        }
+    }
+
     "refuse a truncated file and arbitrary bytes as not a valid Parquet file" in {
       left(parse("truncated.parquet")) should include("not a valid Parquet file")
       left(ObjectFormatParser.parse("hello, this is not parquet".getBytes("UTF-8"), ObjectFormat.Parquet, Caps.Default, settings)) should include("not a valid Parquet file")

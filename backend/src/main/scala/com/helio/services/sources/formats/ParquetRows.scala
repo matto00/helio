@@ -38,10 +38,15 @@ private[formats] object ParquetRows {
       }
     }
 
-  /** `PAR1` at both ends, and a little-endian footer length that fits between them. */
+  private val EncryptedMagic = "PARE".getBytes(StandardCharsets.US_ASCII)
+
+  private def hasMagic(magic: Array[Byte]): Boolean = magic.sameElements(Magic) || magic.sameElements(EncryptedMagic)
+
+  /** `PAR1` (or `PARE`, an encrypted footer, which the child then refuses as unsupported) at both ends, and a little-endian
+   *  footer length that fits between them. */
   private def looksLikeParquet(b: Array[Byte]): Boolean = {
     val n = b.length
-    if (n < 12 || !b.take(4).sameElements(Magic) || !b.takeRight(4).sameElements(Magic)) false
+    if (n < 12 || !hasMagic(b.take(4)) || !hasMagic(b.takeRight(4))) false
     else {
       val len = (b(n - 8) & 0xffL) | ((b(n - 7) & 0xffL) << 8) | ((b(n - 6) & 0xffL) << 16) | ((b(n - 5) & 0xffL) << 24)
       len > 0 && len <= n - 12L

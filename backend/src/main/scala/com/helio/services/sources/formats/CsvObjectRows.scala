@@ -14,7 +14,7 @@ private[formats] object CsvObjectRows {
     if (!DataSourceCsvSupport.isValidUtf8(bytes)) Left(ObjectFormatParser.notUtf8(ObjectFormat.Csv))
     else {
       val scan = CsvLimits.scan(bytes)
-      if (scan.rows > caps.maxRows || scan.cells > caps.maxCells) Left(ObjectFormatLimits.message(ObjectFormat.Csv, caps))
+      if (scan.rows > caps.maxRows || scan.cells > caps.maxCells || scan.columns > caps.maxCells) Left(ObjectFormatLimits.message(ObjectFormat.Csv, caps))
       else if (headerBlank(bytes)) Left("The CSV object has no header row")
       else
         unbalancedQuoteLine(bytes) match {

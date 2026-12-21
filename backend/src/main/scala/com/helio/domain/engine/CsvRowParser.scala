@@ -17,12 +17,17 @@ object CsvRowParser {
     // cells pad with null, and a blank/whitespace-only line is skipped. Non-blank cells are NOT
     // trimmed. Inference/preview read raw strings and are untouched.
     lines.tail.filter(_.trim.nonEmpty).map { line =>
-      val values = parseCsvLine(line)
+      val values = dataLineCells(line, headers.size)
       val padded = values.map(v => if (v.trim.isEmpty) null else v).padTo(headers.size, null: String)
       headers.zip(padded).map { case (h, v) => h -> v.asInstanceOf[Any] }.toMap
     }
   }
 
+  /** The cells of one DATA line that are kept: no more than the header is wide (the zip below dropped the rest anyway). */
+  private[engine] def dataLineCells(line: String, headerWidth: Int): Vector[String] = parseCsvLine(line, headerWidth)
+
+  /** Cells of one line, at most `maxCells` of them: a cell past the cut-off is not read at all (not even its quotes, which
+   *  can only affect cells after it). */
   def parseCsvLine(line: String, maxCells: Int = Int.MaxValue): Vector[String] = {
     val buf     = mutable.ArrayBuffer.empty[String]
     val sb      = new StringBuilder
@@ -45,6 +50,8 @@ object CsvRowParser {
           inQuote = true; i += 1
         } else if (c == ',') {
           buf += sb.toString; sb.clear(); i += 1
+          // HEL-578: cells past the header's width are dropped by the caller, so they are never stored
+          if (buf.size >= maxCells) return buf.toVector
         } else {
           sb += c; i += 1
         }

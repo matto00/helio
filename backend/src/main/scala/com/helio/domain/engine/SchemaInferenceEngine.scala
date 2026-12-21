@@ -61,7 +61,7 @@ object SchemaInferenceEngine {
       // evidence of nullability, with no code change needed here. It also conflates "empty" with
       // "absent" (both read as blank here; the row loader makes both null, HEL-1408), a divergence from JSON's three-way distinction that is
       // retained deliberately (design D3/D4): CSV has no on-the-wire encoding for the difference.
-      val cells = parseRfc4180Row(line).padTo(headers.length, "")
+      val cells = csvDataCells(line, headers.length)
       colState.zip(cells).map { case (nullable, cell) =>
         nullable || cell.isEmpty
       }
@@ -72,6 +72,10 @@ object SchemaInferenceEngine {
     }
     InferredSchema(fields)
   }
+
+  /** HEL-578: the cells of one DATA line that inference keeps: no more than the header is wide, padded with blanks to it. */
+  private[engine] def csvDataCells(line: String, headerWidth: Int): Vector[String] =
+    parseRfc4180Row(line, headerWidth).padTo(headerWidth, "")
 
   def parseCsvRows(csv: String, maxRows: Int = 10): (Vector[String], Vector[Vector[String]]) =
     parseCsvRowsLines(csvLines(csv), maxRows)
@@ -86,7 +90,7 @@ object SchemaInferenceEngine {
     val headerLine = lines.next()
     if (headerLine.trim.isEmpty) return (Vector.empty, Vector.empty)
     val headers = parseRfc4180Row(headerLine)
-    val rows = lines.filter(_.nonEmpty).take(maxRows).map(l => parseRfc4180Row(l)).toVector
+    val rows = lines.filter(_.nonEmpty).take(maxRows).map(l => parseRfc4180Row(l, headers.length)).toVector // HEL-578: no wider than the header
     (headers, rows)
   }
 
@@ -297,6 +301,7 @@ object SchemaInferenceEngine {
           case ',' =>
             fields += buf.toString.trim
             buf.clear()
+            if (fields.size >= maxCells) return fields.toVector // HEL-578: cells past the header's width are never stored
           case c => buf.append(c)
         }
       }

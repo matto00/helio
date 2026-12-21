@@ -1,0 +1,105 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:54:23,519 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:54:23,519 |-INFO in ch.qos.logback.classic.util.ContextInitializer@770850e8 - No custom configurators were discovered as a service.
+22:54:23,519 |-INFO in ch.qos.logback.classic.util.ContextInitializer@770850e8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:54:23,519 |-INFO in ch.qos.logback.classic.util.ContextInitializer@770850e8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:54:23,520 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:54:23,522 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:54:23,550 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:54:23,551 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ca738cb - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:54:23,551 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:54:23,554 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:54:23,555 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ca738cb - value "plain" substituted for "${LOG_APPENDER}"
+22:54:23,555 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:54:23,556 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:54:23,556 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:54:23,559 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:54:23,574 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:54:23,574 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:54:23,574 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:54:23,574 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ca738cb - value "INFO" substituted for "${LOG_LEVEL}"
+22:54:23,574 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:54:23,574 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2ca738cb - value "plain" substituted for "${LOG_APPENDER}"
+22:54:23,574 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:54:23,574 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4b288034 - End of configuration.
+22:54:23,575 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@28f4e471 - Registering current configuration as safe fallback point
+22:54:23,577 |-INFO in ch.qos.logback.classic.util.ContextInitializer@770850e8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 56 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:54:23.579 INFO  [com-helio-domain-engine-CsvWidthBoundSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] CsvWidthBoundSpec:
+[info] the run-path loader
+[info] - should store only the header's width of a line of millions of commas
+[info] - should stop at the cut-off whatever the quotes after it do
+[info] - should keep, for a data line, no more cells than the header is wide
+[info] - should read a one-column file with a line of millions of commas as one row
+[info] upload inference and preview
+[info] - should store only the header's width per data line
+[info] - should keep, for a data line, no more cells than the header is wide, padded to it
+[info] - should infer the same schema from a ragged file as before
+[info] - should preview rows no wider than the header, and leave a short row short
+[info] a header wider than the cell cap
+[info] - should be refused by the shared limits with the CSV message, rows or no rows
+[info] - should be refused on the run path with the CSV message, and read at the cap
+22:54:23.831 INFO  [com-helio-domain-engine-CsvWidthBoundSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+22:54:23.853 INFO  [com-helio-domain-engine-CsvRowParserCharacterizationSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] CsvRowParserCharacterizationSpec:
+[info] the engine CSV loader
+[info] - should read plain rows as strings keyed by the header
+[info] - should turn empty, quoted-empty and whitespace-only cells into null
+[info] - should pad a short row with null
+[info] - should skip blank and whitespace-only lines
+[info] - should read quoted cells with commas and doubled quotes
+[info] - should read CRLF and CR line breaks like LF
+[info] - should not trim non-blank cells
+[info] - should give a header-only file no rows and an empty file no rows
+[info] - should drop the cells of a line longer than the header, whatever they hold
+[info] - should read a quoted cell before the cut-off that holds commas, and drop a quoted cell past it that does too
+[info] - should read a quote that opens past the cut-off and never closes without touching the kept cells
+[info] - should pad a short row and drop the extras of a long one in the same file
+[info] - should key a row by the last of two equal header names, as Map.toMap does
+22:54:23.879 INFO  [com-helio-domain-engine-CsvRowParserCharacterizationSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectFormatParserSpec:
+[info] CSV
+[info] - should give strings, with blank, quoted-empty and whitespace cells and missing trailing cells null
+[info] - should skip blank lines and not trim non-blank cells
+[info] - should read CRLF
+[info] - should return the same rows as the engine's run-path loader
+[info] - should refuse a header wider than the cell cap even with no rows, accept one at the cap
+[info] - should accept a data line longer than the header and keep only the header's columns
+[info] - should refuse invalid UTF-8, an empty file, a blank header and an unbalanced quote on any line
+[info] JSON
+[info] - should select object elements of an array, as schema inference does, and ignore the rest
+[info] - should treat a single object as the only row and an array without objects as no rows
+[info] - should refuse a scalar top level, malformed JSON and invalid UTF-8
+[info] - should refuse a single row holding more values than the value budget, before parsing
+[info] - should refuse more rows than the row cap and more cells (rows x top-level keys) than the cell cap
+[info] NDJSON
+[info] - should read one object per non-blank line, LF and CRLF, skipping blank lines
+[info] - should name the 1-based line of a line that does not parse or is not an object
+[info] - should stop at the first row past the row cap, without reading what follows
+[info] - should refuse more value-budget than allowed before parsing
+[info] - should refuse invalid UTF-8
+[info] the shared bounds
+[info] - should refuse an object over the byte cap for every text format, naming the same limits
+[info] - should refuse a CSV over the row or cell cap through the CSV scan
+[info] - should resolve the format from the key when called with an explicit value and an object key
+[info] - should never throw and never put an exception, class name or stack frame in a message
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 1 second, 263 milliseconds.
+[info] Total number of tests run: 44
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 44, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 3 s, cache 84%, 27 disk cache hits, 5 onsite tasks

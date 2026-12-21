@@ -124,7 +124,34 @@ def forged_list_count():
     return wrap(body)
 
 
+def encrypted_files():
+    """Modular encryption with a throwaway in-process "KMS" (keys are random per run, so these two files are NOT
+    byte-reproducible: regenerate and the specs, which only look at the exit code and message, still pass)."""
+    import base64
+    import pyarrow.parquet.encryption as pe
+
+    class Kms(pe.KmsClient):
+        def __init__(self, cfg):
+            pe.KmsClient.__init__(self)
+
+        def wrap_key(self, key_bytes, master_key_identifier):
+            return base64.b64encode(key_bytes)
+
+        def unwrap_key(self, wrapped, master_key_identifier):
+            return base64.b64decode(wrapped)
+
+    factory = pe.CryptoFactory(lambda cfg: Kms(cfg))
+    t = pa.table({"a": [1, 2, 3], "b": ["x", "y", "z"]})
+    for name, plaintext_footer in (("enc_footer", False), ("enc_plain_footer", True)):
+        cfg = pe.EncryptionConfiguration(footer_key="k1", column_keys={"k2": ["a"]}, plaintext_footer=plaintext_footer,
+                                         encryption_algorithm="AES_GCM_V1", cache_lifetime=None, data_key_length_bits=128)
+        props = factory.file_encryption_properties(pe.KmsConnectionConfig(), cfg)
+        with pq.ParquetWriter(f"{out}/{name}.parquet", t.schema, encryption_properties=props) as w:
+            w.write_table(t)
+
+
 def main():
+    encrypted_files()
     t = types_table()
     for codec in ("none", "snappy", "gzip", "zstd"):
         pq.write_table(t, f"{out}/types_{codec}.parquet", compression=codec)
