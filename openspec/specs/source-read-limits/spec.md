@@ -194,7 +194,7 @@ busy error. Opt-in reads SHALL NOT draw from either pool.
 Before it reserves from the body pool, each default-limit request SHALL take one of a fixed number (4) of per-principal
 slots, where the principal is the owner of the connector the source reads through or, for a bare-URL read, the calling
 user. A principal with every slot in use SHALL wait without holding pool capacity and then fail with an error saying
-too many REST source reads are running at once for the account that owns the source's connector and to try again once
+too many REST or BigQuery source reads are running at once for the account that owns the source's connector and to try again once
 its other reads finish, so one principal's slow upstream cannot occupy more than its slots' share of the body pool.
 Every page and retry of a read takes a slot. No slot SHALL outlive the read that took it, including a read abandoned
 while waiting for a slot.
