@@ -142,18 +142,22 @@ for (const viewport of WIDTHS) {
   test.describe(`HEL-2010 warning spacing, ${viewport.name} ${viewport.width}px`, () => {
     test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
-    test("source detail panel: warnings keep a 12px gap from the open form, form closed unchanged", async ({
-      page,
-      request,
-    }) => {
-      await registerAndLogin(page, request, { ...AUTH, label: `p${viewport.width}` });
-      const rest = await createRestSource(request, await currentUserId(request));
-      const sqlId = await createSqlSource(request);
-      try {
-        for (const theme of THEMES) {
+    // One test per theme (HEL-2184): each seeds its own user and sources and loads half the pages the combined test did.
+    for (const theme of THEMES) {
+      test(`source detail panel (${theme}): warnings keep a 12px gap from the open form, form closed unchanged`, async ({
+        page,
+        request,
+      }) => {
+        // The theme is in localStorage before the first page load, so no throwaway visit is needed to reach the origin.
+        await page.addInitScript((t) => window.localStorage.setItem("helio-theme", t), theme);
+        await registerAndLogin(page, request, {
+          ...AUTH,
+          label: `p${viewport.width}${theme[0]}`,
+        });
+        const rest = await createRestSource(request, await currentUserId(request));
+        const sqlId = await createSqlSource(request);
+        try {
           const tag = `${viewport.name}|${theme}`;
-          await page.goto("/sources");
-          await setTheme(page, theme);
 
           // REST: paging warning.
           await page.goto(`/sources/${rest.id}`);
@@ -230,15 +234,17 @@ for (const viewport of WIDTHS) {
             await gapFromPreviousSibling(page, `${tag}|sql reclosed prev->tls`, PANEL_TLS),
             sqlClosedPrev,
           );
+        } finally {
+          await request.delete(`/api/data-sources/${rest.id}`, {
+            headers: { [CSRF_HEADER]: "1" },
+          });
+          await request.delete(`/api/data-sources/${sqlId}`, { headers: { [CSRF_HEADER]: "1" } });
+          await request.delete(`/api/connectors/${rest.connectorId}`, {
+            headers: { [CSRF_HEADER]: "1" },
+          });
         }
-      } finally {
-        await request.delete(`/api/data-sources/${rest.id}`, { headers: { [CSRF_HEADER]: "1" } });
-        await request.delete(`/api/data-sources/${sqlId}`, { headers: { [CSRF_HEADER]: "1" } });
-        await request.delete(`/api/connectors/${rest.connectorId}`, {
-          headers: { [CSRF_HEADER]: "1" },
-        });
-      }
-    });
+      });
+    }
 
     test("pending-save confirm row: 12px gap to either warning, nothing saved", async ({
       page,

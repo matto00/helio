@@ -1,0 +1,2 @@
+- `e2e/hel2010-source-warning-spacing.spec.ts` — source-detail test split per theme (one user and four page loads per test), theme set by init script before login, throwaway `/sources` visit dropped
+- `openspec/changes/speed-up-source-detail-spacing-e2e/` — planning artifacts, step breakdown, measured T, red/green/mutation runner output
