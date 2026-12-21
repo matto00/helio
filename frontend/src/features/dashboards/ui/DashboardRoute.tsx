@@ -1,5 +1,5 @@
 import { Compass } from "lucide-react";
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 import { FirstRunRefineBar } from "../../onboarding/ui/FirstRunRefineBar";
@@ -38,7 +38,12 @@ export function DashboardRoute() {
   const { items, status, error } = useAppSelector((state) => state.dashboards);
   const known = items.some((dashboard) => dashboard.id === id);
 
-  useEffect(() => {
+  // HEL-2206: this MUST be a layout effect, not `useEffect`. A passive effect runs in a later task than the commit (or at the
+  // start of the next render), so a pick made in between is dispatched first and this effect then writes the OLD route id
+  // after it: a passive effect can run after a later pick and undo it (the list and tab picks are lost, the chip and palette
+  // picks bounce C > A > C). A layout effect runs inside the commit, so no event handler can run between the route's commit
+  // and this write, and the write always precedes any later pick. Do not change it back.
+  useLayoutEffect(() => {
     if (known) dispatch(setSelectedDashboardId(id));
   }, [dispatch, id, known]);
 
