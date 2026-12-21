@@ -1,0 +1,54 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetRowsSpec:
+[info] Parquet rows
+[info] - should map every value type from a none file
+[info] - should map every value type from a snappy file
+[info] - should map every value type from a gzip file
+[info] - should map every value type from a zstd file
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns
+[info] - should read delta-encoded columns
+[info] - should refuse a brotli file as an unsupported feature
+[info] - should refuse a truncated file and arbitrary bytes as not a valid Parquet file
+[info] - should reject non-Parquet bytes and a bad footer length before starting any process
+[info] - should give a curated error, not a crash, when the child cannot be started
+[info] - should never trust the output of a child that did not exit 0, however well-formed it looks
+[info] - should refuse more rows than the row cap, from the footer, with the limits message
+[info] - should refuse more cells (rows x columns) than the cell cap
+[info] - should refuse a file whose output holds more JSON values than the value budget
+[info] - should refuse a file whose child output passes the output cap, and stop the child
+[info] - should refuse a Parquet object over the byte cap without starting a process
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetChildProcessSpec:
+[info] ParquetChildProcess
+[info] - should start the child with exactly the resource flags and no environment variable
+[info] - should pass nothing of the parent's environment, proved by key name
+[info] - should return the child's exit code and everything it wrote
+[info] - should kill a child that passes the wall-clock limit, leave no process and no temp dir
+[info] - should stop a child that writes past the output cap and kill it *** FAILED ***
+[info]   TimedOut was not equal to OutputTooLarge (ParquetChildProcessSpec.scala:82)
+[info] - should kill the child at once when the waiting caller is interrupted
+[info] - should not deadlock when the child never reads a stdin larger than the pipe, and time out
+[info] - should ignore a broken pipe: the exit code decides
+[info] - should delete its temp dir after a normal exit, a crash and a start failure
+[info] - should turn a real JVM crash into an exit code, with no crash file in the working directory or the temp dir
+[info] - should let only one child run at a time: a second caller waits, then gets busy
+[info] - should halt a child itself when nobody ever closes its stdin
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 24 seconds, 907 milliseconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 27, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetChildProcessSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 27 s, cache 90%, 27 disk cache hits, 3 onsite tasks

@@ -132,7 +132,8 @@ export function checkHeap(workflowText, dockerfileText) {
   const flags = workflowFlagValues(workflowText).flatMap((v) => v.split(/\s+/));
   const memory = memoryTokens(flags)[0];
   const pct = dockerfileText.match(/^\s*"-XX:MaxRAMPercentage=(\d+(?:\.\d+)?)"/m);
-  if (memory === undefined) return [".github/workflows/cd-backend.yml: no --memory to check the heap against"];
+  if (memory === undefined)
+    return [".github/workflows/cd-backend.yml: no --memory to check the heap against"];
   if (pct === null) return ["Dockerfile: no -XX:MaxRAMPercentage in the ENTRYPOINT"];
   const mib = memoryMib(memory.slice("--memory=".length));
   if (mib === null) return [`.github/workflows/cd-backend.yml: cannot read ${memory}`];

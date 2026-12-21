@@ -1,0 +1,41 @@
+image: helio-hel578:local  sha256:c9f9db64d42de1576094c07df8e1f13254027a509fe16fba9fe08aac275e4950
+== heap flags of the production ENTRYPOINT's percentages at -m 3g --cpus 1 ==
+   size_t InitialHeapSize                          = 1073741824                                {product} {ergonomic}
+   size_t MaxHeapSize                              = 1610612736                                {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 1610612736                             {manageable} {ergonomic}
+== per fixture, -m 3g --cpus 1: 'read check' = ParquetReadCheck with every default (rows=N or the curated message), 'child alone' = the child JVM with the launcher's flags ==
+types_snappy.parquet               | read check: rows=3 check_ms=760 peak_MiB=144 
+                                   | child alone: child_ms=538 stdout_bytes=709 peak_MiB=86 
+types_zstd.parquet                 | read check: rows=3 check_ms=744 peak_MiB=142 
+                                   | child alone: child_ms=631 stdout_bytes=709 peak_MiB=87 
+types_gzip.parquet                 | read check: rows=3 check_ms=876 peak_MiB=140 
+                                   | child alone: child_ms=537 stdout_bytes=709 peak_MiB=86 
+types_none.parquet                 | read check: rows=3 check_ms=703 peak_MiB=137 
+                                   | child alone: child_ms=465 stdout_bytes=709 peak_MiB=81 
+types_brotli.parquet               | read check: error=The Parquet object uses a Parquet feature that is not supported (for example a codec such as brotli, or encryption) check_ms=623 peak_MiB=134 
+                                   | child alone: child_ms=408 stdout_bytes=1 peak_MiB=77 
+delta.parquet                      | read check: rows=5 check_ms=801 peak_MiB=140 
+                                   | child alone: child_ms=580 stdout_bytes=116 peak_MiB=86 
+truncated.parquet                  | read check: error=The Parquet object is not a valid Parquet file check_ms=202 peak_MiB=62 
+                                   | child alone: child_ms=292 stdout_bytes=0 peak_MiB=67 
+max_snappy.parquet                 | read check: rows=50000 check_ms=1363 peak_MiB=252 
+                                   | child alone: child_ms=783 stdout_bytes=15700001 peak_MiB=147 
+max_zstd.parquet                   | read check: rows=50000 check_ms=1234 peak_MiB=215 
+                                   | child alone: child_ms=804 stdout_bytes=15700001 peak_MiB=142 
+max_gzip.parquet                   | read check: rows=50000 check_ms=1319 peak_MiB=231 
+                                   | child alone: child_ms=735 stdout_bytes=15700001 peak_MiB=139 
+hostile_heap_string.parquet        | read check: error=Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 50000 rows and 300000 cells (rows x columns), 750000 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size) check_ms=648 peak_MiB=143 
+                                   | child alone: child_ms=448 stdout_bytes=0 peak_MiB=84 
+hostile_direct_snappy.parquet      | read check: error=Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 50000 rows and 300000 cells (rows x columns), 750000 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size) check_ms=1591 peak_MiB=226 
+                                   | child alone: child_ms=1379 stdout_bytes=1 peak_MiB=165 
+hostile_forged_list_count.parquet  | read check: error=Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 50000 rows and 300000 cells (rows x columns), 750000 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size) check_ms=515 peak_MiB=127 
+                                   | child alone: child_ms=293 stdout_bytes=0 peak_MiB=70 
+hostile_deep_schema.parquet        | read check: error=The Parquet object is not a valid Parquet file check_ms=502 peak_MiB=128 
+                                   | child alone: child_ms=297 stdout_bytes=0 peak_MiB=71 
+== spread: snappy 300k cells, three more runs ==
+max_snappy.parquet                 | read check: rows=50000 check_ms=1263 peak_MiB=252 
+                                   | child alone: child_ms=713 stdout_bytes=15700001 peak_MiB=147 
+max_snappy.parquet                 | read check: rows=50000 check_ms=1243 peak_MiB=252 
+                                   | child alone: child_ms=743 stdout_bytes=15700001 peak_MiB=143 
+max_snappy.parquet                 | read check: rows=50000 check_ms=1212 peak_MiB=253 
+                                   | child alone: child_ms=736 stdout_bytes=15700001 peak_MiB=147 

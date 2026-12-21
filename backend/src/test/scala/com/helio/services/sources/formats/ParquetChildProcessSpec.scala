@@ -9,6 +9,7 @@ import java.nio.file.{Files, Paths}
 import java.util.concurrent.{ConcurrentHashMap, TimeUnit}
 import java.util.concurrent.atomic.AtomicReference
 import scala.concurrent.duration._
+import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.jdk.CollectionConverters._
 
 /** HEL-578 D6: the launcher. Every case that expects a failure asserts the child's own cause (its exit code and what it
@@ -68,8 +69,10 @@ class ParquetChildProcessSpec extends AnyWordSpec with Matchers {
 
     "kill a child that passes the wall-clock limit, leave no process and no temp dir" in {
       val before = tmpEntries()
+      val started = System.nanoTime()
       val (o, hs) = watching(launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(timeout = 1.second)))
       o shouldBe TimedOut
+      (System.nanoTime() - started) / 1000000L should be < 6000L // the 1 s limit was honoured, not a longer one
       noneAlive(hs)
       tmpEntries() shouldBe before
     }
@@ -94,7 +97,8 @@ class ParquetChildProcessSpec extends AnyWordSpec with Matchers {
     "not deadlock when the child never reads a stdin larger than the pipe, and time out" in {
       val big = new Array[Byte](4 * 1024 * 1024)
       val started = System.nanoTime()
-      val o = launch(big, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(timeout = 1.second))
+      // run off the test thread: a launcher that writes stdin on its caller never returns, which must fail this test, not hang it
+      val o = Await.result(Future(launch(big, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(timeout = 1.second)))(ExecutionContext.global), 20.seconds)
       o shouldBe TimedOut
       (System.nanoTime() - started) / 1000000L should be < 6000L
     }

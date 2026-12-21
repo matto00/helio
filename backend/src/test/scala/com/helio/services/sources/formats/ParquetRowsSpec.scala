@@ -86,6 +86,14 @@ class ParquetRowsSpec extends AnyWordSpec with Matchers {
       m should include("could not be read")
     }
 
+    "never trust the output of a child that did not exit 0, however well-formed it looks" in {
+      val bytes = fixture("types_none.parquet")
+      val child = ParquetTestSupport.settingsFor("com.helio.services.sources.formats.ExitCodeChild")
+      ObjectFormatParser.parse(bytes, ObjectFormat.Parquet, Caps.Default, child.copy(extraJvmFlags = Seq("-Dtest.exit=0"))) shouldBe Right(Vector.empty)
+      left(ObjectFormatParser.parse(bytes, ObjectFormat.Parquet, Caps.Default, child.copy(extraJvmFlags = Seq("-Dtest.exit=5")))) should include("could not be read")
+      left(ObjectFormatParser.parse(bytes, ObjectFormat.Parquet, Caps.Default, child.copy(extraJvmFlags = Seq("-Dtest.exit=134")))) should include("could not be read")
+    }
+
     "refuse more rows than the row cap, from the footer, with the limits message" in {
       val caps = Caps.Default.copy(maxRows = 1999)
       left(parse("rows2000.parquet", caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Parquet, caps)

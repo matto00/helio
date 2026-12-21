@@ -1,0 +1,47 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/main/scala/com/helio/services/sources/formats/ParquetRows.scala:33:79: unreachable code
+[warn]         case Exited(ParquetChildMain.ExitUnsupported, _)               => Left(Unsupported)
+[warn]                                                                               ^
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetRowsSpec:
+[info] Parquet rows
+[info] - should map every value type from a none file
+[info] - should map every value type from a snappy file
+[info] - should map every value type from a gzip file
+[info] - should map every value type from a zstd file
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns
+[info] - should read delta-encoded columns
+[info] - should refuse a brotli file as an unsupported feature *** FAILED ***
+[info]   "The Parquet object could not be read" included substring "Parquet", but "The Parquet object could not be read" did not include substring "not supported" (ParquetRowsSpec.scala:65)
+[info] - should refuse a truncated file and arbitrary bytes as not a valid Parquet file
+[info] - should reject non-Parquet bytes and a bad footer length before starting any process
+[info] - should give a curated error, not a crash, when the child cannot be started
+[info] - should never trust the output of a child that did not exit 0, however well-formed it looks *** FAILED ***
+[info]   false was not equal to true (ParquetRowsSpec.scala:14)
+[info] - should refuse more rows than the row cap, from the footer, with the limits message *** FAILED ***
+[info]   "[The Parquet object could not be read]" was not equal to "[Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 1999 rows and 300000 cells (rows x columns), 750000 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size)]" (ParquetRowsSpec.scala:99)
+[info] - should refuse more cells (rows x columns) than the cell cap *** FAILED ***
+[info]   "[The Parquet object could not be read]" was not equal to "[Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 50000 rows and 44 cells (rows x columns), 750000 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size)]" (ParquetRowsSpec.scala:105)
+[info] - should refuse a file whose output holds more JSON values than the value budget *** FAILED ***
+[info]   "[The Parquet object could not be read]" was not equal to "[Parquet object is too large: objects are limited to 15 MiB (15728640 bytes), 50000 rows and 300000 cells (rows x columns), 20 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size)]" (ParquetRowsSpec.scala:110)
+[info] - should refuse a file whose child output passes the output cap, and stop the child
+[info] - should refuse a Parquet object over the byte cap without starting a process
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Run completed in 5 seconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 11, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetRowsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

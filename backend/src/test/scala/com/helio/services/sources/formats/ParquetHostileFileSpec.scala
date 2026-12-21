@@ -42,6 +42,13 @@ class ParquetHostileFileSpec extends AnyWordSpec with Matchers {
       stillServes()
     }
 
+    "that exhausts direct memory with the heap raised to 1 GiB, so only the direct limit can end it, still exits out of memory" in {
+      // at -Xmx256m the heap runs out too (also exit 3), which would hide a missing -XX:MaxDirectMemorySize; with a 1 GiB heap the
+      // 70 MiB page decodes unless the 64 MiB direct limit refuses it, and the output then passes the output cap instead
+      val roomy = settings.copy(extraJvmFlags = Seq("-Xmx1g"))
+      exitCode(launch(fixture("hostile_direct_snappy.parquet"), ParquetRows.childArgs(caps), caps.maxChildOutputBytes, roomy)) shouldBe ParquetChildMain.ExitOutOfMemory
+    }
+
     "whose footer claims 1.5 billion schema elements ends the child out of memory inside the footer read" in {
       exitCode(childRun("hostile_forged_list_count.parquet")) shouldBe ParquetChildMain.ExitOutOfMemory
       parse("hostile_forged_list_count.parquet") shouldBe Left(ObjectFormatLimits.message(ObjectFormat.Parquet, caps))
