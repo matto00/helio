@@ -1,6 +1,0 @@
-- `frontend/src/features/dashboards/ui/DashboardRoute.tsx` — the select-on-id effect is a `useLayoutEffect`, with a comment saying why
-- `frontend/src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx` — new jest regression test: picks at the route's commit (bare load and quick second pick, times list, chip, palette, tab)
-- `openspec/changes/keep-pick-at-route-commit/red-pick-at-commit-jest-output.txt` — raw red run on today's code
-- `openspec/changes/keep-pick-at-route-commit/e2e-selection-routing-spec-list.txt` — the e2e specs run for selection and routing
-- `openspec/changes/keep-pick-at-route-commit/verification-summary.md` — throttled-run counts and e2e batch stats
-- `openspec/changes/keep-pick-at-route-commit/tasks.md` — checkboxes
