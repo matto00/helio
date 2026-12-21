@@ -71,6 +71,27 @@ class CsvRowParserCharacterizationSpec extends AnyWordSpec with Matchers with He
       rowsOf("") shouldBe Seq.empty
     }
 
+    // HEL-578 tasks 6.x: the bound on stored cells must not change a single row. Green before and after.
+    "drop the cells of a line longer than the header, whatever they hold" in {
+      rowsOf("a,b\n1,2,3,4\n5,6,,,,\n") shouldBe Seq(Map("a" -> "1", "b" -> "2"), Map("a" -> "5", "b" -> "6"))
+    }
+
+    "read a quoted cell before the cut-off that holds commas, and drop a quoted cell past it that does too" in {
+      rowsOf("a,b\n\"x,y\",2,\"p,q\",\"say \"\"hi, you\"\"\"\n") shouldBe Seq(Map("a" -> "x,y", "b" -> "2"))
+    }
+
+    "read a quote that opens past the cut-off and never closes without touching the kept cells" in {
+      rowsOf("a\n1,\"never closed, still dropped\n2\n") shouldBe Seq(Map("a" -> "1"), Map("a" -> "2"))
+    }
+
+    "pad a short row and drop the extras of a long one in the same file" in {
+      rowsOf("a,b,c\n1\n1,2,3,4,5\n,,\n") shouldBe Seq(
+        Map("a" -> "1", "b" -> null, "c" -> null),
+        Map("a" -> "1", "b" -> "2", "c" -> "3"),
+        Map("a" -> null, "b" -> null, "c" -> null)
+      )
+    }
+
     "key a row by the last of two equal header names, as Map.toMap does" in {
       rowsOf("a,a\n1,2") shouldBe Seq(Map("a" -> "2"))
     }

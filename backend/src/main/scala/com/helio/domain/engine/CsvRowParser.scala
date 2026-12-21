@@ -23,7 +23,7 @@ object CsvRowParser {
     }
   }
 
-  def parseCsvLine(line: String): Vector[String] = {
+  def parseCsvLine(line: String, maxCells: Int = Int.MaxValue): Vector[String] = {
     val buf     = mutable.ArrayBuffer.empty[String]
     val sb      = new StringBuilder
     var inQuote = false

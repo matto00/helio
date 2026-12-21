@@ -36,6 +36,15 @@ class ObjectFormatParserSpec extends AnyWordSpec with Matchers {
       val viaLayer = parse(csv, ObjectFormat.Csv).toOption.get.map(_.asJsObject.fields.map { case (k, v) => k -> (v match { case JsString(s) => s; case _ => null }) })
       viaLayer.map(_.toMap) shouldBe engine.map(_.map { case (k, v) => k -> v.asInstanceOf[String] })
     }
+    "refuse a header wider than the cell cap even with no rows, accept one at the cap" in {
+      val caps = Caps.Default.copy(maxCells = 5)
+      left(parse("a,b,c,d,e,f\n", ObjectFormat.Csv, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, caps)
+      left(parse("a,b,c,d,e,f", ObjectFormat.Csv, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, caps)
+      parse("a,b,c,d,e\n", ObjectFormat.Csv, caps) shouldBe Right(Vector.empty)
+    }
+    "accept a data line longer than the header and keep only the header's columns" in {
+      parse("a\n1," + "," * 100000 + "x\n2\n", ObjectFormat.Csv) shouldBe Right(Vector(obj("a" -> JsString("1")), obj("a" -> JsString("2"))))
+    }
     "refuse invalid UTF-8, an empty file, a blank header and an unbalanced quote on any line" in {
       left(ObjectFormatParser.parse(Array[Byte](0x61, 0x2c, 0x62, 0x0a, 0xff.toByte), ObjectFormat.Csv)) should include("UTF-8")
       left(parse("", ObjectFormat.Csv)) should include("header")

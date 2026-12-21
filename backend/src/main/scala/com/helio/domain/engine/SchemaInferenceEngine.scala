@@ -86,7 +86,7 @@ object SchemaInferenceEngine {
     val headerLine = lines.next()
     if (headerLine.trim.isEmpty) return (Vector.empty, Vector.empty)
     val headers = parseRfc4180Row(headerLine)
-    val rows = lines.filter(_.nonEmpty).take(maxRows).map(parseRfc4180Row).toVector
+    val rows = lines.filter(_.nonEmpty).take(maxRows).map(l => parseRfc4180Row(l)).toVector
     (headers, rows)
   }
 
@@ -273,7 +273,7 @@ object SchemaInferenceEngine {
     }
   }
 
-  private def parseRfc4180Row(line: String): Vector[String] = {
+  private[engine] def parseRfc4180Row(line: String, maxCells: Int = Int.MaxValue): Vector[String] = {
     val fields = mutable.ArrayBuffer.empty[String]
     val buf    = new StringBuilder
     var inQuotes = false
