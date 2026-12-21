@@ -35,7 +35,7 @@ class RowCapReadPathsSpec extends AnyWordSpec with Matchers with PagingRunHarnes
   override protected def largeReadGate: LargeReadGate = recordingGate
 
   private val tenMiB    = 10L * 1024L * 1024L
-  private val Busy      = "Server busy with other large REST reads"
+  private val Busy      = "Server busy with other large source reads"
   private def wide(n: Int, width: Int): String = (1 to n).map(i => s"""{"id":$i,"pad":"${"x" * width}"}""").mkString("[", ",", "]")
   extraBodies.put("/body9mib", _ => wide(9000, 1000))
 

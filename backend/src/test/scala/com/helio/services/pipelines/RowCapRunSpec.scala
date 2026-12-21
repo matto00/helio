@@ -154,7 +154,7 @@ class RowCapRunSpec extends AnyWordSpec with Matchers with PagingRunHarness {
         val (optIn, _) = seedWith("/rows10", None, None, s""","maxResponseBytes":$tenMiB""")
         val busy       = runEither(optIn)
         busy shouldBe a[Left[_, _]]
-        errorLog(optIn) should include("Server busy with other large REST reads")
+        errorLog(optIn) should include("Server busy with other large source reads")
         val (plain, _) = seedWith("/rows10", None, None, "")
         run(plain).rowCount shouldBe 10
       }

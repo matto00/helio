@@ -67,8 +67,8 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
     case (r: RestSource, _) => SourceReadLimits.rowCap(r).fold(_ => 0L, SourceReadLimits.restClaimBytes)
     case (s: SqlSource, _) =>
       SourceReadLimits.rowCap(s).fold(_ => 0L, cap => SourceReadLimits.sqlClaimBytes(cap + 1, SqlReadCaps.default.driverReserve(s.config.dialect)))
-    // HEL-527: a BigQuery read keeps up to cap + 1 rows, claimed at the REST per-row rate (it reads the same JSON-shaped rows).
-    case (b: BigQuerySource, _) => SourceReadLimits.rowCap(b).fold(_ => 0L, cap => SourceReadLimits.restClaimBytes(cap + 1))
+    // HEL-527: a BigQuery read keeps up to cap + 1 rows, claimed at the REST per-row rate, never past its own limit (the driver's `bigQueryClaimBytes`).
+    case (b: BigQuerySource, _) => SourceReadLimits.rowCap(b).fold(_ => 0L, cap => SourceReadLimits.bigQueryClaimBytes(cap + 1))
     case _ => 0L
   }
 

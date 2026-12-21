@@ -19,8 +19,12 @@ engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or sourc
 **Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`), required on every
 `ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
 Two kinds ride `http`: `rest_api` and `bigquery` (HEL-527). The BigQuery driver sends its requests through
-`RestRequestIssuer`'s SSRF-guarded `issueAndParse`, but it does not take part in REST retries, paging or rate
-limits: it has its own `pageToken` paging, one 30 s total deadline and a fixed 1 GiB billing cap.
+`RestRequestIssuer`'s SSRF-guarded `issuePage`, but it does not take part in REST retries, paging or rate
+limits: it has its own `pageToken` paging, one 30 s total deadline and a fixed 1 GiB billing cap. Every BigQuery
+reply takes the default-limit REST reservations (HEL-2211): one of the owner's 4 request slots (shared with that owner's
+REST reads; `/infer` and `/test` use the caller's), a body reservation, the density check and a parse reservation, with
+a wait of at most 10 s that ends in the busy refusal. The server-side wait of one call is at most 2 s, so a slow query
+gives its slot back between polls.
 
 | Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -68,7 +72,12 @@ with a clear error.
   guard limitation: it scans words, so an identifier containing a whole-word `update`, `delete` or `create` (for example
   `p.update-logs.t`) is refused (pinned by `ReadOnlySqlGuardBigQuerySpec`).
   A result is also refused, as a read limit (`422`), when more than 8 column names, or more than 8 sub-field names of one record
-  at any depth, share one hash code (`BigQueryTypes.sameHashRefusal`, checked in `read` before any row is built); the column count is not bounded.
+  at any depth, share one hash code (`BigQueryTypes.sameHashRefusal`, checked in `BigQueryHeldRows.useSchema` before any row is built); the column count is not bounded.
+  A read also stops, as a read limit (`422`), once the rows it holds pass 192 MB in total, however many pages it took (HEL-2211,
+  `SourceReadLimits.BigQueryReadBudgetBytes`, the SQL read's limit). Each page is converted as it arrives and each row is
+  estimated from the raw reply (`BigQueryRowEstimate`), checked against the limit and charged to the shared rows pool BEFORE it is
+  built (`BigQueryHeldRows`); preview, refresh and `/infer` take a rows claim like a run. At the deadline the held rows are dropped even
+  while a request is still in flight. Measured in the change `bound-bigquery-read-total` (HEL-2211; its `measurements.md` moves to `openspec/changes/archive/` with the change).
 - File kinds and `dataset`: none.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)

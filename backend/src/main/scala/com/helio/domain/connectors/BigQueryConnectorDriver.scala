@@ -8,9 +8,9 @@ import com.helio.domain.model.{AuthenticatedUser, BigQuerySourceConfig, Inferred
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialDecryptionFailed, ConnectorCredentialRepository}
 import com.helio.services.sources.ContentSourceSupport
 import org.apache.pekko.actor.typed.ActorSystem
+import org.apache.pekko.http.scaladsl.model.HttpRequest
 import org.apache.pekko.pattern
 import org.slf4j.LoggerFactory
-import spray.json.JsValue
 
 import java.net.{InetAddress, URI}
 import java.util.{List => JList}
@@ -95,7 +95,11 @@ class BigQueryConnectorDriver(
     val credentialRepo: ConnectorCredentialRepository,
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
     isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
-    totalTimeout: FiniteDuration = SourceReadLimits.SqlReadTimeoutSeconds.seconds
+    totalTimeout: FiniteDuration = SourceReadLimits.SqlReadTimeoutSeconds.seconds,
+    // HEL-2211 seams: the shared request pools and rows pool a read draws from, and its total limit. A spec injects small ones.
+    defaultReadPools: DefaultReadPools = DefaultReadPools.shared,
+    rowsPool: WeightedReadPool = SourceRowsPool.shared,
+    readBudgetBytes: Long = SourceReadLimits.BigQueryReadBudgetBytes
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[BigQuerySourceConfig] {
 
@@ -105,6 +109,7 @@ class BigQueryConnectorDriver(
 
   private implicit val ec: ExecutionContext = system.executionContext
   private val log    = LoggerFactory.getLogger(classOf[BigQueryConnectorDriver])
+  private val InferRows = 100
   private val issuer = new RestRequestIssuer(resolveHost, isBlocked)
 
   /** Root of the REST API, ending in `/bigquery/v2/` (the discovery document's `rootUrl` + `servicePath`). */
@@ -140,8 +145,20 @@ class BigQueryConnectorDriver(
     case ConnectorResolveContext.Internal    => Left("A BigQuery source is read with its owner's key; the owner is required")
   }
 
-  /** The full read: validate, key, token, then `body` with a reader on one shared deadline. A deadline that passes first is the timeout message. */
-  private def withReader[A](config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]])(
+  /** Test seam: sees the rows one read holds, so a spec can check they are dropped at the deadline while a request is still in flight. */
+  private[connectors] def heldCreated(held: BigQueryHeldRows): Unit = ()
+
+  /** The shared request pools seen with a 10 s wait (never longer than the injected one): a request that cannot get a slot or a pool in that time
+   *  is refused busy, so a query that was never sent is not reported as slow. REST reads keep their own wait. */
+  private[connectors] val requestPools: DefaultReadPools = new DefaultReadPools(
+    defaultReadPools.body, defaultReadPools.parse, defaultReadPools.slots,
+    defaultReadPools.acquireTimeout.min(SourceReadLimits.SourceRowsRequestWaitSeconds.seconds), defaultReadPools.budgetBytes
+  )
+
+  /** The full read: validate, key, token, then `body` with a reader on one shared deadline. A deadline that passes first is the timeout message.
+   *  One `ReadReservations` (for `principal`) and one `BigQueryHeldRows` (charged to `account`, `null` for none) serve the read; both are closed in the
+   *  same step that answers, so at the deadline the rows are dropped even while a request is still in flight. */
+  private def withReader[A](config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], principal: UserId, account: RowsAccount, want: Int)(
       body: BigQueryReader => Future[Either[String, A]]
   ): Future[Either[String, A]] =
     validateConfig(config) match {
@@ -149,31 +166,34 @@ class BigQueryConnectorDriver(
       case Right(()) =>
         val deadline = totalTimeout.fromNow
         val timeout  = s"BigQuery query did not finish within ${totalTimeout.toSeconds} s"
+        val reads    = ReadReservations(requestPools)
+        reads.principal = principal.value
+        val held = new BigQueryHeldRows(account, readBudgetBytes, want)
+        heldCreated(held)
+        val issue = (request: HttpRequest, bodyTimeout: () => Option[FiniteDuration]) => issuer.issuePage(request, bodyTimeout = bodyTimeout, reads = reads).map(_.map(_.json))
         val run = Future.unit.flatMap(_ => keySource()).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(key) =>
             accessToken(key).flatMap {
               case Left(err)    => Future.successful(Left(err))
-              case Right(token) => body(new BigQueryReader(apiBase, issuer.issueAndParse(_), deadline, totalTimeout, token, system))
+              case Right(token) => body(new BigQueryReader(apiBase, issue, reads, held, deadline, totalTimeout, token, system))
             }
         }.recover { case e =>
           log.warn(s"BigQuery read failed: ${e.getClass.getName}")
           Left("BigQuery read failed")
         }
         val expiry = pattern.after(totalTimeout)(Future.successful(Left(timeout): Either[String, A]))(system)
-        Future.firstCompletedOf(Seq(run, expiry))
+        Future.firstCompletedOf(Seq(run, expiry)).transform { r => held.close(); reads.finish(); r }
     }
 
   /** Reads up to `want` rows in the config's mode. A query is dry-run first (SELECT, within 1 GiB), then run. */
-  private def read(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], want: Int): Future[Either[String, BqResult]] =
-    withReader(config, keySource) { reader =>
-      val result =
-        if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config).flatMap {
-          case Left(err) => Future.successful(Left(err))
-          case Right(()) => reader.query(config, want)
-        }
-        else reader.table(config, want)
-      result.map(_.flatMap(r => BigQueryTypes.sameHashRefusal(r.schema).toLeft(r)))
+  private def read(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], principal: UserId, account: RowsAccount, want: Int): Future[Either[String, BqResult]] =
+    withReader(config, keySource, principal, account, want) { reader =>
+      if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config).flatMap {
+        case Left(err) => Future.successful(Left(err))
+        case Right(()) => reader.query(config, want)
+      }
+      else reader.table(config, want)
     }
 
   override def testConnection(
@@ -184,16 +204,20 @@ class BigQueryConnectorDriver(
   )(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     ownerOf(resolveContext) match {
       case Left(err) => Future.successful(Left(err))
-      case Right(owner) => testWithKey(config, () => loadKey(config, owner))
+      case Right(owner) => testWithKey(config, () => loadKey(config, owner), owner)
     }
 
-  /** The connection test before a source exists: the key comes from the create request, not from storage. Bills nothing (a dry run). */
-  def testWithKey(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]]): Future[Either[String, Unit]] =
-    withReader(config, keySource)(reader => if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config) else reader.tableCheck(config))
+  /** The connection test before a source exists: the key comes from the create request, not from storage. Bills nothing (a dry run). Its request
+   *  slots are taken under `caller`, the user who sent the key. */
+  def testWithKey(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], caller: UserId): Future[Either[String, Unit]] =
+    withReader(config, keySource, caller, null, 0)(reader => if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config) else reader.tableCheck(config))
 
-  /** Schema inference before a source exists (the `/infer` route), the key from the request. */
-  def inferSchemaWithKey(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]]): Future[Either[String, InferredSchema]] =
-    read(config, keySource, 100).map(_.map(r => BigQueryTypes.inferredSchema(r.schema, r.total)))
+  /** Schema inference before a source exists (the `/infer` route), the key from the request. Its rows are a unit of their own on the rows pool
+   *  (the same claim a 100-row read takes), and its slots are taken under `caller`. */
+  def inferSchemaWithKey(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], caller: UserId): Future[Either[String, InferredSchema]] =
+    RowsUnit.run(null, SourceReadLimits.bigQueryClaimBytes(InferRows, readBudgetBytes), rowsPool) { account =>
+      read(config, keySource, caller, account, InferRows).map(_.map(r => BigQueryTypes.inferredSchema(r.schema, r.total)))
+    }
 
   override def inferSchema(
       config: BigQuerySourceConfig,
@@ -208,7 +232,7 @@ class BigQueryConnectorDriver(
 
   /** The schema BigQuery reports (types and modes, not sniffed from values) for a 100-row sample. */
   def inferSchemaFor(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, InferredSchema]] =
-    inferSchemaWithKey(config, () => loadKey(config, ownerId))
+    inferSchemaWithKey(config, () => loadKey(config, ownerId), ownerId)
 
   override def fetch(
       config: BigQuerySourceConfig,
@@ -226,11 +250,10 @@ class BigQueryConnectorDriver(
   /** The run path's read (`EngineSourceLoadOps`): the rows-pool claim first, as the REST and SQL reads take it, then the read. `rows` is the
    *  run's unit, or `null` for a standalone unit on the shared pool. Reads `maxRows + 1` rows so truncation is proven, never guessed. */
   def fetchInUnit(config: BigQuerySourceConfig, maxRows: Int, ownerId: UserId, rows: RowsHold): Future[Either[String, FetchOutcome]] =
-    RowsUnit.run(rows, SourceReadLimits.restClaimBytes(maxRows + 1)) { account =>
-      read(config, () => loadKey(config, ownerId), maxRows + 1).map(_.flatMap { r =>
-        val kept = r.rows.take(maxRows).map(BigQueryTypes.row(r.schema, _): JsValue)
-        if (account != null && !account.charge(RestRowEstimate.bytes(kept))) Left(SourceReadLimits.SourceRowsBusyMessage)
-        else Right(FetchOutcome(kept, truncated = r.rows.size > maxRows, availableRowCount = r.total))
+    RowsUnit.run(rows, SourceReadLimits.bigQueryClaimBytes(maxRows + 1, readBudgetBytes), rowsPool) { account =>
+      // The rows were counted against the pool one by one as they arrived (`BigQueryHeldRows`); nothing is charged again here.
+      read(config, () => loadKey(config, ownerId), ownerId, account, maxRows + 1).map(_.map { r =>
+        FetchOutcome(r.rows.take(maxRows), truncated = r.rows.size > maxRows, availableRowCount = r.total)
       })
     }
 }
