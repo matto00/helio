@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.helio.domain.model.{DataFieldType, InferredField, InferredSchema}
 import spray.json._
 
+import java.math.{BigDecimal => JavaBigDecimal}
 import java.time.Instant
 import scala.collection.immutable.ListMap
 import scala.util.Try
@@ -48,14 +49,45 @@ object BigQueryTypes {
 
   /** A TIMESTAMP is epoch seconds as a decimal string, often scientific (`1.7E9`): parsed with BigDecimal, rendered ISO-8601 UTC. */
   private def timestamp(raw: String): JsValue =
-    Try {
-      val micros = (BigDecimal(raw) * 1000000).toBigInt.toLong
-      JsString(Instant.ofEpochSecond(Math.floorDiv(micros, 1000000L), Math.floorMod(micros, 1000000L) * 1000L).toString)
-    }.getOrElse(JsString(raw))
+    micros(raw).fold(JsString(raw): JsValue) { m =>
+      JsString(Instant.ofEpochSecond(Math.floorDiv(m, 1000000L), Math.floorMod(m, 1000000L) * 1000L).toString)
+    }
+
+  // BigQuery sends numbers as decimal strings that may carry ANY exponent (`1E1000000000`). Each type is bounded on the parsed value's
+  // precision and magnitude, read from the unscaled digits and the scale, so an exponent is never expanded and nothing wraps in a `toLong`.
+  // A value outside the type's range gets the fallback an unparseable value gets.
+
+  /** The number of integer digits (negative for a value below 0.1): precision minus scale, as a Long so a huge scale cannot overflow. */
+  private def magnitude(d: JavaBigDecimal): Long = d.precision.toLong - d.scale.toLong
+
+  private def parsed(raw: String): Option[JavaBigDecimal] = Try(new JavaBigDecimal(raw.trim)).toOption
+
+  /** INT64: a whole number inside the Long range (at most 19 integer digits, checked before any expansion). */
+  private def int64(raw: String): Option[BigDecimal] =
+    parsed(raw).filter(d => d.signum == 0 || (magnitude(d) >= 1 && magnitude(d) <= 19)).flatMap { d =>
+      Try(d.longValueExact).toOption.map(l => BigDecimal(l))
+    }
+
+  /** FLOAT64 / NUMERIC / BIGNUMERIC: up to 800 significant digits and 400 integer digits either way, which holds every FLOAT64 (about 1.8E308 down
+   *  to 4.9E-324) and every BIGNUMERIC (76.76 digits) value. */
+  private def numeric(raw: String): Option[BigDecimal] =
+    parsed(raw).filter(d => d.precision <= 800 && magnitude(d).abs <= 400).map(d => BigDecimal(d))
+
+  /** TIMESTAMP: epoch seconds as microseconds, inside years 0001-9999. Below a microsecond (magnitude under -6) the value truncates to 0 without expanding. */
+  private def micros(raw: String): Option[Long] =
+    parsed(raw).flatMap { d =>
+      val m = magnitude(d)
+      if (d.signum == 0 || m < -6) Some(0L)
+      else if (m > 13 || d.precision > 60) None
+      else Some(d.movePointRight(6).toBigInteger).map(_.longValue).filter(v => v >= MinMicros && v <= MaxMicros)
+    }
+
+  private val MinMicros = -62135596800000000L // 0001-01-01T00:00:00Z
+  private val MaxMicros = 253402300799999999L // 9999-12-31T23:59:59.999999Z
 
   private def scalar(tpe: String, raw: String): JsValue = tpe.toUpperCase match {
-    case "INT64" | "INTEGER"                            => Try(JsNumber(BigDecimal(raw))).getOrElse(JsString(raw))
-    case "FLOAT64" | "FLOAT" | "NUMERIC" | "BIGNUMERIC" => Try(JsNumber(BigDecimal(raw))).getOrElse(JsNull)
+    case "INT64" | "INTEGER"                            => int64(raw).map(JsNumber(_)).getOrElse(JsString(raw))
+    case "FLOAT64" | "FLOAT" | "NUMERIC" | "BIGNUMERIC" => numeric(raw).map(JsNumber(_)).getOrElse(JsNull)
     case "BOOL" | "BOOLEAN"                             => JsBoolean(raw.equalsIgnoreCase("true"))
     case "TIMESTAMP"                                    => timestamp(raw)
     case _                                              => JsString(raw)

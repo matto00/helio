@@ -1,0 +1,38 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryTypesBoundsSpec:
+[info] INT64
+[info] - should accept the whole Long range and nothing else *** FAILED ***
+[info]   9223372036854775808 was not equal to "9223372036854775808" (BigQueryTypesBoundsSpec.scala:28)
+[info] - should refuse a huge exponent without expanding it *** FAILED ***
+[info]   1E+2000000 was not equal to "1E2000000" (BigQueryTypesBoundsSpec.scala:32)
+[info] - should keep the existing fallback for a value that does not parse
+[info] FLOAT64, NUMERIC and BIGNUMERIC
+[info] - should accept every legal value, including the extremes
+[info] - should refuse a huge or tiny exponent with the null an unparseable value already gets *** FAILED ***
+[info]   1E+2000000 was not equal to null (BigQueryTypesBoundsSpec.scala:51)
+[info] - should keep the existing fallback for a value that does not parse
+[info] TIMESTAMP
+[info] - should accept years 0001 to 9999 and nothing else *** FAILED ***
+[info]   "+10000-01-01T00:00:00Z" was not equal to "253402300800" (BigQueryTypesBoundsSpec.scala:66)
+[info] - should refuse a huge exponent without expanding it or wrapping *** FAILED ***
+[info]   "1970-01-01T00:00:00Z" was not equal to "1E2000000" (BigQueryTypesBoundsSpec.scala:70)
+[info] - should keep the existing fallback for a value that does not parse
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Run completed in 1 second, 42 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryTypesBoundsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

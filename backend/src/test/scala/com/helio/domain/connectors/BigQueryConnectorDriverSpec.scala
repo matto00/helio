@@ -203,6 +203,28 @@ class BigQueryConnectorDriverSpec extends AnyWordSpec with Matchers with BigQuer
       msg should not include "test-token"
     }
 
+    "never put the access token in an error text, in query mode or table mode (spec: error text SHALL NOT include an access token)" in {
+      val echo401  = jsonStatus(401, """{"error":{"code":401,"message":"Invalid token test-token"}}""")
+      val badBody  = jsonOk("<html>not json: Bearer test-token</html>")
+      val tableCfg = cfg(query = None, dataset = Some("ds"), table = Some("t"))
+      val cases: Seq[(String, BigQuerySourceConfig, HttpResponse)] = Seq(
+        ("query 401 on the dry run", cfg(), echo401),
+        ("query unparseable 200 on the dry run", cfg(), badBody),
+        ("table 401 on tables.get", tableCfg, echo401),
+        ("table unparseable 200 on tables.get", tableCfg, badBody)
+      )
+      for ((label, c, response) <- cases) {
+        reset(_ => response)
+        val msg = fetch(new TestDriver(), c).left.toOption.get
+        withClue(s"$label: $msg")(msg should not include "test-token")
+      }
+      // a 401 on a later call: the real query, a results page and a data page
+      reset(s => if (s.isDryRun) dryRun(Some("SELECT"), 10) else echo401)
+      fetch(new TestDriver(), cfg()).left.toOption.get should not include "test-token"
+      reset(s => if (s.path.endsWith("/data")) echo401 else jsonOk(s"""{"type":"TABLE","schema":$nameN}"""))
+      fetch(new TestDriver(), tableCfg).left.toOption.get should not include "test-token"
+    }
+
     "map a token refusal to an authentication message" in {
       reset(selectScript())
       val msg = fetch(new TestDriver(token = Future.successful(Left("BigQuery authentication failed: Google refused the service-account key"))), cfg()).left.toOption.get

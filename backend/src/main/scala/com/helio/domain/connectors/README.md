@@ -44,8 +44,7 @@ read the brand's published usage guidelines, link them, and date the check. The 
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only). `oauth2` is implemented for the
-`google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only). `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
 HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oauth2` row with no provider fails the read
 with a clear error.
@@ -156,8 +155,10 @@ Background on the token, kept from before:
    access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
    `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
    `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A future credentials list
-   route must filter those two names out.
+   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A BigQuery source's
+   service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
+   the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
+   `bigquery:` row out: none of them belongs to a Connector.
 
 Flattening stays in `JsonFlattener`.
 

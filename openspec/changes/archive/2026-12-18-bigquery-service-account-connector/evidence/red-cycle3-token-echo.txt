@@ -1,0 +1,83 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:33:33,149 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:33:33,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@265973d8 - No custom configurators were discovered as a service.
+22:33:33,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@265973d8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:33:33,149 |-INFO in ch.qos.logback.classic.util.ContextInitializer@265973d8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:33:33,151 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:33:33,153 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:33:33,223 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:33:33,225 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@75a2f2fc - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:33:33,226 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:33:33,231 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:33:33,232 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@75a2f2fc - value "plain" substituted for "${LOG_APPENDER}"
+22:33:33,233 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:33:33,233 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:33:33,233 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:33:33,239 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:33:33,257 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:33:33,257 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:33:33,257 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:33:33,258 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@75a2f2fc - value "INFO" substituted for "${LOG_LEVEL}"
+22:33:33,258 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:33:33,258 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@75a2f2fc - value "plain" substituted for "${LOG_APPENDER}"
+22:33:33,258 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:33:33,259 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4f183d8f - End of configuration.
+22:33:33,259 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@45d87c20 - Registering current configuration as safe fallback point
+22:33:33,262 |-INFO in ch.qos.logback.classic.util.ContextInitializer@265973d8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 110 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:33:33.266 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BigQueryConnectorDriverSpec:
+[info] ServiceAccountKey.parse
+[info] - should accept a service-account key and keep only the validated fields
+[info] - should refuse a non-JSON, non-service-account or key-less document without echoing it
+[info] - should refuse a foreign token_uri or universe_domain
+[info] scopedCredentials
+[info] - should request exactly the read-only scope from Google's fixed token endpoint
+[info] a query-mode read
+[info] - should read rows and infer a typed schema with nullability
+[info] - should send the billing cap, standard SQL and the location on the real query
+[info] - should refuse DML before any request reaches BigQuery
+[info] - should refuse when the dry run does not report SELECT, and run nothing
+[info] - should refuse a guard-passing query the dry run reports as a script (layer 2 is authoritative)
+[info] - should refuse an over-cap estimate naming the estimate and the 1 GiB limit, and run nothing
+[info] - should refuse when the dry run's byte estimate is absent or unparseable, and run nothing (C101 fails closed)
+[info] - should accept an estimate of exactly 1 GiB
+[info] - should follow pageToken across pages, pass the location, and report truncation at the cap
+[info] - should wait out an incomplete job and fail with a timeout message when it never completes
+[info] - should map every BigQuery type
+[info] - should turn a BigQuery API error into a curated message without the key
+[info] - should never put the access token in an error text, in query mode or table mode (spec: error text SHALL NOT include an access token) *** FAILED ***
+[info]   query 401 on the dry run: BigQuery request failed: HTTP 401: {"error":{"code":401,"message":"Invalid token test-token"}} "BigQuery request failed: HTTP 401: {"error":{"code":401,"message":"Invalid token test-token"}}" included substring "test-token" (BigQueryConnectorDriverSpec.scala:219)
+[info] - should map a token refusal to an authentication message
+[info] the real token exchange
+22:33:36.343 WARN  [bigquery-stub-pekko.actor.default-dispatcher-7] c.h.d.c.BigQueryConnectorDriver - BigQuery token exchange failed: com.google.auth.oauth2.GoogleAuthException
+[info] - should map Google's 400 invalid_grant to a curated authentication error with no key text
+[info] a table-mode read
+[info] - should read through tables.get and tabledata.list, with no query job
+[info] - should refuse a view or external table with a message pointing at query mode
+[info] - should refuse a dataset or table name that is not a plain identifier, before any request
+[info] testConnection
+[info] - should succeed on a confirmed SELECT dry run, which bills nothing
+22:33:36.391 INFO  [bigquery-stub-pekko.actor.default-dispatcher-11] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 37 milliseconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 22, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryConnectorDriverSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

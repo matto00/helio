@@ -1,0 +1,9 @@
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 32, failed 0, canceled 0, ignored 0, pending 0
+-- shard1
+[info] Suites: completed 243, aborted 0
+[info] Tests: succeeded 4126, failed 0, canceled 13, ignored 0, pending 0
+-- persistence
+[info] Suites: completed 138, aborted 0
+[info] Tests: succeeded 1162, failed 0, canceled 0, ignored 0, pending 0
+-- build.sbt classpath: Compile and Test dependencyClasspath export byte-identical before/after (cmp)

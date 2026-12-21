@@ -41,8 +41,16 @@ private[connectors] final class BigQueryReader(
   private def send(method: HttpMethod, u: String, body: Option[JsObject] = None): Future[Either[String, JsValue]] =
     if (deadline.isOverdue()) Future.successful(Left(timeoutMessage))
     else
-      issue(HttpRequest(method, Uri(u), headers = List(Authorization(OAuth2BearerToken(token))),
-        entity = body.fold(HttpEntity.Empty: RequestEntity)(b => HttpEntity(ContentTypes.`application/json`, b.compactPrint)))).map(_.left.map(e => s"BigQuery request failed: $e"))
+    {
+      // The access token rides on the request as the redaction attribute (HEL-504 D9): the issuer scrubs it out of an upstream error body. The
+      // same scrub is applied again to whatever text comes back, so no path that builds a message from a response can carry the token.
+      val request = RestTokenRedaction.attach(
+        HttpRequest(method, Uri(u), headers = List(Authorization(OAuth2BearerToken(token))),
+          entity = body.fold(HttpEntity.Empty: RequestEntity)(b => HttpEntity(ContentTypes.`application/json`, b.compactPrint))),
+        token
+      )
+      issue(request).map(_.left.map(e => s"BigQuery request failed: ${RestTokenRedaction.scrub(request, e)}"))
+    }
 
   private def obj(v: JsValue): JsObject = v match { case o: JsObject => o; case _ => JsObject.empty }
   private def str(o: JsObject, k: String): Option[String] = o.fields.get(k).collect { case JsString(s) => s }
