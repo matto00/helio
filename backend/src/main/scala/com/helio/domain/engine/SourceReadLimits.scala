@@ -4,6 +4,8 @@ import com.helio.domain.connectors.{LargeReadGate, SqlTls}
 import com.helio.domain.model.{BigQuerySource, DataSource, RestApiConfig, RestSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
+import scala.collection.mutable
+
 /** HEL-1012 D1: the one home of every source-read limit. `DefaultRowCap` is the only definition of the default row cap: the engine, the
  *  truncation notice, `CreateSourceEnvelope` and the persisted-record reader all read it from here. */
 object SourceReadLimits {
@@ -85,8 +87,53 @@ object SourceReadLimits {
     e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
     e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
-    e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix)
+    e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix)
   }
+
+  // ---- HEL-2203: header-row shaping ------------------------------------------------------------------------------------------------
+
+  /** Columns a `header_row` header may name. No other limit counts columns; Google's default sheet has 26, and at the default row cap the cell budget stops at 750. */
+  val MaxHeaderColumns: Int = 1000
+
+  /** Characters of one column name (a string after trim, or a number's plain text); a Google Form puts a whole question in a header cell. */
+  val MaxHeaderNameChars: Int = 1000
+
+  /** Column names that may share one `String.hashCode`: hashed maps of such names are quadratic, and the user picks the names. */
+  val MaxSameHashNames: Int = 8
+
+  val HeaderColumnsPrefix: String   = "The header row has more than "
+  val HeaderNamePrefix: String      = "The name of column "
+  val HeaderSameHashPrefix: String  = "Too many column names share one hash code"
+  val HeaderCellsPrefix: String     = "The columns times the rows to read come to more than "
+  val HeaderTextPrefix: String      = "The column names repeated over the rows to read are longer than "
+
+  private def isHeaderRowLimit(e: String): Boolean =
+    e.startsWith(HeaderColumnsPrefix) || e.startsWith(HeaderNamePrefix) || e.startsWith(HeaderSameHashPrefix) ||
+    e.startsWith(HeaderCellsPrefix) || e.startsWith(HeaderTextPrefix)
+
+  val HeaderColumnsMessage: String = s"$HeaderColumnsPrefix$MaxHeaderColumns columns; narrow the range to fewer columns"
+
+  /** `position` is the 1-based column; the text names the column by its place, never by its name. */
+  def headerNameMessage(position: Int): String = s"$HeaderNamePrefix$position is longer than $MaxHeaderNameChars characters; shorten that column's name"
+
+  /** True when more than `MaxSameHashNames` different `names` share one hash code. One pass that stops at the ninth different name of a hash
+   *  code; the names are never echoed. Each hash code keeps its names in a `TreeSet` (string order), never a hashed set or `distinct`, because
+   *  same-hash names would make a hashed set quadratic. Linear for ordinary names; about 0.15 s at worst for 10,000 names picked to share hash buckets. */
+  def tooManySameHash(names: Iterable[String]): Boolean = {
+    val byHash = mutable.HashMap.empty[Int, mutable.TreeSet[String]]
+    names.iterator.exists { name =>
+      val group = byHash.getOrElseUpdate(name.hashCode, mutable.TreeSet.empty[String])
+      group += name
+      group.size > MaxSameHashNames
+    }
+  }
+
+  val HeaderSameHashMessage: String = s"$HeaderSameHashPrefix (more than $MaxSameHashNames of them); rename some columns"
+
+  val HeaderCellsMessage: String = s"$HeaderCellsPrefix$MaxJsonValues cells; lower the source's row cap or narrow the range"
+
+  val HeaderTextMessage: String =
+    s"$HeaderTextPrefix$MaxResponseBytesCeiling characters; lower the source's row cap, shorten the column names or narrow the range"
 
   // ---- HEL-1964: statuses and curated text of the refusals that were generic ------------------------------------------------------
 
@@ -206,18 +253,18 @@ object SourceReadLimits {
   private val RowCapRange   = s"rowCap must be an integer from 1 to $RowCapCeiling"
   private val BytesRange    = s"maxResponseBytes must be an integer from 1 to $MaxResponseBytesCeiling"
 
-  private def integral(v: JsValue): Option[BigInt] = v match {
-    case JsNumber(n) if n.isWhole => Some(n.toBigInt)
-    case _                        => None
+  /** Type only: an integer JSON number that fits an `Int`. A range check is [[checkRowCapRange]]. A client picks the exponent, so the number is
+   *  never turned into a `BigInt` first (`1E+1500000000` would be written out in full): `isValidInt` / `isValidLong` refuse it from its size. */
+  def parseRowCap(v: JsValue): Either[String, Int] = v match {
+    case JsNumber(n) if n.isValidInt => Right(n.toInt)
+    case _                           => Left(RowCapRange)
   }
 
-  /** Type only: an integer JSON number that fits an `Int`. A range check is [[checkRowCapRange]]. */
-  def parseRowCap(v: JsValue): Either[String, Int] =
-    integral(v).filter(n => n.isValidInt).map(_.toInt).toRight(RowCapRange)
-
   /** Type only: an integer JSON number that fits a `Long`. A range check is [[checkMaxResponseBytesRange]]. */
-  def parseMaxResponseBytes(v: JsValue): Either[String, Long] =
-    integral(v).filter(n => n.isValidLong).map(_.toLong).toRight(BytesRange)
+  def parseMaxResponseBytes(v: JsValue): Either[String, Long] = v match {
+    case JsNumber(n) if n.isValidLong => Right(n.toLong)
+    case _                            => Left(BytesRange)
+  }
 
   def checkRowCapRange(n: Int): Either[String, Int] =
     if (n >= 1 && n <= RowCapCeiling) Right(n) else Left(RowCapRange)
@@ -259,6 +306,15 @@ object SourceReadLimits {
         case _ => Right(cap)
       }
     }
+
+  /** The fixed prefix of the error for a stored `rowCap` outside the allowed range, met by a read that builds only `rowCap` rows (see [[configRowCap]]). */
+  val StoredRowCapPrefix: String = "A stored rowCap of "
+
+  /** The row limit of a REST config's own reads (inference, preview): its `rowCap` or [[DefaultRowCap]]; a stored value out of range is a `Left`, never clamped. */
+  def configRowCap(config: RestApiConfig): Either[String, Int] =
+    config.rowCap.fold[Either[String, Int]](Right(DefaultRowCap))(n =>
+      checkRowCapRange(n).left.map(msg => s"$StoredRowCapPrefix$n is outside the allowed range: $msg")
+    )
 
   /** The effective 2xx body limit of a REST config: its `maxResponseBytes` or `systemDefault`; a stored value out of range is a `Left`. */
   def bodyLimit(config: RestApiConfig, systemDefault: Long): Either[String, Long] =

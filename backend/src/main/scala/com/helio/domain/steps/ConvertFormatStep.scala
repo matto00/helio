@@ -100,72 +100,25 @@ object ConvertFormatStep {
    *  `jsonToCsv` reads back out (`objs.head`'s `fieldNames()` iteration order is header order). */
   private val jsonMapper: ObjectMapper = new ObjectMapper()
 
-  /** RFC 4180-ish parse: quoted fields (embedded commas/quotes/newlines, `""` = escaped quote),
-   *  `\r\n` or `\n` row separators. A quote only opens a quoted field at the START of a field
-   *  (the empty-field-so-far check below); once closed, no further unescaped quote is expected
-   *  before the next separator. */
-  private def parseCsvRows(text: String): Vector[Vector[String]] = {
-    if (text.isEmpty) return Vector.empty
-    val rows          = Vector.newBuilder[Vector[String]]
-    var fields         = Vector.newBuilder[String]
-    val field          = new StringBuilder
-    var inQuotes       = false
-    var rowHasContent  = false
-    var i              = 0
-    val n              = text.length
-
-    def endField(): Unit = { fields += field.toString(); field.clear() }
-    def endRow(): Unit = {
-      endField()
-      rows += fields.result()
-      fields = Vector.newBuilder[String]
-      rowHasContent = false
-    }
-
-    while (i < n) {
-      val c = text.charAt(i)
-      if (inQuotes) {
-        rowHasContent = true
-        if (c == '"') {
-          if (i + 1 < n && text.charAt(i + 1) == '"') { field.append('"'); i += 2 }
-          else { inQuotes = false; i += 1 }
-        } else { field.append(c); i += 1 }
-      } else {
-        c match {
-          case '"' if field.isEmpty => inQuotes = true; rowHasContent = true; i += 1
-          case ','                  => rowHasContent = true; endField(); i += 1
-          case '\r' =>
-            rowHasContent = true
-            if (i + 1 < n && text.charAt(i + 1) == '\n') { endRow(); i += 2 } else { endRow(); i += 1 }
-          case '\n' => rowHasContent = true; endRow(); i += 1
-          case _    => rowHasContent = true; field.append(c); i += 1
-        }
-      }
-    }
-    if (inQuotes) fail("csv-malformed", "unterminated quoted field")
-    if (rowHasContent) endRow()
-    rows.result()
-  }
-
-  /** A lower bound on the JSON `csvToJson` writes for `rows` under `header`, before any of it is built: per data row the braces and
-   *  every `"key":"value",` (quotes, colon, comma), ignoring escapes and the array's own commas. Cheap (one pass over the cells). */
-  private def jsonLengthLowerBound(header: Vector[String], dataRows: Seq[Vector[String]]): Long = {
-    val perRow = 2L + header.iterator.map(k => k.length.toLong + 6L).sum
-    dataRows.iterator.map(r => perRow + r.iterator.map(_.length.toLong).sum).sum
-  }
+  /** A lower bound on the JSON `csvToJson` writes for `dataRowCount` rows holding `dataFieldChars` field characters under `header`, before any of it
+   *  is built: per data row the braces and every `"key":"value",` (quotes, colon, comma), ignoring escapes and the array's own commas. Needs only
+   *  the header and the totals [[CsvFieldScan]] counts over every row, stored or not. */
+  private def jsonLengthLowerBound(header: Vector[String], dataRowCount: Long, dataFieldChars: Long): Long =
+    dataRowCount * (2L + header.iterator.map(k => k.length.toLong + 6L).sum) + dataFieldChars
 
   private def csvToJson(text: String, budget: Option[StringBudget]): String = {
-    val rows = parseCsvRows(text)
+    val scan = CsvFieldScan.scan(text)
+    if (scan.unterminatedQuote) fail("csv-malformed", "unterminated quoted field")
+    val rows = scan.rows
     if (rows.isEmpty) return "[]"
     val header = rows.head
     if (header.exists(_.isEmpty)) fail("csv-malformed", "header contains an empty column name")
     if (header.distinct.length != header.length) fail("csv-malformed", "header contains a duplicate column name")
     // Draft preview: refuse an expansion over the per-value cap before the tree is built, not after the whole text exists.
-    budget.foreach(_.checkLength(jsonLengthLowerBound(header, rows.tail)))
+    budget.foreach(_.checkLength(jsonLengthLowerBound(header, scan.dataRowCount, scan.dataFieldChars)))
+    scan.firstUnevenWidth.foreach(width => fail("csv-malformed", s"row has $width column(s), expected ${header.length} (header count)"))
     val arr = jsonMapper.createArrayNode()
     rows.tail.foreach { r =>
-      if (r.length != header.length)
-        fail("csv-malformed", s"row has ${r.length} column(s), expected ${header.length} (header count)")
       val obj = jsonMapper.createObjectNode()
       header.zip(r).foreach { case (k, v) => obj.put(k, v) }
       arr.add(obj)

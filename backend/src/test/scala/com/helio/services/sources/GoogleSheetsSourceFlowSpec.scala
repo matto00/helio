@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.ApiRoutes
 import com.helio.api.protocols.sources.{CreateConnectorRequest, CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload}
 import com.helio.api.routes.googlesheets.StubGoogleTokenClient
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{ConnectorResolveContext, RestApiConnectorDriver}
 import com.helio.domain.model._
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.persistence.DbContext
@@ -79,6 +79,12 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
   private val noGrantUser = AuthenticatedUser(UserId(NoGrantId))
   private val ValidId     = "1AbC-d_9"
 
+  /** A sheet of `columns` named `col1`..., then `rows` empty rows (Google trims trailing empty cells). */
+  private def sheetOf(columns: Int, rows: Int): HttpResponse = {
+    val header = (1 to columns).map(i => s""""col$i"""").mkString("[", ",", "]")
+    HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, s"""{"range":"'S'!A1","values":[$header${",[]" * rows}]}"""))
+  }
+
   private def handle(req: HttpRequest): Future[HttpResponse] = {
     val auth = req.headers.find(_.lowercaseName == "authorization").map(_.value)
     seen.add(Seen(req.uri.path.toString, req.uri.rawQueryString.getOrElse(""), auth))
@@ -86,6 +92,8 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     val response = id match {
       case "denied" => HttpResponse(StatusCodes.Unauthorized, entity = HttpEntity(ContentTypes.`application/json`, s"""{"error":"rejected ${auth.getOrElse("")}"}"""))
       case "empty"  => HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Tab'!A1:C3","majorDimension":"ROWS"}"""))
+      case "wide"   => sheetOf(columns = 1001, rows = 1)
+      case "heavy"  => sheetOf(columns = 800, rows = 1000)
       case _ =>
         HttpResponse(entity = HttpEntity(ContentTypes.`application/json`, """{"range":"'Q1 Sales'!A1:C4","values":[["name","qty","paid"],["a",1,true],["b",2.5],["c",3,false]]}"""))
     }
@@ -241,6 +249,51 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
       )
       seen.asScala.map(_.authorization).toSet shouldBe Set(Some(s"Bearer ${StubGoogleTokenClient.AccessToken1}"))
     }
+  }
+
+  private def pipelineOver(sourceId: String): String = {
+    import PostgresProfile.api._
+    val pid    = UUID.randomUUID().toString
+    val stepId = UUID.randomUUID().toString
+    await(db.run(DBIO.seq(
+      sqlu"""INSERT INTO pipelines (id, name, owner_id, created_at, updated_at) VALUES ($pid, 'pipe', $OwnerId::uuid, now(), now())""",
+      sqlu"""INSERT INTO pipeline_roots (id, pipeline_id, data_source_id, position) VALUES ($pid, $pid, $sourceId, 0)""",
+      sqlu"""INSERT INTO pipeline_steps (id, pipeline_id, position, op, config, enabled, created_at, updated_at, parent_step_id, root_id)
+             VALUES ($stepId, $pid, 0, 'limit', '{"count":2000}', true, now(), now(), NULL, $pid)"""
+    )))
+    pid
+  }
+
+  "a sheet over a header-row bound" should {
+    def check(sheetId: String, limit: String): Unit = {
+      val created = create(ownerConnector, owner, id = sheetId, name = s"Over $sheetId").toOption.get
+      created.fetchError.get should include(limit)
+      created.inferredSchema shouldBe None
+      val source = DataSourceId(created.source.id)
+
+      val refreshed = await(sourceService.refresh(source, owner))
+      refreshed.left.toOption.get shouldBe a[ServiceError.UnprocessableEntity]
+      refreshed.left.toOption.get.message should include(limit)
+
+      val previewed = await(sourceService.preview(source, owner))
+      previewed.left.toOption.get shouldBe a[ServiceError.UnprocessableEntity]
+
+      val run = await(runService.submit(PipelineId(pipelineOver(created.source.id)), isDry = false, owner))
+      run.left.toOption.get shouldBe a[ServiceError.UnprocessableEntity]
+      run.left.toOption.get.message should include(s"""Source "Over $sheetId"""")
+
+      val config = RestApiConfig(connectorId = ownerConnector.id.value, endpoint = s"/spreadsheets/$sheetId/values/A1", rootSelector = Some("values"), rowShape = Some(RowShape.HeaderRow))
+      val tested = await(driver.testConnection(config, ConnectorResolveContext.Owned(owner)))
+      tested shouldBe Right(())
+      Seq(created.fetchError.get, refreshed.left.toOption.get.message).foreach { text =>
+        text should not include "col1"
+        text should not include "col2"
+      }
+    }
+
+    "answer the limit on create, refresh, preview and run, and leave the connection test alone: more columns than allowed" in { check("wide", "1000 columns") }
+
+    "answer the limit on create, refresh, preview and run, and leave the connection test alone: more cells than allowed" in { check("heavy", "750000 cells") }
   }
 
   private val noSessions: UserSessionRepository = new UserSessionRepository {

@@ -1,9 +1,11 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.RowShape
 import spray.json._
 
-import scala.collection.immutable.ListMap
+import java.math.BigDecimal
+import scala.collection.immutable.VectorMap
 
 /** HEL-504 D4: shapes the value found at a REST root selector into row objects, per the source's [[RowShape]].
  *
@@ -11,34 +13,73 @@ import scala.collection.immutable.ListMap
  *  header cell that is a string is used trimmed; a number or boolean is used as its plain text (`2024` is `"2024"`, `1E+3` is `"1000"`);
  *  `null`, an object or an array is invalid; every name must be non-empty and unique. A missing trailing cell in a row is `null`; a cell past
  *  the last column is ignored. An empty array, or a header row with no cells, is zero rows. Cells keep their JSON type, so the schema
- *  inference types each column. The messages name the problem only, never a cell value. */
+ *  inference types each column. The messages name the problem only, never a cell value.
+ *
+ *  HEL-2203: nothing is built before it is bounded (see [[SourceReadLimits]]'s header-row limits, checked in the order of [[headerRow]]), and
+ *  only the first `maxRows` rows are built; the reply's row count is still reported. */
 private[connectors] object RestRowShape {
 
-  def rows(target: JsValue, shape: RowShape): Either[String, Vector[JsValue]] =
+  /** Longest part of a column name an error repeats back. */
+  private val EchoedNameChars = 100
+
+  def rows(target: JsValue, shape: RowShape, maxRows: Int): Either[String, RowsRead] =
     shape match {
-      case RowShape.HeaderRow => headerRow(target)
+      case RowShape.HeaderRow => headerRow(target, maxRows)
     }
 
-  private def headerRow(target: JsValue): Either[String, Vector[JsValue]] =
+  /** The length of `n.toPlainString`, worked out from its precision and scale: a number such as `1E+1500000000` is a few bytes of JSON and
+   *  billions of characters written out, so it is measured before it is ever expanded. */
+  def plainLength(n: BigDecimal): Long = {
+    val precision = n.precision().toLong
+    val scale     = n.scale().toLong
+    val digits =
+      if (scale <= 0L) { if (n.signum() == 0) 1L else precision - scale }
+      else math.max(precision, scale + 1L) + 1L
+    if (n.signum() < 0) digits + 1L else digits
+  }
+
+  private def headerRow(target: JsValue, maxRows: Int): Either[String, RowsRead] =
     target match {
-      case JsArray(elements) if elements.isEmpty => Right(Vector.empty)
+      case JsArray(elements) if elements.isEmpty => Right(RowsRead.Empty)
       case JsArray(elements) =>
         elements.head match {
-          case JsArray(headerCells) if headerCells.isEmpty => Right(Vector.empty)
+          case JsArray(headerCells) if headerCells.isEmpty => Right(RowsRead.Empty)
           case JsArray(headerCells) =>
-            names(headerCells).flatMap { columns =>
-              elements.tail.zipWithIndex.foldLeft[Either[String, Vector[JsValue]]](Right(Vector.empty)) {
-                case (Right(acc), (JsArray(cells), _)) =>
-                  // A `ListMap`, so a row object keeps the sheet's column order (a plain `Map` of over 4 entries loses it).
-                  Right(acc :+ JsObject(ListMap(columns.zipWithIndex.map { case (name, i) => name -> cells.lift(i).getOrElse(JsNull) }: _*)))
-                case (Right(_), (_, index)) => Left(s"The sheet's row ${index + 2} is not a list of cells")
-                case (left, _)              => left
-              }
-            }
+            val available = (elements.size - 1).toLong
+            val toBuild   = math.min(maxRows.toLong, available)
+            for {
+              columns <- bounded(headerCells, toBuild)
+              _       <- cellLists(elements.tail)
+            } yield RowsRead(elements.tail.iterator.take(toBuild.toInt).map(row => shaped(columns, row)).toVector, available)
           case _ => Left("The sheet's first row is not a list of column names")
         }
       case _ => Left("The sheet's values are not a list of rows")
     }
+
+  /** The names, after every bound that can be checked from the header and the number of rows to build: column count, each name, duplicates,
+   *  names sharing a hash code, cells, then the names' text over the rows. */
+  private def bounded(headerCells: Vector[JsValue], toBuild: Long): Either[String, Vector[String]] =
+    if (headerCells.size > SourceReadLimits.MaxHeaderColumns) Left(SourceReadLimits.HeaderColumnsMessage)
+    else
+      names(headerCells).flatMap { columns =>
+        if (SourceReadLimits.tooManySameHash(columns)) Left(SourceReadLimits.HeaderSameHashMessage)
+        else if (columns.size.toLong * toBuild > SourceReadLimits.MaxJsonValues) Left(SourceReadLimits.HeaderCellsMessage)
+        else if (columns.iterator.map(_.length.toLong).sum * toBuild > SourceReadLimits.MaxResponseBytesCeiling) Left(SourceReadLimits.HeaderTextMessage)
+        else Right(columns)
+      }
+
+  /** Every row of the reply must be a list of cells, including the rows past the row limit: this reads types and builds nothing. */
+  private def cellLists(rows: Vector[JsValue]): Either[String, Unit] =
+    rows.indexWhere(!_.isInstanceOf[JsArray]) match {
+      case -1    => Right(())
+      case index => Left(s"The sheet's row ${index + 2} is not a list of cells")
+    }
+
+  /** A `VectorMap` keeps the sheet's column order and hashes its keys, so a row of many columns is not built or looked up in quadratic time. */
+  private def shaped(columns: Vector[String], row: JsValue): JsValue = {
+    val cells = row.asInstanceOf[JsArray].elements
+    JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> cells.lift(i).getOrElse(JsNull) }))
+  }
 
   private def names(cells: Vector[JsValue]): Either[String, Vector[String]] =
     cells.zipWithIndex
@@ -48,18 +89,26 @@ private[connectors] object RestRowShape {
       }
       .flatMap { all =>
         all.diff(all.distinct).headOption match {
-          case Some(duplicate) => Left(s"The header row has a duplicate column '$duplicate'")
+          case Some(duplicate) => Left(s"The header row has a duplicate column '${echoed(duplicate)}'")
           case None            => Right(all)
         }
       }
 
+  private def echoed(name: String): String = if (name.length > EchoedNameChars) name.take(EchoedNameChars) + "..." else name
+
   private def name(cell: JsValue, index: Int): Either[String, String] = {
-    val text = cell match {
-      case JsString(s)  => Right(s.trim)
-      case JsNumber(n)  => Right(n.bigDecimal.toPlainString)
-      case JsBoolean(b) => Right(b.toString)
-      case _            => Left(s"The header cell ${index + 1} is not text, a number or a boolean")
+    val tooLong = Left(SourceReadLimits.headerNameMessage(index + 1))
+    val text: Either[String, String] = cell match {
+      case JsString(s)                                                                  => Right(s.trim)
+      case JsNumber(n) if plainLength(n.bigDecimal) > SourceReadLimits.MaxHeaderNameChars => tooLong
+      case JsNumber(n)                                                                  => Right(n.bigDecimal.toPlainString)
+      case JsBoolean(b)                                                                 => Right(b.toString)
+      case _                                                                            => Left(s"The header cell ${index + 1} is not text, a number or a boolean")
     }
-    text.flatMap(t => if (t.isEmpty) Left(s"The header cell ${index + 1} is empty") else Right(t))
+    text.flatMap(t =>
+      if (t.length > SourceReadLimits.MaxHeaderNameChars) tooLong
+      else if (t.isEmpty) Left(s"The header cell ${index + 1} is empty")
+      else Right(t)
+    )
   }
 }

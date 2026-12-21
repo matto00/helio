@@ -67,6 +67,8 @@ with a clear error.
   dry run estimates more than 1 GiB billed is refused; the cap is fixed and also sent as `maximumBytesBilled`. Known
   guard limitation: it scans words, so an identifier containing a whole-word `update`, `delete` or `create` (for example
   `p.update-logs.t`) is refused (pinned by `ReadOnlySqlGuardBigQuerySpec`).
+  A result is also refused, as a read limit (`422`), when more than 8 column names, or more than 8 sub-field names of one record
+  at any depth, share one hash code (`BigQueryTypes.sameHashRefusal`, checked in `read` before any row is built); the column count is not bounded.
 - File kinds and `dataset`: none.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)
@@ -87,9 +89,11 @@ and `SqlConnectorDriver.fetchPooled`, which take the rows pool claim first. A gu
 
 ## Format and flattening
 
-Row shaping from a response sits in the connector package: `RestRootSelector.rows(json, rootSelector)` is the
-row-shape seam. The in-unit run path, the paged path (through `toRowsEither`), schema inference and the source preview
-all reach it. `rows` takes no config today; a row-shape option has to widen its signature and its call sites.
+Row shaping from a response sits in the connector package: `RestRootSelector.bounded(json, rootSelector, rowShape, maxRows)`
+is the row-shape seam. The in-unit run path calls it with the rows it was asked for; schema inference and the source
+preview call `RestRootSelector.read(json, config)`, which picks the source's row cap; the paged path (through
+`toRowsEither`) and the ephemeral infer use `rows`, the form with no row limit. A row-shape option has to go through
+`bounded`, so its bounds are checked before a row is built (see "Row shape" under the Google Sheets notes below).
 Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
 
 ## Parsing object bytes (HEL-578)
@@ -170,6 +174,17 @@ logo-usage check needs a reviewed brand-guidelines URL, so a tile waits for that
    `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
 5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
    rows, short rows pad with null, a missing last selector segment is zero rows. Not combinable with pagination.
+   The row seam is `RestRootSelector.bounded(json, selector, shape, maxRows)`, returning a `RowsRead`: the rows built (at most
+   `maxRows`) and the reply's own row count; `RestRootSelector.read(json, config)` picks the limit for a config's own reads
+   (inference, preview): the source's `rowCap` (default 1,000; a stored value out of range is a read-limit error, never clamped),
+   or no limit for a paged source. A run read passes the `maxRows` it was given. A source without `rowShape` is untouched.
+   Bounds, all in `SourceReadLimits` and all checked before a row is built, in this order: at most 1,000 columns; each
+   name at most 1,000 characters (a number's plain length is computed, not written out); no duplicate names; at most 8
+   names sharing one `String.hashCode`; columns x rows to build at most 750,000 (`MaxJsonValues`); name characters x
+   rows to build at most 16,777,216. "Rows to build" is the smaller of the row limit and the rows in the reply. Each
+   refusal is a read-limit error (422, `fetchError` on create). Rows are `VectorMap`s, so a wide row is not built or
+   looked up in quadratic time. Because inference reads only the rows a run would read, raising a source's `rowCap`
+   does not widen its stored schema: refresh the source to infer from the larger batch.
 6. Errors: an `oauth2` read's upstream error text has the access token replaced (`RestTokenRedaction`).
 
 Background on the token, kept from before:

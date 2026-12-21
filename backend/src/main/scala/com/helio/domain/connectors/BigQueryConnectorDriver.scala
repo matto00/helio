@@ -167,11 +167,13 @@ class BigQueryConnectorDriver(
   /** Reads up to `want` rows in the config's mode. A query is dry-run first (SELECT, within 1 GiB), then run. */
   private def read(config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], want: Int): Future[Either[String, BqResult]] =
     withReader(config, keySource) { reader =>
-      if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config).flatMap {
-        case Left(err) => Future.successful(Left(err))
-        case Right(()) => reader.query(config, want)
-      }
-      else reader.table(config, want)
+      val result =
+        if (config.query.exists(_.trim.nonEmpty)) reader.dryRun(config).flatMap {
+          case Left(err) => Future.successful(Left(err))
+          case Right(()) => reader.query(config, want)
+        }
+        else reader.table(config, want)
+      result.map(_.flatMap(r => BigQueryTypes.sameHashRefusal(r.schema).toLeft(r)))
     }
 
   override def testConnection(
