@@ -360,7 +360,8 @@ backend, so start it again) or set `DEV_PORT` to a free port. The full local sui
 ## Follow-ups
 
 A follow-up is a gap, defect or idea found while working a ticket that the ticket's own acceptance criteria do not
-cover. These five rules (owner, 2026-12-02) say where it goes. They are binding for every agent and are stated only here.
+cover. These five rules (owner, 2026-12-02; rule 5 replaced 2026-12-21) say where it goes. They are binding for every
+agent and are stated only here.
 
 1. **Fix it now.** Lint errors, scan findings and file-length issues are fixed in the current PR, never filed as
    follow-ups. A change that pushes a file past the line limit gets split in the same PR. Files already too long are
@@ -372,10 +373,15 @@ cover. These five rules (owner, 2026-12-02) say where it goes. They are binding 
 3. **Placement ladder** (stop at the first fit): blocks the current release goal, so the current version; polishes or
    fixes something shipped, so the next minor; new capability or bigger rework, so a later major; unclear, so the plain
    backlog with no project, skimmed weekly. Readiness and security follow-ups (hardening, scans, release hygiene) go in
-   the standing Readiness project, "Helio — Platform Readiness".
-4. **Assigned queue first.** Follow-ups are picked up right behind the assigned queue. Only a follow-up that blocks a
-   release goal can jump ahead.
-5. **Stale close.** A follow-up untouched for 14 calendar days is closed with a one-line reason.
+   the standing Readiness project, "Helio — Platform Readiness". The ladder is for follow-ups that are not parked (rule 5).
+4. **Assigned queue first.** Follow-ups that are not parked are picked up right behind the assigned queue. Only a
+   follow-up that blocks a release goal can jump ahead.
+5. **Park the small ones.** A follow-up with Low or no priority gets both labels, `Follow-up` and `parked`. It is a
+   standalone ticket with no parent. A bug, or a follow-up at Medium or above, gets `Follow-up` only and is placed by
+   rule 3. Agents never pick up a parked ticket and never remove the label. The owner reviews the parked tickets once a
+   month (`concertino report parked` lists them), and either takes the label off one to have it worked, or closes it.
+   No follow-up is closed for age alone. `ticketProvider.followUpPolicy` in `concertino.config.json` holds the label
+   rules, and Concertino refuses to start a parked ticket.
 
 ## Pull Request Expectations
 
