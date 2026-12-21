@@ -1,0 +1,287 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+02:10:14,199 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:10:14,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7e9ea9b8 - No custom configurators were discovered as a service.
+02:10:14,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7e9ea9b8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:14,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7e9ea9b8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:14,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:10:14,202 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:10:14,237 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:10:14,238 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3d9d7560 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:10:14,238 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:10:14,240 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:10:14,241 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3d9d7560 - value "plain" substituted for "${LOG_APPENDER}"
+02:10:14,242 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:10:14,242 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:10:14,242 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:10:14,245 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:10:14,255 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:10:14,255 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:10:14,255 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:10:14,256 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3d9d7560 - value "INFO" substituted for "${LOG_LEVEL}"
+02:10:14,256 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:10:14,256 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3d9d7560 - value "plain" substituted for "${LOG_APPENDER}"
+02:10:14,256 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:10:14,256 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@47c29d73 - End of configuration.
+02:10:14,256 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@530cffcc - Registering current configuration as safe fallback point
+02:10:14,259 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7e9ea9b8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:10:14.263 INFO  [rest-row-shape-row-limit-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestRowShapeRowLimitSpec:
+[info] a run read with a small maxRows
+[info] - should build only the rows it keeps, and still report the reply's row count *** FAILED ***
+[info]   allocated 156918176 bytes: 156918176 was not less than 8388608 (RestRowShapeRowLimitSpec.scala:45)
+02:10:14.457 INFO  [rest-row-shape-row-limit-spec-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] ConvertFormatWideRowSpec:
+[info] a csv -> json read of a very wide row under a narrow header
+[info] - should refuse it naming the real column count, storing none of the extra fields *** FAILED ***
+[info]   allocated 66003072 bytes: 66003072 was not less than 2097152 (ConvertFormatWideRowSpec.scala:22)
+[info] - should store no rows after the first uneven one *** FAILED ***
+[info]   allocated 88934264 bytes: 88934264 was not less than 2097152 (ConvertFormatWideRowSpec.scala:29)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestRowShapeLimitsSpec:
+[info] a header number
+02:10:14,905 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:10:14,906 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63f68c68 - No custom configurators were discovered as a service.
+02:10:14,906 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63f68c68 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:14,906 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63f68c68 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:14,908 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:10:14,909 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:10:14,939 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:10:14,941 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9ab89c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:10:14,941 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:10:14,946 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:10:14,947 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9ab89c - value "plain" substituted for "${LOG_APPENDER}"
+02:10:14,947 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:10:14,947 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:10:14,947 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:10:14,950 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:10:14,965 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:10:14,965 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:10:14,965 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:10:14,965 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9ab89c - value "INFO" substituted for "${LOG_LEVEL}"
+02:10:14,965 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:10:14,965 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9ab89c - value "plain" substituted for "${LOG_APPENDER}"
+02:10:14,965 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:10:14,965 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1329a8f6 - End of configuration.
+02:10:14,966 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@8b3ae35 - Registering current configuration as safe fallback point
+02:10:14,968 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63f68c68 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 60 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be refused when its plain text is over the name limit, before it is written out *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+[info] the column count
+[info] - should be refused over 1000 columns, with few rows *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+[info] a column name
+[info] - should be refused over 1000 characters *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+[info] the cell count (columns x rows to build)
+[info] - should be refused over the value budget, from empty rows *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+[info] the header text (name characters x rows to build)
+[info] - should be refused over the response ceiling, with few cells *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+[info] names that share one hash code
+[info] - should be refused when more than eight of them are in the header *** FAILED ***
+[info]   false was not equal to true (RestRowShapeLimitsSpec.scala:21)
+02:10:15.997 INFO  [rest-non-json-reply-log-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] RestNonJsonReplyLogSpec:
+[info] a 200 reply that is not JSON
+02:10:16.356 ERROR [rest-non-json-reply-log-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - Failed to parse JSON response from REST source
+spray.json.JsonParser$ParsingException: Unexpected character '<' at input index 0 (line 1, position 1), expected JSON Value:
+<html>session {token=tok-HEL2203-FAKE-0d51c7} expired
+^
+
+	at spray.json.JsonParser.fail(JsonParser.scala:237)
+	at spray.json.JsonParser.value(JsonParser.scala:79)
+	at spray.json.JsonParser.parseJsValue(JsonParser.scala:51)
+	at spray.json.JsonParser.parseJsValue(JsonParser.scala:47)
+	at spray.json.JsonParser$.apply(JsonParser.scala:30)
+	at spray.json.RichString.parseJson(package.scala:50)
+	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$1(RestRequestIssuer.scala:163)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.RestRequestIssuer.parse$1(RestRequestIssuer.scala:163)
+	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$4(RestRequestIssuer.scala:188)
+	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$4$adapted(RestRequestIssuer.scala:185)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail with the curated message and leave none of its body in any logged event *** FAILED ***
+[info]   "Failed to parse JSON response from REST source
+[info]   spray.json.JsonParser$ParsingException: Unexpected character '<' at input index 0 (line 1, position 1), expected JSON Value:
+[info]   <html>session {token=tok-HEL2203-FAKE-0d51c7} expired
+[info]   ^
+[info]   
+[info]   	at spray.json.JsonParser.fail(JsonParser.scala:237)
+[info]   	at spray.json.JsonParser.value(JsonParser.scala:79)
+[info]   	at spray.json.JsonParser.parseJsValue(JsonParser.scala:51)
+[info]   	at spray.json.JsonParser.parseJsValue(JsonParser.scala:47)
+[info]   	at spray.json.JsonParser$.apply(JsonParser.scala:30)
+[info]   	at spray.json.RichString.parseJson(package.scala:50)
+[info]   	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$1(RestRequestIssuer.scala:163)
+[info]   	at scala.util.Try$.apply(Try.scala:217)
+[info]   	at com.helio.domain.connectors.RestRequestIssuer.parse$1(RestRequestIssuer.scala:163)
+[info]   	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$4(RestRequestIssuer.scala:188)
+[info]   	at com.helio.domain.connectors.RestRequestIssuer.$anonfun$decode$4$adapted(RestRequestIssuer.scala:185)
+[info]   	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+[info]   	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+[info]   	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+[info]   	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+[info]   	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+[info]   	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+[info]   	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+[info]   	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[info]   	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info]   " included substring "tok-HEL2203-FAKE-0d51c7" (RestNonJsonReplyLogSpec.scala:78)
+02:10:16.368 INFO  [rest-non-json-reply-log-spec-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] ConvertFormatCsvTableSpec:
+[info] the csv -> json outcome
+[info] - should cover every generated input
+[info] - should match the outcome of the code before the change: even rows
+[info] - should match the outcome of the code before the change: header only
+[info] - should match the outcome of the code before the change: empty text
+[info] - should match the outcome of the code before the change: crlf, short second row
+[info] - should match the outcome of the code before the change: one wide row
+[info] - should match the outcome of the code before the change: first uneven row wins, later ones ignored
+[info] - should match the outcome of the code before the change: a short row
+[info] - should match the outcome of the code before the change: uneven row with no final newline
+[info] - should match the outcome of the code before the change: blank line is a one-field row
+[info] - should match the outcome of the code before the change: empty header name beats an uneven row
+[info] - should match the outcome of the code before the change: duplicate header beats an uneven row
+[info] - should match the outcome of the code before the change: unterminated quote after an uneven row
+[info] - should match the outcome of the code before the change: unterminated quote inside a field past the width
+[info] - should match the outcome of the code before the change: unterminated quote in the header
+[info] - should match the outcome of the code before the change: quoted field past the width holds a comma
+[info] - should match the outcome of the code before the change: quoted field past the width holds a newline
+[info] - should match the outcome of the code before the change: quote in the middle of a field past the width
+[info] - should match the outcome of the code before the change: empty quoted field then a quote reopens, past the width
+[info] - should match the outcome of the code before the change: doubled quotes inside a quoted field past the width
+[info] - should match the outcome of the code before the change: uneven row after a closed quote that starts mid-field
+[info] - should match the outcome of the code before the change: budget over the cap beats an uneven row
+[info] - should match the outcome of the code before the change: budget passes, uneven row fails
+[info] - should match the outcome of the code before the change: budget over the cap from fields past the width
+[info] - should match the outcome of the code before the change: budget running total, even rows
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RestSourceConnectorMigrationLogSpec:
+[info] RestSourceConnectorMigration.run
+02:10:16,794 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:10:16,795 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4990f431 - No custom configurators were discovered as a service.
+02:10:16,795 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4990f431 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:16,795 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4990f431 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:10:16,796 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:10:16,798 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-header-row-shaping/hel-2203/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:10:16,826 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:10:16,827 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7c81e2aa - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:10:16,827 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:10:16,832 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:10:16,833 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7c81e2aa - value "plain" substituted for "${LOG_APPENDER}"
+02:10:16,833 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:10:16,833 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:10:16,833 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:10:16,836 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:10:16,850 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:10:16,850 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:10:16,850 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:10:16,850 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7c81e2aa - value "INFO" substituted for "${LOG_LEVEL}"
+02:10:16,850 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:10:16,850 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7c81e2aa - value "plain" substituted for "${LOG_APPENDER}"
+02:10:16,850 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:10:16,850 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2784e2b3 - End of configuration.
+02:10:16,851 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6d062082 - Registering current configuration as safe fallback point
+02:10:16,853 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4990f431 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 56 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:10:16.887 ERROR [scala-execution-context-global-33] rest-source-connector-migration-log-spec - RestSourceConnectorMigration: skipping malformed-legacy rest_api source id=bad-id
+spray.json.DeserializationException: Expected String as JsString, but got {"value":"tok-HEL2203-MIGRATION-FAKE-77aa"}
+	at spray.json.package$.deserializationError(package.scala:23)
+	at spray.json.ProductFormats.fromField(ProductFormats.scala:63)
+	at spray.json.ProductFormats.fromField$(ProductFormats.scala:51)
+	at com.helio.services.sources.RestSourceConnectorMigration$LegacyFormats$.fromField(RestSourceConnectorMigration.scala:52)
+	at spray.json.ProductFormatsInstances$$anon$4.read(ProductFormatsInstances.scala:108)
+	at spray.json.ProductFormatsInstances$$anon$4.read(ProductFormatsInstances.scala:95)
+	at spray.json.JsValue.convertTo(JsValue.scala:33)
+	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$migrateOne$1(RestSourceConnectorMigration.scala:115)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.services.sources.RestSourceConnectorMigration$.migrateOne(RestSourceConnectorMigration.scala:115)
+	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$run$2(RestSourceConnectorMigration.scala:96)
+	at scala.collection.immutable.Vector1.map(Vector.scala:2141)
+	at scala.collection.immutable.Vector1.map(Vector.scala:386)
+	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$run$1(RestSourceConnectorMigration.scala:96)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1423)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should log the id and exception class of an undecodable legacy config, keep the credential out of the log, and still migrate the next row *** FAILED ***
+[info]   "RestSourceConnectorMigration: skipping malformed-legacy rest_api source id=bad-id
+[info]   spray.json.DeserializationException: Expected String as JsString, but got {"value":"tok-HEL2203-MIGRATION-FAKE-77aa"}
+[info]   	at spray.json.package$.deserializationError(package.scala:23)
+[info]   	at spray.json.ProductFormats.fromField(ProductFormats.scala:63)
+[info]   	at spray.json.ProductFormats.fromField$(ProductFormats.scala:51)
+[info]   	at com.helio.services.sources.RestSourceConnectorMigration$LegacyFormats$.fromField(RestSourceConnectorMigration.scala:52)
+[info]   	at spray.json.ProductFormatsInstances$$anon$4.read(ProductFormatsInstances.scala:108)
+[info]   	at spray.json.ProductFormatsInstances$$anon$4.read(ProductFormatsInstances.scala:95)
+[info]   	at spray.json.JsValue.convertTo(JsValue.scala:33)
+[info]   	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$migrateOne$1(RestSourceConnectorMigration.scala:115)
+[info]   	at scala.util.Try$.apply(Try.scala:217)
+[info]   	at com.helio.services.sources.RestSourceConnectorMigration$.migrateOne(RestSourceConnectorMigration.scala:115)
+[info]   	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$run$2(RestSourceConnectorMigration.scala:96)
+[info]   	at scala.collection.immutable.Vector1.map(Vector.scala:2141)
+[info]   	at scala.collection.immutable.Vector1.map(Vector.scala:386)
+[info]   	at com.helio.services.sources.RestSourceConnectorMigration$.$anonfun$run$1(RestSourceConnectorMigration.scala:96)
+[info]   	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+[info]   	at java.base/java.util.concurrent.ForkJoinTask$RunnableExecuteAction.exec(ForkJoinTask.java:1423)
+[info]   	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+[info]   	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+[info]   	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info]   " included substring "tok-HEL2203-MIGRATION-FAKE-77aa" (RestSourceConnectorMigrationLogSpec.scala:56)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SourceReadLimitsHugeExponentSpec:
+[info] parseRowCap and parseMaxResponseBytes
+[info] - should refuse a number with a huge exponent without allocating its digits *** FAILED ***
+[info]   allocated 18837311312 bytes: 18837311312 was not less than 1048576 (SourceReadLimitsHugeExponentSpec.scala:18)
+[info] - should refuse a tiny fraction and a negative exponent the same way, cheaply
+[info] - should keep reading ordinary whole numbers, including ones written with an exponent
+[info] [hel1468-guard] ScalaTest summary: failed=12 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 781 milliseconds.
+[info] Total number of tests run: 39
+[info] Suites: completed 7, aborted 0
+[info] Tests: succeeded 27, failed 12, canceled 0, ignored 0, pending 0
+[info] *** 12 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.SourceReadLimitsHugeExponentSpec
+[error] 	com.helio.domain.connectors.RestNonJsonReplyLogSpec
+[error] 	com.helio.domain.connectors.RestRowShapeLimitsSpec
+[error] 	com.helio.services.sources.RestSourceConnectorMigrationLogSpec
+[error] 	com.helio.domain.connectors.RestRowShapeRowLimitSpec
+[error] 	com.helio.domain.steps.ConvertFormatWideRowSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 90%, 27 disk cache hits, 3 onsite tasks

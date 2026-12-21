@@ -235,7 +235,7 @@
             "rowShape": {
               "type": "string",
               "enum": ["header_row"],
-              "description": "HEL-504: how the value at `rootSelector` becomes row objects. `header_row`: an array of arrays whose first array names the columns (a string is used trimmed, a number or boolean as its plain text; every name non-empty and unique) and whose later arrays are rows (a missing trailing cell is null, an extra cell is ignored); an empty array, or a root selector whose last segment is absent from an object, is zero rows. Absent: the value is read as before. Any other value is a 400, and `header_row` together with `pagination` is a 400."
+              "description": "HEL-504: how the value at `rootSelector` becomes row objects. `header_row`: an array of arrays whose first array names the columns (a string is used trimmed, a number or boolean as its plain text; every name non-empty and unique) and whose later arrays are rows (a missing trailing cell is null, an extra cell is ignored); an empty array, or a root selector whose last segment is absent from an object, is zero rows. A header over 1000 columns, with a name over 1000 characters or with more than 8 names sharing a hash code, columns times the rows to read over 750000, or name characters times those rows over 16777216 is refused as a read limit (422; `fetchError` on create); only as many rows as the source's `rowCap` are built, so a schema is inferred from those rows (refresh after raising `rowCap`). Absent: the value is read as before. Any other value is a 400, and `header_row` together with `pagination` is a 400."
             },
             "parameters": { "type": "object", "additionalProperties": { "type": "string" } }
           },

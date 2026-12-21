@@ -1,11 +1,12 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{DataFieldType, InferredField, InferredSchema}
 import spray.json._
 
 import java.math.{BigDecimal => JavaBigDecimal}
 import java.time.Instant
-import scala.collection.immutable.ListMap
+import scala.collection.immutable.VectorMap
 import scala.util.Try
 
 /** HEL-527: one column of a BigQuery result schema (`TableFieldSchema`: `name`, `type`, `mode`, nested `fields`). */
@@ -43,6 +44,12 @@ object BigQueryTypes {
         case "TIMESTAMP"                                          => DataFieldType.TimestampType
         case _                                                    => DataFieldType.StringType
       }
+
+  /** The read-limit refusal when more than `MaxSameHashNames` names share one hash code among the columns, or among the sub-fields of any
+   *  record at any depth (each record is judged on its own). Checked once per read, before any row is built; no column count is bounded. */
+  def sameHashRefusal(fields: Vector[BqField]): Option[String] =
+    if (SourceReadLimits.tooManySameHash(fields.map(_.name)) || fields.exists(f => sameHashRefusal(f.fields).isDefined)) Some(SourceReadLimits.HeaderSameHashMessage)
+    else None
 
   def inferredSchema(fields: Vector[BqField], observedRowCount: Option[Long]): InferredSchema =
     InferredSchema(fields.map(f => InferredField(f.name, f.name, dataType(f), f.nullable)), observedRowCount = observedRowCount)
@@ -126,9 +133,10 @@ object BigQueryTypes {
       case o: JsObject => o.fields.get("f").collect { case JsArray(c) => c }.getOrElse(Vector.empty)
       case _           => Vector.empty
     }
-    // A ListMap keeps the result's column order (a plain Map over more than four columns would not).
-    JsObject(ListMap(fields.zipWithIndex.map { case (f, i) =>
+    // A VectorMap keeps the result's column order (a plain Map over more than four columns would not) and hashes its keys, so a row of many
+    // columns is not built in quadratic time as a ListMap's was.
+    JsObject(VectorMap.from(fields.iterator.zipWithIndex.map { case (f, i) =>
       f.name -> cells.lift(i).map(c => cellValue(f, c.asJsObject.fields.getOrElse("v", JsNull))).getOrElse(JsNull)
-    }: _*))
+    }))
   }
 }

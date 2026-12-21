@@ -167,6 +167,24 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       DataSourceResponse.fromDomain(refreshed).toJson.compactPrint should not include "PRIVATE KEY"
     }
 
+    "answer a 422 on preview and refresh, and a fetchError on create, for a result with nine column names sharing one hash code" in {
+      okScript()
+      val created = create(payload()).toOption.get
+      val id      = DataSourceId(created.source.id)
+      // Nine different names of one hash code: every mix of `Aa` and `BB` in four pairs.
+      val names = (0 until 9).map(i => (0 until 4).map(b => if (((i >> b) & 1) == 0) "Aa" else "BB").mkString)
+      val clash = schemaOf(names.map(field(_, "STRING")): _*)
+      seen.clear()
+      script = s =>
+        if (s.isDryRun) dryRun(Some("SELECT"), 10)
+        else jsonOk(s"""{"jobComplete":true,"jobReference":{"jobId":"j1"},"schema":$clash,"rows":${rowsOf(rowOf(names.map(n => Some(n)): _*))},"totalRows":"1"}""")
+      val preview = await(service.preview(id, user))
+      preview.left.toOption.get shouldBe a[ServiceError.UnprocessableEntity]
+      preview.left.toOption.get.message should include("share one hash code")
+      await(service.refresh(id, user)).left.toOption.get shouldBe a[ServiceError.UnprocessableEntity]
+      create(payload(), "bq-clash").toOption.get.fetchError.get should include("share one hash code")
+    }
+
     "decode back from the database as a BigQuerySource" in {
       okScript()
       val created = create(payload()).toOption.get

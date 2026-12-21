@@ -164,9 +164,9 @@ private[connectors] final class RestRequestIssuer(
         .map(PageResponse(_, response.headers))
         .left
         .map { e =>
-          // HEL-311: keep the curated category prefix, drop the raw
-          // parser-exception tail; log the cause.
-          log.error("Failed to parse JSON response from REST source", e)
+          // HEL-311: keep the curated category prefix, drop the raw parser-exception tail. The exception is not logged either: its message
+          // quotes the reply, which can hold a credential (REST, Sheets and BigQuery reads share this line).
+          log.error(s"Failed to parse JSON response from REST source: ${e.getClass.getName}, ${entity.data.length} body bytes")
           "Failed to parse JSON response"
         }
     )

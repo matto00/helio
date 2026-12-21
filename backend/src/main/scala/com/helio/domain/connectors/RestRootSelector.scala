@@ -1,8 +1,17 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.model.RowShape
+import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.model.{RestApiConfig, RowShape}
 import org.slf4j.LoggerFactory
 import spray.json._
+
+/** The rows a read built, and how many rows the reply holds. For a shaped read `rows` is at most the row limit and `available` is the reply's
+ *  own count; for a read without a row shape `rows` is every row. */
+private[connectors] final case class RowsRead(rows: Vector[JsValue], available: Long)
+
+private[connectors] object RowsRead {
+  val Empty: RowsRead = RowsRead(Vector.empty, 0L)
+}
 
 /** [[RestApiConnectorDriver.toRowsEither]]'s body, moved out unchanged to keep the driver within its size budget
  *  (HEL-597). Logs under the driver's own category so the warn line keeps its name. */
@@ -11,8 +20,20 @@ private[connectors] object RestRootSelector {
 
   /** `rowShape = None` is today's behaviour, byte for byte. With a row shape (HEL-504 D4) the value found at the selector is shaped by
    *  [[RestRowShape]], and a LAST selector segment that is absent from an object yields zero rows instead of the not-found error (Google
-   *  omits `values` for an empty range); a missing intermediate segment or a non-object still fails. */
-  def rows(json: JsValue, rootSelector: Option[String], rowShape: Option[RowShape] = None): Either[String, Vector[JsValue]] = {
+   *  omits `values` for an empty range); a missing intermediate segment or a non-object still fails. Every row of the reply is built. */
+  def rows(json: JsValue, rootSelector: Option[String], rowShape: Option[RowShape] = None): Either[String, Vector[JsValue]] =
+    bounded(json, rootSelector, rowShape, Int.MaxValue).map(_.rows)
+
+  /** The rows a read of `config` builds: with a row shape and no paging, the source's row cap (a stored one out of range is an error, never
+   *  clamped), so inference and preview see the rows a run reads; otherwise every row. */
+  def read(json: JsValue, config: RestApiConfig): Either[String, RowsRead] =
+    config.rowShape match {
+      case Some(_) if config.pagination.isEmpty => SourceReadLimits.configRowCap(config).flatMap(bounded(json, config.rootSelector, config.rowShape, _))
+      case _                                    => bounded(json, config.rootSelector, config.rowShape, Int.MaxValue)
+    }
+
+  /** [[rows]] building at most `maxRows` rows of a shaped value. A read without a row shape ignores `maxRows` (the caller truncates). */
+  def bounded(json: JsValue, rootSelector: Option[String], rowShape: Option[RowShape], maxRows: Int): Either[String, RowsRead] = {
     val target: Either[String, JsValue] = rootSelector match {
       case None       => Right(json)
       case Some(path) =>
@@ -34,13 +55,14 @@ private[connectors] object RestRootSelector {
     }
     target.flatMap { value =>
       rowShape match {
-        case Some(shape) => RestRowShape.rows(value, shape)
+        case Some(shape) => RestRowShape.rows(value, shape, maxRows)
         case None =>
-          Right(value match {
+          val all = value match {
             case JsArray(elements) => elements.toVector
             case obj: JsObject     => Vector(obj)
             case other             => Vector(other)
-          })
+          }
+          Right(RowsRead(all, all.size.toLong))
       }
     }
   }

@@ -114,7 +114,8 @@ object RestSourceConnectorMigration {
         val ownerId = UserId(ownerUuid.toString)
         Try(JsonParser(rawConfig).convertTo[LegacyRestApiConfigPayload]) match {
           case Failure(e) =>
-            logger.error(s"RestSourceConnectorMigration: skipping malformed-legacy rest_api source id=$id", e)
+            // The decoding exception quotes the value it choked on, which can be a stored credential: log its class only.
+            logger.error(s"RestSourceConnectorMigration: skipping malformed-legacy rest_api source id=$id (${e.getClass.getName})")
             Future.successful(())
           case Success(legacy) =>
             val (baseUrl, endpoint, queryParams) = splitUrl(legacy.url)

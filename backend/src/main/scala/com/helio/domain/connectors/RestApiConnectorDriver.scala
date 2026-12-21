@@ -167,6 +167,9 @@ class RestApiConnectorDriver(
   def toRowsEither(json: JsValue, rootSelector: Option[String] = None, rowShape: Option[RowShape] = None): Either[String, Vector[JsValue]] =
     RestRootSelector.rows(json, rootSelector, rowShape)
 
+  /** The rows of `config`'s own reads (inference, preview): a header_row source is built only to its row cap. */
+  def rowsForConfig(json: JsValue, config: RestApiConfig): Either[String, Vector[JsValue]] = RestRootSelector.read(json, config).map(_.rows)
+
   /** Issues the same request/auth/header pipeline as `fetch`, but only inspects the response
    *  status — never calls `parseJson` on the body, so a non-JSON 200 response still succeeds. */
   // HEL-952 design.md Decision 4a (round-3 CR1): the trait's `resolveHost`/`isBlocked` params
@@ -207,9 +210,9 @@ class RestApiConnectorDriver(
   /** Page one's rows to a schema. A configured source's page one is not its size, so `observedRowCount` is withheld (HEL-1013 D8) and the paging
    *  notice is only ever raised for an unconfigured response. */
   private def inferFromPage(config: RestApiConfig, page: PageResponse): Either[String, InferredSchema] =
-    toRowsEither(page.json, config.rootSelector, config.rowShape).map { rows =>
-      SchemaInferenceEngine.inferSchemaFromRows(rows).copy(
-        observedRowCount = if (config.pagination.isDefined) None else Some(rows.size.toLong),
+    RestRootSelector.read(page.json, config).map { read =>
+      SchemaInferenceEngine.inferSchemaFromRows(read.rows).copy(
+        observedRowCount = if (config.pagination.isDefined) None else Some(read.available),
         looksPaged       = config.pagination.isEmpty && RestPagination.looksPaged(page.headers, page.json)
       )
     }
@@ -278,10 +281,10 @@ class RestApiConnectorDriver(
           case Some(pagination) if fetchOverride.isEmpty => fetchPaged(config, pagination, maxRows, resolveContext, limit, reads, account)
           case _ =>
             // The page's kept rows are charged before its parse reservation is released (the read's scope ends after this map).
-            fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => toRowsEither(json, config.rootSelector, config.rowShape)).flatMap { all =>
-              val kept = all.take(maxRows)
+            fetchWithRetry(config, resolveContext, limit, reads).map(_.flatMap(json => RestRootSelector.bounded(json, config.rootSelector, config.rowShape, maxRows)).flatMap { read =>
+              val kept = read.rows.take(maxRows)
               if (account != null && !account.charge(RestRowEstimate.bytes(kept))) Left(SourceReadLimits.SourceRowsBusyMessage)
-              else Right(FetchOutcome(kept, truncated = all.size > maxRows, availableRowCount = Some(all.size.toLong), pagingCheck = Some(PagingCheck.Clean)))
+              else Right(FetchOutcome(kept, truncated = read.available > maxRows, availableRowCount = Some(read.available), pagingCheck = Some(PagingCheck.Clean)))
             })
         }
       }

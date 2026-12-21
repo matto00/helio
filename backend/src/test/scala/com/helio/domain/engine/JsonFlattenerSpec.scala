@@ -136,6 +136,12 @@ class JsonFlattenerSpec extends AnyWordSpec with Matchers {
       }
       results.map(_.head._2).toSet should have size 1 // one consistent winning value across repeated calls
     }
+
+    "let the LAST pair of the walk win a collision, and return the paths sorted" in {
+      // A JsObject iterates its keys in sorted order, so the walk meets "a" (-> "a.b" = 2) before the literal "a.b" key (= 1).
+      val obj = JsObject("a.b" -> JsNumber(1), "a" -> JsObject("b" -> JsNumber(2)), "0" -> JsNumber(0), "z" -> JsNumber(9))
+      JsonFlattener.leavesUnclassified(obj) shouldBe Seq("0" -> JsNumber(0), "a.b" -> JsNumber(1), "z" -> JsNumber(9))
+    }
   }
 
   "JsonFlattener.flattenJsObject" should {
