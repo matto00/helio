@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Database } from "lucide-react";
+import { useLocation } from "react-router-dom";
 
 import "./SourcesPage.css";
 import { useAddSourceAction } from "../hooks/useAddSourceAction";
@@ -25,6 +26,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { FolderCreateControl } from "../../folders/ui/FolderCreateControl";
 import { useResourceFolders } from "../../folders/ui/useResourceFolders";
 import { AddSourceModal } from "./AddSourceModal";
+import { selectAddSourceOpen } from "../state/addSourceReopen";
 import { SourceListTable } from "./SourceListTable";
 import { EmptyState } from "../../../shared/ui/EmptyState";
 import { PageContentSkeleton } from "../../../shared/ui/PageContentSkeleton";
@@ -41,10 +43,13 @@ export function SourcesPage() {
     status: sourcesStatus,
     error: sourcesError,
     errorKind: sourcesErrorKind,
-    addModalOpen,
     references,
     referencesStatus,
   } = useAppSelector((state) => state.sources);
+  // HEL-514 D6: the open is DERIVED (the open flag, or a reopen saved for this route), so this page's StrictMode cleanup below, which
+  // clears the flag at mount, cannot close a modal reopened by the return from Google.
+  const { pathname } = useLocation();
+  const addModalOpen = useAppSelector((state) => selectAddSourceOpen(state, pathname));
   const addSourceAction = useAddSourceAction();
   // HEL-1574: Delete lives on the overview rows (owner ruling 2026-10-14), with the HEL-1258 reference warning in
   // the confirm and the HEL-989 conflict notice on a refused (409) delete. A successful delete stays on this page.

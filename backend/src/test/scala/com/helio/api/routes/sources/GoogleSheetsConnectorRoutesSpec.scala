@@ -96,6 +96,20 @@ class GoogleSheetsConnectorRoutesSpec extends AnyWordSpec with Matchers with Hel
       }
     }
 
+    "store the shipped google_sheets brand (HEL-514) and refuse it on a non-Sheets shape" in {
+      val withBrand = JsObject(sheetsConfig.fields + ("brand" -> JsString("google_sheets")))
+      Post("/connectors", body("Branded Sheets", config = withBrand)) ~> routes ~> check {
+        status shouldBe StatusCodes.Created
+        responseAs[ConnectorMeta].config.asJsObject.fields("brand") shouldBe JsString("google_sheets")
+      }
+      val before = connectorCount()
+      val bearerWithSheetsBrand = JsObject("authType" -> JsString("none"), "brand" -> JsString("google_sheets"))
+      Post("/connectors", body("Wrong shape", config = bearerWithSheetsBrand, baseUrl = "https://api.example.com")) ~> routes ~> check {
+        status shouldBe StatusCodes.BadRequest
+      }
+      connectorCount() shouldBe before
+    }
+
     "accept the base URL with a trailing slash" in {
       Post("/connectors", body("Sheets slash", baseUrl = Sheets + "/")) ~> routes ~> check { status shouldBe StatusCodes.Created }
     }

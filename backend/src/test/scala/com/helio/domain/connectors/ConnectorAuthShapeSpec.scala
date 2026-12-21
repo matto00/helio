@@ -48,6 +48,38 @@ class ConnectorAuthShapeSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  // HEL-514 D1: `brand` is the stored brand id. Rows written before it existed must still read, and must not gain a `brand` key.
+  "ConnectorAuthShape.parse brand read-back (HEL-514 D1)" should {
+
+    val verbatimBeforeBrand = Vector(
+      ("HEL-822 none", """{"authType":"none","defaultHeaders":{},"implicit":false}""", "none"),
+      ("HEL-822 implicit", """{"authType":"bearer","defaultHeaders":{"X-Env":"prod"},"implicit":true}""", "bearer"),
+      ("HEL-821 pre-implicit", """{"authType":"api_key","apiKeyName":"X-K","apiKeyPlacement":"query"}""", "api_key"),
+      ("HEL-1717 headers", """{"authType":"bearer","defaultHeaders":{"Accept":"application/xml"},"implicit":false}""", "bearer"),
+      ("HEL-504 oauth2", """{"authType":"oauth2","oauthProvider":"google_sheets","defaultHeaders":{},"implicit":false}""", "oauth2")
+    )
+
+    verbatimBeforeBrand.foreach { case (label, raw, authType) =>
+      s"read the pre-brand row '$label' with brand = None, and not add a brand key on re-encode" in {
+        val parsed = ConnectorAuthShape.parse(raw)
+        parsed.authType shouldBe authType
+        parsed.brand shouldBe None
+        ConnectorAuthShape.encode(parsed) should not include "brand"
+      }
+    }
+
+    "round-trip a brand through encode -> parse" in {
+      val shape = ConnectorAuthShape(authType = "oauth2", oauthProvider = Some("google_sheets"), brand = Some("google_sheets"))
+      ConnectorAuthShape.encode(shape) should include("\"brand\":\"google_sheets\"")
+      ConnectorAuthShape.parse(ConnectorAuthShape.encode(shape)) shouldBe shape
+    }
+
+    "read a brand only when it is a string" in {
+      ConnectorAuthShape.parse("""{"authType":"bearer","brand":7}""").brand shouldBe None
+      ConnectorAuthShape.parse("""{"authType":"bearer","brand":"acme"}""").brand shouldBe Some("acme")
+    }
+  }
+
   // HEL-1717 task 4.3: read-back of every existing row shape of `defaultHeaders`; one bad entry never drops the auth shape.
   "ConnectorAuthShape.parse defaultHeaders read-back (HEL-1717 D4)" should {
 

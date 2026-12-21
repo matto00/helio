@@ -70,6 +70,7 @@ const EXPECTED_TOOL_NAMES = [
   "create_csv_data_source",
   "create_dashboard",
   "create_data_source",
+  "create_google_sheets_data_source",
   "create_pipeline",
   "create_rest_data_source",
   "create_sql_data_source",

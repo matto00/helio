@@ -1,0 +1,6 @@
+
+Test Suites: 26 passed, 26 total
+Tests:       185 passed, 185 total
+Snapshots:   0 total
+Time:        5.928 s, estimated 10 s
+Ran all test suites matching src/features/connectors|src/features/sources/ui/forms.

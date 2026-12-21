@@ -12,6 +12,7 @@ import {
   createBigQuerySource as createBigQuerySourceRequest,
   updateSource as updateSourceRequest,
 } from "../services/dataSourceService";
+import type { AddSourceReopen } from "./addSourceReopen";
 import {
   classifyRequestError,
   type RequestErrorKind,
@@ -50,6 +51,8 @@ interface SourcesState {
    *  unreferenced ONLY once `referencesStatus` is `succeeded`. */
   references: Record<string, SourceReferenceSummary>;
   referencesStatus: "idle" | "loading" | "succeeded" | "failed";
+  /** HEL-514 D6: the Add source modal to reopen on its route after the round trip to Google; separate from `addModalOpen`. */
+  addSourceReopen?: AddSourceReopen | null;
 }
 
 const initialState: SourcesState = {
@@ -61,6 +64,7 @@ const initialState: SourcesState = {
   addModalOpen: false,
   references: {},
   referencesStatus: "idle" as const,
+  addSourceReopen: null,
 };
 
 export const fetchSources = createAsyncThunk<
@@ -278,6 +282,12 @@ const sourcesSlice = createSlice({
     setAddSourceModalOpen(state, action: { payload: boolean }) {
       state.addModalOpen = action.payload;
     },
+    setAddSourceReopen(state, action: { payload: AddSourceReopen }) {
+      state.addSourceReopen = action.payload;
+    },
+    clearAddSourceReopen(state) {
+      state.addSourceReopen = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -327,5 +337,10 @@ const sourcesSlice = createSlice({
   },
 });
 
-export const { setSelectedSourceId, setAddSourceModalOpen } = sourcesSlice.actions;
+export const {
+  setSelectedSourceId,
+  setAddSourceModalOpen,
+  setAddSourceReopen,
+  clearAddSourceReopen,
+} = sourcesSlice.actions;
 export const sourcesReducer = sourcesSlice.reducer;

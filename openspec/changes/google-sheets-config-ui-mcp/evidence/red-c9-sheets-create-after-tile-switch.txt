@@ -1,0 +1,76 @@
+FAIL src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx
+  ● a Sheets create that finishes after the user picked another tile › success: says so, keeps the modal open and keeps what they are typing
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      93 |     await act(async () => settle({ source: { id: "src-1", name: "Budget" } }));
+      94 |     expect(toastMessages(store)).toContain('Data source "Budget" created.');
+    > 95 |     expect(onClose).not.toHaveBeenCalled();
+         |                         ^
+      96 |     expect((screen.getByLabelText("Source name") as HTMLInputElement).value).toBe(
+      97 |       "Notes I am typing",
+      98 |     );
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:95:25)
+
+  ● a Sheets create that finishes after the user picked another tile › fetchError: says it was created but not read, with the server's text as is; the modal stays
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Unable to parse range: Sheet1!A1:D20"
+    Received string:    ""
+
+      107 |       }),
+      108 |     );
+    > 109 |     expect(toastMessages(store).join(" | ")).toContain("Unable to parse range: Sheet1!A1:D20");
+          |                                              ^
+      110 |     expect(onClose).not.toHaveBeenCalled();
+      111 |   });
+      112 |
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:109:46)
+
+  ● a Sheets create that finishes after the user picked another tile › failure: says the create failed
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /Failed to create source/
+    Received string:  ""
+
+      114 |     const { settle, onClose, store } = await startSheetsCreate();
+      115 |     await act(async () => settle(new Error("boom"), false));
+    > 116 |     expect(toastMessages(store).join(" | ")).toMatch(/Failed to create source/);
+          |                                              ^
+      117 |     expect(onClose).not.toHaveBeenCalled();
+      118 |   });
+      119 |
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:116:46)
+
+  ● a Sheets create that finishes after the user picked another tile › returning to the Sheets tile while the create runs does not offer a second create of the same source
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 2
+
+      129 |     const create = await screen.findByRole("button", { name: /Create source|Creating/ });
+      130 |     fireEvent.click(create);
+    > 131 |     expect(createRestSource).toHaveBeenCalledTimes(1);
+          |                              ^
+      132 |     await act(async () => settle({ source: { id: "src-1", name: "Budget" } }));
+      133 |   });
+      134 | });
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:131:30)
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 4 total
+Snapshots:   0 total
+Time:        4.84 s, estimated 5 s
+Ran all test suites matching src/features/sources/ui/AddSourceModal.sheetsSwitch.

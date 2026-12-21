@@ -62,5 +62,15 @@
     "transport": "http",
     "authTypes": ["service_account"],
     "icon": { "type": "generic", "key": "warehouse" }
+  },
+  {
+    "id": "google_sheets",
+    "displayName": "Google Sheets",
+    "kind": "rest_api",
+    "transport": "http",
+    "authTypes": ["oauth2"],
+    "icon": { "type": "generic", "key": "sheet" },
+    "defaultBaseUrl": "https://sheets.googleapis.com/v4",
+    "oauthProvider": "google_sheets"
   }
 ]

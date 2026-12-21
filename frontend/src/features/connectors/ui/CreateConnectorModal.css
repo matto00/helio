@@ -1,0 +1,7 @@
+/* The Add connector form's own field stack. The modal is opened from the Connectors page and from Add source, so the spacing
+   cannot come from either page's stylesheet. Same token as the Add source form stack (AddSourceModal.css). */
+.create-connector-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

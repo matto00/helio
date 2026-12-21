@@ -10,7 +10,7 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
   "ConnectorBrandRegistry.all" should {
 
     "hold the 8 generic brands in picker order with their auth types" in {
-      ConnectorBrandRegistry.all.map(b => (b.id, b.authTypes.map(_.wire))) shouldBe Vector(
+      ConnectorBrandRegistry.all.filter(b => b.id == b.kind).map(b => (b.id, b.authTypes.map(_.wire))) shouldBe Vector(
         "rest_api" -> Vector("none", "bearer", "api_key"),
         "csv"      -> Vector("none"),
         "dataset"  -> Vector("none"),
@@ -20,6 +20,24 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
         "image"    -> Vector("none"),
         "bigquery" -> Vector("service_account")
       )
+    }
+
+    "list the Google Sheets brand after every generic brand (HEL-514), as an OAuth brand over the REST kind" in {
+      val ids = ConnectorBrandRegistry.all.map(_.id)
+      ids.last shouldBe "google_sheets"
+      // Generic brands (id = kind) all come before any other brand.
+      val firstNonGeneric = ConnectorBrandRegistry.all.indexWhere(b => b.id != b.kind)
+      ConnectorBrandRegistry.all.drop(firstNonGeneric).forall(b => b.id != b.kind) shouldBe true
+      val sheets = ConnectorBrandRegistry.all.last
+      sheets.displayName shouldBe "Google Sheets"
+      sheets.kind shouldBe "rest_api"
+      sheets.transport shouldBe ConnectorTransport.Http
+      sheets.authTypes.map(_.wire) shouldBe Vector("oauth2")
+      sheets.defaultBaseUrl shouldBe Some("https://sheets.googleapis.com/v4")
+      sheets.oauthProvider shouldBe Some("google_sheets")
+      // No Google logo ships: the brand rules (partnermarketinghub, 2026-12-20) need an approval form we do not have.
+      sheets.icon shouldBe BrandIcon.Generic("sheet")
+      sheets.logoUsage shouldBe LogoUsage.NoThirdPartyMark
     }
 
     "give every shipped brand a generic icon and a no-third-party-mark usage record" in {
@@ -60,6 +78,14 @@ class ConnectorBrandRegistrySpec extends AnyWordSpec with Matchers {
     "reject duplicate ids and an unknown kind" in {
       ConnectorBrandRegistry.violations(Vector(base, base)) should not be empty
       ConnectorBrandRegistry.violations(Vector(base.copy(kind = "nope"))) should not be empty
+    }
+
+    "reject an OAuth provider on a brand that is not oauth2-only with a pinned base URL, and an oauth2 brand with no provider (HEL-514)" in {
+      val oauth = ConnectorBrandRegistry.all.last
+      ConnectorBrandRegistry.violations(Vector(oauth)) shouldBe empty
+      ConnectorBrandRegistry.violations(Vector(oauth.copy(authTypes = Vector(ConnectorAuthType.Bearer)))) should not be empty
+      ConnectorBrandRegistry.violations(Vector(oauth.copy(defaultBaseUrl = None))) should not be empty
+      ConnectorBrandRegistry.violations(Vector(oauth.copy(oauthProvider = None))) should not be empty
     }
 
     "reject a transport that differs from the kind's" in {

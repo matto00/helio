@@ -57,4 +57,33 @@ describe("oauth2 connector", () => {
     expect(screen.queryByRole("button", { name: "Replace credential" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
   });
+
+  // HEL-514 5.4 (HEL-504 leftover b): a connector with no credential shows no masked placeholder implying one is stored.
+  function renderEdit(connector: Connector) {
+    const store = configureStore({
+      reducer: { connectors: connectorsReducer, toasts: toastsReducer },
+    });
+    return render(
+      <Provider store={store}>
+        <EditConnectorModal connector={connector} onClose={jest.fn()} />
+      </Provider>,
+    );
+  }
+  const MASK = "••••••••";
+
+  it.each([
+    ["oauth2", sheets],
+    ["none", { ...sheets, config: { authType: "none" } } as Connector],
+  ])("shows no masked credential placeholder for a %s connector", (_label, connector) => {
+    renderEdit(connector);
+    expect(screen.queryByText(MASK)).toBeNull();
+    // The explanatory hint stays.
+    expect(screen.getByText(/holds no credential|no authentication configured/)).toBeTruthy();
+  });
+
+  it("still shows the masked placeholder and Replace credential for a bearer connector", () => {
+    renderEdit({ ...sheets, config: { authType: "bearer" } } as Connector);
+    expect(screen.getByText(MASK)).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Replace credential" })).toBeTruthy();
+  });
 });

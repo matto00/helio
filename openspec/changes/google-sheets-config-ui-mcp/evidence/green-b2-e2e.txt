@@ -1,0 +1,26 @@
+
+Running 9 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797838465105-37722@example.test
+[HEL-1300 e2e] throwaway user: hel2181-arrows-1797838465108-42258@example.test
+  ✓  1 [dev] › e2e/hel2181-add-source-brand-tiles.spec.ts:28:7 › HEL-2181 add-source brand tiles › loads the brands (never connector-types) and arrows CSV, Manual, SQL keep focus, both themes (9.7s)
+[HEL-1300 e2e] throwaway user: hel2181-phone-1797838474125-42808@example.test
+  ✓  2 [dev] › e2e/hel514-google-sheets-source.spec.ts:94:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (10.8s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797838475278-21246@example.test
+  ✓  3 [dev] › e2e/hel2181-add-source-brand-tiles.spec.ts:59:7 › HEL-2181 add-source brand tiles › 390px: every tile is visible and neither the picker nor the REST form scrolls sideways (8.9s)
+  ✓  4 [dev] › e2e/hel514-google-sheets-source.spec.ts:116:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (21.8s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797838497084-5421@example.test
+  ✓  5 [dev] › e2e/hel514-google-sheets-source.spec.ts:94:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (8.7s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797838505790-50037@example.test
+  ✓  6 [dev] › e2e/hel514-google-sheets-source.spec.ts:116:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (20.2s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797838525991-31078@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797838531377-82546@example.test
+  ✓  7 [dev] › e2e/hel514-google-sheets-source.spec.ts:195:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (7.1s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797838533140-32630@example.test
+  ✓  8 [dev] › e2e/hel514-google-sheets-source.spec.ts:224:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (6.0s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797838539116-66526@example.test
+  ✓  9 [dev] › e2e/hel514-google-sheets-source.spec.ts:249:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.3s)
+userCleanup: removed 0 of 10 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 10 recorded throwaway user(s)
+
+  9 passed (1.3m)

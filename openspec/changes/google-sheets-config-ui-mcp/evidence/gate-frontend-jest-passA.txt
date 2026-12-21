@@ -1,0 +1,6 @@
+
+Test Suites: 117 passed, 117 total
+Tests:       1025 passed, 1025 total
+Snapshots:   0 total
+Time:        31.464 s
+Ran all test suites matching src/features/connectors|src/features/sources|src/app.

@@ -35,7 +35,11 @@
       "required": ["type", "key"],
       "additionalProperties": false
     },
-    "defaultBaseUrl": { "type": "string" }
+    "defaultBaseUrl": { "type": "string" },
+    "oauthProvider": {
+      "type": "string",
+      "description": "The OAuth provider a connector of this brand signs in through (google_sheets). Present only for an oauth2-only brand, which also carries a pinned defaultBaseUrl; a connector created from it must store the same provider."
+    }
   },
   "required": ["id", "displayName", "kind", "transport", "authTypes", "icon"],
   "additionalProperties": false

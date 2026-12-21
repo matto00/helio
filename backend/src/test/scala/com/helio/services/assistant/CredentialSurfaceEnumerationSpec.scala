@@ -100,6 +100,12 @@ class CredentialSurfaceEnumerationSpec extends AnyWordSpec with Matchers {
       // "credential" occurrence here is prose (variable/test names, description text), never a
       // secret value in transit.
       "helio-mcp/src/tools/connectorHandlers.test.ts"      -> "asserts the pending-creation path makes zero calls to api.createConnector and that api.createPendingConnector's input carries no credential-shaped field -- 'credential' occurrences are prose/test-description only",
+      // HEL-514: the Google Sheets source tool. A Sheets connector's token is the owner's Google grant, made only in the web app
+      // and held by the backend, so nothing here carries a credential: the connector is created with a literal empty one, and the
+      // tool accepts no credential or token input under any key.
+      "helio-mcp/src/helioApi/googleSheets.ts"             -> "creates the Sheets connector with a hardcoded credential: \"\" (the token is the owner's Google grant, never passed through the tool) and maps responses by field, so a credentialId or grant detail cannot reach a tool result; every 'credential' occurrence is that literal or prose about it",
+      "helio-mcp/src/tools/googleSheetsSource.ts"          -> "doc comment and the tool description saying the tool adds and accepts no token or credential field; the input schema has no credential-shaped key, so nothing credential-shaped can be supplied or forwarded",
+      "helio-mcp/src/tools/googleSheetsSource.test.ts"     -> "asserts the wire payload carries only the literal empty credential and that planted sentinel secrets (a credentialId, an error message) never appear in the tool result or in any credential/token key -- 'credential' occurrences are assertions and test-description prose, never a secret value in transit",
       // HEL-1709: the remote-connector HTTP entry (OAuth sign-in) legitimately handles Personal Access
       // Tokens. None of these five carries a credential VALUE: the matches are the CORS "credentials"
       // option/header name and prose in error and comment text. Secrets themselves (PATs, the sealing
@@ -116,7 +122,7 @@ class CredentialSurfaceEnumerationSpec extends AnyWordSpec with Matchers {
       "helio-mcp/src/testing/httpHarness.ts"               -> "doc comment stating 'nothing here is a real credential' -- keys are generated per run and the PATs are inert stub literals for a local stub backend"
     )
 
-    "match exactly the twenty allow-listed files, each for its documented reason" in {
+    "match exactly the twenty-three allow-listed files, each for its documented reason" in {
       val actual = filesContainingToken(new File(root, "helio-mcp/src"), "credential").toSet
       actual shouldBe allowedMatches.keySet
 

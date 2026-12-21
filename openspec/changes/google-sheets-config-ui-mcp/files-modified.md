@@ -1,0 +1,127 @@
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorBrand.scala` — optional `oauthProvider`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorBrandRegistry.scala` — `google_sheets` brand after the generic brands, provider/auth invariants
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorAuthShape.scala` — carries `config.brand` through re-encodes
+- `backend/src/main/scala/com/helio/domain/connectors/README.md` — create sites built, Sheets as a brand, worked example
+- `backend/src/main/scala/com/helio/services/sources/ConnectorBrandRules.scala` — validates the stored brand
+- `backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala` — brand check on create, carry-over on update
+- `backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala` — `oauthProvider` on the brand wire shape
+- `backend/src/main/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthRoutes.scala` — callback lands on `/home?googleSheets=<status>`
+- `backend/src/test/scala/...` (GoogleSheetsOAuth*Spec, GoogleSheetsRedirectUriSpec, ConnectorBrandRoutesSpec, GoogleSheetsConnectorRoutesSpec, ConnectorAuthShapeSpec, ConnectorBrandRegistrySpec) — red-first specs for the above
+- `backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala` — allow-list gains the three helio-mcp Sheets files, each justified
+- `schemas/sources/connector-brand-response.schema.json` — `oauthProvider` property
+- `shared-test-fixtures/connector-brands/brands.json` — `google_sheets` entry
+- `.claude/skills/helio-env-vars/SKILL.md` — env var row rewritten: optional, unset in production for now (driver ruling 2026-12-21; `cd-backend.yml` is NOT changed by this change, it matches `origin/main`)
+- `.claude/skills/helio-api-contract/SKILL.md` — connector `brand`, brand `oauthProvider`, callback target
+- `frontend/src/features/connectors/**` — brand-aware create sites, `brandOfConnector`, `sheet` icon, Edit modal hides the mask for oauth2/none
+- `frontend/src/features/sources/googleSheets/**` — grant service/hook/panel, form, return record, `useOAuthReturn`
+- `frontend/src/features/sources/state/addSourceReopen.ts`, `sourcesSlice.ts` — reopen state and derived open
+- `frontend/src/features/sources/ui/AddSourceModal.tsx`, `brandForms.ts`, `SourcesPage.tsx`, `forms/ConnectorSelectField.tsx`, `forms/RestApiForm.tsx` — brand forms, derived open, required `brand`
+- `frontend/src/app/App.tsx` — `useOAuthReturn`, derived open in the shell
+- `frontend/src/shared/session/sessionStorageAllowlist.ts`, `frontend/src/store/store.ts` — return record reset on sign-out
+- `frontend/src/features/**` tests — red-first tests for each of the above
+- `helio-mcp/src/tools/googleSheetsSource.ts`, `tools/spreadsheetId.ts`, `helioApi/googleSheets.ts`, `helioApi.ts`, `tools/write.ts`, `server.test.ts`, `README.md` — `create_google_sheets_data_source`
+- `e2e/hel514-google-sheets-form.spec.ts`, `e2e/hel514-google-sheets-connector-list.spec.ts`, `e2e/hel514-google-sheets-return.spec.ts`, `e2e/support/hel514Sheets.ts` (one spec split in three, HEL-514 final round) — live proof, both themes, desktop and phone, ownership
+- `e2e/hel2181-add-source-brand-tiles.spec.ts` — tile count 7 to 8
+- `openspec/changes/google-sheets-config-ui-mcp/**` — design, specs, tasks, leftovers, evidence
+- `helio-mcp/README.md` — net growth 0 vs main (584 lines): one existing line carries the link to `helio-mcp/docs/google-sheets-tool.md`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.tsx` — a create that ends after the form unmounted is said by toast only (no onClose, onCreated or selection)
+- `frontend/src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx` — tile-switch, modal-closed and modal-reopened cases of that path
+- `e2e/hel514-google-sheets-form.spec.ts` — delayed-create step (tile switched while the create runs)
+- `openspec/changes/google-sheets-config-ui-mcp/evidence/red-c10-detached-create-result.txt` — raw red run (6 of 6 failed); the saved red test's fourth case ("second create after returning to the tile") was DROPPED per the orchestrator's ruling, not edited in the raw file
+
+## Full-path declaration (every file this change touches outside its change dir)
+
+- `.claude/skills/helio-api-contract/SKILL.md`
+- `.claude/skills/helio-env-vars/SKILL.md`
+- `backend/src/main/scala/com/helio/api/protocols/sources/ConnectorProtocol.scala`
+- `backend/src/main/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthRoutes.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorAuthShape.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorBrand.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorBrandRegistry.scala`
+- `backend/src/main/scala/com/helio/domain/connectors/README.md`
+- `backend/src/main/scala/com/helio/services/sources/ConnectorBrandRules.scala`
+- `backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala`
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala`
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthCallbackSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsOAuthIdentitySpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsRedirectUriSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorBrandRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/GoogleSheetsConnectorRoutesSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/ConnectorAuthShapeSpec.scala`
+- `backend/src/test/scala/com/helio/domain/connectors/ConnectorBrandRegistrySpec.scala`
+- `backend/src/test/scala/com/helio/services/assistant/CredentialSurfaceEnumerationSpec.scala`
+- `e2e/hel2181-add-source-brand-tiles.spec.ts`
+- `e2e/hel514-google-sheets-connector-list.spec.ts`
+- `e2e/hel514-google-sheets-form.spec.ts`
+- `e2e/hel514-google-sheets-return.spec.ts`
+- `e2e/support/hel514Sheets.ts`
+- `frontend/src/app/App.googleSheetsReturn.test.tsx`
+- `frontend/src/app/App.tsx`
+- `frontend/src/app/googleSheetsReturnLanding.test.tsx`
+- `frontend/src/features/connectors/brandIcons.tsx`
+- `frontend/src/features/connectors/brandOfConnector.test.ts`
+- `frontend/src/features/connectors/brandOfConnector.ts`
+- `frontend/src/features/connectors/connectorBrands.ts`
+- `frontend/src/features/connectors/types/connector.ts`
+- `frontend/src/features/connectors/ui/ConnectorCredentialField.tsx`
+- `frontend/src/features/connectors/ui/ConnectorModals.headers.test.tsx`
+- `frontend/src/features/connectors/ui/ConnectorsPage.tsx`
+- `frontend/src/features/connectors/ui/CreateConnectorModal.brand.test.tsx`
+- `frontend/src/features/connectors/ui/CreateConnectorModal.css`
+- `frontend/src/features/connectors/ui/CreateConnectorModal.tsx`
+- `frontend/src/features/connectors/ui/EditConnectorModal.oauth2.test.tsx`
+- `frontend/src/features/connectors/ui/EditConnectorModal.tsx`
+- `frontend/src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx`
+- `frontend/src/features/connectors/ui/InlineConnectorSetup.test.tsx`
+- `frontend/src/features/connectors/ui/InlineConnectorSetup.tsx`
+- `frontend/src/features/pipelines/ui/proposalReview/PipelineProposalReview.tsx`
+- `frontend/src/features/proposals/ui/CombinedProposalReview.tsx`
+- `frontend/src/features/proposals/ui/inlineConnectorBrandCallers.test.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsGrantPanel.css`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsGrantPanel.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.form.test.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx`
+- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.tsx`
+- `frontend/src/features/sources/googleSheets/externalRedirect.ts`
+- `frontend/src/features/sources/googleSheets/googleSheetsFormTestSupport.tsx`
+- `frontend/src/features/sources/googleSheets/googleSheetsGrantService.test.ts`
+- `frontend/src/features/sources/googleSheets/googleSheetsGrantService.ts`
+- `frontend/src/features/sources/googleSheets/googleSheetsReturnState.test.ts`
+- `frontend/src/features/sources/googleSheets/googleSheetsReturnState.ts`
+- `frontend/src/features/sources/googleSheets/parseSpreadsheetId.test.ts`
+- `frontend/src/features/sources/googleSheets/parseSpreadsheetId.ts`
+- `frontend/src/features/sources/googleSheets/useGoogleSheetsGrant.test.tsx`
+- `frontend/src/features/sources/googleSheets/useGoogleSheetsGrant.ts`
+- `frontend/src/features/sources/googleSheets/useOAuthReturn.test.tsx`
+- `frontend/src/features/sources/googleSheets/useOAuthReturn.ts`
+- `frontend/src/features/sources/state/addSourceReopen.test.ts`
+- `frontend/src/features/sources/state/addSourceReopen.ts`
+- `frontend/src/features/sources/state/sourcesSlice.ts`
+- `frontend/src/features/sources/ui/AddSourceModal.brands.test.tsx`
+- `frontend/src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx`
+- `frontend/src/features/sources/ui/AddSourceModal.tsx`
+- `frontend/src/features/sources/ui/SourceBrandPicker.test.tsx`
+- `frontend/src/features/sources/ui/SourcesPage.tsx`
+- `frontend/src/features/sources/ui/brandForms.ts`
+- `frontend/src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx`
+- `frontend/src/features/sources/ui/forms/ConnectorSelectField.test.tsx`
+- `frontend/src/features/sources/ui/forms/ConnectorSelectField.tsx`
+- `frontend/src/features/sources/ui/forms/RestApiForm.failedList.test.tsx`
+- `frontend/src/features/sources/ui/forms/RestApiForm.tsx`
+- `frontend/src/shared/session/sessionStorageAllowlist.ts`
+- `frontend/src/store/store.ts`
+- `helio-mcp/README.md`
+- `helio-mcp/docs/google-sheets-tool.md`
+- `helio-mcp/src/helioApi.ts`
+- `helio-mcp/src/helioApi/googleSheets.ts`
+- `helio-mcp/src/server.test.ts`
+- `helio-mcp/src/tools/googleSheetsSource.bounds.test.ts`
+- `helio-mcp/src/tools/googleSheetsSource.test.ts`
+- `helio-mcp/src/tools/googleSheetsSource.ts`
+- `helio-mcp/src/tools/spreadsheetId.test.ts`
+- `helio-mcp/src/tools/spreadsheetId.ts`
+- `helio-mcp/src/tools/write.ts`
+- `schemas/sources/connector-brand-response.schema.json`
+- `shared-test-fixtures/connector-brands/brands.json`

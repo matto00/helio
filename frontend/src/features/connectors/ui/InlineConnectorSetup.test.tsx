@@ -16,6 +16,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { connectorsReducer } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
 import type { UnresolvedConnectorRef } from "../../proposals/utils/unresolvedConnectorRefs";
+import { FALLBACK_CONNECTOR_BRANDS } from "../connectorBrands";
 import { InlineConnectorSetup } from "./InlineConnectorSetup";
 import { httpClient } from "../../../services/httpClient";
 
@@ -86,7 +87,11 @@ function renderSetup(onResolved: (id: string) => void) {
             element={
               <>
                 <RouteProbe />
-                <InlineConnectorSetup reference={reference} onResolved={onResolved} />
+                <InlineConnectorSetup
+                  brand={FALLBACK_CONNECTOR_BRANDS[0]}
+                  reference={reference}
+                  onResolved={onResolved}
+                />
               </>
             }
           />
