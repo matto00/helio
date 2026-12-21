@@ -1,0 +1,27 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=BigQueryForm.test --maxWorkers=3
+
+FAIL src/features/sources/ui/forms/BigQueryForm.test.tsx
+  ● BigQueryForm › after a failed save, empties the key and the file input, so the same file can be chosen again
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: ""
+    Received: "C:\\fakepath\\key.json"
+
+      137 |     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+      138 |     await waitFor(() => expect(keyBox.value).toBe(""));
+    > 139 |     expect(input.value).toBe("");
+          |                         ^
+      140 |     expect(input.files).toHaveLength(0);
+      141 |
+      142 |     choose();
+
+      at Object.<anonymous> (src/features/sources/ui/forms/BigQueryForm.test.tsx:139:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 6 passed, 7 total
+Snapshots:   0 total
+Time:        4.708 s
+Ran all test suites matching BigQueryForm.test.

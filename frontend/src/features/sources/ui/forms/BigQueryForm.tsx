@@ -2,7 +2,7 @@
 // key (pasted or read from a .json file) plus a project, read either from one table or by a read-only query. The key
 // is sent once, with the request, and cleared from this form as soon as a save resolves; the server never returns it.
 
-import { useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent } from "react";
 
 import "./BigQueryForm.css";
 import { DataGrid, SegmentedRadioGroup, TextField, Textarea } from "../../../../shared/ui/index";
@@ -42,6 +42,7 @@ export function BigQueryForm({ name, isSaving, onSave }: BigQueryFormProps) {
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("");
   const [serviceAccountKey, setServiceAccountKey] = useState("");
+  const keyFileRef = useRef<HTMLInputElement>(null);
 
   const [isInferring, setIsInferring] = useState(false);
   const [inferError, setInferError] = useState<string | null>(null);
@@ -79,11 +80,17 @@ export function BigQueryForm({ name, isSaving, onSave }: BigQueryFormProps) {
     setIsInferring(false);
   }
 
+  /** Drops the key from the form: the text and the chosen file, so the input shows no file and choosing the same one fires `change`. */
+  function clearKey() {
+    setServiceAccountKey("");
+    if (keyFileRef.current) keyFileRef.current.value = "";
+  }
+
   async function handleSave() {
     try {
       await onSave(name, buildConfig());
     } finally {
-      setServiceAccountKey("");
+      clearKey();
     }
   }
 
@@ -117,6 +124,7 @@ export function BigQueryForm({ name, isSaving, onSave }: BigQueryFormProps) {
           spellCheck={false}
         />
         <input
+          ref={keyFileRef}
           type="file"
           aria-label="Service account key file"
           className="add-source-modal__input"

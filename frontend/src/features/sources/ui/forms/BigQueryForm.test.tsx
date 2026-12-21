@@ -103,6 +103,46 @@ describe("BigQueryForm", () => {
     );
   });
 
+  it("after a failed save, empties the key and the file input, so the same file can be chosen again", async () => {
+    mockInfer.mockResolvedValue([{ name: "id", dataType: "integer", nullable: false }] as never);
+    // The modal's save handler shows the failure itself and then resolves, so a failed save settles like a successful one.
+    const onSave = jest.fn().mockResolvedValue(undefined);
+    renderWithStore(<BigQueryForm name="BQ" onSave={onSave} isSaving={false} />);
+    const input = screen.getByLabelText("Service account key file") as HTMLInputElement;
+    const keyBox = screen.getByLabelText("Service account key (JSON)") as HTMLTextAreaElement;
+    // jsdom cannot hold a chosen file, so this stands in for a browser's file input: assigning "" to `value` clears the chosen files.
+    // It proves the form resets the input; it does not prove that a real browser then re-fires `change` (the e2e spec checks the value).
+    let chosen: Array<{ name: string; text: () => Promise<string> }> = [];
+    Object.defineProperty(input, "files", { configurable: true, get: () => chosen });
+    Object.defineProperty(input, "value", {
+      configurable: true,
+      get: () => (chosen.length > 0 ? `C:\\fakepath\\${chosen[0].name}` : ""),
+      set: (v: string) => {
+        if (v === "") chosen = [];
+      },
+    });
+    const choose = () => {
+      chosen = [{ name: "key.json", text: () => Promise.resolve(KEY) }];
+      fireEvent.change(input);
+    };
+
+    choose();
+    await waitFor(() => expect(keyBox.value).toBe(KEY));
+    fireEvent.change(screen.getByLabelText("Project ID"), { target: { value: "p" } });
+    fireEvent.change(screen.getByLabelText("Dataset"), { target: { value: "d" } });
+    fireEvent.change(screen.getByLabelText("Table"), { target: { value: "t" } });
+    fireEvent.click(screen.getByRole("button", { name: "Infer schema" }));
+    await screen.findByText(/1 field/);
+    fireEvent.click(screen.getByRole("button", { name: "Create source" }));
+    await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(keyBox.value).toBe(""));
+    expect(input.value).toBe("");
+    expect(input.files).toHaveLength(0);
+
+    choose();
+    await waitFor(() => expect(keyBox.value).toBe(KEY));
+  });
+
   it("tests the connection through the shared affordance with type bigquery", async () => {
     mockTest.mockResolvedValue({ ok: true, error: null });
     renderWithStore(<BigQueryForm name="BQ" onSave={jest.fn()} isSaving={false} />);

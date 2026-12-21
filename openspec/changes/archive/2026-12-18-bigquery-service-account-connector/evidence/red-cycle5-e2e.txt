@@ -1,0 +1,113 @@
+
+Running 5 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel527-indicator-light-1797840639970-80272@example.test
+HEL527-INDICATOR {"theme":"light","indicator":"rgb(255, 255, 255)","backdrop":"rgb(255, 255, 255)","ratio":1}
+  ✘  1 [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light (6.8s)
+[HEL-1300 e2e] throwaway user: hel527-indicator-dark-1797840647151-30828@example.test
+HEL527-INDICATOR {"theme":"dark","indicator":"rgb(35, 32, 25)","backdrop":"rgb(38, 35, 32)","ratio":1.0399164062108592}
+  ✘  2 [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark (4.5s)
+[HEL-1300 e2e] throwaway user: hel527-failsave-1797840652184-84991@example.test
+  ✘  3 [dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input (6.5s)
+[HEL-1300 e2e] throwaway user: hel527-form-1797840659571-75625@example.test
+  ✓  4 [dev] › e2e/hel527-bigquery-source.spec.ts:91:7 › HEL-527 BigQuery source form › the BigQuery tile shows the BigQuery form with no Preview schema step (5.8s)
+[HEL-1300 e2e] throwaway user: hel527-badkey-1797840664891-95642@example.test
+  ✓  5 [dev] › e2e/hel527-bigquery-source.spec.ts:109:7 › HEL-527 BigQuery source form › a malformed key gets a 400 that does not echo it (5.5s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light 
+
+    Error: the selected option against the modal behind it
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1[39m
+
+      42 |       const ratio = contrast(parseCssColor(colors.indicator), parseCssColor(colors.backdrop));
+      43 |       console.log(`HEL527-INDICATOR ${JSON.stringify({ theme, ...colors, ratio })}`);
+    > 44 |       expect(ratio, "the selected option against the modal behind it").toBeGreaterThanOrEqual(
+         |                                                                        ^
+      45 |         MIN_INDICATOR_RATIO,
+      46 |       );
+      47 |     });
+        at /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/e2e/hel527-bigquery-source.spec.ts:44:72
+
+    Error Context: test-results/hel527-bigquery-source-HEL-127e0--visible-on-the-modal-light-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel527-bigquery-source-HEL-127e0--visible-on-the-modal-light-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel527-bigquery-source-HEL-127e0--visible-on-the-modal-light-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark 
+
+    Error: the selected option against the modal behind it
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: >= [32m1.1[39m
+    Received:    [31m1.0399164062108592[39m
+
+      42 |       const ratio = contrast(parseCssColor(colors.indicator), parseCssColor(colors.backdrop));
+      43 |       console.log(`HEL527-INDICATOR ${JSON.stringify({ theme, ...colors, ratio })}`);
+    > 44 |       expect(ratio, "the selected option against the modal behind it").toBeGreaterThanOrEqual(
+         |                                                                        ^
+      45 |         MIN_INDICATOR_RATIO,
+      46 |       );
+      47 |     });
+        at /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/e2e/hel527-bigquery-source.spec.ts:44:72
+
+    Error Context: test-results/hel527-bigquery-source-HEL-9318c-s-visible-on-the-modal-dark-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel527-bigquery-source-HEL-9318c-s-visible-on-the-modal-dark-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel527-bigquery-source-HEL-9318c-s-visible-on-the-modal-dark-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 2[39m
+    [31m+ Received  + 2[39m
+
+    [2m  Array [[22m
+    [32m-   "",[39m
+    [32m-   0,[39m
+    [31m+   "C:\\fakepath\\key.json",[39m
+    [31m+   1,[39m
+    [2m  ][22m
+
+      82 |     await page.getByRole("button", { name: "Create source" }).click();
+      83 |     await expect(keyBox).toHaveValue("");
+    > 84 |     expect(await fileInput.evaluate((el: HTMLInputElement) => [el.value, el.files?.length])).toEqual(
+         |                                                                                              ^
+      85 |       ["", 0],
+      86 |     );
+      87 |     await fileInput.setInputFiles(file);
+        at /home/matt/Development/helio/.claude/worktrees/feature/bigquery-service-account-connector/hel-527/e2e/hel527-bigquery-source.spec.ts:84:94
+
+    Error Context: test-results/hel527-bigquery-source-HEL-f5eef--the-key-and-the-file-input-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel527-bigquery-source-HEL-f5eef--the-key-and-the-file-input-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel527-bigquery-source-HEL-f5eef--the-key-and-the-file-input-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light 
+    [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark 
+    [dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input 
+  2 passed (31.7s)
