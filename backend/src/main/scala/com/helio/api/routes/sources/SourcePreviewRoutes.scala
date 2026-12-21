@@ -56,7 +56,7 @@ final class SourcePreviewRoutes(
 
               if (typeStr == DataSourceKind.BigQuery) {
                 Try(json.convertTo[BigQueryInferRequest]) match {
-                  case Success(request) => ServiceResponse.run(sourceService.inferBigQuery(request))(identity)
+                  case Success(request) => ServiceResponse.run(sourceService.inferBigQuery(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               } else if (typeStr == DataSourceKind.Sql) {
@@ -86,7 +86,7 @@ final class SourcePreviewRoutes(
 
               if (typeStr == DataSourceKind.BigQuery) {
                 Try(json.convertTo[BigQueryInferRequest]) match {
-                  case Success(request) => ServiceResponse.run(sourceService.testBigQuery(request))(identity)
+                  case Success(request) => ServiceResponse.run(sourceService.testBigQuery(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               } else if (typeStr == DataSourceKind.Sql) {

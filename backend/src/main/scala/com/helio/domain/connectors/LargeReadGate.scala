@@ -56,7 +56,7 @@ class LargeReadGate(permits: Int = SourceReadLimits.LargeReadPermits, acquireTim
 
 object LargeReadGate {
 
-  val BusyMessage: String = "Server busy with other large REST reads; try again shortly"
+  val BusyMessage: String = "Server busy with other large source reads; try again shortly"
 
   /** The pool every production driver shares: one per process, `LargeReadPermits` permits. */
   lazy val shared: LargeReadGate = new LargeReadGate()

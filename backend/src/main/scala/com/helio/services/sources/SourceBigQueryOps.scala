@@ -55,25 +55,25 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
   private def draftWithKey(request: BigQueryInferRequest): Either[ServiceError, (BigQuerySourceConfig, ServiceAccountKey)] =
     validateBigQueryCreate(request.config).map { case (draft, key, _) => (draft.copy(clientEmail = key.clientEmail), key) }
 
-  def inferBigQuery(request: BigQueryInferRequest): Future[Either[ServiceError, InferredSchemaResponse]] =
+  def inferBigQuery(request: BigQueryInferRequest, user: AuthenticatedUser): Future[Either[ServiceError, InferredSchemaResponse]] =
     if (bigQuery == null) unavailable
     else
       draftWithKey(request) match {
         case Left(err) => Future.successful(Left(err))
         case Right((config, key)) =>
-          bigQuery.inferSchemaWithKey(config, () => Future.successful(Right(key))).map {
+          bigQuery.inferSchemaWithKey(config, () => Future.successful(Right(key)), user.id).map {
             case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
             case Right(schema) => Right(toInferredSchema(schema))
           }
       }
 
-  def testBigQuery(request: BigQueryInferRequest): Future[Either[ServiceError, TestConnectionResponse]] =
+  def testBigQuery(request: BigQueryInferRequest, user: AuthenticatedUser): Future[Either[ServiceError, TestConnectionResponse]] =
     if (bigQuery == null) unavailable
     else
       draftWithKey(request) match {
         case Left(err) => Future.successful(Left(err))
         case Right((config, key)) =>
-          bigQuery.testWithKey(config, () => Future.successful(Right(key))).map {
+          bigQuery.testWithKey(config, () => Future.successful(Right(key)), user.id).map {
             case Right(())  => Right(TestConnectionResponse(ok = true, error = None))
             case Left(err)  => Right(TestConnectionResponse(ok = false, error = Some(err)))
           }

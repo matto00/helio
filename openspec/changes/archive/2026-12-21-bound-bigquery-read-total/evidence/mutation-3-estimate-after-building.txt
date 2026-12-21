@@ -1,0 +1,186 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+08:18:36,566 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:18:36,567 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3d9717e7 - No custom configurators were discovered as a service.
+08:18:36,567 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3d9717e7 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:36,567 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3d9717e7 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:36,568 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:18:36,570 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:18:36,608 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:18:36,610 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4236918 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:18:36,610 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:18:36,612 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:18:36,613 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4236918 - value "plain" substituted for "${LOG_APPENDER}"
+08:18:36,614 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:18:36,614 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:18:36,614 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:18:36,618 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:18:36,633 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:18:36,633 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:18:36,633 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:18:36,633 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4236918 - value "INFO" substituted for "${LOG_LEVEL}"
+08:18:36,633 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:18:36,633 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4236918 - value "plain" substituted for "${LOG_APPENDER}"
+08:18:36,634 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:18:36,634 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@b14a552 - End of configuration.
+08:18:36,634 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@58a8c0c9 - Registering current configuration as safe fallback point
+08:18:36,637 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3d9717e7 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+08:18:36.640 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BigQueryReadFlowSpec:
+[info] an ordinary multi-page read
+[info] - should return every row in order, in query mode
+[info] - should truncate at the row cap and ask for no more pages, in query mode
+[info] - should return every row in order, in table mode
+[info] - should truncate at the row cap and ask for no more pages, in table mode
+[info] - should keep the schema of the first page and ignore the schemas later pages repeat
+[info] pages with no rows
+[info] - should end in the timeout message at the deadline with no rows held
+[info] an amplified nested column
+[info] - should be refused before its text is built
+[info] a row over the limit
+08:18:39.263 WARN  [bigquery-stub-pekko.actor.default-dispatcher-13] c.h.d.c.BigQueryConnectorDriver - BigQuery read failed: spray.json.DeserializationException
+[info] - should be refused before it is built (a row the builder cannot build is still refused by its estimate) *** FAILED ***
+[info]   Left("BigQuery read failed") was not equal to Left("The BigQuery result is larger than the 192 MB one BigQuery read may hold; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns") (BigQueryReadFlowSpec.scala:87)
+[info] a reply that never ends
+08:18:41.297 ERROR [bigquery-stub-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+java.util.concurrent.TimeoutException: HttpEntity.toStrict timed out after 1994723910 nanoseconds while still waiting for outstanding data
+	at org.apache.pekko.http.impl.util.ToStrict$$anon$1.onTimer(package.scala:167)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.onInternalTimer(GraphStage.scala:1665)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.$anonfun$getTimerAsyncCallback$1(GraphStage.scala:1654)
+	at org.apache.pekko.stream.stage.TimerGraphStageLogic.$anonfun$getTimerAsyncCallback$1$adapted(GraphStage.scala:1654)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.runAsyncInput(GraphInterpreter.scala:478)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:528)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should give the timeout message at the deadline and give its reservations back
+[info] a wait for the owner's request slots
+[info] - should end in the timeout message when it crosses the deadline, and send no request
+[info] - should end in the busy refusal when the slots stay taken past the wait, and send no request
+[info] - should be taken under the caller's id for a connection test and for schema inference
+[info] rows that arrive before any schema
+[info] - should fail the read with a fixed message, never return rows without their columns
+08:18:42.669 INFO  [bigquery-stub-pekko.actor.default-dispatcher-14] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+08:18:43,133 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:18:43,134 |-INFO in ch.qos.logback.classic.util.ContextInitializer@c0c99db - No custom configurators were discovered as a service.
+08:18:43,134 |-INFO in ch.qos.logback.classic.util.ContextInitializer@c0c99db - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:43,134 |-INFO in ch.qos.logback.classic.util.ContextInitializer@c0c99db - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:43,135 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:18:43,137 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:18:43,181 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:18:43,183 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18e93c0c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:18:43,183 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:18:43,186 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:18:43,187 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18e93c0c - value "plain" substituted for "${LOG_APPENDER}"
+08:18:43,188 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:18:43,188 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:18:43,188 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:18:43,192 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:18:43,208 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:18:43,208 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:18:43,208 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:18:43,208 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18e93c0c - value "INFO" substituted for "${LOG_LEVEL}"
+08:18:43,209 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:18:43,209 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@18e93c0c - value "plain" substituted for "${LOG_APPENDER}"
+08:18:43,209 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:18:43,209 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@78ed7ca0 - End of configuration.
+08:18:43,209 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@272f7866 - Registering current configuration as safe fallback point
+08:18:43,212 |-INFO in ch.qos.logback.classic.util.ContextInitializer@c0c99db - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 75 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+08:18:43.215 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BigQueryReadTotalLimitSpec:
+[info] a query-mode read of pages that each fit the page limit
+[info] - should stop with the total-size message once the rows it holds pass 192 MB, and request no further page
+[info] - should count page one in the shared pool before the request for page two arrives
+[info] a table-mode read of pages that each fit the page limit
+[info] - should stop with the total-size message once the rows it holds pass 192 MB, and request no further page
+[info] - should count page one in the shared pool before the request for page two arrives
+08:18:45.137 INFO  [bigquery-stub-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+08:18:45,564 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:18:45,565 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6832ad65 - No custom configurators were discovered as a service.
+08:18:45,565 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6832ad65 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:45,565 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6832ad65 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:18:45,567 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:18:45,568 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-bigquery-read-total/hel-2211/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:18:45,613 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:18:45,615 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7a2c1cd5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:18:45,615 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:18:45,618 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:18:45,619 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7a2c1cd5 - value "plain" substituted for "${LOG_APPENDER}"
+08:18:45,619 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:18:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:18:45,619 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:18:45,624 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:18:45,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:18:45,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:18:45,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:18:45,639 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7a2c1cd5 - value "INFO" substituted for "${LOG_LEVEL}"
+08:18:45,639 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:18:45,639 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7a2c1cd5 - value "plain" substituted for "${LOG_APPENDER}"
+08:18:45,639 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:18:45,640 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@40e7c8ae - End of configuration.
+08:18:45,640 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4b7d9757 - Registering current configuration as safe fallback point
+08:18:45,642 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6832ad65 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 75 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+08:18:45.645 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BigQueryReadReleaseSpec:
+[info] a standalone read
+[info] - should give everything back after success
+[info] - should give everything back after the total limit, in query and table mode
+[info] - should give everything back when the rows pool is full
+[info] - should give everything back after an API error on a later page
+08:18:46.263 WARN  [bigquery-stub-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+[info] - should give everything back after a page over the page limit, with advice that fits BigQuery
+[info] - should give everything back after a page too dense to parse
+08:18:47.282 WARN  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(141 bytes) -> 200 OK Default(9437447 bytes)
+[info] - should give everything back at the deadline, even while a request is still in flight
+[info] a preview and a schema inference
+[info] - should be limited by the total and charged to the rows pool before the next page, like a run
+[info] - should answer 422 for the total limit and 503 when the pool is busy
+[info] a run over a BigQuery root
+[info] - should report the named limit message when the rows pass the total
+[info] - should claim for the group exactly what the driver claims for itself
+08:18:49.866 INFO  [bigquery-stub-pekko.actor.default-dispatcher-17] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 13 seconds, 832 milliseconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 27, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryReadFlowSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 16 s, cache 87%, 27 disk cache hits, 4 onsite tasks

@@ -73,7 +73,7 @@ class RowCapCreateAndSampleSpec extends AnyWordSpec with Matchers with PagingRun
       val (_, ds) = seedWith("/rows10", None, None, s""","maxResponseBytes":$tenMiB""")
       val held    = Promise[Either[String, Unit]]()
       gate.withPermit(tenMiB, 8L * 1024L * 1024L)(held.future)
-      try await(sampler.sample(ds, dummyUser)).left.toOption.get.message should include("Server busy with other large REST reads")
+      try await(sampler.sample(ds, dummyUser)).left.toOption.get.message should include("Server busy with other large source reads")
       finally held.success(Right(()))
     }
 

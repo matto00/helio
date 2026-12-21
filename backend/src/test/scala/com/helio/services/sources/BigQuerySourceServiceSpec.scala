@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, BigQuerySourceConfigPayload, DataSourceProtocol, DataSourceResponse}
-import com.helio.domain.connectors.{BigQueryConnectorDriver, BigQueryStub, ServiceAccountKey}
-import com.helio.domain.engine.InProcessPipelineEngine
+import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, BigQueryInferRequest, BigQuerySourceConfigPayload, DataSourceProtocol, DataSourceResponse}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, BigQueryStub, DefaultReadPools, ServiceAccountKey, SourceRowsPool, WeightedReadPool}
+import com.helio.domain.engine.{InProcessPipelineEngine, SourceReadLimits}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
@@ -232,6 +232,49 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       }))
       failed.isFailure shouldBe true
       count("connector_credentials") shouldBe before
+    }
+  }
+
+  /** A service on a driver with its own total limit and rows pool, over the same stub, repository and credentials. */
+  private def serviceWith(budget: Long = SourceReadLimits.BigQueryReadBudgetBytes, rowsPool: WeightedReadPool = SourceRowsPool.shared): SourceService = {
+    val small = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds, DefaultReadPools.shared, rowsPool, budget)(bqSystem) {
+      override protected def apiBase: String = apiBaseUrl
+      override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
+    }
+    new SourceService(sources, null, bigQuery = small)
+  }
+
+  /** Four rows of 40,000 characters each: about 80 KB estimated per row. */
+  private def bigRowsScript(): Unit = {
+    seen.clear()
+    val rows = rowsOf((1 to 4).map(i => rowOf(Some(s"v$i" + ("x" * 40000)), Some(i.toString))): _*)
+    script = s =>
+      if (s.isDryRun) dryRun(Some("SELECT"), 10)
+      else jsonOk(s"""{"jobComplete":true,"jobReference":{"jobId":"j1"},"schema":$nameN,"rows":$rows,"totalRows":"4"}""")
+  }
+
+  "a BigQuery read that passes the total limit" should {
+    "answer a 422 on preview, refresh and infer, and a fetchError on create" in {
+      okScript()
+      val id    = DataSourceId(create(payload(), "bq-total").toOption.get.source.id)
+      val small = serviceWith(budget = 150000L)
+      bigRowsScript()
+      val preview = await(small.preview(id, user)).left.toOption.get
+      preview shouldBe a[ServiceError.UnprocessableEntity]
+      preview.message shouldBe s"""Source "bq-total": ${SourceReadLimits.BigQueryTotalMessage}"""
+      await(small.refresh(id, user)).left.toOption.get shouldBe ServiceError.UnprocessableEntity(SourceReadLimits.BigQueryTotalMessage)
+      await(small.inferBigQuery(BigQueryInferRequest("bigquery", payload()), user)).left.toOption.get shouldBe
+        ServiceError.UnprocessableEntity(SourceReadLimits.BigQueryTotalMessage)
+      val created = await(small.createBigQuery(BigQueryCreateSourceRequest("bq-total-create", "bigquery", payload()), user)).toOption.get
+      created.fetchError shouldBe Some(SourceReadLimits.BigQueryTotalMessage)
+    }
+
+    "answer a 503 with a retry-after when the rows pool is full" in {
+      okScript()
+      val id    = DataSourceId(create(payload(), "bq-busy").toOption.get.source.id)
+      val small = serviceWith(rowsPool = new WeightedReadPool(100000L))
+      bigRowsScript()
+      await(small.preview(id, user)).left.toOption.get shouldBe a[ServiceError.ServiceUnavailable]
     }
   }
 

@@ -90,8 +90,8 @@ object SourceReadLimits {
 
   /** D4a: one owner (or ephemeral caller) is at its [[PerPrincipalSlots]] in-flight default-limit requests. */
   val PerPrincipalBusyMessage: String =
-    s"Too many REST source reads are running at once for the account that owns this source's connector (at most $PerPrincipalSlots at a time); " +
-      "wait for its other runs, previews or schema checks of REST sources to finish, then try again"
+    s"Too many REST or BigQuery source reads are running at once for the account that owns this source's connector (at most $PerPrincipalSlots at a time); " +
+      "wait for its other runs, previews or schema checks of REST or BigQuery sources to finish, then try again"
 
   /** The paging time-budget error's fixed prefix (`RestPagedFetch`'s `budgetError`). */
   val PagingBudgetPrefix: String = "Pagination exceeded its"
@@ -113,8 +113,25 @@ object SourceReadLimits {
     e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
     e == NestedNamesTooLongMessage || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
-    e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix)
+    e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
+
+  // ---- HEL-2211: the total a BigQuery read may hold -------------------------------------------------------------------------------
+
+  /** The heap one BigQuery read may hold: the SQL read's limit (same kind of source, below the rows pool, so a read meets its own limit before "busy"). */
+  lazy val BigQueryReadBudgetBytes: Long = SqlReadBudgetBytes // lazy: the SQL limit is defined further down this object
+
+  val BigQueryTotalPrefix: String = "The BigQuery result is larger than the "
+
+  lazy val BigQueryTotalMessage: String =
+    s"$BigQueryTotalPrefix${SqlReadBudgetMb} MB one BigQuery read may hold; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns"
+
+  /** A page over the 8 MiB page limit; starts with [[BodyTooLargePrefix]] and, unlike [[bodyTooLargeMessage]], gives advice that fits a BigQuery source. */
+  lazy val BigQueryPageMessage: String =
+    s"${BodyTooLargePrefix}8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns"
+
+  /** The opening claim of a BigQuery read of up to `maxRows` rows: the REST per-row rate, never past the read's own limit. */
+  def bigQueryClaimBytes(maxRows: Int, budgetBytes: Long = BigQueryReadBudgetBytes): Long = math.min(budgetBytes, restClaimBytes(maxRows))
 
   // ---- HEL-2203: header-row shaping ------------------------------------------------------------------------------------------------
 

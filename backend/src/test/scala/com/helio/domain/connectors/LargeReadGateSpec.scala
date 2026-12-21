@@ -29,7 +29,7 @@ class LargeReadGateSpec extends AnyWordSpec with Matchers with ScalaFutures {
       val gate = new LargeReadGate(permits = 1, acquireTimeout = 100.millis)
       val held = Promise[Either[String, Int]]()
       gate.withPermit(Big, Default)(held.future)
-      gate.withPermit(Big, Default)(Future.successful(Right(1))).futureValue shouldBe Left("Server busy with other large REST reads; try again shortly")
+      gate.withPermit(Big, Default)(Future.successful(Right(1))).futureValue shouldBe Left("Server busy with other large source reads; try again shortly")
       held.success(Right(0))
     }
 
