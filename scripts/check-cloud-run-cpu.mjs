@@ -11,9 +11,12 @@
 // request-based CPU allocation is correct and cheaper). A missing file or one with no
 // non-comment `gcloud run deploy` invocation fails too, never a vacuous pass.
 //
-// HEL-1961: both backend deploy paths must carry exactly one `--memory=2Gi` (the default-read pool of 384 MB and body pool of 256 MB are sized
-// against the 1,536 MB heap a 2 GiB container gives at MaxRAMPercentage=75), and the two values must be equal, so the pool never ships on a
+// HEL-1961: both backend deploy paths must carry exactly one `--memory=3Gi` (the default-read pool of 384 MB and body pool of 256 MB are sized
+// against the 1,536 MB heap a 3 GiB container gives at MaxRAMPercentage=50), and the two values must be equal, so the pool never ships on a
 // container that cannot hold it through the path that actually deploys.
+// HEL-578: the container is 3 GiB, not 2, so the other half holds the Parquet child JVM. The memory and the Dockerfile's
+// MaxRAMPercentage must move together: memory x percentage must stay the 1,536 MiB heap those budgets assume, so neither can
+// change alone.
 //
 // Usage: node check-cloud-run-cpu.mjs [repoRoot]
 
@@ -23,7 +26,9 @@ import { fileURLToPath } from "node:url";
 
 const NO_THROTTLE = "--no-cpu-throttling";
 const THROTTLE = "--cpu-throttling";
-const MEMORY = "--memory=2Gi";
+const MEMORY = "--memory=3Gi";
+/** The heap, in MiB, the read budgets in SourceReadLimits / RunLimits / DraftPreviewConfig assume. */
+const HEAP_MIB = 1536;
 
 /** The `--memory=` tokens of a flag list. */
 function memoryTokens(tokens) {
@@ -39,7 +44,7 @@ function verdict(label, tokens) {
   else if (memory.length > 1)
     problems.push(`${label}: more than one --memory flag (${memory.join(", ")})`);
   else if (memory[0] !== MEMORY)
-    problems.push(`${label}: --memory must be 2Gi (found ${memory[0].slice("--memory=".length)})`);
+    problems.push(`${label}: --memory must be 3Gi (found ${memory[0].slice("--memory=".length)})`);
   return problems;
 }
 
@@ -116,13 +121,38 @@ export function checkMemoryParity(workflowText, scriptText) {
     : [];
 }
 
+/** A `--memory=` value (`3Gi`, `512Mi`) in MiB, or null. */
+function memoryMib(value) {
+  const m = value.match(/^(\d+(?:\.\d+)?)(Gi|Mi)$/);
+  return m === null ? null : Number(m[1]) * (m[2] === "Gi" ? 1024 : 1);
+}
+
+/** HEL-578: the container memory the workflow passes times the Dockerfile's MaxRAMPercentage must be the 1,536 MiB heap. */
+export function checkHeap(workflowText, dockerfileText) {
+  const flags = workflowFlagValues(workflowText).flatMap((v) => v.split(/\s+/));
+  const memory = memoryTokens(flags)[0];
+  const pct = dockerfileText.match(/^\s*"-XX:MaxRAMPercentage=(\d+(?:\.\d+)?)"/m);
+  if (memory === undefined) return [".github/workflows/cd-backend.yml: no --memory to check the heap against"];
+  if (pct === null) return ["Dockerfile: no -XX:MaxRAMPercentage in the ENTRYPOINT"];
+  const mib = memoryMib(memory.slice("--memory=".length));
+  if (mib === null) return [`.github/workflows/cd-backend.yml: cannot read ${memory}`];
+  const heap = (mib * Number(pct[1])) / 100;
+  return heap === HEAP_MIB
+    ? []
+    : [
+        `heap is ${heap} MiB (${memory} x MaxRAMPercentage=${pct[1]}), not ${HEAP_MIB} MiB: the memory and the percentage must change together`,
+      ];
+}
+
 export function check(root) {
   const workflowText = readFileSync(join(root, ".github/workflows/cd-backend.yml"), "utf8");
   const scriptText = readFileSync(join(root, "infra/deploy-backend.sh"), "utf8");
+  const dockerfileText = readFileSync(join(root, "Dockerfile"), "utf8");
   return [
     ...checkWorkflow(workflowText),
     ...checkDeployScript(scriptText),
     ...checkMemoryParity(workflowText, scriptText),
+    ...checkHeap(workflowText, dockerfileText),
     ...checkMcpDeployFile(root),
   ];
 }

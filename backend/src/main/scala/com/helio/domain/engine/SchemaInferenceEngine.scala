@@ -10,18 +10,15 @@ object SchemaInferenceEngine {
 
   // Public API
 
-  def fromJson(json: JsValue): InferredSchema = json match {
-    case JsArray(elements) =>
-      val objects = elements.collect { case obj: JsObject => obj }
-      InferredSchema(inferFromObjects(objects))
+  def fromJson(json: JsValue): InferredSchema = InferredSchema(inferFromObjects(jsonRows(json)))
 
-    case obj: JsObject =>
-      // HEL-858 design D1: route the single-object root through the same accumulator as the
-      // array case (a one-element sequence) so there is one code path, not two.
-      InferredSchema(inferFromObjects(Seq(obj)))
-
-    case _ =>
-      InferredSchema(Seq.empty)
+  /** The rows schema inference reads from a JSON document (HEL-578 extracted this from `fromJson`, which calls it): the
+   *  object elements of a top-level array (other elements are ignored), or a top-level object as the only row (HEL-858
+   *  design D1: one accumulator path, not two); anything else is no rows. */
+  def jsonRows(json: JsValue): Vector[JsObject] = json match {
+    case JsArray(elements) => elements.collect { case obj: JsObject => obj }
+    case obj: JsObject     => Vector(obj)
+    case _                 => Vector.empty
   }
 
   /** Shared "rows in → InferredSchema out" facade (HEL-473): every `ConnectorDriver[Config]`'s `fetch`

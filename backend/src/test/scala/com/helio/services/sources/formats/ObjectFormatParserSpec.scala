@@ -1,5 +1,6 @@
 package com.helio.services.sources.formats
 
+import com.helio.domain.engine.CsvRowParser
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -31,7 +32,7 @@ class ObjectFormatParserSpec extends AnyWordSpec with Matchers {
     }
     "return the same rows as the engine's run-path loader" in {
       val csv = "h1,h2\n a ,\"q\"\"q\"\n,\n"
-      val engine = com.helio.domain.engine.CsvRowParser.loadCsvRowsFromBytes(b(csv))
+      val engine = CsvRowParser.loadCsvRowsFromBytes(b(csv))
       val viaLayer = parse(csv, ObjectFormat.Csv).toOption.get.map(_.asJsObject.fields.map { case (k, v) => k -> (v match { case JsString(s) => s; case _ => null }) })
       viaLayer.map(_.toMap) shouldBe engine.map(_.map { case (k, v) => k -> v.asInstanceOf[String] })
     }

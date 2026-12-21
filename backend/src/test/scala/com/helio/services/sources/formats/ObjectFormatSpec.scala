@@ -1,5 +1,7 @@
 package com.helio.services.sources.formats
 
+import com.helio.domain.engine.SourceReadLimits
+import com.helio.services.sources.CsvLimits
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -66,10 +68,10 @@ class ObjectFormatSpec extends AnyWordSpec with Matchers {
 
     "default to the CSV byte, row and cell caps, the REST JSON value budget and 40 MiB of child output" in {
       val d = ObjectFormatLimits.Caps.Default
-      d.maxBytes shouldBe com.helio.services.sources.CsvLimits.maxBytes
-      d.maxRows shouldBe com.helio.services.sources.CsvLimits.maxRows
-      d.maxCells shouldBe com.helio.services.sources.CsvLimits.maxCells
-      d.maxJsonValues shouldBe com.helio.domain.engine.SourceReadLimits.MaxJsonValues
+      d.maxBytes shouldBe CsvLimits.maxBytes
+      d.maxRows shouldBe CsvLimits.maxRows
+      d.maxCells shouldBe CsvLimits.maxCells
+      d.maxJsonValues shouldBe SourceReadLimits.MaxJsonValues
       d.maxChildOutputBytes shouldBe 41943040L
     }
   }

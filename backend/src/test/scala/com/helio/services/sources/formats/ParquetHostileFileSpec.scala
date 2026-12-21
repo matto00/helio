@@ -19,7 +19,7 @@ class ParquetHostileFileSpec extends AnyWordSpec with Matchers {
   private val caps = Caps.Default
 
   private def childRun(name: String): Outcome =
-    run(fixture(name), ParquetRows.childArgs(caps), caps.maxChildOutputBytes, settings)
+    launch(fixture(name), ParquetRows.childArgs(caps), caps.maxChildOutputBytes, settings)
 
   private def parse(name: String): Either[String, Vector[JsValue]] =
     ObjectFormatParser.parse(fixture(name), ObjectFormat.Parquet, caps, settings)
@@ -67,7 +67,7 @@ class ParquetHostileFileSpec extends AnyWordSpec with Matchers {
 
   "the child's footer checks" should {
     def args(rows: Long, cells: Long, values: Long) = Seq(rows, cells, values).map(_.toString)
-    def code(name: String, a: Seq[String]) = exitCode(run(fixture(name), a, caps.maxChildOutputBytes, settings))
+    def code(name: String, a: Seq[String]) = exitCode(launch(fixture(name), a, caps.maxChildOutputBytes, settings))
 
     "end with the cap exit code when the footer's row count passes the row cap (a)" in {
       code("rows2000.parquet", args(1999, 1000000, 1000000)) shouldBe ParquetChildMain.ExitCap

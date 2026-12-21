@@ -20,8 +20,11 @@ class ContainerJvmFlagsSpec extends AnyWordSpec with Matchers {
       entrypoint.exists(_.contains("\"-XX:+ExitOnOutOfMemoryError\"")) shouldBe true
     }
 
-    "keep the heap sizing the 192 MB run budget was measured against (75% of the 1 GiB container)" in {
-      entrypoint.exists(_.contains("\"-XX:MaxRAMPercentage=75.0\"")) shouldBe true
+    // HEL-578: 3 GiB x 50% is the same 1,536 MB heap as 2 GiB x 75% was, so every budget sized on it stands; the other half
+    // holds the Parquet child JVM. `check-cloud-run-cpu.mjs` checks the memory side of the same product.
+    "keep the 1,536 MB heap the read budgets were sized against (50% of the 3 GiB container, 33.3% initial)" in {
+      entrypoint.exists(_.contains("\"-XX:MaxRAMPercentage=50.0\"")) shouldBe true
+      entrypoint.exists(_.contains("\"-XX:InitialRAMPercentage=33.3\"")) shouldBe true
     }
   }
 }

@@ -30,7 +30,7 @@ object SourceReadLimits {
 
   private val Mb = 1024L * 1024L
 
-  /** D3: the parse-heap estimate one default-limit page may be admitted at, 25% of the modelled 1,536 MB prod heap (2 GiB x 75%). */
+  /** D3: the parse-heap estimate one default-limit page may be admitted at, 25% of the modelled 1,536 MB prod heap (3 GiB x 50%; HEL-578 moved it from 2 GiB x 75%, the same heap). */
   val DefaultReadBudgetMb: Long = 384L
 
   /** D4: the per-instance parse pool every default-limit page reserves its estimate from. */
