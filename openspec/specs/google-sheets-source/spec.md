@@ -93,7 +93,9 @@ each later array becomes one row object keyed by those names. A header cell that
 or boolean is used as its plain text (`2024` → `"2024"`, `true` → `"true"`); `null`, an object or an array is invalid;
 every name MUST be non-empty and unique. In a row, a missing trailing cell becomes `null` and a cell past the last column ignored. An empty array, a header row with no cells, or
 a root selector whose last segment is absent from an object (Google omits `values` for an empty range), yields zero
-rows. A body of another shape or an invalid header row MUST be a curated read error naming the problem. `rowShape`
+rows. A body of another shape or an invalid header row MUST be a curated read error naming the problem. Column count,
+name length and total cells are bounded, and only the rows the row cap allows are built (see `source-read-limits`); an
+error that echoes a column name MUST show at most its first 100 characters. `rowShape`
 together with `pagination` MUST be a `400` (each page would start with a header). A source without `rowShape` MUST
 read exactly as before.
 
