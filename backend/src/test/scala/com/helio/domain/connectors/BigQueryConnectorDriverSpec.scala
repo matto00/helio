@@ -275,6 +275,17 @@ class BigQueryConnectorDriverSpec extends AnyWordSpec with Matchers with BigQuer
       fetch(new TestDriver(), tableCfg).left.toOption.get should (include("base tables") and include("query mode"))
     }
 
+    "name a known non-base type, and never echo an unknown one (it is text from the response)" in {
+      reset(tableScript("MATERIALIZED_VIEW"))
+      fetch(new TestDriver(), tableCfg).left.toOption.get should include("MATERIALIZED_VIEW")
+      val leak = "ya29.SECRET-" + "x" * 500
+      reset(tableScript(leak))
+      val msg = fetch(new TestDriver(), tableCfg).left.toOption.get
+      msg should (include("not a base table") and include("query mode"))
+      msg should not include "ya29"
+      msg.length should be < 200
+    }
+
     "refuse a dataset or table name that is not a plain identifier, before any request" in {
       reset(tableScript())
       fetch(new TestDriver(), tableCfg.copy(dataset = Some("a/../b"))).isLeft shouldBe true

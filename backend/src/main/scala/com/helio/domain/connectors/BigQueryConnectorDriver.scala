@@ -88,8 +88,9 @@ object BigQueryConnectorDriver {
  *  `accessToken` (no token endpoint); `loadKey` replaces the credential-repository decrypt.
  *
  *  A key is read with its OWNER's id (`ConnectorCredentialRepository.decryptForUse`), so a shared viewer's run decrypts the owner's key.
- *  One 30 s deadline covers the token, the dry run, the query and every page. Nothing here logs or returns the key, a token, or a google-auth
- *  exception message: every failure maps to curated text. */
+ *  One 30 s deadline covers the token, the dry run, the query and every page. This code returns neither the key, a token, nor a google-auth
+ *  exception message: every failure maps to curated text, and an upstream error body has the token scrubbed from it. It logs none of them
+ *  itself; the shared REST issuer's own log line for an unparseable response body is outside this class (HEL-2203). */
 class BigQueryConnectorDriver(
     val credentialRepo: ConnectorCredentialRepository,
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,

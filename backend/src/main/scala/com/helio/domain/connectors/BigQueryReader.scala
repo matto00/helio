@@ -42,8 +42,9 @@ private[connectors] final class BigQueryReader(
     if (deadline.isOverdue()) Future.successful(Left(timeoutMessage))
     else
     {
-      // The access token rides on the request as the redaction attribute (HEL-504 D9): the issuer scrubs it out of an upstream error body. The
-      // same scrub is applied again to whatever text comes back, so no path that builds a message from a response can carry the token.
+      // The access token rides on the request as the redaction attribute (HEL-504 D9): the issuer scrubs it out of an upstream error body, and
+      // the same scrub is applied again to the error text that comes back. A message built from a successful response is not covered by
+      // this: such a message must not repeat response text (see `tableSchema`).
       val request = RestTokenRedaction.attach(
         HttpRequest(method, Uri(u), headers = List(Authorization(OAuth2BearerToken(token))),
           entity = body.fold(HttpEntity.Empty: RequestEntity)(b => HttpEntity(ContentTypes.`application/json`, b.compactPrint))),
@@ -130,7 +131,10 @@ private[connectors] final class BigQueryReader(
       val o = obj(v)
       str(o, "type").getOrElse("TABLE") match {
         case "TABLE" => Right(o.fields.get("schema").map(BigQueryTypes.parseSchema).getOrElse(Vector.empty))
-        case other   => Left(s"BigQuery table mode reads base tables only (this is a $other); use query mode")
+        // The type is text from the response: only a known name is repeated, anything else is described without being echoed.
+        case known @ ("VIEW" | "EXTERNAL" | "MATERIALIZED_VIEW" | "SNAPSHOT") =>
+          Left(s"BigQuery table mode reads base tables only (this is a $known); use query mode")
+        case _ => Left("BigQuery table mode reads base tables only (this is not a base table); use query mode")
       }
     })
 

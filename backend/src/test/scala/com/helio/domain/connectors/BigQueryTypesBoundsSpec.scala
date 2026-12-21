@@ -58,6 +58,30 @@ class BigQueryTypesBoundsSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "a raw string longer than any legal number" should {
+    // The longest legal cell is a FLOAT64 minimum written out in full plain decimal (about 345 characters). MaxRawLength is 1024.
+    val Long1M = "9" * 1000000
+    "be refused for every numeric type before it is parsed, and fast" in {
+      cell("INT64", Long1M) shouldBe JsString(Long1M)
+      cell("FLOAT64", Long1M) shouldBe JsNull
+      cell("NUMERIC", Long1M) shouldBe JsNull
+      cell("BIGNUMERIC", Long1M) shouldBe JsNull
+      cell("TIMESTAMP", Long1M) shouldBe JsString(Long1M)
+    }
+    "still accept a legal value written at the edge of the limit" in {
+      val padded = "0" * 1022 + "42" // 1024 characters
+      cell("INT64", padded) shouldBe JsNumber(42)
+      cell("FLOAT64", padded) shouldBe JsNumber(42)
+      cell("INT64", "0" + padded) shouldBe JsString("0" + padded) // 1025 characters
+      // the smallest FLOAT64 in full plain decimal, and the largest
+      val minPlain = "0." + "0" * 323 + "49"
+      val maxPlain = "17976931348623157" + "0" * 292
+      minPlain.length should be < 1024
+      cell("FLOAT64", minPlain) shouldBe JsNumber(BigDecimal(minPlain))
+      cell("FLOAT64", maxPlain) shouldBe JsNumber(BigDecimal(maxPlain))
+    }
+  }
+
   "TIMESTAMP" should {
     "accept years 0001 to 9999 and nothing else" in {
       cell("TIMESTAMP", "1.7E9") shouldBe JsString("2023-11-14T22:13:20Z")

@@ -53,14 +53,22 @@ object BigQueryTypes {
       JsString(Instant.ofEpochSecond(Math.floorDiv(m, 1000000L), Math.floorMod(m, 1000000L) * 1000L).toString)
     }
 
-  // BigQuery sends numbers as decimal strings that may carry ANY exponent (`1E1000000000`). Each type is bounded on the parsed value's
-  // precision and magnitude, read from the unscaled digits and the scale, so an exponent is never expanded and nothing wraps in a `toLong`.
-  // A value outside the type's range gets the fallback an unparseable value gets.
+  // BigQuery sends numbers as decimal strings that may carry ANY exponent (`1E1000000000`) or any number of digits. Two bounds apply:
+  // the raw string's length is checked first (so parsing cost, which grows with the square of the digit count, is capped), then each type
+  // is bounded on the parsed value's precision and magnitude, read from the unscaled digits and the scale, so an exponent is never
+  // expanded and nothing wraps in a `toLong`. A value outside the bounds gets the fallback an unparseable value gets.
+
+  /** The longest raw string parsed. The longest legal cell is a FLOAT64 or NUMERIC value written in full plain decimal: the smallest FLOAT64
+   *  is about 345 characters, the largest about 330, a BIGNUMERIC about 80; exponent forms are shorter still. 1024 holds all of them
+   *  with room for padding and whitespace. */
+  private val MaxRawLength = 1024
 
   /** The number of integer digits (negative for a value below 0.1): precision minus scale, as a Long so a huge scale cannot overflow. */
   private def magnitude(d: JavaBigDecimal): Long = d.precision.toLong - d.scale.toLong
 
-  private def parsed(raw: String): Option[JavaBigDecimal] = Try(new JavaBigDecimal(raw.trim)).toOption
+  /** Every numeric cell is parsed here, and only here: an over-long string is refused before `trim` and before the BigDecimal is built. */
+  private def parsed(raw: String): Option[JavaBigDecimal] =
+    if (raw.length > MaxRawLength) None else Try(new JavaBigDecimal(raw.trim)).toOption
 
   /** INT64: a whole number inside the Long range (at most 19 integer digits, checked before any expansion). */
   private def int64(raw: String): Option[BigDecimal] =
