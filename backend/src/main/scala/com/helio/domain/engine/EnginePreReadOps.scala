@@ -5,7 +5,7 @@ import com.helio.domain.model.{BigQuerySource, CsvSource, DataSource, DatasetSou
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.CsvLimits
 import PipelineRowJson.{Row, parseStaticRows}
-import spray.json.{JsArray, JsObject}
+import spray.json.{JsArray, JsObject, JsString}
 
 import scala.concurrent.Future
 
@@ -74,7 +74,12 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
 
   private def parsePre(ds: DataSource, pre: PreRead): Future[(Seq[Row], SourceReadStats)] = (ds, pre) match {
     case (_: DatasetSource, PreRead.DatasetRows(None))      => Future.successful((Seq.empty, stats))
-    case (_: DatasetSource, PreRead.DatasetRows(Some(obj))) => Future.successful((parseStaticRows(obj), stats))
+    case (_: DatasetSource, PreRead.DatasetRows(Some(obj))) =>
+      // HEL-2212 D5: declared columns that share a hash code are refused before any row map is built from them.
+      val declared = obj.fields.get("columns").collect { case JsArray(cs) => cs.collect { case c: JsObject => c.fields.get("name") }.flatten }.getOrElse(Vector.empty)
+      if (SourceReadLimits.tooManySameHash(declared.collect { case JsString(n) => n }))
+        Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(ds.name, SourceReadLimits.HeaderSameHashMessage)))
+      else Future.successful((parseStaticRows(obj), stats))
     case (c: CsvSource, PreRead.Bytes(b))                   => csvRowsWithinLimits(c, b)
     case (t: TextSource, PreRead.Bytes(b))                  => Future.successful((loadTextRowFromBytes(t.config.path, b), stats))
     case (p: PdfSource, PreRead.Bytes(b))                   => loadPdfRowsFromBytes(p, b).map(rows => (rows, stats))

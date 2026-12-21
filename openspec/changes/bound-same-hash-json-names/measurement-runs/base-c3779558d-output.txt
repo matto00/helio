@@ -1,0 +1,343 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1468 Scala sources to /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardPanelsSeamSpec.scala:27:44: match may not be exhaustive.
+[warn] It would fail on the following inputs: JsFalse, JsTrue
+[warn]   private def shape(v: JsValue): JsValue = v match {
+[warn]                                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/DraftRaceFixture.scala:198:22: match may not be exhaustive.
+[warn] It would fail on the following input: ThreeSession
+[warn]       val (sf, wf) = order match {
+[warn]                      ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/http/CuratedDecodeGuardSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Call(file: String, line: Int, name: String, arg: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/auth/GoogleOAuthBindingRoutesSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Started(state: String, url: String, cookie: Option[HttpCookie], noStore: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/dashboards/SharedDashboardOutputRoutesRlsSpec.scala:45:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(dash: String, outputA: String, pointId: String, outputB: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderRoutesSpec.scala:16:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Kind(name: String, folders: String, items: String, seed: (String, String) => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/folders/ResourceFolderSeamSpec.scala:24:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(folders: String, items: String, seed: String => String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:178:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/BigQueryStub.scala:28:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Seen(method: String, path: String, query: String, body: String) {
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/DefaultReadHeapSpec.scala:36:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/GoogleSheetsDriverReadSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, path: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/LargeReadHeapSpec.scala:39:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, inPermitMb: Double, postReleaseMb: Double, detail: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:40:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Err(code: Int, body: String = "slow down", retryAfter: Option[String] = None) extends Resp
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/RestRowShapeCornersSpec.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Corner(label: String, names: Vector[String], rows: Int)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/SourceRowsFairnessWorkloadSpec.scala:32:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Small(arrivedMs: Long, waitedMs: Long, granted: Boolean)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/infrastructure/persistence/NodePayloadTrimPurgeLockOrderSpec.scala:103:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Scenario(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala:167:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class TwoRootPipeline(pipelineId: String, root1: String, root2: String, source1: String, source2: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/auth/SecretFieldSpec.scala:10:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class FakeConfig(secret: String, other: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:53:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:70:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/IpLimitTestSupport.scala:17:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Line(level: String, text: String)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.concertino/scratch/HEL-2212/base/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] 2 deprecations
+[warn] 126 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 19)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 16 deprecations (since Akka HTTP 10.1.11)
+[warn] 146 deprecations in total; re-run with -deprecation for details
+[warn] 1 feature warning; re-run with -feature for details
+[warn] 69 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] Hel2212After:
+[info] probe
+PROBE same-hash 4000: spray parseJson (132001 chars)                                        3.1 ms
+PROBE same-hash 4000: detectMapPaths                                                       33.1 ms
+PROBE same-hash 4000: detectMapPaths -> read
+PROBE same-hash 4000: inferSchemaFromRows                                                 141.8 ms
+PROBE same-hash 4000: jsRowToRow (empty map set)                                           76.5 ms
+PROBE same-hash 4000: convertformat csv->json                                             114.7 ms
+PROBE same-hash 4000: convertformat json->csv                                             212.1 ms
+PROBE same-hash 8000: spray parseJson (264001 chars)                                        3.9 ms
+PROBE same-hash 8000: detectMapPaths                                                      104.1 ms
+PROBE same-hash 8000: detectMapPaths -> read
+PROBE same-hash 8000: inferSchemaFromRows                                                 682.9 ms
+PROBE same-hash 8000: jsRowToRow (empty map set)                                          372.1 ms
+PROBE same-hash 8000: convertformat csv->json                                             111.9 ms
+PROBE same-hash 8000: convertformat json->csv                                             374.9 ms
+PROBE same-hash 16000: spray parseJson (528001 chars)                                       7.3 ms
+PROBE same-hash 16000: detectMapPaths                                                     468.7 ms
+PROBE same-hash 16000: detectMapPaths -> read
+PROBE same-hash 16000: inferSchemaFromRows                                               3199.9 ms
+PROBE same-hash 16000: jsRowToRow (empty map set)                                        1662.1 ms
+PROBE same-hash 16000: convertformat csv->json                                            370.6 ms
+PROBE same-hash 16000: convertformat json->csv                                           1519.4 ms
+PROBE same-hash 180000: spray parseJson (7380001 chars)                                   139.5 ms
+PROBE same-hash 180000: detectMapPaths                                                 154161.0 ms
+PROBE same-hash 180000: detectMapPaths -> read
+PROBE jackson readTree, 32768 same-hash names, DEFAULT factory, first parse                54.9 ms
+PROBE jackson readTree, 32768 same-hash names, canonicalising OFF                          11.8 ms
+PROBE tooManySameHash, 16384 hash codes in one bucket (names are 'Aa'/'BB' over seven characters of that code), skipped on base: see SameBucketWorkSpec
+PROBE 4000 x 20 own names: detectMapPaths                                                4229.9 ms
+PROBE 4000 x 20 own names: detectMapPaths -> read
+PROBE 4000 x 20 own names: building all rows                                               29.0 ms
+PROBE 4000 x 20 own names: inferSchemaFromRows                                           4113.9 ms
+PROBE 4000 x 20 own names: OutputSummaryReducer.summarize, Output 1                      6990.5 ms
+PROBE 4000 x 20 own names: OutputSummaryReducer.summarize, Output 2                      6626.9 ms
+PROBE 4000 x 20 own names: RowColumnOrder.order, page of 200 rows                        2076.1 ms
+PROBE 4000 x 20 own names: DraftPreviewSchema.of                                           39.4 ms
+PROBE 4000 x 20 own names: JoinColumnNaming.resolveWithKey, right side = all names         48.5 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 1)                      600.6 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 1)                   380.5 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 2)                      369.7 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 2)                   380.7 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 3)                      368.7 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 3)                   345.4 ms
+PROBE ordinary 25000 rows x 60 nested fields: inferSchemaFromRows                         692.7 ms
+PROBE ordinary 25000 rows x 60 nested fields: summarize                                     0.1 ms
+PROBE done 16384
+[info] - should measure
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 minutes, 16 seconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 198 s (0:03:18.0), cache 90%, 27 disk cache hits, 3 onsite tasks

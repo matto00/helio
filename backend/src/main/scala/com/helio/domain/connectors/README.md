@@ -78,6 +78,11 @@ with a clear error.
   estimated from the raw reply (`BigQueryRowEstimate`), checked against the limit and charged to the shared rows pool BEFORE it is
   built (`BigQueryHeldRows`); preview, refresh and `/infer` take a rows claim like a run. At the deadline the held rows are dropped even
   while a request is still in flight. Measured in the change `bound-bigquery-read-total` (HEL-2211; its `measurements.md` moves to `openspec/changes/archive/` with the change).
+- Same-hash names (HEL-2212): more than 8 different column names with one `String` hash code are refused (`SourceReadLimits.tooManySameHash`) by
+  `JsonFlattener.detectMapPaths` (REST/JSON: 422 with `FlattenSameHashMessage`, over every level and every row, counting full dotted names of leaves only),
+  by `SqlRowReader` (before the first row), by `CsvLimits.violation`/`headerViolation` (raw and trimmed header; CSV routes answer 413), `CsvObjectRows` and
+  the run's CSV and `dataset` loads (a `SourceReadLimitException` naming the source). Code that holds names a source chose uses `DistinctNames`/`ColumnPositions`
+  (`java.util` hashed collections), never `distinct` or a Scala `mutable` hashed collection.
 - File kinds and `dataset`: none.
 
 ### Custom request headers (`defaultHeaders`, HEL-1717)

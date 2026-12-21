@@ -85,6 +85,8 @@ private[engine] trait EngineFileParseOps { this: InProcessPipelineEngine =>
    *  exhausting the heap. */
   private[engine] def csvRowsWithinLimits(c: CsvSource, bytes: Array[Byte]): Future[(Seq[Row], SourceReadStats)] =
     CsvLimits.violation(bytes) match {
+      // HEL-2212: a header refusal is a read-limit refusal naming the source; the size limits keep their message.
+      case Some(msg) if SourceReadLimits.isLimitError(msg) => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(c.name, msg)))
       case Some(msg) =>
         Future.failed(new IllegalArgumentException("CSV data source '" + c.name + "' (id=" + c.id.value + "): " + msg))
       case None =>

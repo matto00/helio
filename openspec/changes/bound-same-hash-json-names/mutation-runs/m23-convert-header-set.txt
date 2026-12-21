@@ -1,0 +1,50 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConvertFormatSameHashUnchangedSpec:
+[info] csv to json
+[info] - should refuse a duplicate header name, as `distinct` did, and read every other header as before
+[info] json to csv
+[info] - should refuse objects that do not share a key set, as `toSet` did, and keep the first object's key order
+[info] - should refuse an object with the same number of keys but one different (guard: the size check alone is not enough)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SameBucketWorkSpec:
+[info] the same-bucket names themselves
+[info] - should pass the same-hash check (guard: at most 2 per hash code)
+[info] tooManySameHash
+[info] - should take about the time of ordinary names for names whose hash codes share a bucket
+[info] RowColumnOrder
+[info] - should cost a row its own fields, not the schema's names, when ordering a page of narrow rows under a wide schema
+[info] - should order one row under a schema of same-bucket names in about the time of ordinary names
+[info] - should give the same order as before (guard)
+[info] DraftPreviewSchema.of
+[info] - should take about the time of ordinary names for rows of same-bucket names
+[info] JoinColumnNaming.resolveWithKey
+[info] - should take about the time of ordinary names for right rows of same-bucket names
+[info] OutputSummaryReducer.summarize
+[info] - should look at each field of each row a fixed number of times when no two rows share a name, at two sizes
+[info] - should give the same summary as before (guard: sums in row order, negative zero, blanks, text)
+[info] InsightContextBuilder.pack
+[info] - should order one head row of 32,000 columns in time in step with the columns, not their square (ordinary names too)
+[info] ConvertFormatStep
+[info] - should convert a CSV cell whose header names share a hash code to JSON in about the time of ordinary names *** FAILED ***
+[info]   csv to json: chosen names took 1619 ms of CPU, ordinary names 24 ms (allowed 195 ms): 1618.984915 was not less than or equal to 194.901992 (CpuTime.scala:26)
+[info] - should convert a JSON cell whose keys share a hash code to CSV in about the time of ordinary names
+[info] - should still name a duplicate among clashing header names (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 800 milliseconds.
+[info] Total number of tests run: 16
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 15, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.SameBucketWorkSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 90%, 27 disk cache hits, 3 onsite tasks

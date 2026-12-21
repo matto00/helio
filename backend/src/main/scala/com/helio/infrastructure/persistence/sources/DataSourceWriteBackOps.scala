@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
-import com.helio.domain.engine.{PipelineRowJson, SchemaField, SchemaInferenceEngine}
+import com.helio.domain.engine.{DistinctNames, PipelineRowJson, SchemaField, SchemaInferenceEngine}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
 import com.helio.domain.model._
 import com.helio.domain.steps.{UpsertMode, UpsertTarget}
@@ -12,7 +12,6 @@ import spray.json.DefaultJsonProtocol._
 import java.time.Instant
 import java.util.UUID
 import scala.concurrent.Future
-import scala.collection.mutable
 
 private[sources] trait DataSourceWriteBackOps { self: DataSourceRepository =>
 
@@ -136,11 +135,8 @@ private[sources] trait DataSourceWriteBackOps { self: DataSourceRepository =>
       name:    String,
       rows:    Seq[Map[String, Any]]
   ): DBIO[DataSourceId] = {
-    val columnOrder: Vector[String] = {
-      val seen = mutable.LinkedHashSet.empty[String]
-      rows.foreach(r => r.keys.foreach(seen += _))
-      seen.toVector
-    }
+    // HEL-2212: first appearance, through `DistinctNames` (a Scala mutable set is quadratic for names that share a bucket).
+    val columnOrder: Vector[String] = DistinctNames.of(rows.iterator.flatMap(_.keys))
     val jsObjects       = rows.map(r => JsObject(r.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })).toVector
     val inferredByName  = SchemaInferenceEngine.inferShallowFromJsObjects(jsObjects).map(f => f.name -> f.dataType).toMap
     val declaredColumns = columnOrder.map(n => DatasetFieldDeclaration(n, inferredByName.getOrElse(n, DataFieldType.StringType), required = false, default = None))

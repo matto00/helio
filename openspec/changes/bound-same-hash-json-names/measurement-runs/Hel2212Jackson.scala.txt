@@ -1,0 +1,29 @@
+package com.helio.probe
+
+import com.fasterxml.jackson.core.{JsonFactory, JsonFactoryBuilder}
+import com.fasterxml.jackson.databind.ObjectMapper
+import org.scalatest.wordspec.AnyWordSpec
+
+/** HEL-2212 task 3.4: is Jackson's own parse of names that share a hash code slow, first time and with a fresh mapper? Prints `PROBE label ms`. */
+class Hel2212Jackson extends AnyWordSpec {
+  private def colliding(i: Int, pairs: Int): String = (0 until pairs).map(b => if (((i >> b) & 1) == 0) "Aa" else "BB").mkString
+  private def plain(i: Int): String                  = f"plain_column_name_number_$i%012d"
+  private def text(names: Seq[String])               = names.map(n => "\"" + n + "\":\"1\"").mkString("[{", ",", "}]")
+  private def ms[A](label: String)(body: => A): A = {
+    val t = System.nanoTime(); val a = body
+    println(f"PROBE $label%-70s ${(System.nanoTime() - t) / 1e6}%10.1f ms"); a
+  }
+  private def off(): ObjectMapper = { val b = new JsonFactoryBuilder(); b.disable(JsonFactory.Feature.CANONICALIZE_FIELD_NAMES); new ObjectMapper(b.build()) }
+
+  "probe" should {
+    "measure" in {
+      (1 to 50).foreach(_ => new ObjectMapper().readTree(text((0 until 500).map(plain)))) // warm up the classes
+      for (n <- Seq(8192, 16384, 32768, 65536); round <- 1 to 2) {
+        val same = text((0 until n).map(colliding(_, 16))); val ord = text((0 until n).map(plain))
+        ms(s"$n ordinary names, default factory, fresh mapper (round $round)")(new ObjectMapper().readTree(ord).size)
+        ms(s"$n same-hash names, default factory, fresh mapper (round $round)")(new ObjectMapper().readTree(same).size)
+        ms(s"$n same-hash names, canonicalising off (round $round)")(off().readTree(same).size)
+      }
+    }
+  }
+}

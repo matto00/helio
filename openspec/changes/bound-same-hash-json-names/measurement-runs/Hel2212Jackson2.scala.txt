@@ -1,0 +1,25 @@
+package com.helio.probe
+
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.helio.testsupport.SameHashNames
+import org.scalatest.wordspec.AnyWordSpec
+
+class Hel2212Jackson2 extends AnyWordSpec {
+  private def ms[A](label: String)(body: => A): A = { val t = System.nanoTime(); val a = body; println(f"PROBE $label%-60s ${(System.nanoTime() - t) / 1e6}%10.1f ms"); a }
+  private def text(names: Seq[String]) = names.map(n => "\"" + n + "\":\"1\"").mkString("[{", ",", "}]")
+  "probe" should {
+    "measure" in {
+      // different same-hash name sets, one fresh mapper each, then the same set twice
+      val a = SameHashNames.sameHash(32768, 15); val b = SameHashNames.sameHash(32768, 16).map("q" + _); val c = SameHashNames.sameHash(32768, 15).map("zz" + _)
+      val o = SameHashNames.plain(32768)
+      for (round <- 1 to 3) {
+        ms(s"ordinary 32768 round $round")(new ObjectMapper().readTree(text(o.map(_ + round))).size)
+        ms(s"same-hash set A round $round")(new ObjectMapper().readTree(text(a.map(_ + (if (round == 1) "" else round.toString)))).size)
+        ms(s"same-hash set B round $round")(new ObjectMapper().readTree(text(b.map(_ + round))).size)
+        ms(s"same-hash set C round $round")(new ObjectMapper().readTree(text(c.map(_ + round))).size)
+      }
+      ms("same-hash set A parsed twice, 1st")(new ObjectMapper().readTree(text(a)).size)
+      ms("same-hash set A parsed twice, 2nd")(new ObjectMapper().readTree(text(a)).size)
+    }
+  }
+}

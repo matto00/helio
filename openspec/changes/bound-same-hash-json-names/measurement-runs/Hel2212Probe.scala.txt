@@ -1,0 +1,90 @@
+package com.helio.probe
+
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.helio.domain.engine._
+import com.helio.domain.steps.{ConvertFormatConfig, ConvertFormatStep}
+import org.scalatest.wordspec.AnyWordSpec
+import spray.json._
+import spray.json.DefaultJsonProtocol._
+
+import scala.jdk.CollectionConverters._
+
+class Hel2212Probe extends AnyWordSpec {
+  private def colliding(i: Int): String = (0 until 18).map(b => if (((i >> b) & 1) == 0) "Aa" else "BB").mkString
+  private def plain(i: Int): String     = f"plain_column_name_number_$i%012d"
+  private def ms[A](label: String)(body: => A): A = {
+    val t = System.nanoTime(); val a = body
+    println(f"PROBE $label%-70s ${(System.nanoTime() - t) / 1e6}%10.1f ms"); a
+  }
+  /** A string with exactly this hashCode. */
+  private def withHash(h: Int): String = {
+    val off = (0 until 7).foldLeft(0L)((a, _) => a * 31 + 33)
+    var v = ((h.toLong & 0xffffffffL) - off) & 0xffffffffL
+    val d = new Array[Char](7)
+    (6 to 0 by -1).foreach { i => d(i) = (33 + (v % 31)).toChar; v /= 31 }
+    val s = new String(d); assert(s.hashCode == h, s"$h"); s
+  }
+  private def json(names: Seq[String]) = names.map(n => "\"" + n + "\":1").mkString("{", ",", "}")
+
+  "probe" should {
+    "measure" in {
+      // warm up
+      (1 to 300).foreach { _ => val o = json((0 until 300).map(plain)).parseJson.asJsObject; JsonFlattener.detectMapPaths(Seq(o)); PipelineRowJson.jsRowToRow(o, Set.empty); SchemaInferenceEngine.inferSchemaFromRows(Vector(o)) }
+      println("PROBE JsObject.fields class " + json((0 until 300).map(plain)).parseJson.asJsObject.fields.getClass)
+      println("PROBE JsObject(pairs*) class " + JsObject((0 until 300).map(i => plain(i) -> JsNull): _*).fields.getClass)
+      for ((kind, f) <- Seq[(String, Int => String)]("plain" -> plain, "same-hash" -> colliding); n <- Seq(2000, 4000, 8000, 16000)) {
+        val names = (0 until n).map(f)
+        val text  = json(names)
+        val o = ms(s"$kind $n: spray parseJson (${text.length} chars)")(text.parseJson.asJsObject)
+        ms(s"$kind $n: jackson readTree")(try new ObjectMapper().readTree(text).size catch { case e: Exception => println("PROBE jackson refused: " + e.getClass.getName) })
+        ms(s"$kind $n: compactPrint")(o.compactPrint.length)
+        ms(s"$kind $n: detectMapPaths")(JsonFlattener.detectMapPaths(Seq(o)))
+        ms(s"$kind $n: jsRowToRow")(PipelineRowJson.jsRowToRow(o, Set.empty))
+        ms(s"$kind $n: inferSchemaFromRows")(SchemaInferenceEngine.inferSchemaFromRows(Vector(o)))
+        ms(s"$kind $n: names.distinct")(names.toVector.distinct.length)
+        ms(s"$kind $n: names.toSet")(names.toSet.size)
+        ms(s"$kind $n: java HashSet")(new java.util.HashSet[String](names.asJava).size)
+        ms(s"$kind $n: convertTo Map[String,Int]")(o.convertTo[Map[String, Int]].size)
+        ms(s"$kind $n: tooManySameHash")(SourceReadLimits.tooManySameHash(names))
+        val csv = names.mkString(",") + "\n" + names.map(_ => "1").mkString(",")
+        ms(s"$kind $n: csv loader, 1 row")(CsvRowParser.loadCsvRowsFromBytes(csv.getBytes("UTF-8")).size)
+        ms(s"$kind $n: convertformat csv->json, 1 row")(ConvertFormatStep(Seq(Map("a" -> csv)), ConvertFormatConfig("a", "csv", "json", "b")).size)
+        ms(s"$kind $n: convertformat json->csv, 1 object")(ConvertFormatStep(Seq(Map("a" -> ("[" + text.replace(":1", ":\"1\"") + "]"))), ConvertFormatConfig("a", "json", "csv", "b")).size)
+        val ds = JsObject("columns" -> JsArray(names.map(x => JsObject("name" -> JsString(x), "type" -> JsString("string"))).toVector), "rows" -> JsArray(JsArray(names.map(_ => JsNumber(1): JsValue).toVector)))
+        ms(s"$kind $n: dataset parseStaticRows, 1 row")(PipelineRowJson.parseStaticRows(ds).size)
+      }
+      val big = (0 until 180000).map(colliding); val bigP = (0 until 180000).map(plain)
+      ms("plain 180000: spray parseJson")(json(bigP).parseJson)
+      ms("same-hash 180000: spray parseJson")(json(big).parseJson)
+      // union only: 1000 rows of 8 names each, all sharing one hash code
+      val rows = Vector.tabulate(1000)(r => json((0 until 8).map(k => colliding(r * 8 + k))).parseJson.asJsObject)
+      ms("union: 1000 rows x 8 same-hash names: detectMapPaths")(JsonFlattener.detectMapPaths(rows))
+      ms("union: inferSchemaFromRows")(SchemaInferenceEngine.inferSchemaFromRows(rows))
+      // names with different hash codes sharing the low bits of the mixed hash
+      val bucket = (0 until 16384).map { i => val hi = (i * 4) & 0xffff; withHash((hi << 16) | hi) }
+      println("PROBE bucket names distinct hashes " + bucket.map(_.hashCode).toSet.size)
+      ms("bucket 16384: tooManySameHash alone")(SourceReadLimits.tooManySameHash(bucket))
+      val mixed = bucket ++ (0 until 110000).map(plain)
+      ms("plain 110000: tooManySameHash")(SourceReadLimits.tooManySameHash((0 until 110000).map(plain)))
+      ms("110000 plain then 16384 bucket: tooManySameHash")(SourceReadLimits.tooManySameHash(mixed.reverse))
+      ms("bucket 16384: names.toSet")(bucket.toSet.size)
+      ms("bucket 16384: Vector.distinct")(bucket.toVector.distinct.size)
+      ms("bucket 16384: java HashSet")(new java.util.HashSet[String](bucket.asJava).size)
+      ms("bucket 16384: sort hashes")({ val a = bucket.map(_.hashCode).toArray; java.util.Arrays.sort(a); a.length })
+      val h750 = Array.tabulate(750000)(i => plain(i).hashCode)
+      ms("750000 ints: sort")(java.util.Arrays.sort(h750))
+      // cell values, not names
+      ms("values: groupBy 16000 same-hash strings")((0 until 16000).map(colliding).groupBy(identity).size)
+      ms("values: groupBy 16000 plain strings")((0 until 16000).map(plain).groupBy(identity).size)
+      // dense short ids: the most distinct names per hash
+      val b62 = (('0' to '9') ++ ('A' to 'Z') ++ ('a' to 'z')).toVector
+      def most(names: Iterator[String]): Int = { val m = scala.collection.mutable.HashMap.empty[Int, Int]; names.foreach(s => m(s.hashCode) = m.getOrElse(s.hashCode, 0) + 1); m.values.max }
+      println("PROBE every 2-char base62 name: most per hash " + most(for (a <- b62.iterator; b <- b62) yield s"$a$b"))
+      println("PROBE every 3-char base62 name: most per hash " + most(for (a <- b62.iterator; b <- b62; c <- b62) yield s"$a$b$c"))
+      val rnd = new scala.util.Random(1)
+      println("PROBE 100000 random 4-char base62 names: most per hash " + most(Iterator.fill(100000)(Seq.fill(4)(b62(rnd.nextInt(62))).mkString).toSet.iterator))
+      println("PROBE 100000 random 5-char base62 names: most per hash " + most(Iterator.fill(100000)(Seq.fill(5)(b62(rnd.nextInt(62))).mkString).toSet.iterator))
+      println("PROBE 100000 random 20-char base62 names: most per hash " + most(Iterator.fill(100000)(Seq.fill(20)(b62(rnd.nextInt(62))).mkString).toSet.iterator))
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SameHashUnchangedSpec:
+[info] detectMapPaths
+[info] - should classify as rows x names did, on rows with disjoint names and on map-like batches
+[info] The computed hash of a nested name
+[info] - should equal the hash code of the name built from its parts, for generated paths (empty and dotted keys, a parent whose own hash code is 0)
+[info] RowColumnOrder
+[info] - should order rows and columns as before: duplicate schema names, missing and extra keys, no rows
+[info] DraftPreviewSchema.of
+[info] - should give the columns and types as before, in first-seen order
+[info] JoinColumnNaming.resolveWithKey and DistinctNames
+[info] - should name the join's columns as before, and keep names once each in first-seen order
+[info] OutputSummaryReducer.summarize
+[info] - should give the column stats as before: numeric strings, blanks, nulls, mixed columns, negative zero, order-dependent sums, more than MaxColumns
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+10:31:14,690 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:31:14,690 |-INFO in ch.qos.logback.classic.util.ContextInitializer@59b84b58 - No custom configurators were discovered as a service.
+10:31:14,690 |-INFO in ch.qos.logback.classic.util.ContextInitializer@59b84b58 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:31:14,691 |-INFO in ch.qos.logback.classic.util.ContextInitializer@59b84b58 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:31:14,692 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:31:14,693 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:31:14,720 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:31:14,722 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@44f87e00 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:31:14,722 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:31:14,724 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:31:14,725 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@44f87e00 - value "plain" substituted for "${LOG_APPENDER}"
+10:31:14,725 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:31:14,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:31:14,725 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:31:14,728 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:31:14,742 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:31:14,742 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:31:14,742 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:31:14,742 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@44f87e00 - value "INFO" substituted for "${LOG_LEVEL}"
+10:31:14,742 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:31:14,742 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@44f87e00 - value "plain" substituted for "${LOG_APPENDER}"
+10:31:14,742 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:31:14,742 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@465ebe2 - End of configuration.
+10:31:14,743 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6809527e - Registering current configuration as safe fallback point
+10:31:14,745 |-INFO in ch.qos.logback.classic.util.ContextInitializer@59b84b58 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 52 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:31:14.747 INFO  [com-helio-domain-engine-SameHashFlatteningSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SameHashFlatteningSpec:
+[info] detectMapPaths
+[info] - should refuse one object with nine names that share a hash code
+[info] - should refuse names that clash over the rows although no row has more than 8
+[info] - should refuse nine clashing names inside a nested object
+[info] - should refuse names that clash only as full dotted names
+[info] - should refuse the same, spread over a nested level
+[info] - should refuse nine clashing names at the last level the flattener reads, scalars or objects (the depth bound makes those leaves) *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should give the same message for every route in
+[info] - should accept exactly 8 names that share a hash code, in every row (the boundary: guard)
+[info] - should accept nine clashing parents that each hold a differently named field (guard: a parent is not a column)
+[info] - should accept clashing keys that are data under a map path (guard)
+[info] - should accept clashing keys inside an array (guard)
+[info] - should flatten an ordinary wide object exactly as before (guard)
+[info] REST schema inference and a run's engine load
+[info] - should refuse nine names that share a hash code, with the same fixed message
+[info] - should refuse clashing names spread over rows, nested, and clashing as full names only
+[info] - should read exactly 8 clashing names as before (guard)
+10:31:14.987 INFO  [com-helio-domain-engine-SameHashFlatteningSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClassifyWorkSpec:
+[info] detectMapPaths over rows that share no field name
+[info] - should touch a number of fields in step with the fields, at two sizes
+[info] - should give the same classification as rows x names would (guard: a map is still found)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 1 second, 751 milliseconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 22, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.SameHashFlatteningSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 87%, 27 disk cache hits, 4 onsite tasks

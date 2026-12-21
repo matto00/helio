@@ -1,0 +1,83 @@
+package com.helio.probe
+
+import com.fasterxml.jackson.core.{JsonFactory, JsonFactoryBuilder}
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.helio.domain.engine._
+import com.helio.domain.history.OutputSummaryReducer
+import com.helio.domain.model.OutputKind
+import com.helio.domain.steps.{ConvertFormatConfig, ConvertFormatStep, JoinColumnNaming}
+import com.helio.services.pipelines.RowColumnOrder
+import com.helio.services.pipelines.draftpreview.DraftPreviewSchema
+import org.scalatest.wordspec.AnyWordSpec
+import spray.json._
+
+/** HEL-2212 task 3.4: one probe, run on the base commit and on the change (it uses only APIs both have). Prints `PROBE label ms`. Run with 1 worker, nice 19. */
+class Hel2212After extends AnyWordSpec {
+  private def colliding(i: Int, pairs: Int): String = (0 until pairs).map(b => if (((i >> b) & 1) == 0) "Aa" else "BB").mkString
+  private def plain(i: Int): String                  = f"plain_column_name_number_$i%012d"
+  private def ms[A](label: String)(body: => A): A = {
+    val t = System.nanoTime(); val a = body
+    println(f"PROBE $label%-78s ${(System.nanoTime() - t) / 1e6}%10.1f ms"); a
+  }
+  private def json(names: Seq[String]) = names.map(n => "\"" + n + "\":1").mkString("{", ",", "}")
+  private def verdict(r: Either[String, _]) = r.fold(m => s"refused (${m.take(40)})", _ => "read")
+
+  private def row(r: Int, own: Boolean): JsObject =
+    JsObject((0 until 20).map(i => (if (own) s"r${r}_f$i" else s"f$i") -> (JsNumber(i): JsValue)).toMap)
+
+  /** An ordinary table: `rows` rows of 6 nested objects of 10 fields each (60 nested fields), the same names in every row. */
+  private def table(rows: Int): Vector[JsObject] =
+    Vector.tabulate(rows)(r => JsObject((0 until 6).map(o => s"group$o" -> (JsObject((0 until 10).map(i => s"field$i" -> (JsNumber(r + i): JsValue)).toMap): JsValue)).toMap))
+
+  "probe" should {
+    "measure" in {
+      // warm up
+      (1 to 100).foreach { _ => val o = json((0 until 300).map(plain)).parseJson.asJsObject; JsonFlattener.detectMapPaths(Seq(o)); SchemaInferenceEngine.inferSchemaFromRows(Vector(o)) }
+      for (n <- Seq(4000, 8000, 16000)) {
+        val pairs = if (n <= 16384) 14 else 18
+        val names = (0 until n).map(colliding(_, pairs))
+        val text  = json(names)
+        val o     = ms(s"same-hash $n: spray parseJson (${text.length} chars)")(text.parseJson.asJsObject)
+        println(s"PROBE same-hash $n: detectMapPaths -> " + verdict(ms(s"same-hash $n: detectMapPaths")(JsonFlattener.detectMapPaths(Seq(o)))))
+        ms(s"same-hash $n: inferSchemaFromRows")(SchemaInferenceEngine.inferSchemaFromRows(Vector(o)).fold(_ => 0, _.fields.size))
+        ms(s"same-hash $n: jsRowToRow (empty map set)")(PipelineRowJson.jsRowToRow(o, Set.empty).size)
+        val csv = names.mkString(",") + "\n" + names.map(_ => "1").mkString(",")
+        ms(s"same-hash $n: convertformat csv->json")(ConvertFormatStep(Seq(Map("a" -> csv)), ConvertFormatConfig("a", "csv", "json", "b")).size)
+        ms(s"same-hash $n: convertformat json->csv")(ConvertFormatStep(Seq(Map("a" -> ("[" + text.replace(":1", ":\"1\"") + "]"))), ConvertFormatConfig("a", "json", "csv", "b")).size)
+      }
+      val big = (0 until 180000).map(colliding(_, 18))
+      val bigText = json(big)
+      val bigObj  = ms(s"same-hash 180000: spray parseJson (${bigText.length} chars)")(bigText.parseJson.asJsObject)
+      println("PROBE same-hash 180000: detectMapPaths -> " + verdict(ms("same-hash 180000: detectMapPaths")(JsonFlattener.detectMapPaths(Seq(bigObj)))))
+      // Jackson parse of fresh same-hash names, default factory against canonicalising off (a fresh mapper each, first parse)
+      val names32 = (0 until 32768).map(colliding(_, 15)); val text32 = "[" + json(names32).replace(":1", ":\"1\"") + "]"
+      ms("jackson readTree, 32768 same-hash names, DEFAULT factory, first parse")(new ObjectMapper().readTree(text32).size)
+      val b = new JsonFactoryBuilder(); b.disable(JsonFactory.Feature.CANONICALIZE_FIELD_NAMES)
+      ms("jackson readTree, 32768 same-hash names, canonicalising OFF")(new ObjectMapper(b.build()).readTree(text32).size)
+      // bucket-sharing names that pass the check (2 per hash code)
+      val bucketCodes = (0 until 16384).map(i => (i * 2) << 16 | (i * 2))
+      println("PROBE tooManySameHash, 16384 hash codes in one bucket (names are 'Aa'/'BB' over seven characters of that code), skipped on base: see SameBucketWorkSpec")
+      // rows that share no names
+      val rows4000 = Vector.tabulate(4000)(row(_, own = true))
+      println("PROBE 4000 x 20 own names: detectMapPaths -> " + verdict(ms("4000 x 20 own names: detectMapPaths")(JsonFlattener.detectMapPaths(rows4000))))
+      val maps = JsonFlattener.detectMapPaths(rows4000).toOption.get
+      ms("4000 x 20 own names: building all rows")(rows4000.map(PipelineRowJson.jsRowToRow(_, maps)).size)
+      ms("4000 x 20 own names: inferSchemaFromRows")(SchemaInferenceEngine.inferSchemaFromRows(rows4000).fold(_ => 0, _.fields.size))
+      ms("4000 x 20 own names: OutputSummaryReducer.summarize, Output 1")(OutputSummaryReducer.summarize(rows4000, OutputKind.Table, JsObject()).fields.size)
+      ms("4000 x 20 own names: OutputSummaryReducer.summarize, Output 2")(OutputSummaryReducer.summarize(rows4000, OutputKind.Table, JsObject()).fields.size)
+      val schema = rows4000.flatMap(_.fields.keys).distinct
+      ms("4000 x 20 own names: RowColumnOrder.order, page of 200 rows")(RowColumnOrder.order(schema, rows4000.take(200)))
+      ms("4000 x 20 own names: DraftPreviewSchema.of")(DraftPreviewSchema.of(rows4000.map(r => PipelineRowJson.jsRowToRow(r, maps))).size)
+      ms("4000 x 20 own names: JoinColumnNaming.resolveWithKey, right side = all names")(JoinColumnNaming.resolveWithKey(Vector("id"), schema, Some("id")).size)
+      // ordinary table
+      val t = table(25000)
+      for (run <- 1 to 3) {
+        val maps2 = ms(s"ordinary 25000 rows x 60 nested fields: detectMapPaths (run $run)")(JsonFlattener.detectMapPaths(t)).toOption.get
+        ms(s"ordinary 25000 rows x 60 nested fields: building all rows (run $run)")(t.map(PipelineRowJson.jsRowToRow(_, maps2)).size)
+      }
+      ms("ordinary 25000 rows x 60 nested fields: inferSchemaFromRows")(SchemaInferenceEngine.inferSchemaFromRows(t).fold(_ => 0, _.fields.size))
+      ms("ordinary 25000 rows x 60 nested fields: summarize")(OutputSummaryReducer.summarize(t.take(0), OutputKind.Table, JsObject()).fields.size)
+      println("PROBE done " + bucketCodes.size)
+    }
+  }
+}

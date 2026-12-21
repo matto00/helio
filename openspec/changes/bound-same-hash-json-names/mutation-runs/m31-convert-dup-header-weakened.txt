@@ -1,0 +1,139 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConvertFormatStepSpec:
+[info] ConvertFormatStep.apply (csv -> json)
+[info] - should converts simple CSV to a JSON array of string-valued objects, keys in header order
+[info] - should handles commas, doubled quotes and an embedded newline inside a quoted field
+[info] - should handles CRLF row separators identically to LF
+[info] - should header-only CSV converts to an empty array (documented lossy case)
+[info] - should empty string converts to an empty array
+[info] ConvertFormatStep.apply (json -> csv)
+[info] - should converts an array of string-valued objects to header + rows, no trailing newline
+[info] - should quotes a field iff it contains a comma, quote, CR or LF, doubling internal quotes
+[info] - should an empty array converts to an empty string
+[info] - should header follows the first object's own key order, not alphabetical, with more than 4 keys
+[info] CSV <-> JSON round trip
+[info] - should csv -> json -> csv reproduces the canonical form, every cell byte-identical
+[info] - should json -> csv -> json is structurally equal (same keys, order, string values)
+[info] - should csv -> json -> csv reproduces a non-alphabetical, more-than-4-column header exactly
+[info] - should json -> csv -> json preserves a non-alphabetical, more-than-4-key order
+[info] - should property: round trip holds over generated CSV-safe string cells
+[info] ConvertFormatConfig.decode
+[info] - should tolerantly decode a legacy/unconfigured row without throwing
+[info] - should outputField defaults to field when absent
+[info] - should outputField is honored when present and distinct
+[info] ConvertFormatConfig.pairError (write-path)
+[info] - should accepts every supported pair
+[info] - should rejects a cross pair
+[info] - should rejects from == to
+[info] - should does not reject a partially-configured draft (either key absent)
+[info] ConvertFormatStep.companion.requiredConfigProblems
+[info] - should flags a missing field
+[info] - should flags an unsupported pair
+[info] - should is empty for a fully valid config
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConvertFormatStepFailureSpec:
+[info] ConvertFormatStep.apply failure reasons
+[info] - should field-missing when the field is absent
+[info] - should a CSV-loaded blank (null) is treated as empty text, not field-missing
+[info] - should field-not-string when the field holds a non-string value
+[info] - should csv-malformed on an unterminated quoted field
+[info] - should csv-malformed on a ragged row (column count mismatch)
+[info] - should csv-malformed on a duplicate header name *** FAILED ***
+[info]   Expected exception java.lang.IllegalArgumentException to be thrown, but no exception was thrown (ConvertFormatStepFailureSpec.scala:25)
+[info] - should csv-malformed on an empty header name
+[info] - should json-malformed on unparseable JSON
+[info] - should json-malformed on trailing garbage after an otherwise-valid array
+[info] - should json-malformed on an extra trailing closing bracket
+[info] - should json-malformed on a trailing comment after an otherwise-valid array
+[info] - should json-malformed on an empty string
+[info] - should json-malformed on a whitespace-only string
+[info] - should json-not-array-of-objects when the top-level value is not an array
+[info] - should json-not-array-of-objects when an array element is not an object
+[info] - should json-nested-value when a cell holds an object
+[info] - should json-nested-value when a cell holds an array
+[info] - should json-non-string-value when a cell holds a number
+[info] - should json-non-string-value when a cell holds a boolean
+[info] - should json-non-string-value when a cell holds null
+[info] - should json-inconsistent-keys when objects do not share the same key set
+[info] - should no rows are emitted on failure -- the whole run fails on the first bad row
+[info] ConvertFormatStep.apply row shape
+[info] - should passes through other row fields unchanged and writes to outputField
+[info] - should outputField defaults to field, overwriting it in place
+[info] - should each input row yields exactly one output row (three in, three out)
+[info] the engine
+[info] - should surface a convertformat failure through StepExecutionException carrying the named reason, not the opaque fallback
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SameBucketWorkSpec:
+[info] the same-bucket names themselves
+[info] - should pass the same-hash check (guard: at most 2 per hash code)
+[info] tooManySameHash
+[info] - should take about the time of ordinary names for names whose hash codes share a bucket
+[info] RowColumnOrder
+[info] - should cost a row its own fields, not the schema's names, when ordering a page of narrow rows under a wide schema
+[info] - should order one row under a schema of same-bucket names in about the time of ordinary names
+[info] - should give the same order as before (guard)
+[info] DraftPreviewSchema.of
+[info] - should take about the time of ordinary names for rows of same-bucket names
+[info] JoinColumnNaming.resolveWithKey
+[info] - should take about the time of ordinary names for right rows of same-bucket names
+[info] OutputSummaryReducer.summarize
+[info] - should look at each field of each row a fixed number of times when no two rows share a name, at two sizes
+[info] - should give the same summary as before (guard: sums in row order, negative zero, blanks, text)
+[info] InsightContextBuilder.pack
+[info] - should order one head row of 32,000 columns in time in step with the columns, not their square (ordinary names too)
+[info] ConvertFormatStep
+[info] - should convert a CSV cell whose header names share a hash code to JSON in about the time of ordinary names
+[info] - should convert a JSON cell whose keys share a hash code to CSV in about the time of ordinary names
+[info] - should still name a duplicate among clashing header names (guard) *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.engine.SameBucketWorkSpec.$anonfun$new$48(SameBucketWorkSpec.scala:144)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   ...
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConvertFormatSameHashUnchangedSpec:
+[info] csv to json
+[info] - should refuse a duplicate header name, as `distinct` did, and read every other header as before *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.steps.ConvertFormatSameHashUnchangedSpec.$anonfun$new$3(ConvertFormatSameHashUnchangedSpec.scala:26)
+[info]   at com.helio.domain.steps.ConvertFormatSameHashUnchangedSpec.$anonfun$new$3$adapted(ConvertFormatSameHashUnchangedSpec.scala:22)
+[info]   at scala.collection.immutable.Range.foreach(Range.scala:190)
+[info]   at com.helio.domain.steps.ConvertFormatSameHashUnchangedSpec.$anonfun$new$2(ConvertFormatSameHashUnchangedSpec.scala:22)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] json to csv
+[info] - should refuse objects that do not share a key set, as `toSet` did, and keep the first object's key order
+[info] - should refuse an object with the same number of keys but one different (guard: the size check alone is not enough)
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 423 milliseconds.
+[info] Total number of tests run: 66
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 63, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.ConvertFormatStepFailureSpec
+[error] 	com.helio.domain.steps.ConvertFormatSameHashUnchangedSpec
+[error] 	com.helio.domain.engine.SameBucketWorkSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 8 s, cache 90%, 27 disk cache hits, 3 onsite tasks

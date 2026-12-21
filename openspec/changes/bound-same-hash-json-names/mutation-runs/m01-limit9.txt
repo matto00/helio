@@ -1,0 +1,175 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] CsvDatasetSameHashSpec:
+[info] CsvLimits.violation
+[info] - should refuse a header of nine names that share a hash code, with the header message and no name *** FAILED ***
+[info]   None was not equal to Some("Too many column names share one hash code (more than 9 of them); rename some columns") (CsvDatasetSameHashSpec.scala:38)
+[info] - should refuse nine names that share a hash code only when trimmed (inference trims, the run loader does not) *** FAILED ***
+[info]   None was not equal to Some("Too many column names share one hash code (more than 9 of them); rename some columns") (CsvDatasetSameHashSpec.scala:44)
+[info] - should refuse them when the file has no data row *** FAILED ***
+[info]   None was not equal to Some("Too many column names share one hash code (more than 9 of them); rename some columns") (CsvDatasetSameHashSpec.scala:48)
+[info] - should keep the size message for a file over a size limit (guard)
+[info] - should accept eight names that share a hash code, and many ordinary names (guard)
+[info] A pipeline run over a CSV source
+[info] - should fail with a read-limit exception naming the source when the header clashes *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.engine.CsvDatasetSameHashSpec.$anonfun$new$10(CsvDatasetSameHashSpec.scala:63)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should read eight clashing names as before (guard)
+[info] The object-format CSV parser
+[info] - should refuse the same header *** FAILED ***
+[info]   Right(Vector({"AaAaAaAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","BBAaAaAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","AaBBAaAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","BBBBAaAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","AaAaBBAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","BBAaBBAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","AaBBBBAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","BBBBBBAaAaAaAaAaAaAaAaAaAaAaAaAa":"1","AaAaAaBBAaAaAaAaAaAaAaAaAaAaAaAa":"1"})) was not equal to Left("Too many column names share one hash code (more than 9 of them); rename some columns") (CsvDatasetSameHashSpec.scala:77)
+[info] - should read eight clashing names (guard)
+[info] A pipeline run over a dataset source
+[info] - should fail with a read-limit exception naming the source when the columns clash *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.engine.CsvDatasetSameHashSpec.$anonfun$new$22(CsvDatasetSameHashSpec.scala:102)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should read eight clashing columns as before (guard)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+10:29:01,171 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:29:01,171 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5f38884 - No custom configurators were discovered as a service.
+10:29:01,171 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5f38884 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:29:01,172 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5f38884 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:29:01,173 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:29:01,175 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:29:01,207 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:29:01,209 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@60aeffe3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:29:01,209 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:29:01,212 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:29:01,213 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@60aeffe3 - value "plain" substituted for "${LOG_APPENDER}"
+10:29:01,213 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:29:01,213 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:29:01,213 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:29:01,217 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:29:01,233 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:29:01,233 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:29:01,233 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:29:01,233 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@60aeffe3 - value "INFO" substituted for "${LOG_LEVEL}"
+10:29:01,234 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:29:01,234 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@60aeffe3 - value "plain" substituted for "${LOG_APPENDER}"
+10:29:01,234 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:29:01,234 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7303cde8 - End of configuration.
+10:29:01,234 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6066ac0b - Registering current configuration as safe fallback point
+10:29:01,236 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5f38884 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:29:01.239 INFO  [com-helio-domain-engine-SameHashFlatteningSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SameHashFlatteningSpec:
+[info] detectMapPaths
+[info] - should refuse one object with nine names that share a hash code *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse names that clash over the rows although no row has more than 8 *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse nine clashing names inside a nested object *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse names that clash only as full dotted names *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse the same, spread over a nested level *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse nine clashing names at the last level the flattener reads, scalars or objects (the depth bound makes those leaves) *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should give the same message for every route in
+[info] - should accept exactly 8 names that share a hash code, in every row (the boundary: guard)
+[info] - should accept nine clashing parents that each hold a differently named field (guard: a parent is not a column)
+[info] - should accept clashing keys that are data under a map path (guard)
+[info] - should accept clashing keys inside an array (guard)
+[info] - should flatten an ordinary wide object exactly as before (guard)
+[info] REST schema inference and a run's engine load
+[info] - should refuse nine names that share a hash code, with the same fixed message *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should refuse clashing names spread over rows, nested, and clashing as full names only *** FAILED ***
+[info]   the batch must be refused: false was not equal to true (SameHashFlatteningSpec.scala:29)
+[info] - should read exactly 8 clashing names as before (guard)
+10:29:01.503 INFO  [com-helio-domain-engine-SameHashFlatteningSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SourceReadLimitsSameHashSpec:
+[info] tooManySameHash
+[info] - should answer as soon as the ninth different name with one hash code is seen, not after reading every name *** FAILED ***
+[info]   pulled 10 of 20000 names: 10 was not less than or equal to 9 (SourceReadLimitsSameHashSpec.scala:24)
+[info] - should accept thousands of repeats of one name (guard: repeats are not different names)
+[info] - should accept eight different names with one hash code and refuse nine (the boundary: guard) *** FAILED ***
+[info]   false was not equal to true (SourceReadLimitsSameHashSpec.scala:34)
+[info] - should accept thousands of names with different hash codes (guard)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlRowReaderSameHashSpec:
+[info] SqlRowReader
+[info] - should refuse nine labels that share a hash code before pulling a row *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSameHashSpec.$anonfun$new$2(SqlRowReaderSameHashSpec.scala:24)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   ...
+[info] - should refuse them when the result has no rows *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSameHashSpec.$anonfun$new$3(SqlRowReaderSameHashSpec.scala:30)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+[info]   ...
+[info] - should quote no label in the refusal *** FAILED ***
+[info]   java.lang.UnsupportedOperationException: Success.failed
+[info]   at scala.util.Success.failed(Try.scala:285)
+[info]   at com.helio.domain.connectors.SqlRowReaderSameHashSpec.$anonfun$new$4(SqlRowReaderSameHashSpec.scala:34)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+[info]   ...
+[info] - should read eight labels that share a hash code as before (the boundary: guard)
+[info] - should read thousands of ordinary labels (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=19 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 270 milliseconds.
+[info] Total number of tests run: 35
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 16, failed 19, canceled 0, ignored 0, pending 0
+[info] *** 19 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.SourceReadLimitsSameHashSpec
+[error] 	com.helio.domain.engine.SameHashFlatteningSpec
+[error] 	com.helio.domain.engine.CsvDatasetSameHashSpec
+[error] 	com.helio.domain.connectors.SqlRowReaderSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

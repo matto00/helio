@@ -1,0 +1,37 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] CsvDatasetSameHashSpec:
+[info] CsvLimits.violation
+[info] - should refuse a header of nine names that share a hash code, with the header message and no name
+[info] - should refuse nine names that share a hash code only when trimmed (inference trims, the run loader does not)
+[info] - should refuse them when the file has no data row
+[info] - should keep the size message for a file over a size limit (guard)
+[info] - should accept eight names that share a hash code, and many ordinary names (guard)
+[info] A pipeline run over a CSV source
+[info] - should fail with a read-limit exception naming the source when the header clashes *** FAILED ***
+[info]   java.lang.IllegalArgumentException: CSV data source 'csv-load' (id=ds-csv-load): Too many column names share one hash code (more than 8 of them); rename some columns was not an instance of com.helio.domain.engine.SourceReadLimitException, but an instance of java.lang.IllegalArgumentException (CsvDatasetSameHashSpec.scala:64)
+[info] - should read eight clashing names as before (guard)
+[info] The object-format CSV parser
+[info] - should refuse the same header
+[info] - should read eight clashing names (guard)
+[info] A pipeline run over a dataset source
+[info] - should fail with a read-limit exception naming the source when the columns clash
+[info] - should read eight clashing columns as before (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 555 milliseconds.
+[info] Total number of tests run: 11
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 10, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.CsvDatasetSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,6 +1,6 @@
 package com.helio.services.sources.formats
 
-import com.helio.domain.engine.CsvRowParser
+import com.helio.domain.engine.{CsvRowParser, SourceReadLimits}
 import com.helio.services.sources.{CsvLimits, DataSourceCsvSupport}
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import spray.json._
@@ -16,6 +16,7 @@ private[formats] object CsvObjectRows {
       val scan = CsvLimits.scan(bytes)
       if (scan.rows > caps.maxRows || scan.cells > caps.maxCells || scan.columns > caps.maxCells) Left(ObjectFormatLimits.message(ObjectFormat.Csv, caps))
       else if (headerBlank(bytes)) Left("The CSV object has no header row")
+      else if (CsvLimits.headerViolation(bytes).isDefined) Left(SourceReadLimits.HeaderSameHashMessage) // HEL-2212: this layer's caps are its own, so it asks for the header check itself
       else
         unbalancedQuoteLine(bytes) match {
           case Some(line) => Left(s"The CSV object has an unbalanced quote on line $line")

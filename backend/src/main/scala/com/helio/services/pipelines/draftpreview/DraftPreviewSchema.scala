@@ -3,7 +3,8 @@ package com.helio.services.pipelines.draftpreview
 import com.helio.api.protocols.pipelines.DraftPreviewLine.DraftPreviewColumn
 import com.helio.domain.engine.PipelineRowJson.Row
 
-import scala.collection.mutable
+import java.util.{LinkedHashMap => JLinkedHashMap}
+import scala.jdk.CollectionConverters._
 
 /** HEL-1630 design.md D1: the column list of a `step` line, in first-seen order. A column's type is the one class of
  *  non-null value it holds, `null` if every value is null, and `mixed` if the values disagree. */
@@ -20,16 +21,17 @@ object DraftPreviewSchema {
   }
 
   def of(rows: Seq[Row]): Vector[DraftPreviewColumn] = {
-    val types = mutable.LinkedHashMap.empty[String, String]
+    // HEL-2212: a `java.util` map (see DistinctNames): names a source chose cannot make a Scala mutable map's bucket chains long.
+    val types = new JLinkedHashMap[String, String]
     rows.foreach(_.foreach { case (name, value) =>
       val seen = typeName(value)
       types.get(name) match {
-        case None                                         => types(name) = seen
-        case Some("null")                                 => types(name) = seen
-        case Some(cur) if seen == "null" || seen == cur   => ()
-        case Some(_)                                      => types(name) = "mixed"
+        case null                                         => types.put(name, seen)
+        case "null"                                       => types.put(name, seen)
+        case cur if seen == "null" || seen == cur         => ()
+        case _                                            => types.put(name, "mixed")
       }
     })
-    types.iterator.map { case (name, t) => DraftPreviewColumn(name, t) }.toVector
+    types.entrySet().iterator().asScala.map(e => DraftPreviewColumn(e.getKey, e.getValue)).toVector
   }
 }

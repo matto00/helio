@@ -2,7 +2,7 @@ package com.helio.services.firstrun
 
 import com.helio.domain.steps.DateBucketStep
 
-import scala.collection.mutable
+import java.util.{HashSet => JHashSet}
 import scala.util.Try
 
 sealed trait ColumnKind
@@ -41,7 +41,7 @@ object ColumnClassifier {
   private val NumericLiteral = """^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$""".r
 
   def classify(headers: Vector[String], rows: Vector[Vector[String]]): Vector[ClassifiedColumn] = {
-    val seen = mutable.Set.empty[String]
+    val seen = new JHashSet[String] // HEL-2212 D8a: a `java.util` set; header names a file chose cannot make a Scala mutable set quadratic
     headers.zipWithIndex.collect {
       case (name, idx) if name.trim.nonEmpty && seen.add(name) =>
         classifyColumn(name, rows.map(_.lift(idx).getOrElse("").trim), rows.size)
