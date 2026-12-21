@@ -210,11 +210,11 @@ class RestApiConnectorDriver(
   /** Page one's rows to a schema. A configured source's page one is not its size, so `observedRowCount` is withheld (HEL-1013 D8) and the paging
    *  notice is only ever raised for an unconfigured response. */
   private def inferFromPage(config: RestApiConfig, page: PageResponse): Either[String, InferredSchema] =
-    RestRootSelector.read(page.json, config).map { read =>
-      SchemaInferenceEngine.inferSchemaFromRows(read.rows).copy(
+    RestRootSelector.read(page.json, config).flatMap { read =>
+      SchemaInferenceEngine.inferSchemaFromRows(read.rows).map(_.copy(
         observedRowCount = if (config.pagination.isDefined) None else Some(read.available),
         looksPaged       = config.pagination.isEmpty && RestPagination.looksPaged(page.headers, page.json)
-      )
+      ))
     }
 
   /** HEL-1638: schema inference for a config whose Connector is NOT persisted (the propose-time dry run of an inline `url`
@@ -382,7 +382,8 @@ class RestApiConnectorDriver(
       caller.foreach(u => reads.principal = u.value)
       fetchEphemeralPage(config, limit, reads).map(_.flatMap(page =>
         toRowsEither(page.json, config.rootSelector)
-          .map(rows => SchemaInferenceEngine.inferSchemaFromRows(rows).copy(looksPaged = RestPagination.looksPaged(page.headers, page.json)))))
+          .flatMap(SchemaInferenceEngine.inferSchemaFromRows)
+          .map(_.copy(looksPaged = RestPagination.looksPaged(page.headers, page.json)))))
     })
   }
 

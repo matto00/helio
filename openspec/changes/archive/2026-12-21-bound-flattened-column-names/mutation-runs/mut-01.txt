@@ -1,0 +1,116 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+04:09:14,877 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+04:09:14,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1ce3e6b4 - No custom configurators were discovered as a service.
+04:09:14,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1ce3e6b4 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:09:14,878 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1ce3e6b4 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:09:14,879 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+04:09:14,881 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+04:09:14,911 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+04:09:14,912 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@354a0af1 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+04:09:14,912 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+04:09:14,915 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+04:09:14,916 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@354a0af1 - value "plain" substituted for "${LOG_APPENDER}"
+04:09:14,917 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+04:09:14,917 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+04:09:14,917 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+04:09:14,920 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+04:09:14,935 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+04:09:14,935 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+04:09:14,935 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+04:09:14,935 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@354a0af1 - value "INFO" substituted for "${LOG_LEVEL}"
+04:09:14,935 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+04:09:14,935 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@354a0af1 - value "plain" substituted for "${LOG_APPENDER}"
+04:09:14,935 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+04:09:14,936 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7b2bf2f7 - End of configuration.
+04:09:14,936 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@688a2187 - Registering current configuration as safe fallback point
+04:09:14,938 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1ce3e6b4 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+04:09:14.940 INFO  [com-helio-domain-engine-FlattenedNameBoundSeamSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] FlattenedNameBoundSeamSpec:
+[info] REST schema inference
+[info] - should refuse one 2,000-character key over 17,000 fields
+[info] - should refuse thousands of empty-object children under one long key
+[info] - should refuse many rows that are each small but together over the limit *** FAILED ***
+[info]   the batch must be refused with a read-limit message: false was not equal to true (FlattenedNameBoundSeamSpec.scala:22)
+[info] - should not refuse a flat row of very many long keys
+[info] A run's engine load of a REST source
+[info] - should refuse one 2,000-character key over 17,000 fields
+[info] - should refuse thousands of empty-object children under one long key
+[info] - should refuse many rows that are each small but together over the limit *** FAILED ***
+[info]   a run's load must fail with the read-limit exception: false was not equal to true (FlattenedNameBoundSeamSpec.scala:29)
+[info] Allocation
+[info] - should stay a fraction of the name text for a refused batch
+[info] - should give a 4,000-character key's display name in under 1 MB
+04:09:15.460 INFO  [com-helio-domain-engine-FlattenedNameBoundSeamSpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+04:09:16,035 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+04:09:16,036 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67c0c4bf - No custom configurators were discovered as a service.
+04:09:16,036 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67c0c4bf - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:09:16,036 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67c0c4bf - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:09:16,038 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+04:09:16,039 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+04:09:16,073 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+04:09:16,075 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@69dbf3fe - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+04:09:16,075 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+04:09:16,078 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+04:09:16,078 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@69dbf3fe - value "plain" substituted for "${LOG_APPENDER}"
+04:09:16,079 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+04:09:16,079 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+04:09:16,079 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+04:09:16,082 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+04:09:16,102 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+04:09:16,102 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+04:09:16,102 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+04:09:16,102 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@69dbf3fe - value "INFO" substituted for "${LOG_LEVEL}"
+04:09:16,102 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+04:09:16,103 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@69dbf3fe - value "plain" substituted for "${LOG_APPENDER}"
+04:09:16,103 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+04:09:16,103 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@25edb735 - End of configuration.
+04:09:16,103 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@46adea88 - Registering current configuration as safe fallback point
+04:09:16,106 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67c0c4bf - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+04:09:16.109 INFO  [com-helio-domain-engine-FlattenedNameBoundarySpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] FlattenedNameBoundarySpec:
+[info] The repeated-text limit
+[info] - should be exact at 4,194,304 and refuse one character more: plain letters
+[info] - should be exact at 4,194,304 and refuse one character more: control characters (6)
+[info] - should be exact at 4,194,304 and refuse one character more: quotes and backslashes (2)
+[info] - should refuse one character more through the read paths with the same text
+[info] - should accept the batch at the limit through the read paths
+[info] - should count the names of rows together, not row by row *** FAILED ***
+[info]   Right(Set()) was not equal to Left("The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records") (FlattenedNameBoundarySpec.scala:74)
+[info] The distinct-names limit
+[info] - should be exact at 16,777,216 and refuse one character more
+[info] - should count names at the last depth level
+[info] - should count rows that share the same names once
+[info] Classification alone
+[info] - should refuse a batch whose walk pass sees almost nothing: a literal a.b hiding a nested a > b
+[info] A flat batch
+[info] - should never be refused, however long its key: one 1,000,000-character key infers in a moment
+[info] Removing duplicate paths
+[info] - should take time proportional to the row: 80,000 nested fields flatten in a moment, with the same leaves
+[info] A large ordinary nested batch
+[info] - should flatten as the unbounded code did: 25,000 rows of 60 fields with 40-character names
+04:09:24.329 INFO  [com-helio-domain-engine-FlattenedNameBoundarySpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 10 seconds, 101 milliseconds.
+[info] Total number of tests run: 22
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 19, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.FlattenedNameBoundSeamSpec
+[error] 	com.helio.domain.engine.FlattenedNameBoundarySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 12 s, cache 93%, 27 disk cache hits, 2 onsite tasks

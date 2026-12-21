@@ -1,0 +1,167 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+04:13:44,204 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+04:13:44,205 |-INFO in ch.qos.logback.classic.util.ContextInitializer@352a8a20 - No custom configurators were discovered as a service.
+04:13:44,205 |-INFO in ch.qos.logback.classic.util.ContextInitializer@352a8a20 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:13:44,205 |-INFO in ch.qos.logback.classic.util.ContextInitializer@352a8a20 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:13:44,207 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+04:13:44,209 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-flattened-column-names/hel-2205/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+04:13:44,245 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+04:13:44,247 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@192800b6 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+04:13:44,247 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+04:13:44,250 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+04:13:44,250 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@192800b6 - value "plain" substituted for "${LOG_APPENDER}"
+04:13:44,251 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+04:13:44,251 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+04:13:44,251 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+04:13:44,254 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+04:13:44,271 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+04:13:44,271 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+04:13:44,271 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+04:13:44,271 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@192800b6 - value "INFO" substituted for "${LOG_LEVEL}"
+04:13:44,271 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+04:13:44,271 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@192800b6 - value "plain" substituted for "${LOG_APPENDER}"
+04:13:44,271 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+04:13:44,272 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5f71b0e1 - End of configuration.
+04:13:44,272 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1e857db5 - Registering current configuration as safe fallback point
+04:13:44,274 |-INFO in ch.qos.logback.classic.util.ContextInitializer@352a8a20 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+04:13:44.276 INFO  [com-helio-domain-engine-FlattenedNameBoundarySpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] FlattenedNameBoundarySpec:
+[info] The repeated-text limit
+[info] - should be exact at 4,194,304 and refuse one character more: plain letters *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.shouldAgreeOnColumns(FlattenedNameBoundarySpec.scala:22)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$3(FlattenedNameBoundarySpec.scala:56)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] - should be exact at 4,194,304 and refuse one character more: control characters (6) *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.shouldAgreeOnColumns(FlattenedNameBoundarySpec.scala:22)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$3(FlattenedNameBoundarySpec.scala:56)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] - should be exact at 4,194,304 and refuse one character more: quotes and backslashes (2) *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.shouldAgreeOnColumns(FlattenedNameBoundarySpec.scala:22)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$3(FlattenedNameBoundarySpec.scala:56)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] - should refuse one character more through the read paths with the same text
+[info] - should accept the batch at the limit through the read paths *** FAILED ***
+[info]   Left("The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records") was not equal to Right(65536) (FlattenedNameBoundarySpec.scala:65)
+[info] - should count the names of rows together, not row by row *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$7(FlattenedNameBoundarySpec.scala:73)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] The distinct-names limit
+[info] - should be exact at 16,777,216 and refuse one character more *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$9(FlattenedNameBoundarySpec.scala:83)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+[info] - should count names at the last depth level *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$10(FlattenedNameBoundarySpec.scala:89)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+[info] - should count rows that share the same names once *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$11(FlattenedNameBoundarySpec.scala:100)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+[info]   ...
+[info] The names of objects
+[info] - should count like the names of fields: empty-object children alone are refused by the repeated-text limit
+[info] Classification alone
+[info] - should refuse a batch whose walk pass sees almost nothing: a literal a.b hiding a nested a > b
+[info] A flat batch
+[info] - should never be refused, however long its key: one 1,000,000-character key infers in a moment
+[info] Removing duplicate paths
+[info] - should take time proportional to the row: 80,000 nested fields flatten in a moment, with the same leaves
+[info] A large ordinary nested batch
+[info] - should flatten as the unbounded code did: 25,000 rows of 60 fields with 40-character names *** FAILED ***
+[info]   java.lang.AssertionError: unexpected nested-name refusal: The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records
+[info]   at com.helio.testsupport.InferenceResults$.$anonfun$unwrap$1(InferenceResults.scala:11)
+[info]   at scala.util.Either.fold(Either.scala:198)
+[info]   at com.helio.testsupport.InferenceResults$.unwrap(InferenceResults.scala:11)
+[info]   at com.helio.domain.engine.FlattenedNameBoundarySpec.$anonfun$new$27(FlattenedNameBoundarySpec.scala:151)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:20)
+[info]   ...
+04:13:47.965 INFO  [com-helio-domain-engine-FlattenedNameBoundarySpec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 463 milliseconds.
+[info] Total number of tests run: 14
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.FlattenedNameBoundarySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

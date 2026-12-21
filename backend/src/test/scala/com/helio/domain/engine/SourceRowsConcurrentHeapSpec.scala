@@ -2,6 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{SqlConnectorDriver, SqlReadMeasure, SqlReadShapes}
 import com.helio.domain.engine.SourceRowsShapes._
+import com.helio.testsupport.InferenceResults._
 import com.helio.domain.model.{CsvSource, CsvSourceConfig, DataSourceId, UserId}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.testkit.VerifiedEmbeddedPostgres

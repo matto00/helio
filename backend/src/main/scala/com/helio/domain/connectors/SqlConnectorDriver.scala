@@ -285,7 +285,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       registry: SqlPoolRegistry = SqlPoolRegistry.default,
       claim: SqlRowsClaim = SqlRowsClaim.default
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    executePooled(source, maxRows = 100, resolveHost, isBlocked, registry, claim = claim).map(_.map(rows => inferSchema(rows)))
+    executePooled(source, maxRows = 100, resolveHost, isBlocked, registry, claim = claim).map(_.flatMap(rows => inferSchema(rows)))
 
   /** HEL-534: [[fetch]] (the `maxRows + 1` truncation probe) for a saved source, pooled. */
   def fetchPooled(
@@ -311,7 +311,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
 
   /** Converts rows to the shared row shape and runs schema inference via the
    *  `SchemaInferenceEngine.inferSchemaFromRows` facade (HEL-473). */
-  def inferSchema(rows: Seq[Map[String, JsValue]]): InferredSchema =
+  def inferSchema(rows: Seq[Map[String, JsValue]]): Either[String, InferredSchema] =
     SchemaInferenceEngine.inferSchemaFromRows(toRows(rows))
 
   /** Converts rows to a JsArray (used for preview responses). */
@@ -353,7 +353,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       isBlocked: (String, InetAddress) => Boolean,
       claim: SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    execute(config, maxRows = 100, resolveHost, isBlocked, claim = claim).map(_.map(rows => inferSchema(rows)))
+    execute(config, maxRows = 100, resolveHost, isBlocked, claim = claim).map(_.flatMap(rows => inferSchema(rows)))
 
   /** HEL-861 design D3: probes with `maxRows + 1` — the JDBC cap (`execute`'s `setMaxRows`) never
    *  lets rows beyond the cap arrive, so the true total is unknowable without a second `COUNT(*)`

@@ -2,8 +2,7 @@ package com.helio.domain.engine
 
 import spray.json._
 
-import scala.collection.mutable
-import scala.collection.immutable
+import scala.collection.{immutable, mutable}
 
 /** HEL-599 design.md D1 — the single traversal both schema inference and row materialisation
  *  must derive from. Before this existed, `SchemaInferenceEngine.flattenObject` recursed into
@@ -82,17 +81,28 @@ object JsonFlattener {
    *  classified (it becomes one leaf under D4). Denominator for a nested path's coverage is the
    *  number of rows in which its PARENT is present as an object, not the total batch size, so an
    *  optional nested struct is not penalised for its parent's absence. A path at `MaxDepth` is
-   *  never classified -- `leaves`/`walk` already treat it as a leaf regardless. */
-  def detectMapPaths(objects: Seq[JsObject]): Set[String] = {
+   *  never classified -- `leaves`/`walk` already treat it as a leaf regardless.
+   *
+   *  HEL-2205: this is also the only gate on the text of nested names (a nested name repeats its parents' names). A `Left` carries
+   *  [[SourceReadLimits.NestedNamesTooLongMessage]] when, over the whole batch, the repeated text of the names classified, the repeated
+   *  text of the names `leaves` will visit, or the distinct names (counted as JSON, see [[SourceReadLimits.jsonCountedLength]]) pass
+   *  their limits. It builds no name past a limit; a top-level name is the key itself and costs nothing. */
+  def detectMapPaths(objects: Seq[JsObject]): Either[String, Set[String]] = {
     val mapPaths = mutable.Set.empty[String]
+    val counts   = new NameCounts
 
-    def classify(rowsAtLevel: Seq[JsObject], prefix: String, depth: Int): Unit = {
-      if (rowsAtLevel.isEmpty || depth >= MaxDepth - 1) return
+    def classify(rowsAtLevel: Seq[JsObject], prefix: String, prefixCounted: Long, depth: Int): Unit = {
+      if (rowsAtLevel.isEmpty || depth >= MaxDepth) return
       val keys = rowsAtLevel.flatMap(_.fields.keySet).toSet
       keys.foreach { key =>
-        val fullPath = if (prefix.isEmpty) key else s"$prefix.$key"
-        val presentRows = rowsAtLevel.flatMap(_.fields.get(key).collect { case o: JsObject => o })
+        val keyCounted = SourceReadLimits.jsonCountedLength(key)
+        // A top-level name is the key itself: nothing is built, so nothing is charged.
+        val nameCounted = if (prefix.isEmpty) 0L else prefixCounted + 1L + keyCounted
+        counts.addDistinct(nameCounted)
+        val presentRows = if (depth >= MaxDepth - 1) Seq.empty else rowsAtLevel.flatMap(_.fields.get(key).collect { case o: JsObject => o })
         if (presentRows.nonEmpty) {
+          counts.addRepeatedWhileClassifying(nameCounted)
+          val fullPath = if (prefix.isEmpty) key else s"$prefix.$key"
           val isMap =
             presentRows.size >= MinObjectRowsForMapClassification && {
               val union = presentRows.flatMap(_.fields.keySet).toSet
@@ -107,14 +117,59 @@ object JsonFlattener {
             // Outermost-wins (D2a): a path classified MAP is one leaf under D4 -- nothing
             // beneath it is classified or emitted.
           } else {
-            classify(presentRows, fullPath, depth + 1)
+            classify(presentRows, fullPath, if (prefix.isEmpty) keyCounted else nameCounted, depth + 1)
           }
         }
       }
     }
 
-    classify(objects, prefix = "", depth = 0)
-    mapPaths.toSet
+    // The walk pass charges every name `leaves` will visit, over every row, before any caller flattens a row.
+    def charge(obj: JsObject, prefix: String, prefixCounted: Long, depth: Int, maps: Set[String]): Unit =
+      obj.fields.foreach { case (key, value) =>
+        val keyCounted  = SourceReadLimits.jsonCountedLength(key)
+        val nameCounted = if (prefix.isEmpty) 0L else prefixCounted + 1L + keyCounted
+        counts.addRepeatedWhileWalking(nameCounted)
+        value match {
+          case nested: JsObject if depth < MaxDepth - 1 =>
+            val fullKey = if (prefix.isEmpty) key else s"$prefix.$key"
+            if (!maps.contains(fullKey)) charge(nested, fullKey, if (prefix.isEmpty) keyCounted else nameCounted, depth + 1, maps)
+          case _ => ()
+        }
+      }
+
+    try {
+      classify(objects, prefix = "", prefixCounted = 0L, depth = 0)
+      val maps = mapPaths.toSet
+      objects.foreach(charge(_, prefix = "", prefixCounted = 0L, depth = 0, maps))
+      Right(maps)
+    } catch {
+      case _: NameLimitExceeded => Left(SourceReadLimits.NestedNamesTooLongMessage)
+    }
+  }
+
+  /** Thrown inside [[detectMapPaths]] the moment a count passes its limit, so no more text is built; carries no stack trace and never leaves this object. */
+  private final class NameLimitExceeded extends RuntimeException(null, null, false, false)
+
+  /** The three counts of one batch (HEL-2205 D1/D2): repeated text while classifying, repeated text while walking, and the distinct names; each is checked
+   *  as it grows. The two repeated counts only count what passes [[SourceReadLimits.NestedNameFreeChars]] of a name. */
+  private final class NameCounts {
+    private var repeatedClassifying = 0L
+    private var repeatedWalking     = 0L
+    private var distinct            = 0L
+
+    def addDistinct(counted: Long): Unit = {
+      distinct += counted
+      if (distinct > SourceReadLimits.MaxDistinctNestedNameChars) throw new NameLimitExceeded
+    }
+    def addRepeatedWhileClassifying(counted: Long): Unit = {
+      repeatedClassifying += excess(counted)
+      if (repeatedClassifying > SourceReadLimits.MaxNestedNameExcessChars) throw new NameLimitExceeded
+    }
+    def addRepeatedWhileWalking(counted: Long): Unit = {
+      repeatedWalking += excess(counted)
+      if (repeatedWalking > SourceReadLimits.MaxNestedNameExcessChars) throw new NameLimitExceeded
+    }
+    private def excess(counted: Long): Long = math.max(0L, counted - SourceReadLimits.NestedNameFreeChars)
   }
 
   /** Enumerate `obj`'s leaves as `(dotted path, leaf JsValue)` pairs -- at most one pair per

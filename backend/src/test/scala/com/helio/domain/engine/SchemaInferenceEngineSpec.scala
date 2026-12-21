@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.model.DataFieldType
+import com.helio.testsupport.InferenceResults._
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._

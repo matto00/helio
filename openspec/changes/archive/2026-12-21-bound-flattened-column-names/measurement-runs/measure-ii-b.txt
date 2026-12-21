@@ -1,0 +1,9 @@
+letters fields=197000 parent=80 schema body=1773088 chars threads=1 live=0MB heapBefore=9MB -> HashMap(ok -> 1) in 980 ms
+cjk fields=197000 parent=80 schema body=1773088 chars threads=1 live=0MB heapBefore=11MB -> HashMap(ok -> 1) in 1053 ms
+caps fields=197000 parent=80 schema body=1773088 chars threads=1 live=0MB heapBefore=11MB -> HashMap(ok -> 1) in 1563 ms
+ctl fields=197000 parent=80 schema body=1773087 chars threads=1 live=0MB heapBefore=11MB -> HashMap(ok -> 1) in 1066 ms
+cjk fields=197000 parent=80 rows body=1773088 chars threads=1 live=0MB heapBefore=11MB -> HashMap(ok -> 1) in 717 ms
+ctl fields=197000 parent=80 rows body=1773087 chars threads=1 live=0MB heapBefore=11MB -> HashMap(ok -> 1) in 688 ms
+letters rows=1000 fields=930 parent=59 schema body=8436001 chars threads=1 live=0MB heapBefore=16MB -> HashMap(ok -> 1) in 1047 ms
+letters rows=1000 fields=930 parent=59 rows body=8436001 chars threads=1 live=0MB heapBefore=16MB -> HashMap(ok -> 1) in 1373 ms
+cjk rows=1000 fields=930 parent=59 schema body=8436001 chars threads=1 live=0MB heapBefore=24MB -> HashMap(ok -> 1) in 1113 ms
