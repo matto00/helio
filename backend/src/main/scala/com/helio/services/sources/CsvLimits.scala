@@ -64,7 +64,8 @@ object CsvLimits {
     if (bytes.length.toLong > maxBytes) Some(message)
     else {
       val s = scan(bytes)
-      if (s.rows > maxRows || s.cells > maxCells) Some(message) else None
+      // HEL-578: a header-only file has 0 rows, so 0 cells; its width alone is bounded here, for every reader of the shared loader
+      if (s.rows > maxRows || s.cells > maxCells || s.columns > maxCells) Some(message) else None
     }
 
   def message: String =

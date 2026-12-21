@@ -1,0 +1,2 @@
+check-cloud-run-cpu FAILED (HEL-1245):
+  - heap is 2304 MiB (--memory=3Gi x MaxRAMPercentage=75.0), not 1536 MiB: the memory and the percentage must change together

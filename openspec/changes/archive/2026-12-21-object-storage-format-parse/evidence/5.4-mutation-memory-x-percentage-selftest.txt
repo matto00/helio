@@ -1,0 +1,36 @@
+PASS control: real workflow passes
+PASS control: real deploy script passes
+PASS control: real MCP deploy script passes
+PASS control: whole repo passes
+PASS workflow: flag removed
+PASS workflow: flag only in a comment does not satisfy
+PASS workflow: substring-only token rejected
+PASS workflow: positive --cpu-throttling rejected
+PASS workflow: no flags line
+PASS script: flag removed
+PASS script: flag only in a comment does not satisfy
+PASS script: positive --cpu-throttling rejected
+PASS script: no deploy invocation
+PASS mcp script: flag present is rejected
+PASS mcp script: flag absent passes
+PASS mcp script: flag only in a comment passes
+PASS mcp script: no deploy invocation
+PASS mcp script: deploy only in a comment is not a deploy
+PASS memory: real workflow carries --memory=3Gi
+PASS memory: real deploy script carries --memory=3Gi
+PASS memory: real paths agree
+PASS workflow: --memory removed
+PASS workflow: --memory only in a comment does not satisfy
+PASS workflow: a value other than 3Gi
+PASS workflow: two --memory tokens
+PASS script: --memory removed
+PASS script: a value other than 3Gi
+PASS paths: mismatched memory between the workflow and the script
+PASS heap: real memory x percentage is 1,536 MiB
+FAIL heap: the percentage back at 75 with 3Gi -- got []
+FAIL heap: the memory back at 2Gi with 50% -- got []
+PASS heap: no percentage in the Dockerfile
+PASS mcp file: missing fails
+PASS mcp file: present passes
+PASS backend rule unchanged: flag removed still fails alongside a passing MCP script
+2 selftest case(s) failed

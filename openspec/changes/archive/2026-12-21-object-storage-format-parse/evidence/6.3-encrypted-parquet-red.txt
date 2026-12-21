@@ -1,0 +1,40 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetRowsSpec:
+[info] Parquet rows
+[info] - should map every value type from a none file
+[info] - should map every value type from a snappy file
+[info] - should map every value type from a gzip file
+[info] - should map every value type from a zstd file
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns
+[info] - should read delta-encoded columns
+[info] - should refuse a brotli file as an unsupported feature
+[info] - should refuse an encrypted file, with an encrypted footer or with a plaintext footer, as an unsupported feature *** FAILED ***
+[info]   enc_footer.parquet "The Parquet object is not a valid Parquet file" included substring "Parquet", but "The Parquet object is not a valid Parquet file" did not include substring "not supported" (ParquetRowsSpec.scala:76)
+[info] - should refuse a truncated file and arbitrary bytes as not a valid Parquet file
+[info] - should reject non-Parquet bytes and a bad footer length before starting any process
+[info] - should give a curated error, not a crash, when the child cannot be started
+[info] - should never trust the output of a child that did not exit 0, however well-formed it looks
+[info] - should refuse more rows than the row cap, from the footer, with the limits message
+[info] - should refuse more cells (rows x columns) than the cell cap
+[info] - should refuse a file whose output holds more JSON values than the value budget
+[info] - should refuse a file whose child output passes the output cap, and stop the child
+[info] - should refuse a Parquet object over the byte cap without starting a process
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 325 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetRowsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -298,15 +298,23 @@ scheduled runs still depend on an instance existing (for example kept warm by tr
 
 **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file loses the flag.
 
-## Container memory: `--memory=2Gi` (HEL-1961)
+## Container memory: `--memory=3Gi` (HEL-1961, HEL-578)
 
-Both backend deploy paths (`.github/workflows/cd-backend.yml`'s `flags:` and `infra/deploy-backend.sh`) pass `--memory=2Gi` (with
-`--cpu=1`, which Cloud Run allows up to 4 GiB). The `Dockerfile` sets `-XX:MaxRAMPercentage=75.0`, so the JVM heap is 1,536 MB.
-The default-limit REST read pools are sized on it: a 384 MB parse pool and a 256 MB body pool (`SourceReadLimits`). Before this the
-container was 1 GiB (768 MB heap). Cloud Run carries a revision's memory to later revisions unless a deploy changes it, so the value
-reaches production with the next release through the workflow that actually deploys; the lane that introduced it could not read the
-live value. **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file lacks exactly one `--memory=2Gi` or the
-two differ. Cost: a larger billed instance.
+Both backend deploy paths (`.github/workflows/cd-backend.yml`'s `flags:` and `infra/deploy-backend.sh`) pass `--memory=3Gi` (with
+`--cpu=1`, which Cloud Run allows up to 4 GiB). The `Dockerfile` sets `-XX:MaxRAMPercentage=50.0` and
+`-XX:InitialRAMPercentage=33.3`, so the JVM heap is 1,536 MB (initial 1,024 MB), the same as the 2 GiB at 75% it replaces.
+The default-limit REST read pools are sized on that heap: a 384 MB parse pool and a 256 MB body pool (`SourceReadLimits`). Before
+HEL-1961 the container was 1 GiB (768 MB heap).
+
+HEL-578 raised the container from 2 GiB to 3 GiB without raising the heap, because the object-format parse layer decodes a Parquet
+object in a short-lived child JVM (`-Xmx256m`, 64 MiB direct, 96 MiB metaspace, 32 MiB code cache, a 128 MiB zstd window, stacks and
+libraries: a 640 MiB ceiling, 158 MiB measured on an honest file and 292 MiB on a hostile one). At 2 GiB the 512 MiB outside the heap had to hold
+all of the parent's own non-heap memory too, so a child did not fit and the kernel would have killed the container; at 3 GiB the
+parent keeps 896 MiB outside the heap with a child running. Cloud Run carries a revision's memory to later revisions unless a deploy
+changes it, so the value reaches production with the next release through the workflow that actually deploys; nothing was
+changed in production by this change. **Guard.** `npm run check:cloud-run-cpu` (CI and pre-commit) fails if either file lacks exactly
+one `--memory=3Gi`, if the two differ, or if the memory times the Dockerfile's `MaxRAMPercentage` is not 1,536 MiB, so neither can move
+alone. Cost: a larger billed instance (3 GiB instead of 2 GiB).
 
 ## Client address keying: `RATE_LIMIT_TRUSTED_PROXY_HOPS` (HEL-837)
 
