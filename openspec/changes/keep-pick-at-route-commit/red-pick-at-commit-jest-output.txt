@@ -1,0 +1,226 @@
+FAIL src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx (8.129 s)
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › bare /dashboards redirected to A, then a list pick of C: C stays
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "entries": 1,
+    -   "finalSelection": "C",
+    -   "finalUrl": "/dashboards/C",
+    +   "entries": 0,
+    +   "finalSelection": "A",
+    +   "finalUrl": "/dashboards/A",
+        "fired": 1,
+    -   "seen": "null>A>pick>C",
+    +   "seen": "null>A>pick>C>A",
+      }
+
+      87 |   it.each(PICKERS)("bare /dashboards redirected to A, then a %s pick of C: C stays", async (how) => {
+      88 |     const { result, afterBack } = await pickAtCommit("bare", how);
+    > 89 |     expect(result).toEqual({
+         |                    ^
+      90 |       fired: 1,
+      91 |       seen: "null>A>pick>C",
+      92 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:89:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › bare /dashboards redirected to A, then a chip pick of C: C stays
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "entries": 1,
+        "finalSelection": "C",
+        "finalUrl": "/dashboards/C",
+        "fired": 1,
+    -   "seen": "null>A>pick>C",
+    +   "seen": "null>A>pick>C>A>C",
+      }
+
+      87 |   it.each(PICKERS)("bare /dashboards redirected to A, then a %s pick of C: C stays", async (how) => {
+      88 |     const { result, afterBack } = await pickAtCommit("bare", how);
+    > 89 |     expect(result).toEqual({
+         |                    ^
+      90 |       fired: 1,
+      91 |       seen: "null>A>pick>C",
+      92 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:89:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › bare /dashboards redirected to A, then a palette pick of C: C stays
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "entries": 1,
+        "finalSelection": "C",
+        "finalUrl": "/dashboards/C",
+        "fired": 1,
+    -   "seen": "null>A>pick>C",
+    +   "seen": "null>A>pick>C>A>C",
+      }
+
+      87 |   it.each(PICKERS)("bare /dashboards redirected to A, then a %s pick of C: C stays", async (how) => {
+      88 |     const { result, afterBack } = await pickAtCommit("bare", how);
+    > 89 |     expect(result).toEqual({
+         |                    ^
+      90 |       fired: 1,
+      91 |       seen: "null>A>pick>C",
+      92 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:89:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › bare /dashboards redirected to A, then a tab pick of C: C stays
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "entries": 1,
+    -   "finalSelection": "C",
+    -   "finalUrl": "/dashboards/C",
+    +   "entries": 0,
+    +   "finalSelection": "A",
+    +   "finalUrl": "/dashboards/A",
+        "fired": 1,
+    -   "seen": "null>A>pick>C",
+    +   "seen": "null>A>pick>C>A",
+      }
+
+      87 |   it.each(PICKERS)("bare /dashboards redirected to A, then a %s pick of C: C stays", async (how) => {
+      88 |     const { result, afterBack } = await pickAtCommit("bare", how);
+    > 89 |     expect(result).toEqual({
+         |                    ^
+      90 |       fired: 1,
+      91 |       seen: "null>A>pick>C",
+      92 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:89:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › a pick of B, then a list pick of C at B's commit: C stays, B does not return
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "entries": 2,
+    -   "finalSelection": "C",
+    -   "finalUrl": "/dashboards/C",
+    +   "entries": 1,
+    +   "finalSelection": "B",
+    +   "finalUrl": "/dashboards/B",
+        "fired": 1,
+    -   "seen": "A>B>pick>C",
+    +   "seen": "A>B>pick>C>B",
+      }
+
+       99 |   it.each(PICKERS)("a pick of B, then a %s pick of C at B's commit: C stays, B does not return", async (how) => {
+      100 |     const { result, afterBack } = await pickAtCommit("second", how);
+    > 101 |     expect(result).toEqual({
+          |                    ^
+      102 |       fired: 1,
+      103 |       seen: "A>B>pick>C",
+      104 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:101:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › a pick of B, then a chip pick of C at B's commit: C stays, B does not return
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "entries": 2,
+        "finalSelection": "C",
+        "finalUrl": "/dashboards/C",
+        "fired": 1,
+    -   "seen": "A>B>pick>C",
+    +   "seen": "A>B>pick>C>B>C",
+      }
+
+       99 |   it.each(PICKERS)("a pick of B, then a %s pick of C at B's commit: C stays, B does not return", async (how) => {
+      100 |     const { result, afterBack } = await pickAtCommit("second", how);
+    > 101 |     expect(result).toEqual({
+          |                    ^
+      102 |       fired: 1,
+      103 |       seen: "A>B>pick>C",
+      104 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:101:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › a pick of B, then a palette pick of C at B's commit: C stays, B does not return
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "entries": 2,
+        "finalSelection": "C",
+        "finalUrl": "/dashboards/C",
+        "fired": 1,
+    -   "seen": "A>B>pick>C",
+    +   "seen": "A>B>pick>C>B>C",
+      }
+
+       99 |   it.each(PICKERS)("a pick of B, then a %s pick of C at B's commit: C stays, B does not return", async (how) => {
+      100 |     const { result, afterBack } = await pickAtCommit("second", how);
+    > 101 |     expect(result).toEqual({
+          |                    ^
+      102 |       fired: 1,
+      103 |       seen: "A>B>pick>C",
+      104 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:101:20
+
+  ● a pick made at the commit of the routed dashboard (HEL-2206) › a pick of B, then a tab pick of C at B's commit: C stays, B does not return
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 4
+    + Received  + 4
+
+      Object {
+    -   "entries": 2,
+    -   "finalSelection": "C",
+    -   "finalUrl": "/dashboards/C",
+    +   "entries": 1,
+    +   "finalSelection": "B",
+    +   "finalUrl": "/dashboards/B",
+        "fired": 1,
+    -   "seen": "A>B>pick>C",
+    +   "seen": "A>B>pick>C>B",
+      }
+
+       99 |   it.each(PICKERS)("a pick of B, then a %s pick of C at B's commit: C stays, B does not return", async (how) => {
+      100 |     const { result, afterBack } = await pickAtCommit("second", how);
+    > 101 |     expect(result).toEqual({
+          |                    ^
+      102 |       fired: 1,
+      103 |       seen: "A>B>pick>C",
+      104 |       finalSelection: "C",
+
+      at src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx:101:20
+
+Test Suites: 1 failed, 1 total
+Tests:       8 failed, 8 total
+Snapshots:   0 total
+Time:        8.718 s
+Ran all test suites matching src/features/dashboards/ui/DashboardRoute.pickAtCommit.test.tsx.
