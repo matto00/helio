@@ -59,7 +59,8 @@ class BigQueryTypesBoundsSpec extends AnyWordSpec with Matchers {
   }
 
   "a raw string longer than any legal number" should {
-    // The longest legal cell is a FLOAT64 minimum written out in full plain decimal (about 345 characters). MaxRawLength is 1024.
+    // The longest legal cell is the exact expansion of the smallest FLOAT64 (2^-1074): 751 significant digits, 1074 decimal places, 1076
+    // characters (1077 with a sign). Its shortest-digits form is about 345 characters. MaxRawLength is 1200.
     val Long1M = "9" * 1000000
     "be refused for every numeric type before it is parsed, and fast" in {
       cell("INT64", Long1M) shouldBe JsString(Long1M)
@@ -69,15 +70,20 @@ class BigQueryTypesBoundsSpec extends AnyWordSpec with Matchers {
       cell("TIMESTAMP", Long1M) shouldBe JsString(Long1M)
     }
     "still accept a legal value written at the edge of the limit" in {
-      val padded = "0" * 1022 + "42" // 1024 characters
+      val padded = "0" * 1198 + "42" // 1200 characters
       cell("INT64", padded) shouldBe JsNumber(42)
       cell("FLOAT64", padded) shouldBe JsNumber(42)
-      cell("INT64", "0" + padded) shouldBe JsString("0" + padded) // 1025 characters
+      cell("INT64", "0" + padded) shouldBe JsString("0" + padded) // 1201 characters
       // the smallest FLOAT64 in full plain decimal, and the largest
       val minPlain = "0." + "0" * 323 + "49"
       val maxPlain = "17976931348623157" + "0" * 292
-      minPlain.length should be < 1024
+      minPlain.length should be < 1200
       cell("FLOAT64", minPlain) shouldBe JsNumber(BigDecimal(minPlain))
+      // the exact expansion of the smallest FLOAT64, with and without a sign
+      val exact = new java.math.BigDecimal(java.lang.Double.MIN_VALUE).toPlainString
+      exact.length shouldBe 1076
+      cell("FLOAT64", exact) shouldBe JsNumber(BigDecimal(exact))
+      cell("NUMERIC", "-" + exact) shouldBe JsNumber(BigDecimal("-" + exact))
       cell("FLOAT64", maxPlain) shouldBe JsNumber(BigDecimal(maxPlain))
     }
   }

@@ -58,10 +58,11 @@ object BigQueryTypes {
   // is bounded on the parsed value's precision and magnitude, read from the unscaled digits and the scale, so an exponent is never
   // expanded and nothing wraps in a `toLong`. A value outside the bounds gets the fallback an unparseable value gets.
 
-  /** The longest raw string parsed. The longest legal cell is a FLOAT64 or NUMERIC value written in full plain decimal: the smallest FLOAT64
-   *  is about 345 characters, the largest about 330, a BIGNUMERIC about 80; exponent forms are shorter still. 1024 holds all of them
-   *  with room for padding and whitespace. */
-  private val MaxRawLength = 1024
+  /** The longest raw string parsed. The longest legal cell is the exact plain expansion of the smallest FLOAT64 (2^-1074): 751 significant
+   *  digits and 1074 decimal places, so 1076 characters (1077 with a sign). Its shortest-digits form is about 345 characters, the largest
+   *  FLOAT64 is about 330 and a BIGNUMERIC about 80; exponent forms are shorter still. 1200 holds all of them with room for whitespace, and
+   *  matches `numeric`'s 800-digit precision bound (751 digits fit). */
+  private val MaxRawLength = 1200
 
   /** The number of integer digits (negative for a value below 0.1): precision minus scale, as a Long so a huge scale cannot overflow. */
   private def magnitude(d: JavaBigDecimal): Long = d.precision.toLong - d.scale.toLong
