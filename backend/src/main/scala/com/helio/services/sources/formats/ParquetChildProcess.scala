@@ -1,6 +1,6 @@
 package com.helio.services.sources.formats
 
-import java.io.{ByteArrayOutputStream, IOException}
+import java.io.{ByteArrayOutputStream, IOException, UncheckedIOException}
 import java.nio.charset.StandardCharsets
 import java.nio.file.{Files, Path, Paths}
 import java.util.Comparator
@@ -21,7 +21,10 @@ object ParquetChildProcess {
       javaCommand:   String,
       timeout:       FiniteDuration,
       busyWait:      FiniteDuration,
-      extraJvmFlags: Seq[String]
+      extraJvmFlags: Seq[String],
+      /** Where the per-child temp dir is made; `None` is the JVM's temp dir. Tests point it at a directory of their own so a
+       *  temp-dir assertion sees only its own children, never another test JVM's. */
+      tempRoot:      Option[Path] = None
   )
 
   object Settings {
@@ -63,7 +66,7 @@ object ParquetChildProcess {
 
   private def runHoldingSlot(input: Array[Byte], args: Seq[String], maxOutputBytes: Long, settings: Settings): Outcome = {
     val dir =
-      try Files.createTempDirectory("helio-parquet-")
+      try settings.tempRoot.fold(Files.createTempDirectory("helio-parquet-"))(root => Files.createTempDirectory(root, "helio-parquet-"))
       catch { case _: IOException => return StartFailed }
     var process: Process = null
     try {
@@ -79,9 +82,29 @@ object ParquetChildProcess {
     } catch {
       case _: IOException => StartFailed
     } finally {
-      if (process != null && process.isAlive) { process.destroyForcibly(); process.waitFor(2, TimeUnit.SECONDS) }
-      deleteTree(dir)
+      // the delete is in its own finally: nothing above it may skip it
+      try { if (process != null && process.isAlive) { process.destroyForcibly(); awaitExit(process, KillWaitMillis) } }
+      finally deleteTree(dir)
     }
+  }
+
+  private val KillWaitMillis = 2000L
+
+  /** Waits up to `millis` for the killed `p` to exit, and keeps waiting through interrupts: a caller interrupted again while
+   *  its child is being killed must still get `p` reaped and the temp dir deleted, and `parse` must still not throw. The
+   *  interrupt is remembered and the caller's flag is set again when the wait ends. */
+  private def awaitExit(p: Process, millis: Long): Unit = {
+    val deadline    = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(millis)
+    var interrupted = false
+    var done        = false
+    while (!done) {
+      val left = deadline - System.nanoTime()
+      if (left <= 0L) done = true
+      else
+        try { p.waitFor(left, TimeUnit.NANOSECONDS); done = true }
+        catch { case _: InterruptedException => interrupted = true }
+    }
+    if (interrupted) Thread.currentThread().interrupt()
   }
 
   private def flags(dir: Path): Seq[String] = Seq(
@@ -116,13 +139,13 @@ object ParquetChildProcess {
     }
     try {
       val finished = p.waitFor(timeout.toMillis, TimeUnit.MILLISECONDS)
-      if (!finished) { p.destroyForcibly(); p.waitFor(2, TimeUnit.SECONDS); TimedOut }
+      if (!finished) { p.destroyForcibly(); awaitExit(p, KillWaitMillis); TimedOut }
       else {
         reader.join(5000)
         if (overflow) OutputTooLarge else Exited(p.exitValue(), captured.toByteArray)
       }
     } catch {
-      case _: InterruptedException => p.destroyForcibly(); p.waitFor(2, TimeUnit.SECONDS); Thread.currentThread().interrupt(); Interrupted
+      case _: InterruptedException => p.destroyForcibly(); awaitExit(p, KillWaitMillis); Thread.currentThread().interrupt(); Interrupted
     } finally {
       writer.interrupt()
     }
@@ -139,5 +162,5 @@ object ParquetChildProcess {
     try {
       val s = Files.walk(dir)
       try s.sorted(Comparator.reverseOrder[Path]()).iterator().asScala.foreach(p => Files.deleteIfExists(p)) finally s.close()
-    } catch { case _: IOException => () }
+    } catch { case _: IOException | _: UncheckedIOException => () } // the walk's iterator throws the unchecked one
 }

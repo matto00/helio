@@ -99,8 +99,7 @@ list of guards. Measurements: `.concertino/runs/HEL-578/evidence/child-jvm-probe
   (c) leaf values from the footer, because they give an honest over-size file a quick exact answer; they are not the
   defence. Dropped, since the child's heap, stack and clock bound what they bounded one by one: (d) uncompressed size,
   (e) codec factory, (f) dictionary, (g1) encoding allow-list (delta and byte-stream-split files now read), (g2) run
-  pre-scan, (h) decode budget (now the output cap), (i) thrift walk, (k) chunk ranges, (l) page headers, (m) page
-  rebuild. N1, N2, the overlapping-chunk total and the footer heap measurement are moot for the same reason.
+  pre-scan, (h) decode budget (now the output cap), (i) thrift walk, (k) chunk ranges, (l) page headers, (m) rebuild.
 - **Values** (from `GroupRecordConverter`, one record at a time): BINARY with STRING/ENUM/JSON -> string, other
   BINARY/FIXED -> base64; INT32/INT64 -> number (DATE -> ISO date; INT96 and UTC TIMESTAMP -> ISO-8601 `Z`; local
   TIMESTAMP -> ISO-8601, no zone); FLOAT/DOUBLE -> number (NaN/Infinity -> string); BOOLEAN; DECIMAL -> exact number;

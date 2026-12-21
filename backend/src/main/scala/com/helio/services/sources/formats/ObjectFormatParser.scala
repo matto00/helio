@@ -36,7 +36,8 @@ object ObjectFormatParser {
       case NonFatal(_) => Left(s"The ${format.label} object could not be read")
     }
 
-  /** Strict UTF-8, then the JSON value budget (counted without parsing: a small body can hold millions of values), then `rows`. */
+  /** Strict UTF-8 only, then `rows`. The JSON value budget is not applied here: `rows` (the JSON and NDJSON parsers) counts
+   *  values without parsing, since a small body can hold millions of them. */
   private def textFirst(bytes: Array[Byte], format: ObjectFormat)(rows: => Either[String, Vector[JsValue]]): Either[String, Vector[JsValue]] =
     if (!DataSourceCsvSupport.isValidUtf8(bytes)) Left(notUtf8(format))
     else rows

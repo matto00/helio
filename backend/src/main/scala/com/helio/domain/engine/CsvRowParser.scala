@@ -15,7 +15,8 @@ object CsvRowParser {
     val headers = parseCsvLine(lines.head)
     // HEL-1408: a blank cell (empty, quoted-empty, or whitespace-only) is null, missing trailing
     // cells pad with null, and a blank/whitespace-only line is skipped. Non-blank cells are NOT
-    // trimmed. Inference/preview read raw strings and are untouched.
+    // trimmed. Inference and preview read raw strings and keep them (their own loaders, `SchemaInferenceEngine.csvDataCells`
+    // and `parseRfc4180Row`, apply the same header-width bound, so a stored line is never wider than the header there either).
     lines.tail.filter(_.trim.nonEmpty).map { line =>
       val values = dataLineCells(line, headers.size)
       val padded = values.map(v => if (v.trim.isEmpty) null else v).padTo(headers.size, null: String)

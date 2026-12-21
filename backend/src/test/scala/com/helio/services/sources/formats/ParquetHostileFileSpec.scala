@@ -2,6 +2,7 @@ package com.helio.services.sources.formats
 
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import com.helio.services.sources.formats.ParquetChildProcess._
+import com.helio.testkit.TempDirectorySupport
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -12,9 +13,13 @@ import scala.jdk.CollectionConverters._
 /** HEL-578 D10: files that must each exhaust the CHILD, in a different way. Each case asserts the child's own cause
  *  (the exit code of the process that decoded it), then the curated message, then that the server still parses a good file.
  *  "Some Left" would also pass when the child never started, so it is never the assertion. */
-class ParquetHostileFileSpec extends AnyWordSpec with Matchers {
+class ParquetHostileFileSpec extends AnyWordSpec with Matchers with TempDirectorySupport {
 
-  import ParquetTestSupport.{fixture, settings}
+  import ParquetTestSupport.fixture
+
+  // the launcher's temp dirs go to a root of this spec's own, so "no temp dir left" is never failed by another test JVM's child
+  private val root = newTempDir("hel578-root-")
+  private val settings = ParquetTestSupport.settings.copy(tempRoot = Some(root))
 
   private val caps = Caps.Default
 
@@ -67,8 +72,7 @@ class ParquetHostileFileSpec extends AnyWordSpec with Matchers {
       Thread.sleep(200)
       ProcessHandle.current().children().count() shouldBe 0L
       Files.list(Paths.get(".")).iterator().asScala.map(_.getFileName.toString).toSet shouldBe cwd
-      val tmp = Files.list(Paths.get(System.getProperty("java.io.tmpdir")))
-      try tmp.iterator().asScala.exists(_.getFileName.toString.startsWith("helio-parquet")) shouldBe false finally tmp.close()
+      ParquetTestSupport.entriesOf(root) shouldBe empty
     }
   }
 

@@ -10,6 +10,11 @@ object SleepChild {
   def main(args: Array[String]): Unit = { println("started"); System.out.flush(); Thread.sleep(600000L) }
 }
 
+/** Exits 0 after printing exactly `-Dtest.output`: a child whose footer figures understate what it writes. */
+object PrintChild {
+  def main(args: Array[String]): Unit = { print(System.getProperty("test.output", "[]")); System.out.flush() }
+}
+
 /** Never reads stdin and exits at once: the parent's writer meets a broken pipe. */
 object ExitWithoutReadingChild {
   def main(args: Array[String]): Unit = { print("[]"); System.out.flush() }

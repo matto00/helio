@@ -1,6 +1,7 @@
 package com.helio.services.sources.formats
 
 import com.helio.services.sources.formats.ParquetChildProcess._
+import com.helio.testkit.TempDirectorySupport
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -12,17 +13,21 @@ import scala.concurrent.duration._
 import scala.concurrent.{Await, ExecutionContext, Future}
 import scala.jdk.CollectionConverters._
 
+/** What a launcher call returned or threw on its own thread, and whether that thread's interrupt flag was set afterwards. */
+private final case class Ran(outcome: Either[Throwable, ParquetChildProcess.Outcome], interruptedAfter: Boolean)
+
 /** HEL-578 D6: the launcher. Every case that expects a failure asserts the child's own cause (its exit code and what it
  *  printed first), because a child that never started also exits 1. */
-class ParquetChildProcessSpec extends AnyWordSpec with Matchers {
+class ParquetChildProcessSpec extends AnyWordSpec with Matchers with TempDirectorySupport {
 
-  import ParquetTestSupport.{settings, settingsFor}
+  // the launcher's temp dirs go to a root of this spec's own, so "no temp dir left" is never failed by another test JVM's child
+  private val root = newTempDir("hel578-root-")
+
+  private val settings = ParquetTestSupport.settings.copy(tempRoot = Some(root))
+  private def settingsFor(mainClass: String) = settings.copy(mainClass = mainClass)
 
   private val pkg = "com.helio.services.sources.formats."
-  private def tmpEntries(): Set[String] = {
-    val s = Files.list(Paths.get(System.getProperty("java.io.tmpdir")))
-    try s.iterator().asScala.map(_.getFileName.toString).filter(_.startsWith("helio-parquet")).toSet finally s.close()
-  }
+  private def tmpEntries(): Set[String] = ParquetTestSupport.entriesOf(root)
   private def cwdEntries(): Set[String] = {
     val s = Files.list(Paths.get("."))
     try s.iterator().asScala.map(_.getFileName.toString).toSet finally s.close()
@@ -37,6 +42,23 @@ class ParquetChildProcessSpec extends AnyWordSpec with Matchers {
     t.setDaemon(true); t.start()
     try { val r = body; (r, seen.values().asScala.toVector) } finally { stop = true; t.join() }
   }
+  private def runInThread(body: => Outcome): (Thread, AtomicReference[Ran]) = {
+    val ref = new AtomicReference[Ran]()
+    val t = new Thread(() => {
+      val o = try Right(body) catch { case e: Throwable => Left(e) }
+      ref.set(Ran(o, Thread.currentThread().isInterrupted))
+    })
+    t.start()
+    (t, ref)
+  }
+  /** Returns once this JVM has a child process (the launcher is then past `start` and into its waits). */
+  private def awaitChildProcess(): Vector[ProcessHandle] = {
+    val end = System.nanoTime() + 10000000000L
+    def children = ProcessHandle.current().children().iterator().asScala.toVector
+    while (children.isEmpty && System.nanoTime() < end) Thread.sleep(5)
+    children
+  }
+
   private def noneAlive(hs: Vector[ProcessHandle]): Unit = {
     hs should not be empty
     Thread.sleep(200)
@@ -92,6 +114,44 @@ class ParquetChildProcessSpec extends AnyWordSpec with Matchers {
       }
       result.get shouldBe Interrupted
       noneAlive(hs)
+    }
+
+    "survive interrupts that keep arriving while it kills the child: Interrupted, never a throw, no process, no temp dir" in {
+      val rounds = 10
+      // the child handles are taken as soon as each child exists: the kill can be over before a polling watcher looks
+      val runs = (1 to rounds).map { _ =>
+        val (t, ref) = runInThread(launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(timeout = 60.seconds)))
+        val children = awaitChildProcess()
+        while (t.isAlive) { t.interrupt(); Thread.sleep(1) } // every wait inside the launcher meets another interrupt
+        t.join()
+        (ref.get, children)
+      }.toVector
+      val (ran, hs) = (runs.map(_._1), runs.flatMap(_._2))
+      ran.map(_.outcome) shouldBe Vector.fill(rounds)(Right(Interrupted))
+      all(ran.map(_.interruptedAfter)) shouldBe true // the caller's interrupt flag is still set when it gets control back
+      noneAlive(hs)
+      tmpEntries() shouldBe empty
+      launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "ExitCodeChild").copy(busyWait = 300.millis)) shouldBe a[Exited] // the slot was released
+    }
+
+    "return Interrupted at once, flag kept and nothing started, when the caller arrives already interrupted" in {
+      val (t, ref) = runInThread { Thread.currentThread().interrupt(); launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "SleepChild")) }
+      t.join(5000)
+      ref.get.outcome shouldBe Right(Interrupted)
+      ref.get.interruptedAfter shouldBe true
+      tmpEntries() shouldBe empty
+    }
+
+    "take nothing from the slot when the caller is interrupted while it waits for it" in {
+      val (holder, holderRan) = runInThread(launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(timeout = 2.seconds)))
+      awaitChildProcess()
+      val (waiter, waiterRan) = runInThread(launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "SleepChild").copy(busyWait = 20.seconds)))
+      Thread.sleep(300); waiter.interrupt(); waiter.join(5000)
+      waiterRan.get.outcome shouldBe Right(Interrupted)
+      holder.join(10000)
+      holderRan.get.outcome shouldBe Right(TimedOut)
+      launch(Array.emptyByteArray, Nil, 100000L, settingsFor(pkg + "ExitCodeChild").copy(busyWait = 300.millis)) shouldBe a[Exited]
+      tmpEntries() shouldBe empty
     }
 
     "not deadlock when the child never reads a stdin larger than the pipe, and time out" in {

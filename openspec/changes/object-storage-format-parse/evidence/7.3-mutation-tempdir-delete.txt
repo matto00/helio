@@ -1,0 +1,60 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetChildProcessSpec:
+[info] ParquetChildProcess
+[info] - should start the child with exactly the resource flags and no environment variable
+[info] - should pass nothing of the parent's environment, proved by key name
+[info] - should return the child's exit code and everything it wrote
+[info] - should kill a child that passes the wall-clock limit, leave no process and no temp dir *** FAILED ***
+[info]   Set("helio-parquet-196048833158178269", "helio-parquet-4843949561519755552", "helio-parquet-6701457856720379109", "helio-parquet-2666876428795642176") was not equal to Set("helio-parquet-4843949561519755552", "helio-parquet-6701457856720379109", "helio-parquet-2666876428795642176") (ParquetChildProcessSpec.scala:100)
+[info] - should stop a child that writes past the output cap and kill it
+[info] - should kill the child at once when the waiting caller is interrupted
+[info] - should survive interrupts that keep arriving while it kills the child: Interrupted, never a throw, no process, no temp dir *** FAILED ***
+[info]   HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-14722451988526708419", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-4315710851555758404") was not empty (ParquetChildProcessSpec.scala:134)
+[info] - should return Interrupted at once, flag kept and nothing started, when the caller arrives already interrupted *** FAILED ***
+[info]   HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-14722451988526708419", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-4315710851555758404") was not empty (ParquetChildProcessSpec.scala:143)
+[info] - should take nothing from the slot when the caller is interrupted while it waits for it *** FAILED ***
+[info]   HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-14722451988526708419", "helio-parquet-14242340500359332784", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-18168373537265583931", "helio-parquet-4315710851555758404") was not empty (ParquetChildProcessSpec.scala:155)
+[info] - should not deadlock when the child never reads a stdin larger than the pipe, and time out
+[info] - should ignore a broken pipe: the exit code decides
+[info] - should delete its temp dir after a normal exit, a crash and a start failure *** FAILED ***
+[info]   HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-5035864369634473440", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-6118028097595718468", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-7789237353499243245", "helio-parquet-14722451988526708419", "helio-parquet-14242340500359332784", "helio-parquet-14521377439168442983", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-18168373537265583931", "helio-parquet-4315710851555758404") was not equal to HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-7789237353499243245", "helio-parquet-14722451988526708419", "helio-parquet-14242340500359332784", "helio-parquet-14521377439168442983", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-18168373537265583931", "helio-parquet-4315710851555758404") (ParquetChildProcessSpec.scala:178)
+[info] - should turn a real JVM crash into an exit code, with no crash file in the working directory or the temp dir *** FAILED ***
+[info]   HashSet("helio-parquet-4843949561519755552", "helio-parquet-2885843911415482187", "helio-parquet-196048833158178269", "helio-parquet-5035864369634473440", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-6118028097595718468", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-7789237353499243245", "helio-parquet-14722451988526708419", "helio-parquet-14242340500359332784", "helio-parquet-14521377439168442983", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-18168373537265583931", "helio-parquet-4315710851555758404") was not equal to HashSet("helio-parquet-4843949561519755552", "helio-parquet-196048833158178269", "helio-parquet-5035864369634473440", "helio-parquet-3230917384399173387", "helio-parquet-988764181042373212", "helio-parquet-6118028097595718468", "helio-parquet-13696430557583942672", "helio-parquet-16145082118243206463", "helio-parquet-5641706791477843729", "helio-parquet-9184976597077186646", "helio-parquet-8107756444033334808", "helio-parquet-7789237353499243245", "helio-parquet-14722451988526708419", "helio-parquet-14242340500359332784", "helio-parquet-14521377439168442983", "helio-parquet-2666876428795642176", "helio-parquet-16543202577025767207", "helio-parquet-2620836124075599627", "helio-parquet-11806799003844312720", "helio-parquet-6701457856720379109", "helio-parquet-18168373537265583931", "helio-parquet-4315710851555758404") (ParquetChildProcessSpec.scala:190)
+[info] - should let only one child run at a time: a second caller waits, then gets busy
+[info] - should halt a child itself when nobody ever closes its stdin
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetHostileFileSpec:
+[info] a hostile Parquet file
+[info] - should that asks for 400 MiB of heap in one value ends the child out of memory, and is the limits error
+[info] - should that exhausts only direct memory (a 70 MiB snappy page) ends the child out of memory, from the caught error
+[info] - should that exhausts direct memory with the heap raised to 1 GiB, so only the direct limit can end it, still exits out of memory
+[info] - should whose footer claims 1.5 billion schema elements ends the child out of memory inside the footer read
+[info] - should whose schema nests 20,000 groups overflows the child's stack, which is 'not a valid Parquet file'
+[info] - should leaves no process, no crash file and no temp dir behind *** FAILED ***
+[info]   HashSet("helio-parquet-14775709230755886933", "helio-parquet-1751454521698405478", "helio-parquet-1041872320442801129", "helio-parquet-7083827521813096028", "helio-parquet-15544642889253480485", "helio-parquet-13436051862587259780", "helio-parquet-3346835595185447168", "helio-parquet-1716245037388336513", "helio-parquet-10687223645757879116", "helio-parquet-11146551311124205032", "helio-parquet-17471532175430872722", "helio-parquet-11575105170498430197", "helio-parquet-4795134490288224679", "helio-parquet-11908677113199916033", "helio-parquet-13977884769770064080", "helio-parquet-10163534951815268568", "helio-parquet-5808653091443170614") was not empty (ParquetHostileFileSpec.scala:76)
+[info] the child's footer checks
+[info] - should end with the cap exit code when the footer's row count passes the row cap (a)
+[info] - should end with the cap exit code when rows x columns passes the cell cap (b)
+[info] - should end with the cap exit code when the footer's leaf value count passes the value budget (c)
+[info] - should end with the unsupported exit code for a brotli file
+[info] - should end with the invalid exit code for a truncated file
+[info] [hel1468-guard] ScalaTest summary: failed=7 aborted=0 unreadable=0
+[info] Run completed in 23 seconds, 868 milliseconds.
+[info] Total number of tests run: 26
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 19, failed 7, canceled 0, ignored 0, pending 0
+[info] *** 7 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetChildProcessSpec
+[error] 	com.helio.services.sources.formats.ParquetHostileFileSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 26 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,151 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectFormatParserSpec:
+[info] CSV
+[info] ObjectFormatSpec:
+[info] ParquetHostileFileSpec:
+[info] ObjectFormat.resolve
+[info] ParquetChildProcessSpec:
+[info] ParquetChildProcess
+[info] a hostile Parquet file
+[info] - should give strings, with blank, quoted-empty and whitespace cells and missing trailing cells null
+[info] - should skip blank lines and not trim non-blank cells
+[info] - should read CRLF
+[info] - should return the same rows as the engine's run-path loader
+[info] - should refuse a header wider than the cell cap even with no rows, accept one at the cap
+[info] - should let an explicit format win over the extension
+[info] - should accept a data line longer than the header and keep only the header's columns
+[info] - should refuse invalid UTF-8, an empty file, a blank header and an unbalanced quote on any line
+[info] - should match the explicit format case-insensitively and trimmed
+[info] - should treat a blank explicit format as absent
+[info] JSON
+[info] - should use the key's last extension, case-insensitively, when no format is given
+[info] - should refuse an unrecognised explicit format and never fall back to the extension
+[info] - should ask for a format when the extension is unknown or missing
+[info] ObjectFormatLimits
+[info] - should name the format and every cap in one message
+[info] - should select object elements of an array, as schema inference does, and ignore the rest
+[info] - should also name the JSON value budget for the JSON formats
+[info] - should also name decoded size for Parquet
+[info] - should treat a single object as the only row and an array without objects as no rows
+[info] - should refuse a scalar top level, malformed JSON and invalid UTF-8
+[info] - should refuse a single row holding more values than the value budget, before parsing
+[info] - should default to the CSV byte, row and cell caps, the REST JSON value budget and 40 MiB of child output
+[info] - should refuse more rows than the row cap and more cells (rows x top-level keys) than the cell cap
+[info] NDJSON
+[info] - should read one object per non-blank line, LF and CRLF, skipping blank lines
+[info] - should name the 1-based line of a line that does not parse or is not an object
+[info] - should stop at the first row past the row cap, without reading what follows
+[info] - should refuse more value-budget than allowed before parsing
+[info] - should refuse invalid UTF-8
+[info] the shared bounds
+[info] - should refuse an object over the byte cap for every text format, naming the same limits
+[info] - should refuse a CSV over the row or cell cap through the CSV scan
+[info] - should resolve the format from the key when called with an explicit value and an object key
+[info] - should never throw and never put an exception, class name or stack frame in a message
+[info] ParquetParentChecksSpec:
+[info] the parent's checks on the child's output
+[info] - should start the child with exactly the resource flags and no environment variable
+[info] - should accept output inside every bound (positive control: the same child, the same caps)
+23:54:48,774 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+23:54:48,781 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42e96305 - No custom configurators were discovered as a service.
+23:54:48,781 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42e96305 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:54:48,784 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42e96305 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+23:54:48,791 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+23:54:48,794 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+23:54:48,852 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+23:54:48,854 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7f62cc50 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+23:54:48,854 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+23:54:48,858 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+23:54:48,859 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7f62cc50 - value "plain" substituted for "${LOG_APPENDER}"
+23:54:48,860 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+23:54:48,860 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+23:54:48,860 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+23:54:48,866 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+23:54:48,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+23:54:48,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+23:54:48,905 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+23:54:48,905 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7f62cc50 - value "INFO" substituted for "${LOG_LEVEL}"
+23:54:48,905 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+23:54:48,906 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7f62cc50 - value "plain" substituted for "${LOG_APPENDER}"
+23:54:48,906 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+23:54:48,907 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1d01de95 - End of configuration.
+23:54:48,907 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3dab3e34 - Registering current configuration as safe fallback point
+23:54:48,919 |-INFO in ch.qos.logback.classic.util.ContextInitializer@42e96305 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 126 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] ObjectFormatEnvelopeSpec:
+[info] the create envelope over the parse layer
+[info] - should carry a malformed object's curated message as fetchError, with no schema and the repository untouched
+[info] - should pass nothing of the parent's environment, proved by key name
+[info] - should refuse output with more JSON values than the budget, before parsing it
+[info] - should refuse output with more rows than the row cap
+[info] - should return the child's exit code and everything it wrote
+[info] - should refuse output with more cells (rows x fields) than the cell cap
+[info] the child's exit classification
+[info] - should call an out-of-memory error out of memory when it is a cause, not only when it is the top exception
+[info] - should keep a plain failure invalid and an unsupported operation unsupported (controls for the rule above)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] - should carry the limits message when a Parquet child runs out of memory (a 400 MiB value in a 13 KB file)
+[info] inference over parsed rows
+[info] ParquetRowsSpec:
+[info] Parquet rows
+[info] - should name the columns, their types and nullability for JSON, NDJSON and Parquet alike
+[info] - should map every value type from a none file
+[info] - should kill a child that passes the wall-clock limit, leave no process and no temp dir
+[info] - should that asks for 400 MiB of heap in one value ends the child out of memory, and is the limits error
+[info] - should stop a child that writes past the output cap and kill it
+[info] - should map every value type from a snappy file
+[info] - should map every value type from a gzip file
+[info] - should map every value type from a zstd file
+[info] - should kill the child at once when the waiting caller is interrupted
+[info] - should survive interrupts that keep arriving while it kills the child: Interrupted, never a throw, no process, no temp dir
+[info] - should return Interrupted at once, flag kept and nothing started, when the caller arrives already interrupted
+[info] - should read version 1 and version 2 data pages into the same rows, with boolean and nested optional columns
+[info] - should read delta-encoded columns
+[info] - should that exhausts only direct memory (a 70 MiB snappy page) ends the child out of memory, from the caught error
+[info] - should refuse a brotli file as an unsupported feature
+[info] - should take nothing from the slot when the caller is interrupted while it waits for it
+[info] - should refuse an encrypted file, with an encrypted footer or with a plaintext footer, as an unsupported feature
+[info] - should refuse a truncated file and arbitrary bytes as not a valid Parquet file
+[info] - should reject non-Parquet bytes and a bad footer length before starting any process
+[info] - should give a curated error, not a crash, when the child cannot be started
+[info] - should that exhausts direct memory with the heap raised to 1 GiB, so only the direct limit can end it, still exits out of memory
+[info] - should never trust the output of a child that did not exit 0, however well-formed it looks
+[info] - should not deadlock when the child never reads a stdin larger than the pipe, and time out
+[info] - should ignore a broken pipe: the exit code decides
+[info] - should whose footer claims 1.5 billion schema elements ends the child out of memory inside the footer read
+[info] - should delete its temp dir after a normal exit, a crash and a start failure
+[info] - should refuse more rows than the row cap, from the footer, with the limits message
+[info] - should turn a real JVM crash into an exit code, with no crash file in the working directory or the temp dir
+[info] - should refuse more cells (rows x columns) than the cell cap
+[info] - should refuse a file whose output holds more JSON values than the value budget
+[info] - should whose schema nests 20,000 groups overflows the child's stack, which is 'not a valid Parquet file'
+[info] - should refuse a file whose child output passes the output cap, and stop the child
+[info] - should refuse a Parquet object over the byte cap without starting a process
+[info] - should let only one child run at a time: a second caller waits, then gets busy
+[info] - should leaves no process, no crash file and no temp dir behind
+[info] the child's footer checks
+[info] - should end with the cap exit code when the footer's row count passes the row cap (a)
+[info] - should halt a child itself when nobody ever closes its stdin
+[info] - should end with the cap exit code when rows x columns passes the cell cap (b)
+[info] - should end with the cap exit code when the footer's leaf value count passes the value budget (c)
+[info] - should end with the unsupported exit code for a brotli file
+[info] - should end with the invalid exit code for a truncated file
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 14 seconds, 482 milliseconds.
+[info] Total number of tests run: 83
+[info] Suites: completed 7, aborted 0
+[info] Tests: succeeded 83, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 16 s, cache 77%, 28 disk cache hits, 8 onsite tasks
