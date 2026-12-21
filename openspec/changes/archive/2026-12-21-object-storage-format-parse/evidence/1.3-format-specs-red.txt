@@ -1,0 +1,311 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 7 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:3:43: object ObjectFormatLimits is not a member of package com.helio.services.sources.formats
+[error] import com.helio.services.sources.formats.ObjectFormatLimits.Caps
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:14:35: not found: type ObjectFormat
+[error]   private def parse(s: String, f: ObjectFormat, caps: Caps = Caps.Default) = ObjectFormatParser.parse(b(s), f, caps)
+[error]                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:14:55: not found: type Caps
+[error]   private def parse(s: String, f: ObjectFormat, caps: Caps = Caps.Default) = ObjectFormatParser.parse(b(s), f, caps)
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:14:78: not found: value ObjectFormatParser
+[error]   private def parse(s: String, f: ObjectFormat, caps: Caps = Caps.Default) = ObjectFormatParser.parse(b(s), f, caps)
+[error]                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:14:62: not found: value Caps
+[error]   private def parse(s: String, f: ObjectFormat, caps: Caps = Caps.Default) = ObjectFormatParser.parse(b(s), f, caps)
+[error]                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:34:44: object CsvRowParser is not a member of package com.helio.domain.engine
+[error]       val engine = com.helio.domain.engine.CsvRowParser.loadCsvRowsFromBytes(b(csv))
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:39:12: not found: value ObjectFormatParser
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x61, 0x2c, 0x62, 0x0a, 0xff.toByte), ObjectFormat.Csv)) should include("UTF-8")
+[error]            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:39:87: not found: value ObjectFormat
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x61, 0x2c, 0x62, 0x0a, 0xff.toByte), ObjectFormat.Csv)) should include("UTF-8")
+[error]                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:60:12: not found: value ObjectFormatParser
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x5b, 0xff.toByte), ObjectFormat.Json)) should include("UTF-8")
+[error]            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:60:69: not found: value ObjectFormat
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x5b, 0xff.toByte), ObjectFormat.Json)) should include("UTF-8")
+[error]                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:63:18: not found: value Caps
+[error]       val caps = Caps.Default.copy(maxJsonValues = 100)
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:63:36: not found: value maxJsonValues
+[error]       val caps = Caps.Default.copy(maxJsonValues = 100)
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:65:24: not found: value ObjectFormat
+[error]       left(parse(wide, ObjectFormat.Json, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, caps)
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:65:59: not found: value ObjectFormatLimits
+[error]       left(parse(wide, ObjectFormat.Json, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, caps)
+[error]                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:65:86: not found: value ObjectFormat
+[error]       left(parse(wide, ObjectFormat.Json, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, caps)
+[error]                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:66:19: not found: value ObjectFormat
+[error]       parse(wide, ObjectFormat.Json, caps.copy(maxJsonValues = 1000)).isRight shouldBe true
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:70:16: not found: value Caps
+[error]       val c1 = Caps.Default.copy(maxRows = 4)
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:70:34: not found: value maxRows
+[error]       val c1 = Caps.Default.copy(maxRows = 4)
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:71:24: not found: value ObjectFormat
+[error]       left(parse(rows, ObjectFormat.Json, c1)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c1)
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:71:57: not found: value ObjectFormatLimits
+[error]       left(parse(rows, ObjectFormat.Json, c1)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c1)
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:71:84: not found: value ObjectFormat
+[error]       left(parse(rows, ObjectFormat.Json, c1)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c1)
+[error]                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:72:16: not found: value Caps
+[error]       val c2 = Caps.Default.copy(maxCells = 9)
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:72:34: not found: value maxCells
+[error]       val c2 = Caps.Default.copy(maxCells = 9)
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:73:24: not found: value ObjectFormat
+[error]       left(parse(rows, ObjectFormat.Json, c2)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c2)
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:73:57: not found: value ObjectFormatLimits
+[error]       left(parse(rows, ObjectFormat.Json, c2)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c2)
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:73:84: not found: value ObjectFormat
+[error]       left(parse(rows, ObjectFormat.Json, c2)) shouldBe ObjectFormatLimits.message(ObjectFormat.Json, c2)
+[error]                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:74:19: not found: value ObjectFormat
+[error]       parse(rows, ObjectFormat.Json, Caps.Default.copy(maxRows = 5, maxCells = 10)).isRight shouldBe true
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:74:38: not found: value Caps
+[error]       parse(rows, ObjectFormat.Json, Caps.Default.copy(maxRows = 5, maxCells = 10)).isRight shouldBe true
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:74:56: not found: value maxRows
+[error]       parse(rows, ObjectFormat.Json, Caps.Default.copy(maxRows = 5, maxCells = 10)).isRight shouldBe true
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:74:69: not found: value maxCells
+[error]       parse(rows, ObjectFormat.Json, Caps.Default.copy(maxRows = 5, maxCells = 10)).isRight shouldBe true
+[error]                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:87:18: not found: value Caps
+[error]       val caps = Caps.Default.copy(maxRows = 2)
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:87:36: not found: value maxRows
+[error]       val caps = Caps.Default.copy(maxRows = 2)
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:89:65: not found: value ObjectFormat
+[error]       val r = parse("{\"a\":1}\n{\"a\":2}\n{\"a\":3}\n{oops\n", ObjectFormat.Ndjson, caps)
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:90:24: not found: value ObjectFormatLimits
+[error]       left(r) shouldBe ObjectFormatLimits.message(ObjectFormat.Ndjson, caps)
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:90:51: not found: value ObjectFormat
+[error]       left(r) shouldBe ObjectFormatLimits.message(ObjectFormat.Ndjson, caps)
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:93:18: not found: value Caps
+[error]       val caps = Caps.Default.copy(maxJsonValues = 5)
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:93:36: not found: value maxJsonValues
+[error]       val caps = Caps.Default.copy(maxJsonValues = 5)
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:94:47: not found: value ObjectFormat
+[error]       left(parse("{\"a\":[1,2,3,4,5,6,7]}\n", ObjectFormat.Ndjson, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Ndjson, caps)
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:94:84: not found: value ObjectFormatLimits
+[error]       left(parse("{\"a\":[1,2,3,4,5,6,7]}\n", ObjectFormat.Ndjson, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Ndjson, caps)
+[error]                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:94:111: not found: value ObjectFormat
+[error]       left(parse("{\"a\":[1,2,3,4,5,6,7]}\n", ObjectFormat.Ndjson, caps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Ndjson, caps)
+[error]                                                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:97:12: not found: value ObjectFormatParser
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x7b, 0xff.toByte), ObjectFormat.Ndjson)) should include("UTF-8")
+[error]            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:97:69: not found: value ObjectFormat
+[error]       left(ObjectFormatParser.parse(Array[Byte](0x7b, 0xff.toByte), ObjectFormat.Ndjson)) should include("UTF-8")
+[error]                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ParquetTestSupport.scala:30:17: not found: value ParquetChildProcess
+[error]   def settings: ParquetChildProcess.Settings = ParquetChildProcess.Settings.Default.copy(classPath = testClassPath)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:103:18: not found: value Caps
+[error]       val caps = Caps.Default.copy(maxBytes = 10)
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:103:36: not found: value maxBytes
+[error]       val caps = Caps.Default.copy(maxBytes = 10)
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:104:21: not found: value ObjectFormat
+[error]       for (f <- Seq(ObjectFormat.Csv, ObjectFormat.Json, ObjectFormat.Ndjson, ObjectFormat.Parquet))
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:104:39: not found: value ObjectFormat
+[error]       for (f <- Seq(ObjectFormat.Csv, ObjectFormat.Json, ObjectFormat.Ndjson, ObjectFormat.Parquet))
+[error]                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:104:58: not found: value ObjectFormat
+[error]       for (f <- Seq(ObjectFormat.Csv, ObjectFormat.Json, ObjectFormat.Ndjson, ObjectFormat.Parquet))
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:104:79: not found: value ObjectFormat
+[error]       for (f <- Seq(ObjectFormat.Csv, ObjectFormat.Json, ObjectFormat.Ndjson, ObjectFormat.Parquet))
+[error]                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:109:21: not found: value Caps
+[error]       val rowCaps = Caps.Default.copy(maxRows = 2)
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:109:39: not found: value maxRows
+[error]       val rowCaps = Caps.Default.copy(maxRows = 2)
+[error]                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:110:23: not found: value ObjectFormat
+[error]       left(parse(csv, ObjectFormat.Csv, rowCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, rowCaps)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:110:60: not found: value ObjectFormatLimits
+[error]       left(parse(csv, ObjectFormat.Csv, rowCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, rowCaps)
+[error]                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:110:87: not found: value ObjectFormat
+[error]       left(parse(csv, ObjectFormat.Csv, rowCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, rowCaps)
+[error]                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:111:22: not found: value Caps
+[error]       val cellCaps = Caps.Default.copy(maxCells = 5)
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:111:40: not found: value maxCells
+[error]       val cellCaps = Caps.Default.copy(maxCells = 5)
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:112:23: not found: value ObjectFormat
+[error]       left(parse(csv, ObjectFormat.Csv, cellCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, cellCaps)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:112:61: not found: value ObjectFormatLimits
+[error]       left(parse(csv, ObjectFormat.Csv, cellCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, cellCaps)
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:112:88: not found: value ObjectFormat
+[error]       left(parse(csv, ObjectFormat.Csv, cellCaps)) shouldBe ObjectFormatLimits.message(ObjectFormat.Csv, cellCaps)
+[error]                                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:113:18: not found: value ObjectFormat
+[error]       parse(csv, ObjectFormat.Csv, Caps.Default.copy(maxRows = 3, maxCells = 6)).isRight shouldBe true
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:113:36: not found: value Caps
+[error]       parse(csv, ObjectFormat.Csv, Caps.Default.copy(maxRows = 3, maxCells = 6)).isRight shouldBe true
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:113:54: not found: value maxRows
+[error]       parse(csv, ObjectFormat.Csv, Caps.Default.copy(maxRows = 3, maxCells = 6)).isRight shouldBe true
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:113:67: not found: value maxCells
+[error]       parse(csv, ObjectFormat.Csv, Caps.Default.copy(maxRows = 3, maxCells = 6)).isRight shouldBe true
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:116:7: not found: value ObjectFormatParser
+[error]       ObjectFormatParser.parse(b("""{"a":1}"""), None, "x/y.json", Caps.Default) shouldBe Right(Vector(obj("a" -> JsNumber(1))))
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:116:68: not found: value Caps
+[error]       ObjectFormatParser.parse(b("""{"a":1}"""), None, "x/y.json", Caps.Default) shouldBe Right(Vector(obj("a" -> JsNumber(1))))
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:117:7: not found: value ObjectFormatParser
+[error]       ObjectFormatParser.parse(b("""{"a":1}"""), Some("ndjson"), "x/y.csv", Caps.Default) shouldBe Right(Vector(obj("a" -> JsNumber(1))))
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:117:77: not found: value Caps
+[error]       ObjectFormatParser.parse(b("""{"a":1}"""), Some("ndjson"), "x/y.csv", Caps.Default) shouldBe Right(Vector(obj("a" -> JsNumber(1))))
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:118:7: not found: value ObjectFormatParser
+[error]       ObjectFormatParser.parse(b("x"), Some("xml"), "x/y.csv", Caps.Default).isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:118:64: not found: value Caps
+[error]       ObjectFormatParser.parse(b("x"), Some("xml"), "x/y.csv", Caps.Default).isLeft shouldBe true
+[error]                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:121:37: not found: type ObjectFormat
+[error]       val inputs: Seq[(Array[Byte], ObjectFormat)] = Seq(
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:122:42: not found: value ObjectFormat
+[error]         (Array[Byte](0xff.toByte, 0x00), ObjectFormat.Csv), (b("{{{{"), ObjectFormat.Json), (b("{{{{\n"), ObjectFormat.Ndjson),
+[error]                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:122:73: not found: value ObjectFormat
+[error]         (Array[Byte](0xff.toByte, 0x00), ObjectFormat.Csv), (b("{{{{"), ObjectFormat.Json), (b("{{{{\n"), ObjectFormat.Ndjson),
+[error]                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:122:107: not found: value ObjectFormat
+[error]         (Array[Byte](0xff.toByte, 0x00), ObjectFormat.Csv), (b("{{{{"), ObjectFormat.Json), (b("{{{{\n"), ObjectFormat.Ndjson),
+[error]                                                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:123:25: not found: value ObjectFormat
+[error]         (b("[" * 5000), ObjectFormat.Json), (Array.emptyByteArray, ObjectFormat.Json), (b("PAR1"), ObjectFormat.Parquet),
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:123:68: not found: value ObjectFormat
+[error]         (b("[" * 5000), ObjectFormat.Json), (Array.emptyByteArray, ObjectFormat.Json), (b("PAR1"), ObjectFormat.Parquet),
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:123:100: not found: value ObjectFormat
+[error]         (b("[" * 5000), ObjectFormat.Json), (Array.emptyByteArray, ObjectFormat.Json), (b("PAR1"), ObjectFormat.Parquet),
+[error]                                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:124:23: not found: value ObjectFormat
+[error]         (b("a\n\"b"), ObjectFormat.Csv), (b("x"), ObjectFormat.Parquet)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:124:51: not found: value ObjectFormat
+[error]         (b("a\n\"b"), ObjectFormat.Csv), (b("x"), ObjectFormat.Parquet)
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:127:17: not found: value ObjectFormatParser
+[error]         val r = ObjectFormatParser.parse(bytes, f, Caps.Default, ParquetTestSupport.settings)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatParserSpec.scala:127:52: not found: value Caps
+[error]         val r = ObjectFormatParser.parse(bytes, f, Caps.Default, ParquetTestSupport.settings)
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:12:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("ndjson"), "exports/data.json") shouldBe Right(ObjectFormat.Ndjson)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:12:80: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("ndjson"), "exports/data.json") shouldBe Right(ObjectFormat.Ndjson)
+[error]                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:16:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("  PaRqUeT "), "x.csv") shouldBe Right(ObjectFormat.Parquet)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:16:72: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("  PaRqUeT "), "x.csv") shouldBe Right(ObjectFormat.Parquet)
+[error]                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:20:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("   "), "a/b.csv") shouldBe Right(ObjectFormat.Csv)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:20:67: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some("   "), "a/b.csv") shouldBe Right(ObjectFormat.Csv)
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:21:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some(""), "a/b.jsonl") shouldBe Right(ObjectFormat.Ndjson)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:21:66: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(Some(""), "a/b.jsonl") shouldBe Right(ObjectFormat.Ndjson)
+[error]                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:25:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "exports/DATA.PARQUET") shouldBe Right(ObjectFormat.Parquet)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:25:73: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "exports/DATA.PARQUET") shouldBe Right(ObjectFormat.Parquet)
+[error]                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:26:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "a.b/c.tar.json") shouldBe Right(ObjectFormat.Json)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:26:67: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "a.b/c.tar.json") shouldBe Right(ObjectFormat.Json)
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:27:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.NdJson") shouldBe Right(ObjectFormat.Ndjson)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:27:61: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.NdJson") shouldBe Right(ObjectFormat.Ndjson)
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:28:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.jsonl") shouldBe Right(ObjectFormat.Ndjson)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:28:60: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.jsonl") shouldBe Right(ObjectFormat.Ndjson)
+[error]                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:29:7: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.csv") shouldBe Right(ObjectFormat.Csv)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:29:58: not found: value ObjectFormat
+[error]       ObjectFormat.resolve(None, "x.csv") shouldBe Right(ObjectFormat.Csv)
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:33:20: not found: value ObjectFormat
+[error]       val result = ObjectFormat.resolve(Some("xml"), "exports/data.csv")
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/src/test/scala/com/helio/services/sources/formats/ObjectFormatSpec.scala:40:22: not found: value ObjectFormat
+[error]         val result = ObjectFormat.resolve(None, key)
+[error]                      ^
+[error] 100 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.services.sources.formats.*
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.services.sources.formats.*
+[error] Available tests:

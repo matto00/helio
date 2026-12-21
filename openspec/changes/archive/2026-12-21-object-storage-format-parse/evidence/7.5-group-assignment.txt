@@ -1,0 +1,7 @@
+ObjectFormatEnvelopeSpec 3
+ObjectFormatParserSpec 2
+ObjectFormatSpec 3
+ParquetChildProcessSpec 0
+ParquetHostileFileSpec 7
+ParquetParentChecksSpec 2
+ParquetRowsSpec 6

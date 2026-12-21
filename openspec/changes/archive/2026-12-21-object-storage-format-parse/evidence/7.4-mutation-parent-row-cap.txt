@@ -1,0 +1,30 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetParentChecksSpec:
+[info] the parent's checks on the child's output
+[info] - should accept output inside every bound (positive control: the same child, the same caps)
+[info] - should refuse output with more JSON values than the budget, before parsing it
+[info] - should refuse output with more rows than the row cap *** FAILED ***
+[info]   Right(Vector({"a":1}, {"a":1}, {"a":1}, {"a":1})) was not equal to Left("Parquet object is too large: objects are limited to 0 MiB (1000000 bytes), 3 rows and 5 cells (rows x columns), 20 values, and a Parquet file must also fit in memory once decoded (a small file can decode to far more than its size)") (ParquetParentChecksSpec.scala:34)
+[info] - should refuse output with more cells (rows x fields) than the cell cap
+[info] the child's exit classification
+[info] - should call an out-of-memory error out of memory when it is a cause, not only when it is the top exception
+[info] - should keep a plain failure invalid and an unsupported operation unsupported (controls for the rule above)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 818 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetParentChecksSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

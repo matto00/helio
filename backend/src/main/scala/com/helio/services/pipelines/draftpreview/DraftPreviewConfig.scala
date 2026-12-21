@@ -20,8 +20,8 @@ object DraftPreviewConfig {
   val DefaultMaterializeGraceMillis: Long = 5000L
   val DefaultMaxInFlightPerPrincipal: Int = 2
 
-  /** design.md D7: `min(8, floor(192 MB / peak))`, where 192 MB is 25 % of the production heap (`-XX:MaxRAMPercentage=75.0` in the
-   *  `Dockerfile` over the container memory in `infra/deploy-backend.sh` and the CD workflow: 1 GiB when this budget was sized, 2 GiB since HEL-1961, i.e. a 1,536 MB heap; the 192 MB budget is unchanged) and `peak` is the MAXIMUM over the worst request shapes (chain, comb,
+  /** design.md D7: `min(8, floor(192 MB / peak))`, where 192 MB is 25 % of the production heap (`-XX:MaxRAMPercentage=50.0` in the
+   *  `Dockerfile` over the container memory in `infra/deploy-backend.sh` and the CD workflow: 1 GiB at 75% when this budget was sized, 2 GiB at 75% since HEL-1961, 3 GiB at 50% since HEL-578, i.e. a 1,536 MB heap; the 192 MB budget is unchanged) and `peak` is the MAXIMUM over the worst request shapes (chain, comb,
    *  lane-held, select-held, fresh-chain, doubling-5/6, and the four fan-out shapes) that `DraftPreviewHeapSpec` measures (evidence: `heap-measurement.txt`); it fails if this constant stops matching
    *  the formula or the maximum passes 96 MB. The bound is enforced and measured, not proven for every request the caps allow
    *  (owner rulings C6, C7): the draft walk finishes leaf children first, frames are released once unneeded (`retainOnly`),

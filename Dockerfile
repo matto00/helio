@@ -50,11 +50,14 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s \
   CMD wget -qO- http://localhost:8080/health || exit 1
 
+# HEL-578: 50% of the 3 GiB production container (`--memory=3Gi`) is the same 1,536 MB heap as 75% of 2 GiB was; the other half
+# holds the JVM's own non-heap memory and the one short-lived Parquet child JVM (up to ~640 MiB). Change the container memory and
+# these percentages together: `npm run check:cloud-run-cpu` checks that memory x MaxRAMPercentage stays 1,536 MiB.
 # JPMS --add-opens flags mirror backend/build.sbt — required for Spark 3.5.x on Java 17+
 ENTRYPOINT ["java", \
   "-XX:+UseContainerSupport", \
-  "-XX:MaxRAMPercentage=75.0", \
-  "-XX:InitialRAMPercentage=50.0", \
+  "-XX:MaxRAMPercentage=50.0", \
+  "-XX:InitialRAMPercentage=33.3", \
   "-XX:+ExitOnOutOfMemoryError", \
   "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED", \
   "--add-opens=java.base/java.lang=ALL-UNNAMED", \

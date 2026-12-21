@@ -321,7 +321,14 @@ lazy val root = (project in file("."))
         exclude("com.typesafe.akka", "akka-stream_2.13")
         exclude("com.typesafe.akka", "akka-slf4j_2.13")
         exclude("org.slf4j", "slf4j-log4j12")
-        exclude("org.apache.logging.log4j", "log4j-slf4j2-impl")
+        exclude("org.apache.logging.log4j", "log4j-slf4j2-impl"),
+      // HEL-578: the Parquet reader, declared on its own because the object-format parse layer reads Parquet in a child
+      // JVM and must not stop having it if Spark leaves. TRACK SPARK: keep this equal to the parquet-hadoop version
+      // spark-sql 3.5.9 resolves (1.13.1); a different version here would change the jar Spark's own code runs against.
+      // The one transitive Spark does not already bring is commons-pool 1.6 (not used by the read path); excluded so the
+      // SBOM component set is unchanged.
+      "org.apache.parquet" % "parquet-hadoop" % "1.13.1"
+        exclude("commons-pool", "commons-pool")
     ),
     // HEL-452: Pin Jackson to a single patched version across all artifacts on the
     // classpath (Spark 3.5.x and logstash-logback-encoder 7.4 both link Jackson).

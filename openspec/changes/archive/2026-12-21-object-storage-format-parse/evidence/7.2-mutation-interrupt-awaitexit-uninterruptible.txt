@@ -1,0 +1,38 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetChildProcessSpec:
+[info] ParquetChildProcess
+[info] - should start the child with exactly the resource flags and no environment variable
+[info] - should pass nothing of the parent's environment, proved by key name
+[info] - should return the child's exit code and everything it wrote
+[info] - should kill a child that passes the wall-clock limit, leave no process and no temp dir
+[info] - should stop a child that writes past the output cap and kill it
+[info] - should kill the child at once when the waiting caller is interrupted
+[info] - should survive interrupts that keep arriving while it kills the child: Interrupted, never a throw, no process, no temp dir *** FAILED ***
+[info]   Vector(Right(Interrupted), Left(java.lang.InterruptedException), Right(Interrupted), Left(java.lang.InterruptedException), Right(Interrupted), Right(Interrupted), Left(java.lang.InterruptedException), Left(java.lang.InterruptedException), Left(java.lang.InterruptedException), Right(Interrupted)) was not equal to Vector(Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted), Right(Interrupted)) (ParquetChildProcessSpec.scala:131)
+[info] - should return Interrupted at once, flag kept and nothing started, when the caller arrives already interrupted
+[info] - should take nothing from the slot when the caller is interrupted while it waits for it
+[info] - should not deadlock when the child never reads a stdin larger than the pipe, and time out
+[info] - should ignore a broken pipe: the exit code decides
+[info] - should delete its temp dir after a normal exit, a crash and a start failure
+[info] - should turn a real JVM crash into an exit code, with no crash file in the working directory or the temp dir
+[info] - should let only one child run at a time: a second caller waits, then gets busy
+[info] - should halt a child itself when nobody ever closes its stdin
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 758 milliseconds.
+[info] Total number of tests run: 15
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 14, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetChildProcessSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,45 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectFormatParserSpec:
+[info] CSV
+[info] - should give strings, with blank, quoted-empty and whitespace cells and missing trailing cells null
+[info] - should skip blank lines and not trim non-blank cells
+[info] - should read CRLF
+[info] - should return the same rows as the engine's run-path loader
+[info] - should refuse invalid UTF-8, an empty file, a blank header and an unbalanced quote on any line
+[info] JSON
+[info] - should select object elements of an array, as schema inference does, and ignore the rest
+[info] - should treat a single object as the only row and an array without objects as no rows
+[info] - should refuse a scalar top level, malformed JSON and invalid UTF-8
+[info] - should refuse a single row holding more values than the value budget, before parsing
+[info] - should refuse more rows than the row cap and more cells (rows x top-level keys) than the cell cap
+[info] NDJSON
+[info] - should read one object per non-blank line, LF and CRLF, skipping blank lines
+[info] - should name the 1-based line of a line that does not parse or is not an object
+[info] - should stop at the first row past the row cap, without reading what follows *** FAILED ***
+[info]   "NDJSON [line 4 is not a valid JSON object]" was not equal to "NDJSON [object is too large: objects are limited to 15 MiB (15728640 bytes), 2 rows and 300000 cells (rows x columns) and 750000 JSON values]" (ObjectFormatParserSpec.scala:91)
+[info] - should refuse more value-budget than allowed before parsing
+[info] - should refuse invalid UTF-8
+[info] the shared bounds
+[info] - should refuse an object over the byte cap for every text format, naming the same limits
+[info] - should refuse a CSV over the row or cell cap through the CSV scan
+[info] - should resolve the format from the key when called with an explicit value and an object key
+[info] - should never throw and never put an exception, class name or stack frame in a message
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 563 milliseconds.
+[info] Total number of tests run: 19
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 18, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ObjectFormatParserSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

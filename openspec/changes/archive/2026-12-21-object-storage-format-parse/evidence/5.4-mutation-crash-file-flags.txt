@@ -1,0 +1,36 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/object-storage-format-parse/hel-578/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParquetChildProcessSpec:
+[info] ParquetChildProcess
+[info] - should start the child with exactly the resource flags and no environment variable *** FAILED ***
+[info]   HashSet("-XX:-DumpReplayDataOnError", "-XX:ReservedCodeCacheSize=32m", "-Djdk.net.hosts.file=/dev/null", "-XX:+UseSerialGC", "-XX:MaxMetaspaceSize=96m", "-XX:+ExitOnOutOfMemoryError", "-Xlog:disable", "-XX:TieredStopAtLevel=1", "-XX:-UsePerfData", "-XX:+DisplayVMOutputToStderr", "-Djava.io.tmpdir=/tmp/helio-parquet-12737684465296402581", "-Xss1m", "-XX:MaxDirectMemorySize=64m", "-Dlogback.configurationFile=/tmp/helio-parquet-12737684465296402581/logback.xml", "-Xmx256m") did not contain all of ("-Xmx256m", "-Xss1m", "-XX:MaxDirectMemorySize=64m", "-XX:MaxMetaspaceSize=96m", "-XX:ReservedCodeCacheSize=32m", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-XX:-UsePerfData", "-XX:+ExitOnOutOfMemoryError", "-XX:-CreateCoredumpOnCrash", "-XX:-DumpReplayDataOnError", "-XX:+DisplayVMOutputToStderr", "-Xlog:disable", "-Djdk.net.hosts.file=/dev/null") (ParquetChildProcessSpec.scala:50)
+[info] - should pass nothing of the parent's environment, proved by key name
+[info] - should return the child's exit code and everything it wrote
+[info] - should kill a child that passes the wall-clock limit, leave no process and no temp dir
+[info] - should stop a child that writes past the output cap and kill it
+[info] - should kill the child at once when the waiting caller is interrupted
+[info] - should not deadlock when the child never reads a stdin larger than the pipe, and time out
+[info] - should ignore a broken pipe: the exit code decides
+[info] - should delete its temp dir after a normal exit, a crash and a start failure
+[info] - should turn a real JVM crash into an exit code, with no crash file in the working directory or the temp dir *** FAILED ***
+[info]   HashSet("osv-scanner.toml", "project", ".env", "src", "target", "scripts", ".env.example", "hs_err_pid237386.log", "README.md", "build.sbt", ".sbtopts") was not equal to HashSet("osv-scanner.toml", "project", "README.md", ".env", "src", "target", "scripts", ".env.example", "build.sbt", ".sbtopts") (ParquetChildProcessSpec.scala:128)
+[info] - should let only one child run at a time: a second caller waits, then gets busy
+[info] - should halt a child itself when nobody ever closes its stdin
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 10 seconds, 93 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 10, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.formats.ParquetChildProcessSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 12 s, cache 93%, 27 disk cache hits, 2 onsite tasks

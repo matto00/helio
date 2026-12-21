@@ -92,6 +92,29 @@ row-shape seam. The in-unit run path, the paged path (through `toRowsEither`), s
 all reach it. `rows` takes no config today; a row-shape option has to widen its signature and its call sites.
 Nested-JSON flattening is not here: it is `domain/engine/JsonFlattener`.
 
+## Parsing object bytes (HEL-578)
+
+An object-storage connector (GCS, S3) turns the bytes of one stored object into rows with
+`services/sources/formats/ObjectFormatParser.parse(bytes, explicitFormat, objectKey, caps)`: CSV, JSON, NDJSON and Parquet,
+one JSON object per row, `Left(curated message)` for the fetch-error envelope (`CreateSourceEnvelope` forwards it unmodified).
+The format is the explicit setting, else the key's extension (`.csv`, `.json`, `.ndjson`, `.jsonl`, `.parquet`). CSV is read by
+the pipeline run's own loader (`domain/engine/CsvRowParser`) and refuses an unbalanced quote that the run path tolerates; row
+objects do not keep column order.
+
+Parquet is decoded in a short-lived child JVM (`ParquetChildProcess`), never in the server: its own heap, stack and off-heap
+limits, a 10 s wall clock, an empty environment, one child at a time. A hostile file ends in a curated error and the server keeps
+serving. That is why the container is 3 GiB (`docs/deployment.md`).
+
+The caller contract (the layer cannot bound bytes its caller already holds):
+
+- Refuse an object over `caps.maxBytes` before reading it.
+- Read and parse inside `largeReadGate.withPermit(caps.maxBytes, <the system default read limit>)`, so one permit covers the
+  object's bytes and the rows: a permit is only taken when the limit passed is above the default.
+- `parse` blocks: up to 15 s for Parquet (the child's 10 s clock plus up to 5 s waiting for the one child slot), and the permit
+  itself can take another 30 s first, so 45 s in all, which is over Pekko's 20 s request timeout. Call it on a blocking
+  dispatcher, not an actor or a route thread.
+- Register `ObjectFormatLimits.message` with `isLimitError` where a caller classifies limit errors.
+
 ## Sync marker
 
 `SyncMarker` (`Since(Instant)` or `Cursor(String)`) is an optional trailing parameter, default none, on SPI `fetch`,

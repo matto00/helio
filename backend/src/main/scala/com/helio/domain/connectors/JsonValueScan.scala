@@ -9,7 +9,7 @@ import org.apache.pekko.util.ByteString
  *
  *  An object key is not a value. A string is only counted once the next significant byte shows it is not followed by `:`. The scan
  *  does not validate the JSON (a malformed body fails later, in the parser, exactly as before). */
-private[connectors] object JsonValueScan {
+private[helio] object JsonValueScan {
 
   private val BufferSize = 8192
 
