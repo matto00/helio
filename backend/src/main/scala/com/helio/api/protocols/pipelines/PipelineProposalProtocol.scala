@@ -67,7 +67,9 @@ final case class ProposalRestApiConfig(
     rateLimit: Option[JsValue] = None,
     // HEL-1012: the raw per-source row cap and 2xx body limit, carried unchanged to the created source and validated by `RestApiConfigPayload.validateLimits`.
     rowCap: Option[JsValue] = None,
-    maxResponseBytes: Option[JsValue] = None
+    maxResponseBytes: Option[JsValue] = None,
+    // HEL-504: how the value at `rootSelector` becomes row objects (`"header_row"`), carried unchanged to the created source and validated by `RestApiConfigPayload`.
+    rowShape: Option[String] = None
 )
 
 /** `retrievalInstructions` is model-authored prose describing where a human
@@ -111,7 +113,8 @@ object ProposalRestApiConfig {
       pagination      = cfg.pagination,
       rateLimit       = cfg.rateLimit,
       rowCap          = cfg.rowCap,
-      maxResponseBytes = cfg.maxResponseBytes
+      maxResponseBytes = cfg.maxResponseBytes,
+      rowShape        = cfg.rowShape
     )
 }
 
@@ -175,7 +178,7 @@ trait PipelineProposalProtocol
   implicit val newConnectorDraftFormat: RootJsonFormat[NewConnectorDraft] =
     jsonFormat6(NewConnectorDraft.apply)
   implicit val proposalRestApiConfigFormat: RootJsonFormat[ProposalRestApiConfig] =
-    jsonFormat15(ProposalRestApiConfig.apply)
+    jsonFormat16(ProposalRestApiConfig.apply)
 
   /** Hand-written (not `jsonFormatN`) so the writer can pick whichever of the
    *  four per-kind `Option` fields is populated and serialize *that one* to

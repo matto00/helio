@@ -219,6 +219,11 @@
                 "maximum": 16777216,
                 "description": "HEL-1012: this source's 2xx body limit in bytes (default 8 MiB); out of range is a 400, never clamped."
               },
+              "rowShape": {
+                "type": ["string", "null"],
+                "enum": ["header_row", null],
+                "description": "HEL-504: how the value at `rootSelector` becomes row objects (see data-source.schema.json); not allowed together with `pagination`."
+              },
               "auth": {},
               "parameters": { "type": ["object", "null"] }
             },

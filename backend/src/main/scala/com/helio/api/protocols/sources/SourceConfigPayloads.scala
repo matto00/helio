@@ -59,7 +59,9 @@ final case class RestApiConfigPayload(
     rateLimit: Option[JsValue] = None,
     // HEL-1012: the raw per-source row cap and 2xx body limit, validated by the write functions and read type-only on stored decode.
     rowCap: Option[JsValue] = None,
-    maxResponseBytes: Option[JsValue] = None
+    maxResponseBytes: Option[JsValue] = None,
+    // HEL-504: how the value at the root selector becomes row objects (`"header_row"`); a plain string on the wire (spray-json ignores defaults).
+    rowShape: Option[String] = None
 )
 
 object SqlSourceConfigPayload {
@@ -176,13 +178,31 @@ object RestApiConfigPayload {
     )
 
   /** Write path: everything, limits included, type and range. */
-  def toDomain(p: RestApiConfigPayload): Either[String, RestApiConfig] = build(p, validateLimits)
+  def toDomain(p: RestApiConfigPayload): Either[String, RestApiConfig] = build(p, validateLimits, write = true)
 
   /** Stored decode: exactly [[toDomain]] minus the two limit RANGE checks (they stay type-checked), so `decodeRest` loses none of its
    *  other validation (pagination, rateLimit, auth, connector id) and a stored value over a lowered ceiling still decodes. */
-  def toDomainStored(p: RestApiConfigPayload): Either[String, RestApiConfig] = build(p, parseLimits)
+  def toDomainStored(p: RestApiConfigPayload): Either[String, RestApiConfig] = build(p, parseLimits, write = false)
 
-  private def build(p: RestApiConfigPayload, limits: RestApiConfigPayload => Either[String, (Option[Int], Option[Long])]): Either[String, RestApiConfig] =
+  /** HEL-504 D4: write path, an unknown `rowShape` is a message naming it, and `rowShape` with `pagination` is refused (every page would start with a
+   *  header row). Stored decode stays total: an unknown stored value reads as no row shape. */
+  def validateRowShape(p: RestApiConfigPayload, write: Boolean = true): Either[String, Option[RowShape]] =
+    p.rowShape match {
+      case None => Right(None)
+      case Some(raw) =>
+        RowShape.parse(raw) match {
+          case Some(_) if write && p.pagination.exists(_ != JsNull) => Left("rowShape cannot be combined with pagination: every page would start with a header row")
+          case Some(shape)                                          => Right(Some(shape))
+          case None if write => Left(s"rowShape must be one of: ${RowShape.All.map(s => "\"" + s.wire + "\"").mkString(", ")}")
+          case None          => Right(None)
+        }
+    }
+
+  private def build(
+      p: RestApiConfigPayload,
+      limits: RestApiConfigPayload => Either[String, (Option[Int], Option[Long])],
+      write: Boolean
+  ): Either[String, RestApiConfig] =
     if (p.auth.isDefined)
       Left("auth is not accepted on a REST source — auth lives on the referenced Connector")
     else
@@ -195,7 +215,7 @@ object RestApiConfigPayload {
           if (cid.isEmpty || ReservedConnectorIds.contains(cid))
             Left("Connector not found")
           else
-            validatePagination(p).flatMap(pagination => validateRateLimit(p).flatMap(rateLimit => limits(p).map { case (rowCap, maxResponseBytes) =>
+            validatePagination(p).flatMap(pagination => validateRateLimit(p).flatMap(rateLimit => validateRowShape(p, write).flatMap(rowShape => limits(p).map { case (rowCap, maxResponseBytes) =>
               RestApiConfig(
                 connectorId = cid,
                 endpoint    = p.endpoint.getOrElse(""),
@@ -209,9 +229,10 @@ object RestApiConfigPayload {
                 pagination      = pagination,
                 rateLimit       = rateLimit,
                 rowCap          = rowCap,
-                maxResponseBytes = maxResponseBytes
+                maxResponseBytes = maxResponseBytes,
+                rowShape         = rowShape
               )
-            }))
+            })))
       }
 
   def fromDomain(c: RestApiConfig): RestApiConfigPayload =
@@ -230,7 +251,8 @@ object RestApiConfigPayload {
       pagination      = c.pagination.map(RestPagination.toJson),
       rateLimit       = c.rateLimit.map(RestRateLimit.toJson),
       rowCap          = c.rowCap.map(n => JsNumber(n)),
-      maxResponseBytes = c.maxResponseBytes.map(n => JsNumber(n))
+      maxResponseBytes = c.maxResponseBytes.map(n => JsNumber(n)),
+      rowShape         = c.rowShape.map(_.wire)
     )
 
   /** No secret fields remain on this payload (HEL-822 task 1.5) — auth/credential material

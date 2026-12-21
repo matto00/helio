@@ -40,7 +40,8 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
   const [rotating, setRotating] = useState(false);
 
   const authType = connector.config.authType;
-  const canRotate = authType !== "none";
+  // HEL-504: an oauth2 connector reads with its owner's Google grant, so it has no credential to rotate.
+  const canRotate = authType !== "none" && authType !== "oauth2";
 
   // HEL-1717 D6: headers are sent only when they changed (compared normalised), so a rename never rewrites the stored config and a
   // legacy row holding a now-reserved header can still be renamed. A row error blocks Save only for an edit that changes the headers.
@@ -124,7 +125,9 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
           hint={
             canRotate
               ? "The credential is never shown after creation."
-              : "This connector has no authentication configured."
+              : authType === "oauth2"
+                ? "This connector reads with your connected Google account; it holds no credential."
+                : "This connector has no authentication configured."
           }
         >
           <div className="connectors-page__credential-row">

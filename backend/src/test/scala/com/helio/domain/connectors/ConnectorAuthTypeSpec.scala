@@ -7,10 +7,11 @@ class ConnectorAuthTypeSpec extends AnyWordSpec with Matchers {
 
   "ConnectorAuthType" should {
 
-    "declare oauth2 as not implemented and every other value as implemented" in {
+    // HEL-504: oauth2 is implemented for the google_sheets provider, so every declared value is now implemented.
+    // HEL-527: plus service_account (BigQuery).
+    "declare every auth value as implemented" in {
       ConnectorAuthType.all.map(_.wire) shouldBe Vector("none", "bearer", "api_key", "basic", "oauth2", "service_account")
-      ConnectorAuthType.OAuth2.implemented shouldBe false
-      ConnectorAuthType.all.filterNot(_ == ConnectorAuthType.OAuth2).foreach(_.implemented shouldBe true)
+      ConnectorAuthType.all.foreach(_.implemented shouldBe true)
     }
   }
 

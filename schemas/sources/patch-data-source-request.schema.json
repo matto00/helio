@@ -34,6 +34,11 @@
         },
         "rowCap": { "type": ["integer", "null"], "minimum": 1, "maximum": 25000 },
         "maxResponseBytes": { "type": ["integer", "null"], "minimum": 1, "maximum": 16777216 },
+        "rowShape": {
+          "type": ["string", "null"],
+          "enum": ["header_row", null],
+          "description": "HEL-504: REST only; `null` clears it (the value at the root selector is read as before)."
+        },
         "query": { "type": "string" },
         "tlsMode": {
           "type": ["string", "null"],

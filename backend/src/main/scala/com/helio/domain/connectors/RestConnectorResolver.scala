@@ -1,15 +1,18 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.model.{Connector, ConnectorId, DataSourceKind}
+import com.helio.domain.model.{Connector, ConnectorId, DataSourceKind, RestApiConfig}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 
 import scala.concurrent.{ExecutionContext, Future}
+import scala.util.control.NonFatal
 
 /** The Connector lookup and credential decryption of [[RestApiConnectorDriver]], moved out of the driver unchanged (HEL-1961). */
 private[connectors] final class RestConnectorResolver(
     connectorRepoOpt: Option[ConnectorRepository],
-    credentialRepoOpt: Option[ConnectorCredentialRepository]
+    credentialRepoOpt: Option[ConnectorCredentialRepository],
+    tokenSource: Option[ConnectorTokenSource] = None,
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
 )(implicit ec: ExecutionContext) {
 
   /** Resolves `config.connectorId` per `resolveContext` (design.md Decision 11): `Owned`
@@ -47,7 +50,27 @@ private[connectors] final class RestConnectorResolver(
 
   /** The decrypted credential value for `connector` (`Left` when absent). Shared by [[buildResolvedRequest]] and the
    *  HEL-1638 dry run's owned-connector path. */
-  def credentialFor(connector: Connector): Future[Either[String, String]] =
+  def credentialFor(connector: Connector, config: RestApiConfig): Future[Either[String, String]] =
+    if (ConnectorAuthShape.parse(connector.config).authType == "oauth2") oauthToken(connector, config)
+    else storedCredentialFor(connector)
+
+  /** HEL-504 D5/D7: an `oauth2` Connector's credential is the OWNER's access token from the token source, never a stored one. The guard runs
+   *  first, so a refused config (another method, a body, paging, another base URL, an unsupported provider) never reads or refreshes a token.
+   *  The owner, not the caller: a run (`Internal`) and a viewer of a shared source read with the tenant who configured the upstream. */
+  private def oauthToken(connector: Connector, config: RestApiConfig): Future[Either[String, String]] =
+    GoogleSheetsRequestGuard.check(connector, config, sheetsBaseUrl) match {
+      case Left(err) => Future.successful(Left(err))
+      case Right(()) =>
+        tokenSource match {
+          case None => Future.successful(Left("Google Sheets reads are not configured on this server"))
+          case Some(source) =>
+            source.accessTokenFor(connector.ownerId, GoogleSheetsApi.Provider).recover {
+              case NonFatal(_) => Left("Google Sheets is unavailable right now; try again shortly")
+            }
+        }
+    }
+
+  private def storedCredentialFor(connector: Connector): Future[Either[String, String]] =
     (credentialRepoOpt, connector.credentialId) match {
       case (_, None) =>
         // HEL-955: unreachable in practice -- resolveConnector above already rejects a
