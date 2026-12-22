@@ -24,6 +24,7 @@ import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, Das
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository
+import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenWiring, GoogleTokenClient}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
 import com.helio.services.sources.{ContentSourceSupport, RestSourceConnectorMigration, StoredObjectDeletionService}
@@ -224,11 +225,16 @@ object Main {
       // same instance to the grant routes (`GoogleSheetsSettings.tokenProvider`), so a refresh by either is seen by both. Built from the same
       // inputs `GoogleSheetsWiring` uses: the grant repository, the credential repository, a token client, the clock.
       val sheetsRedirectUri = sys.env.get("GOOGLE_SHEETS_REDIRECT_URI")
+      // HEL-2216: the process's ONE feature-flag resolver; the SAME instance goes to `ApiRoutes` (every user response, the brand list, the
+      // Sheets routes and writes) and into the token wiring, whose gate every Sheets read passes through.
+      val featureFlags      = FeatureFlagWiring.build(sys.env)
       val sheetsTokenWiring = GoogleSheetsTokenWiring.build(
         connectorCredentialRepo,
         new GoogleSheetsGrantRepository(ctx, connectorCredentialRepo),
         new GoogleTokenClient(googleClientId, googleClientSecret, sheetsRedirectUri.map(_.trim).filter(_.nonEmpty).getOrElse("")),
-        SystemClock
+        SystemClock,
+        featureFlags,
+        FeatureGate.tierLookup(userRepo)
       )
       val connector = new RestApiConnectorDriver(
         connectorRepoOpt = Some(connectorRepo),
@@ -298,8 +304,9 @@ object Main {
         outputHistoryRepo = outputHistoryRepo,
         nodePayloadHistoryRepo = nodePayloadHistoryRepo,
         payloadHistoryConfig = payloadHistoryConfig,
-        // HEL-492: optional; the Sheets grant is off (503 GOOGLE_SHEETS_UNAVAILABLE) while this is unset.
-        googleSheets = GoogleSheetsSettings(redirectUri = sheetsRedirectUri, tokenProvider = Some(sheetsTokenWiring.provider))
+        // HEL-492: optional; while this is unset the googleSheets flag resolves off for every tier (403 FEATURE_OFF), see FeatureFlagWiring.
+        googleSheets = GoogleSheetsSettings(redirectUri = sheetsRedirectUri, tokenProvider = Some(sheetsTokenWiring.provider)),
+        featureFlags = featureFlags
       )
 
       // HEL-415: scheduler runtime — reuses apiRoutes.pipelineRunService so

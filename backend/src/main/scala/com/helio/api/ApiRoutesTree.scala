@@ -268,7 +268,7 @@ private[api] final class ApiRoutesTree(
                   new DataSourcePreviewRoutes(dataSourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, Some(csvUploadGate), sourceSampleService).routes,
                   new SourceRoutes(sourceService, authenticatedUser).routes,
                   new SourcePreviewRoutes(sourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow).routes,
-                  new ConnectorRoutes(authenticatedUser).routes,
+                  new ConnectorRoutes(authenticatedUser, featureGate).routes,
                   // HEL-821: `ConnectorEntityRoutes` is distinct from `ConnectorRoutes` above
                   // (design.md Decision 7) -- serves the new /api/connectors entity CRUD surface,
                   // HEL-955 task 5.1: mounted BEFORE ConnectorEntityRoutes so the literal
@@ -359,7 +359,7 @@ private[api] final class ApiRoutesTree(
                   agentMemoryServiceOpt.fold(reject: Route)(svc => new AgentMemoryRoutes(svc, authenticatedUser).routes),
                   // HEL-704: a missing RESEND_API_KEY/HELIO_EMAIL_FROM degrades only the
                   // request-access endpoint internally (BetaAccessService), not this mount.
-                  new BetaAccessRoutes(betaAccessService, authenticatedUser, Option(userPreferenceRepo), emailVerificationService).routes,
+                  new BetaAccessRoutes(betaAccessService, authenticatedUser, Option(userPreferenceRepo), emailVerificationService, featureFlags).routes,
                   // HEL-488: same `.fold(reject)`-gated optional-wiring pattern as the repos
                   // above — fixtures that don't pass an AuditEventRepository simply don't get
                   // the GET /api/audit-events route mounted.

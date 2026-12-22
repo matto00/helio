@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { reopenFor } from "../state/addSourceReopen";
 import { clearAddSourceReopen } from "../state/sourcesSlice";
 import { BRAND_FORMS } from "./brandForms";
+import { useFeatureGatedBrands } from "./useFeatureGatedBrands";
 import { useToast } from "../../toasts/hooks/useToast";
 import { CsvForm } from "./forms/CsvForm";
 import { ImageSourceForm } from "./forms/ImageSourceForm";
@@ -57,7 +58,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   };
 
   const [step, setStep] = useState<Step>("configure");
-  const brands = useConnectorBrands();
+  const brands = useFeatureGatedBrands(useConnectorBrands());
   // HEL-514 D6: after the round trip to Google the host mounts this modal with a reopen saved for THIS route; its brand and values are
   // the initial state, read once at mount (switching tiles and back shows an empty form, like any tile switch). It is cleared when
   // the modal closes, never by a create that answered a fetchError.

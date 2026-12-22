@@ -1,0 +1,66 @@
+[
+  {
+    "id": "rest_api",
+    "displayName": "REST API",
+    "kind": "rest_api",
+    "transport": "http",
+    "authTypes": ["none", "bearer", "api_key"],
+    "icon": { "type": "generic", "key": "globe" }
+  },
+  {
+    "id": "csv",
+    "displayName": "CSV File",
+    "kind": "csv",
+    "transport": "file",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "file-spreadsheet" }
+  },
+  {
+    "id": "dataset",
+    "displayName": "Manual",
+    "kind": "dataset",
+    "transport": "manual",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "table" }
+  },
+  {
+    "id": "sql",
+    "displayName": "SQL Database",
+    "kind": "sql",
+    "transport": "sql",
+    "authTypes": ["basic"],
+    "icon": { "type": "generic", "key": "database" }
+  },
+  {
+    "id": "text",
+    "displayName": "Text/Markdown",
+    "kind": "text",
+    "transport": "file",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "file-text" }
+  },
+  {
+    "id": "pdf",
+    "displayName": "PDF",
+    "kind": "pdf",
+    "transport": "file",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "file" }
+  },
+  {
+    "id": "image",
+    "displayName": "Image",
+    "kind": "image",
+    "transport": "file",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "image" }
+  },
+  {
+    "id": "bigquery",
+    "displayName": "Google BigQuery",
+    "kind": "bigquery",
+    "transport": "http",
+    "authTypes": ["service_account"],
+    "icon": { "type": "generic", "key": "warehouse" }
+  }
+]

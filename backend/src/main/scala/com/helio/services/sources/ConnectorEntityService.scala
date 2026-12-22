@@ -2,7 +2,10 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
 import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model._
+import com.helio.services.auth.AuthRefusal
+import com.helio.services.features.FeatureGate
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
 import spray.json._
@@ -33,7 +36,10 @@ final class ConnectorEntityService(
     // HEL-504 D3: the one base URL a Google Sheets Connector may carry (the same value the driver pins its reads to).
     sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
     // HEL-514 D1: the brands a connector's `config.brand` may name (a spec injects its own).
-    brands: Vector[ConnectorBrand] = ConnectorBrandRegistry.all
+    brands: Vector[ConnectorBrand] = ConnectorBrandRegistry.all,
+    // HEL-2216 D4: a Google Sheets connector create (and a config/baseUrl update) is refused with 403 FEATURE_OFF while the flag is off for the
+    // caller. The default is closed (Sheets off), the shipped state; `ApiRoutes` passes the process's gate.
+    featureGate: FeatureGate = FeatureGate.Closed
 )(implicit ec: ExecutionContext) {
 
   /** Returns `(Connector, dependentCount)` pairs -- HEL-824 design.md Decision 1b. Deliberately
@@ -51,7 +57,18 @@ final class ConnectorEntityService(
       case None    => Future.successful(Left(ServiceError.NotFound("Connector not found")))
     }
 
-  def create(req: CreateConnectorRequest, user: AuthenticatedUser): Future[Either[ServiceError, Connector]] = {
+  /** HEL-2216 D4.3: the flag check runs first, before validation or any write. */
+  private def requireSheetsOn(sheets: Boolean, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+    if (!sheets) Future.successful(Right(()))
+    else featureGate.require(FeatureFlags.GoogleSheets, user.id, AuthRefusal.GoogleSheetsOff)
+
+  def create(req: CreateConnectorRequest, user: AuthenticatedUser): Future[Either[ServiceError, Connector]] =
+    requireSheetsOn(Try(GoogleSheetsConnectorRules.isSheets(req.config.getOrElse(JsObject.empty).asJsObject)).getOrElse(false), user).flatMap {
+      case Left(refusal) => Future.successful(Left(refusal))
+      case Right(())     => createChecked(req, user)
+    }
+
+  private def createChecked(req: CreateConnectorRequest, user: AuthenticatedUser): Future[Either[ServiceError, Connector]] = {
     val name       = req.name.trim
     val kind       = req.kind.trim
     val baseUrl    = req.baseUrl.trim
@@ -111,6 +128,20 @@ final class ConnectorEntityService(
   /** `PATCH`'s dependent count is resolved for real (not the `create` 0-default) -- a rename
    *  doesn't change dependents, but the row already had whatever count it had (task 1.2 note 2). */
   def update(id: ConnectorId, req: UpdateConnectorRequest, user: AuthenticatedUser): Future[Either[ServiceError, (Connector, Int)]] =
+    // HEL-2216 D4.3: an edit that only changes stored metadata (the name) is always allowed; one that changes the config or the base URL of a
+    // Sheets connector (or makes a connector one) goes through the flag first. Rows and the connector itself are kept either way.
+    connectorRepo.findByIdOwned(id, user).flatMap { found =>
+      val touchesSheets = (req.config.isDefined || req.baseUrl.isDefined) && (
+        found.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.config.parseJson.asJsObject)).getOrElse(false)) ||
+          req.config.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.asJsObject)).getOrElse(false))
+      )
+      requireSheetsOn(touchesSheets, user).flatMap {
+        case Left(refusal) => Future.successful(Left(refusal))
+        case Right(())     => updateChecked(id, req, user)
+      }
+    }
+
+  private def updateChecked(id: ConnectorId, req: UpdateConnectorRequest, user: AuthenticatedUser): Future[Either[ServiceError, (Connector, Int)]] =
     connectorRepo.findByIdOwned(id, user).flatMap {
       case None => Future.successful(Left(ServiceError.NotFound("Connector not found")))
       case Some(existing) =>

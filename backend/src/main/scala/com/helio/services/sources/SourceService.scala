@@ -1,7 +1,10 @@
 package com.helio.services.sources
 
+import com.helio.domain.features.FeatureFlags
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
+import com.helio.services.auth.AuthRefusal
+import com.helio.services.features.FeatureGate
 import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.connectors.RestApiConnectorDriver
@@ -51,7 +54,10 @@ final class SourceService(
     val sqlRowsClaim: SqlRowsClaim = SqlRowsClaim.default,
     // HEL-527: the BigQuery driver (it carries the credential repository the key is stored and read through); `null` degrades every BigQuery
     // method to a curated 500, never a source created without its key.
-    private[sources] val bigQuery: BigQueryConnectorDriver = null
+    private[sources] val bigQuery: BigQueryConnectorDriver = null,
+    // HEL-2216 D4.4: a source create on a Sheets connector is refused with 403 FEATURE_OFF while the flag is off for the caller, before any row
+    // is written. The default is closed (Sheets off), the shipped state; `ApiRoutes` passes the process's gate.
+    featureGate: FeatureGate = FeatureGate.Closed
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
@@ -265,9 +271,15 @@ final class SourceService(
   /** HEL-504 D8: a source on a Google Sheets connector has its whole request derived from `parameters` (`spreadsheetId`, `tab`, `range`); any
    *  other connector's config passes through. `checkConnectorKind` just proved the connector exists and is owned, so a miss is not an error here. */
   private def normalizeForConnector(config: RestApiConfig, user: AuthenticatedUser): Future[Either[ServiceError, RestApiConfig]] =
-    connectorRepo.findByIdOwned(ConnectorId(config.connectorId), user).map {
-      case Some(c) => GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_))
-      case None    => Right(config)
+    connectorRepo.findByIdOwned(ConnectorId(config.connectorId), user).flatMap {
+      // HEL-2216 D4.4: the flag first, so a refused create stores nothing and reads nothing.
+      case Some(c) if GoogleSheetsSourceConfig.isSheetsConnector(c) =>
+        featureGate.require(FeatureFlags.GoogleSheets, user.id, AuthRefusal.GoogleSheetsOff).map {
+          case Left(refusal) => Left(refusal)
+          case Right(())     => GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_))
+        }
+      case Some(c) => Future.successful(GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_)))
+      case None    => Future.successful(Right(config))
     }
 
   /** HEL-845 design.md Decision 2a: the create-time guarantee against binding a REST source to

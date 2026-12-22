@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/user-features.schema.json",
+  "title": "UserFeatures",
+  "description": "The `features` field of every user payload (register, login, OAuth, MFA verify, GET /api/auth/me, beta redeem): every feature flag the backend declares (backend `FeatureFlags.all`), as a plain on/off answer for THIS user's account tier. The backend decides; the app only checks a boolean to decide whether to render a component, holds no rules, groups or defaults of its own, and treats a missing key as off. Keys are camelCase flag names, e.g. `googleSheets`.",
+  "type": "object",
+  "additionalProperties": { "type": "boolean" }
+}

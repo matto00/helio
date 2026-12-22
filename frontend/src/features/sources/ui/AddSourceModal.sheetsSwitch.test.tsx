@@ -3,8 +3,10 @@
 
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 
-import { renderWithStore } from "../../../test/renderWithStore";
-import { FALLBACK_CONNECTOR_BRANDS } from "../../connectors/connectorBrands";
+// HEL-2216 set-up: the client shows the Sheets tile only for a user the flag is on for, so these specs render as one.
+import { renderWithSheetsOn as renderWithStore } from "../../../test/sheetsOn";
+import brandsOn from "../../../../../shared-test-fixtures/connector-brands/brands.json";
+import type { ConnectorBrand } from "../../connectors/connectorBrands";
 import { listConnectorBrands } from "../services/connectorService";
 import { fetchConnectors } from "../../connectors/services/connectorEntityService";
 import type { Connector } from "../../connectors/types/connector";
@@ -48,7 +50,8 @@ beforeEach(() => {
     this.removeAttribute("open");
     this.dispatchEvent(new Event("close"));
   });
-  jest.mocked(listConnectorBrands).mockResolvedValue([...FALLBACK_CONNECTOR_BRANDS]);
+  // HEL-2216 D2b set-up: the server's list for a user Sheets is ON for (the fallback no longer carries it).
+  jest.mocked(listConnectorBrands).mockResolvedValue(brandsOn as ConnectorBrand[]);
   jest.mocked(fetchConnectors).mockResolvedValue([sheetsConnector]);
   jest
     .mocked(grantService.getGoogleSheetsGrantStatus)

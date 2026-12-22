@@ -1,6 +1,7 @@
 import { expect, type APIRequestContext, type Page } from "@playwright/test";
 
-import { CSRF_HEADER } from "./auth";
+import { CSRF_HEADER, currentUserId, registerAndLogin, type Credentials } from "./auth";
+import { setUserTierForTest } from "./historySeed";
 import { evidencePath } from "./evidencePath";
 import { setTheme, type Theme } from "./hel2034-spacing";
 
@@ -15,6 +16,20 @@ export const VIEWPORTS = [
   { name: "desktop", size: { width: 1280, height: 800 } },
   { name: "phone", size: { width: 390, height: 844 } },
 ] as const;
+
+/** HEL-2216 D9 set-up: Google Sheets is on for the OWNER tier only on the e2e backend (scripts/e2e-backend.sh). Registers and signs in as
+ *  `registerAndLogin` does, then sets exactly this one new user to the owner tier; the next full page load (every spec's `page.goto`)
+ *  fetches `/me` and the brand list with the owner tier. A lane needs the lane DATABASE_URL/DB_USER exported (see the header of
+ *  hel2216-feature-flag-sheets-tile.spec.ts). Test set-up only: no expectation of any Sheets spec changes. */
+export async function registerSheetsOwner(
+  page: Page,
+  request: APIRequestContext,
+  options: Parameters<typeof registerAndLogin>[2],
+): Promise<Credentials> {
+  const credentials = await registerAndLogin(page, request, options);
+  setUserTierForTest(await currentUserId(request), "owner");
+  return credentials;
+}
 
 export async function shot(page: Page, name: string): Promise<void> {
   if (!process.env.HEL514_SHOT) return;

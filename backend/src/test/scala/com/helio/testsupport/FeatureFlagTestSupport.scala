@@ -1,0 +1,30 @@
+package com.helio.testsupport
+
+import com.helio.domain.features.{FeatureFlagLog, FeatureFlagResolver}
+import com.helio.domain.model.{UserId, UserTier}
+import com.helio.services.features.FeatureGate
+
+import scala.concurrent.Future
+
+/** HEL-2216 D2b: the explicit resolvers specs hand `ApiRoutes` and the services. A spec that exercises Sheets passes `sheetsOn` as set-up and an "off" spec
+ *  passes `sheetsOff`; neither follows the shipped `onFor`, so turning the flag on in `FeatureFlags.scala` leaves the suite green. */
+object FeatureFlagTestSupport {
+
+  private def sheets(tiers: String): FeatureFlagResolver =
+    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers"), log = FeatureFlagLog.Silent)
+
+  /** Google Sheets on for free, beta and owner. */
+  val sheetsOn: FeatureFlagResolver = sheets("free,beta,owner")
+
+  /** Google Sheets on for the owner tier only. */
+  val sheetsOwnerOnly: FeatureFlagResolver = sheets("owner")
+
+  /** Google Sheets off for every tier, stated explicitly: it must not follow the shipped `onFor`, so editing that one line never changes it. */
+  val sheetsOff: FeatureFlagResolver = sheets("none")
+
+  /** A gate whose every user has `tier`. */
+  def gate(resolver: FeatureFlagResolver, tier: UserTier = UserTier.Free): FeatureGate =
+    new FeatureGate(resolver, (_: UserId) => Future.successful(Some(tier)))
+
+  val sheetsOnGate: FeatureGate = gate(sheetsOn)
+}

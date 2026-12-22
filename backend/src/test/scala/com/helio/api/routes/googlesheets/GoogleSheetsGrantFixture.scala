@@ -19,7 +19,8 @@ import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleTokenClient, GoogleTokenGrant}
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
-import com.helio.testsupport.{JsonSchemaValidation, RlsTestRoleGrants}
+import com.helio.domain.features.FeatureFlagResolver
+import com.helio.testsupport.{FeatureFlagTestSupport, JsonSchemaValidation, RlsTestRoleGrants}
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -154,7 +155,9 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
       redirect: Option[String] = Some(RedirectUri),
       origin: Option[AppOrigin] = Some(AppOriginValue),
       backend: EncryptedSecretBackend = keyedBackend,
-      realClientEndpoint: Option[String] = None
+      realClientEndpoint: Option[String] = None,
+      // HEL-2216 D2b: Sheets is off by default (as in production), so these specs pass an explicit Sheets-on resolver as set-up.
+      flags: FeatureFlagResolver = FeatureFlagTestSupport.sheetsOn
   ): Route = {
     val ec             = typedSystem.executionContext
     val dataSourceRepo = new DataSourceRepository(ctx)(ec)
@@ -173,6 +176,7 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
       googleRedirectUri = "http://localhost/api/auth/google/callback",
       dbContext = ctx,
       emailProvider = Some(EmailProvider(None, origin)),
+      featureFlags = flags,
       // With `realClientEndpoint` the production token client is built (pointed at a local server); otherwise the stub.
       googleSheets = GoogleSheetsSettings(
         redirectUri = redirect,

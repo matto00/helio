@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.connectors.{ConnectorAuthType => Auth}
+import com.helio.domain.features.{FeatureFlag, FeatureFlags}
 
 /** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The eight shipped kind brands
  *  are generic, one per source kind, with plain icons; brands built on a kind (Google Sheets, HEL-514) follow them. No
@@ -40,9 +41,14 @@ object ConnectorBrandRegistry {
       icon           = BrandIcon.Generic("sheet"),
       defaultBaseUrl = Some(GoogleSheetsApi.BaseUrl),
       logoUsage      = LogoUsage.NoThirdPartyMark,
-      oauthProvider  = Some(GoogleSheetsApi.Provider)
+      oauthProvider  = Some(GoogleSheetsApi.Provider),
+      feature        = Some(FeatureFlags.GoogleSheets)
     )
   )
+
+  /** HEL-2216 D8: the ONE filter of the list `GET /api/connector-brands` serves: a brand tied to a feature flag is listed only when
+   *  `isOn(flag)` (the caller's own answer). Nothing else filters the list. */
+  def visible(isOn: FeatureFlag => Boolean): Vector[ConnectorBrand] = all.filter(_.feature.forall(isOn))
 
   /** Every broken invariant in `brands`, as readable messages; empty when the list is sound. The invariant test runs
    *  this over [[all]]; a unit test feeds it broken lists to prove each rule can fail. */

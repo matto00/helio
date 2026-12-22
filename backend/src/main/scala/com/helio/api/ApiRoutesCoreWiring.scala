@@ -11,6 +11,8 @@ import com.helio.infrastructure.email.EmailProvider
 import com.helio.infrastructure.persistence.auth.EmailLinkTokenRepository
 import com.helio.services.auth.{EmailVerificationService, PasswordResetService}
 import com.helio.services.auth.{AuthService, LoginThrottle, LoginThrottleConfig, MfaService, UserResponseAssembler, UserTierConfig}
+import com.helio.domain.features.FeatureFlagResolver
+import com.helio.services.features.FeatureGate
 import com.helio.services.home.HomeSummaryService
 import com.helio.services.sharing.ShareTokenValidatorImpl
 import com.helio.infrastructure.persistence.sharing.ShareTokenRepository
@@ -76,6 +78,8 @@ private[api] final class ApiRoutesCoreWiring(
     clientIpEnv: Map[String, String],
     clientIpClock: Clock,
     clientIpTopologyLog: Option[TopologyLog],
+    // HEL-2216: the process's one resolver; shared by every user response (`userResponses`) and by `featureGate`.
+    private[api] val featureFlags: FeatureFlagResolver,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -246,7 +250,9 @@ private[api] final class ApiRoutesCoreWiring(
     system.classicSystem.scheduler, FiniteDuration(emailSendDeadlineMillis, TimeUnit.MILLISECONDS)
   )
   // HEL-1574: builds every user-returning auth response with the saved preferences attached.
-  private[api] val userResponses     = new UserResponseAssembler(Option(userPreferenceRepo), emailVerificationService)
+  private[api] val userResponses     = new UserResponseAssembler(Option(userPreferenceRepo), emailVerificationService, featureFlags)
+  // HEL-2216 C2: the ONE "is this flag on for this user" helper every route and service uses (the caller's tier, read by user id).
+  private[api] val featureGate       = new FeatureGate(featureFlags, FeatureGate.tierLookup(userRepo))
   private[api] val accessChecker     = new AccessCheckerImpl(permissionRepo, registry)
   // HEL-703: read once, shared by authService (register/login/OAuth tier assignment) and
   // chatAccessServiceOpt (beta daily cap) below — mirrors cookieConfig's fromEnv-once convention.
@@ -258,7 +264,7 @@ private[api] final class ApiRoutesCoreWiring(
   // HEL-499: ONE login throttle, shared by password login and MFA verify, so both count against the same email.
   private[api] val loginThrottle = new LoginThrottle(new LoginAttemptRepository(dbContext), loginThrottleConfig, loginThrottleClock, auditService)
   private[api] val mfaServiceOpt: Option[MfaService] =
-    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo), Some(loginThrottle), emailVerificationService))
+    Option(mfaRepo).map(new MfaService(_, userRepo, auditService, Option(userPreferenceRepo), Some(loginThrottle), emailVerificationService, featureFlags))
   // HEL-1019: OAuthStateRepository doesn't touch the DB at construction time.
   private val oauthStateStore   = new OAuthStateRepository(dbContext)
   // HEL-1208: AuthService takes the product-event service as an Option (its own optionality is
@@ -268,7 +274,7 @@ private[api] final class ApiRoutesCoreWiring(
   private[api] val adminAccessService = new AdminAccessService(userRepo)
 
   private[api] val productEventService = new ProductEventService(new ProductEventRepository(dbContext), SystemClock)
-  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle), emailVerification = Some(emailVerificationService))
+  private[api] val authService       = new AuthService(userRepo, userTierConfig, mfaServiceOpt, auditService, oauthStateStore, Some(productEventService), Option(userPreferenceRepo), Some(loginThrottle), emailVerification = Some(emailVerificationService), featureFlags = featureFlags)
   private[api] val dashboardFolderService = new DashboardFolderService(new DashboardFolderRepository(dbContext), accessChecker)
   private[api] val resourceFolderService = new ResourceFolderService(new ResourceFolderRepository(dbContext), accessChecker)
   private[api] val dashboardChangesService = new DashboardChangesService(new DashboardChangesRepository(dbContext))

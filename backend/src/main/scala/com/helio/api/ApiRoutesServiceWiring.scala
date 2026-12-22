@@ -178,7 +178,9 @@ private[api] final class ApiRoutesServiceWiring(
       resolveHost = dataSourceUrlResolveHost,
       isBlocked = dataSourceUrlIsBlocked,
       // HEL-504 D3: the same Sheets base URL `Main` pins the driver's reads to.
-      sheetsBaseUrl = googleSheets.apiBaseUrl
+      sheetsBaseUrl = googleSheets.apiBaseUrl,
+      // HEL-2216 D4: a Sheets connector create/update is refused while the flag is off for the caller.
+      featureGate = core.featureGate
     )
   // HEL-955: completion routes.
   // Expiry read once from env (design.md D9: min(configured, 24h)) -- fromEnv-once convention.
@@ -312,7 +314,7 @@ private[api] final class ApiRoutesServiceWiring(
     new OAuthRoutes(authService, googleClientId, googleClientSecret, googleRedirectUri, cookieConfig, clientIpLimiter, clientIp.config)
   // HEL-492: the read-only Google Sheets grant (start/status/disconnect behind `authenticate`, the callback in the public tree).
   private[api] val googleSheetsWiring =
-    new GoogleSheetsWiring(dbContext, googleClientId, googleClientSecret, core.emailProvider.appOrigin, googleSheets)
+    new GoogleSheetsWiring(dbContext, googleClientId, googleClientSecret, core.emailProvider.appOrigin, googleSheets, core.featureGate)
   // HEL-702: constructed once (like auth/oauth above), not per-request — its
   // public `verifyRoute` has no identity to resolve, and its authenticated
   // `authenticatedRoutes(user)` is a method taking the identity the

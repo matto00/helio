@@ -1,0 +1,100 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --maxWorkers=3 --testPathPatterns=featureFlags/|connectors/connectorBrands.test|ConnectorSelectField.brand
+
+FAIL src/features/featureFlags/useFeature.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/featureFlags/useFeature.test.tsx[0m:[93m8[0m:[93m28[0m - [91merror[0m[90m TS2307: [0mCannot find module './useFeature' or its corresponding type declarations.
+
+    [7m8[0m import { useFeature } from "./useFeature";
+    [7m [0m [91m                           ~~~~~~~~~~~~~~[0m
+    [96msrc/features/featureFlags/useFeature.test.tsx[0m:[93m39[0m:[93m26[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'features' does not exist in type 'User'.
+
+    [7m39[0m     renderFor({ ...base, features: {} });
+    [7m  [0m [91m                         ~~~~~~~~[0m
+    [96msrc/features/featureFlags/useFeature.test.tsx[0m:[93m44[0m:[93m26[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'features' does not exist in type 'User'.
+
+    [7m44[0m     renderFor({ ...base, features: { googleSheets: false } });
+    [7m  [0m [91m                         ~~~~~~~~[0m
+    [96msrc/features/featureFlags/useFeature.test.tsx[0m:[93m49[0m:[93m26[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'features' does not exist in type 'User'.
+
+    [7m49[0m     renderFor({ ...base, features: { googleSheets: true } });
+    [7m  [0m [91m                         ~~~~~~~~[0m
+    [96msrc/features/featureFlags/useFeature.test.tsx[0m:[93m54[0m:[93m26[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'features' does not exist in type 'User'.
+
+    [7m54[0m     renderFor({ ...base, features: { somethingElse: true } });
+    [7m  [0m [91m                         ~~~~~~~~[0m
+
+FAIL src/features/featureFlags/featureFlags.seam.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/featureFlags/featureFlags.seam.test.tsx[0m:[93m21[0m:[93m28[0m - [91merror[0m[90m TS2307: [0mCannot find module './useFeature' or its corresponding type declarations.
+
+    [7m21[0m import { useFeature } from "./useFeature";
+    [7m  [0m [91m                           ~~~~~~~~~~~~~~[0m
+
+FAIL src/features/connectors/connectorBrands.test.ts
+  ● connector brands (HEL-2181) › pins the production fallback list to the all-off fixture the backend route test pins
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 15
+
+    @@ -103,6 +103,21 @@
+          },
+          "id": "bigquery",
+          "kind": "bigquery",
+          "transport": "http",
+        },
+    +   Object {
+    +     "authTypes": Array [
+    +       "oauth2",
+    +     ],
+    +     "defaultBaseUrl": "https://sheets.googleapis.com/v4",
+    +     "displayName": "Google Sheets",
+    +     "icon": Object {
+    +       "key": "sheet",
+    +       "type": "generic",
+    +     },
+    +     "id": "google_sheets",
+    +     "kind": "rest_api",
+    +     "oauthProvider": "google_sheets",
+    +     "transport": "http",
+    +   },
+      ]
+
+       8 |   // no brand that a feature flag can hide. The full fixture below stays "every brand" (the all-on case).
+       9 |   it("pins the production fallback list to the all-off fixture the backend route test pins", () => {
+    > 10 |     expect(FALLBACK_CONNECTOR_BRANDS).toEqual(brandsOff);
+         |                                       ^
+      11 |   });
+      12 |
+      13 |   it("keeps the full fixture as the all-off list plus the brands a flag hides", () => {
+
+      at Object.<anonymous> (src/features/connectors/connectorBrands.test.ts:10:39)
+
+FAIL src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx (5.879 s)
+  ● ConnectorSelectField with a stored connector whose brand is not in the visible list (HEL-2216) › does not offer a stored OAuth-brand connector, or a pre-brand OAuth one, under generic REST
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "Old sheet"
+    Received string:        "Stripe (rest_api)|Old sheet (rest_api)|New sheet (rest_api)|+ Create new Connector"
+
+      140 |     const labels = optionLabels().join("|");
+      141 |     expect(labels).toContain("Stripe");
+    > 142 |     expect(labels).not.toContain("Old sheet");
+          |                        ^
+      143 |     expect(labels).not.toContain("New sheet");
+      144 |   });
+      145 |
+
+      at Object.<anonymous> (src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx:142:24)
+
+Test Suites: 4 failed, 4 total
+Tests:       2 failed, 12 passed, 14 total
+Snapshots:   0 total
+Time:        6.382 s
+Ran all test suites matching featureFlags/|connectors/connectorBrands.test|ConnectorSelectField.brand.

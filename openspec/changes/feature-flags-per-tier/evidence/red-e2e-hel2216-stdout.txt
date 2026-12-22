@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] [dev] › e2e/hel2216-feature-flag-sheets-tile.spec.ts:27:7 › HEL-2216 Google Sheets feature flag › a free user sees no Google Sheets tile; an owner-tier user sees it after a reload
+[1A[2K[dev] › e2e/hel2216-feature-flag-sheets-tile.spec.ts:27:7 › HEL-2216 Google Sheets feature flag › a free user sees no Google Sheets tile; an owner-tier user sees it after a reload
+[HEL-1300 e2e] throwaway user: hel2216-tile-1797911714873-29477@example.test
+
+[1A[2K  1) [dev] › e2e/hel2216-feature-flag-sheets-tile.spec.ts:27:7 › HEL-2216 Google Sheets feature flag › a free user sees no Google Sheets tile; an owner-tier user sees it after a reload 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveCount[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'Google Sheets' })
+    Expected: [32m0[39m
+    Received: [31m1[39m
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toHaveCount" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'Google Sheets' })[22m
+    [2m    9 × locator resolved to 1 element[22m
+    [2m      - unexpected value "1"[22m
+
+
+      38 |     );
+      39 |     const tiles = await openAddSource(page);
+    > 40 |     await expect(tiles.getByRole("radio", { name: "Google Sheets" })).toHaveCount(0);
+         |                                                                       ^
+      41 |     expect((await brandList).status()).toBe(200);
+      42 |     await expect(tiles.getByRole("radio", { name: "CSV File" })).toBeVisible();
+      43 |     await expect(tiles.getByRole("radio", { name: "Google Sheets" })).toHaveCount(0);
+        at /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/e2e/hel2216-feature-flag-sheets-tile.spec.ts:40:71
+
+    Error Context: test-results/hel2216-feature-flag-sheet-c5e9a-user-sees-it-after-a-reload-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2216-feature-flag-sheet-c5e9a-user-sees-it-after-a-reload-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2216-feature-flag-sheet-c5e9a-user-sees-it-after-a-reload-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+[1A[2K  1 failed
+    [dev] › e2e/hel2216-feature-flag-sheets-tile.spec.ts:27:7 › HEL-2216 Google Sheets feature flag › a free user sees no Google Sheets tile; an owner-tier user sees it after a reload 

@@ -166,6 +166,11 @@ alerts, and the manual triage runbook all live in
 [`docs/dependency-management.md`](docs/dependency-management.md) — see that
 doc rather than reading the workflow YAML directly.
 
+### Feature flags (HEL-2216)
+
+To turn a feature on or off for a group of users (a tier), or to add a flag, see
+[`docs/feature-flags.md`](docs/feature-flags.md). The backend decides and refuses; the frontend only checks a boolean.
+
 ### Credential handling in delivery evidence (HEL-846)
 
 Delivery agents legitimately mint real credentials to drive live end-to-end

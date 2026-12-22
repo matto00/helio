@@ -12,6 +12,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { FormField, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import type { ConnectorBrand } from "../../connectors/connectorBrands";
+import { useFeature } from "../../featureFlags/useFeature";
 import { useToast } from "../../toasts/hooks/useToast";
 import { createRestSource } from "../services/dataSourceService";
 import { fetchSources, setSelectedSourceId } from "../state/sourcesSlice";
@@ -71,6 +72,8 @@ export function GoogleSheetsSourceForm({
   const location = useLocation();
   const connectors = useAppSelector((state) => state.connectors.items);
   const grant = useGoogleSheetsGrant();
+  // HEL-2216 D7: the grant step is shown only while the backend's answer for this user is on.
+  const sheetsOn = useFeature("googleSheets");
 
   // The selection is kept by id: a restored id resolves once the connector list has loaded.
   const [connectorId, setConnectorId] = useState<string | null>(initial?.connectorId ?? null);
@@ -225,7 +228,7 @@ export function GoogleSheetsSourceForm({
           error={`Created, but the sheet could not be read yet: ${unread.fetchError}`}
           variant="banner"
         />
-        <GoogleSheetsGrantPanel grant={grant} onConnect={connect} showReconnect />
+        {sheetsOn && <GoogleSheetsGrantPanel grant={grant} onConnect={connect} showReconnect />}
         <div className="add-source-modal__actions">
           <button
             type="button"
@@ -308,7 +311,7 @@ export function GoogleSheetsSourceForm({
           autoComplete="off"
         />
       </FormField>
-      <GoogleSheetsGrantPanel grant={grant} onConnect={connect} />
+      {sheetsOn && <GoogleSheetsGrantPanel grant={grant} onConnect={connect} />}
       <InlineError error={error ?? connectorMessage} />
       <div className="add-source-modal__actions">
         <button type="button" className="add-source-modal__btn" onClick={onClose}>

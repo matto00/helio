@@ -1,0 +1,351 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1496 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutRoutesSupport.scala:6:8: object FeatureFlagResolver is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.FeatureFlagResolver
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutRoutesSupport.scala:56:93: not found: type FeatureFlagResolver
+[error]   protected def buildRoutes(cfg: LoginThrottleConfig = LoginThrottleConfig.Defaults, flags: FeatureFlagResolver = FeatureFlagResolver.default): Route = {
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutRoutesSupport.scala:56:115: not found: value FeatureFlagResolver
+[error]   protected def buildRoutes(cfg: LoginThrottleConfig = LoginThrottleConfig.Defaults, flags: FeatureFlagResolver = FeatureFlagResolver.default): Route = {
+[error]                                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/auth/LoginLockoutRoutesSupport.scala:73:79: unknown parameter name: featureFlags
+[error]       loginThrottleConfig = cfg, loginThrottleClock = testClock, featureFlags = flags
+[error]                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:22:8: object FeatureFlagResolver is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.FeatureFlagResolver
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:160:14: not found: type FeatureFlagResolver
+[error]       flags: FeatureFlagResolver = FeatureFlagTestSupport.sheetsOn
+[error]              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/FeatureFlagSheetsRoutesSpec.scala:3:8: object FeatureFlagResolver is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.FeatureFlagResolver
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/FeatureFlagSheetsRoutesSpec.scala:40:45: Cannot find JsonReader or JsonFormat type class for Vector[spray.json.JsObject]
+[error]       responseAs[String].parseJson.convertTo[Vector[JsObject]].map(_.fields("id").asInstanceOf[JsString].value)
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:3:8: object FeatureFlagLog is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.{FeatureFlagLog, FeatureFlagResolver}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:23:18: not found: type FeatureFlagResolver
+[error]   val sheetsOff: FeatureFlagResolver = FeatureFlagResolver.default
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:17:17: not found: type FeatureFlagResolver
+[error]   val sheetsOn: FeatureFlagResolver = sheets("free,beta,owner")
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:20:24: not found: type FeatureFlagResolver
+[error]   val sheetsOwnerOnly: FeatureFlagResolver = sheets("owner")
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/FeatureFlagSheetsRoutesSpec.scala:148:12: not found: type FeatureFlagResolver
+[error]       List[FeatureFlagResolver](FeatureFlagTestSupport.sheetsOff, FeatureFlagTestSupport.sheetsOn, FeatureFlagTestSupport.sheetsOwnerOnly).foreach { flags =>
+[error]            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/api/routes/googlesheets/GoogleSheetsGrantFixture.scala:179:20: unknown parameter name: featureFlags
+[error]       featureFlags = flags,
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:3:8: object FeatureFlagLog is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.{FeatureFlagLog, FeatureFlags}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:22:17: not found: value FeatureFlagLog
+[error]     val log   = FeatureFlagLog(w => warns += w, _ => ())
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:28:15: not found: value FeatureFlagWiring
+[error]       val r = FeatureFlagWiring.build(Map.empty, c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:35:15: not found: value FeatureFlagWiring
+[error]       val r = FeatureFlagWiring.build(Setup + ("HELIO_FEATURE_FLAGS" -> "googleSheets=owner"), c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:43:15: not found: value FeatureFlagWiring
+[error]       val r = FeatureFlagWiring.build((Setup - "GOOGLE_SHEETS_REDIRECT_URI") + ("HELIO_FEATURE_FLAGS" -> "googleSheets=free,beta,owner"), c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:53:15: not found: value FeatureFlagWiring
+[error]       val r = FeatureFlagWiring.build(Setup ++ Map("GOOGLE_SHEETS_REDIRECT_URI" -> "  ", "GOOGLE_CLIENT_SECRET" -> "", "HELIO_FEATURE_FLAGS" -> "googleSheets=owner"), c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:62:15: not found: value FeatureFlagWiring
+[error]       val r = FeatureFlagWiring.build((Setup - "HELIO_APP_URL") + ("HELIO_FEATURE_FLAGS" -> "googleSheets=owner"), c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/app/FeatureFlagWiringSpec.scala:71:7: not found: value FeatureFlagWiring
+[error]       FeatureFlagWiring.build(Setup - "HELIO_APP_URL", c.log)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:17:17: not found: value FeatureFlagLog
+[error]     val log   = FeatureFlagLog(w => warns += w, i => infos += i)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:20:23: not found: value FeatureFlag
+[error]   private val Alpha = FeatureFlag("alpha", "A test flag.", Set(UserTier.Beta))
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:21:23: not found: value FeatureFlag
+[error]   private val Beta  = FeatureFlag("beta", "Another test flag.", Set.empty)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:26:26: not found: value FeatureFlagResolver
+[error]       Tiers.foreach(t => FeatureFlagResolver.default.isOn(FeatureFlags.GoogleSheets, t) shouldBe false)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:26:59: not found: value FeatureFlags
+[error]       Tiers.foreach(t => FeatureFlagResolver.default.isOn(FeatureFlags.GoogleSheets, t) shouldBe false)
+[error]                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:30:19: not found: value FeatureFlags
+[error]       val names = FeatureFlags.all.map(_.name)
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:36:7: not found: value FeatureFlags
+[error]       FeatureFlags.all.foreach(_.description should not be empty)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:40:22: not found: value FeatureFlags
+[error]       val declared = FeatureFlags.getClass.getDeclaredMethods.filter(m => m.getParameterCount == 0 && classOf[FeatureFlag].isAssignableFrom(m.getReturnType))
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:42:20: not found: value FeatureFlags
+[error]       val listed = FeatureFlags.all.map(_.name).toSet
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:47:26: not found: value FeatureFlagResolver
+[error]       Tiers.foreach(t => FeatureFlagResolver.default.forTier(t).keySet shouldBe FeatureFlags.all.map(_.name).toSet)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:47:81: not found: value FeatureFlags
+[error]       Tiers.foreach(t => FeatureFlagResolver.default.forTier(t).keySet shouldBe FeatureFlags.all.map(_.name).toSet)
+[error]                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:53:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, log = FeatureFlagLog.Silent)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:53:48: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, log = FeatureFlagLog.Silent)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:63:17: not found: value FeatureFlag
+[error]       val all = FeatureFlag("everyone", "On for all.", Set(UserTier.Free, UserTier.Beta, UserTier.Owner))
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:64:17: not found: value FeatureFlagResolver
+[error]       val r   = FeatureFlagResolver.build(Vector(all), log = FeatureFlagLog.Silent)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:64:56: not found: value log
+[error]       val r   = FeatureFlagResolver.build(Vector(all), log = FeatureFlagLog.Silent)
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:72:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("beta=free,owner"), log = c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:72:73: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, Some("beta=free,owner"), log = c.log)
+[error]                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:81:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("alpha=none"), log = FeatureFlagLog.Silent)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:81:68: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, Some("alpha=none"), log = FeatureFlagLog.Silent)
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:83:23: not found: value FeatureFlagResolver
+[error]       val untouched = FeatureFlagResolver.build(Flags, Some("beta=owner"), log = FeatureFlagLog.Silent)
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:83:76: not found: value log
+[error]       val untouched = FeatureFlagResolver.build(Flags, Some("beta=owner"), log = FeatureFlagLog.Silent)
+[error]                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:88:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("alpha=owner;beta=free"), log = FeatureFlagLog.Silent)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:88:79: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, Some("alpha=owner;beta=free"), log = FeatureFlagLog.Silent)
+[error]                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:96:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("nope=owner;alpha=wizard,owner;;garbage"), log = c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:96:96: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, Some("nope=owner;alpha=wizard,owner;;garbage"), log = c.log)
+[error]                                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:105:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("  "), log = c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:105:60: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, Some("  "), log = c.log)
+[error]                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:114:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Missing(Vector("SOME_SETTING"))), log = c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:114:48: not found: value readiness
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Missing(Vector("SOME_SETTING"))), log = c.log)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:114:119: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Missing(Vector("SOME_SETTING"))), log = c.log)
+[error]                                                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:124:7: not found: value FeatureFlagResolver
+[error]       FeatureFlagResolver.build(Flags, readiness = Map("beta" -> Readiness.Missing(Vector("X"))), log = c.log)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:124:40: not found: value readiness
+[error]       FeatureFlagResolver.build(Flags, readiness = Map("beta" -> Readiness.Missing(Vector("X"))), log = c.log)
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:124:99: not found: value log
+[error]       FeatureFlagResolver.build(Flags, readiness = Map("beta" -> Readiness.Missing(Vector("X"))), log = c.log)
+[error]                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:129:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Ready), log = FeatureFlagLog.Silent)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:129:48: not found: value readiness
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Ready), log = FeatureFlagLog.Silent)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:129:93: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, readiness = Map("alpha" -> Readiness.Ready), log = FeatureFlagLog.Silent)
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:135:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, Some("beta=owner"), Map("beta" -> Readiness.Missing(Vector("X"))), c.log)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:135:82: not found: value Readiness
+[error]       val r = FeatureFlagResolver.build(Flags, Some("beta=owner"), Map("beta" -> Readiness.Missing(Vector("X"))), c.log)
+[error]                                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:143:15: not found: value FeatureFlagResolver
+[error]       val r = FeatureFlagResolver.build(Flags, log = FeatureFlagLog.Silent)
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/domain/features/FeatureFlagResolverSpec.scala:143:48: not found: value log
+[error]       val r = FeatureFlagResolver.build(Flags, log = FeatureFlagLog.Silent)
+[error]                                                ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:6:8: object FeatureFlagResolver is not a member of package com.helio.domain.features
+[error] import com.helio.domain.features.FeatureFlagResolver
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:15:27: object features is not a member of package com.helio.services
+[error] import com.helio.services.features.FeatureGate
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:70:37: not found: type FeatureFlagResolver
+[error]   private final class Rig(resolver: FeatureFlagResolver, tierLookup: UserId => Future[Option[UserTier]] = id => userRepo.findById(id).map(_.map(_.tier))) {
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:71:107: too many arguments (found 6, expected 4) for method build: (credentials: com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository, grants: com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository, client: com.helio.services.googlesheets.GoogleTokenClient, clock: com.helio.domain.util.Clock)(implicit ec: scala.concurrent.ExecutionContext): com.helio.services.googlesheets.GoogleSheetsTokenWiring
+[error]     val wiring: GoogleSheetsTokenWiring = GoogleSheetsTokenWiring.build(credentials, grants, stub, clock, resolver, tierLookup)
+[error]                                                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:78:15: not found: type FeatureGate
+[error]     val gate: FeatureGate = new FeatureGate(resolver, id => userRepo.findById(id).map(_.map(_.tier)))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:78:33: not found: type FeatureGate
+[error]     val gate: FeatureGate = new FeatureGate(resolver, id => userRepo.findById(id).map(_.map(_.tier)))
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:79:113: unknown parameter name: featureGate
+[error]     val sourceService    = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo, featureGate = gate)
+[error]                                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:80:131: unknown parameter name: featureGate
+[error]     val connectorService = new ConnectorEntityService(connectorRepo, isBlocked = blocked, sheetsBaseUrl = sheetsBase, featureGate = gate)
+[error]                                                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/services/sources/FeatureFlagSheetsReadSpec.scala:143:94: value FeatureOff is not a member of object com.helio.services.auth.AuthRefusalKind
+[error]     case ServiceError.AuthRefused(r) => r.code == "FEATURE_OFF" && r.kind == AuthRefusalKind.FeatureOff
+[error]                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:5:27: object features is not a member of package com.helio.services
+[error] import com.helio.services.features.FeatureGate
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:13:38: not found: type FeatureFlagResolver
+[error]   private def sheets(tiers: String): FeatureFlagResolver =
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:14:5: not found: value FeatureFlagResolver
+[error]     FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers"), log = FeatureFlagLog.Silent)
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:14:31: not found: value overrideSpec
+[error]     FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers"), log = FeatureFlagLog.Silent)
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:14:76: not found: value log
+[error]     FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers"), log = FeatureFlagLog.Silent)
+[error]                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:23:40: not found: value FeatureFlagResolver
+[error]   val sheetsOff: FeatureFlagResolver = FeatureFlagResolver.default
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:26:76: not found: type FeatureGate
+[error]   def gate(resolver: FeatureFlagResolver, tier: UserTier = UserTier.Free): FeatureGate =
+[error]                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:26:22: not found: type FeatureFlagResolver
+[error]   def gate(resolver: FeatureFlagResolver, tier: UserTier = UserTier.Free): FeatureGate =
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:27:9: not found: type FeatureGate
+[error]     new FeatureGate(resolver, (_: UserId) => Future.successful(Some(tier)))
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/feature-flags-per-tier/HEL-2216/backend/src/test/scala/com/helio/testsupport/FeatureFlagTestSupport.scala:29:21: not found: type FeatureGate
+[error]   val sheetsOnGate: FeatureGate = gate(sheetsOn)
+[error]                     ^
+[warn] two warnings found
+[error] 82 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.features.FeatureFlagResolverSpec, com.helio.app.FeatureFlagWiringSpec, com.helio.services.sources.FeatureFlagSheetsReadSpec, com.helio.api.routes.googlesheets.FeatureFlagSheetsRoutesSpec, com.helio.api.routes.googlesheets.FeatureFlagSeamSpec, com.helio.api.routes.auth.FeatureFlagPayloadConsistencySpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.features.FeatureFlagResolverSpec
+[error]   - com.helio.app.FeatureFlagWiringSpec
+[error]   - com.helio.services.sources.FeatureFlagSheetsReadSpec
+[error]   - com.helio.api.routes.googlesheets.FeatureFlagSheetsRoutesSpec
+[error]   - com.helio.api.routes.googlesheets.FeatureFlagSeamSpec
+[error]   - com.helio.api.routes.auth.FeatureFlagPayloadConsistencySpec
+[error] Available tests:
