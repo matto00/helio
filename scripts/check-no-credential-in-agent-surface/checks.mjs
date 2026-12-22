@@ -78,7 +78,7 @@ function checkSecretLiterals(file, text, errors) {
   }
 }
 
-/** Scans one delivery-evidence/docs/notes-surface file's text for a
+/** Scans one delivery-evidence/docs-surface file's text for a
  *  credential-shaped string (HEL-846 design.md Decision 2/4), appending
  *  findings to `errors`. Reuses `VENDOR_PREFIX_SECRET_REGEX` unchanged and
  *  adds the new high-entropy named-literal rule; both are exempted only via

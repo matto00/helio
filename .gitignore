@@ -95,7 +95,6 @@ frontend/src/features/assistant/.hel993-locked-dir/
 # mutation plants (design.md Decision 2a) must never be tracked.
 /openspec/.hel846-plant.md
 /docs/.hel846-plant.md
-/notes/.hel846-plant.md
 /scripts/.hel846-selftest-mutated-surfaces.mjs
 /scripts/.hel846-selftest-mutated-checks.mjs
 /scripts/.hel846-selftest-mutated-surfaces-mods/

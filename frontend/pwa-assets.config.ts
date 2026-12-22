@@ -1,6 +1,6 @@
 import { defineConfig, minimal2023Preset } from "@vite-pwa/assets-generator/config";
 
-// PWA icon generation (HEL-300 / notes/mobile-pwa-handoff.md W1).
+// PWA icon generation (HEL-300 / docs/mobile-pwa-handoff.md W1).
 //
 // Source: public/orbit-mark.svg (transparent background, accent-coloured mark).
 //

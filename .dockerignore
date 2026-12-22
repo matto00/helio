@@ -49,7 +49,6 @@ backend/data/
 
 # Docs and non-essential files
 docs/
-notes/
 prototypes/
 openspec/
 schemas/

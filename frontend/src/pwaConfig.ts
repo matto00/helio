@@ -3,7 +3,7 @@ import type { ManifestOptions } from "vite-plugin-pwa";
 import { tokenPageDenylist } from "./hosting/tokenPages";
 
 /**
- * PWA manifest + service-worker config (HEL-300, notes/mobile-pwa-handoff.md W1/W2).
+ * PWA manifest + service-worker config (HEL-300, docs/mobile-pwa-handoff.md W1/W2).
  *
  * Extracted from `vite.config.ts` (which imports it) so it can be unit-tested
  * without loading the Vite config module — see `pwaConfig.test.ts`, which

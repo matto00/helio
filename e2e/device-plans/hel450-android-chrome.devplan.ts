@@ -21,7 +21,7 @@ import {
   type Theme,
 } from "./hel450-support";
 
-// HEL-450: the Android Chrome emulation run of notes/mobile-pwa-handoff.md section 6, items 1, 2, 3 (in-tab parts),
+// HEL-450: the Android Chrome emulation run of docs/mobile-pwa-handoff.md section 6, items 1, 2, 3 (in-tab parts),
 // 5 and 6. Pixel 7 descriptor on desktop headless Chromium, so an EMULATED pass is not an Android Chrome pass. Layout
 // corruption and the PWA surface are in hel450-layout-pwa.devplan.ts; the real-device rows in hel450-real-device.devplan.ts.
 // One test per plan step. A failing assertion is the defect record: it is never softened.

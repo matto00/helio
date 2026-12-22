@@ -1,0 +1,7 @@
+
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: FAIL
+
+  - COVERAGE DRIFT: top-level directory "notes" is not classified as covered, partial, or acknowledged-unscanned. Add it to a declared surface's root (SURFACES), to PARTIAL_COVERAGE with the scanned subtree and a reason, or to ACKNOWLEDGED_UNSCANNED with a one-line reason.

@@ -1,5 +1,5 @@
 // Per-kind panel height policy for the phone read-only stack (HEL-301, W4.3
-// of notes/mobile-pwa-handoff.md — the binding spec). Pure and unit-testable
+// of docs/mobile-pwa-handoff.md — the binding spec). Pure and unit-testable
 // so device-tuning after the handoff's §6 device-testing round is a one-file
 // change: every constant an evaluator/owner might want to retune lives here,
 // nowhere else.

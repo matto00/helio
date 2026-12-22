@@ -153,7 +153,7 @@
   }
 
   /* Desktop layout-editing affordances (dashboard appearance,
-     save-now) are out of scope for the phone viewer (mobile-pwa-handoff.md
+     save-now) are out of scope for the phone viewer (docs/mobile-pwa-handoff.md
      §2 — no CRUD/editing on phone) and, left in place, they crowd the
      command bar enough to squeeze the mobile title control to zero width
      (F-054/F-077 — "Save now" specifically used to reserve ~90px even while
@@ -166,7 +166,7 @@
 
   /* The phone shell (HEL-1574 C5): back to a single column. The rail and context list are not rendered here at
      all (`useIsPhoneShell`, the same query); BottomNav + the dashboard sheet are the phone navigation
-     (notes/mobile-pwa-handoff.md §W3.0). */
+     (docs/mobile-pwa-handoff.md §W3.0). */
   .app-shell,
   .app-shell--no-list {
     display: flex;
