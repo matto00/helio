@@ -1,0 +1,112 @@
+
+Running 51 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797958316148-46236@example.test
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797958316156-48862@example.test
+  ✓   2 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (12.8s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797958328442-11148@example.test
+  ✓   1 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (15.5s)
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1797958331128-52055@example.test
+  ✓   4 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.7s)
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1797958338803-16334@example.test
+  ✓   3 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (10.4s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797958338857-58743@example.test
+  ✓   5 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (8.1s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797958346911-40443@example.test
+  ✓   6 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (10.8s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797958349681-2697@example.test
+  ✓   7 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (11.6s)
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1797958358500-76551@example.test
+  ✓   8 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (9.4s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797958359047-41825@example.test
+  ✓   9 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.0s)
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1797958365451-49483@example.test
+  ✓  10 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (8.9s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797958367918-25221@example.test
+  ✓  11 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (7.3s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797958372822-10256@example.test
+  ✓  12 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (10.4s)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797958379097-53976@example.test
+  ✓  14 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (10.6s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797958389292-70655@example.test
+  ✓  13 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (25.9s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797958398679-95240@example.test
+  ✓  15 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (9.8s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797958399074-65796@example.test
+  ✓  17 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (9.6s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797958408686-9897@example.test
+  ✓  18 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (9.0s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797958417649-75396@example.test
+  ✓  16 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (24.3s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797958422958-50684@example.test
+  ✓  19 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (9.0s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797958426657-63805@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797958430109-75524@example.test
+  ✓  20 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (9.4s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797958432388-2856@example.test
+  ✓  21 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (9.2s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797958435834-16387@example.test
+  ✓  22 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (6.8s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797958439150-84592@example.test
+  ✓  24 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.5s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797958442520-85221@example.test
+  ✓  23 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (11.3s)
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1797958447108-18031@example.test
+  ✓  26 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.7s)
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1797958454798-55523@example.test
+  ✓  27 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (6.9s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797958461689-60182@example.test
+  ✓  25 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (25.5s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797958467646-30675@example.test
+  ✓  28 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (10.5s)
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1797958472155-49548@example.test
+  ✓  30 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (6.8s)
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1797958478961-69222@example.test
+  ✓  31 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (6.7s)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797958486590-86864@example.test
+  ✓  29 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (23.8s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797958491442-91034@example.test
+  ✓  32 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (9.2s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797958495423-96538@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797958497820-16888@example.test
+  ✓  33 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (8.5s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797958499902-36557@example.test
+  ✓  34 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (8.7s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797958504132-77091@example.test
+  ✓  35 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (6.3s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797958506158-99257@example.test
+  ✓  37 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.3s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797958509310-38032@example.test
+  ✓  36 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (8.6s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797958512711-3821@example.test
+  ✓  38 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (10.4s)
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1797958519351-81143@example.test
+  ✓  39 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (8.1s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797958520865-72215@example.test
+  ✓  40 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (6.6s)
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1797958525943-30108@example.test
+  ✓  41 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (9.0s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797958529844-21696@example.test
+  ✓  42 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (6.8s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797958532721-93198@example.test
+  ✓  43 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (8.8s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797958538678-25517@example.test
+  ✓  44 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (10.1s)
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1797958542865-69260@example.test
+  ✓  46 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.0s)
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1797958549852-18272@example.test
+  ✓  47 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (6.8s)
+  ✓  45 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (23.4s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797958562048-95621@example.test
+  ✓  48 [dev] › e2e/hel514-google-sheets-return.spec.ts:24:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (21.4s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797958583482-75684@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797958589493-10828@example.test
+  ✓  49 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (8.0s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797958591495-55327@example.test
+  ✓  50 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (5.9s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797958597400-7736@example.test
+  ✓  51 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.2s)
+userCleanup: removed 0 of 54 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 54 recorded throwaway user(s)
+
+  51 passed (4.7m)

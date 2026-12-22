@@ -1,0 +1,76 @@
+
+Running 33 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797956252161-91534@example.test
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797956252182-73862@example.test
+  ✓   2 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (12.9s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797956264531-54998@example.test
+  ✓   3 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.6s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797956278200-20813@example.test
+  ✓   1 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (34.9s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797956286542-19953@example.test
+  ✓   4 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (14.0s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797956292161-82538@example.test
+  ✓   6 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (12.6s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797956304795-29442@example.test
+  ✓   7 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.4s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797956317239-26781@example.test
+  ✓   5 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (36.1s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797956322664-43795@example.test
+  ✓   8 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (12.4s)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797956330720-35841@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797956331529-83365@example.test
+  ✓   9 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (11.9s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797956334581-1842@example.test
+  ✓  10 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (13.3s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797956343532-9270@example.test
+  ✓  11 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (9.2s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797956343816-93302@example.test
+  ✓  13 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (3.2s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797956348199-56214@example.test
+  ✓  12 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.7s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797956356263-77465@example.test
+  ✓  15 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (12.2s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797956368431-92625@example.test
+  ✓  16 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (11.3s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797956379799-60754@example.test
+  ✓  14 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (33.3s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797956381067-25593@example.test
+  ✓  17 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (15.4s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797956395205-93281@example.test
+  ✓  19 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (14.5s)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797956411011-16717@example.test
+  ✓  18 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (41.6s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797956422695-52443@example.test
+  ✓  20 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (15.9s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797956426267-88098@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797956430427-61863@example.test
+  ✓  21 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (10.6s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797956433328-89175@example.test
+  ✓  22 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (11.8s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797956438045-33863@example.test
+  ✓  23 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (7.5s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797956440863-10965@example.test
+  ✓  25 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.8s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797956444584-80086@example.test
+  ✓  24 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (10.4s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797956448486-7932@example.test
+  ✓  27 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (11.2s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797956459702-75638@example.test
+  ✓  28 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (11.4s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797956471108-91301@example.test
+  ✓  26 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (31.7s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797956475895-24021@example.test
+  ✓  29 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (11.1s)
+  ✓  30 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (25.4s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797956501266-93141@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797956507793-83126@example.test
+  ✓  31 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (8.9s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797956510208-72870@example.test
+  ✓  32 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (6.7s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797956516922-71474@example.test
+  ✓  33 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.4s)
+userCleanup: removed 0 of 36 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 36 recorded throwaway user(s)
+
+  33 passed (4.5m)
