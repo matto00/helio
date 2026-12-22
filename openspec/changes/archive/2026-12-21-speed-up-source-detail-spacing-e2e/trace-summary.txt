@@ -1,0 +1,14 @@
+HEL-2184 supplementary local per-request summary (derived, hand-written from a local `--trace on` run of the current
+desktop :145 test, 1 worker, passed in 13.5 s; trace.network of the page context, summed with a throwaway node snippet).
+
+Page context: 9158 requests, of which 48 /api and 9110 non-api (Vite dev-server modules, /node_modules/.vite/deps, assets).
+  /api: 48 requests, 3509 ms summed (they overlap), slowest 206 ms (GET /api/data-sources).
+    GET /api/data-sources x16, /api/auth/me x7, /api/dashboards x5, /api/source-folders x4, /api/pipeline-schedules x4,
+    /api/data-sources/references x4, /api/connectors x4, /api/auth/password-reset/availability x2, POST /api/auth/login x1,
+    GET /api/home-summary x1.
+  Non-api: summed 51 541 ms across 9110 requests (parallel), slowest single request 222 ms (lucide-react.js dep chunk).
+Test-side API context (register, create connector/sources, cleanup DELETEs): 8 requests, 577 ms summed, slowest 190 ms
+  (POST /api/auth/register), each DELETE ~50 ms.
+
+Reading: no single request exceeds ~220 ms; the cost is the number of full page loads on the Vite dev server (about 1100
+module requests per cold-ish load, 8 loads per test), not any one request or render. Consistent with step-breakdown.txt.

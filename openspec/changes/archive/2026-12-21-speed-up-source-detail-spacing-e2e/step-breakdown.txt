@@ -1,0 +1,36 @@
+HEL-2184 step breakdown of hel2010-source-warning-spacing.spec.ts:145 on CI.
+Derived summary (written by hand, NOT runner output). Source: grepped M| / result lines only, never a whole log, read with
+`gh api --allow-escape-sequences repos/{owner}/{repo}/actions/jobs/<id>/logs | grep`.
+
+Jobs:
+  A  main run 50858558617 attempt 1, job 156973962385 (e2e leg 14): desktop FAIL (30 s), phone pass
+  B  main run 50858558617 attempt 2, job 157010731153: desktop FAIL (30 s), phone pass
+  C  main run 50115181706 (passing), job 154522324164 (e2e (14)): desktop pass, phone pass
+Timestamps are reporter timestamps (they lead the computed test start by about 1.4 s; the log has no test-start line,
+so "setup" below is derived as failure-line time minus 30 s minus nothing else and is approximate, +-1.5 s).
+
+DESKTOP 1280px, job A (clock hh:mm:ss, 17:41-17:41):
+  setup (register + UI login = 2 page loads, create connector + 2 sources, psql warning) + first goto/open:
+      ~ 10.7 s  (test start ~22.0 -> first M at 32.75)           [approximate]
+  light theme, REST (closed measure, open, shot, cancel):   32.75 -> 33.31   0.6 s
+  goto SQL source (page load):                              33.31 -> 38.05   4.7 s
+  light theme, SQL (open, measure, in-form gaps, cancel):   38.05 -> 38.69   0.6 s
+  goto /sources, set theme, goto REST source (2 loads):     38.69 -> 45.01   6.3 s
+  dark theme, REST:                                         45.01 -> 45.55   0.5 s
+  goto SQL source (page load):                              45.55 -> 49.48   3.9 s
+  dark theme, SQL:                                          49.48 -> 50.14   0.7 s
+  last M line -> test failure line (cleanup DELETEs):       50.14 -> 52.78   2.6 s  (the test was cut off in `finally`)
+  M span (first M .. last M): 17.4 s.
+Job B desktop: M span 35.06 -> 52.62 = 17.6 s; last M -> failure line 3.0 s; same shape (REST->SQL load 4.9 s, theme switch 6.3 s,
+  dark REST->SQL load 4.1 s). First M about 9.4 s after the approximate test start.
+Phone 390px: A M span 02.42 -> 17.25 = 14.8 s (test passed at 27.1 s); B M span 06.19 -> 21.07 = 14.9 s.
+Job C (passing run, faster runner): desktop M span 56.12 -> 06.50 = 10.4 s; phone 51.41 -> 59.89 = 8.5 s.
+
+Where the time goes (per desktop test, job A/B): 8 page loads (login 2 + SQL goto x2 + /sources x1 + REST goto x2... counted
+as 2 login + 6) cost ~4-6 s each = ~25-30 s of the 30 s; every measurement, form open/close and screenshot step is under
+1 s (0.5-0.7 s per source per theme). The 2 UI-login loads plus API setup are the ~9-11 s before the first M line.
+
+Conclusion for D0: no single request or render dominates. The time is spread over page loads (each 4-6 s on the CI `[dev]`
+project with the Vite dev server) repeated 8 times; the cleanup window (2.6-3.0 s of three DELETEs) is where the 30 s budget
+ran out on the failing attempts. Passing run C is uniformly ~40% faster (same shape), consistent with runner speed variance,
+not a stall. Not a product finding. Supplementary local --trace on per-request summary: see trace-summary.txt.

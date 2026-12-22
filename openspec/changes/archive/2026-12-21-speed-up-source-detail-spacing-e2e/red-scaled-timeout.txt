@@ -1,0 +1,84 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2010-p1280-1797887185968-81917@example.test
+M|desktop|light|rest closed prev->paging|8
+M|desktop|light|rest closed paging->next|12
+M|desktop|light|rest open actions->paging|12
+M|desktop|light|rest open paging->next|12
+M|desktop|light|rest reclosed prev->paging|8
+M|desktop|light|sql closed prev->tls|8
+M|desktop|light|sql closed tls->next|12
+M|desktop|light|sql open actions->panel tls|12
+M|desktop|light|sql open panel tls->next|12
+M|desktop|light|sql form toggle->tls|16
+M|desktop|light|sql form tls->row cap field|16
+M|desktop|light|sql reclosed prev->tls|8
+  ✘  1 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, desktop 1280px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged (8.7s)
+[HEL-1300 e2e] throwaway user: hel2010-p390-1797887195247-72581@example.test
+M|phone|light|rest closed prev->paging|8
+M|phone|light|rest closed paging->next|12
+M|phone|light|rest open actions->paging|12
+M|phone|light|rest open paging->next|12
+M|phone|light|rest reclosed prev->paging|8
+M|phone|light|sql closed prev->tls|8
+M|phone|light|sql closed tls->next|12
+M|phone|light|sql open actions->panel tls|12
+M|phone|light|sql open panel tls->next|12
+M|phone|light|sql form toggle->tls|16
+M|phone|light|sql form tls->row cap field|16
+M|phone|light|sql reclosed prev->tls|8
+  ✘  2 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, phone 390px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged (8.7s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, desktop 1280px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged 
+
+    [31mTest timeout of 8500ms exceeded.[39m
+
+    Error: apiRequestContext.delete: Target page, context or browser has been closed
+
+      233 |         }
+      234 |       } finally {
+    > 235 |         await request.delete(`/api/data-sources/${rest.id}`, { headers: { [CSRF_HEADER]: "1" } });
+          |                             ^
+      236 |         await request.delete(`/api/data-sources/${sqlId}`, { headers: { [CSRF_HEADER]: "1" } });
+      237 |         await request.delete(`/api/connectors/${rest.connectorId}`, {
+      238 |           headers: { [CSRF_HEADER]: "1" },
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:235:29
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-b6877--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-b6877--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, phone 390px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged 
+
+    [31mTest timeout of 8500ms exceeded.[39m
+
+    Error: apiRequestContext.delete: Target page, context or browser has been closed
+
+      233 |         }
+      234 |       } finally {
+    > 235 |         await request.delete(`/api/data-sources/${rest.id}`, { headers: { [CSRF_HEADER]: "1" } });
+          |                             ^
+      236 |         await request.delete(`/api/data-sources/${sqlId}`, { headers: { [CSRF_HEADER]: "1" } });
+      237 |         await request.delete(`/api/connectors/${rest.connectorId}`, {
+      238 |           headers: { [CSRF_HEADER]: "1" },
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:235:29
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-8db25--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-8db25--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, desktop 1280px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged 
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:145:9 › HEL-2010 warning spacing, phone 390px › source detail panel: warnings keep a 12px gap from the open form, form closed unchanged 

@@ -1,0 +1,184 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2010-p1280l-1797887897970-66868@example.test
+M|desktop|light|rest closed prev->paging|8
+M|desktop|light|rest closed paging->next|12
+M|desktop|light|rest open actions->paging|12
+M|desktop|light|rest open paging->next|12
+M|desktop|light|rest reclosed prev->paging|8
+M|desktop|light|sql closed prev->tls|8
+M|desktop|light|sql closed tls->next|12
+M|desktop|light|sql open actions->panel tls|12
+M|desktop|light|sql open panel tls->next|12
+M|desktop|light|sql form toggle->tls|16
+M|desktop|light|sql form tls->row cap field|16
+M|desktop|light|sql reclosed prev->tls|8
+  ✘  1 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged (6.5s)
+[HEL-1300 e2e] throwaway user: hel2010-p1280d-1797887905049-69647@example.test
+M|desktop|dark|rest closed prev->paging|8
+M|desktop|dark|rest closed paging->next|12
+M|desktop|dark|rest open actions->paging|12
+M|desktop|dark|rest open paging->next|12
+M|desktop|dark|rest reclosed prev->paging|8
+M|desktop|dark|sql closed prev->tls|8
+M|desktop|dark|sql closed tls->next|12
+M|desktop|dark|sql open actions->panel tls|12
+M|desktop|dark|sql open panel tls->next|12
+M|desktop|dark|sql form toggle->tls|16
+M|desktop|dark|sql form tls->row cap field|16
+M|desktop|dark|sql reclosed prev->tls|8
+  ✘  2 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged (7.9s)
+[HEL-1300 e2e] throwaway user: hel2010-p390l-1797887913560-77709@example.test
+M|phone|light|rest closed prev->paging|8
+M|phone|light|rest closed paging->next|12
+M|phone|light|rest open actions->paging|12
+M|phone|light|rest open paging->next|12
+M|phone|light|rest reclosed prev->paging|8
+M|phone|light|sql closed prev->tls|8
+M|phone|light|sql closed tls->next|12
+M|phone|light|sql open actions->panel tls|12
+M|phone|light|sql open panel tls->next|12
+M|phone|light|sql form toggle->tls|16
+M|phone|light|sql form tls->row cap field|16
+M|phone|light|sql reclosed prev->tls|8
+  ✘  3 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged (6.6s)
+[HEL-1300 e2e] throwaway user: hel2010-p390d-1797887920637-16415@example.test
+M|phone|dark|rest closed prev->paging|8
+M|phone|dark|rest closed paging->next|12
+M|phone|dark|rest open actions->paging|12
+M|phone|dark|rest open paging->next|12
+M|phone|dark|rest reclosed prev->paging|8
+M|phone|dark|sql closed prev->tls|8
+M|phone|dark|sql closed tls->next|12
+M|phone|dark|sql open actions->panel tls|12
+M|phone|dark|sql open panel tls->next|12
+M|phone|dark|sql form toggle->tls|16
+M|phone|dark|sql form tls->row cap field|16
+M|phone|dark|sql reclosed prev->tls|8
+  ✘  4 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged (6.8s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged 
+
+    Error: expected 20, measured 12
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m8[39m
+
+      130 |   expect
+      131 |     .soft(Math.abs(actual - expected), `expected ${expected}, measured ${actual}`)
+    > 132 |     .toBeLessThanOrEqual(TOLERANCE);
+          |      ^
+      133 | }
+      134 |
+      135 | const ACTIONS = ".source-detail-panel .edit-source-settings__actions";
+        at near (/home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:132:6)
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:176:11
+
+    Error Context: test-results/hel2010-source-warning-spa-bf8ae--form-form-closed-unchanged-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-bf8ae--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-bf8ae--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged 
+
+    Error: expected 20, measured 12
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m8[39m
+
+      130 |   expect
+      131 |     .soft(Math.abs(actual - expected), `expected ${expected}, measured ${actual}`)
+    > 132 |     .toBeLessThanOrEqual(TOLERANCE);
+          |      ^
+      133 | }
+      134 |
+      135 | const ACTIONS = ".source-detail-panel .edit-source-settings__actions";
+        at near (/home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:132:6)
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:176:11
+
+    Error Context: test-results/hel2010-source-warning-spa-7433d--form-form-closed-unchanged-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-7433d--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-7433d--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged 
+
+    Error: expected 20, measured 12
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m8[39m
+
+      130 |   expect
+      131 |     .soft(Math.abs(actual - expected), `expected ${expected}, measured ${actual}`)
+    > 132 |     .toBeLessThanOrEqual(TOLERANCE);
+          |      ^
+      133 | }
+      134 |
+      135 | const ACTIONS = ".source-detail-panel .edit-source-settings__actions";
+        at near (/home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:132:6)
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:176:11
+
+    Error Context: test-results/hel2010-source-warning-spa-aca93--form-form-closed-unchanged-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-aca93--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-aca93--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged 
+
+    Error: expected 20, measured 12
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m8[39m
+
+      130 |   expect
+      131 |     .soft(Math.abs(actual - expected), `expected ${expected}, measured ${actual}`)
+    > 132 |     .toBeLessThanOrEqual(TOLERANCE);
+          |      ^
+      133 | }
+      134 |
+      135 | const ACTIONS = ".source-detail-panel .edit-source-settings__actions";
+        at near (/home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:132:6)
+        at /home/matt/Development/helio/.claude/worktrees/task/hel2010-source-detail-e2e-budget/hel-2184/e2e/hel2010-source-warning-spacing.spec.ts:176:11
+
+    Error Context: test-results/hel2010-source-warning-spa-6e17d--form-form-closed-unchanged-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2010-source-warning-spa-6e17d--form-form-closed-unchanged-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2010-source-warning-spa-6e17d--form-form-closed-unchanged-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged 
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged 
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged 
+    [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged 
