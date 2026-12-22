@@ -34,6 +34,11 @@ frontend/.agents/
 frontend/.claude/
 frontend/skills-lock.json
 
+# Claude Code per-user settings: can hold secrets such as LINEAR_API_KEY under "env"
+**/.claude/settings.local.json
+# Cursor editor files: helio's agent commands and skills live in .claude/
+.cursor/
+
 # Git worktrees (managed by Claude Code orchestrator)
 .claude/worktrees/
 .worktrees/
