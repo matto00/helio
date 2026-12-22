@@ -7,7 +7,6 @@ import spray.json.DefaultJsonProtocol._
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
-import scala.collection.mutable
 
 /** Typed config for the `dedupe` step (HEL-382) — the fifth leaf of the
  *  HEL-336 Pipeline Op Expansion epic. `keys` names the fields the dedupe
@@ -97,26 +96,16 @@ object DedupeStep {
 
   def apply(rows: Seq[PipelineRowJson.Row], cfg: DedupeConfig): Seq[PipelineRowJson.Row] = {
     val keys = cfg.keys
+    val seen = new ValueGroups[Int](keepRows = false)
     if (cfg.keep == "last") {
-      // Lookahead pass: find the last row index for each key.
-      val lastIndexByKey = mutable.Map.empty[Any, Int]
-      rows.zipWithIndex.foreach { case (row, idx) =>
-        lastIndexByKey(dedupeKey(row, keys)) = idx
-      }
+      // Lookahead pass: find the last row index for each key, remembering each row's group so the emit pass does not look a key up twice.
+      val groupOfRow = rows.iterator.zipWithIndex.map { case (row, idx) => seen.add(dedupeKey(row, keys), idx) }.toVector
       rows.zipWithIndex.collect {
-        case (row, idx) if lastIndexByKey(dedupeKey(row, keys)) == idx => row
+        case (row, idx) if groupOfRow(idx).last == idx => row
       }
     } else {
       // keep = "first" (default): single left-to-right pass with a seen-set.
-      val seen = mutable.Set.empty[Any]
-      rows.filter { row =>
-        val key = dedupeKey(row, keys)
-        if (seen.contains(key)) false
-        else {
-          seen += key
-          true
-        }
-      }
+      rows.filter(row => seen.add(dedupeKey(row, keys), 0).count == 1)
     }
   }
 

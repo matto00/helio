@@ -58,8 +58,7 @@ final case class JoinStep(
     val joinType = config.joinType
 
     def apply(rightRows: Seq[Map[String, Any]]): Seq[Map[String, Any]] = {
-      val rightIndex: Map[Any, Seq[PipelineRowJson.Row]] =
-        rightRows.groupBy(_.getOrElse(joinKey, null))
+      val rightIndex = ValueGroups(rightRows)(_.getOrElse(joinKey, null))
       // HEL-1236: ONE mapping for the whole evaluation (never per row), from the union of the
       // column names the left and right rows actually carry, so every merged row is renamed
       // identically and no right value overwrites a left value.
@@ -72,17 +71,19 @@ final case class JoinStep(
           "Unsupported join type: " + normalizedType + ". Supported: " + JoinStep.SupportedJoinTypes.mkString(", ")
         )
       ctx.maxNodeRows.foreach(max => checkOutputSize(rows, rightIndex, normalizedType, max, ctx.limitLabel))
+      def matchesOf(leftRow: Map[String, Any]): Seq[PipelineRowJson.Row] = {
+        val group = rightIndex.get(leftRow.getOrElse(joinKey, null))
+        if (group == null) Seq.empty else group.rows
+      }
       normalizedType match {
         case "inner" =>
           rows.flatMap { leftRow =>
-            val key     = leftRow.getOrElse(joinKey, null)
-            val matches = rightIndex.getOrElse(key, Seq.empty)
+            val matches = matchesOf(leftRow)
             matches.map(rightRow => merge(leftRow, rightRow))
           }
         case "left" =>
           rows.flatMap { leftRow =>
-            val key     = leftRow.getOrElse(joinKey, null)
-            val matches = rightIndex.getOrElse(key, Seq.empty)
+            val matches = matchesOf(leftRow)
             if (matches.isEmpty) Seq(leftRow)
             else matches.map(rightRow => merge(leftRow, rightRow))
           }
@@ -90,11 +91,12 @@ final case class JoinStep(
     }
 
     /** The merged size is known from the right index alone, so a fan-out past `max` is refused before any pair is merged. */
-    def checkOutputSize(left: Seq[Map[String, Any]], index: Map[Any, Seq[PipelineRowJson.Row]], joinKind: String, max: Int, label: LimitLabel): Unit = {
+    def checkOutputSize(left: Seq[Map[String, Any]], index: ValueGroups[PipelineRowJson.Row], joinKind: String, max: Int, label: LimitLabel): Unit = {
       var total = 0L
       val it    = left.iterator
       while (it.hasNext) {
-        val matches = index.get(it.next().getOrElse(joinKey, null)).fold(0)(_.size)
+        val group   = index.get(it.next().getOrElse(joinKey, null))
+        val matches = if (group == null) 0 else group.count
         total += (if (joinKind == "left") math.max(matches, 1) else matches)
         if (total > max) throw RowBudget.exceeded(JoinStep.Kind, max, label)
       }

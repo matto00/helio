@@ -6,6 +6,7 @@ import spray.json._
 import spray.json.DefaultJsonProtocol._
 
 import java.time.Instant
+import scala.collection.immutable.HashMap
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
 
@@ -104,20 +105,26 @@ object PivotStep {
     // Stage 1: group all rows by the index tuple — this determines which
     // output rows exist at all (design.md decision 3), including a `null`
     // index value being a valid group key (mirrors AggregateStep.groupBy).
-    val grouped: Map[Seq[Any], Seq[PipelineRowJson.Row]] =
-      rows.groupBy(row => indexFields.map(name => row.getOrElse(name, null)))
+    val grouped = ValueGroups(rows)(row => indexFields.map(name => row.getOrElse(name, null)))
 
-    grouped.map { case (keyValues, groupRows) =>
+    grouped.inGroupByOrder.map { group =>
+      val keyValues = group.key.asInstanceOf[Seq[Any]]
+      val groupRows = group.rows
       val indexMap: PipelineRowJson.Row = indexFields.zip(keyValues).toMap
 
       // Stage 2: within the group, further group by non-null `column` values
       // to compute one agg(values) per distinct value. Rows with a null
       // `column` value are excluded from this stage but the group's output
       // row still emits via indexMap above.
-      val byPivotValue: Map[Any, Seq[PipelineRowJson.Row]] =
-        groupRows.filter(_.getOrElse(column, null) != null).groupBy(_.getOrElse(column, null))
+      val byPivotValue = ValueGroups(groupRows.filter(_.getOrElse(column, null) != null))(_.getOrElse(column, null))
 
-      val valueColumnsMap: PipelineRowJson.Row = byPivotValue.map { case (pivotValue, valueRows) =>
+      // The class `Map.map` over the `groupBy` result produced: a `HashMap` whatever its size when there is a pivot value (a `toMap` would make a `Map1`..`Map4`
+      // that keeps insertion order, and the column order, the JSON field order, would change) and the empty `Map` when there is none. A later step that adds a
+      // column builds in insertion order from `Map1`..`Map4` and the empty `Map`, and in hash order from a `HashMap`.
+      val pivotGroups = byPivotValue.inGroupByOrder
+      val valueColumnsMap: PipelineRowJson.Row = if (pivotGroups.isEmpty) Map.empty else HashMap.from(pivotGroups.map { pivotGroup =>
+        val pivotValue = pivotGroup.key
+        val valueRows  = pivotGroup.rows
         val colName = s"${values}_$pivotValue"
         budget.foreach(_.chargeValue(colName))
         val value: Any = cfg.agg match {
@@ -138,7 +145,7 @@ object PivotStep {
             valueRows.head.getOrElse(values, null)
         }
         colName -> value
-      }.toMap
+      })
 
       // design.md decision 2: later-computed value columns win on collision
       // with index fields or each other (indexMap ++ valueColumnsMap).

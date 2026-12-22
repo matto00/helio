@@ -1,0 +1,832 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedFixtureSpec:
+[info] the finance template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   dedupe last date: "[
+[info]   ]" was not equal to "[{"date":"2026-01-03","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3570.0"}
+[info]   {"date":"2026-01-04","category":"Legal","merchant":"Hale & Co","amount_usd":"1029.17"}
+[info]   {"date":"2026-01-06","category":"Office","merchant":"Desk Depot","amount_usd":"157.33"}
+[info]   {"date":"2026-01-07","category":"Travel","merchant":"StayInn","amount_usd":"477.0"}
+[info]   {"date":"2026-01-09","category":"Marketing","merchant":"AdReach","amount_usd":"915.67"}
+[info]   {"date":"2026-01-10","category":"Software","merchant":"Analytics Co","amount_usd":"315.17"}
+[info]   {"date":"2026-01-12","category":"Software","merchant":"CloudHost","amount_usd":"284.17"}
+[info]   {"date":"2026-01-13","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4830.0"}
+[info]   {"date":"2026-01-15","category":"Legal","merchant":"Hale & Co","amount_usd":"997.5"}
+[info]   {"date":"2026-01-16","category":"Office","merchant":"Desk Depot","amount_usd":"152.0"}
+[info]   {"date":"2026-01-18","category":"Travel","merchant":"SkyJet","amount_usd":"459.0"}
+[info]   {"date":"2026-01-19","category":"Marketing","merchant":"Print Shop","amount_usd":"888.33"}
+[info]   {"date":"2026-01-21","category":"Marketing","merchant":"AdReach","amount_usd":"806.33"}
+[info]   {"date":"2026-01-22","category":"Software","merchant":"DesignSuite","amount_usd":"273.83"}
+[info]   {"date":"2026-01-24","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4690.0"}
+[info]   {"date":"2026-01-25","category":"Legal","merchant":"Hale & Co","amount_usd":"965.83"}
+[info]   {"date":"2026-01-27","category":"Office","merchant":"Desk Depot","amount_usd":"146.67"}
+[info]   {"date":"2026-01-28","category":"Travel","merchant":"StayInn","amount_usd":"621.0"}
+[info]   {"date":"2026-01-30","category":"Travel","merchant":"SkyJet","amount_usd":"567.0"}
+[info]   {"date":"2026-01-31","category":"Marketing","merchant":"Print Shop","amount_usd":"779.0"}
+[info]   {"date":"2026-02-02","category":"Software","merchant":"Analytics Co","amount_usd":"263.5"}
+[info]   {"date":"2026-02-03","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4550.0"}
+[info]   {"date":"2026-02-05","category":"Legal","merchant":"Hale & Co","amount_usd":"934.17"}
+[info]   {"date":"2026-02-06","category":"Office","merchant":"Desk Depot","amount_usd":"141.33"}
+[info]   {"date":"2026-02-08","category":"Office","merchant":"Desk Depot","amount_usd":"178.67"}
+[info]   {"date":"2026-02-09","category":"Travel","merchant":"StayInn","amount_usd":"549.0"}
+[info]   {"date":"2026-02-11","category":"Marketing","merchant":"AdReach","amount_usd":"751.67"}
+[info]   {"date":"2026-02-12","category":"Software","merchant":"CloudHost","amount_usd":"356.5"}
+[info]   {"date":"2026-02-14","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4410.0"}
+[info]   {"date":"2026-02-15","category":"Legal","merchant":"Hale & Co","amount_usd":"902.5"}
+[info]   {"date":"2026-02-17","category":"Legal","merchant":"Hale & Co","amount_usd":"807.5"}
+[info]   {"date":"2026-02-18","category":"Office","merchant":"Desk Depot","amount_usd":"173.33"}
+[info]   {"date":"2026-02-20","category":"Travel","merchant":"SkyJet","amount_usd":"531.0"}
+[info]   {"date":"2026-02-21","category":"Marketing","merchant":"Print Shop","amount_usd":"724.33"}
+[info]   {"date":"2026-02-23","category":"Software","merchant":"DesignSuite","amount_usd":"346.17"}
+[info]   {"date":"2026-02-24","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4270.0"}
+[info]   {"date":"2026-02-26","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3850.0"}
+[info]   {"date":"2026-02-27","category":"Legal","merchant":"Hale & Co","amount_usd":"1092.5"}
+[info]   {"date":"2026-03-01","category":"Office","merchant":"Desk Depot","amount_usd":"168.0"}
+[info]   {"date":"2026-03-02","category":"Travel","merchant":"StayInn","amount_usd":"513.0"}
+[info]   {"date":"2026-03-04","category":"Marketing","merchant":"AdReach","amount_usd":"697.0"}
+[info]   {"date":"2026-03-05","category":"Software","merchant":"Analytics Co","amount_usd":"335.83"}
+[info]   {"date":"2026-03-07","category":"Software","merchant":"CloudHost","amount_usd":"304.83"}
+[info]   {"date":"2026-03-08","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3710.0"}
+[info]   {"date":"2026-03-10","category":"Legal","merchant":"Hale & Co","amount_usd":"1060.83"}
+[info]   {"date":"2026-03-11","category":"Office","merchant":"Desk Depot","amount_usd":"162.67"}
+[info]   {"date":"2026-03-13","category":"Travel","merchant":"SkyJet","amount_usd":"495.0"}
+[info]   {"date":"2026-03-14","category":"Marketing","merchant":"Print Shop","amount_usd":"943.0"}
+[info]   {"date":"2026-03-16","category":"Marketing","merchant":"AdReach","amount_usd":"861.0"}
+[info]   {"date":"2026-03-17","category":"Software","merchant":"DesignSuite","amount_usd":"294.5"}
+[info]   {"date":"2026-03-19","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3570.0"}
+[info]   {"date":"2026-03-20","category":"Legal","merchant":"Hale & Co","amount_usd":"1029.17"}
+[info]   {"date":"2026-03-22","category":"Office","merchant":"Desk Depot","amount_usd":"157.33"}
+[info]   {"date":"2026-03-23","category":"Travel","merchant":"StayInn","amount_usd":"477.0"}
+[info]   {"date":"2026-03-25","category":"Travel","merchant":"SkyJet","amount_usd":"603.0"}
+[info]   {"date":"2026-03-26","category":"Marketing","merchant":"Print Shop","amount_usd":"833.67"}
+[info]   {"date":"2026-03-28","category":"Software","merchant":"Analytics Co","amount_usd":"284.17"}
+[info]   {"date":"2026-03-29","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4830.0"}
+[info]   {"date":"2026-03-31","category":"Legal","merchant":"Hale & Co","amount_usd":"997.5"}
+[info]   {"date":"2026-04-01","category":"Office","merchant":"Desk Depot","amount_usd":"152.0"}
+[info]   {"date":"2026-04-03","category":"Office","merchant":"Desk Depot","amount_usd":"136.0"}
+[info]   {"date":"2026-04-04","category":"Travel","merchant":"StayInn","amount_usd":"585.0"}
+[info]   {"date":"2026-04-06","category":"Marketing","merchant":"AdReach","amount_usd":"806.33"}
+[info]   {"date":"2026-04-07","category":"Software","merchant":"CloudHost","amount_usd":"273.83"}
+[info]   {"date":"2026-04-09","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4690.0"}
+[info]   {"date":"2026-04-10","category":"Legal","merchant":"Hale & Co","amount_usd":"965.83"}
+[info]   {"date":"2026-04-12","category":"Legal","merchant":"Hale & Co","amount_usd":"870.83"}
+[info]   {"date":"2026-04-13","category":"Office","merchant":"Desk Depot","amount_usd":"184.0"}
+[info]   {"date":"2026-04-15","category":"Travel","merchant":"SkyJet","amount_usd":"567.0"}
+[info]   {"date":"2026-04-16","category":"Marketing","merchant":"Print Shop","amount_usd":"779.0"}
+[info]   {"date":"2026-04-18","category":"Software","merchant":"DesignSuite","amount_usd":"263.5"}
+[info]   {"date":"2026-04-19","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4550.0"}
+[info]   {"date":"2026-04-21","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4130.0"}
+[info]   {"date":"2026-04-22","category":"Legal","merchant":"Hale & Co","amount_usd":"839.17"}
+[info]   {"date":"2026-04-24","category":"Office","merchant":"Desk Depot","amount_usd":"178.67"}
+[info]   {"date":"2026-04-25","category":"Travel","merchant":"StayInn","amount_usd":"549.0"}
+[info]   {"date":"2026-04-27","category":"Marketing","merchant":"AdReach","amount_usd":"751.67"}
+[info]   {"date":"2026-04-28","category":"Software","merchant":"Analytics Co","amount_usd":"356.5"}
+[info]   {"date":"2026-04-30","category":"Software","merchant":"CloudHost","amount_usd":"325.5"}
+[info]   {"date":"2026-05-01","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3990.0"}
+[info]   {"date":"2026-05-03","category":"Legal","merchant":"Hale & Co","amount_usd":"807.5"}
+[info]   {"date":"2026-05-04","category":"Office","merchant":"Desk Depot","amount_usd":"173.33"}
+[info]   {"date":"2026-05-06","category":"Travel","merchant":"SkyJet","amount_usd":"531.0"}
+[info]   {"date":"2026-05-07","category":"Marketing","merchant":"Print Shop","amount_usd":"724.33"}
+[info]   {"date":"2026-05-09","category":"Marketing","merchant":"AdReach","amount_usd":"915.67"}
+[info]   {"date":"2026-05-10","category":"Software","merchant":"DesignSuite","amount_usd":"315.17"}
+[info]   {"date":"2026-05-12","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3850.0"}
+[info]   {"date":"2026-05-13","category":"Legal","merchant":"Hale & Co","amount_usd":"1092.5"}
+[info]   {"date":"2026-05-15","category":"Office","merchant":"Desk Depot","amount_usd":"168.0"}
+[info]   {"date":"2026-05-16","category":"Travel","merchant":"StayInn","amount_usd":"513.0"}
+[info]   {"date":"2026-05-18","category":"Travel","merchant":"SkyJet","amount_usd":"459.0"}
+[info]   {"date":"2026-05-19","category":"Marketing","merchant":"Print Shop","amount_usd":"888.33"}
+[info]   {"date":"2026-05-21","category":"Software","merchant":"Analytics Co","amount_usd":"304.83"}
+[info]   {"date":"2026-05-22","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3710.0"}
+[info]   {"date":"2026-05-24","category":"Legal","merchant":"Hale & Co","amount_usd":"1060.83"}
+[info]   {"date":"2026-05-25","category":"Office","merchant":"Desk Depot","amount_usd":"162.67"}
+[info]   {"date":"2026-05-27","category":"Office","merchant":"Desk Depot","amount_usd":"146.67"}
+[info]   {"date":"2026-05-28","category":"Travel","merchant":"StayInn","amount_usd":"621.0"}
+[info]   {"date":"2026-05-30","category":"Marketing","merchant":"AdReach","amount_usd":"861.0"}
+[info]   {"date":"2026-05-31","category":"Software","merchant":"CloudHost","amount_usd":"294.5"}
+[info]   {"date":"2026-06-02","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"3570.0"}
+[info]   {"date":"2026-06-03","category":"Legal","merchant":"Hale & Co","amount_usd":"1029.17"}
+[info]   {"date":"2026-06-05","category":"Legal","merchant":"Hale & Co","amount_usd":"934.17"}
+[info]   {"date":"2026-06-06","category":"Office","merchant":"Desk Depot","amount_usd":"141.33"}
+[info]   {"date":"2026-06-08","category":"Travel","merchant":"SkyJet","amount_usd":"603.0"}
+[info]   {"date":"2026-06-09","category":"Marketing","merchant":"Print Shop","amount_usd":"833.67"}
+[info]   {"date":"2026-06-11","category":"Software","merchant":"DesignSuite","amount_usd":"284.17"}
+[info]   {"date":"2026-06-12","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4830.0"}
+[info]   {"date":"2026-06-14","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4410.0"}
+[info]   {"date":"2026-06-15","category":"Legal","merchant":"Hale & Co","amount_usd":"902.5"}
+[info]   {"date":"2026-06-17","category":"Office","merchant":"Desk Depot","amount_usd":"136.0"}
+[info]   {"date":"2026-06-18","category":"Travel","merchant":"StayInn","amount_usd":"585.0"}
+[info]   {"date":"2026-06-20","category":"Marketing","merchant":"AdReach","amount_usd":"806.33"}
+[info]   {"date":"2026-06-21","category":"Software","merchant":"Analytics Co","amount_usd":"273.83"}
+[info]   {"date":"2026-06-23","category":"Software","merchant":"CloudHost","amount_usd":"346.17"}
+[info]   {"date":"2026-06-24","category":"Payroll","merchant":"Northwind Payroll","amount_usd":"4270.0"}
+[info]   {"date":"2026-06-26","category":"Legal","merchant":"Hale & Co","amount_usd":"870.83"}
+[info]   {"date":"2026-06-27","category":"Office","merchant":"Desk Depot","amount_usd":"184.0"}
+[info]   {"date":"2026-06-29","category":"Travel","merchant":"SkyJet","amount_usd":"567.0"}
+[info]   {"date":"2026-06-30","category":"Marketing","merchant":"Print Shop","amount_usd":"779.0"}
+[info]   {date=>String:2026-01-03,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3570.0}
+[info]   {date=>String:2026-01-04,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1029.17}
+[info]   {date=>String:2026-01-06,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:157.33}
+[info]   {date=>String:2026-01-07,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:477.0}
+[info]   {date=>String:2026-01-09,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:915.67}
+[info]   {date=>String:2026-01-10,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:315.17}
+[info]   {date=>String:2026-01-12,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:284.17}
+[info]   {date=>String:2026-01-13,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4830.0}
+[info]   {date=>String:2026-01-15,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:997.5}
+[info]   {date=>String:2026-01-16,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:152.0}
+[info]   {date=>String:2026-01-18,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:459.0}
+[info]   {date=>String:2026-01-19,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:888.33}
+[info]   {date=>String:2026-01-21,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:806.33}
+[info]   {date=>String:2026-01-22,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:273.83}
+[info]   {date=>String:2026-01-24,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4690.0}
+[info]   {date=>String:2026-01-25,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:965.83}
+[info]   {date=>String:2026-01-27,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:146.67}
+[info]   {date=>String:2026-01-28,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:621.0}
+[info]   {date=>String:2026-01-30,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:567.0}
+[info]   {date=>String:2026-01-31,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:779.0}
+[info]   {date=>String:2026-02-02,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:263.5}
+[info]   {date=>String:2026-02-03,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4550.0}
+[info]   {date=>String:2026-02-05,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:934.17}
+[info]   {date=>String:2026-02-06,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:141.33}
+[info]   {date=>String:2026-02-08,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:178.67}
+[info]   {date=>String:2026-02-09,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:549.0}
+[info]   {date=>String:2026-02-11,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:751.67}
+[info]   {date=>String:2026-02-12,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:356.5}
+[info]   {date=>String:2026-02-14,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4410.0}
+[info]   {date=>String:2026-02-15,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:902.5}
+[info]   {date=>String:2026-02-17,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:807.5}
+[info]   {date=>String:2026-02-18,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:173.33}
+[info]   {date=>String:2026-02-20,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:531.0}
+[info]   {date=>String:2026-02-21,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:724.33}
+[info]   {date=>String:2026-02-23,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:346.17}
+[info]   {date=>String:2026-02-24,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4270.0}
+[info]   {date=>String:2026-02-26,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3850.0}
+[info]   {date=>String:2026-02-27,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1092.5}
+[info]   {date=>String:2026-03-01,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:168.0}
+[info]   {date=>String:2026-03-02,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:513.0}
+[info]   {date=>String:2026-03-04,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:697.0}
+[info]   {date=>String:2026-03-05,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:335.83}
+[info]   {date=>String:2026-03-07,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:304.83}
+[info]   {date=>String:2026-03-08,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3710.0}
+[info]   {date=>String:2026-03-10,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1060.83}
+[info]   {date=>String:2026-03-11,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:162.67}
+[info]   {date=>String:2026-03-13,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:495.0}
+[info]   {date=>String:2026-03-14,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:943.0}
+[info]   {date=>String:2026-03-16,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:861.0}
+[info]   {date=>String:2026-03-17,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:294.5}
+[info]   {date=>String:2026-03-19,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3570.0}
+[info]   {date=>String:2026-03-20,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1029.17}
+[info]   {date=>String:2026-03-22,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:157.33}
+[info]   {date=>String:2026-03-23,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:477.0}
+[info]   {date=>String:2026-03-25,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:603.0}
+[info]   {date=>String:2026-03-26,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:833.67}
+[info]   {date=>String:2026-03-28,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:284.17}
+[info]   {date=>String:2026-03-29,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4830.0}
+[info]   {date=>String:2026-03-31,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:997.5}
+[info]   {date=>String:2026-04-01,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:152.0}
+[info]   {date=>String:2026-04-03,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:136.0}
+[info]   {date=>String:2026-04-04,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:585.0}
+[info]   {date=>String:2026-04-06,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:806.33}
+[info]   {date=>String:2026-04-07,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:273.83}
+[info]   {date=>String:2026-04-09,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4690.0}
+[info]   {date=>String:2026-04-10,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:965.83}
+[info]   {date=>String:2026-04-12,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:870.83}
+[info]   {date=>String:2026-04-13,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:184.0}
+[info]   {date=>String:2026-04-15,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:567.0}
+[info]   {date=>String:2026-04-16,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:779.0}
+[info]   {date=>String:2026-04-18,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:263.5}
+[info]   {date=>String:2026-04-19,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4550.0}
+[info]   {date=>String:2026-04-21,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4130.0}
+[info]   {date=>String:2026-04-22,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:839.17}
+[info]   {date=>String:2026-04-24,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:178.67}
+[info]   {date=>String:2026-04-25,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:549.0}
+[info]   {date=>String:2026-04-27,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:751.67}
+[info]   {date=>String:2026-04-28,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:356.5}
+[info]   {date=>String:2026-04-30,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:325.5}
+[info]   {date=>String:2026-05-01,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3990.0}
+[info]   {date=>String:2026-05-03,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:807.5}
+[info]   {date=>String:2026-05-04,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:173.33}
+[info]   {date=>String:2026-05-06,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:531.0}
+[info]   {date=>String:2026-05-07,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:724.33}
+[info]   {date=>String:2026-05-09,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:915.67}
+[info]   {date=>String:2026-05-10,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:315.17}
+[info]   {date=>String:2026-05-12,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3850.0}
+[info]   {date=>String:2026-05-13,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1092.5}
+[info]   {date=>String:2026-05-15,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:168.0}
+[info]   {date=>String:2026-05-16,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:513.0}
+[info]   {date=>String:2026-05-18,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:459.0}
+[info]   {date=>String:2026-05-19,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:888.33}
+[info]   {date=>String:2026-05-21,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:304.83}
+[info]   {date=>String:2026-05-22,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3710.0}
+[info]   {date=>String:2026-05-24,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1060.83}
+[info]   {date=>String:2026-05-25,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:162.67}
+[info]   {date=>String:2026-05-27,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:146.67}
+[info]   {date=>String:2026-05-28,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:621.0}
+[info]   {date=>String:2026-05-30,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:861.0}
+[info]   {date=>String:2026-05-31,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:294.5}
+[info]   {date=>String:2026-06-02,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:3570.0}
+[info]   {date=>String:2026-06-03,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:1029.17}
+[info]   {date=>String:2026-06-05,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:934.17}
+[info]   {date=>String:2026-06-06,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:141.33}
+[info]   {date=>String:2026-06-08,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:603.0}
+[info]   {date=>String:2026-06-09,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:833.67}
+[info]   {date=>String:2026-06-11,category=>String:Software,merchant=>String:DesignSuite,amount_usd=>String:284.17}
+[info]   {date=>String:2026-06-12,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4830.0}
+[info]   {date=>String:2026-06-14,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4410.0}
+[info]   {date=>String:2026-06-15,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:902.5}
+[info]   {date=>String:2026-06-17,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:136.0}
+[info]   {date=>String:2026-06-18,category=>String:Travel,merchant=>String:StayInn,amount_usd=>String:585.0}
+[info]   {date=>String:2026-06-20,category=>String:Marketing,merchant=>String:AdReach,amount_usd=>String:806.33}
+[info]   {date=>String:2026-06-21,category=>String:Software,merchant=>String:Analytics Co,amount_usd=>String:273.83}
+[info]   {date=>String:2026-06-23,category=>String:Software,merchant=>String:CloudHost,amount_usd=>String:346.17}
+[info]   {date=>String:2026-06-24,category=>String:Payroll,merchant=>String:Northwind Payroll,amount_usd=>String:4270.0}
+[info]   {date=>String:2026-06-26,category=>String:Legal,merchant=>String:Hale & Co,amount_usd=>String:870.83}
+[info]   {date=>String:2026-06-27,category=>String:Office,merchant=>String:Desk Depot,amount_usd=>String:184.0}
+[info]   {date=>String:2026-06-29,category=>String:Travel,merchant=>String:SkyJet,amount_usd=>String:567.0}
+[info]   {date=>String:2026-06-30,category=>String:Marketing,merchant=>String:Print Shop,amount_usd=>String:779.0}]" (ValueKeyedFixtureSpec.scala:60)
+[info] the founder template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   dedupe last month: "{"channel":"Pa[id ads","new_customers":"3","signups":"49","mrr_added_usd":"117","month":"2025-01-01"}
+[info]   {"channel":"Paid ads","new_customers":"3","signups":"48","mrr_added_usd":"117","month":"2025-02-01"}
+[info]   {"channel":"Paid ads","new_customers":"3","signups":"46","mrr_added_usd":"117","month":"2025-03-01"}
+[info]   {"channel":"Paid ads","new_customers":"4","signups":"50","mrr_added_usd":"156","month":"2025-04-01"}
+[info]   {"channel":"Paid ads","new_customers":"4","signups":"57","mrr_added_usd":"156","month":"2025-05-01"}
+[info]   {"channel":"Paid ads","new_customers":"5","signups":"65","mrr_added_usd":"195","month":"2025-06-01"}
+[info]   {"channel":"Paid ads","new_customers":"5","signups":"68","mrr_added_usd":"195","month":"2025-07-01"}
+[info]   {"channel":"Paid ads","new_customers":"5","signups":"67","mrr_added_usd":"195","month":"2025-08-01"}
+[info]   {"channel":"Paid ads","new_customers":"5","signups":"65","mrr_added_usd":"195","month":"2025-09-01"}
+[info]   {"channel":"Paid ads","new_customers":"5","signups":"69","mrr_added_usd":"195","month":"2025-10-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"76","mrr_added_usd":"234","month":"2025-11-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"83","mrr_added_usd":"234","month":"2025-12-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"87","mrr_added_usd":"234","month":"2026-01-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"85","mrr_added_usd":"234","month":"2026-02-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"84","mrr_added_usd":"234","month":"2026-03-01"}
+[info]   {"channel":"Paid ads","new_customers":"6","signups":"87","mrr_added_usd":"234","month":"2026-04-01"}
+[info]   {"channel":"Paid ads","new_customers":"7","signups":"95","mrr_added_usd":"273","month":"2026-05-01"}
+[info]   {"channel":"Paid ads","new_customers":"8","signups":"102","mrr_added_usd":"312","month":"2026-06-01"}
+[info]   {"channel":"Paid ads","new_customers":"8","signups":"106","mrr_added_usd":"312","month":"2026-07-01"}
+[info]   {"channel":"Paid ads","new_customers":"8","signups":"104","mrr_added_usd":"312","month":"2026-08-01"}
+[info]   {"channel":"Paid ads","new_customers":"8","signups":"103","mrr_added_usd":"312","month":"2026-09-01"}
+[info]   {"channel":"Paid ads","new_customers":"8","signups":"106","mrr_added_usd":"312","month":"2026-10-01"}
+[info]   {"channel":"Paid ads","new_customers":"9","signups":"114","mrr_added_usd":"351","month":"2026-11-01"}
+[info]   {"channel":"Paid ads","new_customers":"9","signups":"121","mrr_added_usd":"351","month":"2026-12-01"}
+[info]   {channel=>String:Paid ads,new_customers=>String:3,signups=>String:49,mrr_added_usd=>String:117,month=>String:2025-01-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:3,signups=>String:48,mrr_added_usd=>String:117,month=>String:2025-02-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:3,signups=>String:46,mrr_added_usd=>String:117,month=>String:2025-03-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:4,signups=>String:50,mrr_added_usd=>String:156,month=>String:2025-04-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:4,signups=>String:57,mrr_added_usd=>String:156,month=>String:2025-05-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:5,signups=>String:65,mrr_added_usd=>String:195,month=>String:2025-06-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:5,signups=>String:68,mrr_added_usd=>String:195,month=>String:2025-07-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:5,signups=>String:67,mrr_added_usd=>String:195,month=>String:2025-08-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:5,signups=>String:65,mrr_added_usd=>String:195,month=>String:2025-09-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:5,signups=>String:69,mrr_added_usd=>String:195,month=>String:2025-10-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:76,mrr_added_usd=>String:234,month=>String:2025-11-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:83,mrr_added_usd=>String:234,month=>String:2025-12-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:87,mrr_added_usd=>String:234,month=>String:2026-01-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:85,mrr_added_usd=>String:234,month=>String:2026-02-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:84,mrr_added_usd=>String:234,month=>String:2026-03-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:6,signups=>String:87,mrr_added_usd=>String:234,month=>String:2026-04-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:7,signups=>String:95,mrr_added_usd=>String:273,month=>String:2026-05-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:8,signups=>String:102,mrr_added_usd=>String:312,month=>String:2026-06-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:8,signups=>String:106,mrr_added_usd=>String:312,month=>String:2026-07-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:8,signups=>String:104,mrr_added_usd=>String:312,month=>String:2026-08-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:8,signups=>String:103,mrr_added_usd=>String:312,month=>String:2026-09-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:8,signups=>String:106,mrr_added_usd=>String:312,month=>String:2026-10-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:9,signups=>String:114,mrr_added_usd=>String:351,month=>String:2026-11-01}
+[info]   {channel=>String:Paid ads,new_customers=>String:9,signups=>String:121,mrr_added_usd=>String:351],month=>String:2026-..." was not equal to "{"channel":"Pa[rtnerships","new_customers":"4","signups":"15","mrr_added_usd":"516","month":"2025-01-01"}
+[info]   {"channel":"Partnerships","new_customers":"3","signups":"11","mrr_added_usd":"387","month":"2025-02-01"}
+[info]   {"channel":"Partnerships","new_customers":"3","signups":"12","mrr_added_usd":"387","month":"2025-03-01"}
+[info]   {"channel":"Partnerships","new_customers":"5","signups":"18","mrr_added_usd":"645","month":"2025-04-01"}
+[info]   {"channel":"Partnerships","new_customers":"6","signups":"23","mrr_added_usd":"774","month":"2025-05-01"}
+[info]   {"channel":"Partnerships","new_customers":"7","signups":"24","mrr_added_usd":"903","month":"2025-06-01"}
+[info]   {"channel":"Partnerships","new_customers":"6","signups":"21","mrr_added_usd":"774","month":"2025-07-01"}
+[info]   {"channel":"Partnerships","new_customers":"5","signups":"18","mrr_added_usd":"645","month":"2025-08-01"}
+[info]   {"channel":"Partnerships","new_customers":"5","signups":"19","mrr_added_usd":"645","month":"2025-09-01"}
+[info]   {"channel":"Partnerships","new_customers":"7","signups":"24","mrr_added_usd":"903","month":"2025-10-01"}
+[info]   {"channel":"Partnerships","new_customers":"8","signups":"29","mrr_added_usd":"1032","month":"2025-11-01"}
+[info]   {"channel":"Partnerships","new_customers":"9","signups":"30","mrr_added_usd":"1161","month":"2025-12-01"}
+[info]   {"channel":"Partnerships","new_customers":"8","signups":"27","mrr_added_usd":"1032","month":"2026-01-01"}
+[info]   {"channel":"Partnerships","new_customers":"7","signups":"24","mrr_added_usd":"903","month":"2026-02-01"}
+[info]   {"channel":"Partnerships","new_customers":"7","signups":"25","mrr_added_usd":"903","month":"2026-03-01"}
+[info]   {"channel":"Partnerships","new_customers":"9","signups":"30","mrr_added_usd":"1161","month":"2026-04-01"}
+[info]   {"channel":"Partnerships","new_customers":"10","signups":"36","mrr_added_usd":"1290","month":"2026-05-01"}
+[info]   {"channel":"Partnerships","new_customers":"11","signups":"37","mrr_added_usd":"1419","month":"2026-06-01"}
+[info]   {"channel":"Partnerships","new_customers":"9","signups":"33","mrr_added_usd":"1161","month":"2026-07-01"}
+[info]   {"channel":"Partnerships","new_customers":"9","signups":"30","mrr_added_usd":"1161","month":"2026-08-01"}
+[info]   {"channel":"Partnerships","new_customers":"9","signups":"31","mrr_added_usd":"1161","month":"2026-09-01"}
+[info]   {"channel":"Partnerships","new_customers":"11","signups":"37","mrr_added_usd":"1419","month":"2026-10-01"}
+[info]   {"channel":"Partnerships","new_customers":"12","signups":"42","mrr_added_usd":"1548","month":"2026-11-01"}
+[info]   {"channel":"Partnerships","new_customers":"12","signups":"43","mrr_added_usd":"1548","month":"2026-12-01"}
+[info]   {channel=>String:Partnerships,new_customers=>String:4,signups=>String:15,mrr_added_usd=>String:516,month=>String:2025-01-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:3,signups=>String:11,mrr_added_usd=>String:387,month=>String:2025-02-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:3,signups=>String:12,mrr_added_usd=>String:387,month=>String:2025-03-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:5,signups=>String:18,mrr_added_usd=>String:645,month=>String:2025-04-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:6,signups=>String:23,mrr_added_usd=>String:774,month=>String:2025-05-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:7,signups=>String:24,mrr_added_usd=>String:903,month=>String:2025-06-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:6,signups=>String:21,mrr_added_usd=>String:774,month=>String:2025-07-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:5,signups=>String:18,mrr_added_usd=>String:645,month=>String:2025-08-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:5,signups=>String:19,mrr_added_usd=>String:645,month=>String:2025-09-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:7,signups=>String:24,mrr_added_usd=>String:903,month=>String:2025-10-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:8,signups=>String:29,mrr_added_usd=>String:1032,month=>String:2025-11-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:9,signups=>String:30,mrr_added_usd=>String:1161,month=>String:2025-12-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:8,signups=>String:27,mrr_added_usd=>String:1032,month=>String:2026-01-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:7,signups=>String:24,mrr_added_usd=>String:903,month=>String:2026-02-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:7,signups=>String:25,mrr_added_usd=>String:903,month=>String:2026-03-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:9,signups=>String:30,mrr_added_usd=>String:1161,month=>String:2026-04-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:10,signups=>String:36,mrr_added_usd=>String:1290,month=>String:2026-05-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:11,signups=>String:37,mrr_added_usd=>String:1419,month=>String:2026-06-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:9,signups=>String:33,mrr_added_usd=>String:1161,month=>String:2026-07-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:9,signups=>String:30,mrr_added_usd=>String:1161,month=>String:2026-08-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:9,signups=>String:31,mrr_added_usd=>String:1161,month=>String:2026-09-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:11,signups=>String:37,mrr_added_usd=>String:1419,month=>String:2026-10-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:12,signups=>String:42,mrr_added_usd=>String:1548,month=>String:2026-11-01}
+[info]   {channel=>String:Partnerships,new_customers=>String:12,signups=>String:43,mrr_added_usd=>String:1548],month=>String:2026-..." (ValueKeyedFixtureSpec.scala:60)
+[info] the ops template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   dedupe last date: "{"incidents":"[3","avg_resolution_min":"53","service":"search","date":"2026-08-01","uptime_pct":"99.85"}
+[info]   {"incidents":"2","avg_resolution_min":"55","service":"search","date":"2026-08-02","uptime_pct":"99.88"}
+[info]   {"incidents":"1","avg_resolution_min":"43","service":"search","date":"2026-08-03","uptime_pct":"99.91"}
+[info]   {"incidents":"4","avg_resolution_min":"57","service":"search","date":"2026-08-04","uptime_pct":"99.83"}
+[info]   {"incidents":"3","avg_resolution_min":"45","service":"search","date":"2026-08-05","uptime_pct":"99.86"}
+[info]   {"incidents":"2","avg_resolution_min":"47","service":"search","date":"2026-08-06","uptime_pct":"99.89"}
+[info]   {"incidents":"0","avg_resolution_min":"46","service":"search","date":"2026-08-07","uptime_pct":"99.96"}
+[info]   {"incidents":"3","avg_resolution_min":"46","service":"search","date":"2026-08-08","uptime_pct":"99.83"}
+[info]   {"incidents":"2","avg_resolution_min":"48","service":"search","date":"2026-08-09","uptime_pct":"99.91"}
+[info]   {"incidents":"1","avg_resolution_min":"50","service":"search","date":"2026-08-10","uptime_pct":"99.94"}
+[info]   {"incidents":"0","avg_resolution_min":"38","service":"search","date":"2026-08-11","uptime_pct":"99.97"}
+[info]   {"incidents":"3","avg_resolution_min":"52","service":"search","date":"2026-08-12","uptime_pct":"99.84"}
+[info]   {"incidents":"2","avg_resolution_min":"54","service":"search","date":"2026-08-13","uptime_pct":"99.87"}
+[info]   {"incidents":"1","avg_resolution_min":"42","service":"search","date":"2026-08-14","uptime_pct":"99.95"}
+[info]   {"incidents":"0","avg_resolution_min":"44","service":"search","date":"2026-08-15","uptime_pct":"99.98"}
+[info]   {"incidents":"3","avg_resolution_min":"58","service":"search","date":"2026-08-16","uptime_pct":"99.85"}
+[info]   {"incidents":"2","avg_resolution_min":"46","service":"search","date":"2026-08-17","uptime_pct":"99.88"}
+[info]   {"incidents":"1","avg_resolution_min":"48","service":"search","date":"2026-08-18","uptime_pct":"99.91"}
+[info]   {"incidents":"0","avg_resolution_min":"36","service":"search","date":"2026-08-19","uptime_pct":"99.99"}
+[info]   {"incidents":"3","avg_resolution_min":"50","service":"search","date":"2026-08-20","uptime_pct":"99.86"}
+[info]   {"incidents":"2","avg_resolution_min":"52","service":"search","date":"2026-08-21","uptime_pct":"99.89"}
+[info]   {"incidents":"1","avg_resolution_min":"40","service":"search","date":"2026-08-22","uptime_pct":"99.92"}
+[info]   {"incidents":"1","avg_resolution_min":"45","service":"search","date":"2026-08-23","uptime_pct":"99.91"}
+[info]   {"incidents":"4","avg_resolution_min":"59","service":"search","date":"2026-08-24","uptime_pct":"99.83"}
+[info]   {"incidents":"3","avg_resolution_min":"47","service":"search","date":"2026-08-25","uptime_pct":"99.86"}
+[info]   {"incidents":"2","avg_resolution_min":"49","service":"search","date":"2026-08-26","uptime_pct":"99.89"}
+[info]   {"incidents":"1","avg_resolution_min":"51","service":"search","date":"2026-08-27","uptime_pct":"99.92"}
+[info]   {"incidents":"4","avg_resolution_min":"51","service":"search","date":"2026-08-28","uptime_pct":"99.79"}
+[info]   {"incidents":"3","avg_resolution_min":"53","service":"search","date":"2026-08-29","uptime_pct":"99.87"}
+[info]   {"incidents":"2","avg_resolution_min":"55","service":"search","date":"2026-08-30","uptime_pct":"99.9"}
+[info]   {"incidents":"1","avg_resolution_min":"43","service":"search","date":"2026-08-31","uptime_pct":"99.93"}
+[info]   {"incidents":"4","avg_resolution_min":"57","service":"search","date":"2026-09-01","uptime_pct":"99.8"}
+[info]   {"incidents":"3","avg_resolution_min":"45","service":"search","date":"2026-09-02","uptime_pct":"99.83"}
+[info]   {"incidents":"2","avg_resolution_min":"47","service":"search","date":"2026-09-03","uptime_pct":"99.91"}
+[info]   {"incidents":"1","avg_resolution_min":"49","service":"search","date":"2026-09-04","uptime_pct":"99.94"}
+[info]   {"incidents":"4","avg_resolution_min":"49","service":"search","date":"2026-09-05","uptime_pct":"99.81"}
+[info]   {"incidents":"3","avg_resolution_min":"51","service":"search","date":"2026-09-06","uptime_pct":"99.84"}
+[info]   {"incidents":"2","avg_resolution_min":"53","service":"search","date":"2026-09-07","uptime_pct":"99.87"}
+[info]   {"incidents":"0","avg_resolution_min":"38","service":"search","date":"2026-09-08","uptime_pct":"99.99"}
+[info]   {"incidents":"3","avg_resolution_min":"52","service":"search","date":"2026-09-09","uptime_pct":"99.86"}
+[info]   {"incidents":"2","avg_resolution_min":"54","service":"search","date":"2026-09-10","uptime_pct":"99.89"}
+[info]   {"incidents":"1","avg_resolution_min":"42","service":"search","date":"2026-09-11","uptime_pct":"99.92"}
+[info]   {"incidents":"0","avg_resolution_min":"44","service":"search","date":"2026-09-12","uptime_pct":"99.95"}
+[info]   {"incidents":"3","avg_resolution_min":"58","service":"search","date":"2026-09-13","uptime_pct":"99.87"}
+[info]   {"incidents":"2","avg_resolution_min":"46","service":"search","date":"2026-09-14","uptime_pct":"99.9"}
+[info]   {incidents=>String:3,avg_resolution_min=>String:53,service=>String:search,date=>String:2026-08-01,uptime_pct=>String:99.85}
+[info]   {incidents=>String:2,avg_resolution_min=>String:55,service=>String:search,date=>String:2026-08-02,uptime_pct=>String:99.88}
+[info]   {incidents=>String:1,avg_resolution_min=>String:43,service=>String:search,date=>String:2026-08-03,uptime_pct=>String:99.91}
+[info]   {incidents=>String:4,avg_resolution_min=>String:57,service=>String:search,date=>String:2026-08-04,uptime_pct=>String:99.83}
+[info]   {incidents=>String:3,avg_resolution_min=>String:45,service=>String:search,date=>String:2026-08-05,uptime_pct=>String:99.86}
+[info]   {incidents=>String:2,avg_resolution_min=>String:47,service=>String:search,date=>String:2026-08-06,uptime_pct=>String:99.89}
+[info]   {incidents=>String:0,avg_resolution_min=>String:46,service=>String:search,date=>String:2026-08-07,uptime_pct=>String:99.96}
+[info]   {incidents=>String:3,avg_resolution_min=>String:46,service=>String:search,date=>String:2026-08-08,uptime_pct=>String:99.83}
+[info]   {incidents=>String:2,avg_resolution_min=>String:48,service=>String:search,date=>String:2026-08-09,uptime_pct=>String:99.91}
+[info]   {incidents=>String:1,avg_resolution_min=>String:50,service=>String:search,date=>String:2026-08-10,uptime_pct=>String:99.94}
+[info]   {incidents=>String:0,avg_resolution_min=>String:38,service=>String:search,date=>String:2026-08-11,uptime_pct=>String:99.97}
+[info]   {incidents=>String:3,avg_resolution_min=>String:52,service=>String:search,date=>String:2026-08-12,uptime_pct=>String:99.84}
+[info]   {incidents=>String:2,avg_resolution_min=>String:54,service=>String:search,date=>String:2026-08-13,uptime_pct=>String:99.87}
+[info]   {incidents=>String:1,avg_resolution_min=>String:42,service=>String:search,date=>String:2026-08-14,uptime_pct=>String:99.95}
+[info]   {incidents=>String:0,avg_resolution_min=>String:44,service=>String:search,date=>String:2026-08-15,uptime_pct=>String:99.98}
+[info]   {incidents=>String:3,avg_resolution_min=>String:58,service=>String:search,date=>String:2026-08-16,uptime_pct=>String:99.85}
+[info]   {incidents=>String:2,avg_resolution_min=>String:46,service=>String:search,date=>String:2026-08-17,uptime_pct=>String:99.88}
+[info]   {incidents=>String:1,avg_resolution_min=>String:48,service=>String:search,date=>String:2026-08-18,uptime_pct=>String:99.91}
+[info]   {incidents=>String:0,avg_resolution_min=>String:36,service=>String:search,date=>String:2026-08-19,uptime_pct=>String:99.99}
+[info]   {incidents=>String:3,avg_resolution_min=>String:50,service=>String:search,date=>String:2026-08-20,uptime_pct=>String:99.86}
+[info]   {incidents=>String:2,avg_resolution_min=>String:52,service=>String:search,date=>String:2026-08-21,uptime_pct=>String:99.89}
+[info]   {incidents=>String:1,avg_resolution_min=>String:40,service=>String:search,date=>String:2026-08-22,uptime_pct=>String:99.92}
+[info]   {incidents=>String:1,avg_resolution_min=>String:45,service=>String:search,date=>String:2026-08-23,uptime_pct=>String:99.91}
+[info]   {incidents=>String:4,avg_resolution_min=>String:59,service=>String:search,date=>String:2026-08-24,uptime_pct=>String:99.83}
+[info]   {incidents=>String:3,avg_resolution_min=>String:47,service=>String:search,date=>String:2026-08-25,uptime_pct=>String:99.86}
+[info]   {incidents=>String:2,avg_resolution_min=>String:49,service=>String:search,date=>String:2026-08-26,uptime_pct=>String:99.89}
+[info]   {incidents=>String:1,avg_resolution_min=>String:51,service=>String:search,date=>String:2026-08-27,uptime_pct=>String:99.92}
+[info]   {incidents=>String:4,avg_resolution_min=>String:51,service=>String:search,date=>String:2026-08-28,uptime_pct=>String:99.79}
+[info]   {incidents=>String:3,avg_resolution_min=>String:53,service=>String:search,date=>String:2026-08-29,uptime_pct=>String:99.87}
+[info]   {incidents=>String:2,avg_resolution_min=>String:55,service=>String:search,date=>String:2026-08-30,uptime_pct=>String:99.9}
+[info]   {incidents=>String:1,avg_resolution_min=>String:43,service=>String:search,date=>String:2026-08-31,uptime_pct=>String:99.93}
+[info]   {incidents=>String:4,avg_resolution_min=>String:57,service=>String:search,date=>String:2026-09-01,uptime_pct=>String:99.8}
+[info]   {incidents=>String:3,avg_resolution_min=>String:45,service=>String:search,date=>String:2026-09-02,uptime_pct=>String:99.83}
+[info]   {incidents=>String:2,avg_resolution_min=>String:47,service=>String:search,date=>String:2026-09-03,uptime_pct=>String:99.91}
+[info]   {incidents=>String:1,avg_resolution_min=>String:49,service=>String:search,date=>String:2026-09-04,uptime_pct=>String:99.94}
+[info]   {incidents=>String:4,avg_resolution_min=>String:49,service=>String:search,date=>String:2026-09-05,uptime_pct=>String:99.81}
+[info]   {incidents=>String:3,avg_resolution_min=>String:51,service=>String:search,date=>String:2026-09-06,uptime_pct=>String:99.84}
+[info]   {incidents=>String:2,avg_resolution_min=>String:53,service=>String:search,date=>String:2026-09-07,uptime_pct=>String:99.87}
+[info]   {incidents=>String:0,avg_resolution_min=>String:38,service=>String:search,date=>String:2026-09-08,uptime_pct=>String:99.99}
+[info]   {incidents=>String:3,avg_resolution_min=>String:52,service=>String:search,date=>String:2026-09-09,uptime_pct=>String:99.86}
+[info]   {incidents=>String:2,avg_resolution_min=>String:54,service=>String:search,date=>String:2026-09-10,uptime_pct=>String:99.89}
+[info]   {incidents=>String:1,avg_resolution_min=>String:42,service=>String:search,date=>String:2026-09-11,uptime_pct=>String:99.92}
+[info]   {incidents=>String:0,avg_resolution_min=>String:44,service=>String:search,date=>String:2026-09-12,uptime_pct=>String:99.95}
+[info]   {incidents=>String:3,avg_resolution_min=>String:58,service=>String:search,date=>String:2026-09-13,uptime_pct=>String:99.87}
+[info]   {incidents=>String:2,avg_resolution_min=>String:46,service=>String:search,date=>String:2026-09-14,uptime_pct=>String:99.9]}" was not equal to "{"incidents":"[2","avg_resolution_min":"56","service":"notifications","date":"2026-08-01","uptime_pct":"99.88"}
+[info]   {"incidents":"0","avg_resolution_min":"55","service":"notifications","date":"2026-08-02","uptime_pct":"99.95"}
+[info]   {"incidents":"3","avg_resolution_min":"55","service":"notifications","date":"2026-08-03","uptime_pct":"99.87"}
+[info]   {"incidents":"2","avg_resolution_min":"57","service":"notifications","date":"2026-08-04","uptime_pct":"99.9"}
+[info]   {"incidents":"0","avg_resolution_min":"56","service":"notifications","date":"2026-08-05","uptime_pct":"99.97"}
+[info]   {"incidents":"0","avg_resolution_min":"47","service":"notifications","date":"2026-08-06","uptime_pct":"99.96"}
+[info]   {"incidents":"2","avg_resolution_min":"58","service":"notifications","date":"2026-08-07","uptime_pct":"99.87"}
+[info]   {"incidents":"1","avg_resolution_min":"60","service":"notifications","date":"2026-08-08","uptime_pct":"99.95"}
+[info]   {"incidents":"0","avg_resolution_min":"48","service":"notifications","date":"2026-08-09","uptime_pct":"99.98"}
+[info]   {"incidents":"0","avg_resolution_min":"53","service":"notifications","date":"2026-08-10","uptime_pct":"99.97"}
+[info]   {"incidents":"2","avg_resolution_min":"64","service":"notifications","date":"2026-08-11","uptime_pct":"99.88"}
+[info]   {"incidents":"1","avg_resolution_min":"52","service":"notifications","date":"2026-08-12","uptime_pct":"99.91"}
+[info]   {"incidents":"0","avg_resolution_min":"54","service":"notifications","date":"2026-08-13","uptime_pct":"99.99"}
+[info]   {"incidents":"0","avg_resolution_min":"45","service":"notifications","date":"2026-08-14","uptime_pct":"99.98"}
+[info]   {"incidents":"3","avg_resolution_min":"59","service":"notifications","date":"2026-08-15","uptime_pct":"99.85"}
+[info]   {"incidents":"2","avg_resolution_min":"61","service":"notifications","date":"2026-08-16","uptime_pct":"99.88"}
+[info]   {"incidents":"1","avg_resolution_min":"49","service":"notifications","date":"2026-08-17","uptime_pct":"99.91"}
+[info]   {"incidents":"1","avg_resolution_min":"54","service":"notifications","date":"2026-08-18","uptime_pct":"99.95"}
+[info]   {"incidents":"4","avg_resolution_min":"68","service":"notifications","date":"2026-08-19","uptime_pct":"99.82"}
+[info]   {"incidents":"3","avg_resolution_min":"56","service":"notifications","date":"2026-08-20","uptime_pct":"99.85"}
+[info]   {"incidents":"3","avg_resolution_min":"61","service":"notifications","date":"2026-08-21","uptime_pct":"99.84"}
+[info]   {"incidents":"2","avg_resolution_min":"63","service":"notifications","date":"2026-08-22","uptime_pct":"99.87"}
+[info]   {"incidents":"5","avg_resolution_min":"63","service":"notifications","date":"2026-08-23","uptime_pct":"99.79"}
+[info]   {"incidents":"4","avg_resolution_min":"65","service":"notifications","date":"2026-08-24","uptime_pct":"99.82"}
+[info]   {"incidents":"3","avg_resolution_min":"67","service":"notifications","date":"2026-08-25","uptime_pct":"99.85"}
+[info]   {"incidents":"2","avg_resolution_min":"55","service":"notifications","date":"2026-08-26","uptime_pct":"99.88"}
+[info]   {"incidents":"5","avg_resolution_min":"69","service":"notifications","date":"2026-08-27","uptime_pct":"99.75"}
+[info]   {"incidents":"4","avg_resolution_min":"57","service":"notifications","date":"2026-08-28","uptime_pct":"99.83"}
+[info]   {"incidents":"3","avg_resolution_min":"59","service":"notifications","date":"2026-08-29","uptime_pct":"99.86"}
+[info]   {"incidents":"2","avg_resolution_min":"61","service":"notifications","date":"2026-08-30","uptime_pct":"99.89"}
+[info]   {"incidents":"4","avg_resolution_min":"58","service":"notifications","date":"2026-08-31","uptime_pct":"99.8"}
+[info]   {"incidents":"3","avg_resolution_min":"60","service":"notifications","date":"2026-09-01","uptime_pct":"99.83"}
+[info]   {"incidents":"2","avg_resolution_min":"62","service":"notifications","date":"2026-09-02","uptime_pct":"99.91"}
+[info]   {"incidents":"0","avg_resolution_min":"47","service":"notifications","date":"2026-09-03","uptime_pct":"99.98"}
+[info]   {"incidents":"3","avg_resolution_min":"61","service":"notifications","date":"2026-09-04","uptime_pct":"99.85"}
+[info]   {"incidents":"1","avg_resolution_min":"60","service":"notifications","date":"2026-09-05","uptime_pct":"99.92"}
+[info]   {"incidents":"0","avg_resolution_min":"48","service":"notifications","date":"2026-09-06","uptime_pct":"99.95"}
+[info]   {"incidents":"0","avg_resolution_min":"53","service":"notifications","date":"2026-09-07","uptime_pct":"99.99"}
+[info]   {"incidents":"2","avg_resolution_min":"64","service":"notifications","date":"2026-09-08","uptime_pct":"99.9"}
+[info]   {"incidents":"1","avg_resolution_min":"52","service":"notifications","date":"2026-09-09","uptime_pct":"99.93"}
+[info]   {"incidents":"0","avg_resolution_min":"54","service":"notifications","date":"2026-09-10","uptime_pct":"99.96"}
+[info]   {"incidents":"0","avg_resolution_min":"45","service":"notifications","date":"2026-09-11","uptime_pct":"99.95"}
+[info]   {"incidents":"2","avg_resolution_min":"56","service":"notifications","date":"2026-09-12","uptime_pct":"99.91"}
+[info]   {"incidents":"1","avg_resolution_min":"58","service":"notifications","date":"2026-09-13","uptime_pct":"99.94"}
+[info]   {"incidents":"0","avg_resolution_min":"46","service":"notifications","date":"2026-09-14","uptime_pct":"99.97"}
+[info]   {incidents=>String:2,avg_resolution_min=>String:56,service=>String:notifications,date=>String:2026-08-01,uptime_pct=>String:99.88}
+[info]   {incidents=>String:0,avg_resolution_min=>String:55,service=>String:notifications,date=>String:2026-08-02,uptime_pct=>String:99.95}
+[info]   {incidents=>String:3,avg_resolution_min=>String:55,service=>String:notifications,date=>String:2026-08-03,uptime_pct=>String:99.87}
+[info]   {incidents=>String:2,avg_resolution_min=>String:57,service=>String:notifications,date=>String:2026-08-04,uptime_pct=>String:99.9}
+[info]   {incidents=>String:0,avg_resolution_min=>String:56,service=>String:notifications,date=>String:2026-08-05,uptime_pct=>String:99.97}
+[info]   {incidents=>String:0,avg_resolution_min=>String:47,service=>String:notifications,date=>String:2026-08-06,uptime_pct=>String:99.96}
+[info]   {incidents=>String:2,avg_resolution_min=>String:58,service=>String:notifications,date=>String:2026-08-07,uptime_pct=>String:99.87}
+[info]   {incidents=>String:1,avg_resolution_min=>String:60,service=>String:notifications,date=>String:2026-08-08,uptime_pct=>String:99.95}
+[info]   {incidents=>String:0,avg_resolution_min=>String:48,service=>String:notifications,date=>String:2026-08-09,uptime_pct=>String:99.98}
+[info]   {incidents=>String:0,avg_resolution_min=>String:53,service=>String:notifications,date=>String:2026-08-10,uptime_pct=>String:99.97}
+[info]   {incidents=>String:2,avg_resolution_min=>String:64,service=>String:notifications,date=>String:2026-08-11,uptime_pct=>String:99.88}
+[info]   {incidents=>String:1,avg_resolution_min=>String:52,service=>String:notifications,date=>String:2026-08-12,uptime_pct=>String:99.91}
+[info]   {incidents=>String:0,avg_resolution_min=>String:54,service=>String:notifications,date=>String:2026-08-13,uptime_pct=>String:99.99}
+[info]   {incidents=>String:0,avg_resolution_min=>String:45,service=>String:notifications,date=>String:2026-08-14,uptime_pct=>String:99.98}
+[info]   {incidents=>String:3,avg_resolution_min=>String:59,service=>String:notifications,date=>String:2026-08-15,uptime_pct=>String:99.85}
+[info]   {incidents=>String:2,avg_resolution_min=>String:61,service=>String:notifications,date=>String:2026-08-16,uptime_pct=>String:99.88}
+[info]   {incidents=>String:1,avg_resolution_min=>String:49,service=>String:notifications,date=>String:2026-08-17,uptime_pct=>String:99.91}
+[info]   {incidents=>String:1,avg_resolution_min=>String:54,service=>String:notifications,date=>String:2026-08-18,uptime_pct=>String:99.95}
+[info]   {incidents=>String:4,avg_resolution_min=>String:68,service=>String:notifications,date=>String:2026-08-19,uptime_pct=>String:99.82}
+[info]   {incidents=>String:3,avg_resolution_min=>String:56,service=>String:notifications,date=>String:2026-08-20,uptime_pct=>String:99.85}
+[info]   {incidents=>String:3,avg_resolution_min=>String:61,service=>String:notifications,date=>String:2026-08-21,uptime_pct=>String:99.84}
+[info]   {incidents=>String:2,avg_resolution_min=>String:63,service=>String:notifications,date=>String:2026-08-22,uptime_pct=>String:99.87}
+[info]   {incidents=>String:5,avg_resolution_min=>String:63,service=>String:notifications,date=>String:2026-08-23,uptime_pct=>String:99.79}
+[info]   {incidents=>String:4,avg_resolution_min=>String:65,service=>String:notifications,date=>String:2026-08-24,uptime_pct=>String:99.82}
+[info]   {incidents=>String:3,avg_resolution_min=>String:67,service=>String:notifications,date=>String:2026-08-25,uptime_pct=>String:99.85}
+[info]   {incidents=>String:2,avg_resolution_min=>String:55,service=>String:notifications,date=>String:2026-08-26,uptime_pct=>String:99.88}
+[info]   {incidents=>String:5,avg_resolution_min=>String:69,service=>String:notifications,date=>String:2026-08-27,uptime_pct=>String:99.75}
+[info]   {incidents=>String:4,avg_resolution_min=>String:57,service=>String:notifications,date=>String:2026-08-28,uptime_pct=>String:99.83}
+[info]   {incidents=>String:3,avg_resolution_min=>String:59,service=>String:notifications,date=>String:2026-08-29,uptime_pct=>String:99.86}
+[info]   {incidents=>String:2,avg_resolution_min=>String:61,service=>String:notifications,date=>String:2026-08-30,uptime_pct=>String:99.89}
+[info]   {incidents=>String:4,avg_resolution_min=>String:58,service=>String:notifications,date=>String:2026-08-31,uptime_pct=>String:99.8}
+[info]   {incidents=>String:3,avg_resolution_min=>String:60,service=>String:notifications,date=>String:2026-09-01,uptime_pct=>String:99.83}
+[info]   {incidents=>String:2,avg_resolution_min=>String:62,service=>String:notifications,date=>String:2026-09-02,uptime_pct=>String:99.91}
+[info]   {incidents=>String:0,avg_resolution_min=>String:47,service=>String:notifications,date=>String:2026-09-03,uptime_pct=>String:99.98}
+[info]   {incidents=>String:3,avg_resolution_min=>String:61,service=>String:notifications,date=>String:2026-09-04,uptime_pct=>String:99.85}
+[info]   {incidents=>String:1,avg_resolution_min=>String:60,service=>String:notifications,date=>String:2026-09-05,uptime_pct=>String:99.92}
+[info]   {incidents=>String:0,avg_resolution_min=>String:48,service=>String:notifications,date=>String:2026-09-06,uptime_pct=>String:99.95}
+[info]   {incidents=>String:0,avg_resolution_min=>String:53,service=>String:notifications,date=>String:2026-09-07,uptime_pct=>String:99.99}
+[info]   {incidents=>String:2,avg_resolution_min=>String:64,service=>String:notifications,date=>String:2026-09-08,uptime_pct=>String:99.9}
+[info]   {incidents=>String:1,avg_resolution_min=>String:52,service=>String:notifications,date=>String:2026-09-09,uptime_pct=>String:99.93}
+[info]   {incidents=>String:0,avg_resolution_min=>String:54,service=>String:notifications,date=>String:2026-09-10,uptime_pct=>String:99.96}
+[info]   {incidents=>String:0,avg_resolution_min=>String:45,service=>String:notifications,date=>String:2026-09-11,uptime_pct=>String:99.95}
+[info]   {incidents=>String:2,avg_resolution_min=>String:56,service=>String:notifications,date=>String:2026-09-12,uptime_pct=>String:99.91}
+[info]   {incidents=>String:1,avg_resolution_min=>String:58,service=>String:notifications,date=>String:2026-09-13,uptime_pct=>String:99.94}
+[info]   {incidents=>String:0,avg_resolution_min=>String:46,service=>String:notifications,date=>String:2026-09-14,uptime_pct=>String:99.97]}" (ValueKeyedFixtureSpec.scala:60)
+[info] the streamer template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   dedupe last date: "[
+[info]   ]" was not equal to "[{"hours_streamed":"2.5","new_followers":"21","date":"2026-07-01","revenue_usd":"57.0","game":"Starfall Racers","peak_viewers":"120"}
+[info]   {"hours_streamed":"4.0","new_followers":"45","date":"2026-07-02","revenue_usd":"112.9","game":"Harbor Chef","peak_viewers":"224"}
+[info]   {"hours_streamed":"5.5","new_followers":"44","date":"2026-07-03","revenue_usd":"134.15","game":"Mossgate Tactics","peak_viewers":"229"}
+[info]   {"hours_streamed":"4.8","new_followers":"41","date":"2026-07-04","revenue_usd":"111.75","game":"Night Circuit","peak_viewers":"227"}
+[info]   {"hours_streamed":"6.2","new_followers":"40","date":"2026-07-05","revenue_usd":"117.7","game":"Pixel Depths","peak_viewers":"190"}
+[info]   {"hours_streamed":"2.5","new_followers":"24","date":"2026-07-06","revenue_usd":"79.05","game":"Starfall Racers","peak_viewers":"113"}
+[info]   {"hours_streamed":"4.0","new_followers":"36","date":"2026-07-07","revenue_usd":"98.55","game":"Harbor Chef","peak_viewers":"193"}
+[info]   {"hours_streamed":"5.5","new_followers":"33","date":"2026-07-08","revenue_usd":"114.9","game":"Pixel Depths","peak_viewers":"184"}
+[info]   {"hours_streamed":"3.2","new_followers":"43","date":"2026-07-09","revenue_usd":"93.75","game":"Starfall Racers","peak_viewers":"213"}
+[info]   {"hours_streamed":"4.8","new_followers":"46","date":"2026-07-10","revenue_usd":"122.95","game":"Harbor Chef","peak_viewers":"239"}
+[info]   {"hours_streamed":"4.0","new_followers":"39","date":"2026-07-11","revenue_usd":"120.6","game":"Mossgate Tactics","peak_viewers":"216"}
+[info]   {"hours_streamed":"5.5","new_followers":"51","date":"2026-07-12","revenue_usd":"125.4","game":"Night Circuit","peak_viewers":"254"}
+[info]   {"hours_streamed":"5.5","new_followers":"35","date":"2026-07-13","revenue_usd":"108.95","game":"Pixel Depths","peak_viewers":"177"}
+[info]   {"hours_streamed":"3.2","new_followers":"34","date":"2026-07-14","revenue_usd":"107.4","game":"Starfall Racers","peak_viewers":"182"}
+[info]   {"hours_streamed":"4.8","new_followers":"44","date":"2026-07-15","revenue_usd":"122.25","game":"Night Circuit","peak_viewers":"247"}
+[info]   {"hours_streamed":"2.5","new_followers":"54","date":"2026-07-16","revenue_usd":"129.45","game":"Pixel Depths","peak_viewers":"277"}
+[info]   {"hours_streamed":"4.0","new_followers":"44","date":"2026-07-17","revenue_usd":"103.8","game":"Starfall Racers","peak_viewers":"228"}
+[info]   {"hours_streamed":"7.0","new_followers":"51","date":"2026-07-18","revenue_usd":"150.5","game":"Harbor Chef","peak_viewers":"280"}
+[info]   {"hours_streamed":"4.8","new_followers":"40","date":"2026-07-19","revenue_usd":"115.95","game":"Mossgate Tactics","peak_viewers":"189"}
+[info]   {"hours_streamed":"4.8","new_followers":"47","date":"2026-07-20","revenue_usd":"116.65","game":"Night Circuit","peak_viewers":"241"}
+[info]   {"hours_streamed":"2.5","new_followers":"46","date":"2026-07-21","revenue_usd":"115.1","game":"Pixel Depths","peak_viewers":"246"}
+[info]   {"hours_streamed":"4.0","new_followers":"42","date":"2026-07-22","revenue_usd":"131.1","game":"Mossgate Tactics","peak_viewers":"236"}
+[info]   {"hours_streamed":"5.5","new_followers":"66","date":"2026-07-23","revenue_usd":"159.35","game":"Night Circuit","peak_viewers":"341"}
+[info]   {"hours_streamed":"3.2","new_followers":"55","date":"2026-07-24","revenue_usd":"138.9","game":"Pixel Depths","peak_viewers":"292"}
+[info]   {"hours_streamed":"6.2","new_followers":"49","date":"2026-07-25","revenue_usd":"131.35","game":"Starfall Racers","peak_viewers":"269"}
+[info]   {"hours_streamed":"4.0","new_followers":"51","date":"2026-07-26","revenue_usd":"123.05","game":"Harbor Chef","peak_viewers":"253"}
+[info]   {"hours_streamed":"4.0","new_followers":"45","date":"2026-07-27","revenue_usd":"125.5","game":"Mossgate Tactics","peak_viewers":"230"}
+[info]   {"hours_streamed":"5.5","new_followers":"48","date":"2026-07-28","revenue_usd":"126.1","game":"Night Circuit","peak_viewers":"256"}
+[info]   {"hours_streamed":"3.2","new_followers":"54","date":"2026-07-29","revenue_usd":"138.55","game":"Harbor Chef","peak_viewers":"301"}
+[info]   {"hours_streamed":"4.8","new_followers":"64","date":"2026-07-30","revenue_usd":"168.8","game":"Mossgate Tactics","peak_viewers":"330"}
+[info]   {"hours_streamed":"2.5","new_followers":"67","date":"2026-07-31","revenue_usd":"146.6","game":"Night Circuit","peak_viewers":"356"}
+[info]   {"hours_streamed":"5.5","new_followers":"60","date":"2026-08-01","revenue_usd":"167.05","game":"Pixel Depths","peak_viewers":"333"}
+[info]   {"hours_streamed":"7.0","new_followers":"49","date":"2026-08-02","revenue_usd":"126.7","game":"Starfall Racers","peak_viewers":"242"}
+[info]   {"hours_streamed":"3.2","new_followers":"56","date":"2026-08-03","revenue_usd":"132.6","game":"Harbor Chef","peak_viewers":"294"}
+[info]   {"hours_streamed":"4.8","new_followers":"46","date":"2026-08-04","revenue_usd":"135.55","game":"Mossgate Tactics","peak_viewers":"245"}
+[info]   {"hours_streamed":"2.5","new_followers":"52","date":"2026-08-05","revenue_usd":"119.65","game":"Starfall Racers","peak_viewers":"289"}
+[info]   {"hours_streamed":"4.0","new_followers":"66","date":"2026-08-06","revenue_usd":"157.0","game":"Harbor Chef","peak_viewers":"340"}
+[info]   {"hours_streamed":"5.5","new_followers":"65","date":"2026-08-07","revenue_usd":"178.25","game":"Mossgate Tactics","peak_viewers":"345"}
+[info]   {"hours_streamed":"4.8","new_followers":"72","date":"2026-08-08","revenue_usd":"174.75","game":"Night Circuit","peak_viewers":"397"}
+[info]   {"hours_streamed":"6.2","new_followers":"61","date":"2026-08-09","revenue_usd":"161.8","game":"Pixel Depths","peak_viewers":"306"}
+[info]   {"hours_streamed":"2.5","new_followers":"54","date":"2026-08-10","revenue_usd":"114.05","game":"Starfall Racers","peak_viewers":"283"}
+[info]   {"hours_streamed":"4.0","new_followers":"57","date":"2026-08-11","revenue_usd":"142.65","game":"Harbor Chef","peak_viewers":"309"}
+[info]   {"hours_streamed":"5.5","new_followers":"63","date":"2026-08-12","revenue_usd":"177.55","game":"Pixel Depths","peak_viewers":"353"}
+[info]   {"hours_streamed":"3.2","new_followers":"64","date":"2026-08-13","revenue_usd":"137.85","game":"Starfall Racers","peak_viewers":"329"}
+[info]   {"hours_streamed":"4.8","new_followers":"76","date":"2026-08-14","revenue_usd":"185.95","game":"Harbor Chef","peak_viewers":"409"}
+[info]   {"hours_streamed":"4.0","new_followers":"60","date":"2026-08-15","revenue_usd":"164.7","game":"Mossgate Tactics","peak_viewers":"332"}
+[info]   {"hours_streamed":"5.5","new_followers":"72","date":"2026-08-16","revenue_usd":"169.5","game":"Night Circuit","peak_viewers":"370"}
+[info]   {"hours_streamed":"5.5","new_followers":"66","date":"2026-08-17","revenue_usd":"171.95","game":"Pixel Depths","peak_viewers":"347"}
+[info]   {"hours_streamed":"3.2","new_followers":"55","date":"2026-08-18","revenue_usd":"123.5","game":"Starfall Racers","peak_viewers":"298"}
+[info]   {"hours_streamed":"4.8","new_followers":"75","date":"2026-08-19","revenue_usd":"185.25","game":"Night Circuit","peak_viewers":"417"}
+[info]   {"hours_streamed":"2.5","new_followers":"75","date":"2026-08-20","revenue_usd":"173.55","game":"Pixel Depths","peak_viewers":"393"}
+[info]   {"hours_streamed":"4.0","new_followers":"74","date":"2026-08-21","revenue_usd":"166.8","game":"Starfall Racers","peak_viewers":"398"}
+[info]   {"hours_streamed":"7.0","new_followers":"72","date":"2026-08-22","revenue_usd":"194.6","game":"Harbor Chef","peak_viewers":"396"}
+[info]   {"hours_streamed":"4.8","new_followers":"70","date":"2026-08-23","revenue_usd":"178.95","game":"Mossgate Tactics","peak_viewers":"359"}
+[info]   {"hours_streamed":"4.8","new_followers":"68","date":"2026-08-24","revenue_usd":"160.75","game":"Night Circuit","peak_viewers":"357"}
+[info]   {"hours_streamed":"2.5","new_followers":"67","date":"2026-08-25","revenue_usd":"159.2","game":"Pixel Depths","peak_viewers":"362"}
+[info]   {"hours_streamed":"4.0","new_followers":"73","date":"2026-08-26","revenue_usd":"166.1","game":"Mossgate Tactics","peak_viewers":"406"}
+[info]   {"hours_streamed":"5.5","new_followers":"87","date":"2026-08-27","revenue_usd":"203.45","game":"Night Circuit","peak_viewers":"457"}
+[info]   {"hours_streamed":"3.2","new_followers":"86","date":"2026-08-28","revenue_usd":"201.9","game":"Pixel Depths","peak_viewers":"462"}
+[info]   {"hours_streamed":"6.2","new_followers":"70","date":"2026-08-29","revenue_usd":"175.45","game":"Starfall Racers","peak_viewers":"385"}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:21,date=>String:2026-07-01,revenue_usd=>String:57.0,game=>String:Starfall Racers,peak_viewers=>String:120}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:45,date=>String:2026-07-02,revenue_usd=>String:112.9,game=>String:Harbor Chef,peak_viewers=>String:224}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:44,date=>String:2026-07-03,revenue_usd=>String:134.15,game=>String:Mossgate Tactics,peak_viewers=>String:229}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:41,date=>String:2026-07-04,revenue_usd=>String:111.75,game=>String:Night Circuit,peak_viewers=>String:227}
+[info]   {hours_streamed=>String:6.2,new_followers=>String:40,date=>String:2026-07-05,revenue_usd=>String:117.7,game=>String:Pixel Depths,peak_viewers=>String:190}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:24,date=>String:2026-07-06,revenue_usd=>String:79.05,game=>String:Starfall Racers,peak_viewers=>String:113}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:36,date=>String:2026-07-07,revenue_usd=>String:98.55,game=>String:Harbor Chef,peak_viewers=>String:193}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:33,date=>String:2026-07-08,revenue_usd=>String:114.9,game=>String:Pixel Depths,peak_viewers=>String:184}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:43,date=>String:2026-07-09,revenue_usd=>String:93.75,game=>String:Starfall Racers,peak_viewers=>String:213}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:46,date=>String:2026-07-10,revenue_usd=>String:122.95,game=>String:Harbor Chef,peak_viewers=>String:239}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:39,date=>String:2026-07-11,revenue_usd=>String:120.6,game=>String:Mossgate Tactics,peak_viewers=>String:216}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:51,date=>String:2026-07-12,revenue_usd=>String:125.4,game=>String:Night Circuit,peak_viewers=>String:254}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:35,date=>String:2026-07-13,revenue_usd=>String:108.95,game=>String:Pixel Depths,peak_viewers=>String:177}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:34,date=>String:2026-07-14,revenue_usd=>String:107.4,game=>String:Starfall Racers,peak_viewers=>String:182}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:44,date=>String:2026-07-15,revenue_usd=>String:122.25,game=>String:Night Circuit,peak_viewers=>String:247}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:54,date=>String:2026-07-16,revenue_usd=>String:129.45,game=>String:Pixel Depths,peak_viewers=>String:277}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:44,date=>String:2026-07-17,revenue_usd=>String:103.8,game=>String:Starfall Racers,peak_viewers=>String:228}
+[info]   {hours_streamed=>String:7.0,new_followers=>String:51,date=>String:2026-07-18,revenue_usd=>String:150.5,game=>String:Harbor Chef,peak_viewers=>String:280}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:40,date=>String:2026-07-19,revenue_usd=>String:115.95,game=>String:Mossgate Tactics,peak_viewers=>String:189}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:47,date=>String:2026-07-20,revenue_usd=>String:116.65,game=>String:Night Circuit,peak_viewers=>String:241}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:46,date=>String:2026-07-21,revenue_usd=>String:115.1,game=>String:Pixel Depths,peak_viewers=>String:246}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:42,date=>String:2026-07-22,revenue_usd=>String:131.1,game=>String:Mossgate Tactics,peak_viewers=>String:236}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:66,date=>String:2026-07-23,revenue_usd=>String:159.35,game=>String:Night Circuit,peak_viewers=>String:341}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:55,date=>String:2026-07-24,revenue_usd=>String:138.9,game=>String:Pixel Depths,peak_viewers=>String:292}
+[info]   {hours_streamed=>String:6.2,new_followers=>String:49,date=>String:2026-07-25,revenue_usd=>String:131.35,game=>String:Starfall Racers,peak_viewers=>String:269}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:51,date=>String:2026-07-26,revenue_usd=>String:123.05,game=>String:Harbor Chef,peak_viewers=>String:253}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:45,date=>String:2026-07-27,revenue_usd=>String:125.5,game=>String:Mossgate Tactics,peak_viewers=>String:230}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:48,date=>String:2026-07-28,revenue_usd=>String:126.1,game=>String:Night Circuit,peak_viewers=>String:256}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:54,date=>String:2026-07-29,revenue_usd=>String:138.55,game=>String:Harbor Chef,peak_viewers=>String:301}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:64,date=>String:2026-07-30,revenue_usd=>String:168.8,game=>String:Mossgate Tactics,peak_viewers=>String:330}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:67,date=>String:2026-07-31,revenue_usd=>String:146.6,game=>String:Night Circuit,peak_viewers=>String:356}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:60,date=>String:2026-08-01,revenue_usd=>String:167.05,game=>String:Pixel Depths,peak_viewers=>String:333}
+[info]   {hours_streamed=>String:7.0,new_followers=>String:49,date=>String:2026-08-02,revenue_usd=>String:126.7,game=>String:Starfall Racers,peak_viewers=>String:242}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:56,date=>String:2026-08-03,revenue_usd=>String:132.6,game=>String:Harbor Chef,peak_viewers=>String:294}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:46,date=>String:2026-08-04,revenue_usd=>String:135.55,game=>String:Mossgate Tactics,peak_viewers=>String:245}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:52,date=>String:2026-08-05,revenue_usd=>String:119.65,game=>String:Starfall Racers,peak_viewers=>String:289}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:66,date=>String:2026-08-06,revenue_usd=>String:157.0,game=>String:Harbor Chef,peak_viewers=>String:340}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:65,date=>String:2026-08-07,revenue_usd=>String:178.25,game=>String:Mossgate Tactics,peak_viewers=>String:345}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:72,date=>String:2026-08-08,revenue_usd=>String:174.75,game=>String:Night Circuit,peak_viewers=>String:397}
+[info]   {hours_streamed=>String:6.2,new_followers=>String:61,date=>String:2026-08-09,revenue_usd=>String:161.8,game=>String:Pixel Depths,peak_viewers=>String:306}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:54,date=>String:2026-08-10,revenue_usd=>String:114.05,game=>String:Starfall Racers,peak_viewers=>String:283}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:57,date=>String:2026-08-11,revenue_usd=>String:142.65,game=>String:Harbor Chef,peak_viewers=>String:309}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:63,date=>String:2026-08-12,revenue_usd=>String:177.55,game=>String:Pixel Depths,peak_viewers=>String:353}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:64,date=>String:2026-08-13,revenue_usd=>String:137.85,game=>String:Starfall Racers,peak_viewers=>String:329}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:76,date=>String:2026-08-14,revenue_usd=>String:185.95,game=>String:Harbor Chef,peak_viewers=>String:409}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:60,date=>String:2026-08-15,revenue_usd=>String:164.7,game=>String:Mossgate Tactics,peak_viewers=>String:332}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:72,date=>String:2026-08-16,revenue_usd=>String:169.5,game=>String:Night Circuit,peak_viewers=>String:370}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:66,date=>String:2026-08-17,revenue_usd=>String:171.95,game=>String:Pixel Depths,peak_viewers=>String:347}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:55,date=>String:2026-08-18,revenue_usd=>String:123.5,game=>String:Starfall Racers,peak_viewers=>String:298}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:75,date=>String:2026-08-19,revenue_usd=>String:185.25,game=>String:Night Circuit,peak_viewers=>String:417}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:75,date=>String:2026-08-20,revenue_usd=>String:173.55,game=>String:Pixel Depths,peak_viewers=>String:393}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:74,date=>String:2026-08-21,revenue_usd=>String:166.8,game=>String:Starfall Racers,peak_viewers=>String:398}
+[info]   {hours_streamed=>String:7.0,new_followers=>String:72,date=>String:2026-08-22,revenue_usd=>String:194.6,game=>String:Harbor Chef,peak_viewers=>String:396}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:70,date=>String:2026-08-23,revenue_usd=>String:178.95,game=>String:Mossgate Tactics,peak_viewers=>String:359}
+[info]   {hours_streamed=>String:4.8,new_followers=>String:68,date=>String:2026-08-24,revenue_usd=>String:160.75,game=>String:Night Circuit,peak_viewers=>String:357}
+[info]   {hours_streamed=>String:2.5,new_followers=>String:67,date=>String:2026-08-25,revenue_usd=>String:159.2,game=>String:Pixel Depths,peak_viewers=>String:362}
+[info]   {hours_streamed=>String:4.0,new_followers=>String:73,date=>String:2026-08-26,revenue_usd=>String:166.1,game=>String:Mossgate Tactics,peak_viewers=>String:406}
+[info]   {hours_streamed=>String:5.5,new_followers=>String:87,date=>String:2026-08-27,revenue_usd=>String:203.45,game=>String:Night Circuit,peak_viewers=>String:457}
+[info]   {hours_streamed=>String:3.2,new_followers=>String:86,date=>String:2026-08-28,revenue_usd=>String:201.9,game=>String:Pixel Depths,peak_viewers=>String:462}
+[info]   {hours_streamed=>String:6.2,new_followers=>String:70,date=>String:2026-08-29,revenue_usd=>String:175.45,game=>String:Starfall Racers,peak_viewers=>String:385}]" (ValueKeyedFixtureSpec.scala:60)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedNumberPairsSpec:
+[info] the premises of the pairs
+[info] - should hold: the R pair is == with one ## and different values, the H pair is == with two ##
+[info] an R pair
+[info] - should be one group while its ## holds 8 keys or fewer, as before
+[info] - should split exactly when 9 keys already hold the ## as the second member arrives (the threshold, off-by-one guard)
+[info] - should be two groups when its ## holds 9 keys or more (chosen values only)
+08:34:15,000 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:34:15,000 |-INFO in ch.qos.logback.classic.util.ContextInitializer@b63cb8e - No custom configurators were discovered as a service.
+08:34:15,000 |-INFO in ch.qos.logback.classic.util.ContextInitializer@b63cb8e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:15,001 |-INFO in ch.qos.logback.classic.util.ContextInitializer@b63cb8e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:15,002 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:34:15,004 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:34:15,038 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:34:15,041 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1ccd2a69 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:34:15,041 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:34:15,047 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:34:15,048 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1ccd2a69 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:15,048 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:34:15,049 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:34:15,049 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:34:15,053 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:34:15,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:34:15,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:34:15,079 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:34:15,080 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1ccd2a69 - value "INFO" substituted for "${LOG_LEVEL}"
+08:34:15,080 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:34:15,080 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1ccd2a69 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:15,080 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:34:15,080 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@131cbf5c - End of configuration.
+08:34:15,081 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1688bee6 - Registering current configuration as safe fallback point
+08:34:15,084 |-INFO in ch.qos.logback.classic.util.ContextInitializer@b63cb8e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 80 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match in a lookup while its ## holds 8 keys or fewer, and not when it holds 9 or more
+[info] count_distinct
+[info] - should count a Long, a Double and a BigDecimal of 2^60 as one value, as groupBy and distinct do (today's toSet could count them as three; chosen values only)
+[info] an H pair
+[info] - should be two groups, as before
+[info] - should never match in a join (inner and left) or in a lookup
+[info] - should never match when it is an exactly equal BigDecimal and Double
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedSameHashSpec:
+[info] the values themselves
+[info] - should be distinct and share one hash code (guard)
+[info] - should be distinct, at most two to a hash code, and share one bucket of a hashed collection (guard)
+[info] each value-keyed step
+[info] - should run aggregate group by over values that share one hash code in about the time of ordinary values
+[info] - should run aggregate count_distinct over values that share one hash code in about the time of ordinary values
+[info] - should run groupby over values that share one hash code in about the time of ordinary values
+[info] - should run pivot index over values that share one hash code in about the time of ordinary values
+[info] - should run window partition over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe first over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe last over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe whole row over values that share one hash code in about the time of ordinary values
+08:34:16,872 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:34:16,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5d8788c3 - No custom configurators were discovered as a service.
+08:34:16,873 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5d8788c3 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:16,874 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5d8788c3 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:16,876 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:34:16,877 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:34:16,915 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:34:16,918 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@262e0f96 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:34:16,918 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:34:16,922 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:34:16,923 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@262e0f96 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:16,923 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:34:16,923 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:34:16,923 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:34:16,927 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:34:16,943 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:34:16,943 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:34:16,943 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:34:16,944 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@262e0f96 - value "INFO" substituted for "${LOG_LEVEL}"
+08:34:16,944 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:34:16,944 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@262e0f96 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:16,944 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:34:16,944 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@20507c9e - End of configuration.
+08:34:16,944 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6d32bebc - Registering current configuration as safe fallback point
+08:34:16,946 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5d8788c3 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 71 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should run join inner over values that share one hash code in about the time of ordinary values
+[info] - should run join left (row cap) over values that share one hash code in about the time of ordinary values
+[info] - should run lookup over values that share one hash code in about the time of ordinary values
+[info] - should run fillnull mode over values that share one hash code in about the time of ordinary values
+[info] - should run assert unique over values that share one hash code in about the time of ordinary values
+[info] - should group by Long values that share one hash code in about the time of ordinary values
+[info] a join
+[info] - should match values whose hash codes are different but share one bucket in about the time of ordinary values
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueGroupsSpec:
+[info] a group
+[info] - should hold the keys that are == (an Int, a Long, a Double and a BigDecimal of one value)
+[info] - should be keyed by the first instance seen (a Long, then a Double of one value)
+[info] - should be keyed by the first instance seen when the Double comes first
+[info] - should hold null keys
+[info] - should keep a NaN box apart from every other NaN box, and find a box again
+[info] - should hold BigDecimal("0.1") with 0.1d, and keep 1.1f apart from 1.1d
+[info] - should hold a Float and a Double of one value, and BigDecimal of a fraction
+[info] - should keep a java.math.BigDecimal apart from every other number, and apart from other scales
+[info] - should hold 1, 1L, 1.0 and BigDecimal(1) in one group among strings of the same ##, in input order
+[info] - should hold a List and a Vector of one content, and keep a Tuple1 apart
+[info] - should hold -0.0 with 0.0 and 0
+[info] - should hold maps and sets that are == however they were built
+[info] - should hold whole doubles beyond 2^53 with the Long of the same value (one ##)
+[info] - should keep a Long beyond 2^53 apart from a different Double
+[info] the groups past the point where a hash code is crowded
+[info] - should give the same groups as before it, 8 keys and 9 keys of one ## (guard at the boundary)
+[info] ValueGroups
+[info] - should give the groups in the order groupBy iterates them
+[info] - should count distinct values as a Set does, and leave null out
+[info] - should count each value and keep the first among equal counts
+[info] - should give the groups in first-seen order across crowded and single hash codes
+[info] - should find a key that is not there as null, and find one that is
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedDifferentialSpec:
+[info] aggregate
+[info] - should give today's rows in today's order for any values
+[info] groupby
+[info] - should give today's rows in today's order for any values
+[info] pivot
+[info] - should give today's rows, columns and order for any values
+[info] dedupe
+[info] - should keep today's rows for any values, first or last, one key or whole rows *** FAILED ***
+[info]   profile 0 trial 2 (n=60): Vector() was not equal to Vector(Map("k" -> "s9", "k2" -> "AaBBBB", "v" -> 0, "x" -> "n"), Map("k" -> "s10", "k2" -> "AaBBAa", "v" -> 3, "x" -> "n"), Map("k" -> 6, "k2" -> "p5", "v" -> 6, "x" -> "n"), Map("k" -> "s9", "k2" -> "BBBBAa", "v" -> 2, "x" -> null), Map("k" -> "s7", "k2" -> "p2", "v" -> "s2", "x" -> 5), Map("k" -> "s10", "k2" -> "AaAaAa", "v" -> "s10", "x" -> 4), Map("k" -> 1, "k2" -> "p4", "v" -> null, "x" -> 1), Map("k" -> 10, "k2" -> "BBAaAa", "v" -> 6, "x" -> null), Map("k" -> "s11", "k2" -> "AaAaAa", "v" -> null, "x" -> null), Map("k" -> 3, "k2" -> "p3", "v" -> null, "x" -> "n"), Map("k" -> "s1", "k2" -> "p4", "v" -> "s4", "x" -> "n"), Map("k" -> "s6", "k2" -> "BBBBBB", "v" -> 7, "x" -> 2.0), Map("k" -> 2, "k2" -> "BBBBBB", "v" -> "s6", "x" -> 3.0), Map("k" -> 5, "k2" -> "AaAaAa", "v" -> "s0", "x" -> 6), Map("k" -> "s1", "k2" -> "BBAaAa", "v" -> null, "x" -> null), Map("k" -> "s7", "k2" -> "AaAaBB", "v" -> "s7", "x" -> null), Map("k" -> "s1", "k2" -> "BBAaBB", "v" -> "s2", "x" -> "n"), Map("k" -> 9, "k2" -> "AaAaAa", "v" -> 5, "x" -> "n"), Map("k" -> 3, "k2" -> "p4", "v" -> 9, "x" -> 1), Map("k" -> 2, "k2" -> "p2", "v" -> 8, "x" -> 3), Map("k" -> 1, "k2" -> "AaBBBB", "v" -> 10, "x" -> 2.0), Map("k" -> 9, "k2" -> "p4", "v" -> 6, "x" -> "n"), Map("k" -> "s7", "k2" -> "BBAaAa", "v" -> 5, "x" -> null), Map("k" -> 10, "k2" -> "AaBBAa", "v" -> null, "x" -> null), Map("k" -> 2, "k2" -> "AaAaAa", "v" -> 11, "x" -> 2.0), Map("k" -> 9, "k2" -> "BBAaAa", "v" -> null, "x" -> "n"), Map("k" -> 4, "k2" -> "BBBBAa", "v" -> 7, "x" -> 0.0), Map("k" -> "s2", "k2" -> "p4", "v" -> 0, "x" -> 1), Map("k" -> "s2", "k2" -> "BBAaBB", "v" -> null, "x" -> null), Map("k" -> "s1", "k2" -> "p5", "v" -> null, "x" -> 2), Map("k" -> "s3", "k2" -> "p5", "v" -> "s8", "x" -> "n"), Map("k" -> "s11", "k2" -> "BBAaAa", "v" -> 8, "x" -> "n"), Map("k" -> "s6", "k2" -> "BBBBAa", "v" -> 7, "x" -> 4), Map("k" -> "s1", "k2" -> "AaAaBB", "v" -> "s1", "x" -> "n"), Map("k" -> "s6", "k2" -> "p2", "v" -> 11, "x" -> 0.0), Map("k" -> "s6", "k2" -> "BBBBBB", "v" -> null, "x" -> null), Map("k" -> 0, "k2" -> "BBAaBB", "v" -> "s3", "x" -> 6), Map("k" -> 0, "k2" -> "p0", "v" -> "s2", "x" -> 0), Map("k" -> 8, "k2" -> "AaAaAa", "v" -> "s9", "x" -> 3), Map("k" -> 9, "k2" -> "p3", "v" -> 5, "x" -> 4), Map("k" -> 8, "k2" -> "BBBBAa", "v" -> "s9", "x" -> null), Map("k" -> 10, "k2" -> "AaAaAa", "v" -> "s6", "x" -> 6.0), Map("k" -> 3, "k2" -> "AaBBAa", "v" -> null, "x" -> 0.0), Map("k" -> "s9", "k2" -> "p0", "v" -> 3, "x" -> null), Map("k" -> 9, "k2" -> "p3", "v" -> "s4", "x" -> null), Map("k" -> "s1", "k2" -> "p2", "v" -> "s11", "x" -> 2), Map("k" -> "s11", "k2" -> "AaBBBB", "v" -> 11, "x" -> "n"), Map("k" -> 6, "k2" -> "AaAaBB", "v" -> 9, "x" -> 5), Map("k" -> "s8", "k2" -> "AaBBAa", "v" -> 7, "x" -> 4), Map("k" -> "s8", "k2" -> "BBBBAa", "v" -> 1, "x" -> 5.0), Map("k" -> "s4", "k2" -> "BBAaBB", "v" -> null, "x" -> null), Map("k" -> "s5", "k2" -> "AaBBBB", "v" -> "s2", "x" -> 4), Map("k" -> "s4", "k2" -> "AaBBBB", "v" -> 5, "x" -> null), Map("k" -> "s0", "k2" -> "AaBBAa", "v" -> "s2", "x" -> "n"), Map("k" -> 2, "k2" -> "AaAaAa", "v" -> null, "x" -> 3.0), Map("k" -> "s6", "k2" -> "AaAaBB", "v" -> null, "x" -> null), Map("k" -> 5, "k2" -> "BBBBAa", "v" -> "s3", "x" -> 2.0), Map("k" -> 4, "k2" -> "p4", "v" -> 11, "x" -> 2.0), Map("k" -> "s0", "k2" -> "p1", "v" -> 3, "x" -> "n"), Map("k" -> 3, "k2" -> "p4", "v" -> 0, "x" -> null)) (ValueKeyedDifferentialSpec.scala:53)
+[info] window
+[info] - should number rows in today's partitions for any values
+[info] fillnull mode
+[info] - should fill with today's mode (the first of equally frequent values) for any values
+[info] assert unique
+[info] - should count today's duplicates for any values
+[info] join
+08:34:20,319 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:34:20,320 |-INFO in ch.qos.logback.classic.util.ContextInitializer@636fccda - No custom configurators were discovered as a service.
+08:34:20,320 |-INFO in ch.qos.logback.classic.util.ContextInitializer@636fccda - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:20,320 |-INFO in ch.qos.logback.classic.util.ContextInitializer@636fccda - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:34:20,323 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:34:20,325 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:34:20,360 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:34:20,362 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b218d38 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:34:20,362 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:34:20,366 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:34:20,367 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b218d38 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:20,368 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:34:20,368 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:34:20,368 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:34:20,371 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:34:20,389 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:34:20,389 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:34:20,389 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:34:20,389 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b218d38 - value "INFO" substituted for "${LOG_LEVEL}"
+08:34:20,389 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:34:20,389 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b218d38 - value "plain" substituted for "${LOG_APPENDER}"
+08:34:20,389 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:34:20,390 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1eba7cec - End of configuration.
+08:34:20,390 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@ba13c48 - Registering current configuration as safe fallback point
+08:34:20,392 |-INFO in ch.qos.logback.classic.util.ContextInitializer@636fccda - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 70 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match today's right rows, in today's order, for any values
+[info] lookup
+[info] - should bring today's first matching row for any values
+[info] any step over many groups
+[info] - should give today's order when thousands of different values spread over the hash trie *** FAILED ***
+[info]   Vector() was not equal to Vector(Map("k" -> "str_0494561", "x" -> 11, "i" -> 11), Map("k" -> "str_0881360", "x" -> 48, "i" -> 48), Map("k" -> "str_0059474", "x" -> 50, "i" -> 50), Map("k" -> "str_0614499", "x" -> 51, "i" -> 51), Map("k" -> "str_0238041", "x" -> 52, "i" -> 52), Map("k" -> "str_0552845", "x" -> 54, "i" -> 54), Map("k" -> "str_0920552", "x" -> 65, "i" -> 65), Map("k" -> "str_0874071", "x" -> 70, "i" -> 70), Map("k" -> "str_0513787", "x" -> 72, "i" -> 72), Map("k" -> "str_0703347", "x" -> 76, "i" -> 76), Map("k" -> "str_0370047", "x" -> 84, "i" -> 84), Map("k" -> "str_0659888", "x" -> 85, "i" -> 85), Map("k" -> "str_0742889", "x" -> 86, "i" -> 86), Map("k" -> "str_0290567", "x" -> 88, "i" -> 88), Map("k" -> "str_0503430", "x" -> 92, "i" -> 92), Map("k" -> "str_0447710", "x" -> 93, "i" -> 93), Map("k" -> "str_0197982", "x" -> 100, "i" -> 100), Map("k" -> "str_0872488", "x" -> 101, "i" -> 101), Map("k" -> "str_0663820", "x" -> 103, "i" -> 103), Map("k" -> "str_0133919", "x" -> 104, "i" -> 104), Map("k" -> "str_0777905", "x" -> 108, "i" -> 108), Map("k" -> "str_0442640", "x" -> 109, "i" -> 109), Map("k" -> "str_0788000", "x" -> 111, "i" -> 111), Map("k" -> "str_0045107", "x" -> 112, "i" -> 112), Map("k" -> "str_0716189", "x" -> 118, "i" -> 118), Map("k" -> "str_0579304", "x" -> 120, "i" -> 120), Map("k" -> "str_0803029", "x" -> 121, "i" -> 121), Map("k" -> "str_0212773", "x" -> 129, "i" -> 129), Map("k" -> "str_0135261", "x" -> 134, "i" -> 134), Map("k" -> "str_0714564", "x" -> 141, "i" -> 141), Map("k" -> "str_1047520", "x" -> 153, "i" -> 153), Map("k" -> "str_0185410", "x" -> 154, "i" -> 154), Map("k" -> "str_0484919", "x" -> 155, "i" -> 155), Map("k" -> "str_0378516", "x" -> 158, "i" -> 158), Map("k" -> "str_0880922", "x" -> 162, "i" -> 162), Map("k" -> "str_0587263", "x" -> 163, "i" -> 163), Map("k" -> "str_0651006", "x" -> 164, "i" -> 164), Map("k" -> "str_0071135", "x" -> 167, "i" -> 167), Map("k" -> "str_0656066", "x" -> 176, "i" -> 176), Map("k" -> "str_0737348", "x" -> 180, "i" -> 180), Map("k" -> "str_0909097", "x" -> 184, "i" -> 184), Map("k" -> "str_0862579", "x" -> 187, "i" -> 187), Map("k" -> "str_0019865", "x" -> 190, "i" -> 190), Map("k" -> "str_0649309", "x" -> 196, "i" -> 196), Map("k" -> "str_0577490", "x" -> 204, "i" -> 204), Map("k" -> "str_0618288", "x" -> 207, "i" -> 207), Map("k" -> "str_1043307", "x" -> 213, "i" -> 213), Map("k" -> "str_0099391", "x" -> 217, "i" -> 217), Map("k" -> "str_0424580", "x" -> 218, "i" -> 218), Map("k" -> "str_0641201", "x" -> 219, "i" -> 219), Map("k" -> "str_1023744", "x" -> 220, "i" -> 220), Map("k" -> "str_1041139", "x" -> 224, "i" -> 224), Map("k" -> "str_0354248", "x" -> 227, "i" -> 227), Map("k" -> "str_0791834", "x" -> 228, "i" -> 228), Map("k" -> "str_0196786", "x" -> 229, "i" -> 229), Map("k" -> "str_0834379", "x" -> 230, "i" -> 230), Map("k" -> "str_0527477", "x" -> 233, "i" -> 233), Map("k" -> "str_0344535", "x" -> 234, "i" -> 234), Map("k" -> "str_1000804", "x" -> 237, "i" -> 237), Map("k" -> "str_0288006", "x" -> 239, "i" -> 239), Map("k" -> "str_0875576", "x" -> 240, "i" -> 240), Map("k" -> "str_0045398", "x" -> 242, "i" -> 242), Map("k" -> "str_0327492", "x" -> 245, "i" -> 245), Map("k" -> "str_0354859", "x" -> 247, "i" -> 247), Map("k" -> "str_0207313", "x" -> 251, "i" -> 251), Map("k" -> "str_0935407", "x" -> 255, "i" -> 255), Map("k" -> "str_0988467", "x" -> 257, "i" -> 257), Map("k" -> "str_0153530", "x" -> 258, "i" -> 258), Map("k" -> "str_0523788", "x" -> 260, "i" -> 260), Map("k" -> "str_1018785", "x" -> 262, "i" -> 262), Map("k" -> "str_0104846", "x" -> 264, "i" -> 264), Map("k" -> "str_0705741", "x" -> 266, "i" -> 266), Map("k" -> "str_0106568", "x" -> 269, "i" -> 269), Map("k" -> "str_0445769", "x" -> 272, "i" -> 272), Map("k" -> "str_0440666", "x" -> 274, "i" -> 274), Map("k" -> "str_0164388", "x" -> 276, "i" -> 276), Map("k" -> "str_1004231", "x" -> 278, "i" -> 278), Map("k" -> "str_0567467", "x" -> 280, "i" -> 280), Map("k" -> "str_0062142", "x" -> 282, "i" -> 282), Map("k" -> "str_0267916", "x" -> 284, "i" -> 284), Map("k" -> "str_0322910", "x" -> 285, "i" -> 285), Map("k" -> "str_0213856", "x" -> 286, "i" -> 286), Map("k" -> "str_0305158", "x" -> 287, "i" -> 287), Map("k" -> "str_0948047", "x" -> 288, "i" -> 288), Map("k" -> "str_0077161", "x" -> 292, "i" -> 292), Map("k" -> "str_0104005", "x" -> 293, "i" -> 293), Map("k" -> "str_0000061", "x" -> 299, "i" -> 299), Map("k" -> "str_0636149", "x" -> 301, "i" -> 301), Map("k" -> "str_0415341", "x" -> 305, "i" -> 305), Map("k" -> "str_0076704", "x" -> 309, "i" -> 309), Map("k" -> "str_0867906", "x" -> 310, "i" -> 310), Map("k" -> "str_0796427", "x" -> 311, "i" -> 311), Map("k" -> "str_0622967", "x" -> 312, "i" -> 312), Map("k" -> "str_0917449", "x" -> 313, "i" -> 313), Map("k" -> "str_0398805", "x" -> 315, "i" -> 315), Map("k" -> "str_0706419", "x" -> 316, "i" -> 316), Map("k" -> "str_0135366", "x" -> 319, "i" -> 319), Map("k" -> "str_0339266", "x" -> 320, "i" -> 320), Map("k" -> "str_0063456", "x" -> 322, "i" -> 322), Map("k" -> "str_0638899", "x" -> 323, "i" -> 323), Map("k" -> "str_0564447", "x" -> 324, "i" -> 324), Map("k" -> "str_0596049", "x" -> 328, "i" -> 328), Map("k" -> "str_0563208", "x" -> 329, "i" -> 329), Map("k" -> "str_0463241", "x" -> 330, "i" -> 330), Map("k" -> "str_0896949", "x" -> 333, "i" -> 333), Map("k" -> "str_0294549", "x" -> 336, "i" -> 336), Map("k" -> "str_0531247", "x" -> 338, "i" -> 338), Map("k" -> "str_0754405", "x" -> 339, "i" -> 339), Map("k" -> "str_0735091", "x" -> 343, "i" -> 343), Map("k" -> "str_0082329", "x" -> 345, "i" -> 345), Map("k" -> "str_0237521", "x" -> 346, "i" -> 346), Map("k" -> "str_0548608", "x" -> 347, "i" -> 347), Map("k" -> "str_0975166", "x" -> 348, "i" -> 348), Map("k" -> "str_0541830", "x" -> 349, "i" -> 349), Map("k" -> "str_0120921", "x" -> 351, "i" -> 351), Map("k" -> "str_0395985", "x" -> 353, "i" -> 353), Map("k" -> "str_0789904", "x" -> 355, "i" -> 355), Map("k" -> "str_0406953", "x" -> 359, "i" -> 359), Map("k" -> "str_0501231", "x" -> 361, "i" -> 361), Map("k" -> "str_0738084", "x" -> 362, "i" -> 362), Map("k" -> "str_0572230", "x" -> 364, "i" -> 364), Map("k" -> "str_0411972", "x" -> 369, "i" -> 369), Map("k" -> "str_0886839", "x" -> 372, "i" -> 372), Map("k" -> "str_0718803", "x" -> 375, "i" -> 375), Map("k" -> "str_0986377", "x" -> 376, "i" -> 376), Map("k" -> "str_0564806", "x" -> 377, "i" -> 377), Map("k" -> "str_0413951", "x" -> 378, "i" -> 378), Map("k" -> "str_0072819", "x" -> 381, "i" -> 381), Map("k" -> "str_0412568", "x" -> 383, "i" -> 383), Map("k" -> "str_0694594", "x" -> 388, "i" -> 388), Map("k" -> "str_0154444", "x" -> 389, "i" -> 389), Map("k" -> "str_0237896", "x" -> 390, "i" -> 390), Map("k" -> "str_0933781", "x" -> 391, "i" -> 391), Map("k" -> "str_1023574", "x" -> 392, "i" -> 392), Map("k" -> "str_0870686", "x" -> 393, "i" -> 393), Map("k" -> "str_0108824", "x" -> 394, "i" -> 394), Map("k" -> "str_0354848", "x" -> 395, "i" -> 395), Map("k" -> "str_0183146", "x" -> 396, "i" -> 396), Map("k" -> "str_0203795", "x" -> 398, "i" -> 398), Map("k" -> "str_0788305", "x" -> 399, "i" -> 399), Map("k" -> "str_0093774", "x" -> 400, "i" -> 400), Map("k" -> "str_0940469", "x" -> 401, "i" -> 401), Map("k" -> "str_0457315", "x" -> 402, "i" -> 402), Map("k" -> "str_0108729", "x" -> 403, "i" -> 403), Map("k" -> "str_0037126", "x" -> 404, "i" -> 404), Map("k" -> "str_0578149", "x" -> 405, "i" -> 405), Map("k" -> "str_0084038", "x" -> 408, "i" -> 408), Map("k" -> "str_0716606", "x" -> 409, "i" -> 409), Map("k" -> "str_0582869", "x" -> 410, "i" -> 410), Map("k" -> "str_0019074", "x" -> 412, "i" -> 412), Map("k" -> "str_0413452", "x" -> 415, "i" -> 415), Map("k" -> "str_0207568", "x" -> 416, "i" -> 416), Map("k" -> "str_0540788", "x" -> 419, "i" -> 419), Map("k" -> "str_0395491", "x" -> 420, "i" -> 420), Map("k" -> "str_0303385", "x" -> 423, "i" -> 423), Map("k" -> "str_0533406", "x" -> 424, "i" -> 424), Map("k" -> "str_0850185", "x" -> 427, "i" -> 427), Map("k" -> "str_0236800", "x" -> 428, "i" -> 428), Map("k" -> "str_0062876", "x" -> 429, "i" -> 429), Map("k" -> "str_0995616", "x" -> 432, "i" -> 432), Map("k" -> "str_0257600", "x" -> 433, "i" -> 433), Map("k" -> "str_0446689", "x" -> 434, "i" -> 434), Map("k" -> "str_0097234", "x" -> 435, "i" -> 435), Map("k" -> "str_0473528", "x" -> 437, "i" -> 437), Map("k" -> "str_0795344", "x" -> 439, "i" -> 439), Map("k" -> "str_0364913", "x" -> 443, "i" -> 443), Map("k" -> "str_0350555", "x" -> 444, "i" -> 444), Map("k" -> "str_0514594", "x" -> 445, "i" -> 445), Map("k" -> "str_0090647", "x" -> 447, "i" -> 447), Map("k" -> "str_0107415", "x" -> 448, "i" -> 448), Map("k" -> "str_0770909", "x" -> 449, "i" -> 449), Map("k" -> "str_0714000", "x" -> 450, "i" -> 450), Map("k" -> "str_0382024", "x" -> 451, "i" -> 451), Map("k" -> "str_0195350", "x" -> 452, "i" -> 452), Map("k" -> "str_0351133", "x" -> 453, "i" -> 453), Map("k" -> "str_0571462", "x" -> 455, "i" -> 455), Map("k" -> "str_0231769", "x" -> 456, "i" -> 456), Map("k" -> "str_0123383", "x" -> 457, "i" -> 457), Map("k" -> "str_0664145", "x" -> 458, "i" -> 458), Map("k" -> "str_0717604", "x" -> 459, "i" -> 459), Map("k" -> "str_0926887", "x" -> 460, "i" -> 460), Map("k" -> "str_0985425", "x" -> 461, "i" -> 461), Map("k" -> "str_0633317", "x" -> 462, "i" -> 462), Map("k" -> "str_0796391", "x" -> 463, "i" -> 463), Map("k" -> "str_0116031", "x" -> 464, "i" -> 464), Map("k" -> "str_0547882", "x" -> 465, "i" -> 465), Map("k" -> "str_0464164", "x" -> 466, "i" -> 466), Map("k" -> "str_0312767", "x" -> 467, "i" -> 467), Map("k" -> "str_1008023", "x" -> 468, "i" -> 468), Map("k" -> "str_0432606", "x" -> 469, "i" -> 469), Map("k" -> "str_0597364", "x" -> 470, "i" -> 470), Map("k" -> "str_0690809", "x" -> 471, "i" -> 471), Map("k" -> "str_0125015", "x" -> 472, "i" -> 472), Map("k" -> "str_0752773", "x" -> 473, "i" -> 473), Map("k" -> "str_0279751", "x" -> 475, "i" -> 475), Map("k" -> "str_0733472", "x" -> 476, "i" -> 476), Map("k" -> "str_0097842", "x" -> 478, "i" -> 478), Map("k" -> "str_0761056", "x" -> 480, "i" -> 480), Map("k" -> "str_0879674", "x" -> 481, "i" -> 481), Map("k" -> "str_1005125", "x" -> 482, "i" -> 482), Map("k" -> "str_0654164", "x" -> 483, "i" -> 483), Map("k" -> "str_0410171", "x" -> 484, "i" -> 484), Map("k" -> "str_0040827", "x" -> 485, "i" -> 485), Map("k" -> "str_0989274", "x" -> 486, "i" -> 486), Map("k" -> "str_0164360", "x" -> 487, "i" -> 487), Map("k" -> "str_0207570", "x" -> 488, "i" -> 488), Map("k" -> "str_0470562", "x" -> 489, "i" -> 489), Map("k" -> "str_0487240", "x" -> 490, "i" -> 490), Map("k" -> "str_0877082", "x" -> 491, "i" -> 491), Map("k" -> "str_0506217", "x" -> 492, "i" -> 492), Map("k" -> "str_0507747", "x" -> 493, "i" -> 493), Map("k" -> "str_0734652", "x" -> 494, "i" -> 494), Map("k" -> "str_0650746", "x" -> 495, "i" -> 495), Map("k" -> "str_0792885", "x" -> 496, "i" -> 496), Map("k" -> "str_0797577", "x" -> 497, "i" -> 497), Map("k" -> "str_0817160", "x" -> 498, "i" -> 498), Map("k" -> "str_0131689", "x" -> 499, "i" -> 499)) (ValueKeyedDifferentialSpec.scala:53)
+[info] the generated inputs
+[info] - should reach crowded hash codes, NaN boxes and mixed equal numbers (guard: the differential is not vacuous)
+[info] [hel1468-guard] ScalaTest summary: failed=6 aborted=0 unreadable=0
+[info] Run completed in 9 seconds, 17 milliseconds.
+[info] Total number of tests run: 61
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 55, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.ValueKeyedFixtureSpec
+[error] 	com.helio.domain.steps.ValueKeyedDifferentialSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 11 s, cache 87%, 28 disk cache hits, 4 onsite tasks

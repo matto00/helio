@@ -1,0 +1,60 @@
+package com.helio.probe
+
+import com.helio.testsupport.{SameHashNames, ValueKeyedSites}
+import com.helio.testsupport.ValueKeyedSites.Site
+import org.scalatest.wordspec.AnyWordSpec
+
+/** HEL-2222 task 1.1 and 3.3: one probe, run on the base commit and on the change (it uses only public step entry points, through the shared
+ *  `ValueKeyedSites`). Prints one `PROBE` line per row: label, each run in ms, the median and the spread (max - min). One worker, nice 19. */
+class Hel2222Probe extends AnyWordSpec {
+
+  private def timeOnce(site: Site, keys: Vector[Any]): Double = {
+    System.gc()
+    val t = System.nanoTime()
+    val r = site.run(keys)
+    require(r >= 0)
+    (System.nanoTime() - t) / 1e6
+  }
+
+  private def row(label: String, site: Site, keys: Vector[Any], runs: Int): Unit = {
+    val ms     = Vector.fill(runs)(timeOnce(site, keys))
+    val sorted = ms.sorted
+    val median = sorted(sorted.size / 2)
+    println(f"PROBE $label%-52s runs ${ms.map(m => f"$m%9.1f").mkString(" ")} median $median%9.1f spread ${sorted.last - sorted.head}%9.1f ms")
+  }
+
+  /** `i`<<32 | `i`: a Long outside the Int range whose `##` is 0 for every `i` > 0. */
+  private def sameHashLongs(n: Int): Vector[Any] = Vector.tabulate(n)(i => ((i + 1).toLong << 32) | (i + 1).toLong)
+
+  "probe" should {
+    "measure" in {
+      val all = ValueKeyedSites.sites :+ ValueKeyedSites.pivotColumn
+      // warm up every site on ordinary values
+      (1 to 3).foreach(_ => all.foreach(_.run(ValueKeyedSites.ordinaryColumn(4000, 400))))
+      for (n <- Seq(4000, 8000, 16000)) {
+        val same: Vector[Any]  = SameHashNames.sameHash(n, 14)
+        val plain: Vector[Any] = SameHashNames.plain(n)
+        all.foreach { s =>
+          row(s"${s.name}: $n same-hash strings", s, same, 3)
+          row(s"${s.name}: $n ordinary strings", s, plain, 3)
+        }
+        Seq("aggregate group by", "join inner").foreach { name =>
+          val s = ValueKeyedSites.sites.find(_.name == name).get
+          row(s"${s.name}: $n same-hash Longs", s, sameHashLongs(n), 3)
+        }
+      }
+      // D6: the generated column names of `pivot` (`x_<value>`) as the output row's immutable Map, built as `pivot` builds it, without any grouping
+      for (n <- Seq(4000, 8000, 16000)) {
+        val same: Vector[Any]  = SameHashNames.sameHash(n, 14)
+        val plain: Vector[Any] = SameHashNames.plain(n)
+        val pivotRow = Site("pivot names as a Map", vs => vs.map(v => s"x_$v" -> (1L: Any)).toMap.size)
+        row(s"pivot names as a Map: $n same-hash values", pivotRow, same, 3)
+        row(s"pivot names as a Map: $n ordinary values", pivotRow, plain, 3)
+      }
+      val table = ValueKeyedSites.ordinaryColumn(100000, 1000)
+      ValueKeyedSites.sites.foreach(s => row(s"${s.name}: ordinary table 100000 rows 1000 groups", s, table, 5))
+      val distinct = ValueKeyedSites.ordinaryColumn(100000, 100000)
+      ValueKeyedSites.sites.foreach(s => row(s"${s.name}: ordinary table 100000 rows 100000 groups", s, distinct, 5))
+    }
+  }
+}
