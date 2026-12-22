@@ -1,0 +1,5 @@
+- `e2e/support/hel514Sheets.ts` — adds `ROUND_TRIP_BOUND_MS` and `connectAndReturn` (landing wait armed before the click, click and wait joined in one `Promise.all`); new lines 71-96
+- `e2e/hel514-google-sheets-connector-list.spec.ts` — three Connect sites use `connectAndReturn` (import line 8; sites at 44, 82, 141 on the new file)
+- `e2e/hel514-google-sheets-return.spec.ts` — the per-theme Connect site uses `connectAndReturn` (import line 11; call at line 48, replacing old :44-47)
+- `openspec/changes/fix-google-sheets-return-e2e/` — root-cause.md, red/green run output (.txt), CI timelines, tasks.md
+- `frontend/**` including `useOAuthReturn.ts` — untouched

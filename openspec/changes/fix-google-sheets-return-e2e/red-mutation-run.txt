@@ -1,0 +1,230 @@
+
+Running 11 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797956535067-49746@example.test
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797956535077-27340@example.test
+  ✘   1 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (14.6s)
+  ✘   2 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (14.6s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797956550163-20738@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797956550217-3075@example.test
+  ✘   3 [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (14.5s)
+  ✘   4 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (14.6s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797956565177-92633@example.test
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797956565302-56731@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1797956572161-858@example.test
+  ✓   5 [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (9.4s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797956574071-71306@example.test
+  ✓   7 [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (5.9s)
+[HEL-1300 e2e] throwaway user: hel514-api-1797956579951-4322@example.test
+  ✓   6 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (16.0s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797956580885-97843@example.test
+  ✓   8 [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.4s)
+  ✘   9 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (12.7s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797956594476-33888@example.test
+  ✘  10 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.6s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797956608537-37522@example.test
+  ✓  11 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (14.6s)
+userCleanup: removed 0 of 12 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 12 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByText('Google Sheets is connected.')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('Google Sheets is connected.')[22m
+    [2m    - waiting for" https://accounts.google.com/o/oauth2/v2/auth?state=stub" navigation to finish...[22m
+
+
+      43 |       await page.getByRole("button", { name: "Connect Google Sheets" }).click();
+      44 |       await page.waitForURL(/\/sources/);
+    > 45 |       await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
+         |                                                                   ^
+      46 |       await expect(page.getByText("Loading your selected connector…")).toBeVisible();
+      47 |       await expect(page.getByRole("button", { name: "Create source" })).toBeDisabled();
+      48 |       await page.getByLabel("Range").press("Enter");
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-connector-list.spec.ts:45:67
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-2cfc7-tor-probe-confirmed-defect--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-2cfc7-tor-probe-confirmed-defect--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('dialog').getByRole('alert').filter({ hasText: 'Your connectors could not be loaded.' })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').getByRole('alert').filter({ hasText: 'Your connectors could not be loaded.' })[22m
+    [2m    - waiting for" https://accounts.google.com/o/oauth2/v2/auth?state=stub" navigation to finish...[22m
+
+
+      85 |       await expect(
+      86 |         dialog.getByRole("alert").filter({ hasText: "Your connectors could not be loaded." }),
+    > 87 |       ).toBeVisible();
+         |         ^
+      88 |       await expect(dialog.getByText(/Connector exists yet/)).toHaveCount(0);
+      89 |       await shot(page, `${vp.name}-list-failed`);
+      90 |       expect(await horizontalOverflow(page), "list-failed overflow").toBeLessThanOrEqual(0);
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-connector-list.spec.ts:87:9
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-0efe6-etry-restores-the-connector-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-0efe6-etry-restores-the-connector-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByText('Google Sheets is connected.')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByText('Google Sheets is connected.')[22m
+    [2m    - waiting for" https://accounts.google.com/o/oauth2/v2/auth?state=stub" navigation to finish...[22m
+
+
+      43 |       await page.getByRole("button", { name: "Connect Google Sheets" }).click();
+      44 |       await page.waitForURL(/\/sources/);
+    > 45 |       await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
+         |                                                                   ^
+      46 |       await expect(page.getByText("Loading your selected connector…")).toBeVisible();
+      47 |       await expect(page.getByRole("button", { name: "Create source" })).toBeDisabled();
+      48 |       await page.getByLabel("Range").press("Enter");
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-connector-list.spec.ts:45:67
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-14908-tor-probe-confirmed-defect--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-14908-tor-probe-confirmed-defect--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('dialog').getByRole('alert').filter({ hasText: 'Your connectors could not be loaded.' })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('dialog').getByRole('alert').filter({ hasText: 'Your connectors could not be loaded.' })[22m
+    [2m    - waiting for" https://accounts.google.com/o/oauth2/v2/auth?state=stub" navigation to finish...[22m
+
+
+      85 |       await expect(
+      86 |         dialog.getByRole("alert").filter({ hasText: "Your connectors could not be loaded." }),
+    > 87 |       ).toBeVisible();
+         |         ^
+      88 |       await expect(dialog.getByText(/Connector exists yet/)).toHaveCount(0);
+      89 |       await shot(page, `${vp.name}-list-failed`);
+      90 |       expect(await horizontalOverflow(page), "list-failed overflow").toBeLessThanOrEqual(0);
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-connector-list.spec.ts:87:9
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-41f5e-etry-restores-the-connector-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-conne-41f5e-etry-restores-the-connector-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByLabel('Tab')
+    Expected string: [32m"Sheet1"[39m
+    Received string: [31m""[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 5000ms[22m
+    [2m  - waiting for getByLabel('Tab')[22m
+    [2m    - waiting for" https://accounts.google.com/o/oauth2/v2/auth?state=stub" navigation to finish...[22m
+
+
+      48 |         await expect(page.getByRole("dialog")).toBeVisible();
+      49 |         await expect(page.getByLabel("Spreadsheet")).toHaveValue(SHEET_URL);
+    > 50 |         await expect(page.getByLabel("Tab")).toHaveValue("Sheet1");
+         |                                              ^
+      51 |         await expect(page.getByLabel("Range")).toHaveValue("A1:D10");
+      52 |         await expect(page.locator("#source-name-brand")).toHaveValue(name);
+      53 |         await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-return.spec.ts:50:46
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-retur-ff2bf-econnect-a-good-read-closes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-retur-ff2bf-econnect-a-good-read-closes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByLabel('Spreadsheet')
+    Expected string: [32m"https://docs.google.com/spreadsheets/d/1AbC_def-123/edit#gid=0"[39m
+    Received string: [31m""[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 5000ms[22m
+    [2m  - waiting for getByLabel('Spreadsheet')[22m
+    [2m    - waiting for navigation to finish...[22m
+
+
+      47 |         await page.waitForURL(/\/sources/);
+      48 |         await expect(page.getByRole("dialog")).toBeVisible();
+    > 49 |         await expect(page.getByLabel("Spreadsheet")).toHaveValue(SHEET_URL);
+         |                                                      ^
+      50 |         await expect(page.getByLabel("Tab")).toHaveValue("Sheet1");
+      51 |         await expect(page.getByLabel("Range")).toHaveValue("A1:D10");
+      52 |         await expect(page.locator("#source-name-brand")).toHaveValue(name);
+        at /home/matt/Development/helio/.claude/worktrees/bug/google-sheets-return-e2e/HEL-2233/e2e/hel514-google-sheets-return.spec.ts:49:54
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-retur-6a0f0-econnect-a-good-read-closes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2233/pw-out3/hel514-google-sheets-retur-6a0f0-econnect-a-good-read-closes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) 
+    [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector 
+    [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) 
+    [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector 
+    [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes 
+    [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes 
+  5 passed (1.5m)
