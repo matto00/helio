@@ -27,7 +27,7 @@
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash|Monitor|Read|Grep",
+        "matcher": "Bash|Monitor|Read|Grep|mcp__linear__save_issue|mcp__claude_ai_Linear__save_issue",
         "hooks": [
           {
             "type": "command",
