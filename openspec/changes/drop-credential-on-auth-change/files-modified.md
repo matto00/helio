@@ -1,8 +1,0 @@
-- `backend/src/main/scala/com/helio/domain/connectors/ConnectorCredentialUse.scala` — pure rule: which kinds use the stored secret, and the explicit-key retire predicate
-- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorCredentialRetirement.scala` — one-transaction update that retires the old credential (lock, update, insert empty, repoint, delete)
-- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorRepository.scala` — `updateRetiringCredential` delegate; row mapping moved to the companion (`toDomain`) so the new file can share it
-- `backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala` — route a retiring PATCH through the new method
-- `backend/src/test/scala/com/helio/services/sources/ConnectorAuthChangeCredentialSpec.scala` — retire, keep, pending and forced-rollback cases (embedded Postgres)
-- `backend/src/test/scala/com/helio/domain/connectors/ConnectorCredentialUseSpec.scala` — unit tests for the rule
-- `.claude/skills/helio-api-contract/SKILL.md` — the new PATCH rule, and the oauth2-only wording of the authType refusal
-- `openspec/changes/drop-credential-on-auth-change/` — planning artifacts, transitions.md, evidence/
