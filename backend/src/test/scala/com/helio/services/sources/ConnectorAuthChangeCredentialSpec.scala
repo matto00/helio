@@ -104,6 +104,48 @@ class ConnectorAuthChangeCredentialSpec extends AnyWordSpec with Matchers with C
       credentialIds(owner) shouldBe Seq(c.credentialId.get)
     }
 
+    // HEL-2228 cycle 2: create allows a NON-EMPTY credential with authType missing, "none" or unknown, so the stored kind does not say
+    // whether a real secret is bound. Whatever the stored kind, naming none/oauth2 leaves no secret bound.
+    for ((label, stored) <- Seq("a missing authType" -> "{}", "an unknown authType" -> """{"authType":"Bearer"}""", "authType none" -> """{"authType":"none"}""")) {
+      def seeded(owner: UserId): Connector =
+        await(repo.create(owner, "stored kind", DataSourceKind.RestApi, Other, stored, "hidden-secret-fixture", "cred"))
+
+      s"retire a real secret held by a connector stored with $label, when it becomes oauth2" in {
+        val owner = freshUser()
+        val c     = seeded(owner)
+        val out   = patch(c, owner, Some(Sheets), Some(oauthConfig)).toOption.get
+        out.isPending shouldBe false
+        await(credentialRepo.get(c.credentialId.get, owner)) shouldBe None
+        credentialIds(owner) shouldBe Seq(out.credentialId.get)
+        await(credentialRepo.decryptForUse(out.credentialId.get, owner)) shouldBe Some("")
+      }
+
+      s"retire a real secret held by a connector stored with $label, when it becomes none" in {
+        val owner = freshUser()
+        val c     = seeded(owner)
+        val out   = patch(c, owner, None, Some(config(Some("none")))).toOption.get
+        await(credentialRepo.get(c.credentialId.get, owner)) shouldBe None
+        credentialIds(owner) shouldBe Seq(out.credentialId.get)
+        await(credentialRepo.decryptForUse(out.credentialId.get, owner)) shouldBe Some("")
+      }
+
+      s"keep that secret when the new config of a connector stored with $label names no kind" in {
+        val owner = freshUser()
+        val c     = seeded(owner)
+        patch(c, owner, None, Some(config(None))).toOption.get.credentialId shouldBe c.credentialId
+        await(credentialRepo.decryptForUse(c.credentialId.get, owner)) shouldBe Some("hidden-secret-fixture")
+      }
+    }
+
+    "not replace an already-empty credential when an oauth2 or none connector is edited again" in {
+      val owner = freshUser()
+      val o     = create(owner, "oauth2", "", Sheets)
+      patch(o, owner, None, Some(oauthConfig)).toOption.get.credentialId shouldBe o.credentialId
+      val n = create(owner, "none", "")
+      patch(n, owner, None, Some(config(Some("none"), "defaultHeaders" -> JsObject("X-A" -> JsString("1"))))).toOption.get.credentialId shouldBe n.credentialId
+      credentialIds(owner).toSet shouldBe Set(o.credentialId.get, n.credentialId.get)
+    }
+
     "still refuse an oauth2 connector changing its authType, leaving its credential row" in {
       val owner = freshUser()
       val c     = create(owner, "oauth2", "", Sheets)
