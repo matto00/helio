@@ -329,8 +329,8 @@ jobs:
             backend/target/out
             ~/.cache/sbt
             !backend/target/out/**/test-reports
-          key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
-          restore-keys: backend-compile-v3-${{ runner.os }}-
+          key: backend-compile-scratch2210-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
+          restore-keys: backend-compile-scratch2210-${{ runner.os }}-
       # HEL-1299 D2 (C1 proof): on PR runs prune the restored compile cache BEFORE compiling, so the PR's real build runs
       # from exactly the content a pruned main entry would hold. PRs never save, so this is a permanent canary (now once
       # per run, here, not on every leg).
@@ -347,7 +347,7 @@ jobs:
         timeout-minutes: 20
         run: |
           printf '%s\n' -Xmx3g > .jvmopts
-          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 60 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; eval Thread.sleep(600000L); Test/compile"
+          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 1080 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; Test/compile"
         working-directory: backend
       # Packed BEFORE the main-only prune below, so the legs run from the same content as before this change.
       - name: Pack the compile output for the test legs

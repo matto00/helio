@@ -9,7 +9,7 @@ import spray.json._
 final case class DashboardId(value: String) extends AnyVal
 final case class PanelId(value: String) extends AnyVal
 final case class DataSourceId(value: String) extends AnyVal
-final case class UserId(value: String) extends AnyVal
+final case class UserId(value: String) extends AnyVal with java.io.Serializable
 final case class PipelineId(value: String) extends AnyVal
 final case class AlertRuleId(value: String) extends AnyVal
 final case class PipelineScheduleId(value: String) extends AnyVal
