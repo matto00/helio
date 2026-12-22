@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorCredentialUse, ConnectorHeaders, GoogleSheetsApi}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
@@ -155,7 +155,13 @@ final class ConnectorEntityService(
           checkCreateTimeEgress(baseUrl) match {
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
             case Right(()) =>
-              connectorRepo.update(id, name, baseUrl, config, Instant.now(), user).flatMap {
+              // HEL-2228: a PATCH that SENDS a config naming none/oauth2 leaves no secret bound: the repository retires a bound one in the
+              // same transaction (decided on the locked row, not the stored authType). A PATCH without a config never does.
+              val written =
+                if (req.config.isDefined && ConnectorCredentialUse.namesSecretFreeKind(merged))
+                  connectorRepo.updateRetiringCredential(id, name, baseUrl, config, Instant.now(), user)
+                else connectorRepo.update(id, name, baseUrl, config, Instant.now(), user)
+              written.flatMap {
                 case Some(updated) => dependentCount(id).map(n => Right((updated, n)))
                 case None          => Future.successful(Left(ServiceError.NotFound("Connector not found")))
               }

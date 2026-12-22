@@ -1,0 +1,11 @@
+== base commit: a7a4c4c5db8233c2c3d0b123c5c6ecf3a57c2fe6
+-- credential rows before create: 0
+-- created connector id: be297c59-27f1-444c-956f-0abcc3db098e
+-- bound credential id: 71690f76-fe09-4974-bab8-74379867c028
+-- credential rows after create: 1
+-- PATCH bearer -> oauth2 (google_sheets)
+{"baseUrl":"https://sheets.googleapis.com/v4","config":{"authType":"oauth2","implicit":false,"oauthProvider":"google_sheets"},"createdAt":"2026-12-22T12:37:21.346364Z","dependentCount":0,"id":"be297c59-27f1-444c-956f-0abcc3db098e","kind":"rest_api","name":"hel2228 bearer","ownerId":"f11ead94-5646-46c2-8e85-4dfb2972c703","pending":false,"updatedAt":"2026-12-22T12:37:21.466955Z"}
+HTTP 200
+-- bound credential id after PATCH: 71690f76-fe09-4974-bab8-74379867c028 (same as old: yes)
+-- old credential row still present (count by id): 1
+-- credential rows after PATCH: 1
