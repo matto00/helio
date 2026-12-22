@@ -1,0 +1,21 @@
+- `backend/src/main/scala/com/helio/domain/steps/ValueGroups.scala` — NEW: groups by `##` in a java HashMap, a bucket per `##` with a canon-ordered index past 8 keys; reproduces `groupBy` order and Seq kinds
+- `backend/src/main/scala/com/helio/domain/steps/ValueCanon.scala` — NEW: total-order sort key coarser than `==` (numbers, NaN boxes, java.math, Seq/Set/Map/Product)
+- `backend/src/main/scala/com/helio/domain/steps/AggregateStep.scala` — group by and count_distinct through `ValueGroups`
+- `backend/src/main/scala/com/helio/domain/steps/GroupByStep.scala` — group by through `ValueGroups`
+- `backend/src/main/scala/com/helio/domain/steps/PivotStep.scala` — index and pivot-value groups through `ValueGroups`; column map stays a `HashMap` (column order)
+- `backend/src/main/scala/com/helio/domain/steps/JoinStep.scala` — right-side index through `ValueGroups`
+- `backend/src/main/scala/com/helio/domain/steps/LookupStep.scala` — reference index through `ValueGroups` (no rows kept)
+- `backend/src/main/scala/com/helio/domain/steps/DedupeStep.scala` — seen-keys through `ValueGroups` (first and last occurrence)
+- `backend/src/main/scala/com/helio/domain/steps/WindowStep.scala` — partitions through `ValueGroups`, first-seen order
+- `backend/src/main/scala/com/helio/domain/steps/FillNullStep.scala` — mode through `ValueGroups.counted`
+- `backend/src/main/scala/com/helio/domain/steps/AssertStep.scala` — `unique` through `ValueGroups.counted`
+- `backend/src/test/scala/com/helio/domain/steps/ValueKeyedSameHashSpec.scala` — red spec: every site over same-hash values against ordinary values (committed before the implementation)
+- `backend/src/test/scala/com/helio/domain/steps/ValueGroupsSpec.scala` — NEW: the helper's cases below and past the crowded threshold, Seq kinds, orders
+- `backend/src/test/scala/com/helio/domain/steps/ValueKeyedNumberPairsSpec.scala` — NEW: pins for the R pair, the H pair, the threshold boundary and the count_distinct triple
+- `backend/src/test/scala/com/helio/domain/steps/ValueKeyedDifferentialSpec.scala` — NEW: today's steps against the new ones over 8 profiles of generated values
+- `backend/src/test/scala/com/helio/domain/steps/ValueKeyedFixtureSpec.scala` — NEW: the four persona templates through every changed step, old against new
+- `backend/src/test/scala/com/helio/domain/steps/OldValueKeyedSteps.scala` — NEW: today's logic copied as the oracle
+- `backend/src/test/scala/com/helio/domain/steps/ValueDiffGen.scala` — NEW: generator for the differential spec
+- `backend/src/test/scala/com/helio/testsupport/ValueKeyedSites.scala` — per-step measurement sites (harness fix: no quadratic `distinct`)
+- `backend/src/test/scala/com/helio/testsupport/SameHashNames.scala` — `withHash` made public
+- `openspec/changes/keep-value-keyed-steps-linear/` — design.md (executor notes), measurements.md, mutations.md, shards.md, tasks.md, measurement-runs/, mutation-runs/

@@ -205,12 +205,12 @@ object WindowStep {
     // decision 3), so the index is the mechanism that lets computed values
     // be merged back after being computed over a reordered view.
     val indexed: Seq[(PipelineRowJson.Row, Int)] = rows.zipWithIndex
-    val partitioned: Map[Seq[Any], Seq[(PipelineRowJson.Row, Int)]] =
-      indexed.groupBy { case (row, _) => cfg.partitionBy.map(name => row.getOrElse(name, null)) }
+    val partitioned = ValueGroups(indexed) { case (row, _) => cfg.partitionBy.map(name => row.getOrElse(name, null)) }
 
     // Stage 2: within each partition, produce a sorted-by-orderBy view
     // (index-tie-broken) solely to compute the function value per row.
-    val computed: Map[Int, Any] = partitioned.values.flatMap { groupRows =>
+    val computed: Map[Int, Any] = partitioned.inFirstSeenOrder.flatMap { partition =>
+      val groupRows = partition.rows
       if (RollingFunctions.contains(cfg.function)) WindowRolling.compute(groupRows, cfg, fieldName)
       else {
         val sorted = groupRows.sorted(rowOrdering(cfg.orderBy))

@@ -137,10 +137,11 @@ object AggregateStep {
       }.toMap
       Seq(aggMap)
     } else {
-      val grouped: Map[Seq[Any], Seq[PipelineRowJson.Row]] =
-        rows.groupBy(row => groupByFields.map(name => row.getOrElse(name, null)))
+      val grouped = ValueGroups(rows)(row => groupByFields.map(name => row.getOrElse(name, null)))
 
-      grouped.map { case (keyValues, groupRows) =>
+      grouped.inGroupByOrder.map { group =>
+        val keyValues = group.key.asInstanceOf[Seq[Any]]
+        val groupRows = group.rows
         val keyMap: PipelineRowJson.Row = groupByFields.zip(keyValues).toMap
         val aggMap: PipelineRowJson.Row = aggregations.map { agg =>
           val alias = agg.alias
@@ -157,7 +158,7 @@ object AggregateStep {
             case "median"      => percentileOf(sorted, 50.0).getOrElse(null)
             case "percentile"  => percentileOf(sorted, agg.p.get).getOrElse(null)
             case "count_distinct" =>
-              groupRows.iterator.map(r => r.getOrElse(field, null)).filter(_ != null).toSet.size.toLong
+              ValueGroups.counted(groupRows)(_.getOrElse(field, null)).size.toLong
           }
           alias -> value
         }.toMap

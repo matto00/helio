@@ -1,0 +1,54 @@
+package com.helio.probe
+
+import com.helio.domain.engine.{JsonTextLength, PipelineRowJson}
+import com.helio.services.pipelines.RowColumnOrder
+import com.helio.testsupport.SameHashNames
+import org.scalatest.wordspec.AnyWordSpec
+import spray.json.{JsObject, JsValue}
+
+/** HEL-2222 task 1.1 follow-up (the owner's D6 number): what the code AFTER a pivot step does with an output row whose generated column names share one hash
+ *  code, at 4000 / 8000 / 16000 names, against ordinary names. Prints one `PROBE` line per row: label, each run in ms, median and spread. One worker, nice 19.
+ *  None of the measured functions is changed by HEL-2222, so one run on the change stands for the base too. */
+class Hel2222PivotRow extends AnyWordSpec {
+
+  private type Row = Map[String, Any]
+
+  private def line(label: String, runs: Int)(work: => Int): Unit = {
+    val ms = Vector.fill(runs) {
+      System.gc()
+      val t = System.nanoTime()
+      require(work >= 0)
+      (System.nanoTime() - t) / 1e6
+    }
+    val sorted = ms.sorted
+    println(f"PROBE $label%-66s runs ${ms.map(m => f"$m%9.1f").mkString(" ")} median ${sorted(sorted.size / 2)}%9.1f spread ${sorted.last - sorted.head}%9.1f ms")
+  }
+
+  private def pivotRow(names: Vector[String]): Row = names.map(v => s"x_$v" -> (1L: Any)).toMap
+
+  private def jsRow(row: Row): JsObject = JsObject(row.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+
+  private def measure(kind: String, n: Int, names: Vector[String]): Unit = {
+    val row: Row      = pivotRow(names)
+    val js: JsObject  = jsRow(row)
+    val spread        = names.map(v => JsObject(Map[String, JsValue](s"x_$v" -> PipelineRowJson.anyToJsValue(1L))))
+    val tag           = s"$n $kind names"
+    line(s"pivot row build (the map, as `pivot` builds it): $tag", 3)(pivotRow(names).size)
+    line(s"engine row size: JsonTextLength.ofRow: $tag", 3)(JsonTextLength.ofRow(row).toInt)
+    line(s"write conversion: JsObject(row.map anyToJsValue): $tag", 3)(jsRow(row).fields.size)
+    line(s"union of the row's keys: RowColumnOrder.columns, one row of $n: $tag", 3)(RowColumnOrder.columns(Vector.empty, Vector(js)).size)
+    line(s"union across groups: RowColumnOrder.columns, $n rows of 1: $tag", 3)(RowColumnOrder.columns(Vector.empty, spread).size)
+    line(s"order a row: RowColumnOrder.orderRow: $tag", 3)(RowColumnOrder.orderRow(Vector.empty, js).fields.size)
+  }
+
+  "probe" should {
+    "measure" in {
+      // warm up on ordinary names
+      (1 to 3).foreach(_ => measure("warmup", 2000, SameHashNames.plain(2000).map(_.toString)))
+      for (n <- Seq(4000, 8000, 16000)) {
+        measure("same-hash", n, SameHashNames.sameHash(n, 14))
+        measure("ordinary", n, SameHashNames.plain(n).map(_.toString))
+      }
+    }
+  }
+}

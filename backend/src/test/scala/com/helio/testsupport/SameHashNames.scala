@@ -14,7 +14,7 @@ object SameHashNames {
   def sameHash(n: Int, pairs: Int = 16): Vector[String] = Vector.tabulate(n)(colliding(_, pairs))
 
   /** A name of `prefix` and seven characters chosen so that the whole name has hash code `h`. */
-  private def withHash(h: Int, prefix: String): String = {
+  def withHash(h: Int, prefix: String): String = {
     val p31 = (0 until 7).foldLeft(1)((a, _) => a * 31)
     val off = (0 until 7).foldLeft(0L)((a, _) => a * 31 + 33)
     var v   = ((h.toLong - (prefix.hashCode * p31).toLong) - off) & 0xffffffffL

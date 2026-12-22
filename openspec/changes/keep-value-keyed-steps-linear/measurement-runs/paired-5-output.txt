@@ -1,0 +1,36 @@
+PROBE aggregate group by: 100000 rows 1000 groups  old    24.3 new    20.6 ms  median pair ratio 0.79
+PROBE aggregate count_distinct: 100000 rows 1000 groups old    17.7 new    12.6 ms  median pair ratio 0.78
+PROBE groupby: 100000 rows 1000 groups             old    19.2 new    19.1 ms  median pair ratio 0.99
+PROBE pivot index: 100000 rows 1000 groups         old    17.1 new    20.1 ms  median pair ratio 1.27
+PROBE window partition: 100000 rows 1000 groups    old    66.4 new    93.0 ms  median pair ratio 1.45
+PROBE dedupe first: 100000 rows 1000 groups        old     6.8 new     6.7 ms  median pair ratio 0.96
+PROBE dedupe last: 100000 rows 1000 groups         old    15.4 new    13.5 ms  median pair ratio 0.86
+PROBE dedupe whole row: 100000 rows 1000 groups    old    18.1 new    18.0 ms  median pair ratio 1.03
+PROBE fillnull mode: 100000 rows 1000 groups       old     5.3 new     5.6 ms  median pair ratio 1.04
+PROBE assert unique: 100000 rows 1000 groups       old     6.5 new     5.7 ms  median pair ratio 1.01
+PROBE join inner: 100000 rows 1000 groups          old    38.2 new    48.4 ms  median pair ratio 1.21
+PROBE lookup: 100000 rows 1000 groups              old    28.5 new    39.9 ms  median pair ratio 1.29
+PROBE aggregate group by: 100000 rows 100000 groups old   152.3 new   128.3 ms  median pair ratio 0.86
+PROBE aggregate count_distinct: 100000 rows 100000 groups old    23.0 new    13.7 ms  median pair ratio 0.56
+PROBE groupby: 100000 rows 100000 groups           old   136.5 new   109.4 ms  median pair ratio 0.78
+PROBE pivot index: 100000 rows 100000 groups       old   193.8 new   159.3 ms  median pair ratio 0.87
+PROBE window partition: 100000 rows 100000 groups  old   195.8 new    81.6 ms  median pair ratio 0.41
+PROBE dedupe first: 100000 rows 100000 groups      old    11.5 new    12.1 ms  median pair ratio 0.99
+PROBE dedupe last: 100000 rows 100000 groups       old    22.1 new    18.2 ms  median pair ratio 0.82
+PROBE dedupe whole row: 100000 rows 100000 groups  old    36.5 new    34.9 ms  median pair ratio 0.94
+PROBE fillnull mode: 100000 rows 100000 groups     old     9.4 new    14.1 ms  median pair ratio 1.53
+PROBE assert unique: 100000 rows 100000 groups     old     7.2 new     8.6 ms  median pair ratio 1.22
+PROBE join inner: 100000 rows 100000 groups        old   102.5 new    69.2 ms  median pair ratio 0.70
+PROBE lookup: 100000 rows 100000 groups            old    94.6 new    50.5 ms  median pair ratio 0.54
+PROBE aggregate group by: 2000 rows 50 groups      old     0.2 new     0.2 ms  median pair ratio 0.97
+PROBE aggregate count_distinct: 2000 rows 50 groups old     0.3 new     0.2 ms  median pair ratio 0.76
+PROBE groupby: 2000 rows 50 groups                 old     0.2 new     0.2 ms  median pair ratio 1.03
+PROBE pivot index: 2000 rows 50 groups             old     0.3 new     0.3 ms  median pair ratio 1.07
+PROBE window partition: 2000 rows 50 groups        old     0.6 new     0.7 ms  median pair ratio 1.16
+PROBE dedupe first: 2000 rows 50 groups            old     0.2 new     0.2 ms  median pair ratio 0.94
+PROBE dedupe last: 2000 rows 50 groups             old     0.4 new     0.3 ms  median pair ratio 0.98
+PROBE dedupe whole row: 2000 rows 50 groups        old     0.3 new     0.3 ms  median pair ratio 0.98
+PROBE fillnull mode: 2000 rows 50 groups           old     0.2 new     0.2 ms  median pair ratio 1.42
+PROBE assert unique: 2000 rows 50 groups           old     0.2 new     0.2 ms  median pair ratio 1.02
+PROBE join inner: 2000 rows 50 groups              old     0.8 new     1.2 ms  median pair ratio 1.47
+PROBE lookup: 2000 rows 50 groups                  old     0.7 new     1.1 ms  median pair ratio 1.55
