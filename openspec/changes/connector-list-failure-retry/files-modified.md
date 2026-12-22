@@ -1,7 +1,0 @@
-- `frontend/src/features/sources/ui/forms/ConnectorSelectField.tsx` — failure banner with Retry is unconditional; `retryOnFailure` prop removed
-- `frontend/src/features/sources/googleSheets/GoogleSheetsSourceForm.tsx` — drops the `retryOnFailure` line at the picker call site
-- `frontend/src/features/sources/ui/forms/RestApiForm.failedList.test.tsx` — HEL-514 guard replaced by behaviour tests (failure, Retry, Retry fails again, empty)
-- `frontend/src/features/sources/ui/forms/ConnectorSelectField.test.tsx` — picker-level failed and empty-list tests
-- `frontend/src/features/sources/ui/AddSourceModal.restApi.connectorFailure.test.tsx` — new: typed fields survive fail then Retry
-- `e2e/hel2213-rest-connector-list-failure.spec.ts` — new e2e: REST form failure, Retry, fields kept, empty state; desktop/phone, light/dark
-- `openspec/changes/connector-list-failure-retry/evidence/red-jest.txt`, `red-e2e-playwright-json.txt` — verbatim red runner output
