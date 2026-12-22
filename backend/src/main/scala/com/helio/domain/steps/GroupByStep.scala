@@ -74,8 +74,10 @@ object GroupByStep {
       throw new StepConfigError(
         "Unsupported aggregation function: " + aggFn + ". Supported: " + SupportedFunctions.mkString(", ")
       )
-    val grouped   = rows.groupBy(row => groupCols.map(c => row.getOrElse(c, null)))
-    grouped.map { case (keyValues, groupRows) =>
+    val grouped   = ValueGroups(rows)(row => groupCols.map(c => row.getOrElse(c, null)))
+    grouped.inGroupByOrder.map { group =>
+      val keyValues = group.key.asInstanceOf[Seq[Any]]
+      val groupRows = group.rows
       val keyMap: PipelineRowJson.Row = groupCols.zip(keyValues).toMap
       val aggValue: Any = aggFn match {
         case "sum" =>

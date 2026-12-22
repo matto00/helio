@@ -207,13 +207,9 @@ object FillNullStep {
    *  deterministic across runs (design.md decision 5 / risk 3). `None` if
    *  every value is null. */
   private def computeMode(rows: Seq[PipelineRowJson.Row], column: String): Option[Any] = {
-    val counts       = mutable.LinkedHashMap.empty[Any, Int]
-    rows.foreach { r =>
-      val v = r.getOrElse(column, null)
-      if (v != null) counts(v) = counts.getOrElse(v, 0) + 1
-    }
-    if (counts.isEmpty) None
-    else Some(counts.maxBy { case (_, count) => count }._1)
+    val counts = ValueGroups.counted(rows)(_.getOrElse(column, null))
+    if (counts.size == 0) None
+    else Some(counts.inFirstSeenOrder.maxBy(_.count).key)
   }
 
   val companion: PipelineStep.Companion = new PipelineStep.Companion {

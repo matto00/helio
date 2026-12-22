@@ -1,0 +1,1191 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueGroupsSpec:
+[info] a group
+[info] - should hold the keys that are == (an Int, a Long, a Double and a BigDecimal of one value)
+[info] - should be keyed by the first instance seen (a Long, then a Double of one value)
+[info] - should be keyed by the first instance seen when the Double comes first
+[info] - should hold null keys
+[info] - should keep a NaN box apart from every other NaN box, and find a box again
+[info] - should hold BigDecimal("0.1") with 0.1d, and keep 1.1f apart from 1.1d
+[info] - should hold a Float and a Double of one value, and BigDecimal of a fraction
+[info] - should keep a java.math.BigDecimal apart from every other number, and apart from other scales
+[info] - should hold 1, 1L, 1.0 and BigDecimal(1) in one group among strings of the same ##, in input order
+[info] - should hold a List and a Vector of one content, and keep a Tuple1 apart
+[info] - should hold -0.0 with 0.0 and 0
+[info] - should hold maps and sets that are == however they were built
+[info] - should hold whole doubles beyond 2^53 with the Long of the same value (one ##)
+[info] - should keep a Long beyond 2^53 apart from a different Double
+[info] the groups past the point where a hash code is crowded
+[info] - should give the same groups as before it, 8 keys and 9 keys of one ## (guard at the boundary)
+[info] ValueGroups
+[info] - should give the groups in the order groupBy iterates them *** FAILED ***
+[info]   Vector(("k0", Vector(0, 210)), (1, Vector(1, 101, 151, 251)), (2, Vector(2, 52, 152, 202)), ("k3", Vector(3, 213)), (4, Vector(4, 104, 154, 254)), (5, Vector(5, 55, 155, 205)), ("k6", Vector(6, 216)), (7, Vector(7, 107, 157, 257)), (8, Vector(8, 58, 158, 208)), ("k9", Vector(9, 219)), (10, Vector(10, 110, 160, 260)), (11, Vector(11, 61, 161, 211)), ("k12", Vector(12, 222)), (13, Vector(13, 113, 163, 263)), (14, Vector(14, 64, 164, 214)), ("k15", Vector(15, 225)), (16, Vector(16, 116, 166, 266)), (17, Vector(17, 67, 167, 217)), ("k18", Vector(18, 228)), (19, Vector(19, 119, 169, 269)), (20, Vector(20, 70, 170, 220)), ("k21", Vector(21, 231)), (22, Vector(22, 122, 172, 272)), (23, Vector(23, 73, 173, 223)), ("k24", Vector(24, 234)), (25, Vector(25, 125, 175, 275)), (26, Vector(26, 76, 176, 226)), ("k27", Vector(27, 237)), (28, Vector(28, 128, 178, 278)), (29, Vector(29, 79, 179, 229)), ("k30", Vector(30, 240)), (31, Vector(31, 131, 181, 281)), (32, Vector(32, 82, 182, 232)), ("k33", Vector(33, 243)), (34, Vector(34, 134, 184, 284)), (35, Vector(35, 85, 185, 235)), ("k36", Vector(36, 246)), (37, Vector(37, 137, 187, 287)), (38, Vector(38, 88, 188, 238)), ("k39", Vector(39, 249)), (40, Vector(40, 140, 190, 290)), (41, Vector(41, 91, 191, 241)), ("k42", Vector(42, 252)), (43, Vector(43, 143, 193, 293)), (44, Vector(44, 94, 194, 244)), ("k45", Vector(45, 255)), (46, Vector(46, 146, 196, 296)), (47, Vector(47, 97, 197, 247)), ("k48", Vector(48, 258)), (49, Vector(49, 149, 199, 299)), (0, Vector(50, 100, 200, 250)), ("k51", Vector(51, 261)), (3, Vector(53, 103, 203, 253)), ("k54", Vector(54, 264)), (6, Vector(56, 106, 206, 256)), ("k57", Vector(57, 267)), (9, Vector(59, 109, 209, 259)), ("k60", Vector(60, 270)), (12, Vector(62, 112, 212, 262)), ("k63", Vector(63, 273)), (15, Vector(65, 115, 215, 265)), ("k66", Vector(66, 276)), (18, Vector(68, 118, 218, 268)), ("k69", Vector(69, 279)), (21, Vector(71, 121, 221, 271)), ("k2", Vector(72, 282)), (24, Vector(74, 124, 224, 274)), ("k5", Vector(75, 285)), (27, Vector(77, 127, 227, 277)), ("k8", Vector(78, 288)), (30, Vector(80, 130, 230, 280)), ("k11", Vector(81, 291)), (33, Vector(83, 133, 233, 283)), ("k14", Vector(84, 294)), (36, Vector(86, 136, 236, 286)), ("k17", Vector(87, 297)), (39, Vector(89, 139, 239, 289)), ("k20", Vector(90)), (42, Vector(92, 142, 242, 292)), ("k23", Vector(93)), (45, Vector(95, 145, 245, 295)), ("k26", Vector(96)), (48, Vector(98, 148, 248, 298)), ("k29", Vector(99)), ("k32", Vector(102)), ("k35", Vector(105)), ("k38", Vector(108)), ("k41", Vector(111)), ("k44", Vector(114)), ("k47", Vector(117)), ("k50", Vector(120)), ("k53", Vector(123)), ("k56", Vector(126)), ("k59", Vector(129)), ("k62", Vector(132)), ("k65", Vector(135)), ("k68", Vector(138)), ("k1", Vector(141)), ("k4", Vector(144)), ("k7", Vector(147)), ("k10", Vector(150)), ("k13", Vector(153)), ("k16", Vector(156)), ("k19", Vector(159)), ("k22", Vector(162)), ("k25", Vector(165)), ("k28", Vector(168)), ("k31", Vector(171)), ("k34", Vector(174)), ("k37", Vector(177)), ("k40", Vector(180)), ("k43", Vector(183)), ("k46", Vector(186)), ("k49", Vector(189)), ("k52", Vector(192)), ("k55", Vector(195)), ("k58", Vector(198)), ("k61", Vector(201)), ("k64", Vector(204)), ("k67", Vector(207))) was not equal to Vector((9, Vector(59, 109, 209, 259)), ("k39", Vector(39, 249)), ("k63", Vector(63, 273)), ("k65", Vector(135)), ("k51", Vector(51, 261)), ("k21", Vector(21, 231)), (0, Vector(50, 100, 200, 250)), ("k40", Vector(180)), ("k46", Vector(186)), (5, Vector(5, 55, 155, 205)), ("k35", Vector(105)), (10, Vector(10, 110, 160, 260)), ("k2", Vector(72, 282)), ("k0", Vector(0, 210)), ("k5", Vector(75, 285)), (42, Vector(92, 142, 242, 292)), (24, Vector(74, 124, 224, 274)), (37, Vector(37, 137, 187, 287)), (25, Vector(25, 125, 175, 275)), (14, Vector(14, 64, 164, 214)), ("k24", Vector(24, 234)), ("k32", Vector(102)), ("k11", Vector(81, 291)), ("k54", Vector(54, 264)), ("k9", Vector(9, 219)), (20, Vector(20, 70, 170, 220)), ("k38", Vector(108)), (46, Vector(46, 146, 196, 296)), (29, Vector(29, 79, 179, 229)), ("k68", Vector(138)), ("k13", Vector(153)), ("k43", Vector(183)), ("k62", Vector(132)), (1, Vector(1, 101, 151, 251)), (6, Vector(56, 106, 206, 256)), ("k57", Vector(57, 267)), ("k36", Vector(36, 246)), ("k47", Vector(117)), ("k66", Vector(66, 276)), ("k6", Vector(6, 216)), (21, Vector(71, 121, 221, 271)), (33, Vector(83, 133, 233, 283)), (28, Vector(28, 128, 178, 278)), (38, Vector(38, 88, 188, 238)), ("k22", Vector(162)), ("k61", Vector(201)), ("k50", Vector(120)), ("k33", Vector(33, 243)), (13, Vector(13, 113, 163, 263)), ("k44", Vector(114)), (41, Vector(41, 91, 191, 241)), (2, Vector(2, 52, 152, 202)), ("k55", Vector(195)), ("k14", Vector(84, 294)), ("k69", Vector(69, 279)), ("k10", Vector(150)), (45, Vector(95, 145, 245, 295)), ("k25", Vector(165)), (17, Vector(17, 67, 167, 217)), ("k19", Vector(159)), (32, Vector(32, 82, 182, 232)), (34, Vector(34, 134, 184, 284)), ("k7", Vector(147)), (22, Vector(22, 122, 172, 272)), (44, Vector(44, 94, 194, 244)), (27, Vector(77, 127, 227, 277)), ("k67", Vector(207)), (12, Vector(62, 112, 212, 262)), (49, Vector(49, 149, 199, 299)), ("k58", Vector(198)), (7, Vector(7, 107, 157, 257)), (39, Vector(89, 139, 239, 289)), ("k48", Vector(48, 258)), ("k45", Vector(45, 255)), ("k18", Vector(18, 228)), ("k29", Vector(99)), ("k60", Vector(60, 270)), (3, Vector(53, 103, 203, 253)), (35, Vector(35, 85, 185, 235)), ("k26", Vector(96)), ("k15", Vector(15, 225)), (48, Vector(98, 148, 248, 298)), (18, Vector(68, 118, 218, 268)), ("k20", Vector(90)), (16, Vector(16, 116, 166, 266)), ("k34", Vector(174)), ("k56", Vector(126)), (31, Vector(31, 131, 181, 281)), (11, Vector(11, 61, 161, 211)), ("k23", Vector(93)), ("k1", Vector(141)), (43, Vector(43, 143, 193, 293)), ("k12", Vector(12, 222)), ("k52", Vector(192)), (40, Vector(40, 140, 190, 290)), (26, Vector(26, 76, 176, 226)), ("k30", Vector(30, 240)), ("k4", Vector(144)), ("k64", Vector(204)), ("k27", Vector(27, 237)), ("k3", Vector(3, 213)), ("k28", Vector(168)), (23, Vector(23, 73, 173, 223)), (8, Vector(8, 58, 158, 208)), ("k17", Vector(87, 297)), ("k59", Vector(129)), ("k16", Vector(156)), ("k49", Vector(189)), ("k31", Vector(171)), (36, Vector(86, 136, 236, 286)), (30, Vector(80, 130, 230, 280)), ("k8", Vector(78, 288)), (19, Vector(19, 119, 169, 269)), ("k37", Vector(177)), (4, Vector(4, 104, 154, 254)), ("k53", Vector(123)), ("k41", Vector(111)), (47, Vector(47, 97, 197, 247)), (15, Vector(65, 115, 215, 265)), ("k42", Vector(42, 252))) (ValueGroupsSpec.scala:114)
+[info] - should count distinct values as a Set does, and leave null out
+[info] - should count each value and keep the first among equal counts
+[info] - should give the groups in first-seen order across crowded and single hash codes
+[info] - should find a key that is not there as null, and find one that is
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedDifferentialSpec:
+[info] aggregate
+[info] - should give today's rows in today's order for any values *** FAILED ***
+[info]   profile 0 trial 0 (n=60): Vector(HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> 11, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 2, "k" -> "s5", "d" -> 2), HashMap("s" -> 2.0, "k2" -> 1, "m" -> 2.0, "c" -> 2, "k" -> 3, "d" -> 2), HashMap("s" -> 2.0, "k2" -> 1, "m" -> 2.0, "c" -> 1, "k" -> "s2", "d" -> 0), HashMap("s" -> 6.0, "k2" -> 1, "m" -> 6.0, "c" -> 1, "k" -> 3, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 1, "k" -> "s8", "d" -> 1), HashMap("s" -> 3.0, "k2" -> 1, "m" -> 2.0, "c" -> 2, "k" -> "s11", "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1, "m" -> 5.0, "c" -> 1, "k" -> "s7", "d" -> 1), HashMap("s" -> 6.0, "k2" -> 2, "m" -> 6.0, "c" -> 1, "k" -> 2, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 1, "k" -> 9, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> 0.0, "c" -> 1, "k" -> "s9", "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.0, "m" -> 2.0, "c" -> 2, "k" -> 10, "d" -> 3), HashMap("s" -> 1.0, "k2" -> 1, "m" -> 1.0, "c" -> 1, "k" -> "s6", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 1, "k" -> 8, "d" -> 2), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 5.0, "c" -> 1, "k" -> 5, "d" -> 0), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> 10, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 1, "k" -> "s10", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> "s5", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> 0.0, "c" -> 1, "k" -> "s11", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 0, "k" -> "s10", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 1, "k" -> 7, "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.0, "m" -> 2.0, "c" -> 2, "k" -> "s10", "d" -> 2), HashMap("s" -> 4.0, "k2" -> 1, "m" -> 4.0, "c" -> 1, "k" -> "s0", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 0, "k" -> 10, "d" -> 1), HashMap("s" -> 1.0, "k2" -> 1.00, "m" -> 1.0, "c" -> 1, "k" -> 6, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> 0.0, "c" -> 1, "k" -> 0, "d" -> 1), HashMap("s" -> 7.0, "k2" -> 1.0, "m" -> 6.0, "c" -> 2, "k" -> 8, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 1, "k" -> "s9", "d" -> 2), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 3.0, "c" -> 2, "k" -> 2, "d" -> 1), HashMap("s" -> 9.0, "k2" -> 1, "m" -> 6.0, "c" -> 2, "k" -> 11, "d" -> 2), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> "s4", "d" -> 1), HashMap("s" -> 6.0, "k2" -> 1.00, "m" -> 6.0, "c" -> 1, "k" -> "s3", "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.00, "m" -> 2.0, "c" -> 1, "k" -> "s4", "d" -> 1), HashMap("s" -> 3.0, "k2" -> 2, "m" -> 3.0, "c" -> 1, "k" -> "s6", "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1, "m" -> 4.0, "c" -> 2, "k" -> 9, "d" -> 2), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 0, "k" -> 7, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> 0.0, "c" -> 1, "k" -> 4, "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 5.0, "c" -> 2, "k" -> "s9", "d" -> 2), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> "s6", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 0, "k" -> "s0", "d" -> 1), HashMap("s" -> 1.0, "k2" -> 1, "m" -> 1.0, "c" -> 1, "k" -> 4, "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1, "m" -> 5.0, "c" -> 1, "k" -> "s5", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> "s4", "d" -> 1), HashMap("s" -> 6.0, "k2" -> 2, "m" -> 6.0, "c" -> 1, "k" -> "s3", "d" -> 1)) was not equal to List(HashMap("s" -> 5.0, "k2" -> 1, "m" -> 5.0, "c" -> 1, "k" -> "s5", "d" -> 1), HashMap("s" -> 1.0, "k2" -> 1, "m" -> 1.0, "c" -> 1, "k" -> 4, "d" -> 1), HashMap("s" -> 4.0, "k2" -> 1, "m" -> 4.0, "c" -> 1, "k" -> "s0", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 0, "k" -> 10, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 1, "k" -> "s10", "d" -> 1), HashMap("s" -> 9.0, "k2" -> 1, "m" -> 6.0, "c" -> 2, "k" -> 11, "d" -> 2), HashMap("s" -> 2.0, "k2" -> 1, "m" -> 2.0, "c" -> 1, "k" -> "s2", "d" -> 0), HashMap("s" -> 6.0, "k2" -> 2, "m" -> 6.0, "c" -> 1, "k" -> 2, "d" -> 1), HashMap("s" -> 1.0, "k2" -> 1, "m" -> 1.0, "c" -> 1, "k" -> "s6", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> 0.0, "c" -> 1, "k" -> 0, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> 11, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> "s4", "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.00, "m" -> 2.0, "c" -> 1, "k" -> "s4", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 1, "k" -> 8, "d" -> 2), HashMap("s" -> 0.0, "k2" -> 2, "m" -> 0.0, "c" -> 1, "k" -> "s11", "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 5.0, "c" -> 2, "k" -> "s9", "d" -> 2), HashMap("s" -> 6.0, "k2" -> 1.00, "m" -> 6.0, "c" -> 1, "k" -> "s3", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> 0.0, "c" -> 1, "k" -> 4, "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.0, "m" -> 2.0, "c" -> 2, "k" -> "s10", "d" -> 2), HashMap("s" -> 6.0, "k2" -> 2, "m" -> 6.0, "c" -> 1, "k" -> "s3", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 1, "k" -> "s8", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 1, "k" -> "s9", "d" -> 2), HashMap("s" -> 2.0, "k2" -> 1, "m" -> 2.0, "c" -> 2, "k" -> 3, "d" -> 2), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 3.0, "c" -> 2, "k" -> 2, "d" -> 1), HashMap("s" -> 1.0, "k2" -> 1.00, "m" -> 1.0, "c" -> 1, "k" -> 6, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> "s4", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 0, "k" -> "s10", "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1, "m" -> 5.0, "c" -> 1, "k" -> "s7", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 1, "k" -> 9, "d" -> 1), HashMap("s" -> 3.0, "k2" -> 2, "m" -> 3.0, "c" -> 1, "k" -> "s6", "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1, "m" -> 4.0, "c" -> 2, "k" -> 9, "d" -> 2), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 1, "k" -> 7, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> 0.0, "c" -> 1, "k" -> "s9", "d" -> 1), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> 10, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 2, "k" -> "s5", "d" -> 2), HashMap("s" -> 0.0, "k2" -> 1, "m" -> null, "c" -> 0, "k" -> "s6", "d" -> 1), HashMap("s" -> 3.0, "k2" -> 1, "m" -> 2.0, "c" -> 2, "k" -> "s11", "d" -> 1), HashMap("s" -> 6.0, "k2" -> 1, "m" -> 6.0, "c" -> 1, "k" -> 3, "d" -> 1), HashMap("s" -> 5.0, "k2" -> 1.0, "m" -> 5.0, "c" -> 1, "k" -> 5, "d" -> 0), HashMap("s" -> 0.0, "k2" -> 2, "m" -> null, "c" -> 1, "k" -> "s5", "d" -> 1), HashMap("s" -> 7.0, "k2" -> 1.0, "m" -> 6.0, "c" -> 2, "k" -> 8, "d" -> 1), HashMap("s" -> 0.0, "k2" -> 1.0, "m" -> null, "c" -> 0, "k" -> 7, "d" -> 1), HashMap("s" -> 2.0, "k2" -> 1.0, "m" -> 2.0, "c" -> 2, "k" -> 10, "d" -> 3), HashMap("s" -> 0.0, "k2" -> 1.00, "m" -> null, "c" -> 0, "k" -> "s0", "d" -> 1)) (ValueKeyedDifferentialSpec.scala:53)
+[info] groupby
+[info] - should give today's rows in today's order for any values *** FAILED ***
+[info]   profile 0 trial 0 (n=60): Vector(Map("k" -> 11, "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s5", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> 3, "k2" -> 1, "sum_x" -> 2.0), Map("k" -> "s2", "k2" -> 1, "sum_x" -> 2.0), Map("k" -> 3, "k2" -> 1, "sum_x" -> 6.0), Map("k" -> "s8", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s11", "k2" -> 1, "sum_x" -> 3.0), Map("k" -> "s7", "k2" -> 1, "sum_x" -> 5.0), Map("k" -> 2, "k2" -> 2, "sum_x" -> 6.0), Map("k" -> 9, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> "s9", "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> 10, "k2" -> 1.0, "sum_x" -> 2.0), Map("k" -> "s6", "k2" -> 1, "sum_x" -> 1.0), Map("k" -> 8, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> 5, "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> 10, "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> "s5", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s11", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> 7, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 1.0, "sum_x" -> 2.0), Map("k" -> "s0", "k2" -> 1, "sum_x" -> 4.0), Map("k" -> 10, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> 6, "k2" -> 1.00, "sum_x" -> 1.0), Map("k" -> 0, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> 8, "k2" -> 1.0, "sum_x" -> 7.0), Map("k" -> "s9", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> 2, "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> 11, "k2" -> 1, "sum_x" -> 9.0), Map("k" -> "s4", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s3", "k2" -> 1.00, "sum_x" -> 6.0), Map("k" -> "s4", "k2" -> 1.00, "sum_x" -> 2.0), Map("k" -> "s6", "k2" -> 2, "sum_x" -> 3.0), Map("k" -> 9, "k2" -> 1, "sum_x" -> 5.0), Map("k" -> 7, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> 4, "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s9", "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> "s6", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s0", "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> 4, "k2" -> 1, "sum_x" -> 1.0), Map("k" -> "s5", "k2" -> 1, "sum_x" -> 5.0), Map("k" -> "s4", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s3", "k2" -> 2, "sum_x" -> 6.0)) was not equal to List(Map("k" -> "s5", "k2" -> 1, "sum_x" -> 5.0), Map("k" -> 4, "k2" -> 1, "sum_x" -> 1.0), Map("k" -> "s0", "k2" -> 1, "sum_x" -> 4.0), Map("k" -> 10, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> 11, "k2" -> 1, "sum_x" -> 9.0), Map("k" -> "s2", "k2" -> 1, "sum_x" -> 2.0), Map("k" -> 2, "k2" -> 2, "sum_x" -> 6.0), Map("k" -> "s6", "k2" -> 1, "sum_x" -> 1.0), Map("k" -> 0, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> 11, "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s4", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s4", "k2" -> 1.00, "sum_x" -> 2.0), Map("k" -> 8, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> "s11", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s9", "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> "s3", "k2" -> 1.00, "sum_x" -> 6.0), Map("k" -> 4, "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 1.0, "sum_x" -> 2.0), Map("k" -> "s3", "k2" -> 2, "sum_x" -> 6.0), Map("k" -> "s8", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s9", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> 3, "k2" -> 1, "sum_x" -> 2.0), Map("k" -> 2, "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> 6, "k2" -> 1.00, "sum_x" -> 1.0), Map("k" -> "s4", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s10", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s7", "k2" -> 1, "sum_x" -> 5.0), Map("k" -> 9, "k2" -> 1.00, "sum_x" -> 0.0), Map("k" -> "s6", "k2" -> 2, "sum_x" -> 3.0), Map("k" -> 9, "k2" -> 1, "sum_x" -> 5.0), Map("k" -> 7, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> "s9", "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> 10, "k2" -> 2, "sum_x" -> 0.0), Map("k" -> "s5", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s6", "k2" -> 1, "sum_x" -> 0.0), Map("k" -> "s11", "k2" -> 1, "sum_x" -> 3.0), Map("k" -> 3, "k2" -> 1, "sum_x" -> 6.0), Map("k" -> 5, "k2" -> 1.0, "sum_x" -> 5.0), Map("k" -> "s5", "k2" -> 2, "sum_x" -> 0.0), Map("k" -> 8, "k2" -> 1.0, "sum_x" -> 7.0), Map("k" -> 7, "k2" -> 1.0, "sum_x" -> 0.0), Map("k" -> 10, "k2" -> 1.0, "sum_x" -> 2.0), Map("k" -> "s0", "k2" -> 1.00, "sum_x" -> 0.0)) (ValueKeyedDifferentialSpec.scala:53)
+[info] pivot
+[info] - should give today's rows, columns and order for any values *** FAILED ***
+[info]   profile 0 trial 0 (n=60): Vector(Map("k" -> 11, "k2" -> 1, "x_1" -> null), Map("k" -> "s5", "k2" -> 1, "x_1" -> "n"), Map("k" -> 3, "k2" -> 1, "x_1" -> 2.0), Map("k" -> "s2", "k2" -> 1, "x_1" -> 2), Map("k" -> 3, "k2" -> 1, "x_1" -> null), Map("k" -> "s8", "k2" -> 1, "x_1" -> "n"), Map("k" -> "s11", "k2" -> 1, "x_1" -> 2), Map("k" -> "s7", "k2" -> 1, "x_1" -> 5), Map("k" -> 2, "k2" -> 2, "x_2" -> 6), Map("k" -> 9, "k2" -> 1.00, "x_1.00" -> "n"), Map("k" -> "s9", "k2" -> 1.0, "x_1.0" -> null), Map("k" -> 10, "k2" -> 1.0, "x_1.0" -> 2), Map("k" -> "s6", "k2" -> 1, "x_1" -> 1.0), Map("k" -> 8, "k2" -> 1.0, "x_1.0" -> "n"), Map("k" -> 5, "k2" -> 1.0, "x_1.0" -> 5.0), Map("k" -> 10, "k2" -> 2, "x_2" -> "n"), Map("k" -> "s10", "k2" -> 1.00, "x_1.00" -> "n"), Map("k" -> "s5", "k2" -> 2, "x_2" -> "n"), Map("k" -> "s11", "k2" -> 2, "x_2" -> 0), Map("k" -> "s10", "k2" -> 2, "x_2" -> null), Map("k" -> 7, "k2" -> 1.0, "x_1.0" -> "n"), Map("k" -> "s10", "k2" -> 1.0, "x_1.0" -> 2.0), Map("k" -> "s0", "k2" -> 1, "x_1" -> 4), Map("k" -> 10, "k2" -> 1.00, "x_1.00" -> null), Map("k" -> 6, "k2" -> 1.00, "x_1.00" -> 1.0), Map("k" -> 0, "k2" -> 1.00, "x_1.00" -> 0), Map("k" -> 8, "k2" -> 1.0, "x_1.0" -> 6.0), Map("k" -> "s9", "k2" -> 1, "x_1" -> null), Map("k" -> 2, "k2" -> 1.0, "x_1.0" -> 2.0), Map("k" -> 11, "k2" -> 1, "x_1" -> 6), Map("k" -> "s4", "k2" -> 2, "x_2" -> "n"), Map("k" -> "s3", "k2" -> 1.00, "x_1.00" -> 6), Map("k" -> "s4", "k2" -> 1.00, "x_1.00" -> 2), Map("k" -> "s6", "k2" -> 2, "x_2" -> 3.0), Map("k" -> 9, "k2" -> 1, "x_1" -> null), Map("k" -> 7, "k2" -> 1.0, "x_1.0" -> null), Map("k" -> 4, "k2" -> 2, "x_2" -> 0), Map("k" -> "s9", "k2" -> 1.0, "x_1.0" -> 5), Map("k" -> "s6", "k2" -> 1, "x_1" -> null), Map("k" -> "s0", "k2" -> 1.00, "x_1.00" -> null), Map("k" -> 4, "k2" -> 1, "x_1" -> 1), Map("k" -> "s5", "k2" -> 1, "x_1" -> 5), Map("k" -> "s4", "k2" -> 1, "x_1" -> null), Map("k" -> "s3", "k2" -> 2, "x_2" -> 6.0)) was not equal to List(Map("k" -> "s5", "k2" -> 1, "x_1" -> 5), Map("k" -> 4, "k2" -> 1, "x_1" -> 1), Map("k" -> "s0", "k2" -> 1, "x_1" -> 4), Map("k" -> 10, "k2" -> 1.00, "x_1.00" -> null), Map("k" -> "s10", "k2" -> 1.00, "x_1.00" -> "n"), Map("k" -> 11, "k2" -> 1, "x_1" -> 6), Map("k" -> "s2", "k2" -> 1, "x_1" -> 2), Map("k" -> 2, "k2" -> 2, "x_2" -> 6), Map("k" -> "s6", "k2" -> 1, "x_1" -> 1.0), Map("k" -> 0, "k2" -> 1.00, "x_1.00" -> 0), Map("k" -> 11, "k2" -> 1, "x_1" -> null), Map("k" -> "s4", "k2" -> 2, "x_2" -> "n"), Map("k" -> "s4", "k2" -> 1.00, "x_1.00" -> 2), Map("k" -> 8, "k2" -> 1.0, "x_1.0" -> "n"), Map("k" -> "s11", "k2" -> 2, "x_2" -> 0), Map("k" -> "s9", "k2" -> 1.0, "x_1.0" -> 5), Map("k" -> "s3", "k2" -> 1.00, "x_1.00" -> 6), Map("k" -> 4, "k2" -> 2, "x_2" -> 0), Map("k" -> "s10", "k2" -> 1.0, "x_1.0" -> 2.0), Map("k" -> "s3", "k2" -> 2, "x_2" -> 6.0), Map("k" -> "s8", "k2" -> 1, "x_1" -> "n"), Map("k" -> "s9", "k2" -> 1, "x_1" -> null), Map("k" -> 3, "k2" -> 1, "x_1" -> 2.0), Map("k" -> 2, "k2" -> 1.0, "x_1.0" -> 2.0), Map("k" -> 6, "k2" -> 1.00, "x_1.00" -> 1.0), Map("k" -> "s4", "k2" -> 1, "x_1" -> null), Map("k" -> "s10", "k2" -> 2, "x_2" -> null), Map("k" -> "s7", "k2" -> 1, "x_1" -> 5), Map("k" -> 9, "k2" -> 1.00, "x_1.00" -> "n"), Map("k" -> "s6", "k2" -> 2, "x_2" -> 3.0), Map("k" -> 9, "k2" -> 1, "x_1" -> null), Map("k" -> 7, "k2" -> 1.0, "x_1.0" -> "n"), Map("k" -> "s9", "k2" -> 1.0, "x_1.0" -> null), Map("k" -> 10, "k2" -> 2, "x_2" -> "n"), Map("k" -> "s5", "k2" -> 1, "x_1" -> "n"), Map("k" -> "s6", "k2" -> 1, "x_1" -> null), Map("k" -> "s11", "k2" -> 1, "x_1" -> 2), Map("k" -> 3, "k2" -> 1, "x_1" -> null), Map("k" -> 5, "k2" -> 1.0, "x_1.0" -> 5.0), Map("k" -> "s5", "k2" -> 2, "x_2" -> "n"), Map("k" -> 8, "k2" -> 1.0, "x_1.0" -> 6.0), Map("k" -> 7, "k2" -> 1.0, "x_1.0" -> null), Map("k" -> 10, "k2" -> 1.0, "x_1.0" -> 2), Map("k" -> "s0", "k2" -> 1.00, "x_1.00" -> null)) (ValueKeyedDifferentialSpec.scala:53)
+[info] dedupe
+[info] - should keep today's rows for any values, first or last, one key or whole rows
+[info] window
+[info] - should number rows in today's partitions for any values
+[info] fillnull mode
+[info] - should fill with today's mode (the first of equally frequent values) for any values
+[info] assert unique
+[info] - should count today's duplicates for any values
+[info] join
+08:32:33,333 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:32:33,334 |-INFO in ch.qos.logback.classic.util.ContextInitializer@61e9b270 - No custom configurators were discovered as a service.
+08:32:33,334 |-INFO in ch.qos.logback.classic.util.ContextInitializer@61e9b270 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:33,334 |-INFO in ch.qos.logback.classic.util.ContextInitializer@61e9b270 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:33,336 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:32:33,338 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:32:33,381 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:32:33,384 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b296bd5 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:32:33,384 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:32:33,390 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:32:33,392 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b296bd5 - value "plain" substituted for "${LOG_APPENDER}"
+08:32:33,393 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:32:33,393 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:32:33,393 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:32:33,399 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:32:33,422 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:32:33,422 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:32:33,422 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:32:33,423 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b296bd5 - value "INFO" substituted for "${LOG_LEVEL}"
+08:32:33,423 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:32:33,423 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3b296bd5 - value "plain" substituted for "${LOG_APPENDER}"
+08:32:33,423 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:32:33,423 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@41f7610 - End of configuration.
+08:32:33,424 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@437af373 - Registering current configuration as safe fallback point
+08:32:33,428 |-INFO in ch.qos.logback.classic.util.ContextInitializer@61e9b270 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 90 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match today's right rows, in today's order, for any values
+[info] lookup
+[info] - should bring today's first matching row for any values
+[info] any step over many groups
+[info] - should give today's order when thousands of different values spread over the hash trie *** FAILED ***
+[info]   Vector(Map("k" -> "str_0754405", "s" -> 339.0), Map("k" -> "str_0880922", "s" -> 242.0), Map("k" -> "str_0195350", "s" -> 1174.0), Map("k" -> "str_0135261", "s" -> 137.0), Map("k" -> "str_0596049", "s" -> 854.0), Map("k" -> "str_0834379", "s" -> 250.0), Map("k" -> "str_0694594", "s" -> 814.0), Map("k" -> "str_0413951", "s" -> 385.0), Map("k" -> "str_0920552", "s" -> 91.0), Map("k" -> "str_0090647", "s" -> 1065.0), Map("k" -> "str_0796391", "s" -> 499.0), Map("k" -> "str_0494561", "s" -> 11.0), Map("k" -> "str_0354859", "s" -> 259.0), Map("k" -> "str_0867906", "s" -> 753.0), Map("k" -> "str_0237521", "s" -> 360.0), Map("k" -> "str_0514594", "s" -> 1028.0), Map("k" -> "str_0507747", "s" -> 1448.0), Map("k" -> "str_0706419", "s" -> 663.0), Map("k" -> "str_0986377", "s" -> 562.0), Map("k" -> "str_0378516", "s" -> 179.0), Map("k" -> "str_0926887", "s" -> 482.0), Map("k" -> "str_0582869", "s" -> 1241.0), Map("k" -> "str_0881360", "s" -> 72.0), Map("k" -> "str_0464164", "s" -> 772.0), Map("k" -> "str_0717604", "s" -> 1900.0), Map("k" -> "str_0917449", "s" -> 650.0), Map("k" -> "str_0705741", "s" -> 365.0), Map("k" -> "str_0183146", "s" -> 427.0), Map("k" -> "str_0116031", "s" -> 957.0), Map("k" -> "str_0788000", "s" -> 225.0), Map("k" -> "str_0398805", "s" -> 572.0), Map("k" -> "str_0975166", "s" -> 570.0), Map("k" -> "str_0312767", "s" -> 927.0), Map("k" -> "str_1008023", "s" -> 507.0), Map("k" -> "str_0339266", "s" -> 360.0), Map("k" -> "str_0470562", "s" -> 2000.0), Map("k" -> "str_0597364", "s" -> 512.0), Map("k" -> "str_0738084", "s" -> 521.0), Map("k" -> "str_0294549", "s" -> 852.0), Map("k" -> "str_0995616", "s" -> 478.0), Map("k" -> "str_0415341", "s" -> 644.0), Map("k" -> "str_0059474", "s" -> 50.0), Map("k" -> "str_0614499", "s" -> 51.0), Map("k" -> "str_0238041", "s" -> 52.0), Map("k" -> "str_0382024", "s" -> 994.0), Map("k" -> "str_0552845", "s" -> 54.0), Map("k" -> "str_0803029", "s" -> 177.0), Map("k" -> "str_0733472", "s" -> 1359.0), Map("k" -> "str_1043307", "s" -> 271.0), Map("k" -> "str_0651006", "s" -> 223.0), Map("k" -> "str_0082329", "s" -> 566.0), Map("k" -> "str_0040827", "s" -> 1636.0), Map("k" -> "str_0874071", "s" -> 132.0), Map("k" -> "str_0770909", "s" -> 512.0), Map("k" -> "str_0547882", "s" -> 955.0), Map("k" -> "str_0406953", "s" -> 425.0), Map("k" -> "str_0364913", "s" -> 510.0), Map("k" -> "str_0463241", "s" -> 750.0), Map("k" -> "str_0513787", "s" -> 72.0), Map("k" -> "str_0442640", "s" -> 182.0), Map("k" -> "str_0985425", "s" -> 1953.0), Map("k" -> "str_0703347", "s" -> 76.0), Map("k" -> "str_0716189", "s" -> 195.0), Map("k" -> "str_0933781", "s" -> 613.0), Map("k" -> "str_0737348", "s" -> 483.0), Map("k" -> "str_0447710", "s" -> 173.0), Map("k" -> "str_0370047", "s" -> 165.0), Map("k" -> "str_0072819", "s" -> 1448.0), Map("k" -> "str_0395491", "s" -> 824.0), Map("k" -> "str_0659888", "s" -> 85.0), Map("k" -> "str_0742889", "s" -> 86.0), Map("k" -> "str_1000804", "s" -> 515.0), Map("k" -> "str_0290567", "s" -> 88.0), Map("k" -> "str_0440666", "s" -> 1048.0), Map("k" -> "str_0410171", "s" -> 1011.0), Map("k" -> "str_0656066", "s" -> 267.0), Map("k" -> "str_0503430", "s" -> 92.0), Map("k" -> "str_0207570", "s" -> 1288.0), Map("k" -> "str_0413452", "s" -> 763.0), Map("k" -> "str_0062142", "s" -> 378.0), Map("k" -> "str_0641201", "s" -> 316.0), Map("k" -> "str_0097234", "s" -> 675.0), Map("k" -> "str_0197982", "s" -> 100.0), Map("k" -> "str_0872488", "s" -> 101.0), Map("k" -> "str_0718803", "s" -> 842.0), Map("k" -> "str_0663820", "s" -> 103.0), Map("k" -> "str_0133919", "s" -> 104.0), Map("k" -> "str_0019865", "s" -> 296.0), Map("k" -> "str_0896949", "s" -> 440.0), Map("k" -> "str_0777905", "s" -> 108.0), Map("k" -> "str_0045107", "s" -> 112.0), Map("k" -> "str_0578149", "s" -> 1099.0), Map("k" -> "str_0988467", "s" -> 371.0), Map("k" -> "str_0099391", "s" -> 333.0), Map("k" -> "str_1018785", "s" -> 379.0), Map("k" -> "str_0305158", "s" -> 529.0), Map("k" -> "str_0579304", "s" -> 120.0), Map("k" -> "str_0077161", "s" -> 1061.0), Map("k" -> "str_0153530", "s" -> 564.0), Map("k" -> "str_0571462", "s" -> 1013.0), Map("k" -> "str_0212773", "s" -> 129.0), Map("k" -> "str_0533406", "s" -> 1415.0), Map("k" -> "str_0735091", "s" -> 744.0), Map("k" -> "str_0850185", "s" -> 1126.0), Map("k" -> "str_0395985", "s" -> 489.0), Map("k" -> "str_0164360", "s" -> 1098.0), Map("k" -> "str_0792885", "s" -> 1694.0), Map("k" -> "str_0714564", "s" -> 141.0), Map("k" -> "str_0164388", "s" -> 605.0), Map("k" -> "str_0487240", "s" -> 637.0), Map("k" -> "str_0564447", "s" -> 473.0), Map("k" -> "str_0564806", "s" -> 527.0), Map("k" -> "str_0351133", "s" -> 764.0), Map("k" -> "str_1047520", "s" -> 153.0), Map("k" -> "str_0185410", "s" -> 154.0), Map("k" -> "str_0484919", "s" -> 155.0), Map("k" -> "str_0154444", "s" -> 545.0), Map("k" -> "str_1005125", "s" -> 1486.0), Map("k" -> "str_0587263", "s" -> 163.0), Map("k" -> "str_0354848", "s" -> 1017.0), Map("k" -> "str_0071135", "s" -> 167.0), Map("k" -> "str_0622967", "s" -> 480.0), Map("k" -> "str_0501231", "s" -> 864.0), Map("k" -> "str_0131689", "s" -> 1226.0), Map("k" -> "str_0076704", "s" -> 483.0), Map("k" -> "str_0322910", "s" -> 460.0), Map("k" -> "str_0279751", "s" -> 863.0), Map("k" -> "str_0636149", "s" -> 482.0), Map("k" -> "str_0909097", "s" -> 184.0), Map("k" -> "str_0303385", "s" -> 979.0), Map("k" -> "str_0862579", "s" -> 187.0), Map("k" -> "str_0877082", "s" -> 679.0), Map("k" -> "str_0789904", "s" -> 875.0), Map("k" -> "str_0870686", "s" -> 1459.0), Map("k" -> "str_0577490", "s" -> 397.0), Map("k" -> "str_0350555", "s" -> 639.0), Map("k" -> "str_0649309", "s" -> 196.0), Map("k" -> "str_0411972", "s" -> 567.0), Map("k" -> "str_0424580", "s" -> 419.0), Map("k" -> "str_0540788", "s" -> 1601.0), Map("k" -> "str_0618288", "s" -> 207.0), Map("k" -> "str_0716606", "s" -> 911.0), Map("k" -> "str_0761056", "s" -> 2054.0), Map("k" -> "str_1023744", "s" -> 220.0), Map("k" -> "str_0650746", "s" -> 716.0), Map("k" -> "str_1041139", "s" -> 224.0), Map("k" -> "str_0354248", "s" -> 227.0), Map("k" -> "str_0791834", "s" -> 228.0), Map("k" -> "str_0196786", "s" -> 229.0), Map("k" -> "str_0446689", "s" -> 965.0), Map("k" -> "str_0527477", "s" -> 233.0), Map("k" -> "str_0344535", "s" -> 234.0), Map("k" -> "str_0563208", "s" -> 564.0), Map("k" -> "str_0097842", "s" -> 714.0), Map("k" -> "str_0638899", "s" -> 561.0), Map("k" -> "str_0288006", "s" -> 239.0), Map("k" -> "str_0875576", "s" -> 240.0), Map("k" -> "str_0457315", "s" -> 980.0), Map("k" -> "str_0045398", "s" -> 242.0), Map("k" -> "str_0327492", "s" -> 245.0), Map("k" -> "str_0207313", "s" -> 251.0), Map("k" -> "str_0935407", "s" -> 255.0), Map("k" -> "str_0523788", "s" -> 260.0), Map("k" -> "str_0567467", "s" -> 541.0), Map("k" -> "str_0104846", "s" -> 264.0), Map("k" -> "str_0231769", "s" -> 1030.0), Map("k" -> "str_0106568", "s" -> 269.0), Map("k" -> "str_0203795", "s" -> 668.0), Map("k" -> "str_0445769", "s" -> 272.0), Map("k" -> "str_0752773", "s" -> 1062.0), Map("k" -> "str_0690809", "s" -> 748.0), Map("k" -> "str_1004231", "s" -> 278.0), Map("k" -> "str_0714000", "s" -> 1098.0), Map("k" -> "str_0795344", "s" -> 1389.0), Map("k" -> "str_0267916", "s" -> 284.0), Map("k" -> "str_0213856", "s" -> 286.0), Map("k" -> "str_0948047", "s" -> 288.0), Map("k" -> "str_0104005", "s" -> 293.0), Map("k" -> "str_0788305", "s" -> 696.0), Map("k" -> "str_0135366", "s" -> 617.0), Map("k" -> "str_0000061", "s" -> 299.0), Map("k" -> "str_0093774", "s" -> 1089.0), Map("k" -> "str_0506217", "s" -> 1593.0), Map("k" -> "str_0796427", "s" -> 311.0), Map("k" -> "str_0063456", "s" -> 322.0), Map("k" -> "str_0572230", "s" -> 690.0), Map("k" -> "str_0120921", "s" -> 685.0), Map("k" -> "str_0531247", "s" -> 338.0), Map("k" -> "str_0879674", "s" -> 825.0), Map("k" -> "str_0548608", "s" -> 347.0), Map("k" -> "str_0541830", "s" -> 349.0), Map("k" -> "str_0886839", "s" -> 728.0), Map("k" -> "str_0207568", "s" -> 773.0), Map("k" -> "str_0940469", "s" -> 1127.0), Map("k" -> "str_0107415", "s" -> 822.0), Map("k" -> "str_0797577", "s" -> 879.0), Map("k" -> "str_0412568", "s" -> 383.0), Map("k" -> "str_0237896", "s" -> 390.0), Map("k" -> "str_1023574", "s" -> 392.0), Map("k" -> "str_0108824", "s" -> 394.0), Map("k" -> "str_0108729", "s" -> 403.0), Map("k" -> "str_0037126", "s" -> 404.0), Map("k" -> "str_0084038", "s" -> 408.0), Map("k" -> "str_0817160", "s" -> 909.0), Map("k" -> "str_0019074", "s" -> 412.0), Map("k" -> "str_0123383", "s" -> 871.0), Map("k" -> "str_0125015", "s" -> 889.0), Map("k" -> "str_0236800", "s" -> 428.0), Map("k" -> "str_0062876", "s" -> 429.0), Map("k" -> "str_0257600", "s" -> 433.0), Map("k" -> "str_0473528", "s" -> 437.0), Map("k" -> "str_0664145", "s" -> 458.0), Map("k" -> "str_0633317", "s" -> 462.0), Map("k" -> "str_0432606", "s" -> 469.0), Map("k" -> "str_0654164", "s" -> 483.0), Map("k" -> "str_0989274", "s" -> 486.0), Map("k" -> "str_0734652", "s" -> 494.0)) was not equal to List(Map("k" -> "str_0207313", "s" -> 251.0), Map("k" -> "str_0734652", "s" -> 494.0), Map("k" -> "str_0582869", "s" -> 1241.0), Map("k" -> "str_0795344", "s" -> 1389.0), Map("k" -> "str_0803029", "s" -> 177.0), Map("k" -> "str_0694594", "s" -> 814.0), Map("k" -> "str_0432606", "s" -> 469.0), Map("k" -> "str_0446689", "s" -> 965.0), Map("k" -> "str_0654164", "s" -> 483.0), Map("k" -> "str_0447710", "s" -> 173.0), Map("k" -> "str_0106568", "s" -> 269.0), Map("k" -> "str_0104005", "s" -> 293.0), Map("k" -> "str_0237896", "s" -> 390.0), Map("k" -> "str_0703347", "s" -> 76.0), Map("k" -> "str_0463241", "s" -> 750.0), Map("k" -> "str_0817160", "s" -> 909.0), Map("k" -> "str_0045107", "s" -> 112.0), Map("k" -> "str_0714564", "s" -> 141.0), Map("k" -> "str_0636149", "s" -> 482.0), Map("k" -> "str_0076704", "s" -> 483.0), Map("k" -> "str_0571462", "s" -> 1013.0), Map("k" -> "str_0237521", "s" -> 360.0), Map("k" -> "str_0527477", "s" -> 233.0), Map("k" -> "str_0154444", "s" -> 545.0), Map("k" -> "str_0135366", "s" -> 617.0), Map("k" -> "str_0207568", "s" -> 773.0), Map("k" -> "str_0797577", "s" -> 879.0), Map("k" -> "str_0354848", "s" -> 1017.0), Map("k" -> "str_1023744", "s" -> 220.0), Map("k" -> "str_0506217", "s" -> 1593.0), Map("k" -> "str_0424580", "s" -> 419.0), Map("k" -> "str_0649309", "s" -> 196.0), Map("k" -> "str_0120921", "s" -> 685.0), Map("k" -> "str_0494561", "s" -> 11.0), Map("k" -> "str_0579304", "s" -> 120.0), Map("k" -> "str_0622967", "s" -> 480.0), Map("k" -> "str_1023574", "s" -> 392.0), Map("k" -> "str_0062142", "s" -> 378.0), Map("k" -> "str_0567467", "s" -> 541.0), Map("k" -> "str_0413951", "s" -> 385.0), Map("k" -> "str_0203795", "s" -> 668.0), Map("k" -> "str_0410171", "s" -> 1011.0), Map("k" -> "str_0093774", "s" -> 1089.0), Map("k" -> "str_0614499", "s" -> 51.0), Map("k" -> "str_0714000", "s" -> 1098.0), Map("k" -> "str_0473528", "s" -> 437.0), Map("k" -> "str_0195350", "s" -> 1174.0), Map("k" -> "str_0406953", "s" -> 425.0), Map("k" -> "str_0909097", "s" -> 184.0), Map("k" -> "str_0777905", "s" -> 108.0), Map("k" -> "str_0572230", "s" -> 690.0), Map("k" -> "str_0445769", "s" -> 272.0), Map("k" -> "str_0641201", "s" -> 316.0), Map("k" -> "str_0116031", "s" -> 957.0), Map("k" -> "str_0989274", "s" -> 486.0), Map("k" -> "str_0564806", "s" -> 527.0), Map("k" -> "str_0650746", "s" -> 716.0), Map("k" -> "str_0395491", "s" -> 824.0), Map("k" -> "str_0231769", "s" -> 1030.0), Map("k" -> "str_0664145", "s" -> 458.0), Map("k" -> "str_0948047", "s" -> 288.0), Map("k" -> "str_0754405", "s" -> 339.0), Map("k" -> "str_0125015", "s" -> 889.0), Map("k" -> "str_0761056", "s" -> 2054.0), Map("k" -> "str_0344535", "s" -> 234.0), Map("k" -> "str_0770909", "s" -> 512.0), Map("k" -> "str_0920552", "s" -> 91.0), Map("k" -> "str_0000061", "s" -> 299.0), Map("k" -> "str_0382024", "s" -> 994.0), Map("k" -> "str_0975166", "s" -> 570.0), Map("k" -> "str_0917449", "s" -> 650.0), Map("k" -> "str_0862579", "s" -> 187.0), Map("k" -> "str_0322910", "s" -> 460.0), Map("k" -> "str_0364913", "s" -> 510.0), Map("k" -> "str_0752773", "s" -> 1062.0), Map("k" -> "str_0988467", "s" -> 371.0), Map("k" -> "str_0212773", "s" -> 129.0), Map("k" -> "str_0290567", "s" -> 88.0), Map("k" -> "str_0874071", "s" -> 132.0), Map("k" -> "str_0596049", "s" -> 854.0), Map("k" -> "str_0153530", "s" -> 564.0), Map("k" -> "str_0440666", "s" -> 1048.0), Map("k" -> "str_0880922", "s" -> 242.0), Map("k" -> "str_0107415", "s" -> 822.0), Map("k" -> "str_0279751", "s" -> 863.0), Map("k" -> "str_0350555", "s" -> 639.0), Map("k" -> "str_0071135", "s" -> 167.0), Map("k" -> "str_0196786", "s" -> 229.0), Map("k" -> "str_0082329", "s" -> 566.0), Map("k" -> "str_0484919", "s" -> 155.0), Map("k" -> "str_0411972", "s" -> 567.0), Map("k" -> "str_0415341", "s" -> 644.0), Map("k" -> "str_0339266", "s" -> 360.0), Map("k" -> "str_0077161", "s" -> 1061.0), Map("k" -> "str_0875576", "s" -> 240.0), Map("k" -> "str_0737348", "s" -> 483.0), Map("k" -> "str_0442640", "s" -> 182.0), Map("k" -> "str_0548608", "s" -> 347.0), Map("k" -> "str_0045398", "s" -> 242.0), Map("k" -> "str_0470562", "s" -> 2000.0), Map("k" -> "str_0099391", "s" -> 333.0), Map("k" -> "str_0935407", "s" -> 255.0), Map("k" -> "str_0552845", "s" -> 54.0), Map("k" -> "str_0019074", "s" -> 412.0), Map("k" -> "str_0185410", "s" -> 154.0), Map("k" -> "str_0037126", "s" -> 404.0), Map("k" -> "str_0940469", "s" -> 1127.0), Map("k" -> "str_0108824", "s" -> 394.0), Map("k" -> "str_0135261", "s" -> 137.0), Map("k" -> "str_0564447", "s" -> 473.0), Map("k" -> "str_1047520", "s" -> 153.0), Map("k" -> "str_0638899", "s" -> 561.0), Map("k" -> "str_0303385", "s" -> 979.0), Map("k" -> "str_0267916", "s" -> 284.0), Map("k" -> "str_0733472", "s" -> 1359.0), Map("k" -> "str_0742889", "s" -> 86.0), Map("k" -> "str_0123383", "s" -> 871.0), Map("k" -> "str_0063456", "s" -> 322.0), Map("k" -> "str_0540788", "s" -> 1601.0), Map("k" -> "str_0717604", "s" -> 1900.0), Map("k" -> "str_0040827", "s" -> 1636.0), Map("k" -> "str_0547882", "s" -> 955.0), Map("k" -> "str_0131689", "s" -> 1226.0), Map("k" -> "str_0164360", "s" -> 1098.0), Map("k" -> "str_0926887", "s" -> 482.0), Map("k" -> "str_0792885", "s" -> 1694.0), Map("k" -> "str_0933781", "s" -> 613.0), Map("k" -> "str_0867906", "s" -> 753.0), Map("k" -> "str_0507747", "s" -> 1448.0), Map("k" -> "str_0523788", "s" -> 260.0), Map("k" -> "str_0597364", "s" -> 512.0), Map("k" -> "str_0789904", "s" -> 875.0), Map("k" -> "str_0541830", "s" -> 349.0), Map("k" -> "str_0896949", "s" -> 440.0), Map("k" -> "str_0587263", "s" -> 163.0), Map("k" -> "str_0257600", "s" -> 433.0), Map("k" -> "str_0706419", "s" -> 663.0), Map("k" -> "str_0236800", "s" -> 428.0), Map("k" -> "str_1008023", "s" -> 507.0), Map("k" -> "str_0090647", "s" -> 1065.0), Map("k" -> "str_0886839", "s" -> 728.0), Map("k" -> "str_0238041", "s" -> 52.0), Map("k" -> "str_0354859", "s" -> 259.0), Map("k" -> "str_0834379", "s" -> 250.0), Map("k" -> "str_0503430", "s" -> 92.0), Map("k" -> "str_0378516", "s" -> 179.0), Map("k" -> "str_0213856", "s" -> 286.0), Map("k" -> "str_0879674", "s" -> 825.0), Map("k" -> "str_0705741", "s" -> 365.0), Map("k" -> "str_0881360", "s" -> 72.0), Map("k" -> "str_0877082", "s" -> 679.0), Map("k" -> "str_0164388", "s" -> 605.0), Map("k" -> "str_0108729", "s" -> 403.0), Map("k" -> "str_0294549", "s" -> 852.0), Map("k" -> "str_0690809", "s" -> 748.0), Map("k" -> "str_0288006", "s" -> 239.0), Map("k" -> "str_0104846", "s" -> 264.0), Map("k" -> "str_0791834", "s" -> 228.0), Map("k" -> "str_0133919", "s" -> 104.0), Map("k" -> "str_0796427", "s" -> 311.0), Map("k" -> "str_0718803", "s" -> 842.0), Map("k" -> "str_0084038", "s" -> 408.0), Map("k" -> "str_1043307", "s" -> 271.0), Map("k" -> "str_0985425", "s" -> 1953.0), Map("k" -> "str_0097842", "s" -> 714.0), Map("k" -> "str_0312767", "s" -> 927.0), Map("k" -> "str_1018785", "s" -> 379.0), Map("k" -> "str_1005125", "s" -> 1486.0), Map("k" -> "str_0872488", "s" -> 101.0), Map("k" -> "str_0183146", "s" -> 427.0), Map("k" -> "str_0464164", "s" -> 772.0), Map("k" -> "str_0354248", "s" -> 227.0), Map("k" -> "str_0072819", "s" -> 1448.0), Map("k" -> "str_0986377", "s" -> 562.0), Map("k" -> "str_0197982", "s" -> 100.0), Map("k" -> "str_0850185", "s" -> 1126.0), Map("k" -> "str_0097234", "s" -> 675.0), Map("k" -> "str_0412568", "s" -> 383.0), Map("k" -> "str_0059474", "s" -> 50.0), Map("k" -> "str_0395985", "s" -> 489.0), Map("k" -> "str_0578149", "s" -> 1099.0), Map("k" -> "str_0062876", "s" -> 429.0), Map("k" -> "str_0716189", "s" -> 195.0), Map("k" -> "str_0656066", "s" -> 267.0), Map("k" -> "str_0663820", "s" -> 103.0), Map("k" -> "str_0659888", "s" -> 85.0), Map("k" -> "str_0788305", "s" -> 696.0), Map("k" -> "str_0501231", "s" -> 864.0), Map("k" -> "str_0618288", "s" -> 207.0), Map("k" -> "str_0513787", "s" -> 72.0), Map("k" -> "str_0738084", "s" -> 521.0), Map("k" -> "str_0563208", "s" -> 564.0), Map("k" -> "str_1004231", "s" -> 278.0), Map("k" -> "str_0351133", "s" -> 764.0), Map("k" -> "str_0487240", "s" -> 637.0), Map("k" -> "str_0207570", "s" -> 1288.0), Map("k" -> "str_0716606", "s" -> 911.0), Map("k" -> "str_0796391", "s" -> 499.0), Map("k" -> "str_0457315", "s" -> 980.0), Map("k" -> "str_0651006", "s" -> 223.0), Map("k" -> "str_0514594", "s" -> 1028.0), Map("k" -> "str_0870686", "s" -> 1459.0), Map("k" -> "str_0995616", "s" -> 478.0), Map("k" -> "str_0531247", "s" -> 338.0), Map("k" -> "str_0577490", "s" -> 397.0), Map("k" -> "str_0327492", "s" -> 245.0), Map("k" -> "str_0633317", "s" -> 462.0), Map("k" -> "str_0788000", "s" -> 225.0), Map("k" -> "str_0305158", "s" -> 529.0), Map("k" -> "str_0533406", "s" -> 1415.0), Map("k" -> "str_0370047", "s" -> 165.0), Map("k" -> "str_0735091", "s" -> 744.0), Map("k" -> "str_0413452", "s" -> 763.0), Map("k" -> "str_0398805", "s" -> 572.0), Map("k" -> "str_0019865", "s" -> 296.0), Map("k" -> "str_1041139", "s" -> 224.0), Map("k" -> "str_1000804", "s" -> 515.0)) (ValueKeyedDifferentialSpec.scala:53)
+[info] the generated inputs
+[info] - should reach crowded hash codes, NaN boxes and mixed equal numbers (guard: the differential is not vacuous)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedNumberPairsSpec:
+[info] the premises of the pairs
+[info] - should hold: the R pair is == with one ## and different values, the H pair is == with two ##
+[info] an R pair
+[info] - should be one group while its ## holds 8 keys or fewer, as before
+[info] - should split exactly when 9 keys already hold the ## as the second member arrives (the threshold, off-by-one guard)
+[info] - should be two groups when its ## holds 9 keys or more (chosen values only)
+08:32:36,780 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:32:36,781 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4778e02d - No custom configurators were discovered as a service.
+08:32:36,781 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4778e02d - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:36,781 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4778e02d - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:36,784 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:32:36,785 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:32:36,824 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:32:36,827 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@619b407c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:32:36,827 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:32:36,833 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:32:36,834 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@619b407c - value "plain" substituted for "${LOG_APPENDER}"
+08:32:36,835 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:32:36,835 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:32:36,835 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:32:36,839 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:32:36,863 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:32:36,863 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:32:36,863 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:32:36,863 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@619b407c - value "INFO" substituted for "${LOG_LEVEL}"
+08:32:36,863 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:32:36,863 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@619b407c - value "plain" substituted for "${LOG_APPENDER}"
+08:32:36,863 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:32:36,864 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1f583258 - End of configuration.
+08:32:36,864 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3d3a0085 - Registering current configuration as safe fallback point
+08:32:36,866 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4778e02d - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 83 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match in a lookup while its ## holds 8 keys or fewer, and not when it holds 9 or more
+[info] count_distinct
+[info] - should count a Long, a Double and a BigDecimal of 2^60 as one value, as groupBy and distinct do (today's toSet could count them as three; chosen values only)
+[info] an H pair
+[info] - should be two groups, as before
+[info] - should never match in a join (inner and left) or in a lookup
+[info] - should never match when it is an exactly equal BigDecimal and Double
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedFixtureSpec:
+[info] the finance template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   aggregate date: "{"date":"2026-0[1-03","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-01-04","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-01-06","s":157.33,"c":1,"d":1}
+[info]   {"date":"2026-01-07","s":477.0,"c":1,"d":1}
+[info]   {"date":"2026-01-09","s":915.67,"c":1,"d":1}
+[info]   {"date":"2026-01-10","s":315.17,"c":1,"d":1}
+[info]   {"date":"2026-01-12","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-01-13","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-01-15","s":997.5,"c":1,"d":1}
+[info]   {"date":"2026-01-16","s":152.0,"c":1,"d":1}
+[info]   {"date":"2026-01-18","s":459.0,"c":1,"d":1}
+[info]   {"date":"2026-01-19","s":888.33,"c":1,"d":1}
+[info]   {"date":"2026-01-21","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-01-22","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-01-24","s":4690.0,"c":1,"d":1}
+[info]   {"date":"2026-01-25","s":965.83,"c":1,"d":1}
+[info]   {"date":"2026-01-27","s":146.67,"c":1,"d":1}
+[info]   {"date":"2026-01-28","s":621.0,"c":1,"d":1}
+[info]   {"date":"2026-01-30","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-01-31","s":779.0,"c":1,"d":1}
+[info]   {"date":"2026-02-02","s":263.5,"c":1,"d":1}
+[info]   {"date":"2026-02-03","s":4550.0,"c":1,"d":1}
+[info]   {"date":"2026-02-05","s":934.17,"c":1,"d":1}
+[info]   {"date":"2026-02-06","s":141.33,"c":1,"d":1}
+[info]   {"date":"2026-02-08","s":178.67,"c":1,"d":1}
+[info]   {"date":"2026-02-09","s":549.0,"c":1,"d":1}
+[info]   {"date":"2026-02-11","s":751.67,"c":1,"d":1}
+[info]   {"date":"2026-02-12","s":356.5,"c":1,"d":1}
+[info]   {"date":"2026-02-14","s":4410.0,"c":1,"d":1}
+[info]   {"date":"2026-02-15","s":902.5,"c":1,"d":1}
+[info]   {"date":"2026-02-17","s":807.5,"c":1,"d":1}
+[info]   {"date":"2026-02-18","s":173.33,"c":1,"d":1}
+[info]   {"date":"2026-02-20","s":531.0,"c":1,"d":1}
+[info]   {"date":"2026-02-21","s":724.33,"c":1,"d":1}
+[info]   {"date":"2026-02-23","s":346.17,"c":1,"d":1}
+[info]   {"date":"2026-02-24","s":4270.0,"c":1,"d":1}
+[info]   {"date":"2026-02-26","s":3850.0,"c":1,"d":1}
+[info]   {"date":"2026-02-27","s":1092.5,"c":1,"d":1}
+[info]   {"date":"2026-03-01","s":168.0,"c":1,"d":1}
+[info]   {"date":"2026-03-02","s":513.0,"c":1,"d":1}
+[info]   {"date":"2026-03-04","s":697.0,"c":1,"d":1}
+[info]   {"date":"2026-03-05","s":335.83,"c":1,"d":1}
+[info]   {"date":"2026-03-07","s":304.83,"c":1,"d":1}
+[info]   {"date":"2026-03-08","s":3710.0,"c":1,"d":1}
+[info]   {"date":"2026-03-10","s":1060.83,"c":1,"d":1}
+[info]   {"date":"2026-03-11","s":162.67,"c":1,"d":1}
+[info]   {"date":"2026-03-13","s":495.0,"c":1,"d":1}
+[info]   {"date":"2026-03-14","s":943.0,"c":1,"d":1}
+[info]   {"date":"2026-03-16","s":861.0,"c":1,"d":1}
+[info]   {"date":"2026-03-17","s":294.5,"c":1,"d":1}
+[info]   {"date":"2026-03-19","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-03-20","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-03-22","s":157.33,"c":1,"d":1}
+[info]   {"date":"2026-03-23","s":477.0,"c":1,"d":1}
+[info]   {"date":"2026-03-25","s":603.0,"c":1,"d":1}
+[info]   {"date":"2026-03-26","s":833.67,"c":1,"d":1}
+[info]   {"date":"2026-03-28","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-03-29","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-03-31","s":997.5,"c":1,"d":1}
+[info]   {"date":"2026-04-01","s":152.0,"c":1,"d":1}
+[info]   {"date":"2026-04-03","s":136.0,"c":1,"d":1}
+[info]   {"date":"2026-04-04","s":585.0,"c":1,"d":1}
+[info]   {"date":"2026-04-06","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-04-07","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-04-09","s":4690.0,"c":1,"d":1}
+[info]   {"date":"2026-04-10","s":965.83,"c":1,"d":1}
+[info]   {"date":"2026-04-12","s":870.83,"c":1,"d":1}
+[info]   {"date":"2026-04-13","s":184.0,"c":1,"d":1}
+[info]   {"date":"2026-04-15","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-04-16","s":779.0,"c":1,"d":1}
+[info]   {"date":"2026-04-18","s":263.5,"c":1,"d":1}
+[info]   {"date":"2026-04-19","s":4550.0,"c":1,"d":1}
+[info]   {"date":"2026-04-21","s":4130.0,"c":1,"d":1}
+[info]   {"date":"2026-04-22","s":839.17,"c":1,"d":1}
+[info]   {"date":"2026-04-24","s":178.67,"c":1,"d":1}
+[info]   {"date":"2026-04-25","s":549.0,"c":1,"d":1}
+[info]   {"date":"2026-04-27","s":751.67,"c":1,"d":1}
+[info]   {"date":"2026-04-28","s":356.5,"c":1,"d":1}
+[info]   {"date":"2026-04-30","s":325.5,"c":1,"d":1}
+[info]   {"date":"2026-05-01","s":3990.0,"c":1,"d":1}
+[info]   {"date":"2026-05-03","s":807.5,"c":1,"d":1}
+[info]   {"date":"2026-05-04","s":173.33,"c":1,"d":1}
+[info]   {"date":"2026-05-06","s":531.0,"c":1,"d":1}
+[info]   {"date":"2026-05-07","s":724.33,"c":1,"d":1}
+[info]   {"date":"2026-05-09","s":915.67,"c":1,"d":1}
+[info]   {"date":"2026-05-10","s":315.17,"c":1,"d":1}
+[info]   {"date":"2026-05-12","s":3850.0,"c":1,"d":1}
+[info]   {"date":"2026-05-13","s":1092.5,"c":1,"d":1}
+[info]   {"date":"2026-05-15","s":168.0,"c":1,"d":1}
+[info]   {"date":"2026-05-16","s":513.0,"c":1,"d":1}
+[info]   {"date":"2026-05-18","s":459.0,"c":1,"d":1}
+[info]   {"date":"2026-05-19","s":888.33,"c":1,"d":1}
+[info]   {"date":"2026-05-21","s":304.83,"c":1,"d":1}
+[info]   {"date":"2026-05-22","s":3710.0,"c":1,"d":1}
+[info]   {"date":"2026-05-24","s":1060.83,"c":1,"d":1}
+[info]   {"date":"2026-05-25","s":162.67,"c":1,"d":1}
+[info]   {"date":"2026-05-27","s":146.67,"c":1,"d":1}
+[info]   {"date":"2026-05-28","s":621.0,"c":1,"d":1}
+[info]   {"date":"2026-05-30","s":861.0,"c":1,"d":1}
+[info]   {"date":"2026-05-31","s":294.5,"c":1,"d":1}
+[info]   {"date":"2026-06-02","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-06-03","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-06-05","s":934.17,"c":1,"d":1}
+[info]   {"date":"2026-06-06","s":141.33,"c":1,"d":1}
+[info]   {"date":"2026-06-08","s":603.0,"c":1,"d":1}
+[info]   {"date":"2026-06-09","s":833.67,"c":1,"d":1}
+[info]   {"date":"2026-06-11","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-06-12","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-06-14","s":4410.0,"c":1,"d":1}
+[info]   {"date":"2026-06-15","s":902.5,"c":1,"d":1}
+[info]   {"date":"2026-06-17","s":136.0,"c":1,"d":1}
+[info]   {"date":"2026-06-18","s":585.0,"c":1,"d":1}
+[info]   {"date":"2026-06-20","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-06-21","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-06-23","s":346.17,"c":1,"d":1}
+[info]   {"date":"2026-06-24","s":4270.0,"c":1,"d":1}
+[info]   {"date":"2026-06-26","s":870.83,"c":1,"d":1}
+[info]   {"date":"2026-06-27","s":184.0,"c":1,"d":1}
+[info]   {"date":"2026-06-29","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-06-30","s":779.0,"c":1,"d":1}
+[info]   {date=>String:2026-01-03,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-04,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-06,s=>Double:157.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-07,s=>Double:477.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-09,s=>Double:915.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-10,s=>Double:315.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-12,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-13,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-15,s=>Double:997.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-16,s=>Double:152.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-18,s=>Double:459.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-19,s=>Double:888.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-21,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-22,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-24,s=>Double:4690.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-25,s=>Double:965.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-27,s=>Double:146.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-28,s=>Double:621.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-30,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-31,s=>Double:779.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-02,s=>Double:263.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-03,s=>Double:4550.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-05,s=>Double:934.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-06,s=>Double:141.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-08,s=>Double:178.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-09,s=>Double:549.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-11,s=>Double:751.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-12,s=>Double:356.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-14,s=>Double:4410.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-15,s=>Double:902.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-17,s=>Double:807.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-18,s=>Double:173.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-20,s=>Double:531.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-21,s=>Double:724.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-23,s=>Double:346.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-24,s=>Double:4270.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-26,s=>Double:3850.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-27,s=>Double:1092.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-01,s=>Double:168.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-02,s=>Double:513.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-04,s=>Double:697.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-05,s=>Double:335.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-07,s=>Double:304.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-08,s=>Double:3710.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-10,s=>Double:1060.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-11,s=>Double:162.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-13,s=>Double:495.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-14,s=>Double:943.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-16,s=>Double:861.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-17,s=>Double:294.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-19,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-20,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-22,s=>Double:157.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-23,s=>Double:477.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-25,s=>Double:603.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-26,s=>Double:833.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-28,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-29,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-31,s=>Double:997.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-01,s=>Double:152.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-03,s=>Double:136.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-04,s=>Double:585.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-06,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-07,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-09,s=>Double:4690.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-10,s=>Double:965.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-12,s=>Double:870.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-13,s=>Double:184.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-15,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-16,s=>Double:779.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-18,s=>Double:263.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-19,s=>Double:4550.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-21,s=>Double:4130.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-22,s=>Double:839.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-24,s=>Double:178.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-25,s=>Double:549.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-27,s=>Double:751.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-28,s=>Double:356.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-30,s=>Double:325.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-01,s=>Double:3990.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-03,s=>Double:807.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-04,s=>Double:173.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-06,s=>Double:531.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-07,s=>Double:724.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-09,s=>Double:915.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-10,s=>Double:315.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-12,s=>Double:3850.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-13,s=>Double:1092.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-15,s=>Double:168.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-16,s=>Double:513.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-18,s=>Double:459.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-19,s=>Double:888.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-21,s=>Double:304.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-22,s=>Double:3710.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-24,s=>Double:1060.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-25,s=>Double:162.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-27,s=>Double:146.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-28,s=>Double:621.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-30,s=>Double:861.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-31,s=>Double:294.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-02,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-03,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-05,s=>Double:934.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-06,s=>Double:141.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-08,s=>Double:603.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-09,s=>Double:833.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-11,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-12,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-14,s=>Double:4410.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-15,s=>Double:902.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-17,s=>Double:136.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-18,s=>Double:585.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-20,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-21,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-23,s=>Double:346.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-24,s=>Double:4270.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-26,s=>Double:870.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-27,s=>Double:184.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-29,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-30,s=>Double:779].0,c=>Long:1,d=>Long..." was not equal to "{"date":"2026-0[5-04","s":173.33,"c":1,"d":1}
+[info]   {"date":"2026-05-16","s":513.0,"c":1,"d":1}
+[info]   {"date":"2026-05-30","s":861.0,"c":1,"d":1}
+[info]   {"date":"2026-01-28","s":621.0,"c":1,"d":1}
+[info]   {"date":"2026-05-28","s":621.0,"c":1,"d":1}
+[info]   {"date":"2026-04-12","s":870.83,"c":1,"d":1}
+[info]   {"date":"2026-01-31","s":779.0,"c":1,"d":1}
+[info]   {"date":"2026-06-15","s":902.5,"c":1,"d":1}
+[info]   {"date":"2026-04-15","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-01-22","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-05-24","s":1060.83,"c":1,"d":1}
+[info]   {"date":"2026-03-17","s":294.5,"c":1,"d":1}
+[info]   {"date":"2026-05-15","s":168.0,"c":1,"d":1}
+[info]   {"date":"2026-01-24","s":4690.0,"c":1,"d":1}
+[info]   {"date":"2026-05-19","s":888.33,"c":1,"d":1}
+[info]   {"date":"2026-04-03","s":136.0,"c":1,"d":1}
+[info]   {"date":"2026-02-17","s":807.5,"c":1,"d":1}
+[info]   {"date":"2026-03-20","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-02-20","s":531.0,"c":1,"d":1}
+[info]   {"date":"2026-04-25","s":549.0,"c":1,"d":1}
+[info]   {"date":"2026-03-04","s":697.0,"c":1,"d":1}
+[info]   {"date":"2026-03-23","s":477.0,"c":1,"d":1}
+[info]   {"date":"2026-01-25","s":965.83,"c":1,"d":1}
+[info]   {"date":"2026-04-18","s":263.5,"c":1,"d":1}
+[info]   {"date":"2026-06-05","s":934.17,"c":1,"d":1}
+[info]   {"date":"2026-01-03","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-03-10","s":1060.83,"c":1,"d":1}
+[info]   {"date":"2026-06-08","s":603.0,"c":1,"d":1}
+[info]   {"date":"2026-04-07","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-03-31","s":997.5,"c":1,"d":1}
+[info]   {"date":"2026-06-21","s":273.83,"c":1,"d":1}
+[info]   {"date":"2026-02-24","s":4270.0,"c":1,"d":1}
+[info]   {"date":"2026-03-11","s":162.67,"c":1,"d":1}
+[info]   {"date":"2026-04-01","s":152.0,"c":1,"d":1}
+[info]   {"date":"2026-05-07","s":724.33,"c":1,"d":1}
+[info]   {"date":"2026-02-18","s":173.33,"c":1,"d":1}
+[info]   {"date":"2026-02-21","s":724.33,"c":1,"d":1}
+[info]   {"date":"2026-06-30","s":779.0,"c":1,"d":1}
+[info]   {"date":"2026-04-10","s":965.83,"c":1,"d":1}
+[info]   {"date":"2026-01-21","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-04-28","s":356.5,"c":1,"d":1}
+[info]   {"date":"2026-04-16","s":779.0,"c":1,"d":1}
+[info]   {"date":"2026-04-22","s":839.17,"c":1,"d":1}
+[info]   {"date":"2026-03-01","s":168.0,"c":1,"d":1}
+[info]   {"date":"2026-02-12","s":356.5,"c":1,"d":1}
+[info]   {"date":"2026-03-29","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-01-16","s":152.0,"c":1,"d":1}
+[info]   {"date":"2026-05-01","s":3990.0,"c":1,"d":1}
+[info]   {"date":"2026-02-11","s":751.67,"c":1,"d":1}
+[info]   {"date":"2026-03-05","s":335.83,"c":1,"d":1}
+[info]   {"date":"2026-06-23","s":346.17,"c":1,"d":1}
+[info]   {"date":"2026-02-14","s":4410.0,"c":1,"d":1}
+[info]   {"date":"2026-05-22","s":3710.0,"c":1,"d":1}
+[info]   {"date":"2026-02-02","s":263.5,"c":1,"d":1}
+[info]   {"date":"2026-01-19","s":888.33,"c":1,"d":1}
+[info]   {"date":"2026-02-08","s":178.67,"c":1,"d":1}
+[info]   {"date":"2026-02-27","s":1092.5,"c":1,"d":1}
+[info]   {"date":"2026-03-28","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-06-11","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-05-25","s":162.67,"c":1,"d":1}
+[info]   {"date":"2026-06-14","s":4410.0,"c":1,"d":1}
+[info]   {"date":"2026-01-06","s":157.33,"c":1,"d":1}
+[info]   {"date":"2026-02-09","s":549.0,"c":1,"d":1}
+[info]   {"date":"2026-06-02","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-06-12","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-01-15","s":997.5,"c":1,"d":1}
+[info]   {"date":"2026-02-15","s":902.5,"c":1,"d":1}
+[info]   {"date":"2026-03-13","s":495.0,"c":1,"d":1}
+[info]   {"date":"2026-04-21","s":4130.0,"c":1,"d":1}
+[info]   {"date":"2026-06-06","s":141.33,"c":1,"d":1}
+[info]   {"date":"2026-06-18","s":585.0,"c":1,"d":1}
+[info]   {"date":"2026-01-04","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-04-04","s":585.0,"c":1,"d":1}
+[info]   {"date":"2026-05-10","s":315.17,"c":1,"d":1}
+[info]   {"date":"2026-06-09","s":833.67,"c":1,"d":1}
+[info]   {"date":"2026-03-08","s":3710.0,"c":1,"d":1}
+[info]   {"date":"2026-01-30","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-05-27","s":146.67,"c":1,"d":1}
+[info]   {"date":"2026-03-22","s":157.33,"c":1,"d":1}
+[info]   {"date":"2026-06-24","s":4270.0,"c":1,"d":1}
+[info]   {"date":"2026-04-06","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-04-09","s":4690.0,"c":1,"d":1}
+[info]   {"date":"2026-02-23","s":346.17,"c":1,"d":1}
+[info]   {"date":"2026-04-27","s":751.67,"c":1,"d":1}
+[info]   {"date":"2026-03-16","s":861.0,"c":1,"d":1}
+[info]   {"date":"2026-05-31","s":294.5,"c":1,"d":1}
+[info]   {"date":"2026-01-12","s":284.17,"c":1,"d":1}
+[info]   {"date":"2026-01-07","s":477.0,"c":1,"d":1}
+[info]   {"date":"2026-05-06","s":531.0,"c":1,"d":1}
+[info]   {"date":"2026-01-18","s":459.0,"c":1,"d":1}
+[info]   {"date":"2026-02-05","s":934.17,"c":1,"d":1}
+[info]   {"date":"2026-06-27","s":184.0,"c":1,"d":1}
+[info]   {"date":"2026-06-03","s":1029.17,"c":1,"d":1}
+[info]   {"date":"2026-03-02","s":513.0,"c":1,"d":1}
+[info]   {"date":"2026-05-09","s":915.67,"c":1,"d":1}
+[info]   {"date":"2026-03-07","s":304.83,"c":1,"d":1}
+[info]   {"date":"2026-05-18","s":459.0,"c":1,"d":1}
+[info]   {"date":"2026-05-12","s":3850.0,"c":1,"d":1}
+[info]   {"date":"2026-01-09","s":915.67,"c":1,"d":1}
+[info]   {"date":"2026-06-26","s":870.83,"c":1,"d":1}
+[info]   {"date":"2026-04-24","s":178.67,"c":1,"d":1}
+[info]   {"date":"2026-03-26","s":833.67,"c":1,"d":1}
+[info]   {"date":"2026-02-26","s":3850.0,"c":1,"d":1}
+[info]   {"date":"2026-03-14","s":943.0,"c":1,"d":1}
+[info]   {"date":"2026-01-10","s":315.17,"c":1,"d":1}
+[info]   {"date":"2026-04-30","s":325.5,"c":1,"d":1}
+[info]   {"date":"2026-03-19","s":3570.0,"c":1,"d":1}
+[info]   {"date":"2026-05-03","s":807.5,"c":1,"d":1}
+[info]   {"date":"2026-06-29","s":567.0,"c":1,"d":1}
+[info]   {"date":"2026-06-17","s":136.0,"c":1,"d":1}
+[info]   {"date":"2026-06-20","s":806.33,"c":1,"d":1}
+[info]   {"date":"2026-02-03","s":4550.0,"c":1,"d":1}
+[info]   {"date":"2026-02-06","s":141.33,"c":1,"d":1}
+[info]   {"date":"2026-05-13","s":1092.5,"c":1,"d":1}
+[info]   {"date":"2026-03-25","s":603.0,"c":1,"d":1}
+[info]   {"date":"2026-01-27","s":146.67,"c":1,"d":1}
+[info]   {"date":"2026-01-13","s":4830.0,"c":1,"d":1}
+[info]   {"date":"2026-04-19","s":4550.0,"c":1,"d":1}
+[info]   {"date":"2026-05-21","s":304.83,"c":1,"d":1}
+[info]   {"date":"2026-04-13","s":184.0,"c":1,"d":1}
+[info]   {date=>String:2026-05-04,s=>Double:173.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-16,s=>Double:513.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-30,s=>Double:861.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-28,s=>Double:621.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-28,s=>Double:621.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-12,s=>Double:870.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-31,s=>Double:779.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-15,s=>Double:902.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-15,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-22,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-24,s=>Double:1060.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-17,s=>Double:294.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-15,s=>Double:168.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-24,s=>Double:4690.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-19,s=>Double:888.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-03,s=>Double:136.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-17,s=>Double:807.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-20,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-20,s=>Double:531.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-25,s=>Double:549.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-04,s=>Double:697.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-23,s=>Double:477.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-25,s=>Double:965.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-18,s=>Double:263.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-05,s=>Double:934.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-03,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-10,s=>Double:1060.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-08,s=>Double:603.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-07,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-31,s=>Double:997.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-21,s=>Double:273.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-24,s=>Double:4270.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-11,s=>Double:162.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-01,s=>Double:152.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-07,s=>Double:724.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-18,s=>Double:173.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-21,s=>Double:724.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-30,s=>Double:779.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-10,s=>Double:965.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-21,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-28,s=>Double:356.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-16,s=>Double:779.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-22,s=>Double:839.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-01,s=>Double:168.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-12,s=>Double:356.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-29,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-16,s=>Double:152.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-01,s=>Double:3990.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-11,s=>Double:751.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-05,s=>Double:335.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-23,s=>Double:346.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-14,s=>Double:4410.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-22,s=>Double:3710.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-02,s=>Double:263.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-19,s=>Double:888.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-08,s=>Double:178.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-27,s=>Double:1092.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-28,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-11,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-25,s=>Double:162.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-14,s=>Double:4410.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-06,s=>Double:157.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-09,s=>Double:549.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-02,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-12,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-15,s=>Double:997.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-15,s=>Double:902.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-13,s=>Double:495.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-21,s=>Double:4130.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-06,s=>Double:141.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-18,s=>Double:585.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-04,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-04,s=>Double:585.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-10,s=>Double:315.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-09,s=>Double:833.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-08,s=>Double:3710.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-30,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-27,s=>Double:146.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-22,s=>Double:157.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-24,s=>Double:4270.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-06,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-09,s=>Double:4690.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-23,s=>Double:346.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-27,s=>Double:751.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-16,s=>Double:861.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-31,s=>Double:294.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-12,s=>Double:284.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-07,s=>Double:477.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-06,s=>Double:531.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-18,s=>Double:459.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-05,s=>Double:934.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-27,s=>Double:184.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-03,s=>Double:1029.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-02,s=>Double:513.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-09,s=>Double:915.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-07,s=>Double:304.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-18,s=>Double:459.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-12,s=>Double:3850.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-09,s=>Double:915.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-26,s=>Double:870.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-24,s=>Double:178.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-26,s=>Double:833.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-26,s=>Double:3850.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-14,s=>Double:943.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-10,s=>Double:315.17,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-30,s=>Double:325.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-19,s=>Double:3570.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-03,s=>Double:807.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-29,s=>Double:567.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-17,s=>Double:136.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-06-20,s=>Double:806.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-03,s=>Double:4550.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-02-06,s=>Double:141.33,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-13,s=>Double:1092.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-03-25,s=>Double:603.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-27,s=>Double:146.67,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-01-13,s=>Double:4830.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-19,s=>Double:4550.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-05-21,s=>Double:304.83,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-04-13,s=>Double:184].0,c=>Long:1,d=>Long..." (ValueKeyedFixtureSpec.scala:60)
+[info] the founder template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   aggregate month: "{"month":"2025-0[1-01","s":1389.0,"c":4,"d":1}
+[info]   {"month":"2025-02-01","s":1368.0,"c":4,"d":1}
+[info]   {"month":"2025-03-01","s":1309.0,"c":4,"d":1}
+[info]   {"month":"2025-04-01","s":1606.0,"c":4,"d":1}
+[info]   {"month":"2025-05-01","s":1794.0,"c":4,"d":1}
+[info]   {"month":"2025-06-01","s":2070.0,"c":4,"d":1}
+[info]   {"month":"2025-07-01","s":2049.0,"c":4,"d":1}
+[info]   {"month":"2025-08-01","s":2028.0,"c":4,"d":1}
+[info]   {"month":"2025-09-01","s":1969.0,"c":4,"d":1}
+[info]   {"month":"2025-10-01","s":2227.0,"c":4,"d":1}
+[info]   {"month":"2025-11-01","s":2454.0,"c":4,"d":1}
+[info]   {"month":"2025-12-01","s":2691.0,"c":4,"d":1}
+[info]   {"month":"2026-01-01","s":2670.0,"c":4,"d":1}
+[info]   {"month":"2026-02-01","s":2649.0,"c":4,"d":1}
+[info]   {"month":"2026-03-01","s":2590.0,"c":4,"d":1}
+[info]   {"month":"2026-04-01","s":2848.0,"c":4,"d":1}
+[info]   {"month":"2026-05-01","s":3016.0,"c":4,"d":1}
+[info]   {"month":"2026-06-01","s":3351.0,"c":4,"d":1}
+[info]   {"month":"2026-07-01","s":3201.0,"c":4,"d":1}
+[info]   {"month":"2026-08-01","s":3309.0,"c":4,"d":1}
+[info]   {"month":"2026-09-01","s":3250.0,"c":4,"d":1}
+[info]   {"month":"2026-10-01","s":3508.0,"c":4,"d":1}
+[info]   {"month":"2026-11-01","s":3676.0,"c":4,"d":1}
+[info]   {"month":"2026-12-01","s":3843.0,"c":4,"d":1}
+[info]   {month=>String:2025-01-01,s=>Double:1389.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-02-01,s=>Double:1368.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-03-01,s=>Double:1309.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-04-01,s=>Double:1606.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-05-01,s=>Double:1794.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-06-01,s=>Double:2070.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-07-01,s=>Double:2049.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-08-01,s=>Double:2028.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-09-01,s=>Double:1969.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-10-01,s=>Double:2227.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-11-01,s=>Double:2454.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-12-01,s=>Double:2691.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-01-01,s=>Double:2670.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-02-01,s=>Double:2649.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-03-01,s=>Double:2590.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-04-01,s=>Double:2848.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-05-01,s=>Double:3016.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-06-01,s=>Double:3351.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-07-01,s=>Double:3201.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-08-01,s=>Double:3309.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-09-01,s=>Double:3250.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-10-01,s=>Double:3508.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-11-01,s=>Double:3676.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-12-01,s=>Double:3843].0,c=>Long:4,d=>Long..." was not equal to "{"month":"2025-0[7-01","s":2049.0,"c":4,"d":1}
+[info]   {"month":"2026-11-01","s":3676.0,"c":4,"d":1}
+[info]   {"month":"2026-09-01","s":3250.0,"c":4,"d":1}
+[info]   {"month":"2025-10-01","s":2227.0,"c":4,"d":1}
+[info]   {"month":"2025-06-01","s":2070.0,"c":4,"d":1}
+[info]   {"month":"2025-11-01","s":2454.0,"c":4,"d":1}
+[info]   {"month":"2025-03-01","s":1309.0,"c":4,"d":1}
+[info]   {"month":"2025-08-01","s":2028.0,"c":4,"d":1}
+[info]   {"month":"2026-10-01","s":3508.0,"c":4,"d":1}
+[info]   {"month":"2026-08-01","s":3309.0,"c":4,"d":1}
+[info]   {"month":"2025-02-01","s":1368.0,"c":4,"d":1}
+[info]   {"month":"2025-04-01","s":1606.0,"c":4,"d":1}
+[info]   {"month":"2025-09-01","s":1969.0,"c":4,"d":1}
+[info]   {"month":"2026-04-01","s":2848.0,"c":4,"d":1}
+[info]   {"month":"2026-12-01","s":3843.0,"c":4,"d":1}
+[info]   {"month":"2026-03-01","s":2590.0,"c":4,"d":1}
+[info]   {"month":"2026-05-01","s":3016.0,"c":4,"d":1}
+[info]   {"month":"2026-07-01","s":3201.0,"c":4,"d":1}
+[info]   {"month":"2025-05-01","s":1794.0,"c":4,"d":1}
+[info]   {"month":"2026-06-01","s":3351.0,"c":4,"d":1}
+[info]   {"month":"2025-12-01","s":2691.0,"c":4,"d":1}
+[info]   {"month":"2026-01-01","s":2670.0,"c":4,"d":1}
+[info]   {"month":"2026-02-01","s":2649.0,"c":4,"d":1}
+[info]   {"month":"2025-01-01","s":1389.0,"c":4,"d":1}
+[info]   {month=>String:2025-07-01,s=>Double:2049.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-11-01,s=>Double:3676.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-09-01,s=>Double:3250.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-10-01,s=>Double:2227.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-06-01,s=>Double:2070.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-11-01,s=>Double:2454.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-03-01,s=>Double:1309.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-08-01,s=>Double:2028.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-10-01,s=>Double:3508.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-08-01,s=>Double:3309.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-02-01,s=>Double:1368.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-04-01,s=>Double:1606.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-09-01,s=>Double:1969.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-04-01,s=>Double:2848.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-12-01,s=>Double:3843.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-03-01,s=>Double:2590.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-05-01,s=>Double:3016.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-07-01,s=>Double:3201.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-05-01,s=>Double:1794.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-06-01,s=>Double:3351.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-12-01,s=>Double:2691.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-01-01,s=>Double:2670.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2026-02-01,s=>Double:2649.0,c=>Long:4,d=>Long:1}
+[info]   {month=>String:2025-01-01,s=>Double:1389].0,c=>Long:4,d=>Long..." (ValueKeyedFixtureSpec.scala:60)
+[info] the ops template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   aggregate date: "{"date":"2026-0[8-01","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-02","s":399.49999999999994,"c":4,"d":1}
+[info]   {"date":"2026-08-03","s":399.51,"c":4,"d":1}
+[info]   {"date":"2026-08-04","s":399.52,"c":4,"d":1}
+[info]   {"date":"2026-08-05","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-08-06","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-07","s":399.53999999999996,"c":4,"d":1}
+[info]   {"date":"2026-08-08","s":399.54999999999995,"c":4,"d":1}
+[info]   {"date":"2026-08-09","s":399.56000000000006,"c":4,"d":1}
+[info]   {"date":"2026-08-10","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-08-11","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-08-12","s":399.5799999999999,"c":4,"d":1}
+[info]   {"date":"2026-08-13","s":399.59000000000003,"c":4,"d":1}
+[info]   {"date":"2026-08-14","s":399.6,"c":4,"d":1}
+[info]   {"date":"2026-08-15","s":399.61,"c":4,"d":1}
+[info]   {"date":"2026-08-16","s":399.62,"c":4,"d":1}
+[info]   {"date":"2026-08-17","s":399.62,"c":4,"d":1}
+[info]   {"date":"2026-08-18","s":399.59,"c":4,"d":1}
+[info]   {"date":"2026-08-19","s":399.59999999999997,"c":4,"d":1}
+[info]   {"date":"2026-08-20","s":399.61,"c":4,"d":1}
+[info]   {"date":"2026-08-21","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-08-22","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-08-23","s":399.55,"c":4,"d":1}
+[info]   {"date":"2026-08-24","s":399.56,"c":4,"d":1}
+[info]   {"date":"2026-08-25","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-08-26","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-08-27","s":399.54,"c":4,"d":1}
+[info]   {"date":"2026-08-28","s":399.51,"c":4,"d":1}
+[info]   {"date":"2026-08-29","s":399.48,"c":4,"d":1}
+[info]   {"date":"2026-08-30","s":399.49,"c":4,"d":1}
+[info]   {"date":"2026-08-31","s":399.54,"c":4,"d":1}
+[info]   {"date":"2026-09-01","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-09-02","s":399.47,"c":4,"d":1}
+[info]   {"date":"2026-09-03","s":399.52,"c":4,"d":1}
+[info]   {"date":"2026-09-04","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-09-05","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-09-06","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-09-07","s":399.47,"c":4,"d":1}
+[info]   {"date":"2026-09-08","s":399.56000000000006,"c":4,"d":1}
+[info]   {"date":"2026-09-09","s":399.57,"c":4,"d":1}
+[info]   {"date":"2026-09-10","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-09-11","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-09-12","s":399.54999999999995,"c":4,"d":1}
+[info]   {"date":"2026-09-13","s":399.6,"c":4,"d":1}
+[info]   {"date":"2026-09-14","s":399.65,"c":4,"d":1}
+[info]   {date=>String:2026-08-01,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-02,s=>Double:399.49999999999994,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-03,s=>Double:399.51,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-04,s=>Double:399.52,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-05,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-06,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-07,s=>Double:399.53999999999996,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-08,s=>Double:399.54999999999995,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-09,s=>Double:399.56000000000006,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-10,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-11,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-12,s=>Double:399.5799999999999,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-13,s=>Double:399.59000000000003,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-14,s=>Double:399.6,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-15,s=>Double:399.61,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-16,s=>Double:399.62,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-17,s=>Double:399.62,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-18,s=>Double:399.59,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-19,s=>Double:399.59999999999997,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-20,s=>Double:399.61,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-21,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-22,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-23,s=>Double:399.55,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-24,s=>Double:399.56,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-25,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-26,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-27,s=>Double:399.54,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-28,s=>Double:399.51,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-29,s=>Double:399.48,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-30,s=>Double:399.49,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-31,s=>Double:399.54,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-01,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-02,s=>Double:399.47,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-03,s=>Double:399.52,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-04,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-05,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-06,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-07,s=>Double:399.47,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-08,s=>Double:399.56000000000006,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-09,s=>Double:399.57,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-10,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-11,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-12,s=>Double:399.54999999999995,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-13,s=>Double:399.6,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-14,s=>Double:399.65],c=>Long:4,d=>Long:1..." was not equal to "{"date":"2026-0[9-04","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-09-07","s":399.47,"c":4,"d":1}
+[info]   {"date":"2026-08-25","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-08-04","s":399.52,"c":4,"d":1}
+[info]   {"date":"2026-08-17","s":399.62,"c":4,"d":1}
+[info]   {"date":"2026-08-02","s":399.49999999999994,"c":4,"d":1}
+[info]   {"date":"2026-08-31","s":399.54,"c":4,"d":1}
+[info]   {"date":"2026-08-06","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-03","s":399.51,"c":4,"d":1}
+[info]   {"date":"2026-09-09","s":399.57,"c":4,"d":1}
+[info]   {"date":"2026-08-14","s":399.6,"c":4,"d":1}
+[info]   {"date":"2026-08-09","s":399.56000000000006,"c":4,"d":1}
+[info]   {"date":"2026-08-21","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-09-08","s":399.56000000000006,"c":4,"d":1}
+[info]   {"date":"2026-08-18","s":399.59,"c":4,"d":1}
+[info]   {"date":"2026-08-12","s":399.5799999999999,"c":4,"d":1}
+[info]   {"date":"2026-08-01","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-09-05","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-08-26","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-08-29","s":399.48,"c":4,"d":1}
+[info]   {"date":"2026-09-01","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-08","s":399.54999999999995,"c":4,"d":1}
+[info]   {"date":"2026-08-15","s":399.61,"c":4,"d":1}
+[info]   {"date":"2026-08-19","s":399.59999999999997,"c":4,"d":1}
+[info]   {"date":"2026-08-05","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-09-02","s":399.47,"c":4,"d":1}
+[info]   {"date":"2026-08-11","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-08-07","s":399.53999999999996,"c":4,"d":1}
+[info]   {"date":"2026-08-22","s":399.58000000000004,"c":4,"d":1}
+[info]   {"date":"2026-08-16","s":399.62,"c":4,"d":1}
+[info]   {"date":"2026-09-14","s":399.65,"c":4,"d":1}
+[info]   {"date":"2026-09-10","s":399.58,"c":4,"d":1}
+[info]   {"date":"2026-09-13","s":399.6,"c":4,"d":1}
+[info]   {"date":"2026-08-10","s":399.53,"c":4,"d":1}
+[info]   {"date":"2026-08-28","s":399.51,"c":4,"d":1}
+[info]   {"date":"2026-09-12","s":399.54999999999995,"c":4,"d":1}
+[info]   {"date":"2026-09-06","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-20","s":399.61,"c":4,"d":1}
+[info]   {"date":"2026-08-23","s":399.55,"c":4,"d":1}
+[info]   {"date":"2026-09-03","s":399.52,"c":4,"d":1}
+[info]   {"date":"2026-08-24","s":399.56,"c":4,"d":1}
+[info]   {"date":"2026-08-13","s":399.59000000000003,"c":4,"d":1}
+[info]   {"date":"2026-08-30","s":399.49,"c":4,"d":1}
+[info]   {"date":"2026-09-11","s":399.5,"c":4,"d":1}
+[info]   {"date":"2026-08-27","s":399.54,"c":4,"d":1}
+[info]   {date=>String:2026-09-04,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-07,s=>Double:399.47,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-25,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-04,s=>Double:399.52,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-17,s=>Double:399.62,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-02,s=>Double:399.49999999999994,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-31,s=>Double:399.54,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-06,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-03,s=>Double:399.51,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-09,s=>Double:399.57,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-14,s=>Double:399.6,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-09,s=>Double:399.56000000000006,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-21,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-08,s=>Double:399.56000000000006,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-18,s=>Double:399.59,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-12,s=>Double:399.5799999999999,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-01,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-05,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-26,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-29,s=>Double:399.48,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-01,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-08,s=>Double:399.54999999999995,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-15,s=>Double:399.61,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-19,s=>Double:399.59999999999997,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-05,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-02,s=>Double:399.47,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-11,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-07,s=>Double:399.53999999999996,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-22,s=>Double:399.58000000000004,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-16,s=>Double:399.62,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-14,s=>Double:399.65,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-10,s=>Double:399.58,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-13,s=>Double:399.6,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-10,s=>Double:399.53,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-28,s=>Double:399.51,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-12,s=>Double:399.54999999999995,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-06,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-20,s=>Double:399.61,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-23,s=>Double:399.55,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-03,s=>Double:399.52,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-24,s=>Double:399.56,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-13,s=>Double:399.59000000000003,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-30,s=>Double:399.49,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-09-11,s=>Double:399.5,c=>Long:4,d=>Long:1}
+[info]   {date=>String:2026-08-27,s=>Double:399.54],c=>Long:4,d=>Long:1..." (ValueKeyedFixtureSpec.scala:60)
+[info] the streamer template
+[info] - should give the same JSON from every changed step, as text and as typed cells *** FAILED ***
+[info]   aggregate date: "{"date":"2026-07-[01","s":57.0,"c":1,"d":1}
+[info]   {"date":"2026-07-02","s":112.9,"c":1,"d":1}
+[info]   {"date":"2026-07-03","s":134.15,"c":1,"d":1}
+[info]   {"date":"2026-07-04","s":111.75,"c":1,"d":1}
+[info]   {"date":"2026-07-05","s":117.7,"c":1,"d":1}
+[info]   {"date":"2026-07-06","s":79.05,"c":1,"d":1}
+[info]   {"date":"2026-07-07","s":98.55,"c":1,"d":1}
+[info]   {"date":"2026-07-08","s":114.9,"c":1,"d":1}
+[info]   {"date":"2026-07-09","s":93.75,"c":1,"d":1}
+[info]   {"date":"2026-07-10","s":122.95,"c":1,"d":1}
+[info]   {"date":"2026-07-11","s":120.6,"c":1,"d":1}
+[info]   {"date":"2026-07-12","s":125.4,"c":1,"d":1}
+[info]   {"date":"2026-07-13","s":108.95,"c":1,"d":1}
+[info]   {"date":"2026-07-14","s":107.4,"c":1,"d":1}
+[info]   {"date":"2026-07-15","s":122.25,"c":1,"d":1}
+[info]   {"date":"2026-07-16","s":129.45,"c":1,"d":1}
+[info]   {"date":"2026-07-17","s":103.8,"c":1,"d":1}
+[info]   {"date":"2026-07-18","s":150.5,"c":1,"d":1}
+[info]   {"date":"2026-07-19","s":115.95,"c":1,"d":1}
+[info]   {"date":"2026-07-20","s":116.65,"c":1,"d":1}
+[info]   {"date":"2026-07-21","s":115.1,"c":1,"d":1}
+[info]   {"date":"2026-07-22","s":131.1,"c":1,"d":1}
+[info]   {"date":"2026-07-23","s":159.35,"c":1,"d":1}
+[info]   {"date":"2026-07-24","s":138.9,"c":1,"d":1}
+[info]   {"date":"2026-07-25","s":131.35,"c":1,"d":1}
+[info]   {"date":"2026-07-26","s":123.05,"c":1,"d":1}
+[info]   {"date":"2026-07-27","s":125.5,"c":1,"d":1}
+[info]   {"date":"2026-07-28","s":126.1,"c":1,"d":1}
+[info]   {"date":"2026-07-29","s":138.55,"c":1,"d":1}
+[info]   {"date":"2026-07-30","s":168.8,"c":1,"d":1}
+[info]   {"date":"2026-07-31","s":146.6,"c":1,"d":1}
+[info]   {"date":"2026-08-01","s":167.05,"c":1,"d":1}
+[info]   {"date":"2026-08-02","s":126.7,"c":1,"d":1}
+[info]   {"date":"2026-08-03","s":132.6,"c":1,"d":1}
+[info]   {"date":"2026-08-04","s":135.55,"c":1,"d":1}
+[info]   {"date":"2026-08-05","s":119.65,"c":1,"d":1}
+[info]   {"date":"2026-08-06","s":157.0,"c":1,"d":1}
+[info]   {"date":"2026-08-07","s":178.25,"c":1,"d":1}
+[info]   {"date":"2026-08-08","s":174.75,"c":1,"d":1}
+[info]   {"date":"2026-08-09","s":161.8,"c":1,"d":1}
+[info]   {"date":"2026-08-10","s":114.05,"c":1,"d":1}
+[info]   {"date":"2026-08-11","s":142.65,"c":1,"d":1}
+[info]   {"date":"2026-08-12","s":177.55,"c":1,"d":1}
+[info]   {"date":"2026-08-13","s":137.85,"c":1,"d":1}
+[info]   {"date":"2026-08-14","s":185.95,"c":1,"d":1}
+[info]   {"date":"2026-08-15","s":164.7,"c":1,"d":1}
+[info]   {"date":"2026-08-16","s":169.5,"c":1,"d":1}
+[info]   {"date":"2026-08-17","s":171.95,"c":1,"d":1}
+[info]   {"date":"2026-08-18","s":123.5,"c":1,"d":1}
+[info]   {"date":"2026-08-19","s":185.25,"c":1,"d":1}
+[info]   {"date":"2026-08-20","s":173.55,"c":1,"d":1}
+[info]   {"date":"2026-08-21","s":166.8,"c":1,"d":1}
+[info]   {"date":"2026-08-22","s":194.6,"c":1,"d":1}
+[info]   {"date":"2026-08-23","s":178.95,"c":1,"d":1}
+[info]   {"date":"2026-08-24","s":160.75,"c":1,"d":1}
+[info]   {"date":"2026-08-25","s":159.2,"c":1,"d":1}
+[info]   {"date":"2026-08-26","s":166.1,"c":1,"d":1}
+[info]   {"date":"2026-08-27","s":203.45,"c":1,"d":1}
+[info]   {"date":"2026-08-28","s":201.9,"c":1,"d":1}
+[info]   {"date":"2026-08-29","s":175.45,"c":1,"d":1}
+[info]   {date=>String:2026-07-01,s=>Double:57.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-02,s=>Double:112.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-03,s=>Double:134.15,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-04,s=>Double:111.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-05,s=>Double:117.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-06,s=>Double:79.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-07,s=>Double:98.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-08,s=>Double:114.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-09,s=>Double:93.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-10,s=>Double:122.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-11,s=>Double:120.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-12,s=>Double:125.4,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-13,s=>Double:108.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-14,s=>Double:107.4,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-15,s=>Double:122.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-16,s=>Double:129.45,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-17,s=>Double:103.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-18,s=>Double:150.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-19,s=>Double:115.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-20,s=>Double:116.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-21,s=>Double:115.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-22,s=>Double:131.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-23,s=>Double:159.35,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-24,s=>Double:138.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-25,s=>Double:131.35,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-26,s=>Double:123.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-27,s=>Double:125.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-28,s=>Double:126.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-29,s=>Double:138.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-30,s=>Double:168.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-31,s=>Double:146.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-01,s=>Double:167.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-02,s=>Double:126.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-03,s=>Double:132.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-04,s=>Double:135.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-05,s=>Double:119.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-06,s=>Double:157.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-07,s=>Double:178.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-08,s=>Double:174.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-09,s=>Double:161.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-10,s=>Double:114.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-11,s=>Double:142.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-12,s=>Double:177.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-13,s=>Double:137.85,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-14,s=>Double:185.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-15,s=>Double:164.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-16,s=>Double:169.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-17,s=>Double:171.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-18,s=>Double:123.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-19,s=>Double:185.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-20,s=>Double:173.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-21,s=>Double:166.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-22,s=>Double:194.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-23,s=>Double:178.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-24,s=>Double:160.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-25,s=>Double:159.2,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-26,s=>Double:166.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-27,s=>Double:203.45,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-28,s=>Double:201.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-29,s=>Double:175.4]5,c=>Long:1,d=>Long:..." was not equal to "{"date":"2026-07-[31","s":146.6,"c":1,"d":1}
+[info]   {"date":"2026-07-27","s":125.5,"c":1,"d":1}
+[info]   {"date":"2026-08-21","s":166.8,"c":1,"d":1}
+[info]   {"date":"2026-08-25","s":159.2,"c":1,"d":1}
+[info]   {"date":"2026-07-13","s":108.95,"c":1,"d":1}
+[info]   {"date":"2026-08-17","s":171.95,"c":1,"d":1}
+[info]   {"date":"2026-07-24","s":138.9,"c":1,"d":1}
+[info]   {"date":"2026-07-12","s":125.4,"c":1,"d":1}
+[info]   {"date":"2026-07-17","s":103.8,"c":1,"d":1}
+[info]   {"date":"2026-08-13","s":137.85,"c":1,"d":1}
+[info]   {"date":"2026-08-27","s":203.45,"c":1,"d":1}
+[info]   {"date":"2026-07-21","s":115.1,"c":1,"d":1}
+[info]   {"date":"2026-07-26","s":123.05,"c":1,"d":1}
+[info]   {"date":"2026-08-14","s":185.95,"c":1,"d":1}
+[info]   {"date":"2026-08-09","s":161.8,"c":1,"d":1}
+[info]   {"date":"2026-08-18","s":123.5,"c":1,"d":1}
+[info]   {"date":"2026-08-12","s":177.55,"c":1,"d":1}
+[info]   {"date":"2026-07-11","s":120.6,"c":1,"d":1}
+[info]   {"date":"2026-08-01","s":167.05,"c":1,"d":1}
+[info]   {"date":"2026-07-08","s":114.9,"c":1,"d":1}
+[info]   {"date":"2026-08-26","s":166.1,"c":1,"d":1}
+[info]   {"date":"2026-08-29","s":175.45,"c":1,"d":1}
+[info]   {"date":"2026-08-08","s":174.75,"c":1,"d":1}
+[info]   {"date":"2026-07-03","s":134.15,"c":1,"d":1}
+[info]   {"date":"2026-08-15","s":164.7,"c":1,"d":1}
+[info]   {"date":"2026-07-25","s":131.35,"c":1,"d":1}
+[info]   {"date":"2026-08-19","s":185.25,"c":1,"d":1}
+[info]   {"date":"2026-07-04","s":111.75,"c":1,"d":1}
+[info]   {"date":"2026-08-05","s":119.65,"c":1,"d":1}
+[info]   {"date":"2026-07-02","s":112.9,"c":1,"d":1}
+[info]   {"date":"2026-08-04","s":135.55,"c":1,"d":1}
+[info]   {"date":"2026-08-11","s":142.65,"c":1,"d":1}
+[info]   {"date":"2026-07-29","s":138.55,"c":1,"d":1}
+[info]   {"date":"2026-07-20","s":116.65,"c":1,"d":1}
+[info]   {"date":"2026-07-01","s":57.0,"c":1,"d":1}
+[info]   {"date":"2026-08-02","s":126.7,"c":1,"d":1}
+[info]   {"date":"2026-07-30","s":168.8,"c":1,"d":1}
+[info]   {"date":"2026-07-05","s":117.7,"c":1,"d":1}
+[info]   {"date":"2026-08-07","s":178.25,"c":1,"d":1}
+[info]   {"date":"2026-08-22","s":194.6,"c":1,"d":1}
+[info]   {"date":"2026-08-16","s":169.5,"c":1,"d":1}
+[info]   {"date":"2026-07-28","s":126.1,"c":1,"d":1}
+[info]   {"date":"2026-07-09","s":93.75,"c":1,"d":1}
+[info]   {"date":"2026-07-15","s":122.25,"c":1,"d":1}
+[info]   {"date":"2026-08-06","s":157.0,"c":1,"d":1}
+[info]   {"date":"2026-08-10","s":114.05,"c":1,"d":1}
+[info]   {"date":"2026-07-22","s":131.1,"c":1,"d":1}
+[info]   {"date":"2026-08-28","s":201.9,"c":1,"d":1}
+[info]   {"date":"2026-07-07","s":98.55,"c":1,"d":1}
+[info]   {"date":"2026-08-03","s":132.6,"c":1,"d":1}
+[info]   {"date":"2026-07-19","s":115.95,"c":1,"d":1}
+[info]   {"date":"2026-07-06","s":79.05,"c":1,"d":1}
+[info]   {"date":"2026-07-10","s":122.95,"c":1,"d":1}
+[info]   {"date":"2026-07-23","s":159.35,"c":1,"d":1}
+[info]   {"date":"2026-07-14","s":107.4,"c":1,"d":1}
+[info]   {"date":"2026-07-18","s":150.5,"c":1,"d":1}
+[info]   {"date":"2026-08-20","s":173.55,"c":1,"d":1}
+[info]   {"date":"2026-08-23","s":178.95,"c":1,"d":1}
+[info]   {"date":"2026-07-16","s":129.45,"c":1,"d":1}
+[info]   {"date":"2026-08-24","s":160.75,"c":1,"d":1}
+[info]   {date=>String:2026-07-31,s=>Double:146.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-27,s=>Double:125.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-21,s=>Double:166.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-25,s=>Double:159.2,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-13,s=>Double:108.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-17,s=>Double:171.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-24,s=>Double:138.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-12,s=>Double:125.4,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-17,s=>Double:103.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-13,s=>Double:137.85,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-27,s=>Double:203.45,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-21,s=>Double:115.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-26,s=>Double:123.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-14,s=>Double:185.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-09,s=>Double:161.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-18,s=>Double:123.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-12,s=>Double:177.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-11,s=>Double:120.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-01,s=>Double:167.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-08,s=>Double:114.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-26,s=>Double:166.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-29,s=>Double:175.45,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-08,s=>Double:174.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-03,s=>Double:134.15,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-15,s=>Double:164.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-25,s=>Double:131.35,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-19,s=>Double:185.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-04,s=>Double:111.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-05,s=>Double:119.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-02,s=>Double:112.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-04,s=>Double:135.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-11,s=>Double:142.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-29,s=>Double:138.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-20,s=>Double:116.65,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-01,s=>Double:57.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-02,s=>Double:126.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-30,s=>Double:168.8,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-05,s=>Double:117.7,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-07,s=>Double:178.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-22,s=>Double:194.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-16,s=>Double:169.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-28,s=>Double:126.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-09,s=>Double:93.75,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-15,s=>Double:122.25,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-06,s=>Double:157.0,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-10,s=>Double:114.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-22,s=>Double:131.1,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-28,s=>Double:201.9,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-07,s=>Double:98.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-03,s=>Double:132.6,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-19,s=>Double:115.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-06,s=>Double:79.05,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-10,s=>Double:122.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-23,s=>Double:159.35,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-14,s=>Double:107.4,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-18,s=>Double:150.5,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-20,s=>Double:173.55,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-23,s=>Double:178.95,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-07-16,s=>Double:129.45,c=>Long:1,d=>Long:1}
+[info]   {date=>String:2026-08-24,s=>Double:160.7]5,c=>Long:1,d=>Long:..." (ValueKeyedFixtureSpec.scala:60)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedSameHashSpec:
+[info] the values themselves
+[info] - should be distinct and share one hash code (guard)
+[info] - should be distinct, at most two to a hash code, and share one bucket of a hashed collection (guard)
+[info] each value-keyed step
+[info] - should run aggregate group by over values that share one hash code in about the time of ordinary values
+[info] - should run aggregate count_distinct over values that share one hash code in about the time of ordinary values
+[info] - should run groupby over values that share one hash code in about the time of ordinary values
+[info] - should run pivot index over values that share one hash code in about the time of ordinary values
+[info] - should run window partition over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe first over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe last over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe whole row over values that share one hash code in about the time of ordinary values
+08:32:39,198 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:32:39,198 |-INFO in ch.qos.logback.classic.util.ContextInitializer@512da3f - No custom configurators were discovered as a service.
+08:32:39,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@512da3f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:39,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@512da3f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:32:39,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:32:39,202 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:32:39,249 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:32:39,252 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ddfa0e - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:32:39,252 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:32:39,257 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:32:39,258 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ddfa0e - value "plain" substituted for "${LOG_APPENDER}"
+08:32:39,258 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:32:39,258 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:32:39,258 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:32:39,262 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:32:39,280 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:32:39,280 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:32:39,280 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:32:39,280 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ddfa0e - value "INFO" substituted for "${LOG_LEVEL}"
+08:32:39,280 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:32:39,280 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15ddfa0e - value "plain" substituted for "${LOG_APPENDER}"
+08:32:39,281 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:32:39,281 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@759ba1be - End of configuration.
+08:32:39,281 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3b4caf39 - Registering current configuration as safe fallback point
+08:32:39,284 |-INFO in ch.qos.logback.classic.util.ContextInitializer@512da3f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 82 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should run join inner over values that share one hash code in about the time of ordinary values
+[info] - should run join left (row cap) over values that share one hash code in about the time of ordinary values
+[info] - should run lookup over values that share one hash code in about the time of ordinary values
+[info] - should run fillnull mode over values that share one hash code in about the time of ordinary values
+[info] - should run assert unique over values that share one hash code in about the time of ordinary values
+[info] - should group by Long values that share one hash code in about the time of ordinary values
+[info] a join
+[info] - should match values whose hash codes are different but share one bucket in about the time of ordinary values
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 9 seconds, 259 milliseconds.
+[info] Total number of tests run: 61
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 52, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.ValueGroupsSpec
+[error] 	com.helio.domain.steps.ValueKeyedDifferentialSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 11 s, cache 87%, 27 disk cache hits, 4 onsite tasks

@@ -94,17 +94,13 @@ final case class LookupStep(
     val nulls: Map[String, Any] = outputs.map(c => mapping(c) -> (null: Any)).toMap
 
     def apply(refRows: Seq[Map[String, Any]]): Seq[Map[String, Any]] = {
-      val refIndex: Map[Any, Seq[Map[String, Any]]] =
-        refRows.groupBy(_.getOrElse(lookupKey, null))
+      val refIndex = ValueGroups(refRows, keepRows = false)(_.getOrElse(lookupKey, null))
       rows.map { leftRow =>
-        val key = leftRow.getOrElse(sourceKey, null)
-        refIndex.get(key) match {
-          case Some(matches) if matches.nonEmpty =>
-            val firstMatch = matches.head
-            leftRow ++ outputs.map(c => mapping(c) -> firstMatch.getOrElse(c, null)).toMap
-          case _ =>
-            leftRow ++ nulls
-        }
+        val group = refIndex.get(leftRow.getOrElse(sourceKey, null))
+        if (group != null) {
+          val firstMatch = group.first
+          leftRow ++ outputs.map(c => mapping(c) -> firstMatch.getOrElse(c, null)).toMap
+        } else leftRow ++ nulls
       }
     }
 

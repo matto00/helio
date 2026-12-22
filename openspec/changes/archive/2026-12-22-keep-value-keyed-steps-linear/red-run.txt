@@ -1,0 +1,82 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedSameHashSpec:
+[info] the values themselves
+[info] - should be distinct and share one hash code (guard)
+[info] - should be distinct, at most two to a hash code, and share one bucket of a hashed collection (guard)
+[info] each value-keyed step
+[info] - should run aggregate group by over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   aggregate group by: chosen names took 2864 ms of CPU, ordinary names 16 ms (allowed 115 ms): 2863.864412 was not less than or equal to 115.455596 (CpuTime.scala:26)
+[info] - should run aggregate count_distinct over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   aggregate count_distinct: chosen names took 458 ms of CPU, ordinary names 6 ms (allowed 74 ms): 457.670696 was not less than or equal to 73.86947599999999 (CpuTime.scala:26)
+[info] - should run groupby over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   groupby: chosen names took 2868 ms of CPU, ordinary names 12 ms (allowed 99 ms): 2868.494346 was not less than or equal to 98.978072 (CpuTime.scala:26)
+[info] - should run pivot index over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   pivot index: chosen names took 2871 ms of CPU, ordinary names 24 ms (allowed 146 ms): 2871.340884 was not less than or equal to 145.971064 (CpuTime.scala:26)
+[info] - should run window partition over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   window partition: chosen names took 3171 ms of CPU, ordinary names 21 ms (allowed 134 ms): 3170.910971 was not less than or equal to 134.0476 (CpuTime.scala:26)
+[info] - should run dedupe first over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   dedupe first: chosen names took 1261 ms of CPU, ordinary names 5 ms (allowed 71 ms): 1260.641219 was not less than or equal to 70.801484 (CpuTime.scala:26)
+[info] - should run dedupe last over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   dedupe last: chosen names took 1427 ms of CPU, ordinary names 7 ms (allowed 78 ms): 1426.867723 was not less than or equal to 78.015008 (CpuTime.scala:26)
+[info] - should run dedupe whole row over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   dedupe whole row: chosen names took 2897 ms of CPU, ordinary names 8 ms (allowed 83 ms): 2897.311432 was not less than or equal to 83.074184 (CpuTime.scala:26)
+07:27:28,709 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+07:27:28,710 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d76e73c - No custom configurators were discovered as a service.
+07:27:28,710 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d76e73c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:27:28,710 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d76e73c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:27:28,712 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+07:27:28,713 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+07:27:28,748 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+07:27:28,750 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14dae542 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+07:27:28,750 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+07:27:28,755 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+07:27:28,756 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14dae542 - value "plain" substituted for "${LOG_APPENDER}"
+07:27:28,756 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+07:27:28,756 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+07:27:28,756 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+07:27:28,759 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+07:27:28,773 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+07:27:28,773 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+07:27:28,773 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+07:27:28,773 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14dae542 - value "INFO" substituted for "${LOG_LEVEL}"
+07:27:28,773 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+07:27:28,773 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@14dae542 - value "plain" substituted for "${LOG_APPENDER}"
+07:27:28,773 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+07:27:28,774 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@200a9ea0 - End of configuration.
+07:27:28,774 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@724b65c0 - Registering current configuration as safe fallback point
+07:27:28,776 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1d76e73c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 64 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should run join inner over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   join inner: chosen names took 3399 ms of CPU, ordinary names 22 ms (allowed 138 ms): 3398.653629 was not less than or equal to 137.77918 (CpuTime.scala:26)
+[info] - should run join left (row cap) over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   join left (row cap): chosen names took 3713 ms of CPU, ordinary names 19 ms (allowed 126 ms): 3713.184424 was not less than or equal to 126.252232 (CpuTime.scala:26)
+[info] - should run lookup over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   lookup: chosen names took 3163 ms of CPU, ordinary names 15 ms (allowed 109 ms): 3162.575806 was not less than or equal to 109.175776 (CpuTime.scala:26)
+[info] - should run fillnull mode over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   fillnull mode: chosen names took 868 ms of CPU, ordinary names 5 ms (allowed 72 ms): 867.870379 was not less than or equal to 71.67918 (CpuTime.scala:26)
+[info] - should run assert unique over values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   assert unique: chosen names took 425 ms of CPU, ordinary names 2 ms (allowed 58 ms): 425.089188 was not less than or equal to 58.258336 (CpuTime.scala:26)
+[info] - should group by Long values that share one hash code in about the time of ordinary values *** FAILED ***
+[info]   aggregate Long: chosen names took 3109 ms of CPU, ordinary names 9 ms (allowed 84 ms): 3109.093612 was not less than or equal to 84.236996 (CpuTime.scala:26)
+[info] a join
+[info] - should match values whose hash codes are different but share one bucket in about the time of ordinary values *** FAILED ***
+[info]   join, one bucket: chosen names took 833 ms of CPU, ordinary names 13 ms (allowed 101 ms): 832.637172 was not less than or equal to 100.65966800000001 (CpuTime.scala:26)
+[info] [hel1468-guard] ScalaTest summary: failed=15 aborted=0 unreadable=0
+[info] Run completed in 35 seconds, 322 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 15, canceled 0, ignored 0, pending 0
+[info] *** 15 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.ValueKeyedSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 37 s, cache 93%, 27 disk cache hits, 2 onsite tasks
