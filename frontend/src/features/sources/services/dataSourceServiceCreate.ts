@@ -11,6 +11,8 @@ import type { RestPaginationBody } from "../pagination/restPagination";
 interface CreateSourceResponse {
   source: DataSource;
   fetchError: string | null;
+  /** HEL-861: set when the source holds more rows than a run reads; absent otherwise (never null). */
+  rowCapNotice?: string;
 }
 
 // Wire shape for REST connector config in inference / create-source bodies.

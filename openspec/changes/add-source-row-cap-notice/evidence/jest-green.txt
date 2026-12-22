@@ -1,0 +1,7 @@
+
+Test Suites: 82 passed, 82 total
+Tests:       790 passed, 790 total
+Snapshots:   0 total
+Time:        8.727 s, estimated 12 s
+Ran all test suites matching features/sources|features/toasts.
+Test results written to: ../openspec/changes/add-source-row-cap-notice/evidence/jest-green.json

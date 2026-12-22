@@ -1,0 +1,168 @@
+
+Running 30 tests using 2 workers
+
+[1A[2K[1/30] [dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:40:7 › HEL-1079 dataset management UI — real backend › creates a dataset with 3 fields via keyboard input and the declared schema matches
+[1A[2K[2/30] [dev] › e2e/hel1899-rest-form-pagination.spec.ts:90:7 › HEL-1899 REST form pagination, live › a configured style reaches infer, create and the stored row exactly; no key when unset
+[1A[2K[dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:40:7 › HEL-1079 dataset management UI — real backend › creates a dataset with 3 fields via keyboard input and the declared schema matches
+[HEL-1300 e2e] throwaway user: hel1079-create-1797946254446-14882@example.test
+
+[1A[2K[dev] › e2e/hel1899-rest-form-pagination.spec.ts:90:7 › HEL-1899 REST form pagination, live › a configured style reaches infer, create and the stored row exactly; no key when unset
+[HEL-1300 e2e] throwaway user: hel1899-paging-1797946254447-59048@example.test
+
+[1A[2K[3/30] [dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:97:7 › HEL-1079 dataset management UI — real backend › retyping a field to an incompatible type surfaces the 409 reason inline, editor stays open
+[1A[2K[dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:97:7 › HEL-1079 dataset management UI — real backend › retyping a field to an incompatible type surfaces the 409 reason inline, editor stays open
+[HEL-1300 e2e] throwaway user: hel1079-retype-reject-1797946261381-60791@example.test
+
+[1A[2K[4/30] [dev] › e2e/hel2034-button-groups.spec.ts:27:7 › HEL-2034 button groups › dataset schema Save and the Rows toolbar are one height with one gap
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:27:7 › HEL-2034 button groups › dataset schema Save and the Rows toolbar are one height with one gap
+[HEL-1300 e2e] throwaway user: hel2034-groups-1797946264085-99045@example.test
+
+[1A[2K[5/30] [dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:129:7 › HEL-1079 dataset management UI — real backend › dropping a field on a non-empty dataset requires confirmation, then the field's data is gone
+[1A[2K[dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:129:7 › HEL-1079 dataset management UI — real backend › dropping a field on a non-empty dataset requires confirmation, then the field's data is gone
+[HEL-1300 e2e] throwaway user: hel1079-drop-confirm-1797946267479-76467@example.test
+
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:27:7 › HEL-2034 button groups › dataset schema Save and the Rows toolbar are one height with one gap
+M|light|group boxes|{"Save schema":{"left":1114,"right":1235,"top":483,"bottom":515,"width":121,"height":32},"Add row":{"left":349,"right":430,"top":561,"bottom":593,"width":81,"height":32},"Refresh":{"left":438,"right":515,"top":561,"bottom":593,"width":77,"height":32},"Prev":{"left":1063,"right":1120,"top":561,"bottom":593,"width":57,"height":32},"Next":{"left":1178,"right":1235,"top":561,"bottom":593,"width":57,"height":32}}
+
+[1A[2KM|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]
+
+[1A[2KM|light|schema section to rows section|12
+
+[1A[2KM|light|group boxes|{"Save schema":{"left":224,"right":345,"top":527,"bottom":559,"width":121,"height":32},"Add row":{"left":45,"right":126,"top":605,"bottom":637,"width":81,"height":32},"Refresh":{"left":134,"right":211,"top":605,"bottom":637,"width":77,"height":32},"Prev":{"left":173,"right":230,"top":645,"bottom":677,"width":57,"height":32},"Next":{"left":288,"right":345,"top":645,"bottom":677,"width":57,"height":32}}
+
+[1A[2KM|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]
+
+[1A[2KM|light|schema section to rows section|12
+
+[1A[2K[6/30] [dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:186:7 › HEL-1079 dataset management UI — real backend › adding a required field with no default to a non-empty dataset blocks submit, no request sent
+[1A[2K[dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:186:7 › HEL-1079 dataset management UI — real backend › adding a required field with no default to a non-empty dataset blocks submit, no request sent
+[HEL-1300 e2e] throwaway user: hel1079-block-required-1797946273633-36760@example.test
+
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:27:7 › HEL-2034 button groups › dataset schema Save and the Rows toolbar are one height with one gap
+M|dark|group boxes|{"Save schema":{"left":1114,"right":1235,"top":483,"bottom":515,"width":121,"height":32},"Add row":{"left":349,"right":430,"top":561,"bottom":593,"width":81,"height":32},"Refresh":{"left":438,"right":515,"top":561,"bottom":593,"width":77,"height":32},"Prev":{"left":1063,"right":1120,"top":561,"bottom":593,"width":57,"height":32},"Next":{"left":1178,"right":1235,"top":561,"bottom":593,"width":57,"height":32}}
+
+[1A[2KM|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]
+
+[1A[2KM|dark|schema section to rows section|12
+
+[1A[2KM|dark|group boxes|{"Save schema":{"left":224,"right":345,"top":527,"bottom":559,"width":121,"height":32},"Add row":{"left":45,"right":126,"top":605,"bottom":637,"width":81,"height":32},"Refresh":{"left":134,"right":211,"top":605,"bottom":637,"width":77,"height":32},"Prev":{"left":173,"right":230,"top":645,"bottom":677,"width":57,"height":32},"Next":{"left":288,"right":345,"top":645,"bottom":677,"width":57,"height":32}}
+
+[1A[2KM|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]
+
+[1A[2KM|dark|schema section to rows section|12
+
+[1A[2K[7/30] [dev] › e2e/hel2034-button-groups.spec.ts:74:7 › HEL-2034 button groups › SQL form: three buttons at one height, row aligned to the fields' edges
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:74:7 › HEL-2034 button groups › SQL form: three buttons at one height, row aligned to the fields' edges
+[HEL-1300 e2e] throwaway user: hel2034-sqlrow-1797946280061-43093@example.test
+
+[1A[2K[8/30] [dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:228:7 › HEL-1079 dataset management UI — real backend › a confirmed drop combined with a rejected retype in the same submission leaves BOTH fields on screen
+[1A[2K[dev] › e2e/hel1079-dataset-management-ui-live.spec.ts:228:7 › HEL-1079 dataset management UI — real backend › a confirmed drop combined with a rejected retype in the same submission leaves BOTH fields on screen
+[HEL-1300 e2e] throwaway user: hel1079-combined-retype-drop-reject-1797946280274-27162@example.test
+
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:74:7 › HEL-2034 button groups › SQL form: three buttons at one height, row aligned to the fields' edges
+M|light 1280|sql row|{"fieldLeft":391,"fieldRight":889,"buttons":[{"name":"Infer schema","left":391,"right":511,"height":32},{"name":"Test connection","left":519,"right":656,"height":32},{"name":"Create source","left":762,"right":889,"height":32}]}
+
+[1A[2K[9/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797946287867-10943@example.test
+
+[1A[2K[dev] › e2e/hel2034-button-groups.spec.ts:74:7 › HEL-2034 button groups › SQL form: three buttons at one height, row aligned to the fields' edges
+M|light 390|sql row|{"fieldLeft":40,"fieldRight":350,"buttons":[{"name":"Infer schema","left":40,"right":160,"height":32},{"name":"Test connection","left":168,"right":305,"height":32},{"name":"Create source","left":223,"right":350,"height":32}]}
+
+[1A[2KM|dark 1280|sql row|{"fieldLeft":391,"fieldRight":889,"buttons":[{"name":"Infer schema","left":391,"right":511,"height":32},{"name":"Test connection","left":519,"right":656,"height":32},{"name":"Create source","left":762,"right":889,"height":32}]}
+
+[1A[2KM|dark 390|sql row|{"fieldLeft":40,"fieldRight":350,"buttons":[{"name":"Infer schema","left":40,"right":160,"height":32},{"name":"Test connection","left":168,"right":305,"height":32},{"name":"Create source","left":223,"right":350,"height":32}]}
+
+[1A[2K[10/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797946297967-91217@example.test
+
+[1A[2K[11/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797946298043-17810@example.test
+
+[1A[2K[12/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797946307031-86015@example.test
+
+[1A[2K[13/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1797946308604-63042@example.test
+
+[1A[2K[14/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1797946315923-50425@example.test
+
+[1A[2K[15/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:20:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797946317157-72171@example.test
+
+[1A[2K[16/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797946322904-20763@example.test
+
+[1A[2K[17/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797946326122-16163@example.test
+
+[1A[2K[18/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1797946333423-22849@example.test
+
+[1A[2K[19/30] [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works
+[1A[2K[dev] › e2e/hel514-google-sheets-connector-list.spec.ts:114:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797946334873-79265@example.test
+
+[1A[2K[20/30] [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay
+[1A[2K[dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1797946341105-99630@example.test
+
+[1A[2K[21/30] [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+[1A[2K[dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797946344533-46810@example.test
+
+[1A[2K[22/30] [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light
+[1A[2K[dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: light
+[HEL-1300 e2e] throwaway user: hel527-indicator-light-1797946347660-95064@example.test
+
+[1A[2KHEL527-INDICATOR {"theme":"light","indicator":"rgb(239, 236, 230)","backdrop":"rgb(255, 255, 255)","ratio":1.1790493202689154}
+
+[1A[2K[23/30] [dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark
+[1A[2K[dev] › e2e/hel527-bigquery-source.spec.ts:27:9 › HEL-527 BigQuery source form › the selected read mode is visible on the modal: dark
+[HEL-1300 e2e] throwaway user: hel527-indicator-dark-1797946352136-46954@example.test
+
+[1A[2KHEL527-INDICATOR {"theme":"dark","indicator":"rgb(22, 21, 20)","backdrop":"rgb(38, 35, 32)","ratio":1.1669164125647125}
+
+[1A[2K[24/30] [dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input
+[1A[2K[dev] › e2e/hel527-bigquery-source.spec.ts:53:7 › HEL-527 BigQuery source form › a failed save empties the key and the file input
+[HEL-1300 e2e] throwaway user: hel527-failsave-1797946356902-87008@example.test
+
+[1A[2K[25/30] [dev] › e2e/hel527-bigquery-source.spec.ts:91:7 › HEL-527 BigQuery source form › the BigQuery tile shows the BigQuery form with no Preview schema step
+[1A[2K[dev] › e2e/hel527-bigquery-source.spec.ts:91:7 › HEL-527 BigQuery source form › the BigQuery tile shows the BigQuery form with no Preview schema step
+[HEL-1300 e2e] throwaway user: hel527-form-1797946361821-39053@example.test
+
+[1A[2K[26/30] [dev] › e2e/hel527-bigquery-source.spec.ts:109:7 › HEL-527 BigQuery source form › a malformed key gets a 400 that does not echo it
+[1A[2K[dev] › e2e/hel527-bigquery-source.spec.ts:109:7 › HEL-527 BigQuery source form › a malformed key gets a 400 that does not echo it
+[HEL-1300 e2e] throwaway user: hel527-badkey-1797946366591-28355@example.test
+
+[1A[2K[27/30] [dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+[1A[2K[dev] › e2e/hel514-google-sheets-return.spec.ts:23:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797946367633-63520@example.test
+
+[1A[2K[28/30] [dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab
+[1A[2K[dev] › e2e/hel514-google-sheets-return.spec.ts:102:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1797946388796-62224@example.test
+
+[1A[2K[HEL-1300 e2e] throwaway user: hel514-owner-b-1797946394740-80394@example.test
+
+[1A[2K[29/30] [dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state
+[1A[2K[dev] › e2e/hel514-google-sheets-return.spec.ts:134:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1797946396516-86047@example.test
+
+[1A[2K[30/30] [dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure
+[1A[2K[dev] › e2e/hel514-google-sheets-return.spec.ts:160:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure
+[HEL-1300 e2e] throwaway user: hel514-api-1797946402044-26907@example.test
+
+userCleanup: removed 0 of 31 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 31 recorded throwaway user(s)
+[1A[2K  30 passed (2.5m)

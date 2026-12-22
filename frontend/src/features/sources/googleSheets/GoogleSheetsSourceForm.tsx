@@ -15,6 +15,7 @@ import type { ConnectorBrand } from "../../connectors/connectorBrands";
 import { useToast } from "../../toasts/hooks/useToast";
 import { createRestSource } from "../services/dataSourceService";
 import { fetchSources, setSelectedSourceId } from "../state/sourcesSlice";
+import { rowCapNoticeToast } from "../utils/rowCapNoticeToast";
 import { ConnectorSelectField } from "../ui/forms/ConnectorSelectField";
 import "../ui/AddSourceModal.css";
 import "./GoogleSheetsGrantPanel.css";
@@ -167,11 +168,13 @@ export function GoogleSheetsSourceForm({
 
     setCreating(true);
     try {
-      const { source, fetchError } = await createRestSource(name.trim(), {
+      const { source, fetchError, rowCapNotice } = await createRestSource(name.trim(), {
         connectorId: connector.id,
         parameters: { spreadsheetId, tab: tab.trim(), range: range.trim() },
       });
       void dispatch(fetchSources());
+      // HEL-2225: the server's row-limit advisory, kept until dismissed; it outlives this form either way.
+      const rowCapToast = rowCapNoticeToast(rowCapNotice);
       if (!mounted.current) {
         // The user picked another tile or closed the modal while this ran: the source exists, so say so where they are now. No
         // onClose (it would close a modal they are typing in, or a reopened one), no onCreated (the host would advance under a user
@@ -184,6 +187,7 @@ export function GoogleSheetsSourceForm({
               }
             : { variant: "success", message: `Data source "${source.name}" created.` },
         );
+        if (rowCapToast) pushToast(rowCapToast);
         return;
       }
       dispatch(setSelectedSourceId(source.id));
@@ -194,6 +198,7 @@ export function GoogleSheetsSourceForm({
         void grant.refresh();
       } else {
         pushToast({ variant: "success", message: `Data source "${source.name}" created.` });
+        if (rowCapToast) pushToast(rowCapToast);
         onCreated(source.id);
         onClose();
       }

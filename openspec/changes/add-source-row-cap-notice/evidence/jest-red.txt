@@ -1,0 +1,249 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.rowCapNotice.test.tsx
+  ● GoogleSheetsSourceForm create over the row cap (HEL-2225) › shows the rowCapNotice verbatim as a warning that stays, beside the created toast
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "1", "message": "Data source \"Budget\" created.", "variant": "success"}]
+
+      84 |       expect.objectContaining({ variant: "success", message: 'Data source "Budget" created.' }),
+      85 |     );
+    > 86 |     expect(toasts).toContainEqual(
+         |                    ^
+      87 |       expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      88 |     );
+      89 |   });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.rowCapNotice.test.tsx:86:20)
+
+  ● GoogleSheetsSourceForm create over the row cap (HEL-2225) › a create finishing after the form was left still shows the notice
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "2", "message": "Data source \"Budget\" created.", "variant": "success"}]
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div />[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      100 |     resolveCreate({ source: SOURCE, rowCapNotice: NOTICE } as never);
+      101 |     await waitFor(() =>
+    > 102 |       expect(store.getState().toasts.items).toContainEqual(
+          |                                             ^
+      103 |         expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      104 |       ),
+      105 |     );
+
+      at src/features/sources/googleSheets/GoogleSheetsSourceForm.rowCapNotice.test.tsx:102:45
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+FAIL src/features/sources/ui/AddSourceModal.rowCapNotice.test.tsx
+  ● AddSourceModal create over the row cap (HEL-2225) › REST: shows the rowCapNotice verbatim as a warning that stays, beside the created toast
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "1", "message": "Data source \"Sales API\" created.", "variant": "success"}]
+
+      125 |       expect.objectContaining({ variant: "success", message: 'Data source "Sales API" created.' }),
+      126 |     );
+    > 127 |     expect(toasts).toContainEqual(
+          |                    ^
+      128 |       expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      129 |     );
+      130 |   });
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.rowCapNotice.test.tsx:127:20)
+
+  ● AddSourceModal create over the row cap (HEL-2225) › BigQuery: shows the rowCapNotice verbatim as a warning that stays, beside the created toast
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "3", "message": "Data source \"Events\" created.", "variant": "success"}]
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<dialog[39m
+            [33maria-label[39m=[32m"Add data source"[39m
+            [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+            [33mopen[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__inner"[39m
+            [36m>[39m
+              [36m<header[39m
+                [33mclass[39m=[32m"ui-modal__header"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-modal__header-text"[39m
+                [36m>[39m
+                  [36m<h2[39m
+                    [33maria-live[39m=[32m"polite"[39m
+                    [33mclass[39m=[32m"ui-modal__title"[39m
+                    [33mtabindex[39m=[32m"-1"[39m
+                  [36m>[39m
+                    [0mAdd data source[0m
+                  [36m</h2>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"Close"[39m
+                  [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                  [33mtitle[39m=[32m"Close"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-x"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"16"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"16"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M18 6 6 18"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 6 12 12"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</header>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__body"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"add-source-modal__stack"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"add-source-modal__field"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"add-source-modal__label"[39m
+                    [36m>[39m
+                      [0mSource type[0m
+                    [36m</span>[39m
+                    [36m<div[39m
+                      [33maria-label[39m=[32m"Source type"[39m
+                      [33mclass[39m=[32m"ui-tiles"[39m
+                      [33mrole[39m=[32m"radiogroup"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33maria-checked[39m=[32m"false"[39m
+                        [33mclass[39m=[32m"ui-tile"[39m
+                        [33mrole[39m=[32m"radio"[39m
+                        [33mtabindex[39m=[32m"-1"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"ui-tile__icon"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-globe"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"20"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"20"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<circle[39m
+                              [33mcx[39m=[32m"12"[39m
+                              [33mcy[39m=[32m"12"[39m
+                              [33mr[39m=[32m"10"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M2 12h20"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</span>[39m
+                        [36m<span[39m
+                          [33mclass[39m=[32m"ui-tile__label"[39m
+                        [36m>[39m
+                          [0mREST API[0m
+                        [36m</span>[39m
+                      [36m</button>[39m
+                      [36m<button[39m
+                        [33maria-checked[39m=[32m"false"[39m
+                        [33mclass[39m=[32m"ui-tile"[39m
+                        [33mrole[39m=[32m"radio"[39m
+                        [33mtabindex[39m=[32m"-1"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [36m<span[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"ui-tile__icon"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-file-spreadsheet"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"20"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwid...
+
+      149 |     const store = await createBigQuery();
+      150 |     await waitFor(() =>
+    > 151 |       expect(store.getState().toasts.items).toContainEqual(
+          |                                             ^
+      152 |         expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      153 |       ),
+      154 |     );
+
+      at src/features/sources/ui/AddSourceModal.rowCapNotice.test.tsx:151:45
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 2 failed, 2 total
+Tests:       4 failed, 5 passed, 9 total
+Snapshots:   0 total
+Time:        4.131 s, estimated 9 s
+Ran all test suites matching rowCapNotice.
+Test results written to: ../openspec/changes/add-source-row-cap-notice/evidence/jest-red.json

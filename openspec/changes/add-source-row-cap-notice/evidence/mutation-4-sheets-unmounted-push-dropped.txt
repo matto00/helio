@@ -1,0 +1,41 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.rowCapNotice.test.tsx (5.257 s)
+  ● GoogleSheetsSourceForm create over the row cap (HEL-2225) › a create finishing after the form was left still shows the notice
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "3", "message": "Data source \"Budget\" created.", "variant": "success"}]
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div />[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      100 |     resolveCreate({ source: SOURCE, rowCapNotice: NOTICE } as never);
+      101 |     await waitFor(() =>
+    > 102 |       expect(store.getState().toasts.items).toContainEqual(
+          |                                             ^
+      103 |         expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      104 |       ),
+      105 |     );
+
+      at src/features/sources/googleSheets/GoogleSheetsSourceForm.rowCapNotice.test.tsx:102:45
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        5.814 s
+Ran all test suites matching rowCapNotice.

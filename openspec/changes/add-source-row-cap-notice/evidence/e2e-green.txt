@@ -1,0 +1,34 @@
+
+Running 7 tests using 1 worker
+
+[1A[2K[1/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:94:7 › HEL-2225 Add source forms show the row cap notice › REST: the notice is shown after the modal closes
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:94:7 › HEL-2225 Add source forms show the row cap notice › REST: the notice is shown after the modal closes
+[HEL-1300 e2e] throwaway user: hel2225-rest-1797946486422-17396@example.test
+
+[1A[2K[2/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:135:7 › HEL-2225 Add source forms show the row cap notice › Google Sheets: the notice is shown after the modal closes
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:135:7 › HEL-2225 Add source forms show the row cap notice › Google Sheets: the notice is shown after the modal closes
+[HEL-1300 e2e] throwaway user: hel2225-sheets-1797946492158-91302@example.test
+
+[1A[2K[3/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:155:7 › HEL-2225 Add source forms show the row cap notice › BigQuery: the notice is shown after the modal closes
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:155:7 › HEL-2225 Add source forms show the row cap notice › BigQuery: the notice is shown after the modal closes
+[HEL-1300 e2e] throwaway user: hel2225-bigquery-1797946497891-59290@example.test
+
+[1A[2K[4/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, light
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, light
+[HEL-1300 e2e] throwaway user: hel2225-layout-desktop-light-1797946502263-6429@example.test
+
+[1A[2K[5/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, dark
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, dark
+[HEL-1300 e2e] throwaway user: hel2225-layout-desktop-dark-1797946507965-16891@example.test
+
+[1A[2K[6/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, light
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, light
+[HEL-1300 e2e] throwaway user: hel2225-layout-phone-light-1797946513794-93810@example.test
+
+[1A[2K[7/7] [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, dark
+[1A[2K[dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:166:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, dark
+[HEL-1300 e2e] throwaway user: hel2225-layout-phone-dark-1797946519768-68280@example.test
+
+userCleanup: removed 0 of 7 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 7 recorded throwaway user(s)
+[1A[2K  7 passed (40.2s)

@@ -1,0 +1,23 @@
+FAIL src/features/sources/ui/AddSourceModal.rowCapNotice.test.tsx
+  ● AddSourceModal create over the row cap (HEL-2225) › REST: shows the rowCapNotice verbatim as a warning that stays, beside the created toast
+
+    expect(received).toContainEqual(expected) // deep equality
+
+    Expected value: ObjectContaining {"duration": 0, "message": "This source holds 2,500 rows, but a run reads at most 1,000. The rows past the limit are not read.", "variant": "warning"}
+    Received array: [{"duration": 4000, "id": "1", "message": "Data source \"Sales API\" created.", "variant": "success"}]
+
+      125 |       expect.objectContaining({ variant: "success", message: 'Data source "Sales API" created.' }),
+      126 |     );
+    > 127 |     expect(toasts).toContainEqual(
+          |                    ^
+      128 |       expect.objectContaining({ variant: "warning", message: NOTICE, duration: 0 }),
+      129 |     );
+      130 |   });
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.rowCapNotice.test.tsx:127:20)
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 8 passed, 9 total
+Snapshots:   0 total
+Time:        5.078 s
+Ran all test suites matching rowCapNotice.
