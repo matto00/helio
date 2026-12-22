@@ -1,0 +1,42 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConnectorAuthShapeSpec:
+[info] ConnectorAuthShape.parse
+[info] - should defaults `implicit` to false and preserves authType/defaultHeaders for a pre-HEL-822 blob missing the `implicit` key
+[info] - should defaults `defaultHeaders` to empty and `implicit` to false when both are absent
+[info] - should round-trips authType/apiKeyName/apiKeyPlacement/defaultHeaders/implicit through encode -> parse
+[info] - should falls back to authType = "none" for genuinely non-JSON input, never throwing
+[info] - should falls back to authType = "none" for a JSON array (not an object)
+[info] ConnectorAuthShape.parse brand read-back (HEL-514 D1)
+[info] - should read the pre-brand row 'HEL-822 none' with brand = None, and not add a brand key on re-encode
+[info] - should read the pre-brand row 'HEL-822 implicit' with brand = None, and not add a brand key on re-encode
+[info] - should read the pre-brand row 'HEL-821 pre-implicit' with brand = None, and not add a brand key on re-encode
+[info] - should read the pre-brand row 'HEL-1717 headers' with brand = None, and not add a brand key on re-encode
+[info] - should read the pre-brand row 'HEL-504 oauth2' with brand = None, and not add a brand key on re-encode
+[info] - should round-trip a brand through encode -> parse *** FAILED ***
+[info]   "{"authType":"oauth2","defaultHeaders":{},"implicit":false,"oauthProvider":"google_sheets"}" did not include substring ""brand":"google_sheets"" (ConnectorAuthShapeSpec.scala:73)
+[info] - should read a brand only when it is a string
+[info] ConnectorAuthShape.parse defaultHeaders read-back (HEL-1717 D4)
+[info] - should keep the auth shape and only the string entries when a header value is numeric
+[info] - should keep the api_key shape when defaultHeaders is null
+[info] - should keep the auth shape when defaultHeaders is not an object
+[info] - should read an empty object and an absent key as no headers, keeping authType
+[info] - should drop a null, boolean, nested-object or array entry and keep the string ones
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 555 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ConnectorAuthShapeSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

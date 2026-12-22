@@ -5,6 +5,8 @@ import { Outlet, useLocation } from "react-router-dom";
 import "./App.css";
 import { CreatePipelineModal } from "../features/pipelines/ui/CreatePipelineModal";
 import { AddSourceModal } from "../features/sources/ui/AddSourceModal";
+import { useOAuthReturn } from "../features/sources/googleSheets/useOAuthReturn";
+import { selectAddSourceOpen } from "../features/sources/state/addSourceReopen";
 import { OutputPicker } from "../features/panels/ui/OutputPicker";
 import { QuickLauncherOverlay } from "../features/assistant/ui/QuickLauncherOverlay";
 import { RefinementDialog } from "../features/dashboards/ui/RefinementDialog";
@@ -83,7 +85,10 @@ export function AppShell() {
   const pipelines = useAppSelector((state) => state.pipelines);
   // HEL-516 design.md D1/D3 — shell-mounted so "Add source"/"Add panel" work from any route, not
   // just `/sources`/`/`, mirroring the F-045 `CreatePipelineModal` precedent above.
-  const addSourceModalOpen = useAppSelector((state) => state.sources.addModalOpen);
+  const addSourceModalOpen = useAppSelector((state) =>
+    selectAddSourceOpen(state, location.pathname),
+  );
+  useOAuthReturn();
   const panels = useAppSelector((state) => state.panels);
 
   const { currentDashboardPanelsReady, pickerSelection, saveStateContextValue } =

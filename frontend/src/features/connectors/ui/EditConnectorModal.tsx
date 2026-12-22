@@ -131,17 +131,20 @@ export function EditConnectorModal({ connector, onClose }: EditConnectorModalPro
           }
         >
           <div className="connectors-page__credential-row">
-            <span className="connectors-page__credential-mask" aria-hidden="true">
-              ••••••••
-            </span>
+            {/* HEL-514: only a stored credential gets the masked placeholder; oauth2 and none have none. */}
             {canRotate && (
-              <button
-                type="button"
-                className="connectors-page__btn connectors-page__btn--secondary"
-                onClick={() => setRotating(true)}
-              >
-                Replace credential
-              </button>
+              <>
+                <span className="connectors-page__credential-mask" aria-hidden="true">
+                  ••••••••
+                </span>
+                <button
+                  type="button"
+                  className="connectors-page__btn connectors-page__btn--secondary"
+                  onClick={() => setRotating(true)}
+                >
+                  Replace credential
+                </button>
+              </>
             )}
           </div>
         </FormField>

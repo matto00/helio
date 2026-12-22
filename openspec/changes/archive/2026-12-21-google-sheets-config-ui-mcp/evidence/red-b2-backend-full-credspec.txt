@@ -1,0 +1,18 @@
+[info] - should fail validation once expires_at has elapsed
+[info] CredentialSurfaceEnumerationSpec:
+[info] - should match exactly the nineteen allow-listed files, each for its documented reason *** FAILED ***
+[info]   HashSet("helio-mcp/src/oauth/oauthFlow.test.ts", "helio-mcp/src/oauth/patCheck.ts", "helio-mcp/src/helioApi.createConnector.test.ts", "helio-mcp/src/tools/credentialDenylist.ts", "helio-mcp/src/testing/httpHarness.ts", "helio-mcp/src/tools/restDataSourceSchema.ts", "helio-mcp/src/tools/read.ts", "helio-mcp/src/server.test.ts", "helio-mcp/src/helioApi/googleSheets.ts", "helio-mcp/src/types
+[info] - should return only the allow-listed fields for a render whose row has every column populated
+[info] - should start a new window once the old one has elapsed
+[info] - should accept the correct password again once the cooldown has elapsed
+[info] - should start a new window once the window has elapsed
+[info] - should start a fresh count after the cooldown has elapsed
+[info] - should carry only the allow-listed keys and no identifier, step name or error text
+[info]   + timeout response: status=503 elapsedMs=6020 headers=Vector((Access-Control-Allow-Origin,http://localhost:5173), (Access-Control-Expose-Headers,Retry-After), (Access-Control-Allow-Credentials,true), (Server,pekko-http/1.1.0), (Date,Mon, 21 Dec 2026 08:02:32 GMT)) body={"code":"CONVERSE_TIMEOUT","message":"The assistant is still working on this reply. It will appear here when it is ready.
+[info] - should accept a valid event and keep only its allow-listed properties
+[info] - should contain one event per allow-listed client event name
+[info] Tests: succeeded 13788, failed 1, canceled 16, ignored 0, pending 0
+[error] Failed tests:
+[error] 	com.helio.services.assistant.CredentialSurfaceEnumerationSpec
+[error] (Test / testFull) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2020 s (0:33:40.0), cache 27%, 340 disk cache hits, 914 onsite tasks

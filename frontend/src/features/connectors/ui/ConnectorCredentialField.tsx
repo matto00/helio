@@ -41,6 +41,8 @@ interface ConnectorCredentialFieldProps {
   mode: "create" | "rotate";
   idPrefix: string;
   disabled?: boolean;
+  /** HEL-514: the auth types a brand offers; absent offers all three. */
+  authTypes?: readonly string[];
 }
 
 /** Renders the connector-kind-agnostic auth-type selector + credential input.
@@ -53,7 +55,11 @@ export function ConnectorCredentialField({
   mode,
   idPrefix,
   disabled,
+  authTypes,
 }: ConnectorCredentialFieldProps) {
+  const authTypeOptions = authTypes
+    ? AUTH_TYPE_OPTIONS.filter((o) => authTypes.includes(o.value))
+    : AUTH_TYPE_OPTIONS;
   // HEL-824 skeptic-final-1.md non-blocking suggestion: distinct label
   // strings per mode instead of `.toLowerCase()`-ing an acronym label
   // ("API key value" -> "api key value" reads as a typo, not a lowered
@@ -74,7 +80,7 @@ export function ConnectorCredentialField({
         {authTypeEditable ? (
           <Select
             value={value.authType}
-            options={AUTH_TYPE_OPTIONS}
+            options={authTypeOptions}
             onChange={(authType) => onChange({ ...value, authType: authType as ConnectorAuthType })}
             ariaLabel="Authentication type"
             disabled={disabled}

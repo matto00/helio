@@ -31,5 +31,7 @@ final case class ConnectorBrand(
     authTypes: Vector[ConnectorAuthType],
     icon: BrandIcon,
     defaultBaseUrl: Option[String],
-    logoUsage: LogoUsage
+    logoUsage: LogoUsage,
+    // HEL-514 D2: the OAuth provider a connector of this brand authenticates through (`google_sheets`); `None` for every other brand.
+    oauthProvider: Option[String] = None
 )

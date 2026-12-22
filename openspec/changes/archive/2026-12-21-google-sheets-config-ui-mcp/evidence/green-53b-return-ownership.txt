@@ -1,0 +1,6 @@
+
+Test Suites: 12 passed, 12 total
+Tests:       141 passed, 141 total
+Snapshots:   0 total
+Time:        6.843 s
+Ran all test suites matching src/features/sources/googleSheets|src/shared/session|src/store.

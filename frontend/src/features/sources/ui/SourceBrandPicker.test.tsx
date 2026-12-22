@@ -12,10 +12,11 @@ const EXPECTED_LABELS = [
   "PDF",
   "Image",
   "Google BigQuery",
+  "Google Sheets",
 ];
 
 describe("SourceBrandPicker (HEL-2181)", () => {
-  it("renders 8 tiles in the pre-brand order, BigQuery last with the same labels, as one named radiogroup", () => {
+  it("renders 9 tiles in the pre-brand order, BigQuery then Google Sheets last, with the same labels, as one named radiogroup", () => {
     render(
       <SourceBrandPicker
         brands={FALLBACK_CONNECTOR_BRANDS}

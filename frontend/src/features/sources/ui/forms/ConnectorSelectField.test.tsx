@@ -8,6 +8,8 @@ import { Provider } from "react-redux";
 
 import { connectorsReducer } from "../../../connectors/state/connectorsSlice";
 import type { Connector } from "../../../connectors/types/connector";
+import { FALLBACK_CONNECTOR_BRANDS } from "../../../connectors/connectorBrands";
+import { genericBrandOf } from "../../../connectors/brandOfConnector";
 import { ConnectorSelectField } from "./ConnectorSelectField";
 
 const restConnector: Connector = {
@@ -45,7 +47,11 @@ function renderField(items: Connector[]) {
   });
   render(
     <Provider store={store}>
-      <ConnectorSelectField connector={null} onChange={() => {}} />
+      <ConnectorSelectField
+        brand={genericBrandOf(FALLBACK_CONNECTOR_BRANDS, "rest_api")}
+        connector={null}
+        onChange={() => {}}
+      />
     </Provider>,
   );
 }

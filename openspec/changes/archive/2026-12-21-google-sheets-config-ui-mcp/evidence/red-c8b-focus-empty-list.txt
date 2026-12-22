@@ -1,0 +1,220 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx
+  ● focus after a Retry that leaves no picker › lands on the field's own create button when the loaded list is empty (focus must not fall to the page)
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <button class="ui-empty-state__cta" type="button">+ Create new Connector</button>
+    Received element with focus:
+      <body><div><form class="add-source-modal__form" id="sheets-test-form" novalidate=""><div class="connector-select-field"><span class="connector-select-field__label">Connector</span><div aria-label="No Acme Sheets Connector yet" class="ui-empty-state ui-empty-state--sidebar"><div aria-hidden="true" class="ui-empty-state__icon-wrap"><span class="ui-empty-state__icon"><svg aria-hidden="true" class="lucide lucide-plug" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></svg></span></div><p class="ui-empty-state__title">No Acme Sheets Connector yet</p><p class="ui-empty-state__description">No Acme Sheets Connector exists yet. Create one to authenticate this source's requests.</p><div class="ui-empty-state__actions"><button class="ui-empty-state__cta" type="button">+ Create new Connector</button></div></div></div><div class="ui-form-field"><label class="ui-form-field__label" for="source-sheets-spreadsheet">Spreadsheet</label><input autocomplete="off" class="ui-input" id="source-sheets-spreadsheet" placeholder="https://docs.google.com/spreadsheets/d/…" type="text" value="https://docs.google.com/spreadsheets/d/abc_123-X/edit#gid=0" /><p class="ui-form-field__hint">Paste the sheet's link or its ID.</p></div><div class="ui-form-field"><label class="ui-form-field__label" for="source-sheets-tab">Tab</label><input autocomplete="off" class="ui-input" id="source-sheets-tab" placeholder="e.g. Sheet1" type="text" value="Sheet1" /></div><div class="ui-form-field"><label class="ui-form-field__label" for="source-sheets-range">Range</label><input autocomplete="off" class="ui-input" id="source-sheets-range" placeholder="e.g. A1:D100" type="text" value="A1:D20" /><p class="ui-form-field__hint">The first row names the columns.</p></div><div aria-live="polite" class="google-sheets-grant" tabindex="-1"><p class="google-sheets-grant__text">Google Sheets is connected.</p><div class="google-sheets-grant__actions"><button class="add-source-modal__btn add-source-modal__btn--secondary" type="button">Disconnect</button></div></div><div class="add-source-modal__actions"><button class="add-source-modal__btn" type="button">Cancel</button><button class="add-source-modal__btn add-source-modal__btn--primary" type="submit">Create source</button></div></form></div></body>
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<form[39m
+            [33mclass[39m=[32m"add-source-modal__form"[39m
+            [33mid[39m=[32m"sheets-test-form"[39m
+            [33mnovalidate[39m=[32m""[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"connector-select-field"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"connector-select-field__label"[39m
+              [36m>[39m
+                [0mConnector[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"No Acme Sheets Connector yet"[39m
+                [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-empty-state__icon"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-plug"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M12 22v-5"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M15 8V2"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M9 8V2"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"ui-empty-state__title"[39m
+                [36m>[39m
+                  [0mNo Acme Sheets Connector yet[0m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"ui-empty-state__description"[39m
+                [36m>[39m
+                  [0mNo Acme Sheets Connector exists yet. Create one to authenticate this source's requests.[0m
+                [36m</p>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-empty-state__actions"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0m+ Create new Connector[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"source-sheets-spreadsheet"[39m
+              [36m>[39m
+                [0mSpreadsheet[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"source-sheets-spreadsheet"[39m
+                [33mplaceholder[39m=[32m"https://docs.google.com/spreadsheets/d/…"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"https://docs.google.com/spreadsheets/d/abc_123-X/edit#gid=0"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mPaste the sheet's link or its ID.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"source-sheets-tab"[39m
+              [36m>[39m
+                [0mTab[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"source-sheets-tab"[39m
+                [33mplaceholder[39m=[32m"e.g. Sheet1"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"Sheet1"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"source-sheets-range"[39m
+              [36m>[39m
+                [0mRange[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mautocomplete[39m=[32m"off"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"source-sheets-range"[39m
+                [33mplaceholder[39m=[32m"e.g. A1:D100"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"A1:D20"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+              [36m>[39m
+                [0mThe first row names the columns.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"google-sheets-grant"[39m
+              [33mtabindex[39m=[32m"-1"[39m
+            [36m>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"google-sheets-grant__text"[39m
+              [36m>[39m
+                [0mGoogle Sheets is connected.[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"google-sheets-grant__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mDisconnect[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"add-source-modal__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"add-source-modal__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mCreate source[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</form>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      243 |     fireEvent.click(retry);
+      244 |     const create = await screen.findByRole("button", { name: "+ Create new Connector" });
+    > 245 |     await waitFor(() => expect(create).toHaveFocus());
+          |                                        ^
+      246 |   });
+      247 | });
+      248 |
+
+      at src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:245:40
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 13 passed, 14 total
+Snapshots:   0 total
+Time:        5.202 s
+Ran all test suites matching src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.

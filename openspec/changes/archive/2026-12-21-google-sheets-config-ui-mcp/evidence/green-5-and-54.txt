@@ -1,0 +1,6 @@
+
+Test Suites: 17 passed, 17 total
+Tests:       139 passed, 139 total
+Snapshots:   0 total
+Time:        8.449 s, estimated 13 s
+Ran all test suites matching src/features/sources/googleSheets|src/features/connectors.

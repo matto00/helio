@@ -1,0 +1,38 @@
+FAIL src/features/sources/googleSheets/googleSheetsReturnState.test.ts
+  ● the brand id kept in the record › keeps only a brand id shaped like a registry id; anything else saves nothing
+
+    expect(received).toBeNull()
+
+    Received: "{\"userId\":\"user-1\",\"returnPath\":\"/sources\",\"brandId\":\"Acme <Sheets> with spaces\",\"values\":{\"name\":\"Budget\",\"connectorId\":\"c1\",\"spreadsheet\":\"https://docs.google.com/spreadsheets/d/abc/edit\",\"tab\":\"Sheet1\",\"range\":\"A1:D20\"},\"savedAt\":1800000000000}"
+
+      254 |   it("keeps only a brand id shaped like a registry id; anything else saves nothing", () => {
+      255 |     saveValuesRecord(USER, "/sources", "Acme <Sheets> with spaces", values, NOW);
+    > 256 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+      257 |     saveValuesRecord(USER, "/sources", "acme_sheets", values, NOW);
+      258 |     expect(window.sessionStorage.getItem(RETURN_KEY)).not.toBeNull();
+      259 |   });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:256:55)
+
+  ● the brand id kept in the record › reads a record whose brand id is not shaped like a registry id as nothing saved
+
+    expect(received).toBeNull()
+
+    Received: {"brandId": "a b", "kind": "values", "nested": false, "returnPath": "/sources", "savedAt": 1800000000000, "values": {"connectorId": "c1", "name": "Budget", "range": "A1:D20", "spreadsheet": "https://docs.google.com/spreadsheets/d/abc/edit", "tab": "Sheet1"}}
+
+      270 |       }),
+      271 |     );
+    > 272 |     expect(takeReturnRecord(USER, NOW)).toBeNull();
+          |                                         ^
+      273 |   });
+      274 | });
+      275 |
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:272:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 31 passed, 33 total
+Snapshots:   0 total
+Time:        3.938 s
+Ran all test suites matching src/features/sources/googleSheets/googleSheetsReturnState.

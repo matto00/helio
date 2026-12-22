@@ -38,7 +38,8 @@ object ConnectorMetadataResponse {
 final case class BrandIconResponse(`type`: String, key: String)
 
 /** Wire shape for one `ConnectorBrand`, as returned by `GET /api/connector-brands` (HEL-2181). The logo-usage record
- *  is server-side only and never appears here. */
+ *  is server-side only and never appears here. `oauthProvider` (HEL-514) is the provider a connector of an OAuth brand
+ *  signs in through, omitted for every other brand. */
 final case class ConnectorBrandResponse(
     id: String,
     displayName: String,
@@ -46,7 +47,8 @@ final case class ConnectorBrandResponse(
     transport: String,
     authTypes: Vector[String],
     icon: BrandIconResponse,
-    defaultBaseUrl: Option[String]
+    defaultBaseUrl: Option[String],
+    oauthProvider: Option[String] = None
 )
 
 object ConnectorBrandResponse {
@@ -61,7 +63,8 @@ object ConnectorBrandResponse {
         case BrandIcon.Generic(key)   => BrandIconResponse("generic", key)
         case BrandIcon.Logo(assetKey) => BrandIconResponse("logo", assetKey)
       },
-      defaultBaseUrl = brand.defaultBaseUrl
+      defaultBaseUrl = brand.defaultBaseUrl,
+      oauthProvider  = brand.oauthProvider
     )
 }
 
@@ -73,5 +76,5 @@ trait ConnectorProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val brandIconResponseFormat: RootJsonFormat[BrandIconResponse] =
     jsonFormat2(BrandIconResponse.apply)
   implicit val connectorBrandResponseFormat: RootJsonFormat[ConnectorBrandResponse] =
-    jsonFormat7(ConnectorBrandResponse.apply)
+    jsonFormat8(ConnectorBrandResponse.apply)
 }

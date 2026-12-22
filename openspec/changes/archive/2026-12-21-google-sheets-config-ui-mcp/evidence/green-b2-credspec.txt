@@ -1,0 +1,24 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/google-sheets-config-ui-mcp/hel-514/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] CredentialSurfaceEnumerationSpec:
+[info] the agent-facing Scala surfaces (com.helio.infrastructure.ai, com.helio.services.assistant)
+[info] - should currently match ZERO files for the token 'credential'
+[info] the pipeline node detail (get_resource)
+[info] - should send every step config through SecretRedaction before it reaches the model
+[info] helio-mcp/src
+[info] - should match exactly the twenty-two allow-listed files, each for its documented reason
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 712 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 2 s, cache 90%, 27 disk cache hits, 3 onsite tasks

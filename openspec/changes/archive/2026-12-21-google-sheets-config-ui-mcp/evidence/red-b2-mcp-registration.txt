@@ -1,0 +1,62 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/googleSheetsSource.test.ts
+  ● create_google_sheets_data_source: registration › registers under the ticket's name with the description and exactly the four inputs, and its handler runs the flow
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 1
+
+    - Array [
+    -   "create_google_sheets_data_source",
+    - ]
+    + Array []
+
+      371 |       api,
+      372 |     );
+    > 373 |     expect(registered.map((r) => r.name)).toEqual(["create_google_sheets_data_source"]);
+          |                                           ^
+      374 |     const tool = registered[0]!;
+      375 |     expect(tool.def.description).toBe(GOOGLE_SHEETS_SOURCE_DESCRIPTION);
+      376 |     expect(Object.keys(tool.def.inputSchema).sort()).toEqual([
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:373:43)
+
+FAIL helio-mcp/src/server.test.ts
+  ● registered tool set (HEL-907 tasks.md 3.9/5.3) › registers EXACTLY the expected tool set — no more, no fewer (evaluator-1 CR4)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 0
+
+    @@ -16,11 +16,10 @@
+        "create_connector",
+        "create_content_panel",
+        "create_csv_data_source",
+        "create_dashboard",
+        "create_data_source",
+    -   "create_google_sheets_data_source",
+        "create_pipeline",
+        "create_rest_data_source",
+        "create_sql_data_source",
+        "delete_dashboard",
+        "delete_data_source",
+
+      180 |     const names = await listRegisteredToolNames();
+      181 |
+    > 182 |     expect([...names].sort()).toEqual([...EXPECTED_TOOL_NAMES].sort());
+          |                               ^
+      183 |   });
+      184 | });
+      185 |
+
+      at Object.<anonymous> (helio-mcp/src/server.test.ts:182:31)
+
+Test Suites: 2 failed, 2 total
+Tests:       2 failed, 18 passed, 20 total
+Snapshots:   0 total
+Time:        5.185 s
+Ran all test suites matching helio-mcp/src/tools/googleSheetsSource.test.ts|helio-mcp/src/server.test.ts.

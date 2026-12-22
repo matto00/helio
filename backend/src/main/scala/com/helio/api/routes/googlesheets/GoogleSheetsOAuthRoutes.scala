@@ -99,6 +99,6 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
    *  carries Google's authorization code and must not be cached or leak to the app in a `Referer`. */
   private def redirectTo(origin: AppOrigin, statusCode: String): Route =
     respondWithHeaders(`Cache-Control`(CacheDirectives.`no-store`), RawHeader("Referrer-Policy", "no-referrer")) {
-      redirect(origin.url(s"/?googleSheets=$statusCode"), StatusCodes.Found)
+      redirect(origin.url(s"/home?googleSheets=$statusCode"), StatusCodes.Found)
     }
 }

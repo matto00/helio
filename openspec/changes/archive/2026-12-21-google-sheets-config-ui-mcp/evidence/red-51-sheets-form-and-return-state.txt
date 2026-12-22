@@ -1,0 +1,421 @@
+FAIL src/features/sources/googleSheets/googleSheetsReturnState.test.ts
+  ● the saved return record › saves the before-create shape under one key: returnPath, brandId, values, savedAt
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"brandId": "google_sheets", "returnPath": "/sources?x=1", "savedAt": 1800000000000, "values": {"connectorId": "c1", "name": "Budget", "range": "A1:D20", "spreadsheet": "https://docs.google.com/spreadsheets/d/abc/edit", "tab": "Sheet1"}}
+    Received: null
+
+      23 |   it("saves the before-create shape under one key: returnPath, brandId, values, savedAt", () => {
+      24 |     saveValuesRecord("/sources?x=1", "google_sheets", values, NOW);
+    > 25 |     expect(JSON.parse(window.sessionStorage.getItem(RETURN_KEY) as string)).toEqual({
+         |                                                                             ^
+      26 |       returnPath: "/sources?x=1",
+      27 |       brandId: "google_sheets",
+      28 |       values,
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:25:77)
+
+  ● the saved return record › saves the created-source shape with NO values
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"createdSource": {"id": "s1", "name": "Budget"}, "returnPath": "/sources", "savedAt": 1800000000000}
+    Received: null
+
+      35 |     saveCreatedSourceRecord("/sources", { id: "s1", name: "Budget" }, NOW);
+      36 |     const raw = JSON.parse(window.sessionStorage.getItem(RETURN_KEY) as string);
+    > 37 |     expect(raw).toEqual({
+         |                 ^
+      38 |       returnPath: "/sources",
+      39 |       createdSource: { id: "s1", name: "Budget" },
+      40 |       savedAt: NOW,
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:37:17)
+
+  ● the saved return record › a later save replaces the earlier one (one record at a time)
+
+    expect(received).toMatchObject(expected)
+
+    Matcher error: received value must be a non-null object
+
+    Received has value: null
+
+      46 |     saveValuesRecord("/sources", "google_sheets", values, NOW);
+      47 |     saveCreatedSourceRecord("/home", { id: "s1", name: "B" }, NOW);
+    > 48 |     expect(takeReturnRecord(NOW)).toMatchObject({ kind: "createdSource", returnPath: "/home" });
+         |                                   ^
+      49 |   });
+      50 |
+      51 |   it("take reads the record and deletes it", () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:48:35)
+
+  ● the saved return record › take reads the record and deletes it
+
+    expect(received).toEqual(expected) // deep equality
+
+    Expected: {"brandId": "google_sheets", "kind": "values", "returnPath": "/sources", "savedAt": 1800000001000, "values": {"connectorId": "c1", "name": "Budget", "range": "A1:D20", "spreadsheet": "https://docs.google.com/spreadsheets/d/abc/edit", "tab": "Sheet1"}}
+    Received: null
+
+      51 |   it("take reads the record and deletes it", () => {
+      52 |     saveValuesRecord("/sources", "google_sheets", values, NOW + 1000);
+    > 53 |     expect(takeReturnRecord(NOW + 2000)).toEqual({
+         |                                          ^
+      54 |       kind: "values",
+      55 |       returnPath: "/sources",
+      56 |       brandId: "google_sheets",
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:53:42)
+
+  ● the saved return record › ignores, and deletes, a record older than 15 minutes; one just inside is kept
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      67 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+      68 |     saveValuesRecord("/sources", "google_sheets", values, NOW);
+    > 69 |     expect(takeReturnRecord(NOW + RETURN_MAX_AGE_MS)).not.toBeNull();
+         |                                                           ^
+      70 |   });
+      71 |
+      72 |   it.each([
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:69:59)
+
+  ● the saved return record › reads not json as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{nope"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads an array as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "[1]"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads no savedAt as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{\"returnPath\":\"/sources\",\"brandId\":\"b\",\"values\":{\"name\":\"Budget\",\"connectorId\":\"c1\",\"spreadsheet\":\"https://docs.google.com/spreadsheets/d/abc/edit\",\"tab\":\"Sheet1\",\"range\":\"A1:D20\"}}"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads neither values nor createdSource as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{\"returnPath\":\"/sources\",\"savedAt\":1800000000000}"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads an external returnPath as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{\"returnPath\":\"https://evil.example/x\",\"brandId\":\"b\",\"values\":{\"name\":\"Budget\",\"connectorId\":\"c1\",\"spreadsheet\":\"https://docs.google.com/spreadsheets/d/abc/edit\",\"tab\":\"Sheet1\",\"range\":\"A1:D20\"},\"savedAt\":1800000000000}"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads a protocol-relative returnPath as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{\"returnPath\":\"//evil.example/x\",\"brandId\":\"b\",\"values\":{\"name\":\"Budget\",\"connectorId\":\"c1\",\"spreadsheet\":\"https://docs.google.com/spreadsheets/d/abc/edit\",\"tab\":\"Sheet1\",\"range\":\"A1:D20\"},\"savedAt\":1800000000000}"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● the saved return record › reads non-string values as nothing saved, and clears it
+
+    expect(received).toBeNull()
+
+    Received: "{\"returnPath\":\"/sources\",\"brandId\":\"b\",\"values\":{\"name\":\"Budget\",\"connectorId\":\"c1\",\"spreadsheet\":\"https://docs.google.com/spreadsheets/d/abc/edit\",\"tab\":3,\"range\":\"A1:D20\"},\"savedAt\":1800000000000}"
+
+       95 |     window.sessionStorage.setItem(RETURN_KEY, raw);
+       96 |     expect(takeReturnRecord(NOW)).toBeNull();
+    >  97 |     expect(window.sessionStorage.getItem(RETURN_KEY)).toBeNull();
+          |                                                       ^
+       98 |   });
+       99 | });
+      100 |
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:97:55
+
+  ● returnNotice: a message for every callback status › connected is a success and names the created source when one was saved
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "message": "Google Sheets connected. Refresh Budget to read it.",
+    +   "message": "",
+        "tone": "success",
+      }
+
+      108 |
+      109 |   it("connected is a success and names the created source when one was saved", () => {
+    > 110 |     expect(returnNotice("connected", created)).toEqual({
+          |                                                ^
+      111 |       tone: "success",
+      112 |       message: "Google Sheets connected. Refresh Budget to read it.",
+      113 |     });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:110:48)
+
+  ● returnNotice: a message for every callback status › connected with nothing saved says so, briefly
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /connected/i
+    Received string:  ""
+
+      117 |     const notice = returnNotice("connected", null);
+      118 |     expect(notice.tone).toBe("success");
+    > 119 |     expect(notice.message).toMatch(/connected/i);
+          |                            ^
+      120 |     expect(notice.message).toMatch(/Add source/);
+      121 |   });
+      122 |
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:119:28)
+
+  ● returnNotice: a message for every callback status › access_denied is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › invalid_state is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › exchange_failed is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › scope_not_granted is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › no_refresh_token is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › storage_unavailable is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › unavailable is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › signed_out is an error with its own curated message, with or without a saved record
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      133 |     const bare = returnNotice(status, null);
+      134 |     const withCreated = returnNotice(status, created);
+    > 135 |     expect(bare.tone).toBe("error");
+          |                       ^
+      136 |     expect(bare.message.length).toBeGreaterThan(10);
+      137 |     expect(bare.message).not.toMatch(/connected\. Refresh/);
+      138 |     // A failed status with a created-source record shows that status's message, not the connected one.
+
+      at src/features/sources/googleSheets/googleSheetsReturnState.test.ts:135:23
+
+  ● returnNotice: a message for every callback status › every status has a different message
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 9
+    Received: 1
+
+      153 |     ];
+      154 |     const messages = statuses.map((s) => returnNotice(s, null).message);
+    > 155 |     expect(new Set(messages).size).toBe(statuses.length);
+          |                                    ^
+      156 |   });
+      157 |
+      158 |   it("an unknown status is the generic error", () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:155:36)
+
+  ● returnNotice: a message for every callback status › an unknown status is the generic error
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "error"
+    Received: "success"
+
+      158 |   it("an unknown status is the generic error", () => {
+      159 |     const notice = returnNotice("something_new", created);
+    > 160 |     expect(notice.tone).toBe("error");
+          |                         ^
+      161 |     expect(notice.message).toMatch(/could not connect/i);
+      162 |   });
+      163 | });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:160:25)
+
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx[0m:[93m75[0m:[93m7[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'connectors' does not exist in type 'TestState'.
+
+    [7m75[0m       connectors: {
+    [7m  [0m [91m      ~~~~~~~~~~[0m
+
+Test Suites: 2 failed, 4 passed, 6 total
+Tests:       24 failed, 37 passed, 61 total
+Snapshots:   0 total
+Time:        4.754 s
+Ran all test suites matching src/features/sources/googleSheets.

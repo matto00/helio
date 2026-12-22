@@ -1,0 +1,93 @@
+## MODIFIED Requirements
+
+### Requirement: Declarative brand entries
+The backend SHALL hold a static, ordered list of connector brands. Each brand SHALL declare an `id` (unique, stable,
+snake_case), a `displayName`, the source `kind` it creates (a kind in `GET /api/connector-types`), that kind's
+`transport`, one or more auth types from the auth-type vocabulary, an icon, an optional default base URL, an optional
+`oauthProvider` (the token provider an `oauth2` connector of this brand uses), and a logo-usage record. An icon SHALL
+be either a generic icon (a plain icon key) or a third-party logo (an asset key). A brand with a third-party logo SHALL
+carry a logo-usage record naming the brand's published usage guidelines (URL) and the date they were checked; a brand
+with a generic icon SHALL record that no third-party mark is used. The auth-type vocabulary SHALL include
+`service_account` (implemented), used only by the `bigquery` brand.
+
+#### Scenario: The shipped brands are generic
+- **WHEN** the brand list is enumerated
+- **THEN** it starts with 8 generic brands, one per current kind (`rest_api`, `csv`, `dataset`, `sql`, `text`, `pdf`,
+  `image`, `bigquery`), in that order, each with a generic icon and a "no third-party mark" logo-usage record; auth
+  types are `none`, `bearer`, `api_key` for `rest_api`, `basic` for `sql`, `service_account` for `bigquery`, and `none`
+  for the other five
+
+#### Scenario: The Google Sheets brand
+- **WHEN** the brand list is enumerated
+- **THEN** after the generic brands it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
+  types `oauth2`, `oauthProvider` `google_sheets`, default base URL `https://sheets.googleapis.com/v4`), whose icon is
+  either the official logo with a checked usage record or a generic icon
+
+#### Scenario: A logo without a usage check is rejected
+- **WHEN** a brand declares a third-party logo with no checked usage record
+- **THEN** the registry invariant test fails
+
+#### Scenario: Every brand names a real kind with the matching transport
+- **WHEN** each brand's `kind` is looked up in the connector-types registry
+- **THEN** the kind exists and the brand's `transport` equals that kind's `transport`
+
+### Requirement: GET /api/connector-brands returns the brands
+The backend SHALL expose `GET /api/connector-brands` in the authenticated route tree, returning a JSON array, one
+element per brand in list order, each `{id, displayName, kind, transport, authTypes, icon: {type, key},
+defaultBaseUrl?, oauthProvider?}` where `icon.type` is `generic` or `logo`. The logo-usage record SHALL NOT be on the
+wire. An unauthenticated request SHALL get `401`.
+
+#### Scenario: Authenticated client fetches the brands
+- **WHEN** an authenticated client sends `GET /api/connector-brands`
+- **THEN** the response is `200` with every registry brand, byte-equal to the shared fixture the frontend tests read
+
+#### Scenario: Unauthenticated request is rejected
+- **WHEN** a client sends `GET /api/connector-brands` without a valid session or token
+- **THEN** the response is `401`
+
+## ADDED Requirements
+
+### Requirement: Stored connector brand
+
+A connector's stored `config` SHALL carry an optional `brand` (a non-generic brand id). Create SHALL refuse with `400`
+a `brand` that is unknown, whose kind differs from the connector's kind, or that declares an `oauthProvider` the
+config's `authType`/`oauthProvider` do not match. PATCH SHALL keep the stored `brand` when the request omits it.
+`ConnectorAuthShape` SHALL read and write `brand`, so the server's own re-encodes keep it. A row stored before this
+field existed SHALL read exactly as before. The connector response SHALL expose `config.brand` when present.
+
+#### Scenario: Old rows still read
+- **WHEN** a `connectors.config` value written before this change (no `brand` key) is read and re-encoded
+- **THEN** the parsed shape equals the one read before this change, with no brand, and re-encoding adds no `brand` key
+
+#### Scenario: Brand survives an update
+- **WHEN** a connector with `config.brand` `google_sheets` is PATCHed without a brand in the request
+- **THEN** the stored config still carries `brand` `google_sheets`
+
+#### Scenario: Bad brand on create
+- **WHEN** a client creates a connector with `brand` `google_sheets` and `authType` `bearer`, or with an unknown brand
+- **THEN** the response is `400` and nothing is stored
+
+### Requirement: Brand-aware create sites
+
+The brand of a connector SHALL be derived by one rule: its stored `brand` if known; else the brand whose
+`oauthProvider` equals the connector's `config.oauthProvider`; else the generic brand of its kind. The Add source
+modal SHALL pass the selected brand to its form, the connector picker and `CreateConnectorModal`. The picker SHALL list
+only connectors whose derived brand is the selected brand. `CreateConnectorModal` and `InlineConnectorSetup` SHALL take
+a brand: create a connector of the brand's kind, pre-fill the brand's `defaultBaseUrl` (read-only when the brand
+declares an `oauthProvider`), offer only the brand's auth types, and write `config.brand` for a non-generic brand and
+`config.oauthProvider` when declared. Callers with no brand (the Connectors page, proposal review) SHALL pass the
+generic brand of the kind. The form shown SHALL follow the selected brand, never the first brand found with its kind.
+
+#### Scenario: Form follows the brand, not a look-up by kind
+- **WHEN** the brand list has a non-generic brand whose kind is `sql` and the user selects it
+- **THEN** that brand's tile is the checked one and the SQL form is shown
+
+#### Scenario: Connector picker filters by derived brand
+- **WHEN** the user owns a Sheets connector stored with no `brand` (made before this change), one stored with `brand`
+  `google_sheets`, and one plain REST connector
+- **THEN** the Google Sheets tile's picker offers the two Sheets connectors and the REST API tile's picker offers only
+  the plain one
+
+#### Scenario: Proposal review keeps today's behaviour
+- **WHEN** a proposal-review inline connector setup creates a connector
+- **THEN** it creates a `rest_api` connector with no `brand`, as before

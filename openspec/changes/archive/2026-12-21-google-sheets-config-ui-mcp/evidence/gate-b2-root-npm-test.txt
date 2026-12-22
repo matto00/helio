@@ -1,0 +1,207 @@
+
+> helio@0.7.4 test
+> node scripts/run-jest-suites.cjs
+
+PASS helio-mcp/src/server.test.ts
+PASS helio-mcp/scripts/verifyPayloads.test.ts
+PASS helio-mcp/src/tools/googleSheetsSource.test.ts
+PASS helio-mcp/src/insightExitCriterion.test.ts
+PASS helio-mcp/src/toolDescriptionCap.test.ts
+PASS helio-mcp/src/tools/refinementStaleConflict.test.ts
+PASS helio-mcp/src/tools/joinStepSeam.test.ts
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 200 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (500 500: boom); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-details unusable (omitted 1 of 55 pipelines); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 1 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (500 500: boom); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (omitted 2 of 55 pipelines); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/contextRequestBudget.test.ts
+PASS helio-mcp/src/binSymlinkLaunch.test.ts
+PASS helio-mcp/src/userinfoStartupLine.test.ts
+PASS helio-mcp/src/oauth/refreshFlow.test.ts
+PASS helio-mcp/src/server.descriptions.test.ts
+PASS helio-mcp/src/tools/movePanelsSeam.test.ts
+PASS helio-mcp/src/context.realistic.test.ts
+PASS helio-mcp/src/tools/agentDashboardBackground.test.ts
+PASS helio-mcp/src/tools/read.connectorTypes.test.ts
+PASS helio-mcp/src/httpClient.bodyRead.test.ts
+PASS helio-mcp/src/toolDescriptionDestinations.test.ts
+PASS helio-mcp/src/tools/inferredSchemaNote.test.ts
+PASS helio-mcp/src/httpApp.test.ts (7.208 s)
+PASS helio-mcp/src/tools/datasetTools.test.ts
+PASS helio-mcp/src/readBounds.context.test.ts
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/rateLimitContextSeam.test.ts
+PASS helio-mcp/src/tools/layoutPreconditionSeam.test.ts
+PASS helio-mcp/src/readBounds.paging.test.ts
+PASS helio-mcp/src/rateLimitSeam.test.ts
+PASS helio-mcp/src/tools/insightSurface.test.ts
+PASS helio-mcp/src/tools/restPaginationSeam.test.ts
+PASS helio-mcp/src/readBounds.size.test.ts
+PASS helio-mcp/src/tools/read.test.ts
+PASS helio-mcp/src/oauth/oauthFlow.test.ts
+PASS helio-mcp/src/userinfoRedaction.test.ts
+PASS helio-mcp/src/tools/proposalDeprecatedFields.test.ts
+PASS helio-mcp/src/tools/rowCapSeam.test.ts
+helio-mcp: GET /api/pipelines/context-details unusable (response has no items array); reading each pipeline separately
+helio-mcp: GET /api/pipelines/context-analyze unusable (response has no items array); analyzing each pipeline separately
+PASS helio-mcp/src/server.scope.test.ts
+PASS helio-mcp/src/tools/restRateLimitSeam.test.ts
+PASS helio-mcp/src/tools/stepTypeDocs.test.ts
+PASS helio-mcp/src/tools/insightSurface.reads.test.ts
+PASS helio-mcp/src/rateLimitedContextProcess.test.ts
+PASS helio-mcp/src/tools/computeExpressionDescription.test.ts
+PASS helio-mcp/src/pagingRelay.test.ts
+PASS helio-mcp/src/contextDetailsSeam.test.ts
+PASS helio-mcp/src/contextAnalyzeSeam.test.ts
+PASS helio-mcp/src/oauth/familySeam.test.ts
+PASS helio-mcp/src/tools/runCapSeam.test.ts
+PASS helio-mcp/src/tools/placementsToolSchema.test.ts
+PASS helio-mcp/src/tools/sharedDashboards.test.ts
+PASS helio-mcp/src/pathSegment.toolSeam.test.ts
+PASS helio-mcp/src/httpApp.timeout.test.ts
+PASS helio-mcp/src/tools/updateDataSource.test.ts
+PASS helio-mcp/src/httpClient.test.ts
+PASS helio-mcp/src/tools/sqlTls.test.ts
+PASS helio-mcp/src/tools/addPipelineStepPlacement.test.ts
+PASS scripts/run-jest-suites.nested.test.js
+PASS helio-mcp/src/httpConfig.test.ts
+PASS helio-mcp/src/config.test.ts
+PASS helio-mcp/src/tools/chartTypes.guard.test.ts
+PASS helio-mcp/src/tools/queryParamsOrdering.test.ts
+PASS helio-mcp/src/context.outputs.test.ts
+PASS helio-mcp/src/requestUrl.test.ts
+PASS helio-mcp/src/tools/write.test.ts
+PASS helio-mcp/src/tools/formProposalSeam.test.ts
+PASS helio-mcp/src/tools/dashboardCanvasSeam.test.ts
+PASS helio-mcp/src/tools/connectorSchema.test.ts
+PASS helio-mcp/src/requestLimiter.test.ts
+PASS helio-mcp/src/tools/restDataSourceSchema.test.ts
+PASS helio-mcp/src/tools/refinementSchemas.test.ts
+PASS helio-mcp/src/tools/read.buildListConnectorsResult.test.ts
+PASS helio-mcp/src/tools/proposePipelineDescription.test.ts
+PASS helio-mcp/src/tools/movePanelsHandler.test.ts
+PASS helio-mcp/src/tools/chartTypeDescriptions.test.ts
+PASS helio-mcp/src/requestPathGuard.test.ts
+PASS helio-mcp/src/httpClient.timeout.test.ts
+PASS helio-mcp/src/httpClient.originGuard.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.shape.test.ts
+PASS helio-mcp/src/tools/outputControlsHandlers.test.ts
+PASS helio-mcp/src/tools/updateDashboardCanvas.test.ts
+PASS helio-mcp/src/httpClient.longRequestTimeout.test.ts
+PASS helio-mcp/src/tools/scheduleTools.handlers.test.ts
+PASS helio-mcp/src/tools/placementsDescriptions.test.ts
+PASS helio-mcp/src/helioApi.test.ts
+PASS helio-mcp/src/tools/patchSetTargetKinds.guard.test.ts
+PASS helio-mcp/src/tools/outputsHandlers.read.test.ts
+PASS helio-mcp/src/oauth/seal.test.ts
+PASS helio-mcp/src/tools/placementsHandlers.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.test.ts
+PASS helio-mcp/src/tools/pipelineProposalHandlers.test.ts
+PASS helio-mcp/src/tools/outputsHandlers.test.ts
+PASS helio-mcp/src/context.test.ts
+PASS helio-mcp/src/context.analyzeSteps.test.ts
+PASS helio-mcp/src/tools/durationFormatSeam.test.ts
+PASS helio-mcp/src/helioApi.placementsAppearance.test.ts
+PASS helio-mcp/src/helioApi.datasets.test.ts
+PASS helio-mcp/src/tools/pipelinesHandlers.roots.test.ts
+PASS helio-mcp/src/oauth/patCheck.test.ts
+PASS helio-mcp/src/pathSegment.test.ts
+PASS helio-mcp/scripts/isolatedDb.test.ts
+PASS helio-mcp/src/tools/updateSchemas.test.ts
+PASS scripts/run-jest-suites.test.js
+  ● Console
+
+    console.error
+      failed to run /home/matt/.hermes/node/bin/node: ENOENT
+
+      81 |     const result = spawn(cmd, args, { cwd: ROOT, env, stdio: "inherit" });
+      82 |     if (result.error) {
+    > 83 |       log(`failed to run ${cmd}: ${result.error.message}`);
+         |       ^
+      84 |       return 1;
+      85 |     }
+      86 |     if (result.status === null || result.status === undefined) return 1;
+
+      at runSuites (scripts/run-jest-suites.cjs:83:7)
+      at Object.<anonymous> (scripts/run-jest-suites.test.js:106:12)
+
+PASS helio-mcp/src/tools/pipelineProposalValidation.test.ts
+PASS helio-mcp/src/tools/proposalHandlers.test.ts
+PASS helio-mcp/src/runPipelineTruncation.test.ts
+PASS helio-mcp/src/tools/spreadsheetId.test.ts
+PASS helio-mcp/src/tools/connectorHandlers.test.ts
+PASS helio-mcp/src/responseCap.test.ts
+PASS helio-mcp/src/runWarnings.test.ts
+PASS helio-mcp/src/inferredSchemaSeam.test.ts
+PASS helio-mcp/src/helioApi.createConnector.test.ts
+PASS helio-mcp/src/tools/scheduleTools.test.ts
+PASS helio-mcp/src/tools/refinementHandlers.test.ts
+PASS helio-mcp/src/tools/proposalControlWarnings.test.ts
+PASS helio-mcp/src/tools/csvDataSourceSchema.test.ts
+PASS scripts/lib/rateWindowReset.spec.ts
+PASS scripts/lib/jest-local-caps.test.js
+PASS helio-mcp/scripts/rateLimitRetry.test.ts
+PASS helio-mcp/src/tools/combinedProposalHandlers.test.ts
+PASS helio-mcp/src/tools/layoutHandlers.test.ts
+PASS helio-mcp/src/licenseFile.test.ts
+PASS helio-mcp/src/oauth/familyClient.test.ts
+PASS helio-mcp/src/httpClient.waitBudget.test.ts
+PASS helio-mcp/src/helioApi.outputHistory.test.ts
+PASS helio-mcp/src/runPipelineStepCounts.test.ts
+PASS helio-mcp/src/hel865ConciseModes.test.ts
+PASS scripts/ci-load-sampler.test.js
+PASS helio-mcp/src/tools/proposal.test.ts
+PASS scripts/lib/jest-timing-reporter.test.js
+PASS helio-mcp/src/prodFetchGuard.test.ts
+PASS helio-mcp/src/helioApi.insight.test.ts
+PASS scripts/jest-timing-report.test.js
+PASS helio-mcp/src/unhandledRejectionGuard.test.ts
+PASS helio-mcp/src/readmeLinks.test.ts
+PASS helio-mcp/src/directInvocation.test.ts
+PASS helio-mcp/src/connectionFailureMessage.test.ts
+PASS helio-mcp/src/completionUrlSeam.test.ts
+PASS scripts/lib/jest-timing-capture.test.js
+PASS helio-mcp/src/helioApi.contextAnalyze.test.ts
+PASS helio-mcp/src/tools/canonicalColumnTypesDriftGuard.test.ts
+
+Test Suites: 137 passed, 137 total
+Tests:       1412 passed, 1412 total
+Snapshots:   0 total
+Time:        9.864 s, estimated 20 s
+Ran all test suites.
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests
+
+
+Test Suites: 1360 passed, 1360 total
+Tests:       13620 passed, 13620 total
+Snapshots:   20 passed, 20 total
+Time:        153.056 s, estimated 185 s
+Ran all test suites.

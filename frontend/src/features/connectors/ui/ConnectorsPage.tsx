@@ -28,6 +28,8 @@ import { clearDeleteConflict, deleteConnector, fetchConnectors } from "../state/
 import type { Connector } from "../types/connector";
 import { ConnectorRow, authTypeLabel } from "./ConnectorRow";
 import { CreateConnectorModal } from "./CreateConnectorModal";
+import { genericBrandOf } from "../brandOfConnector";
+import { FALLBACK_CONNECTOR_BRANDS } from "../connectorBrands";
 import { EditConnectorModal } from "./EditConnectorModal";
 import "./ConnectorsPage.css";
 
@@ -244,7 +246,12 @@ export function ConnectorsPage() {
           </>
         ))}
 
-      {createOpen && <CreateConnectorModal onClose={() => setCreateOpen(false)} />}
+      {createOpen && (
+        <CreateConnectorModal
+          brand={genericBrandOf(FALLBACK_CONNECTOR_BRANDS, "rest_api")}
+          onClose={() => setCreateOpen(false)}
+        />
+      )}
       {editingConnector && (
         <EditConnectorModal
           connector={editingConnector}

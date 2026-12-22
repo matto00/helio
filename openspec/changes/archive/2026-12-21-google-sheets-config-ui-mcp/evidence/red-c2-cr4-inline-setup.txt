@@ -1,0 +1,198 @@
+FAIL src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx
+  ● InlineConnectorSetup brand › a brand with an oauthProvider (the three behaviours the spec and README name) › pre-fills the brand's defaultBaseUrl, read-only, and shows no credential field
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "https://sheets.example.test/v4"
+    Received: ""
+
+      79 |       renderOauth();
+      80 |       const baseUrl = screen.getByLabelText("Base URL") as HTMLInputElement;
+    > 81 |       expect(baseUrl.value).toBe("https://sheets.example.test/v4");
+         |                             ^
+      82 |       expect(baseUrl.readOnly).toBe(true);
+      83 |       expect(screen.queryByLabelText(/credential|api key|token/i)).toBeNull();
+      84 |     });
+
+      at Object.<anonymous> (src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx:81:29)
+
+  ● InlineConnectorSetup brand › a brand with an oauthProvider (the three behaviours the spec and README name) › creates with authType oauth2, config.oauthProvider and config.brand, and an empty credential
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+    Ignored nodes: comments, script, style
+    [36m<html>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Set up connector: unresolved"[39m
+            [33mclass[39m=[32m"inline-connector-setup"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"eyebrow inline-connector-setup__label"[39m
+            [36m>[39m
+              [0mSet up connector[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-connector-setup__name"[39m
+            [36m>[39m
+              [0mThis connector no longer exists[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-connector-setup__instructions"[39m
+            [36m>[39m
+              [0mA connector this proposal referenced was deleted. Create a replacement below.[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"inline-connector-setup__guarantee"[39m
+            [36m>[39m
+              [0mAgents never see this key — it is enforced in code: this form submits directly to your workspace’s encrypted credential store and is never part of the conversation.[0m
+            [36m</p>[39m
+            [36m<form[39m
+              [33mclass[39m=[32m"inline-connector-setup__form"[39m
+              [33mid[39m=[32m"inline-connector-setup-k2"[39m
+              [33mnovalidate[39m=[32m""[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"inline-connector-setup-k2-name"[39m
+                [36m>[39m
+                  [0mName[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"inline-connector-setup-k2-name"[39m
+                  [33mplaceholder[39m=[32m"e.g. Stripe"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m"My sheets"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"inline-connector-setup-k2-base-url"[39m
+                [36m>[39m
+                  [0mBase URL[0m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"inline-connector-setup-k2-base-url"[39m
+                  [33mplaceholder[39m=[32m"https://api.example.com"[39m
+                  [33mtype[39m=[32m"url"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"connector-credential-field"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-form-field"[39m
+                [36m>[39m
+                  [36m<label[39m
+                    [33mclass[39m=[32m"ui-form-field__label"[39m
+                    [33mfor[39m=[32m"inline-connector-setup-k2-auth-type"[39m
+                  [36m>[39m
+                    [0mAuthentication[0m
+                  [36m</label>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"ui-select"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-controls[39m=[32m"_r_b_-listbox"[39m
+                      [33maria-expanded[39m=[32m"false"[39m
+                      [33maria-haspopup[39m=[32m"listbox"[39m
+                      [33maria-label[39m=[32m"Authentication type"[39m
+                      [33mclass[39m=[32m"ui-select__trigger"[39m
+                      [33mrole[39m=[32m"combobox"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                      [36m>[39m
+                        [0mNo auth[0m
+                      [36m</span>[39m
+                      [36m<svg[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                        [33mfill[39m=[32m"none"[39m
+                        [33mheight[39m=[32m"14"[39m
+                        [33mstroke[39m=[32m"currentColor"[39m
+                        [33mstroke-linecap[39m=[32m"round"[39m
+                        [33mstroke-linejoin[39m=[32m"round"[39m
+                        [33mstroke-width[39m=[32m"2"[39m
+                        [33mviewBox[39m=[32m"0 0 24 24"[39m
+                        [33mwidth[39m=[32m"14"[39m
+                        [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                      [36m>[39m
+                        [36m<path[39m
+                          [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                        [36m/>[39m
+                      [36m</svg>[39m
+                    [36m</button>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-connector-setup__btn inline-connector-setup__btn--primary"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"submit"[39m
+              [36m>[39m
+                [0mCreate connector[0m
+              [36m</button>[39m
+            [36m</form>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      88 |       fireEvent.change(screen.getByLabelText("Name"), { target: { value: "My sheets" } });
+      89 |       fireEvent.click(screen.getByRole("button", { name: /create connector/i }));
+    > 90 |       await waitFor(() => expect(post).toHaveBeenCalledTimes(1));
+         |                                        ^
+      91 |       expect(post.mock.calls[0][1]).toMatchObject({
+      92 |         kind: "rest_api",
+      93 |         baseUrl: "https://sheets.example.test/v4",
+
+      at src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx:90:40
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+  ● InlineConnectorSetup brand › limits the auth types to the brand's (a brand that allows only bearer offers no other)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 2
+
+      Array [
+    +   "No auth",
+        "Bearer token",
+    +   "API key",
+      ]
+
+      107 |     fireEvent.click(screen.getByRole("combobox", { name: "Authentication type" }));
+      108 |     const labels = screen.getAllByRole("option").map((o) => o.textContent);
+    > 109 |     expect(labels).toEqual(["Bearer token"]);
+          |                    ^
+      110 |   });
+      111 | });
+      112 |
+
+      at Object.<anonymous> (src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx:109:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 1 passed, 4 total
+Snapshots:   0 total
+Time:        4.743 s, estimated 5 s
+Ran all test suites matching src/features/connectors/ui/InlineConnectorSetup.brand.test.tsx.

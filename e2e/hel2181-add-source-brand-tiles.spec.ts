@@ -40,7 +40,7 @@ test.describe("HEL-2181 add-source brand tiles", () => {
       await setTheme(page, theme);
       await openAddSource(page);
       const group = page.getByRole("radiogroup", { name: "Source type" });
-      await expect(group.getByRole("radio")).toHaveCount(8);
+      await expect(group.getByRole("radio")).toHaveCount(9);
       await group.getByRole("radio", { name: "CSV File" }).click();
       await group.getByRole("radio", { name: "CSV File" }).focus();
       await page.keyboard.press("ArrowRight");
