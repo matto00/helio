@@ -1,0 +1,7 @@
+== HEAD: ed3fd67c21a91905e4520eb65149ac8cec56e43b
+stored-none->oauth2: connector=30e24860-9f15-4cf7-b025-97e109150c69 patch=200 credential_before=87490c2d-733d-4ea4-a585-461167faccc1 credential_after=a46c17cd-3b70-4d77-842a-02c7b046f3ef old_row_count=0
+stored-none->none: connector=e86b3703-8208-4a65-9d53-b602ce337c5b patch=200 credential_before=1b7b388f-f09e-4284-8805-7a9aed7568c7 credential_after=43953f66-c3fb-49f1-a550-f9462c40e323 old_row_count=0
+stored-missing->oauth2: connector=7a83c6c2-e338-49bd-8e33-0e609ac93a49 patch=200 credential_before=5ccac41b-720f-45cd-a827-6f1f0b165b83 credential_after=e5acf998-fcc4-4d3d-af3b-012e7e589440 old_row_count=0
+stored-missing->none: connector=44859c6a-8a1c-4551-b2c6-c40d9eeee625 patch=200 credential_before=56b78760-9fc2-40a0-8fef-7e7eaaf5da3a credential_after=9718dc55-e62f-4e64-959c-df56d0612fd3 old_row_count=0
+stored-unknown->oauth2: connector=ce304e9a-7ce2-4ea9-ae63-cbad64712f64 patch=200 credential_before=b05324dd-7c6a-4cc0-9443-e19a399e9f09 credential_after=42da1693-1a5b-4f72-a876-7a050f936183 old_row_count=0
+stored-unknown->none: connector=b8d0e1c6-0985-402c-a3e1-f5996900bd9e patch=200 credential_before=0f4a5ac8-dab0-4d9a-998c-9f7661b93b75 credential_after=24918871-3d44-4de3-90ad-337b47fba186 old_row_count=0

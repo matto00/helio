@@ -137,6 +137,14 @@ class ConnectorAuthChangeCredentialSpec extends AnyWordSpec with Matchers with C
       }
     }
 
+    "keep a real secret held under a stored none authType when the PATCH sends no config (a rename only)" in {
+      val owner = freshUser()
+      val c     = await(repo.create(owner, "stored none", DataSourceKind.RestApi, Other, """{"authType":"none"}""", "hidden-secret-fixture", "cred"))
+      val out   = await(service().update(c.id, UpdateConnectorRequest(Some("renamed"), Some("https://other.example.test"), None), AuthenticatedUser(owner))).toOption.get._1
+      out.credentialId shouldBe c.credentialId
+      await(credentialRepo.decryptForUse(c.credentialId.get, owner)) shouldBe Some("hidden-secret-fixture")
+    }
+
     "not replace an already-empty credential when an oauth2 or none connector is edited again" in {
       val owner = freshUser()
       val o     = create(owner, "oauth2", "", Sheets)

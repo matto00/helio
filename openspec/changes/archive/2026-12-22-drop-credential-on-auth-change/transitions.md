@@ -22,7 +22,12 @@ as is. A retire is irreversible, so it fires only on an EXPLICIT new `authType` 
 | bearer / api_key | `authType` key missing | yes (reads as `none` but is not explicit) | kept | kept (D1a) |
 | bearer / api_key | unknown string ("Bearer", "none ") | yes (not validated) | kept | kept (D1a) |
 | none | bearer / api_key | yes | empty row bound, no secret supplied | unchanged (empty row; rotation binds a real one) |
-| none | none / oauth2 | yes | empty row | unchanged (nothing secret to retire) |
+| none | none / oauth2 | yes | empty row | unchanged (no churn: the locked row's credential is empty) |
+| none, missing or unknown stored authType, bound to a NON-EMPTY credential (create allows it) | none / oauth2 | yes | secret kept (live: `evidence/live-red-stored-kind.txt`, 6 of 6) | deleted, empty row bound (D1b; `evidence/live-green-stored-kind.txt`) |
+| none, missing or unknown stored authType, non-empty credential | PATCH sends no config (rename, baseUrl) | yes | kept | kept (only a sent config naming none/oauth2 retires) |
+
+Cycle 2 supersedes the old-kind column for bearer / api_key rows: the decision is now "new `authType` explicit none/oauth2 AND the
+locked row's credential is non-empty", whatever the stored kind (design D1b).
 | oauth2 | anything else | NO: refused 400 (`leavesOAuth`) | n/a | n/a, still refused |
 | oauth2 | bearer | NO: 400 today, so the driver's "oauth2 -> bearer" is not a reachable retiring transition | n/a | n/a |
 | any, pending connector (no credential row) | any | yes | no row exists | config only; an empty credential is NOT minted (HEL-955 D4a) |
@@ -30,8 +35,7 @@ as is. A retire is irreversible, so it fires only on an EXPLICIT new `authType` 
 
 ## Race note (skeptic design-2 note 2)
 
-The retire decision is made twice: the service uses its earlier read to choose the retiring path, and the repository re-evaluates
-the same predicate against the row LOCKED `FOR UPDATE` inside the transaction, and takes the credential id to delete from that
-locked row. A concurrent PATCH that changed the old kind in between therefore cannot cause a retire of a secret the locked row's
-config no longer marks as in use; in that case the locked check says "no" and the transaction is a plain config update. No
-remaining race.
+(Cycle 2: the service only checks that the sent config names none/oauth2; the repository decides whether a secret is bound.) The
+repository locks the row `FOR UPDATE`, checks inside the transaction whether the locked row's credential holds a non-empty secret, and
+takes the credential id to delete from that locked row. A concurrent rotation or PATCH therefore cannot make it retire the wrong row or
+act on a stale read. No remaining race.

@@ -155,10 +155,11 @@ final class ConnectorEntityService(
           checkCreateTimeEgress(baseUrl) match {
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
             case Right(()) =>
-              // HEL-2228: an explicit move off bearer/api_key onto none/oauth2 retires the old secret in the same transaction.
-              val retires = ConnectorCredentialUse.retiresSecret(_: String, merged)
+              // HEL-2228: a PATCH that SENDS a config naming none/oauth2 leaves no secret bound: the repository retires a bound one in the
+              // same transaction (decided on the locked row, not the stored authType). A PATCH without a config never does.
               val written =
-                if (retires(existing.config)) connectorRepo.updateRetiringCredential(id, name, baseUrl, config, Instant.now(), user, retires)
+                if (req.config.isDefined && ConnectorCredentialUse.namesSecretFreeKind(merged))
+                  connectorRepo.updateRetiringCredential(id, name, baseUrl, config, Instant.now(), user)
                 else connectorRepo.update(id, name, baseUrl, config, Instant.now(), user)
               written.flatMap {
                 case Some(updated) => dependentCount(id).map(n => Right((updated, n)))

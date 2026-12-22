@@ -36,6 +36,16 @@ config's `authType` key is present and is exactly `"none"` or `"oauth2"`. A miss
 value keeps the credential (today's behaviour, still undoable). No 400 is added for unknown values (contract
 unchanged).
 
+**D1b. The stored kind does not say whether a secret is bound (cycle 2, security review, verified live).** `create` refuses only an
+EMPTY credential for a kind other than none/oauth2, so a connector can hold a real secret while its stored `authType` is
+`none`, missing or unknown (`evidence/live-red-stored-kind.txt`: 6 of 6 survived). D1/D1a's "old kind uses the secret" test is
+therefore replaced: the retire fires when the PATCH SENDS a config whose `authType` is exactly `none` or `oauth2`
+(`ConnectorCredentialUse.namesSecretFreeKind`) and the credential bound on the LOCKED row holds a non-empty secret
+(`ConnectorCredentialRepository.holdsSecretAction`: a boolean only, never the value; an undecryptable row counts as holding one). A
+connector already bound to an empty credential (the normal none/oauth2 case), a pending one, and a PATCH that sends no config
+take the plain update, so no credential row is churned. The missing/unknown NEW authType keeps the secret, unchanged from D1a.
+No 400 is added.
+
 **D2. Retire = rotate to empty, inside the update transaction.** A new repository method
 (`updateRetiringCredential`, name the executor's choice) runs in ONE `ctx.withUserContext` transaction: lock the row
 `FOR UPDATE` (owner-scoped), update name/baseUrl/config/updatedAt, insert an empty-plaintext credential via

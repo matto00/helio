@@ -12,11 +12,13 @@ import scala.concurrent.{ExecutionContext, Future}
 /** HEL-2228: the update that retires a Connector's old credential, in ONE user-context transaction (mirrors `rotateCredential`'s
  *  insert -> repoint -> delete order, which the `ON DELETE RESTRICT` foreign key requires).
  *
- *  The Connector row is locked `FOR UPDATE` first; `retires` is evaluated against the LOCKED row's stored config and the credential
- *  id to delete is taken from that row, so a concurrent PATCH cannot make this retire a secret the stored config no longer marks as
- *  in use. When it does not retire (or the row is pending, no credential), the transaction is a plain config update: a pending
- *  Connector is never given a credential here (HEL-955 D4a). Any failure rolls back the update, the new row and the delete. The
- *  replacement is an EMPTY credential, exactly what create stores for `none`/`oauth2`, so the Connector does not turn pending. */
+ *  Called only when the new config names `none`/`oauth2`. The Connector row is locked `FOR UPDATE` first, and the credential id to
+ *  delete comes from that row. Whether a secret is bound is decided on the locked row's credential itself (`holdsSecretAction`), not
+ *  from the stored `authType`: create accepts a non-empty credential under a missing, `none` or unknown kind (HEL-2228 D1b). A
+ *  Connector already bound to an empty credential, or a pending one (no credential), gets a plain config update, so editing an
+ *  empty `none`/`oauth2` connector churns no credential row and a pending Connector is never given one (HEL-955 D4a). Any failure
+ *  rolls back the update, the new row and the delete. The replacement is an EMPTY credential, exactly what create stores for
+ *  `none`/`oauth2`, so the Connector does not turn pending. */
 private[sources] final class ConnectorCredentialRetirement(ctx: DbContext, credentialRepo: ConnectorCredentialRepository)(implicit
     ec: ExecutionContext
 ) {
@@ -31,8 +33,7 @@ private[sources] final class ConnectorCredentialRetirement(ctx: DbContext, crede
       baseUrl: String,
       config: String,
       updatedAt: Instant,
-      user: AuthenticatedUser,
-      retires: String => Boolean
+      user: AuthenticatedUser
   ): Future[Option[Connector]] =
     credentialRepo.insertAction(user.id, s"$name (Connector credential, auth kind changed)", "") match {
       case Left(err) => Future.failed(ConnectorCredentialEncryptionFailed(err))
@@ -46,16 +47,21 @@ private[sources] final class ConnectorCredentialRetirement(ctx: DbContext, crede
           table.filter(r => r.id === connectorUuid && r.ownerId === ownerUuid).forUpdate.result.headOption.flatMap {
             case None => DBIO.successful(None)
             case Some(locked) =>
+              val plain = writeConfig.andThen(reread)
               locked.credentialId match {
-                case Some(oldUuid) if retires(locked.config) =>
-                  for {
-                    _       <- writeConfig
-                    _       <- insertEmpty
-                    _       <- row.map(_.credentialId).update(Some(UUID.fromString(emptyMeta.id.value)))
-                    _       <- credentialRepo.deleteAction(ConnectorCredentialId(oldUuid.toString))
-                    updated <- reread
-                  } yield updated
-                case _ => writeConfig.andThen(reread)
+                case None => plain
+                case Some(oldUuid) =>
+                  credentialRepo.holdsSecretAction(ConnectorCredentialId(oldUuid.toString)).flatMap {
+                    case false => plain
+                    case true =>
+                      for {
+                        _       <- writeConfig
+                        _       <- insertEmpty
+                        _       <- row.map(_.credentialId).update(Some(UUID.fromString(emptyMeta.id.value)))
+                        _       <- credentialRepo.deleteAction(ConnectorCredentialId(oldUuid.toString))
+                        updated <- reread
+                      } yield updated
+                  }
               }
           }
         ctx.withUserContext(user.id.value)(action)

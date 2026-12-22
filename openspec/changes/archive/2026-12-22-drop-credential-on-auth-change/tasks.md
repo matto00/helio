@@ -22,3 +22,11 @@
 - [x] 4.2 Service-level test (live HTTP check in `evidence/live-green-head.txt`): bearer->oauth2 and bearer/api_key->none retire (not pending); bearer<->api_key, unchanged, missing authType and unknown authType keep (D1a); oauth2->bearer still 400; pending never gains a credential
 - [x] 4.3 Mutation check: the base commit IS the "service routing reverted" mutation (4 of 9 red in `evidence/red-run-base.txt`); a second, in-tree mutation run was refused by the permission system and parked, not retried
 - [x] 4.4 Full touched spec files and the connector/source backend shards green (`green-run.txt` and `green-run-wide.txt`, kept outside the repo because of their size, at `/home/matt/Development/helio/.concertino/runs/HEL-2228/evidence/openspec/changes/drop-credential-on-auth-change/evidence/`); no credential value in any output
+
+## 5. Cycle 2: a secret held under a stored none / missing / unknown kind (security review)
+
+- [x] 5.1 Red first: live probe (`evidence/live-red-stored-kind.txt`, 6 of 6 survive) and spec run (`evidence/red-run-stored-kind.txt`, 6 failures), committed ed3fd67c2 before the fix
+- [x] 5.2 Fix (design D1b): `ConnectorCredentialUse.namesSecretFreeKind`, `ConnectorCredentialRepository.holdsSecretAction`, the retirement decided on the locked row; PATCH without a config never retires; an empty credential is not replaced
+- [x] 5.3 Tests: stored none/missing/unknown x oauth2/none retire; sent config naming no kind keeps; rename-only keeps; empty none/oauth2 re-edit mints no row
+- [x] 5.4 Docs: transitions.md, design.md D1b, canonical spec requirement and scenarios, SKILL.md bullet
+- [x] 5.5 Live green (`evidence/live-green-stored-kind.txt`, old row count 0 in all 6) and shards green (313 tests touched specs, 1225 tests wider shard, 0 failed)

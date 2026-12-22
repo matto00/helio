@@ -262,12 +262,12 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
     ctx.withUserContext(user.id.value)(action)
   }
 
-  /** HEL-2228: [[update]] that also retires the old credential when `retires(<locked row's stored config>)` holds; see
+  /** HEL-2228: [[update]] that also retires a bound secret (for a config naming `none`/`oauth2`); see
    *  [[ConnectorCredentialRetirement]]. One transaction: any failure keeps the old config and the original credential. */
   def updateRetiringCredential(
-      id: ConnectorId, name: String, baseUrl: String, config: String, updatedAt: Instant, user: AuthenticatedUser, retires: String => Boolean
+      id: ConnectorId, name: String, baseUrl: String, config: String, updatedAt: Instant, user: AuthenticatedUser
   ): Future[Option[Connector]] =
-    retirement.update(id, name, baseUrl, config, updatedAt, user, retires)
+    retirement.update(id, name, baseUrl, config, updatedAt, user)
 
   /** Deletes a Connector and its associated credential, blocking (409-shaped,
    *  via the returned `Left`) when `dependentCount` reports a nonzero count
