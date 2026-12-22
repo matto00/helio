@@ -251,7 +251,6 @@ export function GoogleSheetsSourceForm({
         brands={brands}
         connector={connector}
         loadingSelection={resolving}
-        retryOnFailure
         onChange={(selected) => setConnectorId(selected?.id ?? null)}
       />
       <FormField

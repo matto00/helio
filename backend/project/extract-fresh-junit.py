@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """HEL-1758: extract only the JUnit reports a backend CI leg actually produced, from its backend-junit-reports-shard-N zip.
 
+(HEL-2210: the window is the `backend (N)` leg's "Compile and test" step, which now compiles nothing; the compile runs in
+the separate `backend-compile` job, so the window is purely the test run.)
 Usage: extract-fresh-junit.py <artifact.zip> <step-start-iso> <step-end-iso> <out-dir>
   e.g. extract-fresh-junit.py 2.zip 2026-11-18T04:45:56Z 2026-11-18T04:51:50Z junit/RUN/2
 

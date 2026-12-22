@@ -39,9 +39,6 @@ interface ConnectorSelectFieldProps {
   onChange: (connector: Connector | null) => void;
   /** A connector id is selected (restored after a round trip) but the list that resolves it is still loading. */
   loadingSelection?: boolean;
-  /** Opt-in (the Sheets form): a failed list load shows the failure with a Retry in place of the empty state, which would say
-   *  "No ... Connector exists yet" about a list that was never read. Left off, the picker is exactly what it always was. */
-  retryOnFailure?: boolean;
 }
 
 export function ConnectorSelectField({
@@ -50,7 +47,6 @@ export function ConnectorSelectField({
   connector,
   onChange,
   loadingSelection,
-  retryOnFailure,
 }: ConnectorSelectFieldProps) {
   const dispatch = useAppDispatch();
   const connectors = useAppSelector((state) => state.connectors.items);
@@ -59,7 +55,9 @@ export function ConnectorSelectField({
   const rootRef = useRef<HTMLDivElement>(null);
   const [retrying, setRetrying] = useState(false);
   const refocus = useRef(false);
-  const showFailure = Boolean(retryOnFailure) && (status === "failed" || retrying);
+  // A failed list load shows the failure with a Retry in place of the empty state, which would say "No ... Connector exists yet"
+  // about a list that was never read.
+  const showFailure = status === "failed" || retrying;
 
   function retry() {
     if (retrying) return;

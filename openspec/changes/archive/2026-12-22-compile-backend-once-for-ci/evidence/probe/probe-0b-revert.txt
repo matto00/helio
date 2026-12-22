@@ -1,0 +1,5 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-2210/probe/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-2210/probe/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[success] elapsed time: 3 s, cache 100%, 18 disk cache hits

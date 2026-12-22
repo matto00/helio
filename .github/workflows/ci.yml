@@ -188,6 +188,8 @@ jobs:
       - run: npm run selftest:ci-backend-cache-key
       - run: npm run selftest:cache-janitor
       - run: npm run selftest:ci-prune-sbt-cas
+      # HEL-2210: the backend compile hand-off script's selftest (fake repo and home; CI-only like the selftests above).
+      - run: npm run selftest:ci-backend-compiled
       # HEL-1699: lane-start selftest (throwaway git repo, stub sbt; CI-only like the selftests above, no `.husky/**` change).
       - run: npm run selftest:e2e-backend-lane
       # HEL-1700: e2e apt-deps installer selftest (stub apt-get/timeout/dpkg-query on PATH; CI-only like the selftests above, no `.husky/**` change).
@@ -273,8 +275,138 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
+  # HEL-2210: the backend is compiled ONCE per run, here; the `backend` legs below download the result and compile
+  # nothing. Before, each of the four legs compiled inside its own 840 s "Compile and test" deadline, so a change that
+  # recompiles every test source (1,429-1,489 files; a core model's parents or API changing does it, see
+  # openspec/changes/compile-backend-once-for-ci/evidence/measurement.md) added 134-310 s per leg and four legs hit the
+  # deadline with every test green. A cold compile here does not count against any test leg's deadline; the e2e jobs end
+  # ~28 min into a run, backend ~11 min, so this serial stage is not on the critical path.
+  # Bounds (HEL-2210 task 3.1, evidence/measurement.md): worst measured COLD compile (nothing restored; 3 PR runs of run
+  # 51068027883, 1,489 test + 951 main sources) = 313 s for this step (192, 217 on the others). Deadline = 480 s (+53%; the 25%
+  # rule is the floor, and three cold samples with a 1.6x spread, plus HEL-527's PR legs projecting a worst case near
+  # 310-365 s, argue for more); 480 + ~33 s capture/grace = 513 s < the 10 min (600 s) step bound; worst pre-steps ~45 s + 600 s step
+  # bound + worst post-steps (pack + upload ~15 s, main-only prune + two cache saves ~60 s, diagnostics ~10 s) ~85 s = 730 s
+  # < the 15 min (900 s) job bound. This worst-case rule beats the "2-3x typical" rule used elsewhere: typical here is
+  # ~60 s (an exact compile-cache hit), and 2-3x that would kill a legitimate cold compile.
+  backend-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      # The artifact name carries run_attempt: a re-run of THIS job uploads under a new name (no same-name conflict), while
+      # a single-leg re-run (`gh run rerun --job`) does not re-run this job and so still reads the attempt-1 output.
+      handoff: ${{ steps.handoff.outputs.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: sbt/setup-sbt@v1
+      # HEL-1758 D1: cache keys from git's index (see the `backend` job's former comment in scripts/ci-backend-cache-key.sh).
+      - name: Compute backend cache keys
+        id: backend-key
+        run: |
+          git rev-parse HEAD
+          scripts/ci-backend-cache-key.sh
+      # HEL-1299 D1: every job only RESTORES the sbt dependency cache; the one save is this job on a main push.
+      - name: Restore sbt dependency cache
+        id: sbt-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.sbt
+            ~/.ivy2/cache
+            ~/.cache/coursier
+          key: sbt-${{ steps.backend-key.outputs.deps }}
+          restore-keys: sbt-
+      - name: Report sbt cache composition (PR)
+        if: github.event_name == 'pull_request'
+        continue-on-error: true
+        run: du -sh ~/.sbt ~/.ivy2/cache ~/.cache/coursier 2>&1
+      # HEL-1287 D7: restore the nearest earlier compile output so sbt/zinc compiles incrementally. sbt 2 writes compile
+      # outputs into its content-addressed disk cache (~/.cache/sbt/v2/cas) and leaves SYMLINKS to it under
+      # backend/target/out, so BOTH paths are one entry. Test reports are excluded. Only a push to main saves (below);
+      # the prefix is outside the `sbt-` namespace so the dependency step's `restore-keys: sbt-` never matches it.
+      - name: Restore backend compile output
+        id: compile-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            backend/target/out
+            ~/.cache/sbt
+            !backend/target/out/**/test-reports
+          key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
+          restore-keys: backend-compile-v3-${{ runner.os }}-
+      # HEL-1299 D2 (C1 proof): on PR runs prune the restored compile cache BEFORE compiling, so the PR's real build runs
+      # from exactly the content a pruned main entry would hold. PRs never save, so this is a permanent canary (now once
+      # per run, here, not on every leg).
+      - name: Prune restored sbt CAS (PR canary)
+        if: github.event_name == 'pull_request' && steps.compile-cache.outputs.cache-matched-key != ''
+        run: |
+          scripts/ci-prune-sbt-cas.sh prune
+          du -sh ~/.cache/sbt/v2/* backend/target/out
+      - name: Compile (main and test sources, once)
+        # Same wrapper and heap as the legs' "Compile and test" (HEL-1273: `-J-Xmx3g` alone printed 1 GiB on the runner, so
+        # the heap is set via a CI-only `.jvmopts` too; the leading `eval` prints the real max heap, 3221225472: keep it).
+        # In-step deadline 480 s + ~33 s capture/grace < the 10 min step bound; a hang is stopped, its thread dump captured
+        # and uploaded below, and no leg runs (proved on CI: openspec/changes/compile-backend-once-for-ci/evidence).
+        timeout-minutes: 10
+        run: |
+          printf '%s\n' -Xmx3g > .jvmopts
+          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 480 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; Test/compile"
+        working-directory: backend
+      # Packed BEFORE the main-only prune below, so the legs run from the same content as before this change.
+      - name: Pack the compile output for the test legs
+        id: handoff
+        run: |
+          scripts/ci-backend-compiled.sh pack "$RUNNER_TEMP/backend-compiled"
+          echo "name=backend-compiled-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Upload the compile output for the test legs
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.handoff.outputs.name }}
+          path: ${{ runner.temp }}/backend-compiled
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+      # Deliberately NO continue-on-error: if the prune fails the entry must not be saved unpruned and silently regrow
+      # (a red main job is the signal). The PR canary above is likewise a hard failure.
+      - name: Prune sbt CAS before save (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.compile-cache.outputs.cache-hit != 'true'
+        run: |
+          scripts/ci-prune-sbt-cas.sh prune
+          du -sh ~/.cache/sbt/v2/* backend/target/out
+      - name: Save backend compile output (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.compile-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            backend/target/out
+            ~/.cache/sbt
+            !backend/target/out/**/test-reports
+          key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
+      # HEL-1299 D1: the only writer of the sbt dependency cache -- one job, main pushes only, only when no exact hit.
+      - name: Save sbt dependency cache (main only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && steps.sbt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.sbt
+            ~/.ivy2/cache
+            ~/.cache/coursier
+          key: sbt-${{ steps.backend-key.outputs.deps }}
+      - name: Upload sbt hang diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbt-diagnostics-backend-compile
+          path: ${{ runner.temp }}/sbt-diagnostics
+          if-no-files-found: ignore
+          retention-days: 14
+
   backend:
     runs-on: ubuntu-latest
+    needs: backend-compile
     # HEL-1287: the suite runs as SHARD_COUNT parallel legs of this one job id, so `ci-complete`'s
     # `needs: backend` waits on every leg and sees `failure` if any leg fails. backend/project/TestShards.scala
     # assigns each suite to exactly one shard and fails the leg, naming the suite, if that is ever not true.
@@ -334,7 +466,7 @@ jobs:
         run: |
           git rev-parse HEAD
           scripts/ci-backend-cache-key.sh
-      # HEL-1299 D1: every job only RESTORES the sbt dependency cache; the one save is backend shard 0 on a main push.
+      # HEL-1299 D1: every job only RESTORES the sbt dependency cache; the one save is the backend-compile job on a main push.
       - name: Restore sbt dependency cache
         id: sbt-cache
         uses: actions/cache/restore@v6
@@ -345,42 +477,30 @@ jobs:
             ~/.cache/coursier
           key: sbt-${{ steps.backend-key.outputs.deps }}
           restore-keys: sbt-
-      # HEL-1299 task 1.3: report-only composition of the restored sbt paths (PR runs, shard 0), so any trim is
-      # decided on measurement. Prints sizes only; changes nothing.
-      - name: Report sbt cache composition (PR, shard 0)
-        if: github.event_name == 'pull_request' && matrix.shard == 0
+      # HEL-2210: the compile output comes from the `backend-compile` job (compiled once per run, with the PR prune canary
+      # and the main-only cache saves), not from a cache restore. Unpacked AFTER setup-sbt's own ~/.cache/sbt restore
+      # (additive). The download step may fail (an expired or missing hand-off); the step after it then says what to do.
+      - name: Download the compile output (backend-compile)
+        id: handoff-download
         continue-on-error: true
-        run: du -sh ~/.sbt ~/.ivy2/cache ~/.cache/coursier 2>&1
-      # HEL-1287 D7: restore the nearest earlier compile output so sbt/zinc compiles incrementally (only changed
-      # sources and their dependents). sbt 2 writes compile outputs into its content-addressed disk cache
-      # (~/.cache/sbt/v2/cas) and leaves SYMLINKS to it under backend/target/out, so BOTH paths are one entry:
-      # `target/out` alone restores dangling links (run 37382209230 attempt 2: every leg failed with
-      # "Not found: TestShards"). Test reports are excluded so results cannot leak between runs; tests always
-      # re-run (`testFull` never serves a cached result). Hygiene: every run only RESTORES (exact key, then the
-      # newest backend-compile-v3 entry); only a push to main, from shard 0, saves (below), so there is at most one
-      # entry per main push and none per PR or per leg. The prefix is deliberately outside the `sbt-` namespace so
-      # the dependency step's `restore-keys: sbt-` can never prefix-match a compile entry.
-      - name: Restore backend compile output
-        id: compile-cache
-        uses: actions/cache/restore@v6
+        uses: actions/download-artifact@v8
         with:
-          path: |
-            backend/target/out
-            ~/.cache/sbt
-            !backend/target/out/**/test-reports
-          key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
-          restore-keys: backend-compile-v3-${{ runner.os }}-
-      # HEL-1299 D2 (C1 proof): on PR runs prune the restored compile cache BEFORE compile/testFull, so the PR's real
-      # build runs from exactly the content a pruned main entry would hold. PRs never save, so this is a permanent canary.
-      - name: Prune restored sbt CAS (PR canary)
-        if: github.event_name == 'pull_request' && steps.compile-cache.outputs.cache-matched-key != ''
+          name: ${{ needs.backend-compile.outputs.handoff }}
+          path: ${{ runner.temp }}/backend-compiled
+      - name: Report a missing compile output
+        if: steps.handoff-download.outcome == 'failure'
+        env:
+          HANDOFF: ${{ needs.backend-compile.outputs.handoff }}
         run: |
-          scripts/ci-prune-sbt-cas.sh prune
-          du -sh ~/.cache/sbt/v2/* backend/target/out
+          echo "::error::The compile output artifact '${HANDOFF}' could not be downloaded (expired after 7 days, or missing). Re-run the backend-compile job too (Re-run all jobs), not only this leg."
+          exit 1
+      - name: Unpack the compile output
+        run: scripts/ci-backend-compiled.sh unpack "$RUNNER_TEMP/backend-compiled"
       # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, on ONE leg only
       # (node built-ins only: this job has no setup-node). CI-only, like the other selftests (no `.husky/**` change).
-      # HEL-1926: the LAST leg (matrix.shard == 3, keep in step with `shard: [0, 1, 2, 3]`), not shard 0: shard 0 alone
-      # carries the main-only prune and cache saves, and its 45 s selftest was part of what pushed it past the job bound.
+      # HEL-1926: the LAST leg (matrix.shard == 3, keep in step with `shard: [0, 1, 2, 3]`), not shard 0 (HEL-1926: shard 0
+      # then also carried the main-only prune and cache saves, which moved to `backend-compile` in HEL-2210; its 45 s
+      # selftest was part of what pushed it past the job bound).
       - name: Selftest sbt hang diagnostics (last leg)
         if: matrix.shard == 3
         run: time npm run selftest:ci-sbt
@@ -414,32 +534,10 @@ jobs:
           printf '%s\n' -Xmx3g > .jvmopts
           "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 840 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; compile; testFull"
         working-directory: backend
-      # Deliberately NO continue-on-error: if the prune fails the entry must not be saved unpruned and silently regrow
-      # (a red main job is the signal). The PR canary above is likewise a hard failure.
-      - name: Prune sbt CAS before save (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.shard == 0 && steps.compile-cache.outputs.cache-hit != 'true'
-        run: |
-          scripts/ci-prune-sbt-cas.sh prune
-          du -sh ~/.cache/sbt/v2/* backend/target/out
-      - name: Save backend compile output (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.shard == 0 && steps.compile-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            backend/target/out
-            ~/.cache/sbt
-            !backend/target/out/**/test-reports
-          key: backend-compile-v3-${{ runner.os }}-${{ steps.backend-key.outputs.compile }}
-      # HEL-1299 D1: the only writer of the sbt dependency cache -- one job, main pushes only, only when no exact hit.
-      - name: Save sbt dependency cache (main only)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && matrix.shard == 0 && steps.sbt-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: |
-            ~/.sbt
-            ~/.ivy2/cache
-            ~/.cache/coursier
-          key: sbt-${{ steps.backend-key.outputs.deps }}
+      # HEL-2210 D3: a leg that compiled anything got a stale or incomplete hand-off. Never fails the leg.
+      - name: Warn if this leg recompiled
+        if: always()
+        run: scripts/ci-backend-compiled.sh check-log "$RUNNER_TEMP/sbt-diagnostics/sbt.log"
       # HEL-1287: JUnit XML (one per suite, `time` attribute) is the per-suite profile source.
       - name: Upload backend JUnit reports
         if: always()
@@ -1037,7 +1135,17 @@ jobs:
   # status at all and would block every affected PR permanently.
   ci-complete:
     if: always()
-    needs: [frontend, frontend-jest, backend, security, e2e, e2e-prod-build, docker-image]
+    needs:
+      [
+        frontend,
+        frontend-jest,
+        backend-compile,
+        backend,
+        security,
+        e2e,
+        e2e-prod-build,
+        docker-image,
+      ]
     runs-on: ubuntu-latest
     # HEL-1287 D11: 2-4 s of execution for the results step; HEL-1462 adds checkout + root `npm ci` + the needs guard
     # (estimated well under a minute from the npm cache), so 6 min leaves headroom.

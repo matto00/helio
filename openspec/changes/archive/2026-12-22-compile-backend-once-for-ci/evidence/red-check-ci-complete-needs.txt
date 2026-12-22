@@ -1,0 +1,8 @@
+check-ci-complete-needs: jobs (9): frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (7): frontend, frontend-jest, backend, security, e2e, e2e-prod-build, docker-image
+
+check-ci-complete-needs: FAILED
+
+  - job "backend-compile" is missing from `ci-complete.needs` (it would silently stop being required)
+
+Add every job to `ci-complete.needs` (a YAML list of job ids) in .github/workflows/ci.yml.
