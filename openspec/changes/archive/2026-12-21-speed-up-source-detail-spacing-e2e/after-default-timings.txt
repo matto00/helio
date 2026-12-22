@@ -1,0 +1,95 @@
+
+Running 8 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2010-p1280l-1797887821363-6629@example.test
+M|desktop|light|rest closed prev->paging|8
+M|desktop|light|rest closed paging->next|12
+M|desktop|light|rest open actions->paging|12
+M|desktop|light|rest open paging->next|12
+M|desktop|light|rest reclosed prev->paging|8
+M|desktop|light|sql closed prev->tls|8
+M|desktop|light|sql closed tls->next|12
+M|desktop|light|sql open actions->panel tls|12
+M|desktop|light|sql open panel tls->next|12
+M|desktop|light|sql form toggle->tls|16
+M|desktop|light|sql form tls->row cap field|16
+M|desktop|light|sql reclosed prev->tls|8
+  ✓  1 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged (6.5s)
+[HEL-1300 e2e] throwaway user: hel2010-p1280d-1797887827428-35339@example.test
+M|desktop|dark|rest closed prev->paging|8
+M|desktop|dark|rest closed paging->next|12
+M|desktop|dark|rest open actions->paging|12
+M|desktop|dark|rest open paging->next|12
+M|desktop|dark|rest reclosed prev->paging|8
+M|desktop|dark|sql closed prev->tls|8
+M|desktop|dark|sql closed tls->next|12
+M|desktop|dark|sql open actions->panel tls|12
+M|desktop|dark|sql open panel tls->next|12
+M|desktop|dark|sql form toggle->tls|16
+M|desktop|dark|sql form tls->row cap field|16
+M|desktop|dark|sql reclosed prev->tls|8
+  ✓  2 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, desktop 1280px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged (6.3s)
+[HEL-1300 e2e] throwaway user: hel2010-c1280-1797887833768-12972@example.test
+M|desktop|light|rest confirm row->warning|12
+M|desktop|light|sql confirm row->warning|12
+M|desktop|dark|rest confirm row->warning|12
+M|desktop|dark|sql confirm row->warning|12
+  ✓  3 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:249:9 › HEL-2010 warning spacing, desktop 1280px › pending-save confirm row: 12px gap to either warning, nothing saved (13.5s)
+[HEL-1300 e2e] throwaway user: hel2010-m1280-1797887847305-50562@example.test
+M|desktop|light|modal toggle->tls|8
+M|desktop|light|modal tls->role hint|8
+M|desktop|light|modal host field->port field|16
+M|desktop|light|modal role hint->query field|16
+M|desktop|dark|modal toggle->tls|8
+M|desktop|dark|modal tls->role hint|8
+M|desktop|dark|modal host field->port field|16
+M|desktop|dark|modal role hint->query field|16
+  ✓  4 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:306:9 › HEL-2010 warning spacing, desktop 1280px › add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged (8.3s)
+[HEL-1300 e2e] throwaway user: hel2010-p390l-1797887855620-84894@example.test
+M|phone|light|rest closed prev->paging|8
+M|phone|light|rest closed paging->next|12
+M|phone|light|rest open actions->paging|12
+M|phone|light|rest open paging->next|12
+M|phone|light|rest reclosed prev->paging|8
+M|phone|light|sql closed prev->tls|8
+M|phone|light|sql closed tls->next|12
+M|phone|light|sql open actions->panel tls|12
+M|phone|light|sql open panel tls->next|12
+M|phone|light|sql form toggle->tls|16
+M|phone|light|sql form tls->row cap field|16
+M|phone|light|sql reclosed prev->tls|8
+  ✓  5 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (light): warnings keep a 12px gap from the open form, form closed unchanged (5.8s)
+[HEL-1300 e2e] throwaway user: hel2010-p390d-1797887861395-76613@example.test
+M|phone|dark|rest closed prev->paging|8
+M|phone|dark|rest closed paging->next|12
+M|phone|dark|rest open actions->paging|12
+M|phone|dark|rest open paging->next|12
+M|phone|dark|rest reclosed prev->paging|8
+M|phone|dark|sql closed prev->tls|8
+M|phone|dark|sql closed tls->next|12
+M|phone|dark|sql open actions->panel tls|12
+M|phone|dark|sql open panel tls->next|12
+M|phone|dark|sql form toggle->tls|16
+M|phone|dark|sql form tls->row cap field|16
+M|phone|dark|sql reclosed prev->tls|8
+  ✓  6 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:147:11 › HEL-2010 warning spacing, phone 390px › source detail panel (dark): warnings keep a 12px gap from the open form, form closed unchanged (5.8s)
+[HEL-1300 e2e] throwaway user: hel2010-c390-1797887867215-27529@example.test
+M|phone|light|rest confirm row->warning|12
+M|phone|light|sql confirm row->warning|12
+M|phone|dark|rest confirm row->warning|12
+M|phone|dark|sql confirm row->warning|12
+  ✓  7 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:249:9 › HEL-2010 warning spacing, phone 390px › pending-save confirm row: 12px gap to either warning, nothing saved (13.9s)
+[HEL-1300 e2e] throwaway user: hel2010-m390-1797887881103-88245@example.test
+M|phone|light|modal toggle->tls|8
+M|phone|light|modal tls->role hint|8
+M|phone|light|modal host field->port field|16
+M|phone|light|modal role hint->query field|16
+M|phone|dark|modal toggle->tls|8
+M|phone|dark|modal tls->role hint|8
+M|phone|dark|modal host field->port field|16
+M|phone|dark|modal role hint->query field|16
+  ✓  8 [dev] › e2e/hel2010-source-warning-spacing.spec.ts:306:9 › HEL-2010 warning spacing, phone 390px › add-source modal SQL tab: 8px above and below the TLS warning, other gaps unchanged (8.7s)
+userCleanup: removed 0 of 8 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 8 recorded throwaway user(s)
+
+  8 passed (1.2m)
