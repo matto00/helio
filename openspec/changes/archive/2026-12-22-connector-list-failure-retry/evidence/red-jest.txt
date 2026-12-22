@@ -1,0 +1,1260 @@
+FAIL src/features/sources/ui/forms/ConnectorSelectField.test.tsx (7.64 s)
+  ● ConnectorSelectField failed list (HEL-2213) › shows the failure with a Retry, not the empty state, when the list failed to load
+
+    TestingLibraryElementError: Unable to find an element with the text: Your connectors could not be loaded.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connector-select-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"connector-select-field__label"[39m
+          [36m>[39m
+            [0mConnector[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"No REST Connector yet"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-plug"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 22v-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M15 8V2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9 8V2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNo REST Connector yet[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mNo REST Connector exists yet. Create one to authenticate this source's requests.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m+ Create new Connector[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      80 |     renderField([], "failed");
+      81 |
+    > 82 |     expect(screen.getByText("Your connectors could not be loaded.")).toBeInTheDocument();
+         |                   ^
+      83 |     expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+      84 |     expect(screen.queryByText(/No REST Connector yet/)).not.toBeInTheDocument();
+      85 |   });
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/forms/ConnectorSelectField.test.tsx:82:19)
+
+FAIL src/features/sources/ui/AddSourceModal.restApi.connectorFailure.test.tsx (9.014 s)
+  ● AddSourceModal REST form, connector list failure (HEL-2213) › keeps every typed field when the list fails to load and Retry loads it
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<dialog[39m
+          [33maria-label[39m=[32m"Add data source"[39m
+          [33mclass[39m=[32m"ui-modal ui-modal--md"[39m
+          [33mopen[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-modal__inner"[39m
+          [36m>[39m
+            [36m<header[39m
+              [33mclass[39m=[32m"ui-modal__header"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-modal__header-text"[39m
+              [36m>[39m
+                [36m<h2[39m
+                  [33maria-live[39m=[32m"polite"[39m
+                  [33mclass[39m=[32m"ui-modal__title"[39m
+                  [33mtabindex[39m=[32m"-1"[39m
+                [36m>[39m
+                  [0mAdd data source[0m
+                [36m</h2>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Close"[39m
+                [33mclass[39m=[32m"ui-icon-btn ui-icon-btn--ghost ui-icon-btn--sm"[39m
+                [33mtitle[39m=[32m"Close"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"ui-icon-btn__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-x"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"16"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"16"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M18 6 6 18"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 6 12 12"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</header>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-modal__body"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"add-source-modal__stack"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"add-source-modal__field"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"add-source-modal__label"[39m
+                  [36m>[39m
+                    [0mSource type[0m
+                  [36m</span>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"Source type"[39m
+                    [33mclass[39m=[32m"ui-tiles"[39m
+                    [33mrole[39m=[32m"radiogroup"[39m
+                  [36m>[39m
+                    [36m<button[39m
+                      [33maria-checked[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"ui-tile ui-tile--selected"[39m
+                      [33mrole[39m=[32m"radio"[39m
+                      [33mtabindex[39m=[32m"0"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"ui-tile__icon"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-globe"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=[32m"20"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"2"[39m
+                          [33mviewBox[39m=[32m"0 0 24 24"[39m
+                          [33mwidth[39m=[32m"20"[39m
+                          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                        [36m>[39m
+                          [36m<circle[39m
+                            [33mcx[39m=[32m"12"[39m
+                            [33mcy[39m=[32m"12"[39m
+                            [33mr[39m=[32m"10"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M2 12h20"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mclass[39m=[32m"ui-tile__label"[39m
+                      [36m>[39m
+                        [0mREST API[0m
+                      [36m</span>[39m
+                    [36m</button>[39m
+                    [36m<button[39m
+                      [33maria-checked[39m=[32m"false"[39m
+                      [33mclass[39m=[32m"ui-tile"[39m
+                      [33mrole[39m=[32m"radio"[39m
+                      [33mtabindex[39m=[32m"-1"[39m
+                      [33mtype[39m=[32m"button"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"ui-tile__icon"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"lucide lucide-file-spreadsheet"[39m
+                          [33mfill[39m=[32m"none"[39m
+                          [33mheight[39m=[32m"20"[39m
+                          [33mstroke[39m=[32m"currentColor"[39m
+                          [33mstroke-linecap[39m=[32m"round"[39m
+                          [33mstroke-linejoin[39m=[32m"round"[39m
+                          [33mstroke-width[39m=[32m"2"[39m
+                          [33mviewBox[39m=[32m"0 0 24 24"[39m
+                          [33mwidth[39m=[32m"20"[39m
+                          [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 13h2"[39m
+                          [36m/>[39m
+                          [36m<path[39m
+                            [33md[39m...
+
+      50 |     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      51 |
+    > 52 |     const retry = await screen.findByRole("button", { name: "Retry" });
+         |                                ^
+      53 |     expect(screen.queryByText(/No REST Connector yet/)).toBeNull();
+      54 |
+      55 |     fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Sales API" } });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.restApi.connectorFailure.test.tsx:52:32)
+
+FAIL src/features/sources/ui/forms/RestApiForm.failedList.test.tsx (10.691 s)
+  ● a failed connector list shows the failure and a Retry, not the empty state or a create offer
+
+    Unable to find an element with the text: Your connectors could not be loaded.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connector-select-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"connector-select-field__label"[39m
+          [36m>[39m
+            [0mConnector[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"No REST Connector yet"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-plug"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 22v-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M15 8V2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9 8V2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNo REST Connector yet[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mNo REST Connector exists yet. Create one to authenticate this source's requests.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m+ Create new Connector[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-endpoint"[39m
+          [36m>[39m
+            [0mEndpoint path[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__endpoint-row"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mid[39m=[32m"source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"_r_0_"[39m
+          [36m>[39m
+            [0mMethod[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-select"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"_r_1_-listbox"[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"listbox"[39m
+              [33maria-label[39m=[32m"Method"[39m
+              [33mclass[39m=[32m"ui-select__trigger"[39m
+              [33mid[39m=[32m"_r_0_"[39m
+              [33mrole[39m=[32m"combobox"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-select__trigger-label"[39m
+              [36m>[39m
+                [0mGET[0m
+              [36m</span>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mQuery params[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mHeaders[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-json-path"[39m
+          [36m>[39m
+            [0mJSON path [0m
+            [36m<span[39m
+              [33mclass[39m=[32m"add-source-modal__optional"[39m
+            [36m>[39m
+              [0m(optional)[0m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"JSON path"[39m
+            [33mclass[39m=[32m"ui-input"[39m
+            [33mid[39m=[32m"source-json-path"[39m
+            [33mplaceholder[39m=[32m"e.g. data.items"[39m
+            [33mtype[39m=[32m"text"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"rest-pagination-field"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+          [36m>[39m
+            [0mPagination[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_4_-style"[39m
+            [36m>[39m
+              [0mStyle[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_6_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Pagination style"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_4_-style"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mNone[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"test-connection-affordance"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance__row"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTest connection[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      40 |   fetchConnectorsMock.mockRejectedValue(new Error("down"));
+      41 |   renderWithStore(<Harness />);
+    > 42 |   expect(await screen.findByText("Your connectors could not be loaded.")).toBeInTheDocument();
+         |                       ^
+      43 |   expect(screen.getByRole("button", { name: "Retry" })).toBeEnabled();
+      44 |   expect(screen.queryByText(/No REST Connector yet/)).toBeNull();
+      45 |   expect(screen.queryByText("+ Create new Connector")).toBeNull();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/forms/RestApiForm.failedList.test.tsx:42:23)
+
+  ● Retry asks for the list again and shows the picker with the loaded connector
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connector-select-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"connector-select-field__label"[39m
+          [36m>[39m
+            [0mConnector[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"No REST Connector yet"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-plug"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 22v-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M15 8V2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9 8V2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNo REST Connector yet[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mNo REST Connector exists yet. Create one to authenticate this source's requests.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m+ Create new Connector[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-endpoint"[39m
+          [36m>[39m
+            [0mEndpoint path[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__endpoint-row"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mid[39m=[32m"source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"_r_8_"[39m
+          [36m>[39m
+            [0mMethod[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-select"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"_r_9_-listbox"[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"listbox"[39m
+              [33maria-label[39m=[32m"Method"[39m
+              [33mclass[39m=[32m"ui-select__trigger"[39m
+              [33mid[39m=[32m"_r_8_"[39m
+              [33mrole[39m=[32m"combobox"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-select__trigger-label"[39m
+              [36m>[39m
+                [0mGET[0m
+              [36m</span>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mQuery params[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mHeaders[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-json-path"[39m
+          [36m>[39m
+            [0mJSON path [0m
+            [36m<span[39m
+              [33mclass[39m=[32m"add-source-modal__optional"[39m
+            [36m>[39m
+              [0m(optional)[0m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"JSON path"[39m
+            [33mclass[39m=[32m"ui-input"[39m
+            [33mid[39m=[32m"source-json-path"[39m
+            [33mplaceholder[39m=[32m"e.g. data.items"[39m
+            [33mtype[39m=[32m"text"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"rest-pagination-field"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+          [36m>[39m
+            [0mPagination[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_c_-style"[39m
+            [36m>[39m
+              [0mStyle[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_e_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Pagination style"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_c_-style"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mNone[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"test-connection-affordance"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance__row"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTest connection[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      51 |   fetchConnectorsMock.mockResolvedValue([REST_CONNECTOR]);
+      52 |   renderWithStore(<Harness />);
+    > 53 |   fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+         |                                ^
+      54 |   const picker = await screen.findByRole("combobox", { name: "Connector" });
+      55 |   expect(fetchConnectorsMock).toHaveBeenCalledTimes(2);
+      56 |   fireEvent.click(picker);
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/forms/RestApiForm.failedList.test.tsx:53:32)
+
+  ● Retry failing again keeps the failure and an enabled Retry
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"connector-select-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"connector-select-field__label"[39m
+          [36m>[39m
+            [0mConnector[0m
+          [36m</span>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"No REST Connector yet"[39m
+            [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-empty-state__icon"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-plug"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 22v-5"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M15 8V2"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M9 8V2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__title"[39m
+            [36m>[39m
+              [0mNo REST Connector yet[0m
+            [36m</p>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-empty-state__description"[39m
+            [36m>[39m
+              [0mNo REST Connector exists yet. Create one to authenticate this source's requests.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-empty-state__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0m+ Create new Connector[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-endpoint"[39m
+          [36m>[39m
+            [0mEndpoint path[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__endpoint-row"[39m
+          [36m>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mid[39m=[32m"source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"_r_g_"[39m
+          [36m>[39m
+            [0mMethod[0m
+          [36m</label>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-select"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-controls[39m=[32m"_r_h_-listbox"[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33maria-haspopup[39m=[32m"listbox"[39m
+              [33maria-label[39m=[32m"Method"[39m
+              [33mclass[39m=[32m"ui-select__trigger"[39m
+              [33mid[39m=[32m"_r_g_"[39m
+              [33mrole[39m=[32m"combobox"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-select__trigger-label"[39m
+              [36m>[39m
+                [0mGET[0m
+              [36m</span>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mQuery params[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"key-value-list-field"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"key-value-list-field__label"[39m
+          [36m>[39m
+            [0mHeaders[0m
+          [36m</span>[39m
+          [36m<button[39m
+            [33maria-label[39m=[32m"Add row"[39m
+            [33mclass[39m=[32m"key-value-list-field__add"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-plus"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"14"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"14"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 12h14"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 5v14"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0m [0m
+            [0mAdd row[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__field"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"add-source-modal__label"[39m
+            [33mfor[39m=[32m"source-json-path"[39m
+          [36m>[39m
+            [0mJSON path [0m
+            [36m<span[39m
+              [33mclass[39m=[32m"add-source-modal__optional"[39m
+            [36m>[39m
+              [0m(optional)[0m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"JSON path"[39m
+            [33mclass[39m=[32m"ui-input"[39m
+            [33mid[39m=[32m"source-json-path"[39m
+            [33mplaceholder[39m=[32m"e.g. data.items"[39m
+            [33mtype[39m=[32m"text"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"rest-pagination-field"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+          [36m>[39m
+            [0mPagination[0m
+          [36m</legend>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_k_-style"[39m
+            [36m>[39m
+              [0mStyle[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_m_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Pagination style"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_k_-style"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mNone[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</fieldset>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"test-connection-affordance"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"test-connection-affordance__row"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mTest connection[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      62 |   fetchConnectorsMock.mockRejectedValue(new Error("down"));
+      63 |   renderWithStore(<Harness />);
+    > 64 |   fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+         |                                ^
+      65 |   await waitFor(() => expect(fetchConnectorsMock).toHaveBeenCalledTimes(2));
+      66 |   await waitFor(() => expect(screen.getByRole("button", { name: "Retry" })).toBeEnabled());
+      67 |   expect(screen.getByText("Your connectors could not be loaded.")).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/forms/RestApiForm.failedList.test.tsx:64:32)
+
+Test Suites: 3 failed, 3 total
+Tests:       5 failed, 4 passed, 9 total
+Snapshots:   0 total
+Time:        11.312 s
+Ran all test suites matching RestApiForm.failedList|ConnectorSelectField.test|AddSourceModal.restApi.connectorFailure.
