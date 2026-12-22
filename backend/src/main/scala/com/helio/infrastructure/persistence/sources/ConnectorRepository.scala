@@ -26,20 +26,9 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
 
   private val table = TableQuery[ConnectorTable]
 
-  private def rowToDomain(row: ConnectorRow): Connector =
-    Connector(
-      id           = ConnectorId(row.id.toString),
-      ownerId      = UserId(row.ownerId.toString),
-      name         = row.name,
-      kind         = row.kind,
-      baseUrl      = row.baseUrl,
-      config       = row.config,
-      credentialId = row.credentialId.map(id => ConnectorCredentialId(id.toString)),
-      createdAt    = row.createdAt,
-      updatedAt    = row.updatedAt,
-      completedAt  = row.completedAt,
-      completedBy  = row.completedBy
-    )
+  private val retirement = new ConnectorCredentialRetirement(ctx, credentialRepo)
+
+  private def rowToDomain(row: ConnectorRow): Connector = toDomain(row)
 
   /** Two-transaction-plus-compensation create (design.md Decision 2).
    *  `ConnectorCredentialRepository.create` runs its own committed
@@ -273,6 +262,13 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
     ctx.withUserContext(user.id.value)(action)
   }
 
+  /** HEL-2228: [[update]] that also retires the old credential when `retires(<locked row's stored config>)` holds; see
+   *  [[ConnectorCredentialRetirement]]. One transaction: any failure keeps the old config and the original credential. */
+  def updateRetiringCredential(
+      id: ConnectorId, name: String, baseUrl: String, config: String, updatedAt: Instant, user: AuthenticatedUser, retires: String => Boolean
+  ): Future[Option[Connector]] =
+    retirement.update(id, name, baseUrl, config, updatedAt, user, retires)
+
   /** Deletes a Connector and its associated credential, blocking (409-shaped,
    *  via the returned `Left`) when `dependentCount` reports a nonzero count
    *  of resources still referencing this Connector (design.md Decision 4).
@@ -344,6 +340,21 @@ object ConnectorRepository {
 
   implicit val jsonbStringType: BaseColumnType[String] =
     MappedColumnType.base[String, String](s => s, s => s)
+
+  def toDomain(row: ConnectorRow): Connector =
+    Connector(
+      id           = ConnectorId(row.id.toString),
+      ownerId      = UserId(row.ownerId.toString),
+      name         = row.name,
+      kind         = row.kind,
+      baseUrl      = row.baseUrl,
+      config       = row.config,
+      credentialId = row.credentialId.map(id => ConnectorCredentialId(id.toString)),
+      createdAt    = row.createdAt,
+      updatedAt    = row.updatedAt,
+      completedAt  = row.completedAt,
+      completedBy  = row.completedBy
+    )
 
   case class ConnectorRow(
       id: UUID,

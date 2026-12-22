@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorCredentialUse, ConnectorHeaders, GoogleSheetsApi}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
@@ -155,7 +155,12 @@ final class ConnectorEntityService(
           checkCreateTimeEgress(baseUrl) match {
             case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
             case Right(()) =>
-              connectorRepo.update(id, name, baseUrl, config, Instant.now(), user).flatMap {
+              // HEL-2228: an explicit move off bearer/api_key onto none/oauth2 retires the old secret in the same transaction.
+              val retires = ConnectorCredentialUse.retiresSecret(_: String, merged)
+              val written =
+                if (retires(existing.config)) connectorRepo.updateRetiringCredential(id, name, baseUrl, config, Instant.now(), user, retires)
+                else connectorRepo.update(id, name, baseUrl, config, Instant.now(), user)
+              written.flatMap {
                 case Some(updated) => dependentCount(id).map(n => Right((updated, n)))
                 case None          => Future.successful(Left(ServiceError.NotFound("Connector not found")))
               }
