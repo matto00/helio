@@ -1,0 +1,94 @@
+# run 51068027883 attempt 4
+# job	step	conclusion	seconds
+backend (0)	(job total)	success	519
+backend (0)	Restore sbt dependency cache	success	9
+backend (0)	Download the compile output (backend-compile)	success	15
+backend (0)	Unpack the compile output	success	5
+backend (0)	Selftest sbt hang diagnostics (last leg)	skipped	0
+backend (0)	Compile and test	success	461
+backend (0)	Warn if this leg recompiled	success	0
+backend (0)	Upload backend JUnit reports	success	2
+# milestones: backend (0)
+ci-backend-compiled: unpack ~/.cache/sbt took 4 s
+ci-backend-compiled: unpack target/out took 1 s
+ci-backend-compiled: dangling symlinks under backend/target/out: 0
+ci-sbt: mode=server pid=2316 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=840s
+[info] ans: Long = 3221225472
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+[info] Run completed in 7 minutes, 20 seconds.
+[info] Tests: succeeded 3954, failed 0, canceled 4, ignored 0, pending 0
+[success] elapsed time: 447 s (0:07:27.0), cache 6%, 23 disk cache hits, 319 onsite tasks
+ci-backend-compiled: this leg compiled 0 Scala sources of helio-backend, as intended
+backend (1)	(job total)	success	519
+backend (1)	Restore sbt dependency cache	success	9
+backend (1)	Download the compile output (backend-compile)	success	10
+backend (1)	Unpack the compile output	success	5
+backend (1)	Selftest sbt hang diagnostics (last leg)	skipped	0
+backend (1)	Compile and test	success	465
+backend (1)	Warn if this leg recompiled	success	0
+backend (1)	Upload backend JUnit reports	success	2
+# milestones: backend (1)
+ci-backend-compiled: unpack ~/.cache/sbt took 4 s
+ci-backend-compiled: unpack target/out took 1 s
+ci-backend-compiled: dangling symlinks under backend/target/out: 0
+ci-sbt: mode=server pid=2307 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=840s
+[info] ans: Long = 3221225472
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+[info] Run completed in 7 minutes, 23 seconds.
+[info] Tests: succeeded 3141, failed 0, canceled 3, ignored 0, pending 0
+[success] elapsed time: 451 s (0:07:31.0), cache 6%, 23 disk cache hits, 326 onsite tasks
+ci-backend-compiled: this leg compiled 0 Scala sources of helio-backend, as intended
+backend (2)	(job total)	success	653
+backend (2)	Restore sbt dependency cache	success	10
+backend (2)	Download the compile output (backend-compile)	success	20
+backend (2)	Unpack the compile output	success	4
+backend (2)	Selftest sbt hang diagnostics (last leg)	skipped	0
+backend (2)	Compile and test	success	584
+backend (2)	Warn if this leg recompiled	success	0
+backend (2)	Upload backend JUnit reports	success	3
+# milestones: backend (2)
+ci-backend-compiled: unpack ~/.cache/sbt took 3 s
+ci-backend-compiled: unpack target/out took 1 s
+ci-backend-compiled: dangling symlinks under backend/target/out: 0
+ci-sbt: mode=server pid=2611 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=840s
+[info] ans: Long = 3221225472
+[success] elapsed time: 2 s, cache 100%, 9 disk cache hits
+[info] Run completed in 9 minutes, 14 seconds.
+[info] Tests: succeeded 3146, failed 0, canceled 4, ignored 0, pending 0
+[success] elapsed time: 566 s (0:09:26.0), cache 6%, 23 disk cache hits, 327 onsite tasks
+ci-backend-compiled: this leg compiled 0 Scala sources of helio-backend, as intended
+backend (3)	(job total)	success	558
+backend (3)	Restore sbt dependency cache	success	11
+backend (3)	Download the compile output (backend-compile)	success	14
+backend (3)	Unpack the compile output	success	4
+backend (3)	Selftest sbt hang diagnostics (last leg)	success	46
+backend (3)	Compile and test	success	452
+backend (3)	Warn if this leg recompiled	success	0
+backend (3)	Upload backend JUnit reports	success	2
+# milestones: backend (3)
+ci-backend-compiled: unpack ~/.cache/sbt took 3 s
+ci-backend-compiled: unpack target/out took 1 s
+ci-backend-compiled: dangling symlinks under backend/target/out: 0
+ci-sbt: mode=server pid=7519 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=840s
+[info] ans: Long = 3221225472
+[success] elapsed time: 1 s, cache 100%, 9 disk cache hits
+[info] Run completed in 7 minutes, 11 seconds.
+[info] Tests: succeeded 3952, failed 0, canceled 5, ignored 0, pending 0
+[success] elapsed time: 439 s (0:07:19.0), cache 6%, 23 disk cache hits, 326 onsite tasks
+ci-backend-compiled: this leg compiled 0 Scala sources of helio-backend, as intended
+backend-compile	(job total)	success	250
+backend-compile	Restore sbt dependency cache	success	6
+backend-compile	Restore backend compile output	success	0
+backend-compile	Prune restored sbt CAS (PR canary)	skipped	0
+backend-compile	Compile (main and test sources, once)	success	217
+backend-compile	Pack the compile output for the test legs	success	2
+backend-compile	Upload the compile output for the test legs	success	4
+# milestones: backend-compile
+ci-sbt: mode=server pid=2469 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=1080s
+[info] compiling 5 Scala sources to backend/target/out/jvm/scala-3.8.4/backend-build/classes ...
+[info] ans: Long = 3221225472
+[info] compiling 951 Scala sources to backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] compiling 1489 Scala sources to backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[success] elapsed time: 199 s (0:03:19.0), cache 55%, 10 disk cache hits, 8 onsite tasks
+ci-backend-compiled: pack target/out took 1 s
+ci-backend-compiled: pack ~/.cache/sbt took 1 s

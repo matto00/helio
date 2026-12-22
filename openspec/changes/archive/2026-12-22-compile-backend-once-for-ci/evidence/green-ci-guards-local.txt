@@ -1,0 +1,58 @@
+### npm run selftest:ci-sbt
+ok   (i) ANSI-wrapped '*** RUN ABORTED ***' + sbt exit 0 -> exit 1
+ok   (i) red against an unstripped regex for '*** RUN ABORTED ***'
+ok   (i) clean log + exit 0 -> exit 0
+ok   (i) sbt non-zero with a failure line -> status unchanged (7), no extra error
+
+all ci-sbt checks passed
+### exit=0
+### npm run check:ci-complete-needs
+check-ci-complete-needs: jobs (9): frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (8): frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image
+
+check-ci-complete-needs: OK -- every job is in ci-complete.needs.
+### exit=0
+### npm run check:ci-complete-needs:selftest
+ok   - real ci.yml passes
+ok   - fixture: docker-image removed from real needs
+ok   - real ci.yml with docker-image dropped from needs (expects error containing "job \"docker-image\" is missing"; got ["job \"docker-image\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - real ci.yml, comment lists all, docker-image dropped from real line (expects error containing "job \"docker-image\" is missing"; got ["job \"docker-image\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+
+check-ci-complete-needs selftest: all passed
+### exit=0
+### npm run check:ci-sbt-guard
+check-ci-sbt-no-pattern-kill: ok (6 files scanned)
+check-ci-backend-selftest-leg: ok
+### exit=0
+### npm run check:ci-sbt-guard:selftest
+ok   condition changed: fails naming both values
+ok   condition removed: fails
+ok   step missing: fails
+ok   matrix not a literal list: fails
+ok   no backend job: fails
+all check-ci-backend-selftest-leg checks passed
+### exit=0
+### npm run selftest:ci-backend-compiled
+ok   unpack reports zero dangling symlinks
+ok   a missing archive fails with an ::error:: naming the backend-compile re-run
+ok   dangling symlinks after unpack fail with an ::error::
+ok   check-log warns with the helio-backend count (main + test, not the meta-build) and exits 0
+ok   check-log is quiet for a leg that compiled nothing
+ci-backend-compiled selftest: all passed
+### exit=0
+### npm run selftest:ci-backend-cache-key
+ok   backend/build.sbt change: deps key changes
+ok   a nested build.sbt change moves the deps key
+ok   writes compile= and deps= to GITHUB_OUTPUT
+ok   an empty input set exits non-zero and prints no key
+
+ci-backend-cache-key selftest: all passed
+### exit=0
+### npm run selftest:ci-prune-sbt-cas
+ok   prune refuses when output references no CAS blob
+ok   refusal deletes nothing
+ok   prune refuses without a compile output dir
+ok   comma-decimal locale: prune exits 0
+ok   comma-decimal locale: a lap across a second boundary reports 1000-4999 ms
+all prune-sbt-cas checks passed
+### exit=0

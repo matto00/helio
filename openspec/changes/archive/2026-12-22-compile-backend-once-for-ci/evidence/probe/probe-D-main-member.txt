@@ -1,0 +1,11 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-2210/probe/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-2210/probe/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.concertino/scratch/HEL-2210/probe/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[success] elapsed time: 12 s, cache 66%, 12 disk cache hits, 6 onsite tasks
+
+real	0m14.099s
+user	0m33.017s
+sys	0m2.364s

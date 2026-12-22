@@ -1,0 +1,32 @@
+# run 50959858033 attempt 1
+# job	setup_s	dep_resolve_s	compile_s	test_compile_s	test_run_s	tests_succeeded	sources_compiled(main/test)	job_total_s
+backend (3)	21	23	9	0	504	3598	0/0	636
+backend (2)	21	24	8	0	592	4515	0/0	680
+backend (1)	31	28	5	0	398	3032	0/0	490
+backend (0)	20	19	7	0	456	3048	0/0	529
+# per-leg suite counts (fresh JUnit reports) and total tests
+leg 0	suites=309	tests=3048
+leg 1	suites=322	tests=3040
+leg 2	suites=322	tests=4519
+leg 3	suites=321	tests=3602
+# 20 slowest suites (JUnit seconds, whole run)
+182.901	com.helio.api.routes.pipelines.DraftPreviewHeapSpec
+53.145	com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec
+37.858	com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec
+33.912	com.helio.domain.connectors.RestRowShapeCornersSpec
+31.149	com.helio.api.routes.folders.ResourceFolderRoutesSpec
+27.405	com.helio.api.routes.pipelines.DraftSaveRaceSpec
+26.92	com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec
+25.016	com.helio.api.http.ExistenceNotLeakedRoutesSpec
+23.289	com.helio.testkit.VerifiedEmbeddedPostgresSpec
+22.763	com.helio.api.routes.auth.MfaSessionOnlyRoutesSpec
+22.202	com.helio.domain.connectors.DefaultReadHeapSpec
+21.849	com.helio.domain.engine.SourceRowsGroupAllotmentSpec
+21.601	com.helio.api.routes.assistant.ConverseRequestTimeoutSpec
+21.07	com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec
+20.761	com.helio.api.routes.auth.LoginLockoutRoutesSpec
+20.698	com.helio.services.pipelines.PipelineRunLimitsServiceSpec
+20.039	com.helio.services.sources.SourceRowsSampleBusySpec
+17.758	com.helio.domain.engine.FlattenedNameBoundarySpec
+17.159	com.helio.api.routes.auth.MfaApiRoutesSpec
+16.878	com.helio.api.routes.panels.PanelControlsValidationSpec
