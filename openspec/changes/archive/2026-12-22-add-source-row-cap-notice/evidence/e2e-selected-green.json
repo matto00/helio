@@ -1,0 +1,1437 @@
+{
+  "config": {
+    "configFile": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/playwright.config.ts",
+    "rootDir": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/e2e/support/userRegistry.globalSetup.ts",
+    "globalTeardown": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/e2e/support/webFonts.globalTeardown.ts",
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 2
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 2
+        },
+        "id": "dev",
+        "name": "dev",
+        "testDir": "/home/matt/Development/helio/.claude/worktrees/bug/add-source-row-cap-notice/hel-2225/e2e",
+        "testIgnore": [
+          "**/*.regression.spec.ts",
+          "**/hel665-message-composer.spec.ts",
+          "**/hel666-single-assistant-entry.spec.ts",
+          "**/hel716-panel-detail-tall-viewport-footer.spec.ts",
+          "**/hel909-output-picker-panel-sheet.spec.ts",
+          "**/hel908-full-flow.spec.ts",
+          "**/hel968-multi-root-editor-flow.spec.ts",
+          "**/hel912-lanes-rejoin.spec.ts"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.1",
+    "workers": 2,
+    "webServer": {
+      "command": "node e2e/fixtures/web-fonts/server.mjs 27657",
+      "url": "https://127.0.0.1:27657/__helio_web_fonts",
+      "ignoreHTTPSErrors": true,
+      "reuseExistingServer": true
+    }
+  },
+  "suites": [
+    {
+      "title": "hel1079-dataset-management-ui-live.spec.ts",
+      "file": "hel1079-dataset-management-ui-live.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1079 dataset management UI — real backend",
+          "file": "hel1079-dataset-management-ui-live.spec.ts",
+          "line": 35,
+          "column": 6,
+          "specs": [
+            {
+              "title": "creates a dataset with 3 fields via keyboard input and the declared schema matches",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7467,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-create-1797946254446-14882@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:30:53.842Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-f767d69dbf6e963b8028",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 40,
+              "column": 7
+            },
+            {
+              "title": "retyping a field to an incompatible type surfaces the 409 reason inline, editor stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6092,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-retype-reject-1797946261381-60791@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:01.356Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-28a48377a7b6fe783751",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 97,
+              "column": 7
+            },
+            {
+              "title": "dropping a field on a non-empty dataset requires confirmation, then the field's data is gone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6148,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-drop-confirm-1797946267479-76467@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:07.455Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-54c98d124ff15df06c50",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 129,
+              "column": 7
+            },
+            {
+              "title": "adding a required field with no default to a non-empty dataset blocks submit, no request sent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6635,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-block-required-1797946273633-36760@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:13.610Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-6526574179e1fd37ce93",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 186,
+              "column": 7
+            },
+            {
+              "title": "a confirmed drop combined with a rejected retype in the same submission leaves BOTH fields on screen",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7579,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1079-combined-retype-drop-reject-1797946280274-27162@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:20.250Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "2ab45edaeb80ac89bc22-d7698b7506c25bf3d992",
+              "file": "hel1079-dataset-management-ui-live.spec.ts",
+              "line": 228,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel1899-rest-form-pagination.spec.ts",
+      "file": "hel1899-rest-form-pagination.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-1899 REST form pagination, live",
+          "file": "hel1899-rest-form-pagination.spec.ts",
+          "line": 89,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a configured style reaches infer, create and the stored row exactly; no key when unset",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10164,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel1899-paging-1797946254447-59048@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:30:53.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c6937cc6121006e3f110-05997f96a12a375fe9e0",
+              "file": "hel1899-rest-form-pagination.spec.ts",
+              "line": 90,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel2034-button-groups.spec.ts",
+      "file": "hel2034-button-groups.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-2034 button groups",
+          "file": "hel2034-button-groups.spec.ts",
+          "line": 26,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dataset schema Save and the Rows toolbar are one height with one gap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 15970,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-groups-1797946264085-99045@example.test\n"
+                        },
+                        {
+                          "text": "M|light|group boxes|{\"Save schema\":{\"left\":1114,\"right\":1235,\"top\":483,\"bottom\":515,\"width\":121,\"height\":32},\"Add row\":{\"left\":349,\"right\":430,\"top\":561,\"bottom\":593,\"width\":81,\"height\":32},\"Refresh\":{\"left\":438,\"right\":515,\"top\":561,\"bottom\":593,\"width\":77,\"height\":32},\"Prev\":{\"left\":1063,\"right\":1120,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32},\"Next\":{\"left\":1178,\"right\":1235,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|light|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|light|group boxes|{\"Save schema\":{\"left\":224,\"right\":345,\"top\":527,\"bottom\":559,\"width\":121,\"height\":32},\"Add row\":{\"left\":45,\"right\":126,\"top\":605,\"bottom\":637,\"width\":81,\"height\":32},\"Refresh\":{\"left\":134,\"right\":211,\"top\":605,\"bottom\":637,\"width\":77,\"height\":32},\"Prev\":{\"left\":173,\"right\":230,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32},\"Next\":{\"left\":288,\"right\":345,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|light|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|light|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|dark|group boxes|{\"Save schema\":{\"left\":1114,\"right\":1235,\"top\":483,\"bottom\":515,\"width\":121,\"height\":32},\"Add row\":{\"left\":349,\"right\":430,\"top\":561,\"bottom\":593,\"width\":81,\"height\":32},\"Refresh\":{\"left\":438,\"right\":515,\"top\":561,\"bottom\":593,\"width\":77,\"height\":32},\"Prev\":{\"left\":1063,\"right\":1120,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32},\"Next\":{\"left\":1178,\"right\":1235,\"top\":561,\"bottom\":593,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|dark|schema section to rows section|12\n"
+                        },
+                        {
+                          "text": "M|dark|group boxes|{\"Save schema\":{\"left\":224,\"right\":345,\"top\":527,\"bottom\":559,\"width\":121,\"height\":32},\"Add row\":{\"left\":45,\"right\":126,\"top\":605,\"bottom\":637,\"width\":81,\"height\":32},\"Refresh\":{\"left\":134,\"right\":211,\"top\":605,\"bottom\":637,\"width\":77,\"height\":32},\"Prev\":{\"left\":173,\"right\":230,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32},\"Next\":{\"left\":288,\"right\":345,\"top\":645,\"bottom\":677,\"width\":57,\"height\":32}}\n"
+                        },
+                        {
+                          "text": "M|dark|toolbar gaps (add-refresh, prev-label, label-next)|[8,8,8]\n"
+                        },
+                        {
+                          "text": "M|dark|schema section to rows section|12\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:04.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7f830951df313bcc0c54-8ccd637d8e476a5b51fc",
+              "file": "hel2034-button-groups.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "SQL form: three buttons at one height, row aligned to the fields' edges",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 17899,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel2034-sqlrow-1797946280061-43093@example.test\n"
+                        },
+                        {
+                          "text": "M|light 1280|sql row|{\"fieldLeft\":391,\"fieldRight\":889,\"buttons\":[{\"name\":\"Infer schema\",\"left\":391,\"right\":511,\"height\":32},{\"name\":\"Test connection\",\"left\":519,\"right\":656,\"height\":32},{\"name\":\"Create source\",\"left\":762,\"right\":889,\"height\":32}]}\n"
+                        },
+                        {
+                          "text": "M|light 390|sql row|{\"fieldLeft\":40,\"fieldRight\":350,\"buttons\":[{\"name\":\"Infer schema\",\"left\":40,\"right\":160,\"height\":32},{\"name\":\"Test connection\",\"left\":168,\"right\":305,\"height\":32},{\"name\":\"Create source\",\"left\":223,\"right\":350,\"height\":32}]}\n"
+                        },
+                        {
+                          "text": "M|dark 1280|sql row|{\"fieldLeft\":391,\"fieldRight\":889,\"buttons\":[{\"name\":\"Infer schema\",\"left\":391,\"right\":511,\"height\":32},{\"name\":\"Test connection\",\"left\":519,\"right\":656,\"height\":32},{\"name\":\"Create source\",\"left\":762,\"right\":889,\"height\":32}]}\n"
+                        },
+                        {
+                          "text": "M|dark 390|sql row|{\"fieldLeft\":40,\"fieldRight\":350,\"buttons\":[{\"name\":\"Infer schema\",\"left\":40,\"right\":160,\"height\":32},{\"name\":\"Test connection\",\"left\":168,\"right\":305,\"height\":32},{\"name\":\"Create source\",\"left\":223,\"right\":350,\"height\":32}]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:20.035Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7f830951df313bcc0c54-52bbbea002480faa9ac0",
+              "file": "hel2034-button-groups.spec.ts",
+              "line": 74,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel514-google-sheets-connector-list.spec.ts",
+      "file": "hel514-google-sheets-connector-list.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-514 Google Sheets source, desktop",
+          "file": "hel514-google-sheets-connector-list.spec.ts",
+          "line": 19,
+          "column": 8,
+          "specs": [
+            {
+              "title": "after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10173,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1797946287867-10943@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:27.841Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-02f1d4b5a1235554db1d",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 20,
+              "column": 9
+            },
+            {
+              "title": "after the return, a failed connector list shows the failure with Retry, and Retry restores the connector",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8977,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1797946298043-17810@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 102
+                        }
+                      ],
+                      "startTime": "2026-12-22T13:31:38.021Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-6be3d0f52d6f8616a083",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 59,
+              "column": 9
+            },
+            {
+              "title": "failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10123,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1797946307031-86015@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:47.004Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-002c4127ad5feb275859",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 114,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-514 Google Sheets source, phone",
+          "file": "hel514-google-sheets-connector-list.spec.ts",
+          "line": 19,
+          "column": 8,
+          "specs": [
+            {
+              "title": "after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8956,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-slow-phone-1797946317157-72171@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:57.134Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-0afb2a51a3cc841c5615",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 20,
+              "column": 9
+            },
+            {
+              "title": "after the return, a failed connector list shows the failure with Retry, and Retry restores the connector",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8744,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-fail-phone-1797946326122-16163@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "Expect \"poll toBe\"",
+                          "duration": 103
+                        }
+                      ],
+                      "startTime": "2026-12-22T13:32:06.097Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-a1e7b0bf0992cd86eb3b",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 59,
+              "column": 9
+            },
+            {
+              "title": "failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9652,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-typing-phone-1797946334873-79265@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:14.847Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9130576b9dc7227660f9-498260adb0680ee3c874",
+              "file": "hel514-google-sheets-connector-list.spec.ts",
+              "line": 114,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel514-google-sheets-form.spec.ts",
+      "file": "hel514-google-sheets-form.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-514 Google Sheets source, desktop",
+          "file": "hel514-google-sheets-form.spec.ts",
+          "line": 19,
+          "column": 8,
+          "specs": [
+            {
+              "title": "no grant: Create is disabled; Connect against the real backend says it is not available yet",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10630,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1797946297967-91217@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:37.945Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-e4c8c5a1dd2474d987cc",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 20,
+              "column": 9
+            },
+            {
+              "title": "keyboard only: the name error clears, Enter submits once, focus lands in the unread state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7311,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1797946308604-63042@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:48.580Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-8689e53478c744b1583c",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 44,
+              "column": 9
+            },
+            {
+              "title": "a create still running when the user picks another tile is said where they are, and the modal and their typing stay",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6976,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1797946315923-50425@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:31:55.898Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-3b55e894d7a3d4ef9d11",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 84,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-514 Google Sheets source, phone",
+          "file": "hel514-google-sheets-form.spec.ts",
+          "line": 19,
+          "column": 8,
+          "specs": [
+            {
+              "title": "no grant: Create is disabled; Connect against the real backend says it is not available yet",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10503,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1797946322904-20763@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:02.881Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-7942b675cc35ac89c2a8",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 20,
+              "column": 9
+            },
+            {
+              "title": "keyboard only: the name error clears, Enter submits once, focus lands in the unread state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7683,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-keys-phone-1797946333423-22849@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:13.392Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-151a70fcb177cc210789",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 44,
+              "column": 9
+            },
+            {
+              "title": "a create still running when the user picks another tile is said where they are, and the modal and their typing stay",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6536,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-detached-phone-1797946341105-99630@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:21.083Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0dea802f7a8a9e54adba-a6fb0520c756546d2a04",
+              "file": "hel514-google-sheets-form.spec.ts",
+              "line": 84,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel514-google-sheets-return.spec.ts",
+      "file": "hel514-google-sheets-return.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-514 Google Sheets source, desktop",
+          "file": "hel514-google-sheets-return.spec.ts",
+          "line": 22,
+          "column": 8,
+          "specs": [
+            {
+              "title": "round trip: values return after Google, a failed read offers Reconnect, a good read closes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 23090,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1797946344533-46810@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:24.509Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c40760706f889bdc6ec8-02163e201d3bccc7173c",
+              "file": "hel514-google-sheets-return.spec.ts",
+              "line": 23,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-514 Google Sheets source, phone",
+          "file": "hel514-google-sheets-return.spec.ts",
+          "line": 22,
+          "column": 8,
+          "specs": [
+            {
+              "title": "round trip: values return after Google, a failed read offers Reconnect, a good read closes",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 180000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 21161,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-trip-phone-1797946367633-63520@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:47.606Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c40760706f889bdc6ec8-403cd4afd24b1aa1ee84",
+              "file": "hel514-google-sheets-return.spec.ts",
+              "line": 23,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "HEL-514 Google Sheets source, ownership and API",
+          "file": "hel514-google-sheets-return.spec.ts",
+          "line": 101,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a record saved by one user is not shown to a second user on the same tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7714,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-owner-a-1797946388796-62224@example.test\n"
+                        },
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-owner-b-1797946394740-80394@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:33:08.773Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c40760706f889bdc6ec8-2d181baa525ae8c00c35",
+              "file": "hel514-google-sheets-return.spec.ts",
+              "line": 102,
+              "column": 7
+            },
+            {
+              "title": "disconnect is a real 204 and the form returns to the connect state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5524,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-disconnect-1797946396516-86047@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:33:16.495Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c40760706f889bdc6ec8-deb091f607d1989c1b43",
+              "file": "hel514-google-sheets-return.spec.ts",
+              "line": 134,
+              "column": 7
+            },
+            {
+              "title": "API: a Sheets source created with no grant exists and carries the read failure",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2090,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel514-api-1797946402044-26907@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:33:22.025Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c40760706f889bdc6ec8-67e1d39e98950329dddf",
+              "file": "hel514-google-sheets-return.spec.ts",
+              "line": 160,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "hel527-bigquery-source.spec.ts",
+      "file": "hel527-bigquery-source.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "HEL-527 BigQuery source form",
+          "file": "hel527-bigquery-source.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the selected read mode is visible on the modal: light",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4471,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel527-indicator-light-1797946347660-95064@example.test\n"
+                        },
+                        {
+                          "text": "HEL527-INDICATOR {\"theme\":\"light\",\"indicator\":\"rgb(239, 236, 230)\",\"backdrop\":\"rgb(255, 255, 255)\",\"ratio\":1.1790493202689154}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:27.631Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8027c8c193fa0c730264-4d96ab4d7d9cbff7a326",
+              "file": "hel527-bigquery-source.spec.ts",
+              "line": 27,
+              "column": 9
+            },
+            {
+              "title": "the selected read mode is visible on the modal: dark",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4758,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel527-indicator-dark-1797946352136-46954@example.test\n"
+                        },
+                        {
+                          "text": "HEL527-INDICATOR {\"theme\":\"dark\",\"indicator\":\"rgb(22, 21, 20)\",\"backdrop\":\"rgb(38, 35, 32)\",\"ratio\":1.1669164125647125}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:32.111Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8027c8c193fa0c730264-466ffe648db8a1105ebd",
+              "file": "hel527-bigquery-source.spec.ts",
+              "line": 27,
+              "column": 9
+            },
+            {
+              "title": "a failed save empties the key and the file input",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4916,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel527-failsave-1797946356902-87008@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:36.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8027c8c193fa0c730264-294631f10d600cbcd522",
+              "file": "hel527-bigquery-source.spec.ts",
+              "line": 53,
+              "column": 7
+            },
+            {
+              "title": "the BigQuery tile shows the BigQuery form with no Preview schema step",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4761,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel527-form-1797946361821-39053@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:41.798Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8027c8c193fa0c730264-f2da5ad4f5f21a08759c",
+              "file": "hel527-bigquery-source.spec.ts",
+              "line": 91,
+              "column": 7
+            },
+            {
+              "title": "a malformed key gets a 400 that does not echo it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "dev",
+                  "projectName": "dev",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4765,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "[HEL-1300 e2e] throwaway user: hel527-badkey-1797946366591-28355@example.test\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T13:32:46.566Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "8027c8c193fa0c730264-b44b00cc6a7f2e6931d7",
+              "file": "hel527-bigquery-source.spec.ts",
+              "line": 109,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T13:30:53.237Z",
+    "duration": 151039.19799999997,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
