@@ -1,0 +1,179 @@
+FAIL src/shared/session/sessionResetGuard.test.ts
+  ● static half › every browser storage key is in a keep list
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "features/sources/googleSheets/googleSheetsReturnState.ts: helio.googleSheets.return",
+    + ]
+
+      165 |       }
+      166 |     }
+    > 167 |     expect(unlisted).toEqual([]);
+          |                      ^
+      168 |   });
+      169 |
+      170 |   test("every cleared key names a registered hook or a known mechanism", () => {
+
+      at Object.<anonymous> (src/shared/session/sessionResetGuard.test.ts:167:22)
+
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx
+  ● GoogleSheetsSourceForm grant state › Connect saves the form values, then leaves for Google
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 0
+
+    @@ -1,9 +1,8 @@
+      Object {
+        "brandId": "acme_sheets",
+        "returnPath": "/sources?tab=1",
+    -   "userId": "user-1",
+        "values": Object {
+          "connectorId": "conn-1",
+          "name": "Budget",
+          "range": "A1:D20",
+          "spreadsheet": "https://docs.google.com/spreadsheets/d/abc_123-X/edit#gid=0",
+
+      188 |     );
+      189 |     const saved = JSON.parse(window.sessionStorage.getItem(RETURN_KEY) as string);
+    > 190 |     expect(saved).toMatchObject({
+          |                   ^
+      191 |       userId: "user-1",
+      192 |       returnPath: "/sources?tab=1",
+      193 |       brandId: "acme_sheets",
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:190:19)
+
+  ● GoogleSheetsSourceForm read failure after create › Reconnect saves the CREATED SOURCE, not the form values, then leaves for Google
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 0
+
+    @@ -2,7 +2,6 @@
+        "createdSource": Object {
+          "id": "src-1",
+          "name": "Budget",
+        },
+        "returnPath": "/sources?tab=1",
+    -   "userId": "user-1",
+      }
+
+      295 |     await waitFor(() => expect(redirectToGoogle).toHaveBeenCalled());
+      296 |     const saved = JSON.parse(window.sessionStorage.getItem(RETURN_KEY) as string);
+    > 297 |     expect(saved).toMatchObject({
+          |                   ^
+      298 |       userId: "user-1",
+      299 |       returnPath: "/sources?tab=1",
+      300 |       createdSource: { id: "src-1", name: "Budget" },
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:297:19)
+
+FAIL src/features/sources/googleSheets/googleSheetsReturnState.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m28[0m:[93m69[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m28[0m     saveValuesRecord(USER, "/sources?x=1", "google_sheets", values, NOW);
+    [7m  [0m [91m                                                                    ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m40[0m:[93m77[0m - [91merror[0m[90m TS2554: [0mExpected 2-3 arguments, but got 4.
+
+    [7m40[0m     saveCreatedSourceRecord(USER, "/sources", { id: "s1", name: "Budget" }, NOW);
+    [7m  [0m [91m                                                                            ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m52[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m52[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW);
+    [7m  [0m [91m                                                                ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m53[0m:[93m69[0m - [91merror[0m[90m TS2554: [0mExpected 2-3 arguments, but got 4.
+
+    [7m53[0m     saveCreatedSourceRecord(USER, "/home", { id: "s1", name: "B" }, NOW);
+    [7m  [0m [91m                                                                    ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m54[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m54[0m     expect(takeReturnRecord(USER, NOW)).toMatchObject({
+    [7m  [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m61[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m61[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW + 1000);
+    [7m  [0m [91m                                                                ~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m62[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m62[0m     expect(takeReturnRecord(USER, NOW + 2000)).toEqual({
+    [7m  [0m [91m                                  ~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m70[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m70[0m     expect(takeReturnRecord(USER, NOW + 3000)).toBeNull();
+    [7m  [0m [91m                                  ~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m74[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m74[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW);
+    [7m  [0m [91m                                                                ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m75[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m75[0m     expect(takeReturnRecord(USER, NOW + RETURN_MAX_AGE_MS + 1)).toBeNull();
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m77[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m77[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW);
+    [7m  [0m [91m                                                                ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m78[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m78[0m     expect(takeReturnRecord(USER, NOW + RETURN_MAX_AGE_MS)).not.toBeNull();
+    [7m  [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m121[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m121[0m     expect(takeReturnRecord(USER, NOW)).toBeNull();
+    [7m   [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m128[0m:[93m69[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m128[0m     saveValuesRecord("user-A", "/sources", "google_sheets", values, NOW);
+    [7m   [0m [91m                                                                    ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m129[0m:[93m39[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m129[0m     expect(takeReturnRecord("user-B", NOW)).toBeNull();
+    [7m   [0m [91m                                      ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m132[0m:[93m39[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m132[0m     expect(takeReturnRecord("user-A", NOW)).toBeNull();
+    [7m   [0m [91m                                      ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m140[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m140[0m     expect(takeReturnRecord(USER, NOW)).toBeNull();
+    [7m   [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m145[0m:[93m77[0m - [91merror[0m[90m TS2554: [0mExpected 2-3 arguments, but got 4.
+
+    [7m145[0m     saveCreatedSourceRecord(USER, "/sources", { id: "s1", name: "Budget" }, NOW);
+    [7m   [0m [91m                                                                            ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m146[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m146[0m     expect(takeReturnRecord(USER, NOW)).toMatchObject({
+    [7m   [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m153[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m153[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW);
+    [7m   [0m [91m                                                                ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m154[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m154[0m     expect(takeReturnRecord(null, NOW)).toBeNull();
+    [7m   [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m156[0m:[93m35[0m - [91merror[0m[90m TS2554: [0mExpected 0-1 arguments, but got 2.
+
+    [7m156[0m     expect(takeReturnRecord(USER, NOW)).not.toBeNull();
+    [7m   [0m [91m                                  ~~~[0m
+    [96msrc/features/sources/googleSheets/googleSheetsReturnState.test.ts[0m:[93m161[0m:[93m65[0m - [91merror[0m[90m TS2554: [0mExpected 3-4 arguments, but got 5.
+
+    [7m161[0m     saveValuesRecord(USER, "/sources", "google_sheets", values, NOW);
+    [7m   [0m [91m                                                                ~~~[0m
+
+Test Suites: 3 failed, 8 passed, 11 total
+Tests:       3 failed, 106 passed, 109 total
+Snapshots:   0 total
+Time:        5.234 s
+Ran all test suites matching src/features/sources/googleSheets|src/shared/session.

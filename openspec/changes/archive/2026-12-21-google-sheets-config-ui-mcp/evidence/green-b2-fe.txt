@@ -1,0 +1,6 @@
+
+Test Suites: 30 passed, 30 total
+Tests:       278 passed, 278 total
+Snapshots:   0 total
+Time:        9.255 s
+Ran all test suites matching src/app/App.googleSheetsReturn.test.tsx|src/features/sources/googleSheets|src/features/sources/state|src/features/sources/ui/AddSourceModal.brands.test.tsx|src/features/sources/ui/SourceBrandPicker.test.tsx|src/features/connectors.

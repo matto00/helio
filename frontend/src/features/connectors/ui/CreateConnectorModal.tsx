@@ -9,16 +9,21 @@ import { useToast } from "../../toasts/hooks/useToast";
 import { FormField, Modal, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
+import { isGenericBrand } from "../brandOfConnector";
+import type { ConnectorBrand } from "../connectorBrands";
 import type { KeyValueEntry } from "../../sources/hooks/useRestSourceForm";
 import { hasHeaderError, normalizeHeaders } from "../connectorHeaders";
 import type { Connector, ConnectorConfig } from "../types/connector";
 import { ConnectorAdvancedSection } from "./ConnectorAdvancedSection";
+import "./CreateConnectorModal.css";
 import {
   ConnectorCredentialField,
   emptyConnectorCredentialFieldValue,
 } from "./ConnectorCredentialField";
 
 interface CreateConnectorModalProps {
+  /** HEL-514 D3: the brand being created (kind, pinned base URL, auth types, stored brand id). */
+  brand: ConnectorBrand;
   onClose: () => void;
   /** HEL-827: called with the newly created Connector just before `onClose()`
    *  on success — lets a caller (e.g. the REST source form's Connector
@@ -28,13 +33,20 @@ interface CreateConnectorModalProps {
   onCreated?: (connector: Connector) => void;
 }
 
-export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModalProps) {
+export function CreateConnectorModal({ brand, onClose, onCreated }: CreateConnectorModalProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
 
+  // HEL-514 D3: a brand with an OAuth provider signs in through the user's grant: its base URL is pinned and it holds no credential.
+  const oauthProvider = brand.oauthProvider;
   const [name, setName] = useState("");
-  const [baseUrl, setBaseUrl] = useState("");
-  const [credentialValue, setCredentialValue] = useState(emptyConnectorCredentialFieldValue());
+  const [baseUrl, setBaseUrl] = useState(brand.defaultBaseUrl ?? "");
+  const [credentialValue, setCredentialValue] = useState(() => {
+    const initial = emptyConnectorCredentialFieldValue();
+    if (oauthProvider) return { ...initial, authType: "oauth2" as const };
+    if (brand.authTypes.includes(initial.authType)) return initial;
+    return { ...initial, authType: brand.authTypes[0] as typeof initial.authType };
+  });
   const [headerEntries, setHeaderEntries] = useState<KeyValueEntry[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +72,11 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
     // ancestor form regardless of where it's mounted.
     e.stopPropagation();
     if (name.trim() === "" || baseUrl.trim() === "" || headersInvalid) return;
-    if (credentialValue.authType !== "none" && credentialValue.credential.trim() === "") {
+    if (
+      credentialValue.authType !== "none" &&
+      credentialValue.authType !== "oauth2" &&
+      credentialValue.credential.trim() === ""
+    ) {
       setError("A credential is required for this authentication type.");
       return;
     }
@@ -71,6 +87,8 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
     const defaultHeaders = normalizeHeaders(headerEntries);
     const config: ConnectorConfig = {
       authType: credentialValue.authType,
+      ...(oauthProvider ? { oauthProvider } : {}),
+      ...(isGenericBrand(brand) ? {} : { brand: brand.id }),
       ...(credentialValue.authType === "api_key"
         ? {
             apiKeyName: credentialValue.apiKeyName,
@@ -83,11 +101,14 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
     const result = await dispatch(
       createConnector({
         name: name.trim(),
-        kind: "rest_api",
+        kind: brand.kind,
         baseUrl: baseUrl.trim(),
         config,
-        // HEL-822 CR6: no-auth allows an explicitly-empty credential.
-        credential: credentialValue.authType === "none" ? "" : credentialValue.credential,
+        // HEL-822 CR6: no-auth allows an explicitly-empty credential; an oauth2 connector holds none (its token is the user's grant).
+        credential:
+          credentialValue.authType === "none" || credentialValue.authType === "oauth2"
+            ? ""
+            : credentialValue.credential,
       }),
     );
 
@@ -105,7 +126,11 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
   return (
     <Modal
       title="Add connector"
-      description="A saved, reusable credentialed host — the credential is entered once and never shown again."
+      description={
+        oauthProvider
+          ? `Reads with your connected account; no credential is stored.`
+          : "A saved, reusable credentialed host — the credential is entered once and never shown again."
+      }
       open
       onClose={onClose}
       footer={
@@ -124,13 +149,18 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
         </>
       }
     >
-      <form id="create-connector-form" onSubmit={(e) => void handleSubmit(e)} noValidate>
+      <form
+        id="create-connector-form"
+        onSubmit={(e) => void handleSubmit(e)}
+        noValidate
+        className="create-connector-form"
+      >
         <FormField label="Name" htmlFor="create-connector-name">
           <TextField
             id="create-connector-name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Stripe"
+            placeholder={isGenericBrand(brand) ? "e.g. Stripe" : `e.g. ${brand.displayName}`}
             autoFocus
           />
         </FormField>
@@ -141,22 +171,28 @@ export function CreateConnectorModal({ onClose, onCreated }: CreateConnectorModa
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="https://api.example.com"
+            readOnly={oauthProvider !== undefined}
           />
         </FormField>
-        <ConnectorCredentialField
-          value={credentialValue}
-          onChange={setCredentialValue}
-          mode="create"
-          idPrefix="create-connector"
-        />
-        <ConnectorAdvancedSection
-          entries={headerEntries}
-          onChange={(next) => {
-            setHeaderEntries(next);
-            setError(null); // a stale server message no longer describes what is on screen
-          }}
-          reservedName={reservedName}
-        />
+        {!oauthProvider && (
+          <>
+            <ConnectorCredentialField
+              value={credentialValue}
+              onChange={setCredentialValue}
+              mode="create"
+              idPrefix="create-connector"
+              authTypes={brand.authTypes}
+            />
+            <ConnectorAdvancedSection
+              entries={headerEntries}
+              onChange={(next) => {
+                setHeaderEntries(next);
+                setError(null); // a stale server message no longer describes what is on screen
+              }}
+              reservedName={reservedName}
+            />
+          </>
+        )}
         <InlineError error={error} />
       </form>
     </Modal>

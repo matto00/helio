@@ -11,6 +11,7 @@ import { toastsReducer } from "../../toasts/state/toastsSlice";
 import * as connectorEntityService from "../services/connectorEntityService";
 import { connectorsReducer } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
+import { FALLBACK_CONNECTOR_BRANDS } from "../connectorBrands";
 import { CreateConnectorModal } from "./CreateConnectorModal";
 import { EditConnectorModal } from "./EditConnectorModal";
 
@@ -22,6 +23,7 @@ jest.mock("../services/connectorEntityService", () => ({
   rotateConnectorCredential: jest.fn(),
 }));
 
+const REST_BRAND = FALLBACK_CONNECTOR_BRANDS[0];
 const createMock = jest.mocked(connectorEntityService.createConnector);
 const updateMock = jest.mocked(connectorEntityService.updateConnector);
 
@@ -85,7 +87,7 @@ describe("CreateConnectorModal Advanced headers", () => {
   }
 
   it("shows a collapsed Advanced section", () => {
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     expect(
       (within(dialog()).getByText("Advanced").closest("details") as HTMLDetailsElement).open,
     ).toBe(false);
@@ -93,7 +95,7 @@ describe("CreateConnectorModal Advanced headers", () => {
 
   it("sends config.defaultHeaders (trimmed, blank rows ignored) with the auth shape", async () => {
     createMock.mockResolvedValue({ ...stored, id: "conn-new" });
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     fillRequired();
     openAdvanced();
     addHeader("  Content-Type ", " application/json ");
@@ -111,7 +113,7 @@ describe("CreateConnectorModal Advanced headers", () => {
 
   it("sends no defaultHeaders key when no header was entered", async () => {
     createMock.mockResolvedValue({ ...stored, id: "conn-new" });
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     fillRequired();
     fireEvent.click(within(dialog()).getByRole("button", { name: "Create connector" }));
     await waitFor(() => expect(createMock).toHaveBeenCalledTimes(1));
@@ -119,7 +121,7 @@ describe("CreateConnectorModal Advanced headers", () => {
   });
 
   it("disables Create while a header row is invalid", () => {
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     fillRequired();
     openAdvanced();
     addHeader("Authorization", "Bearer x");
@@ -133,7 +135,7 @@ describe("CreateConnectorModal Advanced headers", () => {
         data: { message: "Header 'X-A' is not allowed", error: "Header 'X-A' is not allowed" },
       } as AxiosResponse),
     );
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     fillRequired();
     openAdvanced();
     addHeader("X-A", "v");
@@ -151,7 +153,7 @@ describe("a stale server error", () => {
 
   it("clears from the Create modal once the user edits a header row", async () => {
     createMock.mockRejectedValue(reject400());
-    renderWithStore(<CreateConnectorModal onClose={jest.fn()} />);
+    renderWithStore(<CreateConnectorModal brand={REST_BRAND} onClose={jest.fn()} />);
     fireEvent.change(within(dialog()).getByLabelText("Name"), { target: { value: "Linear" } });
     fireEvent.change(within(dialog()).getByLabelText("Base URL"), {
       target: { value: "https://api.example.invalid" },

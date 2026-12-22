@@ -3,6 +3,8 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { FALLBACK_CONNECTOR_BRANDS } from "../../connectors/connectorBrands";
 import { renderWithStore } from "../../../test/renderWithStore";
 import { listConnectorBrands as listConnectorBrandsRequest } from "../services/connectorService";
+import { inferFromJson as inferFromJsonRequest } from "../services/dataSourceService";
+import * as grantService from "../googleSheets/googleSheetsGrantService";
 import { AddSourceModal } from "./AddSourceModal";
 
 jest.mock("../../connectors/services/connectorEntityService", () =>
@@ -14,6 +16,12 @@ jest.mock("../services/connectorService", () =>
 jest.mock("../services/dataSourceService", () =>
   require("../test/AddSourceModalMockFactories").dataSourceServiceMock(),
 );
+
+// HEL-514: the Sheets form reads GET /api/google-sheets/oauth on mount.
+jest.mock("../googleSheets/googleSheetsGrantService", () => ({
+  ...jest.requireActual("../googleSheets/googleSheetsGrantService"),
+  getGoogleSheetsGrantStatus: jest.fn(() => Promise.resolve({ connected: false })),
+}));
 
 const listConnectorBrandsMock = jest.mocked(listConnectorBrandsRequest);
 
@@ -58,34 +66,146 @@ describe("AddSourceModal brand picker (HEL-2181)", () => {
     listConnectorBrandsMock.mockResolvedValueOnce([
       ...FALLBACK_CONNECTOR_BRANDS,
       {
-        id: "acme_api",
-        displayName: "Acme API",
-        kind: "rest_api",
-        transport: "http",
-        authTypes: ["bearer"],
-        icon: { type: "generic", key: "globe" },
+        // HEL-514 3.1: a non-generic brand of a kind that is NOT rest_api, so a lookup by kind (or one that falls back to
+        // rest_api when the id is not a kind) shows the wrong form and this test goes red.
+        id: "acme_db",
+        displayName: "Acme DB",
+        kind: "sql",
+        transport: "sql",
+        authTypes: ["basic"],
+        icon: { type: "generic", key: "database" },
       },
     ]);
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    fireEvent.click(await screen.findByRole("radio", { name: "Acme API" }));
-    fireEvent.click(screen.getByRole("radio", { name: "CSV File" }));
+    fireEvent.click(await screen.findByRole("radio", { name: "Acme DB" }));
+    expect(screen.getByRole("radio", { name: "Acme DB" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("group", { name: "Database dialect" })).toBeInTheDocument();
     expect(screen.queryByLabelText("Endpoint path")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("radio", { name: "Acme API" }));
-    expect(screen.getByRole("radio", { name: "Acme API" })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByLabelText("Endpoint path")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "CSV File" }));
+    expect(screen.queryByRole("group", { name: "Database dialect" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("radio", { name: "Acme DB" }));
+    expect(screen.getByRole("group", { name: "Database dialect" })).toBeInTheDocument();
   });
 
-  it("keeps the 8 fallback tiles when the brand fetch fails", async () => {
+  describe("the Google Sheets brand (HEL-514 3.4)", () => {
+    beforeEach(() => {
+      listConnectorBrandsMock.mockResolvedValue([...FALLBACK_CONNECTOR_BRANDS]);
+    });
+
+    it("selecting the tile shows the Sheets form and its own Create, with no Preview schema footer", async () => {
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Google Sheets" }));
+      expect(screen.getByLabelText("Spreadsheet")).toBeInTheDocument();
+      expect(screen.getByLabelText("Tab")).toBeInTheDocument();
+      expect(screen.getByLabelText("Range")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Create source" })).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Preview schema" })).not.toBeInTheDocument();
+      expect(screen.queryByLabelText("Endpoint path")).not.toBeInTheDocument();
+    });
+
+    it("Enter in a field of the Sheets form does not run the preview", async () => {
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Google Sheets" }));
+      fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Budget" } });
+      for (const label of ["Source name", "Spreadsheet", "Tab", "Range"]) {
+        fireEvent.keyDown(screen.getByLabelText(label), { key: "Enter", code: "Enter" });
+        fireEvent.keyPress(screen.getByLabelText(label), {
+          key: "Enter",
+          code: "Enter",
+          charCode: 13,
+        });
+      }
+      expect(jest.mocked(inferFromJsonRequest)).not.toHaveBeenCalled();
+      expect(
+        screen.queryByText("Review the inferred fields.", { exact: false }),
+      ).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Spreadsheet")).toBeInTheDocument();
+    });
+
+    it("'Name is required.' shows at the name field, above the rest of the form (a phone user sees it)", async () => {
+      jest
+        .mocked(grantService.getGoogleSheetsGrantStatus)
+        .mockResolvedValue({ connected: true } as never);
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Google Sheets" }));
+      const create = await screen.findByRole("button", { name: "Create source" });
+      await waitFor(() => expect(create).toBeEnabled());
+      fireEvent.click(create);
+      const message = await screen.findByText("Name is required.");
+      const name = screen.getByLabelText("Source name");
+      expect(name.compareDocumentPosition(message) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        message.compareDocumentPosition(screen.getByLabelText("Spreadsheet")) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      // The name field is linked to its message.
+      expect(name.getAttribute("aria-describedby")).toBe(message.id);
+      expect(message.id).not.toBe("");
+      jest
+        .mocked(grantService.getGoogleSheetsGrantStatus)
+        .mockResolvedValue({ connected: false } as never);
+    });
+
+    it("the name field belongs to the Sheets <form> (Enter in it submits), and 'Name is required.' goes away when a name is typed", async () => {
+      jest
+        .mocked(grantService.getGoogleSheetsGrantStatus)
+        .mockResolvedValue({ connected: true } as never);
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Google Sheets" }));
+      const create = await screen.findByRole("button", { name: "Create source" });
+      await waitFor(() => expect(create).toBeEnabled());
+      expect(screen.getByLabelText("Source name")).toHaveAttribute(
+        "form",
+        create.closest("form")?.id,
+      );
+      fireEvent.click(create);
+      await screen.findByText("Name is required.");
+      fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Orders" } });
+      expect(screen.queryByText("Name is required.")).toBeNull();
+      expect(screen.getByLabelText("Source name")).not.toHaveAttribute("aria-invalid", "true");
+      jest
+        .mocked(grantService.getGoogleSheetsGrantStatus)
+        .mockResolvedValue({ connected: false } as never);
+    });
+
+    it("another tile's message does not stay under the Sheets name field", async () => {
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Text/Markdown" }));
+      fireEvent.click(await screen.findByRole("button", { name: /Create source|Create/ }));
+      await screen.findByText(/required/i);
+      fireEvent.click(screen.getByRole("radio", { name: "Google Sheets" }));
+      expect(screen.queryByText(/is required/i)).toBeNull();
+    });
+
+    it("switching to another tile leaves the Sheets form, and back again shows it empty", async () => {
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      fireEvent.click(await screen.findByRole("radio", { name: "Google Sheets" }));
+      fireEvent.change(screen.getByLabelText("Spreadsheet"), { target: { value: "abc" } });
+      fireEvent.click(screen.getByRole("radio", { name: "CSV File" }));
+      expect(screen.queryByLabelText("Spreadsheet")).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole("radio", { name: "Google Sheets" }));
+      expect((screen.getByLabelText("Spreadsheet") as HTMLInputElement).value).toBe("");
+    });
+
+    it("the generic REST tile still shows the REST form and the Preview schema footer", async () => {
+      renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      await screen.findByRole("radio", { name: "Google Sheets" });
+      expect(screen.getByLabelText("Endpoint path")).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: "Preview schema" })).toBeInTheDocument();
+    });
+  });
+
+  it("keeps the 9 fallback tiles when the brand fetch fails", async () => {
     listConnectorBrandsMock.mockRejectedValueOnce(new Error("network error"));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
     await waitFor(() => expect(listConnectorBrandsMock).toHaveBeenCalled());
-    expect(screen.getAllByRole("radio")).toHaveLength(8);
+    expect(screen.getAllByRole("radio")).toHaveLength(9);
   });
 
-  it("renders the 8 fallback tiles before the fetch resolves", () => {
+  it("renders the 9 fallback tiles before the fetch resolves", () => {
     listConnectorBrandsMock.mockReturnValueOnce(new Promise(() => {}));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    expect(screen.getAllByRole("radio")).toHaveLength(8);
+    expect(screen.getAllByRole("radio")).toHaveLength(9);
   });
 
   it("shows the BigQuery form, with no Preview schema footer, for the BigQuery tile", async () => {

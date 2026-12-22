@@ -1,0 +1,49 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx[0m:[93m3[0m:[93m40[0m - [91merror[0m[90m TS2307: [0mCannot find module './GoogleSheetsGrantPanel' or its corresponding type declarations.
+
+    [7m3[0m import { GoogleSheetsGrantPanel } from "./GoogleSheetsGrantPanel";
+    [7m [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx[0m:[93m4[0m:[93m40[0m - [91merror[0m[90m TS2307: [0mCannot find module './useGoogleSheetsGrant' or its corresponding type declarations.
+
+    [7m4[0m import type { GoogleSheetsGrant } from "./useGoogleSheetsGrant";
+    [7m [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/sources/googleSheets/useGoogleSheetsGrant.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/useGoogleSheetsGrant.test.tsx[0m:[93m3[0m:[93m26[0m - [91merror[0m[90m TS2307: [0mCannot find module './googleSheetsGrantService' or its corresponding type declarations.
+
+    [7m3[0m import * as service from "./googleSheetsGrantService";
+    [7m [0m [91m                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/useGoogleSheetsGrant.test.tsx[0m:[93m4[0m:[93m34[0m - [91merror[0m[90m TS2307: [0mCannot find module './externalRedirect' or its corresponding type declarations.
+
+    [7m4[0m import { redirectToGoogle } from "./externalRedirect";
+    [7m [0m [91m                                 ~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/googleSheets/useGoogleSheetsGrant.test.tsx[0m:[93m5[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find module './useGoogleSheetsGrant' or its corresponding type declarations.
+
+    [7m5[0m import { useGoogleSheetsGrant } from "./useGoogleSheetsGrant";
+    [7m [0m [91m                                     ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/sources/googleSheets/googleSheetsGrantService.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/googleSheetsGrantService.test.ts[0m:[93m7[0m:[93m8[0m - [91merror[0m[90m TS2307: [0mCannot find module './googleSheetsGrantService' or its corresponding type declarations.
+
+    [7m7[0m } from "./googleSheetsGrantService";
+    [7m [0m [91m       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+FAIL src/features/sources/googleSheets/parseSpreadsheetId.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/googleSheets/parseSpreadsheetId.test.ts[0m:[93m1[0m:[93m36[0m - [91merror[0m[90m TS2307: [0mCannot find module './parseSpreadsheetId' or its corresponding type declarations.
+
+    [7m1[0m import { parseSpreadsheetId } from "./parseSpreadsheetId";
+    [7m [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 4 failed, 4 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        5.445 s
+Ran all test suites matching src/features/sources/googleSheets.

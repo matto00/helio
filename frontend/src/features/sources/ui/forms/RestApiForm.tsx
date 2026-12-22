@@ -18,10 +18,14 @@ import { Select } from "../../../../shared/ui/Select";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import type { UseRestSourceFormReturn } from "../../hooks/useRestSourceForm";
 import { HTTP_METHOD_OPTIONS } from "../../hooks/useRestSourceForm";
+import { FALLBACK_CONNECTOR_BRANDS } from "../../../connectors/connectorBrands";
+import { genericBrandOf } from "../../../connectors/brandOfConnector";
 import { ConnectorSelectField } from "./ConnectorSelectField";
 import { KeyValueListField } from "./KeyValueListField";
 import { RestPaginationField } from "./RestPaginationField";
 import { TemplateParametersField } from "./TemplateParametersField";
+
+const REST_API_BRAND = genericBrandOf(FALLBACK_CONNECTOR_BRANDS, "rest_api");
 
 const METHOD_SELECT_OPTIONS = HTTP_METHOD_OPTIONS.map((m) => ({ value: m, label: m }));
 
@@ -63,7 +67,7 @@ export function RestApiForm({ form }: RestApiFormProps) {
 
   return (
     <>
-      <ConnectorSelectField connector={connector} onChange={setConnector} />
+      <ConnectorSelectField brand={REST_API_BRAND} connector={connector} onChange={setConnector} />
 
       <div className="add-source-modal__field">
         <label className="add-source-modal__label" htmlFor="source-endpoint">

@@ -14,6 +14,8 @@ export interface ConnectorBrand {
   authTypes: string[];
   icon: { type: "generic" | "logo"; key: string };
   defaultBaseUrl?: string;
+  /** HEL-514: the OAuth provider a connector of this brand signs in through (`google_sheets`); absent for every other brand. */
+  oauthProvider?: string;
 }
 
 function generic(
@@ -42,4 +44,15 @@ export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
   generic("pdf", "PDF", "file", ["none"], "file"),
   generic("image", "Image", "file", ["none"], "image"),
   generic("bigquery", "Google BigQuery", "http", ["service_account"], "warehouse"),
+  // HEL-514: a brand built on the rest_api kind, after every generic brand; mirrors the backend entry and the fixture.
+  {
+    id: "google_sheets",
+    displayName: "Google Sheets",
+    kind: "rest_api",
+    transport: "http",
+    authTypes: ["oauth2"],
+    icon: { type: "generic", key: "sheet" },
+    defaultBaseUrl: "https://sheets.googleapis.com/v4",
+    oauthProvider: "google_sheets",
+  },
 ];

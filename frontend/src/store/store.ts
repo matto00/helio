@@ -33,6 +33,9 @@ import { addToastListeners } from "../features/toasts/state/toastListeners";
 import { registerSignedInHintListener } from "../features/auth/state/signedInHint";
 // Modules that register a sign-out hook but may not be loaded when a session ends are imported for the registration.
 import "../features/pipelines/state/keptDraft";
+// HEL-514: registers the Google Sheets return record's sign-out hook. Imported here, eagerly, because the record can exist after a
+// full page load back from Google, when no lazy chunk that would otherwise import it has loaded.
+import "../features/sources/googleSheets/googleSheetsReturnState";
 import "../features/dashboards/state/refinementConversationIds";
 import { TOAST_IGNORED_ACTION_PATHS } from "./serializableCheckPaths";
 import { addRecentVisitsListeners } from "../features/commandPalette/state/recentVisitsListeners";

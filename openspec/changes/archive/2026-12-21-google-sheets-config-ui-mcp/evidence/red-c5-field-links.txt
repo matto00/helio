@@ -1,0 +1,60 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.form.test.tsx
+  ● GoogleSheetsSourceForm field errors are marked and linked to their fields › a bad spreadsheet value marks the field invalid and links its message
+
+    expect(element).toHaveAttribute("aria-invalid", "true") // element.getAttribute("aria-invalid") === "true"
+
+    Expected the element to have attribute:
+      aria-invalid="true"
+    Received:
+      null
+
+      182 |     fireEvent.submit(sheetsForm());
+      183 |     const field = screen.getByLabelText("Spreadsheet");
+    > 184 |     expect(field).toHaveAttribute("aria-invalid", "true");
+          |                   ^
+      185 |     expect(describedBy(field)).toMatch(/spreadsheet ID or a Google Sheets link/i);
+      186 |     fireEvent.change(field, { target: { value: "abc" } });
+      187 |     expect(field).not.toHaveAttribute("aria-invalid");
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.form.test.tsx:184:19)
+
+  ● GoogleSheetsSourceForm field errors are marked and linked to their fields › empty Tab and Range link their messages
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "Tab is required."
+    Received string:    ""
+
+      195 |     fireEvent.click(await screen.findByRole("option", { name: /Acme sheet connector/ }));
+      196 |     fireEvent.submit(sheetsForm());
+    > 197 |     expect(describedBy(screen.getByLabelText("Tab"))).toContain("Tab is required.");
+          |                                                       ^
+      198 |     expect(describedBy(screen.getByLabelText("Range"))).toContain("Range is required.");
+      199 |   });
+      200 | });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.form.test.tsx:197:55)
+
+FAIL src/features/sources/ui/AddSourceModal.brands.test.tsx
+  ● AddSourceModal brand picker (HEL-2181) › the Google Sheets brand (HEL-514 3.4) › 'Name is required.' shows at the name field, above the rest of the form (a phone user sees it)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: ""
+    Received: null
+
+      140 |       ).toBeTruthy();
+      141 |       // The name field is linked to its message.
+    > 142 |       expect(name.getAttribute("aria-describedby")).toBe(message.id);
+          |                                                     ^
+      143 |       expect(message.id).not.toBe("");
+      144 |       jest
+      145 |         .mocked(grantService.getGoogleSheetsGrantStatus)
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.brands.test.tsx:142:53)
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 22 skipped, 25 total
+Snapshots:   0 total
+Time:        4.331 s
+Ran all test suites matching src/features/sources/googleSheets/GoogleSheetsSourceForm.form.test.tsx|src/features/sources/ui/AddSourceModal.brands.test.tsx with tests matching "marked and linked|linked to their fields|above the rest".

@@ -65,7 +65,7 @@ class GoogleSheetsRedirectUriSpec extends AnyWordSpec with Matchers with ScalaFu
         url.query().toMap("state")
       }
       Get(callbackPath(state)).addHeader(sessionCookie(sessionA)) ~> r ~> check {
-        header("Location").get.value() shouldBe "https://app.helio.test/?googleSheets=connected"
+        header("Location").get.value() shouldBe "https://app.helio.test/home?googleSheets=connected"
       }
       forms.asScala.toSeq.map(_("redirect_uri")) shouldBe Seq(RedirectUri)
     }

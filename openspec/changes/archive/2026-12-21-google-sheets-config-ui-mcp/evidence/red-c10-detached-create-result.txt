@@ -1,0 +1,126 @@
+FAIL src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx
+  ● a Sheets create that finishes after the user picked another tile › success: says so, keeps the modal open, keeps what they are typing, does not advance the host or select the source
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      105 |       expect.objectContaining({ variant: "success", message: 'Data source "Budget" created.' }),
+      106 |     ]);
+    > 107 |     expect(onClose).not.toHaveBeenCalled();
+          |                         ^
+      108 |     expect(onCreated).not.toHaveBeenCalled();
+      109 |     expect(selectedSourceId(store)).toBeNull();
+      110 |     expect((screen.getByLabelText("Source name") as HTMLInputElement).value).toBe(
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:107:25)
+
+  ● a Sheets create that finishes after the user picked another tile › fetchError: a warning toast with 'could not be read yet' and the server's text as is; the modal stays
+
+    TypeError: Cannot read properties of undefined (reading 'variant')
+
+      117 |     await act(async () => settle(UNREAD));
+      118 |     const [toast] = toasts(store);
+    > 119 |     expect(toast.variant).toBe("warning");
+          |                  ^
+      120 |     expect(toast.message).toContain("could not be read yet: Unable to parse range: Sheet1!A1:D20");
+      121 |     expect(onClose).not.toHaveBeenCalled();
+      122 |     expect(onCreated).not.toHaveBeenCalled();
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:119:18)
+
+  ● a Sheets create that finishes after the user picked another tile › failed create: an error toast, the modal stays
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 1
+
+    - Array [
+    -   ObjectContaining {
+    -     "message": "Failed to create source.",
+    -     "variant": "error",
+    -   },
+    - ]
+    + Array []
+
+      129 |     const { settle, onClose, store } = await startSheetsCreate();
+      130 |     await act(async () => settle(new Error("boom"), false));
+    > 131 |     expect(toasts(store)).toEqual([
+          |                           ^
+      132 |       expect.objectContaining({ variant: "error", message: "Failed to create source." }),
+      133 |     ]);
+      134 |     expect(onClose).not.toHaveBeenCalled();
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:131:27)
+
+  ● a Sheets create that finishes after the modal was closed › success and fetchError are still said, and the host is not called
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      146 |       await act(async () => settle(result));
+      147 |       expect(toasts(store)[0].variant).toBe(variant);
+    > 148 |       expect(onClose).not.toHaveBeenCalled();
+          |                           ^
+      149 |       expect(onCreated).not.toHaveBeenCalled();
+      150 |     }
+      151 |   });
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:148:27)
+
+  ● a Sheets create that finishes after the modal was closed › failed create is said by an error toast
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 1
+
+    - Array [
+    -   ObjectContaining {
+    -     "variant": "error",
+    -   },
+    - ]
+    + Array []
+
+      154 |     const { settle, store } = await startSheetsCreate("close");
+      155 |     await act(async () => settle(new Error("boom"), false));
+    > 156 |     expect(toasts(store)).toEqual([expect.objectContaining({ variant: "error" })]);
+          |                           ^
+      157 |   });
+      158 |
+      159 |   it("with the modal reopened before the create ends, the late result does not close the new modal", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:156:27)
+
+  ● a Sheets create that finishes after the modal was closed › with the modal reopened before the create ends, the late result does not close the new modal
+
+    expect(jest.fn()).not.toHaveBeenCalled()
+
+    Expected number of calls: 0
+    Received number of calls: 1
+
+    1: called with 0 arguments
+
+      164 |     await act(async () => settle(OK));
+      165 |     expect(reopenedOnClose).not.toHaveBeenCalled();
+    > 166 |     expect(onClose).not.toHaveBeenCalled();
+          |                         ^
+      167 |     expect(screen.getByRole("dialog", { name: "Add data source" })).toHaveAttribute("open");
+      168 |   });
+      169 | });
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.sheetsSwitch.test.tsx:166:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       6 failed, 6 total
+Snapshots:   0 total
+Time:        4.594 s, estimated 5 s
+Ran all test suites matching src/features/sources/ui/AddSourceModal.sheetsSwitch.

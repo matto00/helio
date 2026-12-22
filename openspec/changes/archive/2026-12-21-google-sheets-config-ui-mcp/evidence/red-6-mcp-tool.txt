@@ -1,0 +1,293 @@
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/spreadsheetId.test.ts
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › accepts a bare id, trimmed
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+       5 |
+       6 |   it("accepts a bare id, trimmed", () => {
+    >  7 |     expect(parseSpreadsheetId(ID)).toBe(ID);
+         |                                    ^
+       8 |     expect(parseSpreadsheetId(`  ${ID}\n`)).toBe(ID);
+       9 |   });
+      10 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/spreadsheetId.test.ts:7:36)
+
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › takes the id out of https://docs.google.com/spreadsheets/d/1AbC_dEf-123XYZ/edit
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+      16 |     `https://docs.google.com/spreadsheets/u/0/d/${ID}/edit`,
+      17 |   ])("takes the id out of %s", (url) => {
+    > 18 |     expect(parseSpreadsheetId(url)).toBe(ID);
+         |                                     ^
+      19 |   });
+      20 |
+      21 |   it.each([
+
+      at helio-mcp/src/tools/spreadsheetId.test.ts:18:37
+
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › takes the id out of https://docs.google.com/spreadsheets/d/1AbC_dEf-123XYZ/edit#gid=0
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+      16 |     `https://docs.google.com/spreadsheets/u/0/d/${ID}/edit`,
+      17 |   ])("takes the id out of %s", (url) => {
+    > 18 |     expect(parseSpreadsheetId(url)).toBe(ID);
+         |                                     ^
+      19 |   });
+      20 |
+      21 |   it.each([
+
+      at helio-mcp/src/tools/spreadsheetId.test.ts:18:37
+
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › takes the id out of https://docs.google.com/spreadsheets/d/1AbC_dEf-123XYZ/edit?usp=sharing
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+      16 |     `https://docs.google.com/spreadsheets/u/0/d/${ID}/edit`,
+      17 |   ])("takes the id out of %s", (url) => {
+    > 18 |     expect(parseSpreadsheetId(url)).toBe(ID);
+         |                                     ^
+      19 |   });
+      20 |
+      21 |   it.each([
+
+      at helio-mcp/src/tools/spreadsheetId.test.ts:18:37
+
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › takes the id out of https://docs.google.com/spreadsheets/d/1AbC_dEf-123XYZ
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+      16 |     `https://docs.google.com/spreadsheets/u/0/d/${ID}/edit`,
+      17 |   ])("takes the id out of %s", (url) => {
+    > 18 |     expect(parseSpreadsheetId(url)).toBe(ID);
+         |                                     ^
+      19 |   });
+      20 |
+      21 |   it.each([
+
+      at helio-mcp/src/tools/spreadsheetId.test.ts:18:37
+
+  ● parseSpreadsheetId (helio-mcp copy of the web form's parser) › takes the id out of https://docs.google.com/spreadsheets/u/0/d/1AbC_dEf-123XYZ/edit
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "1AbC_dEf-123XYZ"
+    Received: null
+
+      16 |     `https://docs.google.com/spreadsheets/u/0/d/${ID}/edit`,
+      17 |   ])("takes the id out of %s", (url) => {
+    > 18 |     expect(parseSpreadsheetId(url)).toBe(ID);
+         |                                     ^
+      19 |   });
+      20 |
+      21 |   it.each([
+
+      at helio-mcp/src/tools/spreadsheetId.test.ts:18:37
+
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+ts-jest[config] (WARN) [94mmessage[0m[90m TS151002: [0mUsing hybrid module kind (Node16/18/Next) is only supported in "isolatedModules: true". Please set "isolatedModules: true" in your tsconfig.json. To disable this message, you can set "diagnostics.ignoreCodes" to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics
+FAIL helio-mcp/src/tools/googleSheetsSource.test.ts (5.249 s)
+  ● create_google_sheets_source: connector create vs reuse › creates the Sheets connector (no credential) when none exists, then the source with parameters
+
+    expect(received).toBeFalsy()
+
+    Received: true
+
+      89 |     ]);
+      90 |     const result = await createGoogleSheetsSourceHandler(api, input);
+    > 91 |     expect(result.isError).toBeFalsy();
+         |                            ^
+      92 |     const connectorPost = calls.find((c) => c.method === "POST" && c.path === "/api/connectors");
+      93 |     expect(connectorPost?.body).toEqual({
+      94 |       name: "Google Sheets",
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:91:28)
+
+  ● create_google_sheets_source: connector create vs reuse › reuses an existing Sheets connector: a second call creates no second connector
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 2
+    Received length: 0
+    Received array:  []
+
+      118 |     expect(calls.filter((c) => c.method === "POST" && c.path === "/api/connectors")).toHaveLength(0);
+      119 |     const sources = calls.filter((c) => c.method === "POST" && c.path === "/api/sources");
+    > 120 |     expect(sources).toHaveLength(2);
+          |                     ^
+      121 |     expect((sources[1].body as { config: { connectorId: string } }).config.connectorId).toBe("c-1");
+      122 |   });
+      123 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:120:21)
+
+  ● create_google_sheets_source: connector create vs reuse › matches by authType + oauthProvider (a pre-brand connector too), oldest first, ignoring pending and unrelated connectors
+
+    TypeError: Cannot read properties of undefined (reading 'config')
+
+      133 |     await createGoogleSheetsSourceHandler(api, input);
+      134 |     const post = calls.find((c) => c.path === "/api/sources");
+    > 135 |     expect((post?.body as { config: { connectorId: string } }).config.connectorId).toBe("c-old-prebrand");
+          |                                                                ^
+      136 |   });
+      137 | });
+      138 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:135:64)
+
+  ● create_google_sheets_source: input and result › takes the id out of a Sheets URL
+
+    TypeError: Cannot read properties of undefined (reading 'config')
+
+      148 |     });
+      149 |     const post = calls.find((c) => c.path === "/api/sources");
+    > 150 |     expect((post?.body as { config: { parameters: { spreadsheetId: string } } }).config.parameters.spreadsheetId).toBe("URL_id-9");
+          |                                                                                  ^
+      151 |   });
+      152 |
+      153 |   it("refuses an input that is neither an id nor a Sheets link, before any HTTP call", async () => {
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:150:82)
+
+  ● create_google_sheets_source: input and result › refuses an input that is neither an id nor a Sheets link, before any HTTP call
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /spreadsheetId/
+    Received string:  "not implemented"
+
+      155 |     const result = await createGoogleSheetsSourceHandler(api, { ...input, spreadsheetId: "not a sheet!" });
+      156 |     expect(result.isError).toBe(true);
+    > 157 |     expect(textOf(result)).toMatch(/spreadsheetId/);
+          |                            ^
+      158 |     expect(calls).toHaveLength(0);
+      159 |   });
+      160 |
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:157:28)
+
+  ● create_google_sheets_source: input and result › returns the backend envelope: source, inferredSchema, fetchError null
+
+    SyntaxError: Unexpected token 'o', "not implemented" is not valid JSON
+        at JSON.parse (<anonymous>)
+
+      79 |   r.content.find((c) => c.type === "text")?.text ?? "";
+      80 | const parsed = (r: { content: Array<{ type: string; text?: string }> }) =>
+    > 81 |   JSON.parse(textOf(r)) as Record<string, unknown>;
+         |        ^
+      82 |
+      83 | describe("create_google_sheets_source: connector create vs reuse", () => {
+      84 |   it("creates the Sheets connector (no credential) when none exists, then the source with parameters", async () => {
+
+      at parsed (helio-mcp/src/tools/googleSheetsSource.test.ts:81:8)
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:166:18)
+
+  ● create_google_sheets_source: input and result › with a fetchError and no grant (status route: connected false) adds the web-app grant note and keeps the envelope
+
+    SyntaxError: Unexpected token 'o', "not implemented" is not valid JSON
+        at JSON.parse (<anonymous>)
+
+      79 |   r.content.find((c) => c.type === "text")?.text ?? "";
+      80 | const parsed = (r: { content: Array<{ type: string; text?: string }> }) =>
+    > 81 |   JSON.parse(textOf(r)) as Record<string, unknown>;
+         |        ^
+      82 |
+      83 | describe("create_google_sheets_source: connector create vs reuse", () => {
+      84 |   it("creates the Sheets connector (no credential) when none exists, then the source with parameters", async () => {
+
+      at parsed (helio-mcp/src/tools/googleSheetsSource.test.ts:81:8)
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:180:18)
+
+  ● create_google_sheets_source: input and result › never parses the fetchError text: a connected grant gets no note even when the text says 'not connected'
+
+    SyntaxError: Unexpected token 'o', "not implemented" is not valid JSON
+        at JSON.parse (<anonymous>)
+
+      79 |   r.content.find((c) => c.type === "text")?.text ?? "";
+      80 | const parsed = (r: { content: Array<{ type: string; text?: string }> }) =>
+    > 81 |   JSON.parse(textOf(r)) as Record<string, unknown>;
+         |        ^
+      82 |
+      83 | describe("create_google_sheets_source: connector create vs reuse", () => {
+      84 |   it("creates the Sheets connector (no credential) when none exists, then the source with parameters", async () => {
+
+      at parsed (helio-mcp/src/tools/googleSheetsSource.test.ts:81:8)
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:195:18)
+
+  ● create_google_sheets_source: input and result › a failing status read never fails the tool: the envelope is still returned, with no note
+
+    expect(received).toBeFalsy()
+
+    Received: true
+
+      213 |     ]);
+      214 |     const result = await createGoogleSheetsSourceHandler(api, input);
+    > 215 |     expect(result.isError).toBeFalsy();
+          |                            ^
+      216 |     expect(parsed(result).fetchError).toBe("read failed");
+      217 |     expect(parsed(result)).not.toHaveProperty("note");
+      218 |   });
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:215:28)
+
+  ● create_google_sheets_source: schema and description › describes the inputs, the reuse, the grant and that no credential is accepted, within the harness cap
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 200
+    Received:   0
+
+      275 |   it("describes the inputs, the reuse, the grant and that no credential is accepted, within the harness cap", () => {
+      276 |     const d = GOOGLE_SHEETS_SOURCE_DESCRIPTION;
+    > 277 |     expect(d.length).toBeGreaterThan(200);
+          |                      ^
+      278 |     expect(d.length).toBeLessThanOrEqual(4096);
+      279 |     for (const needle of ["spreadsheetId", "tab", "range", "Google Sheets", "web app", "fetchError", "no credential"]) {
+      280 |       expect(d).toContain(needle);
+
+      at Object.<anonymous> (helio-mcp/src/tools/googleSheetsSource.test.ts:277:22)
+
+Test Suites: 2 failed, 2 total
+Tests:       16 failed, 11 passed, 27 total
+Snapshots:   0 total
+Time:        5.63 s
+Ran all test suites matching helio-mcp/src/tools/googleSheetsSource.test.ts|helio-mcp/src/tools/spreadsheetId.test.ts.

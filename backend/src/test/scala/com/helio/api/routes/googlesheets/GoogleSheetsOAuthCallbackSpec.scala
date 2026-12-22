@@ -25,7 +25,7 @@ class GoogleSheetsOAuthCallbackSpec extends AnyWordSpec with Matchers with Googl
       header("Location").get.value()
     }
 
-  private def landing(code: String) = s"https://app.helio.test/?googleSheets=$code"
+  private def landing(code: String) = s"https://app.helio.test/home?googleSheets=$code"
 
   "GET /api/google-sheets/oauth/callback" should {
 

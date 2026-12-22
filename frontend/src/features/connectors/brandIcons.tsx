@@ -6,6 +6,7 @@ import {
   Globe,
   ImageIcon,
   Plug,
+  Sheet,
   Table,
   Warehouse,
   type LucideIcon,
@@ -25,6 +26,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   file: File,
   image: ImageIcon,
   warehouse: Warehouse,
+  sheet: Sheet,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {

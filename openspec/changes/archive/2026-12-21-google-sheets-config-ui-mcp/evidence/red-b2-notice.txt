@@ -1,0 +1,29 @@
+FAIL src/features/sources/googleSheets/googleSheetsReturnState.test.ts
+  ● returnNotice: a message for every callback status › connected with a saved form says the form is back, not that the user must reopen it (the modal is already open)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "message": "Google Sheets connected. Your form is back as you left it.",
+    +   "message": "Google Sheets connected. Open Add source to pick up where you left off.",
+        "tone": "success",
+      }
+
+      196 |       savedAt: NOW,
+      197 |     });
+    > 198 |     expect(notice).toEqual({
+          |                    ^
+      199 |       tone: "success",
+      200 |       message: "Google Sheets connected. Your form is back as you left it.",
+      201 |     });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsReturnState.test.ts:198:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 30 passed, 31 total
+Snapshots:   0 total
+Time:        4.093 s
+Ran all test suites matching src/features/sources/googleSheets/googleSheetsReturnState.test.ts.

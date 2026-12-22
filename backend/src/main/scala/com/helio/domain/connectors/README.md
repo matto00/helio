@@ -54,7 +54,7 @@ HEL-492 grant token on every read. Generic REST OAuth2 is HEL-595. A stored `oau
 with a clear error.
 
 - REST: a stored `Connector` (`connectors` row). `ConnectorAuthShape` reads `config` (`authType` none | bearer |
-  api_key, `apiKeyName`, `apiKeyPlacement`, `defaultHeaders`, `implicit`); the secret is encrypted in
+  api_key | oauth2, `apiKeyName`, `apiKeyPlacement`, `oauthProvider`, `brand`, `defaultHeaders`, `implicit`); the secret is encrypted in
   `connector_credentials` and `RestConnectorResolver` joins the two per read.
 - SQL: on the source's own config (`user`, `password`, redacted through `HasSecrets`). `basic` means this today.
 - BigQuery (`service_account`, HEL-527): a Google service-account key, stored whole in one `connector_credentials` row
@@ -161,21 +161,29 @@ frontend form. Then add its brand.
 **A new transport.** Add a `ConnectorTransport` value, name its files in the table above, and give it a driver that
 owns its auth, retries, rate limits and timeouts so brands never have to.
 
-## Brand-aware create sites (not built yet)
+## Brand-aware create sites (HEL-514, built)
 
-Only REST connectors are stored today, so the Add Connector modal and the inline setup still create a plain
-`rest_api` connector. When a second HTTP brand ships, `AddSourceModal` passes the selected brand to `RestApiForm`, then
-`ConnectorSelectField` (shows only connectors whose `config.brand` is that brand; generic REST shows unbranded ones),
-then `CreateConnectorModal` and `InlineConnectorSetup` (pre-fill `defaultBaseUrl`, limit `ConnectorCredentialField` to
-the brand's auth types, write `config.brand`).
+`AddSourceModal` resolves the selected brand once and passes it down: `RestApiForm` and `GoogleSheetsSourceForm` hand it
+to `ConnectorSelectField` (a required `brand` prop; lists only connectors whose DERIVED brand is that brand, so a
+pre-brand OAuth Sheets connector lists under Sheets and generic REST lists the rest), then `CreateConnectorModal` and
+`InlineConnectorSetup` (pre-fill `defaultBaseUrl`, limit `ConnectorCredentialField` to the brand's auth types, write
+`config.brand`). A brand with its own form is registered in `frontend/src/features/sources/ui/brandForms.ts`
+(`BRAND_FORMS[brandId] = {Form, ownsFooter}`); `AddSourceModal` reads it before the by-kind chain.
 
-**Stored brand warning.** `config.brand` is not part of `ConnectorAuthShape`, whose `encode` rewrites `config` from the
-keys it knows. Add the field there first, with a read-back test of existing rows, or a save will silently drop it.
+**Stored brand (HEL-514, built).** `ConnectorAuthShape.brand` carries `config.brand` through the two sites that re-encode
+`config` from the keys the shape knows (`ConnectorCompletionService`, `ImplicitConnectorConfig`), so a save does not drop
+it; pre-brand rows read as `brand = None` and re-encode without a `brand` key (`ConnectorAuthShapeSpec`).
+`ConnectorBrandRules` validates it in `ConnectorEntityService.create` (known brand, same kind, and for a brand with an
+`oauthProvider` the matching `authType`/provider; a generic brand id is dropped, not stored), and `update` carries the
+stored brand into a replacement `config` that omits it, exactly as it carries `implicit`.
 
-## Worked example: Google Sheets (HEL-504, built; no brand, no tile)
+## Worked example: Google Sheets (HEL-504 and HEL-514, built; a brand with a tile)
 
-Sheets is a plain `rest_api` Connector, not a new kind and not a `ConnectorBrandRegistry` entry (no logo is shipped: the
-logo-usage check needs a reviewed brand-guidelines URL, so a tile waits for that).
+Sheets is a `rest_api` Connector, not a new kind, and a `ConnectorBrandRegistry` brand (`google_sheets`: `oauth2` only,
+pinned `defaultBaseUrl`, `oauthProvider` `google_sheets`, the generic `sheet` icon with `LogoUsage.NoThirdPartyMark`
+because Google's product icons need an approval form). Its tile opens `GoogleSheetsSourceForm`, and the MCP tool
+`create_google_sheets_data_source` creates the same connector and source. The flow is off in production for now
+(`GOOGLE_SHEETS_REDIRECT_URI` is unset), so Connect answers "Google Sheets is not available yet".
 
 1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
    `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.

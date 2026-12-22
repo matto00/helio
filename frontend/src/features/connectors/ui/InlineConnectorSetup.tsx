@@ -17,6 +17,8 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { FormField, TextField } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { createConnector } from "../state/connectorsSlice";
+import { isGenericBrand } from "../brandOfConnector";
+import type { ConnectorBrand } from "../connectorBrands";
 import type { ConnectorConfig } from "../types/connector";
 import type { UnresolvedConnectorRef } from "../../proposals/utils/unresolvedConnectorRefs";
 import {
@@ -26,6 +28,8 @@ import {
 import "./InlineConnectorSetup.css";
 
 interface InlineConnectorSetupProps {
+  /** HEL-514 D3: the brand the connector is created as (the generic brand of the draft's kind: drafts carry no brand). */
+  brand: ConnectorBrand;
   reference: UnresolvedConnectorRef;
   /** Called with the newly created Connector's id on success — the caller
    *  patches its own local proposal copy (design.md Decision 3, Point 5).
@@ -33,22 +37,29 @@ interface InlineConnectorSetupProps {
   onResolved: (connectorId: string, key: string) => void;
 }
 
-export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorSetupProps) {
+export function InlineConnectorSetup({ brand, reference, onResolved }: InlineConnectorSetupProps) {
   const dispatch = useAppDispatch();
   const draft = reference.draft;
 
+  // A brand with an OAuth provider signs in through the user's grant: its base URL is pinned and it holds no credential.
+  const oauthProvider = brand.oauthProvider;
   const [name, setName] = useState(draft?.name ?? "");
-  const [baseUrl, setBaseUrl] = useState(draft?.baseUrl ?? "");
+  const [baseUrl, setBaseUrl] = useState(brand.defaultBaseUrl ?? draft?.baseUrl ?? "");
   const [credentialValue, setCredentialValue] = useState(() => {
     const initial = emptyConnectorCredentialFieldValue();
-    if (!draft) return initial;
-    return {
-      ...initial,
-      authType:
-        draft.authType === "bearer" || draft.authType === "api_key" ? draft.authType : "none",
-      apiKeyName: draft.apiKeyName ?? "",
-      apiKeyPlacement: draft.apiKeyPlacement === "query" ? "query" : "header",
-    } as typeof initial;
+    if (oauthProvider) return { ...initial, authType: "oauth2" as const };
+    const fromDraft = draft
+      ? ({
+          ...initial,
+          authType:
+            draft.authType === "bearer" || draft.authType === "api_key" ? draft.authType : "none",
+          apiKeyName: draft.apiKeyName ?? "",
+          apiKeyPlacement: draft.apiKeyPlacement === "query" ? "query" : "header",
+        } as typeof initial)
+      : initial;
+    // Limited to the brand's auth types: a draft's type the brand does not allow falls back to the brand's first.
+    if (brand.authTypes.includes(fromDraft.authType)) return fromDraft;
+    return { ...fromDraft, authType: brand.authTypes[0] as typeof initial.authType };
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +70,11 @@ export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorS
     e.preventDefault();
     e.stopPropagation();
     if (name.trim() === "" || baseUrl.trim() === "") return;
-    if (credentialValue.authType !== "none" && credentialValue.credential.trim() === "") {
+    if (
+      credentialValue.authType !== "none" &&
+      credentialValue.authType !== "oauth2" &&
+      credentialValue.credential.trim() === ""
+    ) {
       setError("A credential is required for this authentication type.");
       return;
     }
@@ -69,6 +84,8 @@ export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorS
 
     const config: ConnectorConfig = {
       authType: credentialValue.authType,
+      ...(oauthProvider ? { oauthProvider } : {}),
+      ...(isGenericBrand(brand) ? {} : { brand: brand.id }),
       ...(credentialValue.authType === "api_key"
         ? {
             apiKeyName: credentialValue.apiKeyName,
@@ -83,10 +100,13 @@ export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorS
     const result = await dispatch(
       createConnector({
         name: name.trim(),
-        kind: "rest_api",
+        kind: brand.kind,
         baseUrl: baseUrl.trim(),
         config,
-        credential: credentialValue.authType === "none" ? "" : credentialValue.credential,
+        credential:
+          credentialValue.authType === "none" || credentialValue.authType === "oauth2"
+            ? ""
+            : credentialValue.credential,
       }),
     );
 
@@ -130,7 +150,7 @@ export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorS
             id={`inline-connector-setup-${reference.key}-name`}
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Stripe"
+            placeholder={isGenericBrand(brand) ? "e.g. Stripe" : `e.g. ${brand.displayName}`}
           />
         </FormField>
         <FormField label="Base URL" htmlFor={`inline-connector-setup-${reference.key}-base-url`}>
@@ -140,15 +160,19 @@ export function InlineConnectorSetup({ reference, onResolved }: InlineConnectorS
             value={baseUrl}
             onChange={(e) => setBaseUrl(e.target.value)}
             placeholder="https://api.example.com"
+            readOnly={oauthProvider !== undefined}
           />
         </FormField>
-        <ConnectorCredentialField
-          value={credentialValue}
-          onChange={setCredentialValue}
-          mode="create"
-          idPrefix={`inline-connector-setup-${reference.key}`}
-          disabled={isSubmitting}
-        />
+        {!oauthProvider && (
+          <ConnectorCredentialField
+            value={credentialValue}
+            onChange={setCredentialValue}
+            mode="create"
+            idPrefix={`inline-connector-setup-${reference.key}`}
+            disabled={isSubmitting}
+            authTypes={brand.authTypes}
+          />
+        )}
         <InlineError error={error} />
         <button
           type="submit"
