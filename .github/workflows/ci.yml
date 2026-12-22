@@ -347,7 +347,7 @@ jobs:
         timeout-minutes: 20
         run: |
           printf '%s\n' -Xmx3g > .jvmopts
-          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 1080 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; Test/compile"
+          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 60 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; eval Thread.sleep(600000L); Test/compile"
         working-directory: backend
       # Packed BEFORE the main-only prune below, so the legs run from the same content as before this change.
       - name: Pack the compile output for the test legs
