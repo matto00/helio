@@ -1,5 +1,6 @@
 package com.helio.domain.insights
 
+import com.helio.domain.engine.ColumnPositions
 import com.helio.domain.history.OutputCompare
 import spray.json._
 
@@ -168,9 +169,10 @@ object InsightContextBuilder {
       val capturedAt = date(h.outputId, "head.capturedAt", h.capturedAt, at)
       val rowCount   = num(h.outputId, "headRowCount", h.rows.size.toDouble, at, JsNumber(h.rows.size))
       val columns    = h.columns.map(c => JsString(trunc(c)): JsValue)
+      val positions = new ColumnPositions(h.columns) // once per head (HEL-2212): a row orders its own fields by it, never by searching the column list
       val rows = h.rows.take(keepRows).zipWithIndex.map { case (row, i) =>
         val rank = num(h.outputId, "rank", (i + 1).toDouble, at, JsNumber(i + 1))
-        JsObject("rank" -> rank, "data" -> rowJson(h, row, at)): JsValue
+        JsObject("rank" -> rank, "data" -> rowJson(h, positions, row, at)): JsValue
       }
       JsObject(
         "outputId"   -> JsString(h.outputId),
@@ -181,10 +183,8 @@ object InsightContextBuilder {
       )
     }
 
-    private def rowJson(h: InsightHead, row: JsObject, at: Option[Instant]): JsObject = {
-      val ordered = h.columns.filter(row.fields.contains) ++ row.fields.keys.filterNot(h.columns.contains).toVector.sorted
-      JsObject(ordered.map(k => trunc(k) -> valueCell(h.outputId, k, row.fields(k), at)).toMap)
-    }
+    private def rowJson(h: InsightHead, positions: ColumnPositions, row: JsObject, at: Option[Instant]): JsObject =
+      JsObject(positions.order(row.fields).map { case (k, v) => trunc(k) -> valueCell(h.outputId, k, v, at) }.toMap)
 
     private def valueCell(outputId: String, field: String, value: JsValue, at: Option[Instant]): JsValue = value match {
       case JsNumber(n) if !n.toDouble.isInfinite && !n.toDouble.isNaN => num(outputId, field, n.toDouble, at, JsNumber(n))

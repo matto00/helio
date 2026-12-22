@@ -95,6 +95,9 @@ private[connectors] object SqlRowReader {
   private def loop(rs: ResultSet, state: AtomicInteger, deadlineAt: Long, caps: SqlReadCaps, reserve: Long, account: RowsAccount): Seq[Map[String, JsValue]] = {
     val meta     = rs.getMetaData
     val colCount = meta.getColumnCount
+    // HEL-2212 D5: labels that share a hash code make every row map quadratic; refused before the first row (a result with no rows too).
+    if (SourceReadLimits.tooManySameHash((1 to colCount).view.map(meta.getColumnLabel)))
+      throw SqlReadLimitException(SourceReadLimits.HeaderSameHashMessage)
     val rows     = mutable.ArrayBuffer.empty[Map[String, JsValue]]
     var estimate = 0L
     var charged  = 0L

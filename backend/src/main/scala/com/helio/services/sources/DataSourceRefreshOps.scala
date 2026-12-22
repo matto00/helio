@@ -125,10 +125,11 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
         CsvUrlFetch.fetch(url, CsvUrlFetch.maxFileSizeBytes, resolveHost, isBlocked).flatMap {
           case Left(err) =>
             Future.successful(Left(csvUrlErrorToServiceError(err)))
-          case Right(bytes) if CsvLimits.violation(bytes).isDefined =>
-            Future.successful(Left(ServiceError.PayloadTooLarge(CsvLimits.message)))
           case Right(bytes) =>
-            fileSystem.write(source.config.path, bytes).flatMap(_ => finishCsvRefresh(source, bytes, user))
+            CsvLimits.violation(bytes) match {
+              case Some(msg) => Future.successful(Left(ServiceError.PayloadTooLarge(msg)))
+              case None      => fileSystem.write(source.config.path, bytes).flatMap(_ => inferAndStoreRefreshedSchema(source, bytes, user)) // violation already matched above, once
+            }
         }
     }
 

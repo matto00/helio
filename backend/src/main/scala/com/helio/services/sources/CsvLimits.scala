@@ -1,5 +1,9 @@
 package com.helio.services.sources
 
+import com.helio.domain.engine.{CsvRowParser, SourceReadLimits}
+
+import java.nio.charset.StandardCharsets
+
 /** The single owner of the CSV size limits. Every CSV consumer holds a whole file as rows in
  *  memory, so the byte cap alone does not bound heap use: a narrow file at a large byte cap would be
  *  millions of rows and OOMs a 1 GiB instance. The caps were measured (design.md and measurements.md
@@ -59,14 +63,23 @@ object CsvLimits {
     Scan(rows = math.max(0L, totalLines - 1), columns = columns)
   }
 
-  /** `Some(message)` naming every limit when `bytes` breaches the byte, row or cell cap. */
+  /** `Some(message)` naming every limit when `bytes` breaches the byte, row or cell cap; else (HEL-2212) the header message when its names share a hash code. */
   def violation(bytes: Array[Byte]): Option[String] =
     if (bytes.length.toLong > maxBytes) Some(message)
     else {
       val s = scan(bytes)
       // HEL-578: a header-only file has 0 rows, so 0 cells; its width alone is bounded here, for every reader of the shared loader
-      if (s.rows > maxRows || s.cells > maxCells || s.columns > maxCells) Some(message) else None
+      if (s.rows > maxRows || s.cells > maxCells || s.columns > maxCells) Some(message) else headerViolation(bytes)
     }
+
+  /** HEL-2212 D5: `Some(SourceReadLimits.HeaderSameHashMessage)` when more than 8 different names of the header share a hash code, as written (the run loader keeps
+   *  them) or trimmed (inference trims them). Only the first line is decoded; callers whose caps are their own (`CsvObjectRows`) call this directly. */
+  def headerViolation(bytes: Array[Byte]): Option[String] = {
+    var end = 0
+    while (end < bytes.length && bytes(end) != '\n' && bytes(end) != '\r') end += 1
+    val names = CsvRowParser.parseCsvLine(new String(bytes, 0, end, StandardCharsets.UTF_8))
+    if (SourceReadLimits.tooManySameHash(names) || SourceReadLimits.tooManySameHash(names.view.map(_.trim))) Some(SourceReadLimits.HeaderSameHashMessage) else None
+  }
 
   def message: String =
     s"CSV is too large: files are limited to ${maxBytes / 1048576} MiB ($maxBytes bytes), $maxRows rows and $maxCells cells (rows x columns)"

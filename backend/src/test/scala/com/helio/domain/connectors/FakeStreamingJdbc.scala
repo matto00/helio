@@ -19,7 +19,9 @@ final class FakeStreamingJdbc(
     /** Runs inside `abort`, after it is recorded (a hook that blocks models an abort that is slow to return). */
     onAbort: () => Unit = () => (),
     /** true: `ResultSet.close()` blocks until the connection is aborted, like Connector/J draining the rest of a streaming result. */
-    closeBlocksUntilAbort: Boolean = false
+    closeBlocksUntilAbort: Boolean = false,
+    /** The column labels of the result (one string column each). */
+    labels: Vector[String] = Vector("t")
 ) {
 
   /** Released by `abort`, so a hook that mimics a blocked socket read can wait on it. */
@@ -45,10 +47,10 @@ final class FakeStreamingJdbc(
         catch { case e: InvocationTargetException => throw e.getCause }
     }).asInstanceOf[T]
 
-  private val meta: ResultSetMetaData = proxyOf(classOf[ResultSetMetaData]) { (m, _) =>
+  private val meta: ResultSetMetaData = proxyOf(classOf[ResultSetMetaData]) { (m, a) =>
     m.getName match {
-      case "getColumnCount" => Integer.valueOf(1)
-      case "getColumnLabel" => "t"
+      case "getColumnCount" => Integer.valueOf(labels.size)
+      case "getColumnLabel" => labels(a(0).asInstanceOf[Integer].intValue - 1)
       case "getColumnType"  => Integer.valueOf(Types.VARCHAR)
       case _                => default(m.getReturnType)
     }

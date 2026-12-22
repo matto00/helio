@@ -1,0 +1,63 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] Hel2212After:
+[info] probe
+PROBE same-hash 4000: spray parseJson (132001 chars)                                        4.0 ms
+PROBE same-hash 4000: detectMapPaths                                                        6.4 ms
+PROBE same-hash 4000: detectMapPaths -> refused (Too many column names share one hash cod)
+PROBE same-hash 4000: inferSchemaFromRows                                                   4.2 ms
+PROBE same-hash 4000: jsRowToRow (empty map set)                                           93.8 ms
+PROBE same-hash 4000: convertformat csv->json                                              77.4 ms
+PROBE same-hash 4000: convertformat json->csv                                             123.5 ms
+PROBE same-hash 8000: spray parseJson (264001 chars)                                        3.2 ms
+PROBE same-hash 8000: detectMapPaths                                                        5.8 ms
+PROBE same-hash 8000: detectMapPaths -> refused (Too many column names share one hash cod)
+PROBE same-hash 8000: inferSchemaFromRows                                                   5.4 ms
+PROBE same-hash 8000: jsRowToRow (empty map set)                                          375.1 ms
+PROBE same-hash 8000: convertformat csv->json                                               8.6 ms
+PROBE same-hash 8000: convertformat json->csv                                              12.6 ms
+PROBE same-hash 16000: spray parseJson (528001 chars)                                       8.3 ms
+PROBE same-hash 16000: detectMapPaths                                                      12.0 ms
+PROBE same-hash 16000: detectMapPaths -> refused (Too many column names share one hash cod)
+PROBE same-hash 16000: inferSchemaFromRows                                                 12.7 ms
+PROBE same-hash 16000: jsRowToRow (empty map set)                                        1651.2 ms
+PROBE same-hash 16000: convertformat csv->json                                             12.6 ms
+PROBE same-hash 16000: convertformat json->csv                                             24.8 ms
+PROBE same-hash 180000: spray parseJson (7380001 chars)                                   134.9 ms
+PROBE same-hash 180000: detectMapPaths                                                    161.3 ms
+PROBE same-hash 180000: detectMapPaths -> refused (Too many column names share one hash cod)
+PROBE jackson readTree, 32768 same-hash names, DEFAULT factory, first parse                34.7 ms
+PROBE jackson readTree, 32768 same-hash names, canonicalising OFF                           8.3 ms
+PROBE tooManySameHash, 16384 hash codes in one bucket (names are 'Aa'/'BB' over seven characters of that code), skipped on base: see SameBucketWorkSpec
+PROBE 4000 x 20 own names: detectMapPaths                                                  49.7 ms
+PROBE 4000 x 20 own names: detectMapPaths -> read
+PROBE 4000 x 20 own names: building all rows                                               45.7 ms
+PROBE 4000 x 20 own names: inferSchemaFromRows                                            135.3 ms
+PROBE 4000 x 20 own names: OutputSummaryReducer.summarize, Output 1                       118.4 ms
+PROBE 4000 x 20 own names: OutputSummaryReducer.summarize, Output 2                        57.1 ms
+PROBE 4000 x 20 own names: RowColumnOrder.order, page of 200 rows                          23.0 ms
+PROBE 4000 x 20 own names: DraftPreviewSchema.of                                           42.8 ms
+PROBE 4000 x 20 own names: JoinColumnNaming.resolveWithKey, right side = all names         47.9 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 1)                      277.0 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 1)                   384.2 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 2)                      130.5 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 2)                   306.2 ms
+PROBE ordinary 25000 rows x 60 nested fields: detectMapPaths (run 3)                      132.0 ms
+PROBE ordinary 25000 rows x 60 nested fields: building all rows (run 3)                   285.1 ms
+PROBE ordinary 25000 rows x 60 nested fields: inferSchemaFromRows                         438.3 ms
+PROBE ordinary 25000 rows x 60 nested fields: summarize                                     0.1 ms
+PROBE done 16384
+[info] - should measure
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 235 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 7 s, cache 96%, 29 disk cache hits, 1 onsite task

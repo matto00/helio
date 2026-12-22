@@ -204,7 +204,7 @@ object AnalyzeSchemaWarnings {
         )
         if (in.names && s.flags.names) {
           val mapping = JoinColumnNaming.resolve(a.inputSchema.map(_.name), s.schema.map(_.name), key)
-          s.schema.map(_.name).distinct.foreach { col =>
+          DistinctNames.of(s.schema.map(_.name)).foreach { col => // HEL-2212: a source's names, once each
             mapping.get(col).filter(_ != col).foreach { renamed =>
               ws += Warning(step.id, JoinColumnRenamed, renameMessage("join", col, renamed))
             }

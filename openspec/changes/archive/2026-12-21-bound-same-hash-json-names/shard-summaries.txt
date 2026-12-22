@@ -1,0 +1,67 @@
+== s1-domain-engine.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 98, aborted 0
+[info] Tests: succeeded 2125, failed 0, canceled 7, ignored 0, pending 0
+[success] elapsed time: 63 s (0:01:03.0), cache 97%, 124 disk cache hits, 3 onsite tasks
+== s2-domain-steps.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 42, aborted 0
+[info] Tests: succeeded 769, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 11 s, cache 100%, 71 disk cache hits
+== s3-domain-conn-hist-insights.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 97, aborted 0
+[info] Tests: succeeded 1486, failed 0, canceled 3, ignored 0, pending 0
+[success] elapsed time: 122 s (0:02:02.0), cache 100%, 126 disk cache hits
+== s4-domain-rest.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 40, aborted 0
+[info] Tests: succeeded 458, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 10 s, cache 100%, 69 disk cache hits
+== s5-services-sources.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 62, aborted 0
+[info] Tests: succeeded 618, failed 0, canceled 3, ignored 0, pending 0
+[success] elapsed time: 158 s (0:02:38.0), cache 73%, 67 disk cache hits, 24 onsite tasks
+== s6-services-others.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 60, aborted 0
+[info] Tests: succeeded 893, failed 0, canceled 1, ignored 0, pending 0
+[success] elapsed time: 108 s (0:01:48.0), cache 74%, 66 disk cache hits, 23 onsite tasks
+== s7-services-rest.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 281, aborted 0
+[info] Tests: succeeded 2359, failed 0, canceled 2, ignored 0, pending 0
+[success] elapsed time: 534 s (0:08:54.0), cache 32%, 101 disk cache hits, 209 onsite tasks
+== s8-api.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+== s9-infrastructure.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 163, aborted 0
+[info] Tests: succeeded 1360, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 218 s (0:03:38.0), cache 90%, 173 disk cache hits, 19 onsite tasks
+== s8a-api-top-http-protocols.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 86, aborted 0
+[info] Tests: succeeded 979, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 139 s (0:02:19.0), cache 84%, 97 disk cache hits, 18 onsite tasks
+== s8b-api-routes-1.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 112, aborted 0
+[info] Tests: succeeded 899, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 367 s (0:06:07.0), cache 75%, 106 disk cache hits, 35 onsite tasks
+== s8c-api-routes-2.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 209, aborted 0
+[info] Tests: succeeded 2050, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 553 s (0:09:13.0), cache 65%, 156 disk cache hits, 82 onsite tasks
+== s10-eval-logging-spark-testkit.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 15, aborted 0
+[info] Tests: succeeded 111, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 24 s, cache 95%, 42 disk cache hits, 2 onsite tasks
+== s11-default-package.txt
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 15, failed 0, canceled 0, ignored 0, pending 0
+[success] elapsed time: 2 s, cache 100%, 31 disk cache hits

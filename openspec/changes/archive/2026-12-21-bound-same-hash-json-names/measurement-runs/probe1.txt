@@ -1,0 +1,143 @@
+PROBE JsObject.fields class class scala.collection.immutable.TreeMap
+PROBE JsObject(pairs*) class class scala.collection.immutable.TreeMap
+PROBE plain 2000: spray parseJson (84001 chars)                                     1.2 ms
+PROBE plain 2000: jackson readTree                                                 91.2 ms
+PROBE plain 2000: compactPrint                                                      7.4 ms
+PROBE plain 2000: detectMapPaths                                                    2.1 ms
+PROBE plain 2000: jsRowToRow                                                        2.4 ms
+PROBE plain 2000: inferSchemaFromRows                                               4.8 ms
+PROBE plain 2000: names.distinct                                                    1.6 ms
+PROBE plain 2000: names.toSet                                                       0.2 ms
+PROBE plain 2000: java HashSet                                                      3.3 ms
+PROBE plain 2000: convertTo Map[String,Int]                                         6.3 ms
+PROBE plain 2000: tooManySameHash                                                   6.8 ms
+PROBE plain 2000: csv loader, 1 row                                                18.3 ms
+PROBE plain 2000: convertformat csv->json, 1 row                                   17.9 ms
+PROBE plain 2000: convertformat json->csv, 1 object                                10.2 ms
+PROBE plain 2000: dataset parseStaticRows, 1 row                                    3.7 ms
+PROBE plain 4000: spray parseJson (168001 chars)                                    1.8 ms
+PROBE plain 4000: jackson readTree                                                  4.8 ms
+PROBE plain 4000: compactPrint                                                      1.8 ms
+PROBE plain 4000: detectMapPaths                                                    4.0 ms
+PROBE plain 4000: jsRowToRow                                                        3.5 ms
+PROBE plain 4000: inferSchemaFromRows                                               8.4 ms
+PROBE plain 4000: names.distinct                                                    1.5 ms
+PROBE plain 4000: names.toSet                                                       0.3 ms
+PROBE plain 4000: java HashSet                                                      0.3 ms
+PROBE plain 4000: convertTo Map[String,Int]                                         1.7 ms
+PROBE plain 4000: tooManySameHash                                                   1.3 ms
+PROBE plain 4000: csv loader, 1 row                                                 5.9 ms
+PROBE plain 4000: convertformat csv->json, 1 row                                    6.1 ms
+PROBE plain 4000: convertformat json->csv, 1 object                                 7.6 ms
+PROBE plain 4000: dataset parseStaticRows, 1 row                                    1.5 ms
+PROBE plain 8000: spray parseJson (336001 chars)                                    3.5 ms
+PROBE plain 8000: jackson readTree                                                  8.2 ms
+PROBE plain 8000: compactPrint                                                      2.9 ms
+PROBE plain 8000: detectMapPaths                                                    4.5 ms
+PROBE plain 8000: jsRowToRow                                                        4.5 ms
+PROBE plain 8000: inferSchemaFromRows                                              16.0 ms
+PROBE plain 8000: names.distinct                                                    2.9 ms
+PROBE plain 8000: names.toSet                                                       0.8 ms
+PROBE plain 8000: java HashSet                                                      0.6 ms
+PROBE plain 8000: convertTo Map[String,Int]                                         3.0 ms
+PROBE plain 8000: tooManySameHash                                                   2.8 ms
+PROBE plain 8000: csv loader, 1 row                                                 4.6 ms
+PROBE plain 8000: convertformat csv->json, 1 row                                    7.5 ms
+PROBE plain 8000: convertformat json->csv, 1 object                                 8.2 ms
+PROBE plain 8000: dataset parseStaticRows, 1 row                                    2.5 ms
+PROBE plain 16000: spray parseJson (672001 chars)                                   6.4 ms
+PROBE plain 16000: jackson readTree                                                 9.8 ms
+PROBE plain 16000: compactPrint                                                     3.6 ms
+PROBE plain 16000: detectMapPaths                                                  12.7 ms
+PROBE plain 16000: jsRowToRow                                                      11.6 ms
+PROBE plain 16000: inferSchemaFromRows                                             34.3 ms
+PROBE plain 16000: names.distinct                                                   2.2 ms
+PROBE plain 16000: names.toSet                                                      1.0 ms
+PROBE plain 16000: java HashSet                                                     1.0 ms
+PROBE plain 16000: convertTo Map[String,Int]                                        3.4 ms
+PROBE plain 16000: tooManySameHash                                                  4.2 ms
+PROBE plain 16000: csv loader, 1 row                                                6.0 ms
+PROBE plain 16000: convertformat csv->json, 1 row                                  13.7 ms
+PROBE plain 16000: convertformat json->csv, 1 object                               18.1 ms
+PROBE plain 16000: dataset parseStaticRows, 1 row                                   3.3 ms
+PROBE same-hash 2000: spray parseJson (82001 chars)                                 1.9 ms
+PROBE same-hash 2000: jackson readTree                                             42.3 ms
+PROBE same-hash 2000: compactPrint                                                  0.4 ms
+PROBE same-hash 2000: detectMapPaths                                               14.4 ms
+PROBE same-hash 2000: jsRowToRow                                                   28.9 ms
+PROBE same-hash 2000: inferSchemaFromRows                                          41.7 ms
+PROBE same-hash 2000: names.distinct                                               14.8 ms
+PROBE same-hash 2000: names.toSet                                                   6.0 ms
+PROBE same-hash 2000: java HashSet                                                  0.5 ms
+PROBE same-hash 2000: convertTo Map[String,Int]                                     9.4 ms
+PROBE same-hash 2000: tooManySameHash                                               0.2 ms
+PROBE same-hash 2000: csv loader, 1 row                                             7.7 ms
+PROBE same-hash 2000: convertformat csv->json, 1 row                                8.1 ms
+PROBE same-hash 2000: convertformat json->csv, 1 object                            44.6 ms
+PROBE same-hash 2000: dataset parseStaticRows, 1 row                                7.9 ms
+PROBE same-hash 4000: spray parseJson (164001 chars)                                1.6 ms
+PROBE same-hash 4000: jackson readTree                                              5.0 ms
+PROBE same-hash 4000: compactPrint                                                  0.8 ms
+PROBE same-hash 4000: detectMapPaths                                               28.4 ms
+PROBE same-hash 4000: jsRowToRow                                                   75.2 ms
+PROBE same-hash 4000: inferSchemaFromRows                                         140.3 ms
+PROBE same-hash 4000: names.distinct                                               25.9 ms
+PROBE same-hash 4000: names.toSet                                                  25.4 ms
+PROBE same-hash 4000: java HashSet                                                  4.1 ms
+PROBE same-hash 4000: convertTo Map[String,Int]                                    43.6 ms
+PROBE same-hash 4000: tooManySameHash                                               0.1 ms
+PROBE same-hash 4000: csv loader, 1 row                                            31.7 ms
+PROBE same-hash 4000: convertformat csv->json, 1 row                               23.9 ms
+PROBE same-hash 4000: convertformat json->csv, 1 object                            83.3 ms
+PROBE same-hash 4000: dataset parseStaticRows, 1 row                               40.6 ms
+PROBE same-hash 8000: spray parseJson (328001 chars)                                3.7 ms
+PROBE same-hash 8000: jackson readTree                                              8.0 ms
+PROBE same-hash 8000: compactPrint                                                  2.3 ms
+PROBE same-hash 8000: detectMapPaths                                              115.8 ms
+PROBE same-hash 8000: jsRowToRow                                                  399.0 ms
+PROBE same-hash 8000: inferSchemaFromRows                                         759.8 ms
+PROBE same-hash 8000: names.distinct                                              103.4 ms
+PROBE same-hash 8000: names.toSet                                                 110.1 ms
+PROBE same-hash 8000: java HashSet                                                  1.4 ms
+PROBE same-hash 8000: convertTo Map[String,Int]                                   200.1 ms
+PROBE same-hash 8000: tooManySameHash                                               0.1 ms
+PROBE same-hash 8000: csv loader, 1 row                                           146.4 ms
+PROBE same-hash 8000: convertformat csv->json, 1 row                               89.7 ms
+PROBE same-hash 8000: convertformat json->csv, 1 object                           314.4 ms
+PROBE same-hash 8000: dataset parseStaticRows, 1 row                              194.3 ms
+PROBE same-hash 16000: spray parseJson (656001 chars)                               6.9 ms
+PROBE same-hash 16000: jackson readTree                                            12.0 ms
+PROBE same-hash 16000: compactPrint                                                 2.4 ms
+PROBE same-hash 16000: detectMapPaths                                             502.5 ms
+PROBE same-hash 16000: jsRowToRow                                                1601.8 ms
+PROBE same-hash 16000: inferSchemaFromRows                                       3287.8 ms
+PROBE same-hash 16000: names.distinct                                             514.2 ms
+PROBE same-hash 16000: names.toSet                                                504.2 ms
+PROBE same-hash 16000: java HashSet                                                 3.2 ms
+PROBE same-hash 16000: convertTo Map[String,Int]                                  875.8 ms
+PROBE same-hash 16000: tooManySameHash                                              0.0 ms
+PROBE same-hash 16000: csv loader, 1 row                                          565.2 ms
+PROBE same-hash 16000: convertformat csv->json, 1 row                             334.4 ms
+PROBE same-hash 16000: convertformat json->csv, 1 object                         1318.9 ms
+PROBE same-hash 16000: dataset parseStaticRows, 1 row                             721.4 ms
+PROBE plain 180000: spray parseJson                                                98.4 ms
+PROBE same-hash 180000: spray parseJson                                           198.4 ms
+PROBE union: 1000 rows x 8 same-hash names: detectMapPaths                        339.3 ms
+PROBE union: inferSchemaFromRows                                                  703.0 ms
+PROBE bucket names distinct hashes 16384
+PROBE bucket 16384: tooManySameHash alone                                         255.2 ms
+PROBE plain 110000: tooManySameHash                                                42.3 ms
+PROBE 110000 plain then 16384 bucket: tooManySameHash                             261.3 ms
+PROBE bucket 16384: names.toSet                                                     1.8 ms
+PROBE bucket 16384: Vector.distinct                                                85.7 ms
+PROBE bucket 16384: java HashSet                                                   12.4 ms
+PROBE bucket 16384: sort hashes                                                     2.7 ms
+PROBE 750000 ints: sort                                                             2.2 ms
+PROBE values: groupBy 16000 same-hash strings                                    2196.1 ms
+PROBE values: groupBy 16000 plain strings                                          13.5 ms
+PROBE every 2-char base62 name: most per hash 3
+PROBE every 3-char base62 name: most per hash 9
+PROBE 100000 random 4-char base62 names: most per hash 4
+PROBE 100000 random 5-char base62 names: most per hash 3
+PROBE 100000 random 20-char base62 names: most per hash 2
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0

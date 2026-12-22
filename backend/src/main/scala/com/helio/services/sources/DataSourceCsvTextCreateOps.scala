@@ -119,37 +119,39 @@ private[sources] trait DataSourceCsvTextCreateOps { self: DataSourceService =>
         CsvUrlFetch.fetch(url, CsvUrlFetch.maxFileSizeBytes, resolveHost, isBlocked).flatMap {
           case Left(err) =>
             Future.successful(Left(csvUrlErrorToServiceError(err)))
-          case Right(bytes) if CsvLimits.violation(bytes).isDefined =>
-            Future.successful(Left(ServiceError.PayloadTooLarge(CsvLimits.message)))
           case Right(bytes) =>
-            if (!DataSourceCsvSupport.isValidUtf8(bytes))
-                Future.successful(Left(ServiceError.BadRequest("File must be UTF-8 encoded")))
-            else {
-                val schema   = SchemaInferenceEngine.fromCsvBytes(bytes)
-                val now      = Instant.now()
-                val sourceId = DataSourceId(UUID.randomUUID().toString)
-                val filePath = s"csv/${sourceId.value}.csv"
-                val source = CsvSource(
-                  id        = sourceId,
-                  name      = name.trim,
-                  ownerId   = user.id,
-                  createdAt = now,
-                  updatedAt = now,
-                  config    = CsvSourceConfig(filePath, sourceUrl = Some(url)),
-                  tag       = validTag
-                )
-                compensatingFileCreate(sourceId, filePath, user, "DataSourceService.createCsvUrl") {
-                  fileSystem.write(filePath, bytes).flatMap { _ =>
-                  dataSourceRepo.insert(source, user).flatMap { ds =>
-                    val fields = schema.fields.map(f =>
-                      SchemaField(f.name, DataFieldType.asString(f.dataType), Some(f.nullable))
-                    ).toVector
-                    dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
-                      audit("data_source.create", Some(ds.id.value), user)
-                      Right(updated.getOrElse(ds))
+            CsvLimits.violation(bytes) match {
+              case Some(msg) => Future.successful(Left(ServiceError.PayloadTooLarge(msg)))
+              case None =>
+                if (!DataSourceCsvSupport.isValidUtf8(bytes))
+                  Future.successful(Left(ServiceError.BadRequest("File must be UTF-8 encoded")))
+                else {
+                  val schema   = SchemaInferenceEngine.fromCsvBytes(bytes)
+                  val now      = Instant.now()
+                  val sourceId = DataSourceId(UUID.randomUUID().toString)
+                  val filePath = s"csv/${sourceId.value}.csv"
+                  val source = CsvSource(
+                    id        = sourceId,
+                    name      = name.trim,
+                    ownerId   = user.id,
+                    createdAt = now,
+                    updatedAt = now,
+                    config    = CsvSourceConfig(filePath, sourceUrl = Some(url)),
+                    tag       = validTag
+                  )
+                  compensatingFileCreate(sourceId, filePath, user, "DataSourceService.createCsvUrl") {
+                    fileSystem.write(filePath, bytes).flatMap { _ =>
+                      dataSourceRepo.insert(source, user).flatMap { ds =>
+                        val fields = schema.fields.map(f =>
+                          SchemaField(f.name, DataFieldType.asString(f.dataType), Some(f.nullable))
+                        ).toVector
+                        dataSourceRepo.upsertInferredSchema(ds.id, fields, now, user).map { updated =>
+                          audit("data_source.create", Some(ds.id.value), user)
+                          Right(updated.getOrElse(ds))
+                        }
+                      }
                     }
                   }
-                }
                 }
             }
         }

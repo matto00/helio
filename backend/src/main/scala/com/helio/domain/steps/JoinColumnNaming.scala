@@ -1,5 +1,7 @@
 package com.helio.domain.steps
 
+import com.helio.domain.engine.DistinctNames
+
 /** HEL-1236 / HEL-1250: the ONE column-collision rule for `join` and `lookup`, shared by the in-process runtime
  *  ([[JoinStep]]), the analyze-time schema projection (`MultiInputSchemaInference.inferJoin`) and
  *  the Spark path (`SparkJobSubmitter`), so every surface produces the same column names.
@@ -34,7 +36,7 @@ object JoinColumnNaming {
    *  an ordinary one, so a lookup whose `sourceKey != lookupKey` never loses a value). */
   def resolveWithKey(leftCols: Iterable[String], rightCols: Iterable[String], droppedKey: Option[String]): Map[String, String] = {
     val left        = leftCols.toSet
-    val right       = rightCols.toVector.distinct
+    val right       = DistinctNames.of(rightCols) // HEL-2212: not `distinct`, whose mutable set is quadratic for names that share a bucket
     val kept        = right.filterNot(c => droppedKey.contains(c) && left.contains(c))
     val untouched   = kept.filterNot(left.contains)
     val colliding   = kept.filter(left.contains).sorted

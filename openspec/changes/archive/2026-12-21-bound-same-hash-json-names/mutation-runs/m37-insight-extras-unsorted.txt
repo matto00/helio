@@ -1,0 +1,37 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SameHashUnchangedSpec:
+[info] detectMapPaths
+[info] - should classify as rows x names did, on rows with disjoint names and on map-like batches
+[info] The computed hash of a nested name
+[info] - should equal the hash code of the name built from its parts, for generated paths (empty and dotted keys, a parent whose own hash code is 0)
+[info] RowColumnOrder
+[info] - should order rows and columns as before: duplicate schema names, missing and extra keys, no rows *** FAILED ***
+[info]   "{"[name":2,"k1":2,"k12":0,"中文":1,"Ångström":0,"z":0]}" was not equal to "{"[k1":2,"k12":0,"name":2,"z":0,"Ångström":0,"中文":1]}" (SameHashUnchangedSpec.scala:97)
+[info] DraftPreviewSchema.of
+[info] - should give the columns and types as before, in first-seen order
+[info] JoinColumnNaming.resolveWithKey and DistinctNames
+[info] - should name the join's columns as before, and keep names once each in first-seen order
+[info] OutputSummaryReducer.summarize
+[info] - should give the column stats as before: numeric strings, blanks, nulls, mixed columns, negative zero, order-dependent sums, more than MaxColumns
+[info] InsightContextBuilder.pack
+[info] - should order every head row's cells, and so number its citations, as the replaced rule did: the columns the row has, then its other keys sorted *** FAILED ***
+[info]   seed 2: Vector("rank", "b", "L1_nnnnnnnnnnnnnnnnn", "a", "z", "", "col10", "col5", "rank", "col8", "b", "a", "L3_nnnnnnnnnnnnnnnnn", "L2_nnnnnnnnnnnnnnnnn", "col1", "z", "L4_nnnnnnnnnnnnnnnnn", "", "col5", "rank", "b", "col2", "L3_nnnnnnnnnnnnnnnnn", "col6", "Z", "col9", "col4", "L4_nnnnnnnnnnnnnnnnn", "col7", "x y", "col5", "col13") was not equal to Vector("rank", "b", "L1_nnnnnnnnnnnnnnnnn", "a", "z", "", "col10", "col5", "rank", "col8", "b", "a", "L3_nnnnnnnnnnnnnnnnn", "L2_nnnnnnnnnnnnnnnnn", "col1", "z", "L4_nnnnnnnnnnnnnnnnn", "", "col5", "rank", "b", "col2", "L3_nnnnnnnnnnnnnnnnn", "col6", "Z", "col9", "col4", "L4_nnnnnnnnnnnnnnnnn", "col13", "col5", "col7", "x y") (SameHashUnchangedSpec.scala:232)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 753 milliseconds.
+[info] Total number of tests run: 7
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.SameHashUnchangedSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

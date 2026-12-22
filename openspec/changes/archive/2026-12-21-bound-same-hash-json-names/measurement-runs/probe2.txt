@@ -1,0 +1,17 @@
+PROBE body bytes 113801
+PROBE 500 rows x 20 own names: detectMapPaths                                               143.1 ms
+PROBE 500 rows x 20 own names: leaves + rows only                                            26.1 ms
+PROBE body bytes 229801
+PROBE 1000 rows x 20 own names: detectMapPaths                                              836.6 ms
+PROBE 1000 rows x 20 own names: leaves + rows only                                           13.6 ms
+PROBE body bytes 481801
+PROBE 2000 rows x 20 own names: detectMapPaths                                             3673.4 ms
+PROBE 2000 rows x 20 own names: leaves + rows only                                           23.3 ms
+PROBE body bytes 985801
+PROBE 4000 rows x 20 own names: detectMapPaths                                            16274.6 ms
+PROBE 4000 rows x 20 own names: leaves + rows only                                           28.7 ms
+PROBE body bytes 2473001
+PROBE 2000 rows x 100 own names: detectMapPaths                                           26813.9 ms
+PROBE 2000 rows x 100 own names: leaves + rows only                                          77.6 ms
+PROBE 4000 rows x the same 20 names: detectMapPaths                                          20.2 ms
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0

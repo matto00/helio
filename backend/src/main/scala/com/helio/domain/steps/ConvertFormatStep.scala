@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode
 import spray.json._
 
 import java.time.Instant
+import java.util.{HashSet => JHashSet}
 import scala.concurrent.{ExecutionContext, Future}
 import scala.jdk.CollectionConverters._
 
@@ -113,7 +114,10 @@ object ConvertFormatStep {
     if (rows.isEmpty) return "[]"
     val header = rows.head
     if (header.exists(_.isEmpty)) fail("csv-malformed", "header contains an empty column name")
-    if (header.distinct.length != header.length) fail("csv-malformed", "header contains a duplicate column name")
+    // HEL-2212: a `java.util` set (a crowded bucket becomes a tree), so header names picked to share a hash code cost the cell's size and no more.
+    val distinctHeader = new JHashSet[String]
+    header.foreach(name => distinctHeader.add(name))
+    if (distinctHeader.size != header.length) fail("csv-malformed", "header contains a duplicate column name")
     // Draft preview: refuse an expansion over the per-value cap before the tree is built, not after the whole text exists.
     budget.foreach(_.checkLength(jsonLengthLowerBound(header, scan.dataRowCount, scan.dataFieldChars)))
     scan.firstUnevenWidth.foreach(width => fail("csv-malformed", s"row has $width column(s), expected ${header.length} (header count)"))
@@ -158,10 +162,10 @@ object ConvertFormatStep {
       if (!e.isObject) fail("json-not-array-of-objects", "an array element is not an object")
       e.asInstanceOf[ObjectNode]
     }
-    val keys    = objs.head.fieldNames().asScala.toVector
-    val keySet  = keys.toSet
+    val keys = objs.head.fieldNames().asScala.toVector
+    // HEL-2212: "the same key set" as asked of Jackson's own object (tree buckets): the same number of keys, and every key of the first object.
     objs.foreach { o =>
-      if (o.fieldNames().asScala.toSet != keySet) fail("json-inconsistent-keys", "objects do not share the same key set")
+      if (o.size != objs.head.size || !keys.forall(k => o.has(k))) fail("json-inconsistent-keys", "objects do not share the same key set")
     }
     def cell(o: ObjectNode, k: String): String = {
       val v = o.get(k)

@@ -1,0 +1,76 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SameBucketWorkSpec:
+[info] the same-bucket names themselves
+[info] - should pass the same-hash check (guard: at most 2 per hash code)
+[info] tooManySameHash
+[info] - should take about the time of ordinary names for names whose hash codes share a bucket
+[info] RowColumnOrder
+[info] - should cost a row its own fields, not the schema's names, when ordering a page of narrow rows under a wide schema
+[info] - should order one row under a schema of same-bucket names in about the time of ordinary names
+[info] - should give the same order as before (guard)
+[info] DraftPreviewSchema.of
+[info] - should take about the time of ordinary names for rows of same-bucket names
+[info] JoinColumnNaming.resolveWithKey
+[info] - should take about the time of ordinary names for right rows of same-bucket names *** FAILED ***
+[info]   resolveWithKey: chosen names took 1078 ms of CPU, ordinary names 14 ms (allowed 158 ms): 1078.461172 was not less than or equal to 157.749516 (CpuTime.scala:26)
+[info] OutputSummaryReducer.summarize
+[info] - should look at each field of each row a fixed number of times when no two rows share a name, at two sizes
+[info] - should give the same summary as before (guard: sums in row order, negative zero, blanks, text)
+[info] InsightContextBuilder.pack
+[info] - should order one head row of 32,000 columns in time in step with the columns, not their square (ordinary names too)
+[info] ConvertFormatStep
+[info] - should convert a CSV cell whose header names share a hash code to JSON in about the time of ordinary names
+[info] - should convert a JSON cell whose keys share a hash code to CSV in about the time of ordinary names
+[info] - should still name a duplicate among clashing header names (guard)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+10:37:50,927 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:37:50,927 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a32ebfe - No custom configurators were discovered as a service.
+10:37:50,928 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a32ebfe - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:37:50,928 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a32ebfe - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:37:50,929 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:37:50,931 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:37:50,963 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:37:50,965 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1aea9f30 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:37:50,965 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:37:50,971 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:37:50,972 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1aea9f30 - value "plain" substituted for "${LOG_APPENDER}"
+10:37:50,972 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:37:50,972 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:37:50,972 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:37:50,976 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:37:50,993 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:37:50,993 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:37:50,993 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:37:50,993 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1aea9f30 - value "INFO" substituted for "${LOG_LEVEL}"
+10:37:50,993 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:37:50,993 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1aea9f30 - value "plain" substituted for "${LOG_APPENDER}"
+10:37:50,993 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:37:50,993 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@24ce546a - End of configuration.
+10:37:50,994 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@d21229 - Registering current configuration as safe fallback point
+10:37:50,996 |-INFO in ch.qos.logback.classic.util.ContextInitializer@a32ebfe - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] NewDatasetColumnOrderSpec:
+[info] newDatasetSourceAction
+[info] - should work out the columns of rows of same-bucket names in about the time of ordinary names *** FAILED ***
+[info]   new dataset column order: chosen names took 634 ms of CPU, ordinary names 56 ms (allowed 374 ms): 634.058667 was not less than or equal to 373.82687999999996 (CpuTime.scala:26)
+[info] - should build the action for ordinary rows (guard)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 93 milliseconds.
+[info] Total number of tests run: 15
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 13, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.sources.NewDatasetColumnOrderSpec
+[error] 	com.helio.domain.engine.SameBucketWorkSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -6,6 +6,8 @@ import com.helio.domain.panels.ChartTypes
 import spray.json._
 
 import java.lang.{Math => JMath}
+import java.util.{HashMap => JHashMap}
+import scala.jdk.CollectionConverters._
 
 /** Pure reducer behind `output_snapshot_history.summary` (version 1): a faithful port of
  *  `frontend/src/utils/aggregate.ts` (`computeAggregate`/`groupAndAggregate`) over the node's
@@ -61,23 +63,47 @@ object OutputSummaryReducer {
   /** Candidate columns are the union of keys across ALL rows (never row 0 only). A column is
    *  numeric iff at least one cell coerces and every cell that is not absent/null/blank does. */
   private def columnStats(rows: Vector[JsObject]): (JsObject, Boolean) = {
-    val names = rows.iterator.flatMap(_.fields.keysIterator).toSet.toVector.sorted
-    val numeric = names.flatMap { name =>
-      val cells    = rows.flatMap(cell(_, name)).filter {
+    // HEL-2212 D8b: ONE pass over the rows, in order, keeping per name what the stats need (never a search of every row for every name); the names sit in a
+    // `java.util` map, so names a source chose cannot make it quadratic. Sum, minimum and maximum are taken in row order with the `Double` ordering `min`/`max` use.
+    val ord  = implicitly[Ordering[Double]]
+    val accs = new JHashMap[String, ColumnAcc]
+    rows.foreach(_.fields.foreach { case (name, value) =>
+      var acc = accs.get(name)
+      if (acc == null) { acc = new ColumnAcc; accs.put(name, acc) }
+      val counts = value match {
         case JsNull      => false
         case JsString(s) => jsTrim(s).nonEmpty
         case _           => true
       }
-      val coerced = cells.flatMap(coerceNumber)
-      if (coerced.isEmpty || coerced.size != cells.size) None
+      if (counts) {
+        acc.cells += 1
+        coerceNumber(value).foreach { d =>
+          if (acc.coerced == 0) { acc.min = d; acc.max = d } else { acc.min = ord.min(acc.min, d); acc.max = ord.max(acc.max, d) }
+          acc.coerced += 1
+          acc.sum += d
+        }
+      }
+    })
+    val numeric = accs.keySet().asScala.toVector.sorted.flatMap { name =>
+      val a = accs.get(name)
+      if (a.coerced == 0 || a.coerced != a.cells) None
       else Some(name -> JsObject(
-        "count" -> JsNumber(coerced.size),
-        "sum"   -> num(Some(coerced.foldLeft(0.0)(_ + _))),
-        "min"   -> num(Some(coerced.min)),
-        "max"   -> num(Some(coerced.max))
+        "count" -> JsNumber(a.coerced),
+        "sum"   -> num(Some(a.sum)),
+        "min"   -> num(Some(a.min)),
+        "max"   -> num(Some(a.max))
       ))
     }
     (JsObject(numeric.take(MaxColumns).toMap), numeric.size > MaxColumns)
+  }
+
+  /** What [[columnStats]] keeps per column name. */
+  private final class ColumnAcc {
+    var cells   = 0
+    var coerced = 0
+    var sum     = 0.0
+    var min     = 0.0
+    var max     = 0.0
   }
 
   private def stringField(config: JsObject, path: String*): Option[String] =

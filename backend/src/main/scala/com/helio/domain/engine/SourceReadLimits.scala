@@ -4,6 +4,7 @@ import com.helio.domain.connectors.{LargeReadGate, SqlTls}
 import com.helio.domain.model.{BigQuerySource, DataSource, RestApiConfig, RestSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
+import java.util.{HashMap => JHashMap}
 import scala.collection.mutable
 
 /** HEL-1012 D1: the one home of every source-read limit. `DefaultRowCap` is the only definition of the default row cap: the engine, the
@@ -161,17 +162,23 @@ object SourceReadLimits {
 
   /** True when more than `MaxSameHashNames` different `names` share one hash code. One pass that stops at the ninth different name of a hash
    *  code; the names are never echoed. Each hash code keeps its names in a `TreeSet` (string order), never a hashed set or `distinct`, because
-   *  same-hash names would make a hashed set quadratic. Linear for ordinary names; about 0.15 s at worst for 10,000 names picked to share hash buckets. */
+   *  same-hash names would make a hashed set quadratic. The outer map is a `java.util.HashMap` (HEL-2212): it turns a crowded bucket into a tree, so hash codes
+   *  picked to share a bucket cost a logarithm each, where a Scala mutable map walks a chain. */
   def tooManySameHash(names: Iterable[String]): Boolean = {
-    val byHash = mutable.HashMap.empty[Int, mutable.TreeSet[String]]
+    val byHash = new JHashMap[Int, mutable.TreeSet[String]]
     names.iterator.exists { name =>
-      val group = byHash.getOrElseUpdate(name.hashCode, mutable.TreeSet.empty[String])
+      var group = byHash.get(name.hashCode)
+      if (group == null) { group = mutable.TreeSet.empty[String]; byHash.put(name.hashCode, group) }
       group += name
       group.size > MaxSameHashNames
     }
   }
 
   val HeaderSameHashMessage: String = s"$HeaderSameHashPrefix (more than $MaxSameHashNames of them); rename some columns"
+
+  /** HEL-2212: the same refusal for a reply's field names (flattened JSON), where the user can pick the root selector. */
+  val FlattenSameHashMessage: String =
+    s"$HeaderSameHashPrefix (more than $MaxSameHashNames of them); set the root selector to a part of the response without these names"
 
   val HeaderCellsMessage: String = s"$HeaderCellsPrefix$MaxJsonValues cells; lower the source's row cap or narrow the range"
 

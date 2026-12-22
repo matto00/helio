@@ -1,0 +1,44 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-json-names/hel-2212/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] Hel2212Jackson:
+[info] probe
+PROBE 8192 ordinary names, default factory, fresh mapper (round 1)                  6.6 ms
+PROBE 8192 same-hash names, default factory, fresh mapper (round 1)               476.6 ms
+PROBE 8192 same-hash names, canonicalising off (round 1)                            4.6 ms
+PROBE 8192 ordinary names, default factory, fresh mapper (round 2)                  9.8 ms
+PROBE 8192 same-hash names, default factory, fresh mapper (round 2)                10.0 ms
+PROBE 8192 same-hash names, canonicalising off (round 2)                            3.3 ms
+PROBE 16384 ordinary names, default factory, fresh mapper (round 1)                 9.4 ms
+PROBE 16384 same-hash names, default factory, fresh mapper (round 1)               14.5 ms
+PROBE 16384 same-hash names, canonicalising off (round 1)                           3.8 ms
+PROBE 16384 ordinary names, default factory, fresh mapper (round 2)                 7.8 ms
+PROBE 16384 same-hash names, default factory, fresh mapper (round 2)               15.8 ms
+PROBE 16384 same-hash names, canonicalising off (round 2)                           4.0 ms
+PROBE 32768 ordinary names, default factory, fresh mapper (round 1)                28.8 ms
+PROBE 32768 same-hash names, default factory, fresh mapper (round 1)               26.5 ms
+PROBE 32768 same-hash names, canonicalising off (round 1)                           7.0 ms
+PROBE 32768 ordinary names, default factory, fresh mapper (round 2)                28.5 ms
+PROBE 32768 same-hash names, default factory, fresh mapper (round 2)               50.5 ms
+PROBE 32768 same-hash names, canonicalising off (round 2)                           9.0 ms
+PROBE 65536 ordinary names, default factory, fresh mapper (round 1)                32.5 ms
+PROBE 65536 same-hash names, default factory, fresh mapper (round 1)               59.4 ms
+PROBE 65536 same-hash names, canonicalising off (round 1)                          15.1 ms
+PROBE 65536 ordinary names, default factory, fresh mapper (round 2)                30.9 ms
+PROBE 65536 same-hash names, default factory, fresh mapper (round 2)               50.6 ms
+PROBE 65536 same-hash names, canonicalising off (round 2)                          14.8 ms
+[info] - should measure
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 1 second, 888 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 3 s, cache 90%, 27 disk cache hits, 3 onsite tasks

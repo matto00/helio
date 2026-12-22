@@ -2,7 +2,9 @@ package com.helio.domain.engine
 
 import spray.json._
 
+import java.util.{Arrays => JArrays, HashMap => JHashMap, HashSet => JHashSet, LinkedHashMap => JLinkedHashMap}
 import scala.collection.{immutable, mutable}
+import scala.jdk.CollectionConverters._
 
 /** HEL-599 design.md D1 — the single traversal both schema inference and row materialisation
  *  must derive from. Before this existed, `SchemaInferenceEngine.flattenObject` recursed into
@@ -86,40 +88,58 @@ object JsonFlattener {
    *  HEL-2205: this is also the only gate on the text of nested names (a nested name repeats its parents' names). A `Left` carries
    *  [[SourceReadLimits.NestedNamesTooLongMessage]] when, over the whole batch, the repeated text of the names classified, the repeated
    *  text of the names `leaves` will visit, or the distinct names (counted as JSON, see [[SourceReadLimits.jsonCountedLength]]) pass
-   *  their limits. It builds no name past a limit; a top-level name is the key itself and costs nothing. */
+   *  their limits. It builds no name past a limit; a top-level name is the key itself and costs nothing.
+   *
+   *  HEL-2212: it is the only gate on column names that share a hash code, too. Rows are hashed maps keyed by the full dotted name of a column, so more than
+   *  [[SourceReadLimits.MaxSameHashNames]] different columns with one `String.hashCode` would make every later build of a row quadratic; such a batch is a
+   *  `Left` carrying [[SourceReadLimits.FlattenSameHashMessage]], which quotes no name. The names counted are those of the columns the batch yields: a name
+   *  with a leaf at it in some row (a value that is not an object, a path classified MAP, or an object at the depth bound), once per route to it. A name that is
+   *  only a parent is not a column; what is under a MAP path or in an array is never a name. The count keeps one `Int` per name (the hash code of the full name,
+   *  worked out from the parent's hash code and the characters of the key, so no name is built), sorts them at the end and looks for nine alike: no outside name
+   *  goes into a hashed collection of ours (the collections here are `java.util` ones, which tree a crowded bucket), and the sort has no input a sender can pick.
+   *  Classifying reads each field of each row once per level (a level's rows are grouped by name in one pass), not once per row and distinct name. */
   def detectMapPaths(objects: Seq[JsObject]): Either[String, Set[String]] = {
-    val mapPaths = mutable.Set.empty[String]
+    val mapPaths = new JHashSet[String]
     val counts   = new NameCounts
+    val hashes   = new ColumnHashes
 
-    def classify(rowsAtLevel: Seq[JsObject], prefix: String, prefixCounted: Long, depth: Int): Unit = {
+    def classify(rowsAtLevel: collection.Seq[JsObject], prefix: String, prefixCounted: Long, prefixHash: Int, depth: Int): Unit = {
       if (rowsAtLevel.isEmpty || depth >= MaxDepth) return
-      val keys = rowsAtLevel.flatMap(_.fields.keySet).toSet
-      keys.foreach { key =>
+      // One pass over the level: per name, whether some row holds a non-object there, and the rows that hold an object (in row order: the coverage is a float sum).
+      val entries = new JLinkedHashMap[String, LevelEntry]
+      rowsAtLevel.foreach(_.fields.foreach { case (key, value) =>
+        var entry = entries.get(key)
+        if (entry == null) { entry = new LevelEntry; entries.put(key, entry) }
+        value match {
+          case o: JsObject => entry.objects += o
+          case _           => entry.hasNonObject = true
+        }
+      })
+      val it = entries.entrySet().iterator()
+      while (it.hasNext) {
+        val en         = it.next()
+        val key        = en.getKey
+        val entry      = en.getValue
         val keyCounted = SourceReadLimits.jsonCountedLength(key)
         // A top-level name is the key itself: nothing is built, so nothing is charged.
         val nameCounted = if (prefix.isEmpty) 0L else prefixCounted + 1L + keyCounted
         counts.addDistinct(nameCounted)
-        val presentRows = if (depth >= MaxDepth - 1) Seq.empty else rowsAtLevel.flatMap(_.fields.get(key).collect { case o: JsObject => o })
+        val nameHash    = hashOfName(prefix.isEmpty, prefixHash, key)
+        val presentRows = if (depth >= MaxDepth - 1) mutable.ArrayBuffer.empty[JsObject] else entry.objects
         if (presentRows.nonEmpty) {
           counts.addRepeatedWhileClassifying(nameCounted)
           val fullPath = if (prefix.isEmpty) key else s"$prefix.$key"
-          val isMap =
-            presentRows.size >= MinObjectRowsForMapClassification && {
-              val union = presentRows.flatMap(_.fields.keySet).toSet
-              val coverage =
-                if (union.isEmpty) 1.0
-                else presentRows.map(r => r.fields.keySet.size.toDouble / union.size).sum / presentRows.size
-              val intersection = presentRows.map(_.fields.keySet).reduce(_ intersect _)
-              coverage < MapCoverageThreshold && intersection.isEmpty
-            }
+          val isMap    = presentRows.size >= MinObjectRowsForMapClassification && looksLikeMap(presentRows)
           if (isMap) {
-            mapPaths += fullPath
+            mapPaths.add(fullPath)
+            hashes.add(nameHash)
             // Outermost-wins (D2a): a path classified MAP is one leaf under D4 -- nothing
             // beneath it is classified or emitted.
           } else {
-            classify(presentRows, fullPath, if (prefix.isEmpty) keyCounted else nameCounted, depth + 1)
+            if (entry.hasNonObject) hashes.add(nameHash)
+            classify(presentRows, fullPath, if (prefix.isEmpty) keyCounted else nameCounted, nameHash, depth + 1)
           }
-        }
+        } else hashes.add(nameHash) // a leaf in every row: a non-object, or an object at the depth bound
       }
     }
 
@@ -138,12 +158,65 @@ object JsonFlattener {
       }
 
     try {
-      classify(objects, prefix = "", prefixCounted = 0L, depth = 0)
-      val maps = mapPaths.toSet
-      objects.foreach(charge(_, prefix = "", prefixCounted = 0L, depth = 0, maps))
-      Right(maps)
+      classify(objects, prefix = "", prefixCounted = 0L, prefixHash = 0, depth = 0)
+      if (hashes.anyOverLimit) Left(SourceReadLimits.FlattenSameHashMessage)
+      else {
+        val maps = mapPaths.asScala.toSet
+        objects.foreach(charge(_, prefix = "", prefixCounted = 0L, depth = 0, maps))
+        Right(maps)
+      }
     } catch {
       case _: NameLimitExceeded => Left(SourceReadLimits.NestedNamesTooLongMessage)
+    }
+  }
+
+  /** What one level of rows holds under one name: the rows whose value there is an object, and whether any row's value is not. */
+  private final class LevelEntry {
+    val objects      = mutable.ArrayBuffer.empty[JsObject]
+    var hasNonObject = false
+  }
+
+  /** HEL-1015 D2: the compound map rule over the rows holding an object at one path (two or more of them). The names (a sender's) are counted in a `java.util` map,
+   *  never hashed by a Scala collection. */
+  private def looksLikeMap(rows: collection.Seq[JsObject]): Boolean = {
+    val seenIn = new JHashMap[String, Array[Int]]
+    rows.foreach(_.fields.foreach { case (name, _) =>
+      val c = seenIn.get(name)
+      if (c == null) seenIn.put(name, Array(1)) else c(0) += 1
+    })
+    val union    = seenIn.size
+    val coverage = if (union == 0) 1.0 else rows.map(r => r.fields.size.toDouble / union).sum / rows.size
+    // The intersection (names in EVERY row) is empty when no name has been seen in all of them.
+    var inEveryRow = false
+    val seen       = seenIn.values().iterator()
+    while (seen.hasNext && !inEveryRow) inEveryRow = seen.next()(0) == rows.size
+    coverage < MapCoverageThreshold && !inEveryRow
+  }
+
+  /** The `String.hashCode` of the full dotted name of `key` under a parent, from the parent's hash code: `h * 31 + c` over a dot and the key's characters. A parent
+   *  whose NAME is empty (a top-level key of "") gives no leading dot, as in the path `walk` builds; its hash code is 0, but so can a non-empty name's be. */
+  private[engine] def hashOfName(parentEmpty: Boolean, parentHash: Int, key: String): Int = {
+    var h = if (parentEmpty) 0 else parentHash * 31 + '.'
+    var i = 0
+    while (i < key.length) { h = 31 * h + key.charAt(i); i += 1 }
+    h
+  }
+
+  /** One hash code per column name counted, in a growable array; `anyOverLimit` sorts them and looks for [[SourceReadLimits.MaxSameHashNames]] + 1 alike. */
+  private final class ColumnHashes {
+    private var codes = new Array[Int](64)
+    private var n     = 0
+    def add(h: Int): Unit = {
+      if (n == codes.length) codes = JArrays.copyOf(codes, n * 2)
+      codes(n) = h
+      n += 1
+    }
+    def anyOverLimit: Boolean = {
+      JArrays.sort(codes, 0, n)
+      val run = SourceReadLimits.MaxSameHashNames
+      var i   = run
+      while (i < n) { if (codes(i) == codes(i - run)) return true; i += 1 }
+      false
     }
   }
 
