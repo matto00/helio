@@ -11,7 +11,6 @@ import {
 import {
   hel846OpenspecPlant,
   hel846DocsPlant,
-  hel846NotesPlant,
   hel846MutatedSurfacesScriptPath,
   hel846MutatedChecksScriptPath,
   HEL846_VENDOR_VALUE,
@@ -19,12 +18,11 @@ import {
 } from "./paths.mjs";
 
 export function runHel846Cases() {
-  // ── HEL-846 case 1: each of the three new surfaces (delivery-evidence/
-  //    openspec, docs, notes) genuinely detects the vendor-prefix rule. ───
+  // ── HEL-846 case 1: each of the two delivery surfaces (delivery-evidence/
+  //    openspec, docs) genuinely detects the vendor-prefix rule. ──────────
   for (const [label, plantPath] of [
     ["openspec", hel846OpenspecPlant],
     ["docs", hel846DocsPlant],
-    ["notes", hel846NotesPlant],
   ]) {
     console.log(`case: baseline is green before planting a vendor-prefix secret under ${label}/`);
     const vendorBaseline = runScript();
@@ -205,16 +203,16 @@ export function runHel846Cases() {
   //    pointing a surface root at a nonexistent path (never renaming a
   //    tracked directory; never openspec/) fails vacuously, naming the
   //    surface and its root. ──────────────────────────────────────────────
-  console.log("case: notes surface root pointed at a nonexistent path on a mutated copy -> FAIL");
+  console.log("case: docs surface root pointed at a nonexistent path on a mutated copy -> FAIL");
   const vacuityResult = runMutatedScript(
-    'const notesRoot = join(repoRoot, "notes");',
-    'const notesRoot = join(repoRoot, "notes-hel846-nonexistent");',
+    'const docsRoot = join(repoRoot, "docs");',
+    'const docsRoot = join(repoRoot, "docs-hel846-nonexistent");',
     hel846MutatedSurfacesScriptPath,
   );
   check(
     "nonexistent surface root fails vacuously, naming the surface and root",
     vacuityResult.status === 1 &&
-      vacuityResult.stderr.includes('"notes"') &&
+      vacuityResult.stderr.includes('"docs"') &&
       vacuityResult.stderr.includes("VACUOUS SURFACE"),
     vacuityResult.stderr,
   );
@@ -222,10 +220,10 @@ export function runHel846Cases() {
 
   // ── HEL-846 case 7: `assertSurfacesValid` still rejects an unrecognized
   //    check name or a duplicate id among the new entries. ────────────────
-  console.log("case: notes surface declares an unrecognized check name -> throws");
+  console.log("case: docs surface declares an unrecognized check name -> throws");
   const unknownDeliveryCheckResult = runMutatedScript(
-    '{ id: "notes", root: notesRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
-    '{ id: "notes", root: notesRoot, include: "allNonBinary", checks: ["deliverySecretTypo"] },',
+    '{ id: "docs", root: docsRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
+    '{ id: "docs", root: docsRoot, include: "allNonBinary", checks: ["deliverySecretTypo"] },',
     hel846MutatedChecksScriptPath,
   );
   check(
@@ -240,10 +238,10 @@ export function runHel846Cases() {
   );
   removeHel846MutatedScripts();
 
-  console.log("case: docs/notes surfaces declare a duplicate id -> throws");
+  console.log("case: docs and delivery-evidence surfaces declare a duplicate id -> throws");
   const duplicateDeliveryIdResult = runMutatedScript(
-    '{ id: "notes", root: notesRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
-    '{ id: "docs", root: notesRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
+    '{ id: "docs", root: docsRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
+    '{ id: "delivery-evidence", root: docsRoot, include: "allNonBinary", checks: ["deliverySecret"] },',
     hel846MutatedChecksScriptPath,
   );
   check(
@@ -253,7 +251,7 @@ export function runHel846Cases() {
   );
   check(
     "error names the duplicate id",
-    duplicateDeliveryIdResult.stderr.includes('duplicate id "docs"'),
+    duplicateDeliveryIdResult.stderr.includes('duplicate id "delivery-evidence"'),
     duplicateDeliveryIdResult.stderr,
   );
   removeHel846MutatedScripts();

@@ -36,7 +36,6 @@ import {
   hel993MutatedEntryScriptPath,
   hel846OpenspecPlant,
   hel846DocsPlant,
-  hel846NotesPlant,
   hel846MutatedSurfacesScriptPath,
   hel846MutatedChecksScriptPath,
   e2eEvidenceDir,
@@ -47,7 +46,7 @@ import {
 } from "./paths.mjs";
 
 /** Writes a HEL-846 plant file, first ensuring its parent directory exists
- *  (evaluation-1.md CR1 — belt-and-braces: even though all three plant paths
+ *  (evaluation-1.md CR1 — belt-and-braces: even though both plant paths
  *  now sit directly at a permanent surface root, this guard means a future
  *  plant path nested one level deeper can never again turn a missing
  *  directory into a crash rather than a check failure). */
@@ -59,7 +58,6 @@ export function writeHel846Plant(path, contents) {
 export function removeHel846Plants() {
   if (existsSync(hel846OpenspecPlant)) rmSync(hel846OpenspecPlant);
   if (existsSync(hel846DocsPlant)) rmSync(hel846DocsPlant);
-  if (existsSync(hel846NotesPlant)) rmSync(hel846NotesPlant);
 }
 
 export function removeHel846MutatedScripts() {

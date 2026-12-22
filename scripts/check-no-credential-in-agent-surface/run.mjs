@@ -99,7 +99,7 @@ export function main() {
         "must never carry a real-shaped bcrypt hash or a non-placeholder-domain email address " +
         "(HEL-927); helio-mcp files must never carry a hardcoded credential-shaped string " +
         "literal without a synthetic marker (HEL-956); and delivery-evidence files under " +
-        "openspec/, docs/ and notes/ must never carry a vendor-prefixed or high-entropy " +
+        "openspec/ and docs/ must never carry a vendor-prefixed or high-entropy " +
         "credential-shaped value without a synthetic marker, or must have the value elided " +
         "(HEL-846).",
     );

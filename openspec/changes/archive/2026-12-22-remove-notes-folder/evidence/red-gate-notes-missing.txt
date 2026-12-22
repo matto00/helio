@@ -1,0 +1,7 @@
+
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: FAIL
+
+  - VACUOUS SURFACE: "notes" (root notes) matched zero files. A surface matching nothing means its root has moved, been renamed, or been deleted — fix the surface's root, or remove it from SURFACES and reclassify the directory in the coverage-drift guard.

@@ -8,7 +8,7 @@
 // `usePanelGridSave`) and is called *only* here — `MobilePanelStack` never
 // imports it — so there is no code path capable of dispatching
 // `updateDashboardLayout` / `setLayoutPending` below the `sm` boundary
-// (hazard §4.1 of notes/mobile-pwa-handoff.md). `useLayoutSave` registers its
+// (hazard §4.1 of docs/mobile-pwa-handoff.md). `useLayoutSave` registers its
 // `persistLayout` into the parent flush slot on mount and clears it on
 // unmount, so crossing below the boundary leaves no layout-write path. Do not
 // add a call to `useLayoutSave` (or anything that dispatches

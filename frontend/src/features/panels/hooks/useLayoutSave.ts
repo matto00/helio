@@ -4,7 +4,7 @@
 // `DesktopPanelGrid`, so `updateDashboardLayout` / `setLayoutPending` remain
 // unreachable below the `sm` boundary (the mobile stack never mounts this) —
 // preserving the HEL-301 xs byte-identity guarantee (hazard §4.1 of
-// notes/mobile-pwa-handoff.md, the binding spec). On mount it registers
+// docs/mobile-pwa-handoff.md, the binding spec). On mount it registers
 // `persistLayout` into the parent's width-independent flush slot
 // (`registerLayoutFlush`) so a manual "Save now" or auto-save tick persists a
 // pending layout change; on unmount it clears the slot, so crossing below the

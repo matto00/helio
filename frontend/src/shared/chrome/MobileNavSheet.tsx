@@ -21,7 +21,7 @@ export type { MobileNavSheetItem } from "./mobileNavSheetTypes";
 /**
  * Generic top-anchored sheet picker, portalled to `document.body`. Reused
  * for both the dashboard switcher and section-item navigation — one overlay
- * mechanism, not two, per `notes/mobile-pwa-handoff.md` §W3.2/§W3.3.
+ * mechanism, not two, per `docs/mobile-pwa-handoff.md` §W3.2/§W3.3.
  *
  * HEL-773: descends from the top-chrome seam instead of rising from the
  * bottom (design.md D1/D2/D3) and offers a section-appropriate create

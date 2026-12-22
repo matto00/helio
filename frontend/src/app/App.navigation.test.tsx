@@ -271,7 +271,7 @@ describe("App", () => {
   // /sources, /pipelines, not just dashboards. These two tests
   // exercise the /pipelines wiring specifically: `toHref`-style navigation
   // (not a Redux select) and the empty-state message, per
-  // notes/mobile-pwa-handoff.md §W3.3 ("every section is a picker, never a
+  // docs/mobile-pwa-handoff.md §W3.3 ("every section is a picker, never a
   // dead end"). jsdom doesn't evaluate the `<768px` CSS gate, so the
   // phone title control is queryable regardless of viewport.
   it("phone section sheet on /pipelines navigates to the tapped pipeline's detail route", async () => {

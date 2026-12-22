@@ -63,25 +63,24 @@ export const hel993MutatedEntryScriptPath = join(
 );
 
 // HEL-846 additions (design.md Decisions 2/2a/3/4/7) — planted paths for the
-// new `deliverySecret` check and its three surfaces (`delivery-evidence`
-// (openspec/), `docs`, `notes`). Following design.md Decision 2a: the
+// new `deliverySecret` check and its two surfaces (`delivery-evidence`
+// (openspec/) and `docs`; HEL-2231 removed the `notes` one). Following design.md Decision 2a: the
 // unelided planted value lives ONLY in these untracked, `.gitignore`d
 // `.hel846-`-prefixed scratch files, never in a tracked evidence file. Each
 // is `finally`-guarded AND cleaned idempotently at startup, matching the
 // existing convention above.
 //
-// Deliberately planted directly at each surface ROOT (`openspec/`, `docs/`,
-// `notes/`), NOT inside this change's own in-flight directory
+// Deliberately planted directly at each surface ROOT (`openspec/`, `docs/`),
+// NOT inside this change's own in-flight directory
 // (`openspec/changes/credential-shaped-string-commit-guard/`) — evaluation-1.md
 // CR1 found that the change-directory path breaks the moment `/opsx-archive`
 // moves that directory, turning this self-test into a crash (`ENOENT` on
 // `writeFileSync`) rather than a check failure, on a step this very change
-// just made merge-blocking in CI. `openspec/`, `docs/` and `notes/` are all
+// just made merge-blocking in CI. `openspec/` and `docs/` are both
 // surface roots that exist unconditionally in every checkout, independent of
 // any change's name or lifecycle.
 export const hel846OpenspecPlant = join(repoRoot, "openspec/.hel846-plant.md");
 export const hel846DocsPlant = join(repoRoot, "docs/.hel846-plant.md");
-export const hel846NotesPlant = join(repoRoot, "notes/.hel846-plant.md");
 export const hel846MutatedSurfacesScriptPath = join(
   repoRoot,
   "scripts/.hel846-selftest-mutated-surfaces.mjs",
