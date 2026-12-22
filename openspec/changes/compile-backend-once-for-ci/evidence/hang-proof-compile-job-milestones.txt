@@ -1,0 +1,8 @@
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:54:58.2212892Z ^[[36;1m"$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 60 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; eval Thread.sleep(600000L); Test/compile"^[[0m
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:54:58.2415102Z ci-sbt: mode=server pid=2542 exe=/usr/lib/cargo/bin/coreutils/env deadline=60s
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:54:58.6749304Z ci-sbt: mode=server pid=2542 exe=/usr/lib/jvm/temurin-21-jdk-amd64/bin/java deadline=60s
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:55:12.1092011Z ^[[0m[^[[0m^[[0minfo^[[0m] ^[[0m^[[0mans: Long = 3221225472^[[0m
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:55:58.1702476Z ##[group]ci-sbt: deadline 60s exceeded -- capturing diagnostics
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:55:59.0275547Z ci-sbt-diag: candidate pid=2542 source=launch -> thread dump via jcmd (610 lines) -> threads-2542.txt
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:55:59.2657913Z ci-sbt-diag: capture finished in 1s (budget 25s), artifacts in /home/runner/work/_temp/sbt-diagnostics
+backend-compile	Compile (main and test sources, once)	2026-12-22T12:56:00.7742462Z ##[error]ci-sbt: sbt did not finish within its 60s in-step deadline; thread dump captured; see the sbt-diagnostics artifact for this job (sbt.log, threads-<pid>.txt)

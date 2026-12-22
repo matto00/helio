@@ -33,6 +33,7 @@
     "selftest:docker-sbt-update": "bash scripts/docker-sbt-update.selftest.sh",
     "selftest:docker-prepull-base-images": "bash scripts/docker-prepull-base-images.selftest.sh",
     "selftest:ci-backend-cache-key": "bash scripts/ci-backend-cache-key.selftest.sh",
+    "selftest:ci-backend-compiled": "bash scripts/ci-backend-compiled.selftest.sh",
     "selftest:cache-janitor": "node scripts/cache-janitor.selftest.mjs",
     "selftest:ci-prune-sbt-cas": "node scripts/ci-prune-sbt-cas.selftest.mjs",
     "check:dependabot-auto-merge:selftest": "node scripts/check-dependabot-auto-merge.selftest.mjs",
