@@ -293,7 +293,7 @@ e2e/hel1582-sweep-390.spec.ts e2e/hel1582-sweep-768.spec.ts`.
 
 ## Device-plan runner: Android Chrome emulation (HEL-450)
 
-`e2e/device-plans/*.devplan.ts` run the Android Chrome equivalent of `notes/mobile-pwa-handoff.md` section 6 in Pixel 7
+`e2e/device-plans/*.devplan.ts` run the Android Chrome equivalent of `docs/mobile-pwa-handoff.md` section 6 in Pixel 7
 emulation (touch, Android UA, portrait and landscape, light and dark) against a production build. The `.devplan.ts`
 suffix is outside Playwright's default match, so CI and a bare `npm run e2e` never list or run them; they have their own
 root config, `playwright.devplan.config.ts` (one `android-chrome` project, 1 worker, list and JSON reporters). One test

@@ -11,7 +11,7 @@ import { ICON_SIZE } from "../ui/iconSize";
  * Bottom tab bar for section navigation. Breakpoint-gated entirely in
  * `BottomNav.css` (hidden >=768px) so it is a real, always-mounted shared
  * component rather than a phone-only hack — promoting it to desktop later is
- * a stylesheet change, not a rewrite. See `notes/mobile-pwa-handoff.md` §W3.1.
+ * a stylesheet change, not a rewrite. See `docs/mobile-pwa-handoff.md` §W3.1.
  *
  * HEL-1583: five tabs (`phoneNavTabs`: Home, Dashboards, Data, Pipelines, Me). The ACTIVE tab shows its label beside
  * its icon; inactive tabs are icon-only. Every tab's `aria-label` is its entire accessible name — the label span is

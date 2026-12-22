@@ -2,7 +2,7 @@
 // container-width boundary (768px, `panelGridConfig.breakpoints.sm`).
 //
 // Structurally incapable of persisting layout (hazard §4.1 of
-// notes/mobile-pwa-handoff.md, the binding spec): this file never imports
+// docs/mobile-pwa-handoff.md, the binding spec): this file never imports
 // `useLayoutSave` and holds no dispatch path to `updateDashboardLayout` or
 // `setLayoutPending`. Do not add either import here — see `PanelGrid.tsx`'s
 // class doc for why that guarantee matters.

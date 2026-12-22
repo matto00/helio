@@ -1,0 +1,5 @@
+
+> helio@0.7.4 check:no-credential-leak
+> node scripts/check-no-credential-in-agent-surface.mjs
+
+check-no-credential-in-agent-surface: OK (21705 files scanned: 42 assistant-surface, 73 fixture, 291 mcp, 21275 delivery-evidence, 24 docs, 0 violations)

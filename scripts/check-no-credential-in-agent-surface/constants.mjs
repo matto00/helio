@@ -12,7 +12,6 @@ const mcpRoot = join(repoRoot, "helio-mcp");
 const fixtureRoot = join(repoRoot, "backend/src/test/resources");
 const openspecRoot = join(repoRoot, "openspec");
 const docsRoot = join(repoRoot, "docs");
-const notesRoot = join(repoRoot, "notes");
 
 // ── Surface table (coverage source of truth — see the entry's header comment) ─────────
 export const SURFACES = [
@@ -36,7 +35,6 @@ export const SURFACES = [
     checks: ["deliverySecret"],
   },
   { id: "docs", root: docsRoot, include: "allNonBinary", checks: ["deliverySecret"] },
-  { id: "notes", root: notesRoot, include: "allNonBinary", checks: ["deliverySecret"] },
 ];
 
 // Every valid value a `SURFACES` entry's `checks` array may contain — see
@@ -127,7 +125,7 @@ export const CREDENTIAL_PROP_REGEX = /\bcredential\b\s*\??\s*:/gi;
 //   real helio_pat_ + 64 hex                                          - YES
 export const VENDOR_PREFIX_SECRET_REGEX = /\b(helio_pat_|sk-ant-)[A-Za-z0-9_-]{20,}/g;
 
-// ── Delivery-secret check (delivery-evidence/docs/notes surfaces) —
+// ── Delivery-secret check (delivery-evidence/docs surfaces) —
 //    HEL-846 design.md Decision 2/4 ────────────────────────────────────────
 //
 // High-entropy named-literal rule: an identifier ending KEY/SECRET/TOKEN/
@@ -135,7 +133,7 @@ export const VENDOR_PREFIX_SECRET_REGEX = /\b(helio_pat_|sk-ant-)[A-Za-z0-9_-]{2
 // a run of >= 32 characters from the base64/hex alphabet
 // (`[A-Za-z0-9+/=_-]`). The quote is deliberately OPTIONAL here — unlike
 // `NAMED_SECRET_LITERAL_REGEX` below, which requires one — because these
-// three surfaces are markdown delivery transcripts, where a leaked value
+// two surfaces are markdown delivery transcripts, where a leaked value
 // overwhelmingly appears as pasted shell/CI output (`TOKEN=abc...`,
 // `export API_KEY=abc...`) rather than as a quoted source-code literal;
 // requiring a quote here would silently miss exactly the shape this check
