@@ -1,0 +1,115 @@
+### npm run check:ci-complete-needs
+check-ci-complete-needs: jobs (9): frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image, ci-complete
+check-ci-complete-needs: ci-complete.needs (8): frontend, frontend-jest, backend-compile, backend, security, e2e, e2e-prod-build, docker-image
+
+check-ci-complete-needs: OK -- every job is in ci-complete.needs.
+### exit=0
+### npm run check:ci-complete-needs:selftest
+ok   - valid file passes
+ok   - trailing comment allowed
+ok   - block-list needs is parsed (the parser accepts any list form)
+ok   - comments between jobs are ignored
+ok   - returns jobs and needs
+ok   - missing job (expects error containing "job \"b\" is missing"; got ["job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - col-0 comment then later job missing from needs (expects error containing "job \"c\" is missing"; got ["job \"c\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - quoted needs entry that is not a bare id (expects error containing "invalid `ci-complete.needs` entry"; got ["invalid `ci-complete.needs` entry (must be a bare job id): \"b c\"","job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - empty needs entry (expects error containing "invalid `ci-complete.needs` entry"; got ["invalid `ci-complete.needs` entry (must be a bare job id): \"\""])
+ok   - non-string needs entry (expects error containing "invalid `ci-complete.needs` entry"; got ["invalid `ci-complete.needs` entry (must be a bare job id): 1"])
+ok   - needs names undefined job (expects error containing "\"zzz\", which is not a defined job"; got ["`ci-complete.needs` names \"zzz\", which is not a defined job"])
+ok   - scalar needs is rejected (expects error containing "must be a list of job ids"; got ["`ci-complete.needs` must be a list of job ids (a scalar or mapping is rejected)"])
+ok   - no needs (expects error containing "no `needs:` key"; got ["`ci-complete` has no `needs:` key"])
+ok   - duplicate job key is a parse error (expects error containing "not parseable YAML"; got ["ci.yml is not parseable YAML (duplicate keys included): duplicated mapping key (7:3)"])
+ok   - two needs keys is a parse error (expects error containing "not parseable YAML"; got ["ci.yml is not parseable YAML (duplicate keys included): duplicated mapping key (12:5)"])
+ok   - no ci-complete (expects error containing "no `ci-complete` job"; got ["no `ci-complete` job found"])
+ok   - no jobs block (expects error containing "no top-level `jobs:` mapping"; got ["ci.yml has no top-level `jobs:` mapping"])
+ok   - jobs is a list (expects error containing "no top-level `jobs:` mapping"; got ["ci.yml has no top-level `jobs:` mapping"])
+ok   - zero jobs (expects error containing "no jobs found"; got ["no jobs found in the jobs: mapping"])
+ok   - empty file (expects error containing "no top-level `jobs:` mapping"; got ["ci.yml has no top-level `jobs:` mapping"])
+ok   - broken YAML (expects error containing "not parseable YAML"; got ["ci.yml is not parseable YAML (duplicate keys included): unexpected end of the stream within a flow collection (2:1)"])
+ok   - comment listing all jobs above the real needs line cannot stand in (expects error containing "job \"b\" is missing"; got ["job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - job after ci-complete missing from needs (expects error containing "job \"b\" is missing"; got ["job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)","`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - REGRESSION cycle 1: column-0 continuation line inside a quoted scalar (expects error containing "job \"c\" is missing"; got ["job \"c\" is missing from `ci-complete.needs` (it would silently stop being required)","`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - REGRESSION cycle 2: fake duplicate ci-complete + needs inside an earlier job's quoted scalar (expects error containing "job \"b\" is missing"; got ["job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)","`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - REGRESSION cycle 3: fake `zz:` key inside the gate's own quoted scalar hiding the real needs (expects error containing "job \"b\" is missing"; got ["job \"b\" is missing from `ci-complete.needs` (it would silently stop being required)","`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - ci-complete without the guard step (expects error containing "must run the guard"; got ["`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - ci-complete running only the :selftest script does not satisfy the anchor (expects error containing "must run the guard"; got ["`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - ci-complete with a step lacking run (uses only) does not satisfy the anchor (expects error containing "must run the guard"; got ["`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - guard step named only in a comment does not satisfy the anchor (expects error containing "must run the guard"; got ["`ci-complete` must run the guard itself: add a step running `npm run check:ci-complete-needs` (or `node scripts/check-ci-complete-needs.mjs`) to the ci-complete job"])
+ok   - node scripts/check-ci-complete-needs.mjs also satisfies the anchor
+ok   - structural errors return before the anchor runs
+ok   - real ci.yml passes
+ok   - fixture: docker-image removed from real needs
+ok   - real ci.yml with docker-image dropped from needs (expects error containing "job \"docker-image\" is missing"; got ["job \"docker-image\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+ok   - real ci.yml, comment lists all, docker-image dropped from real line (expects error containing "job \"docker-image\" is missing"; got ["job \"docker-image\" is missing from `ci-complete.needs` (it would silently stop being required)"])
+
+check-ci-complete-needs selftest: all passed
+### exit=0
+### npm run check:ci-sbt-guard
+check-ci-sbt-no-pattern-kill: ok (6 files scanned)
+check-ci-backend-selftest-leg: ok
+### exit=0
+### npm run check:ci-sbt-guard:selftest
+ok   flags: pgrep -f sbt
+ok   flags:   pkill -f java
+ok   flags: killall java
+ok   flags: kill $(pidof java)
+ok   flags: ps aux | grep sbt
+ok   flags: ps -ef | awk '{print}' | grep java
+ok   flags: run: pkill sbt
+ok   allows: grep -qE 'compiling' "$LOG"
+ok   allows: # never pgrep here
+ok   allows: kill -TERM -- "-$pgid"
+ok   allows: ps -o pid,ppid --sid "$pgid"
+ok   allows: echo kill-switch-pgrepish
+ok   flags (split): backslash then | grep
+ok   flags (split): trailing | then grep
+ok   flags (split): three-line split
+ok   flags (split): trailing && continuation
+ok   flags (split): comment inside a continuation does not hide the rest
+ok   flags (split): trailing | then a blank line then grep
+ok   flags (split): trailing | then a whitespace-only line then grep
+ok   blank-line split reports the FIRST physical line number
+ok   flags (split): YAML run: | body with a split pipeline
+ok   reports the FIRST physical line number
+ok   allows (split): two separate lines ps x / grep y
+ok   allows (split): YAML `run: |` header is not a continuation
+ok   allows (split): block header followed by a ps and then a grep line
+ok   allows (split): backslash then a blank line ends the command
+ok   YAML `run: |` header is its own logical line (not joined to the body)
+ok   flagged YAML body line reports the body's line number
+ok   real tree is clean
+ok   real ci.yml passes
+ok   leg list extended: fails naming both values
+ok   condition changed: fails naming both values
+ok   condition removed: fails
+ok   step missing: fails
+ok   matrix not a literal list: fails
+ok   no backend job: fails
+all check-ci-backend-selftest-leg checks passed
+### exit=0
+### npm run check:ci-backend-selftest-leg
+check-ci-backend-selftest-leg: ok
+### exit=0
+### npm run check:ci-backend-selftest-leg:selftest
+ok   real ci.yml passes
+ok   leg list extended: fails naming both values
+ok   condition changed: fails naming both values
+ok   condition removed: fails
+ok   step missing: fails
+ok   matrix not a literal list: fails
+ok   no backend job: fails
+all check-ci-backend-selftest-leg checks passed
+### exit=0
+### npm run selftest:ci-backend-compiled
+ok   pack exits 0
+ok   unpack exits 0
+ok   the symlink into the store is kept as a symlink
+ok   the symlink resolves to the store blob
+ok   test-reports are excluded from the hand-off
+ok   unpack reports zero dangling symlinks
+ok   a missing archive fails with an ::error:: naming the backend-compile re-run
+ok   dangling symlinks after unpack fail with an ::error::
+ok   check-log warns with the helio-backend count (main + test, not the meta-build) and exits 0
+ok   check-log is quiet for a leg that compiled nothing
+ci-backend-compiled selftest: all passed
+### exit=0

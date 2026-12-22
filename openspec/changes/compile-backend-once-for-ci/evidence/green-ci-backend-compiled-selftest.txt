@@ -1,0 +1,11 @@
+ok   pack exits 0
+ok   unpack exits 0
+ok   the symlink into the store is kept as a symlink
+ok   the symlink resolves to the store blob
+ok   test-reports are excluded from the hand-off
+ok   unpack reports zero dangling symlinks
+ok   a missing archive fails with an ::error:: naming the backend-compile re-run
+ok   dangling symlinks after unpack fail with an ::error::
+ok   check-log warns with the helio-backend count (main + test, not the meta-build) and exits 0
+ok   check-log is quiet for a leg that compiled nothing
+ci-backend-compiled selftest: all passed

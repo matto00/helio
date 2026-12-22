@@ -17,12 +17,12 @@
 ## 2. Compile once (D1-D3)
 
 ### Backend
-- [ ] 2.1 Add scripts/ci-backend-compiled.sh pack|unpack (symlinks kept, zstd, < 400 lines); verify a local round trip
-- [ ] 2.2 Add the backend-compile job (restores, prune canary, .jvmopts + ci-sbt Test/compile, pack, upload under a
+- [x] 2.1 Add scripts/ci-backend-compiled.sh pack|unpack (symlinks kept, zstd, < 400 lines); verify a local round trip
+- [x] 2.2 Add the backend-compile job (restores, prune canary, .jvmopts + ci-sbt Test/compile, pack, upload under a
   job-output name, main-only prune+saves, diagnostics upload); verify YAML parses and check:ci-complete-needs passes
 - [ ] 2.3 Make legs need backend-compile, download needs.backend-compile.outputs name + unpack, drop prune/saves, keep
   "Compile and test"; verify check:ci-sbt-guard, check-ci-backend-selftest-leg and their selftests pass
-- [ ] 2.4 Add the leg's stale-hand-off warning (D3) and verify it on a saved log containing a compile line
+- [x] 2.4 Add the leg's stale-hand-off warning (D3) and verify it on a saved log containing a compile line
 
 ## 3. Bounds (D6)
 
@@ -33,7 +33,7 @@
 ## 4. Tests and proofs
 
 ### Tests
-- [ ] 4.1 Red first: commit a raw red run of each new/changed guard or selftest (e.g. ci-complete-needs mutation)
+- [x] 4.1 Red first: commit a raw red run of each new/changed guard or selftest (e.g. ci-complete-needs mutation)
 - [ ] 4.2 Run npm run selftest:ci-sbt and the ci guards' selftests locally; save raw output as evidence
 - [ ] 4.3 CI hang proof (D7b) on a scratch commit: deadline stop, thread dump, artifact, no legs, ci-complete red; revert
 - [ ] 4.4 CI full-recompile proof (D7a): three green runs + one single-leg rerun, each leg's step vs 840 s, compile
