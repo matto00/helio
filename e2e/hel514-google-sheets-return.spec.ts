@@ -9,6 +9,7 @@ import {
   GOOGLE_CONSENT_URL,
   SHEET_URL,
   VIEWPORTS,
+  connectAndReturn,
   createSheetsConnector,
   fillSheetsForm,
   horizontalOverflow,
@@ -42,11 +43,10 @@ for (const vp of VIEWPORTS) {
         const name = `Orders ${vp.name} ${theme}`;
         await openSheetsForm(page, theme);
         await fillSheetsForm(page, name);
-        await page.getByRole("button", { name: "Connect Google Sheets" }).click();
 
-        // Back from Google: the Add source modal is open again with what they typed, and the grant now reads connected.
-        await page.waitForURL(/\/sources/);
-        await expect(page.getByRole("dialog")).toBeVisible();
+        // Back from Google (the landing wait is armed before the click, HEL-2233): the Add source modal is open again with what
+        // they typed, and the grant now reads connected.
+        await connectAndReturn(page);
         await expect(page.getByLabel("Spreadsheet")).toHaveValue(SHEET_URL);
         await expect(page.getByLabel("Tab")).toHaveValue("Sheet1");
         await expect(page.getByLabel("Range")).toHaveValue("A1:D10");

@@ -83,6 +83,31 @@ export async function fillSheetsForm(page: Page, name: string): Promise<void> {
   await page.getByLabel("Range").fill("A1:D10");
 }
 
+// HEL-2233: the bound for ONE Google round trip (click, stubbed 302, a cold full-page load of the dev app at /home, the client
+// navigation back to /sources, the reopened modal). Measured on CI (root-cause.md): the document-to-first-API gap of that load is
+// 3.64-4.21 s (five CI traces) against 3.2-3.7 s for the same test's own page.goto, and the whole trip ends about 4.6-5.1 s after
+// the click; locally it is ~2 s. 20 s is about 4x the slowest measured trip: it fits a slow runner and still fails fast on a trip that never lands. It is
+// deliberately not the 120/180 s test timeout.
+export const ROUND_TRIP_BOUND_MS = 20_000;
+
+/**
+ * Presses "Connect Google Sheets" and returns once the app is back on /sources with the Add source modal open again.
+ *
+ * The landing wait is ARMED BEFORE the click. The old `click(); waitForURL(/\/sources/)` raced: the click's navigation has not
+ * committed yet, the page is still on /sources, so `waitForURL` resolved at once and the next assertion had only the default 5 s
+ * to cover the whole cold load (HEL-2233). Armed first, the wait cannot miss a fast trip and cannot resolve on the old URL.
+ */
+export async function connectAndReturn(page: Page): Promise<void> {
+  const landed = page.waitForURL(/\?googleSheets=connected/, {
+    timeout: ROUND_TRIP_BOUND_MS,
+    waitUntil: "commit",
+  });
+  // Promise.all observes both promises, so a click that throws never leaves `landed` as an unhandled rejection.
+  await Promise.all([landed, page.getByRole("button", { name: "Connect Google Sheets" }).click()]);
+  await page.waitForURL(/\/sources/, { timeout: ROUND_TRIP_BOUND_MS });
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: ROUND_TRIP_BOUND_MS });
+}
+
 /** Stubs only the Google legs: status (follows `grant.on`), the consent url (the app's own landing) and nothing else. */
 export async function stubGoogle(page: Page, grant: { on: boolean }): Promise<void> {
   await page.route("**/api/google-sheets/oauth", async (route) => {

@@ -1,0 +1,320 @@
+   0.038 TEST Launch browser
+   0.182 TEST Create context
+   0.218 TEST Create page
+   0.219 API BrowserContext.newPage  dur=69ms
+   0.296 TEST Create request context
+   0.315 TEST POST "/api/auth/register"
+   0.316 API APIRequestContext.fetch /api/auth/register dur=417ms
+   0.318 NET POST 201 /api/auth/register t=420ms
+   0.737 TEST Expect "toBe"
+   0.801 TEST Navigate to "/login"
+   0.802 API Frame.goto /login dur=3111ms
+   0.811 NET GET 200 /login t=7ms
+   0.830 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=15ms
+   4.071 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=90ms
+   4.071 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=92ms
+   4.134 TEST Fill "hel514-trip-phone-1797952649106-14113@example.test" locator('#email')
+   4.134 API Frame.fill #email dur=220ms
+   4.163 NET GET 200 /api/auth/password-reset/availability t=16ms
+   4.194 NET GET 401 /api/auth/me t=15ms
+   4.194 NET GET 200 /api/auth/password-reset/availability t=12ms
+   4.382 TEST Fill "correcthorsebattery1" locator('#password')
+   4.382 API Frame.fill #password dur=48ms
+   4.440 TEST Click locator('button[type=submit]')
+   4.441 API Frame.click button[type=submit] dur=113ms
+   4.537 NET POST 200 /api/auth/login t=460ms
+   4.569 TEST Wait for navigation
+   4.574 API Page.waitForEventInfo  dur=447ms
+   5.020 TEST Set viewport size
+   5.022 API Page.setViewportSize  dur=59ms
+   5.105 TEST POST "/api/connectors"
+   5.106 API APIRequestContext.fetch /api/connectors dur=190ms
+   5.107 NET POST 201 /api/connectors t=188ms
+   5.297 TEST Expect "toBe"
+   5.300 TEST Route requests
+   5.300 API Page.setNetworkInterceptionPatterns  dur=10ms
+   5.314 TEST Route requests
+   5.315 API Page.setNetworkInterceptionPatterns  dur=0ms
+   5.316 NET GET -1 /api/dashboards?include=shared t=-1ms
+   5.322 TEST Route requests
+   5.322 API Page.setNetworkInterceptionPatterns  dur=0ms
+   5.325 TEST Navigate to "/sources"
+   5.325 API Frame.goto /sources dur=4210ms
+   5.351 NET GET 200 /sources t=18ms
+   5.374 NET GET -1 /api/home-summary t=-1ms
+   5.384 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=7ms
+   9.646 TEST Evaluate
+   9.647 NET GET -1 /api/auth/me t=-1ms
+   9.649 API Frame.evaluateExpression t => window.localStorage.setItem("helio-theme", t) dur=13ms
+   9.674 TEST Navigate to "/sources"
+   9.675 API Frame.goto /sources dur=4328ms
+   9.704 NET GET 200 /sources t=19ms
+   9.765 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=15ms
+  14.110 TEST Click locator('#app-main-content').getByRole('button', { name: 'Add source' })
+  14.111 API Frame.click #app-main-content >> internal:role=button[name="Add source"i] dur=1473ms
+  14.125 NET GET 200 /api/auth/me t=189ms
+  14.527 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=47ms
+  14.542 NET GET 200 /api/source-folders t=644ms
+  14.550 NET GET 200 /api/data-sources t=604ms
+  14.550 NET GET 200 /api/data-sources/references t=432ms
+  14.551 NET GET 200 /api/dashboards?include=shared t=632ms
+  14.551 NET GET 200 /api/data-sources t=548ms
+  15.558 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=40ms
+  15.568 NET GET 200 /api/connectors t=388ms
+  15.568 NET GET 200 /api/connector-brands t=312ms
+  15.568 NET GET 200 /api/connectors t=381ms
+  15.569 NET GET 200 /api/connector-brands t=293ms
+  15.603 TEST Wait for selector getByRole('dialog')
+  15.617 API Frame.waitForSelector internal:role=dialog dur=51ms
+  15.680 TEST Click getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'Google Sheets' })
+  15.680 API Frame.click internal:role=radiogroup[name="Source type"i] >> internal:role=radio[n dur=341ms
+  16.006 NET GET 200 /api/google-sheets/oauth t=19ms
+  16.006 NET GET 200 /api/google-sheets/oauth t=19ms
+  16.009 TEST Fulfill request
+  16.011 TEST Fulfill request
+  16.019 API Route.fulfill  dur=4ms
+  16.020 API Route.fulfill  dur=3ms
+  16.034 TEST Expect "toBeVisible"
+  16.038 API Frame.expect internal:label="Spreadsheet"i dur=18ms
+  16.067 TEST Fill "Orders phone light" locator('#source-name-brand')
+  16.067 API Frame.fill #source-name-brand dur=40ms
+  16.115 TEST Click getByRole('combobox', { name: 'Connector' })
+  16.115 API Frame.click internal:role=combobox[name="Connector"i] dur=78ms
+  16.200 TEST Click getByRole('option', { name: /Google Sheets/ })
+  16.200 API Frame.click internal:role=option[name=/Google Sheets/] dur=145ms
+  16.360 TEST Fill "https://docs.google.com/spreadsheets/d/1AbC_def-123/edit#gid=0" getByLabel('Spreadsheet')
+  16.360 API Frame.fill internal:label="Spreadsheet"i dur=72ms
+  16.451 TEST Fill "Sheet1" getByLabel('Tab')
+  16.451 API Frame.fill internal:label="Tab"i dur=83ms
+  16.559 TEST Fill "A1:D10" getByLabel('Range')
+  16.559 API Frame.fill internal:label="Range"i dur=92ms
+  16.675 TEST Click getByRole('button', { name: 'Connect Google Sheets' })
+  16.676 API Frame.click internal:role=button[name="Connect Google Sheets"i] dur=170ms
+  16.801 NET POST 200 /api/google-sheets/oauth/start t=6ms
+  16.803 TEST Fulfill request
+  16.804 API Route.fulfill  dur=1ms
+  16.815 NET GET 302 https://accounts.google.com/o/oauth2/v2/auth?state=stub t=2ms
+  16.817 TEST Fulfill request
+  16.824 API Route.fulfill  dur=3ms
+  16.829 NET GET 200 /home?googleSheets=connected t=13ms
+  16.848 TEST Wait for navigation
+  16.850 API Page.waitForEventInfo  dur=4004ms
+  16.862 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=12ms
+  20.592 NET GET 200 /api/auth/me t=162ms
+  20.852 TEST Expect "toBeVisible"
+  20.857 API Frame.expect internal:role=dialog dur=599ms
+  20.973 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=21ms
+  20.980 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=27ms
+  20.986 NET GET 200 /api/home-summary t=367ms
+  21.124 NET GET 200 /api/dashboards?include=shared t=451ms
+  21.447 NET GET 200 /api/connectors t=440ms
+  21.494 NET GET 200 /api/google-sheets/oauth t=91ms
+  21.494 NET GET 200 /api/connector-brands t=524ms
+  21.495 NET GET 200 /api/source-folders t=615ms
+  21.497 NET GET 200 /api/data-sources t=464ms
+  21.500 NET GET 200 /api/data-sources/references t=500ms
+  21.504 NET GET 200 /api/connectors t=547ms
+  21.512 NET GET 200 /api/google-sheets/oauth t=91ms
+  21.513 NET GET 200 /api/connector-brands t=744ms
+  21.537 TEST Fulfill request
+  21.546 TEST Fulfill request
+  21.547 NET GET 200 /api/data-sources t=785ms
+  21.556 API Route.fulfill  dur=12ms
+  21.558 API Route.fulfill  dur=9ms
+  21.560 TEST Expect "toHaveValue"
+  21.567 API Frame.expect internal:label="Spreadsheet"i dur=152ms
+  21.739 TEST Expect "toHaveValue"
+  21.743 API Frame.expect internal:label="Tab"i dur=16ms
+  21.777 TEST Expect "toHaveValue"
+  21.787 API Frame.expect internal:label="Range"i dur=17ms
+  21.816 TEST Expect "toHaveValue"
+  21.823 API Frame.expect #source-name-brand dur=18ms
+  21.850 TEST Expect "toBeVisible"
+  21.851 API Frame.expect internal:text="Google Sheets is connected."i dur=29ms
+  21.893 TEST Evaluate
+  21.907 API Frame.evaluateExpression () => {
+    const dialog = document.querySelector("dialog[open]");
+    dur=374ms
+  22.371 TEST light returned overflow
+  22.374 TEST Wait for event "response"
+  22.376 TEST Click getByRole('button', { name: 'Create source' })
+  22.379 API Page.waitForEventInfo  dur=298ms
+  22.379 API Frame.click internal:role=button[name="Create source"i] dur=87ms
+  22.464 NET POST 201 /api/sources t=175ms
+  22.676 TEST Get response body
+  22.677 API Response.body  dur=4ms
+  22.681 NET GET 200 /api/data-sources t=252ms
+  22.681 NET GET 200 /api/google-sheets/oauth t=16ms
+  22.683 TEST the real backend reports the unread sheet
+  22.684 TEST Expect "toBeVisible"
+  22.690 TEST Fulfill request
+  22.691 API Frame.expect internal:text="Created, but the sheet could not be read yet:"i dur=23ms
+  22.692 API Route.fulfill  dur=5ms
+  22.726 TEST Expect "toBeVisible"
+  22.727 API Frame.expect internal:text="Google Sheets is not connected: connect your Google acc dur=15ms
+  22.749 TEST Expect "toBeVisible"
+  22.750 API Frame.expect internal:role=button[name="Reconnect Google Sheets"i] dur=13ms
+  22.775 TEST Expect "toHaveCount"
+  22.780 API Frame.expect internal:role=button[name="Create source"i] dur=26ms
+  22.813 TEST Create is never offered a second time
+  22.820 TEST Evaluate
+  22.821 API Frame.evaluateExpression () => {
+    const dialog = document.querySelector("dialog[open]");
+    dur=12ms
+  22.848 TEST light unread overflow
+  22.856 TEST Click getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).last()
+  22.856 API Frame.click internal:role=dialog >> internal:role=button[name="Close"s] >> nth=-1 dur=237ms
+  23.104 TEST Expect "toHaveCount"
+  23.105 API Frame.expect internal:role=dialog dur=12ms
+  23.120 TEST Route requests
+  23.121 API Page.setNetworkInterceptionPatterns  dur=0ms
+  23.122 TEST Navigate to "/sources"
+  23.122 API Frame.goto /sources dur=3846ms
+  23.127 NET GET 200 /sources t=6ms
+  23.146 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=15ms
+  27.076 TEST Evaluate
+  27.089 API Frame.evaluateExpression t => window.localStorage.setItem("helio-theme", t) dur=27ms
+  27.094 NET GET -1 /api/auth/me t=-1ms
+  27.128 TEST Navigate to "/sources"
+  27.129 API Frame.goto /sources dur=4270ms
+  27.142 NET GET 200 /sources t=14ms
+  27.184 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=11ms
+  31.507 TEST Click locator('#app-main-content').getByRole('button', { name: 'Add source' })
+  31.508 API Frame.click #app-main-content >> internal:role=button[name="Add source"i] dur=1150ms
+  31.511 NET GET 200 /api/auth/me t=221ms
+  31.902 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=19ms
+  31.909 NET GET 200 /api/source-folders t=175ms
+  31.927 NET GET 200 /api/data-sources t=338ms
+  31.927 NET GET 200 /api/data-sources/references t=334ms
+  31.927 NET GET 200 /api/dashboards?include=shared t=332ms
+  31.930 NET GET 200 /api/data-sources t=296ms
+  32.318 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=30ms
+  32.653 NET GET 200 /api/connectors t=436ms
+  32.654 NET GET 200 /api/connector-brands t=299ms
+  32.654 NET GET 200 /api/connectors t=475ms
+  32.655 NET GET 200 /api/connector-brands t=471ms
+  32.678 TEST Wait for selector getByRole('dialog')
+  32.678 API Frame.waitForSelector internal:role=dialog dur=23ms
+  32.710 TEST Click getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'Google Sheets' })
+  32.710 API Frame.click internal:role=radiogroup[name="Source type"i] >> internal:role=radio[n dur=466ms
+  33.169 NET GET 200 /api/google-sheets/oauth t=6ms
+  33.171 TEST Fulfill request
+  33.172 API Route.fulfill  dur=3ms
+  33.172 NET GET 200 /api/google-sheets/oauth t=10ms
+  33.174 TEST Fulfill request
+  33.175 API Route.fulfill  dur=4ms
+  33.185 TEST Expect "toBeVisible"
+  33.187 API Frame.expect internal:label="Spreadsheet"i dur=12ms
+  33.207 TEST Fill "Orders phone light ok" locator('#source-name-brand')
+  33.207 API Frame.fill #source-name-brand dur=35ms
+  33.252 TEST Click getByRole('combobox', { name: 'Connector' })
+  33.252 API Frame.click internal:role=combobox[name="Connector"i] dur=76ms
+  33.337 TEST Click getByRole('option', { name: /Google Sheets/ })
+  33.337 API Frame.click internal:role=option[name=/Google Sheets/] dur=103ms
+  33.448 TEST Fill "https://docs.google.com/spreadsheets/d/1AbC_def-123/edit#gid=0" getByLabel('Spreadsheet')
+  33.448 API Frame.fill internal:label="Spreadsheet"i dur=28ms
+  33.496 TEST Fill "Sheet1" getByLabel('Tab')
+  33.496 API Frame.fill internal:label="Tab"i dur=39ms
+  33.549 TEST Fill "A1:D10" getByLabel('Range')
+  33.551 API Frame.fill internal:label="Range"i dur=38ms
+  33.597 TEST Expect "toBeVisible"
+  33.598 API Frame.expect internal:text="Google Sheets is connected."i dur=11ms
+  33.614 TEST Click getByRole('button', { name: 'Create source' })
+  33.614 API Frame.click internal:role=button[name="Create source"i] dur=65ms
+  33.687 TEST Expect "toBeVisible"
+  33.688 API Frame.expect internal:label="Notifications"i >> internal:text="Data source \"Orders dur=423ms
+  33.692 NET POST 201 /api/sources t=186ms
+  33.694 TEST POST "/api/sources"
+  33.700 API APIRequestContext.fetch http://localhost:5173/api/sources dur=169ms
+  33.701 NET POST 201 /api/sources t=168ms
+  33.871 TEST Fulfill request
+  33.871 API Route.fulfill  dur=1ms
+  33.913 NET GET 200 /api/data-sources t=89ms
+  34.120 TEST Expect "toHaveCount"
+  34.121 API Frame.expect internal:role=dialog dur=11ms
+  34.137 TEST Unroute requests
+  34.138 API Page.setNetworkInterceptionPatterns  dur=0ms
+  34.138 TEST Navigate to "/sources"
+  34.139 API Frame.goto /sources dur=4065ms
+  34.143 NET GET 200 /sources t=5ms
+  34.155 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=7ms
+  38.270 TEST Evaluate
+  38.271 API Frame.evaluateExpression t => window.localStorage.setItem("helio-theme", t) dur=6ms
+  38.274 NET GET -1 /api/auth/me t=-1ms
+  38.283 TEST Navigate to "/sources"
+  38.285 API Frame.goto /sources dur=3639ms
+  38.291 NET GET 200 /sources t=9ms
+  38.321 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=8ms
+  42.074 TEST Click locator('#app-main-content').getByRole('button', { name: 'Add source' })
+  42.074 NET GET 200 /api/auth/me t=387ms
+  42.075 API Frame.click #app-main-content >> internal:role=button[name="Add source"i] dur=1478ms
+  42.602 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=24ms
+  42.621 NET GET 200 /api/source-folders t=333ms
+  42.625 NET GET 200 /api/data-sources t=253ms
+  42.626 NET GET 200 /api/data-sources/references t=415ms
+  42.626 NET GET 200 /api/dashboards?include=shared t=422ms
+  42.626 NET GET 200 /api/data-sources t=329ms
+  42.983 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=45ms
+  43.534 NET GET 200 /api/connectors t=256ms
+  43.542 NET GET 200 /api/connector-brands t=383ms
+  43.543 NET GET 200 /api/connectors t=392ms
+  43.543 NET GET 200 /api/connector-brands t=382ms
+  43.569 TEST Wait for selector getByRole('dialog')
+  43.582 API Frame.waitForSelector internal:role=dialog dur=34ms
+  43.627 TEST Click getByRole('radiogroup', { name: 'Source type' }).getByRole('radio', { name: 'Google Sheets' })
+  43.628 API Frame.click internal:role=radiogroup[name="Source type"i] >> internal:role=radio[n dur=400ms
+  44.031 NET GET 200 /api/google-sheets/oauth t=16ms
+  44.031 NET GET 200 /api/google-sheets/oauth t=14ms
+  44.033 TEST Fulfill request
+  44.035 TEST Fulfill request
+  44.036 API Route.fulfill  dur=1ms
+  44.036 API Route.fulfill  dur=1ms
+  44.043 TEST Expect "toBeVisible"
+  44.047 API Frame.expect internal:label="Spreadsheet"i dur=21ms
+  44.075 TEST Fill "Orders phone dark" locator('#source-name-brand')
+  44.076 API Frame.fill #source-name-brand dur=76ms
+  44.171 TEST Click getByRole('combobox', { name: 'Connector' })
+  44.171 API Frame.click internal:role=combobox[name="Connector"i] dur=125ms
+  44.316 TEST Click getByRole('option', { name: /Google Sheets/ })
+  44.316 API Frame.click internal:role=option[name=/Google Sheets/] dur=107ms
+  44.430 TEST Fill "https://docs.google.com/spreadsheets/d/1AbC_def-123/edit#gid=0" getByLabel('Spreadsheet')
+  44.430 API Frame.fill internal:label="Spreadsheet"i dur=39ms
+  44.478 TEST Fill "Sheet1" getByLabel('Tab')
+  44.479 API Frame.fill internal:label="Tab"i dur=52ms
+  44.557 TEST Fill "A1:D10" getByLabel('Range')
+  44.558 API Frame.fill internal:label="Range"i dur=68ms
+  44.637 TEST Click getByRole('button', { name: 'Connect Google Sheets' })
+  44.638 API Frame.click internal:role=button[name="Connect Google Sheets"i] dur=145ms
+  44.777 NET POST 200 /api/google-sheets/oauth/start t=13ms
+  44.780 TEST Fulfill request
+  44.780 API Route.fulfill  dur=2ms
+  44.793 TEST Wait for load state "load"
+  44.797 TEST Expect "toBeVisible"
+  44.799 API Page.waitForEventInfo  dur=1ms
+  44.800 API Frame.expect internal:role=dialog dur=5001ms
+  44.803 NET GET 302 https://accounts.google.com/o/oauth2/v2/auth?state=stub t=3ms
+  44.805 TEST Fulfill request
+  44.805 API Route.fulfill  dur=2ms
+  44.812 NET GET 200 /home?googleSheets=connected t=22ms
+  44.875 NET GET 200 https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..14 t=40ms
+  49.021 NET GET 200 /api/auth/me t=153ms
+  49.303 NET GET 200 https://fonts.gstatic.com/s/schibstedgrotesk/v7/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2 t=16ms
+  49.303 NET GET 200 https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwB t=22ms
+  49.318 NET GET 200 /api/home-summary t=190ms
+  49.333 NET GET 200 /api/dashboards?include=shared t=231ms
+  49.704 NET GET -1 /api/connectors t=-1ms
+  49.770 NET GET 200 /api/google-sheets/oauth t=22ms
+  49.770 NET GET -1 /api/connector-brands t=-1ms
+  49.770 NET GET -1 /api/source-folders t=-1ms
+  49.772 TEST Fulfill request
+  49.776 NET GET -1 /api/data-sources t=-1ms
+  49.779 NET GET -1 /api/data-sources/references t=-1ms
+  49.779 NET GET -1 /api/connectors t=-1ms
+  49.782 API Route.fulfill  dur=11ms
+  49.784 NET GET 200 /api/google-sheets/oauth t=31ms
+  49.785 NET GET -1 /api/connector-brands t=-1ms
+  49.785 NET GET -1 /api/data-sources t=-1ms
+  49.793 TEST Fulfill request
+  49.794 API Route.fulfill  dur=2ms
+  51.038 TEST Close context
+  51.117 TEST Attach "error-context"

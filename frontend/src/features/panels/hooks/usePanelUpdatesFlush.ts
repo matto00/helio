@@ -17,7 +17,7 @@
 // when populated, so below the `sm` boundary (slot empty, stack mounted) no
 // `updateDashboardLayout` / `setLayoutPending` write can fire. This preserves
 // the HEL-301 xs byte-identity guarantee (hazard §4.1 of
-// notes/mobile-pwa-handoff.md, the binding spec).
+// docs/mobile-pwa-handoff.md, the binding spec).
 //
 // HEL-306: a layout change staged on desktop but not yet flushed is instead
 // persisted by `useLayoutSave`'s own unmount cleanup (not via this slot), so

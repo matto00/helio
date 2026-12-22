@@ -188,7 +188,7 @@ suites miss. Two obligations follow, both mandatory:
 
 **The mechanical backstop for the first half:** `check:no-credential-leak`
 (`scripts/check-no-credential-in-agent-surface.mjs`) scans every file under
-`openspec/`, `docs/` and `notes/` — the trees delivery agents actually write
+`openspec/` and `docs/` — the trees delivery agents actually write
 evidence into — for a vendor-prefixed credential shape (`helio_pat_`/
 `sk-ant-` + ≥20 token characters) or a high-entropy value assigned to an
 identifier ending `KEY`/`SECRET`/`TOKEN`/`PASSWORD` (≥32 base64/hex-alphabet
@@ -207,8 +207,8 @@ illustrative example) satisfies the gate one of two ways:
   characters (elided)").
 
 **This is a standing, repo-wide constraint from HEL-846 onward, not just
-guidance for this one ticket:** every file under `openspec/`, `docs/` or
-`notes/` — including every future evidence file, review report and archived
+guidance for this one ticket:** every file under `openspec/` or `docs/` —
+including every future evidence file, review report and archived
 transcript — that quotes a credential-shaped value must either carry one of
 the markers above or elide the value. This is what makes it true that no
 future evidence file will ever need an entry added to the gate itself: the

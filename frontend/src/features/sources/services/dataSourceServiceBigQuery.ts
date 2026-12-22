@@ -8,6 +8,8 @@ import { httpClient } from "../../../services/httpClient";
 interface CreateBigQueryResponse {
   source: DataSource;
   fetchError: string | null;
+  /** HEL-861: set when the source holds more rows than a run reads; absent otherwise (never null). */
+  rowCapNotice?: string;
 }
 
 interface InferBigQueryResponse {

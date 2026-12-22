@@ -163,7 +163,7 @@ export function CommandBar({
         {/* Phone-only: the breadcrumb above is display:none <768px (App.css),
             so this is the section-item switcher entry point there —
             dashboards, sources, pipelines, and registry all share the one
-            control + MobileNavSheet per notes/mobile-pwa-handoff.md
+            control + MobileNavSheet per docs/mobile-pwa-handoff.md
             §W3.2/§W3.3. Desktop breadcrumb markup above is untouched.
             HEL-773 design.md D2/D9b — the trigger stays interactive (it
             toggles the sheet closed) while everything else in the bar goes

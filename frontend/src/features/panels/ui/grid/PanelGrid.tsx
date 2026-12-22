@@ -57,7 +57,7 @@ interface PanelGridProps {
  * `persistLayout` into this hook's flush slot on mount and clears it on
  * unmount, so below the boundary the slot is empty and there is no code path
  * capable of persisting a layout write from the phone stack. See hazard §4.1
- * of notes/mobile-pwa-handoff.md (the binding spec).
+ * of docs/mobile-pwa-handoff.md (the binding spec).
  *
  * HEL-1233 — the single, deliberate exception: `useStoredLayoutRepair` (called below, at every width)
  * lets the dashboard's OWNER, on open, POST the layout they are already shown for each stored-bad

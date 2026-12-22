@@ -127,18 +127,22 @@ export const inferBigQuerySource = createAsyncThunk<
   }
 });
 
+// HEL-2225: the create answer's `rowCapNotice` rides in the fulfilled action's `meta`, so the stored `DataSource` never carries it.
 export const createBigQuerySource = createAsyncThunk<
   DataSource,
   { name: string; config: BigQuerySourceConfigBody },
-  { rejectValue: string }
->("sources/createBigQuerySource", async ({ name, config }, { rejectWithValue }) => {
-  try {
-    const result = await createBigQuerySourceRequest(name, config);
-    return result.source;
-  } catch (err: unknown) {
-    return rejectWithValue(extractErrorMessage(err, "Failed to create BigQuery source."));
-  }
-});
+  { rejectValue: string; fulfilledMeta: { rowCapNotice?: string } }
+>(
+  "sources/createBigQuerySource",
+  async ({ name, config }, { rejectWithValue, fulfillWithValue }) => {
+    try {
+      const result = await createBigQuerySourceRequest(name, config);
+      return fulfillWithValue(result.source, { rowCapNotice: result.rowCapNotice });
+    } catch (err: unknown) {
+      return rejectWithValue(extractErrorMessage(err, "Failed to create BigQuery source."));
+    }
+  },
+);
 
 /** HEL-989 / HEL-1252: `DELETE /api/data-sources/:id` answers 409 when ANY persisted config still references the
  *  source (pipeline root, join/lookup/union input, upsert target, form-panel binding). Kept as a structured

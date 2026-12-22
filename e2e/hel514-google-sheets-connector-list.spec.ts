@@ -5,6 +5,7 @@ import {
   registerSheetsOwner,
   SHEET_URL,
   VIEWPORTS,
+  connectAndReturn,
   createSheetsConnector,
   fillSheetsForm,
   horizontalOverflow,
@@ -40,8 +41,7 @@ for (const vp of VIEWPORTS) {
         await gate;
         return route.fallback();
       });
-      await page.getByRole("button", { name: "Connect Google Sheets" }).click();
-      await page.waitForURL(/\/sources/);
+      await connectAndReturn(page);
       await expect(page.getByText("Google Sheets is connected.")).toBeVisible();
       await expect(page.getByText("Loading your selected connector…")).toBeVisible();
       await expect(page.getByRole("button", { name: "Create source" })).toBeDisabled();
@@ -79,8 +79,7 @@ for (const vp of VIEWPORTS) {
         if (listUp) return route.fallback();
         return route.fulfill({ status: 500, json: { error: "down" } });
       });
-      await page.getByRole("button", { name: "Connect Google Sheets" }).click();
-      await page.waitForURL(/\/sources/);
+      await connectAndReturn(page);
       const dialog = page.getByRole("dialog");
       await expect(
         dialog.getByRole("alert").filter({ hasText: "Your connectors could not be loaded." }),
@@ -139,8 +138,7 @@ for (const vp of VIEWPORTS) {
         if (mode === "hold") await gate;
         return route.fallback();
       });
-      await page.getByRole("button", { name: "Connect Google Sheets" }).click();
-      await page.waitForURL(/\/sources/);
+      await connectAndReturn(page);
       const dialog = page.getByRole("dialog");
       await dialog.getByRole("button", { name: "Create source" }).click();
       await expect(dialog.getByText("A Connector is required.")).toBeVisible();

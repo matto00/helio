@@ -28,6 +28,7 @@ import type { PdfIngestMode } from "./forms/PdfSourceForm";
 import type { TextIngestMode } from "./forms/TextSourceForm";
 import type { useRestSourceForm } from "../hooks/useRestSourceForm";
 import { createCsvFromFields, describeCsvTooLarge } from "../utils/csvSourceCreate";
+import { rowCapNoticeToast } from "../utils/rowCapNoticeToast";
 import type { SourceType, Step } from "./AddSourceModalTypes";
 
 // The create/preview handlers of `AddSourceModal`, extracted verbatim from its body as one helper hook
@@ -103,6 +104,12 @@ export function useAddSourceModalHandlers({
     onClose();
   }
 
+  // HEL-2225: a create answer's `rowCapNotice` stays as a warning after the modal closes. No-op when the answer carries none.
+  function pushRowCapNotice(notice: string | undefined) {
+    const toast = rowCapNoticeToast(notice);
+    if (toast) pushToast(toast);
+  }
+
   async function handlePreview(event: FormEvent) {
     event.preventDefault();
     if (!name.trim()) {
@@ -167,12 +174,13 @@ export function useAddSourceModalHandlers({
           setIsLoading(false);
           return;
         }
-        const { source } = await createRestSource(
+        const { source, rowCapNotice } = await createRestSource(
           name.trim(),
           restForm.buildRestSourceConfig(),
           fields,
         );
         finishCreate(source);
+        pushRowCapNotice(rowCapNotice);
       } else {
         // HEL-893: `createCsvFromFields` forces every field to `string`, so the UI can never
         // submit a non-string CSV type override even if the disabled Select is bypassed.
@@ -233,8 +241,14 @@ export function useAddSourceModalHandlers({
     setIsLoading(true);
     setError(null);
     try {
-      const created = await dispatch(createBigQuerySource({ name: sourceName, config })).unwrap();
-      finishCreate(created, { toast: false });
+      const action = await dispatch(createBigQuerySource({ name: sourceName, config }));
+      // Not `.unwrap()`: it drops the action's `meta`, where the create answer's `rowCapNotice` rides.
+      if (createBigQuerySource.fulfilled.match(action)) {
+        finishCreate(action.payload, { toast: false });
+        pushRowCapNotice(action.meta.rowCapNotice);
+      } else if (createBigQuerySource.rejected.match(action)) {
+        throw action.payload || action.error.message || "Failed to create BigQuery source.";
+      }
     } catch (err: unknown) {
       setError(
         typeof err === "string" && err

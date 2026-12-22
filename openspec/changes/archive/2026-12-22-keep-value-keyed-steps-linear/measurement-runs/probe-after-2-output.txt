@@ -1,0 +1,122 @@
+PROBE aggregate group by: 4000 same-hash strings           runs      19.9       7.1       5.2 median       7.1 spread      14.6 ms
+PROBE aggregate group by: 4000 ordinary strings            runs       7.0       3.5       3.1 median       3.5 spread       3.9 ms
+PROBE aggregate count_distinct: 4000 same-hash strings     runs       2.7       2.8       3.4 median       2.8 spread       0.6 ms
+PROBE aggregate count_distinct: 4000 ordinary strings      runs       2.4       2.4       2.4 median       2.4 spread       0.0 ms
+PROBE groupby: 4000 same-hash strings                      runs       3.8       3.6       3.8 median       3.8 spread       0.2 ms
+PROBE groupby: 4000 ordinary strings                       runs       2.8       2.6       2.0 median       2.6 spread       0.8 ms
+PROBE pivot index: 4000 same-hash strings                  runs       7.0       6.7       6.2 median       6.7 spread       0.8 ms
+PROBE pivot index: 4000 ordinary strings                   runs       6.0       5.2       5.1 median       5.2 spread       0.9 ms
+PROBE window partition: 4000 same-hash strings             runs       4.6       3.9       3.5 median       3.9 spread       1.1 ms
+PROBE window partition: 4000 ordinary strings              runs       2.4       2.4       2.8 median       2.4 spread       0.4 ms
+PROBE dedupe first: 4000 same-hash strings                 runs       1.7       1.8       2.1 median       1.8 spread       0.4 ms
+PROBE dedupe first: 4000 ordinary strings                  runs       0.7       0.9       0.9 median       0.9 spread       0.3 ms
+PROBE dedupe last: 4000 same-hash strings                  runs       2.5       2.4       2.1 median       2.4 spread       0.4 ms
+PROBE dedupe last: 4000 ordinary strings                   runs       1.1       1.0       1.4 median       1.1 spread       0.3 ms
+PROBE dedupe whole row: 4000 same-hash strings             runs       6.5       4.8       4.0 median       4.8 spread       2.5 ms
+PROBE dedupe whole row: 4000 ordinary strings              runs       0.8       0.8       0.7 median       0.8 spread       0.0 ms
+PROBE join inner: 4000 same-hash strings                   runs       7.7       5.2       5.1 median       5.2 spread       2.7 ms
+PROBE join inner: 4000 ordinary strings                    runs       2.6       2.5       2.7 median       2.6 spread       0.3 ms
+PROBE join left (row cap): 4000 same-hash strings          runs       5.3       5.1       5.6 median       5.3 spread       0.5 ms
+PROBE join left (row cap): 4000 ordinary strings           runs       3.0       3.0       2.6 median       3.0 spread       0.3 ms
+PROBE lookup: 4000 same-hash strings                       runs       4.7       5.6       7.0 median       5.6 spread       2.3 ms
+PROBE lookup: 4000 ordinary strings                        runs       5.0       3.4       2.5 median       3.4 spread       2.5 ms
+PROBE fillnull mode: 4000 same-hash strings                runs       1.8       1.5       1.4 median       1.5 spread       0.3 ms
+PROBE fillnull mode: 4000 ordinary strings                 runs       0.8       0.8       0.7 median       0.8 spread       0.1 ms
+PROBE assert unique: 4000 same-hash strings                runs       1.6       1.3       1.3 median       1.3 spread       0.4 ms
+PROBE assert unique: 4000 ordinary strings                 runs       0.5       0.5       0.4 median       0.5 spread       0.0 ms
+PROBE pivot column: 4000 same-hash strings                 runs      49.2      45.4      41.7 median      45.4 spread       7.6 ms
+PROBE pivot column: 4000 ordinary strings                  runs       1.6       1.8       1.7 median       1.7 spread       0.2 ms
+PROBE aggregate group by: 4000 same-hash Longs             runs       7.1       6.1       3.4 median       6.1 spread       3.7 ms
+PROBE join inner: 4000 same-hash Longs                     runs      12.2       4.4       4.0 median       4.4 spread       8.2 ms
+PROBE aggregate group by: 8000 same-hash strings           runs       5.3       4.8       4.8 median       4.8 spread       0.4 ms
+PROBE aggregate group by: 8000 ordinary strings            runs       4.9       4.8       3.6 median       4.8 spread       1.4 ms
+PROBE aggregate count_distinct: 8000 same-hash strings     runs       3.0       2.8       2.9 median       2.9 spread       0.3 ms
+PROBE aggregate count_distinct: 8000 ordinary strings      runs       1.1       1.0       1.1 median       1.1 spread       0.1 ms
+PROBE groupby: 8000 same-hash strings                      runs       4.2       4.1       3.8 median       4.1 spread       0.4 ms
+PROBE groupby: 8000 ordinary strings                       runs       2.5       2.3       2.2 median       2.3 spread       0.3 ms
+PROBE pivot index: 8000 same-hash strings                  runs       6.2       6.4       6.0 median       6.2 spread       0.4 ms
+PROBE pivot index: 8000 ordinary strings                   runs       5.7       4.6       4.2 median       4.6 spread       1.6 ms
+PROBE window partition: 8000 same-hash strings             runs       4.8       5.7       5.5 median       5.5 spread       0.9 ms
+PROBE window partition: 8000 ordinary strings              runs       3.0       2.5       2.5 median       2.5 spread       0.5 ms
+PROBE dedupe first: 8000 same-hash strings                 runs       3.8       3.7       3.3 median       3.7 spread       0.5 ms
+PROBE dedupe first: 8000 ordinary strings                  runs       1.0       1.0       1.0 median       1.0 spread       0.0 ms
+PROBE dedupe last: 8000 same-hash strings                  runs       4.1       4.2       4.6 median       4.2 spread       0.5 ms
+PROBE dedupe last: 8000 ordinary strings                   runs       2.0       1.6       1.7 median       1.7 spread       0.4 ms
+PROBE dedupe whole row: 8000 same-hash strings             runs       7.2       7.7       7.0 median       7.2 spread       0.7 ms
+PROBE dedupe whole row: 8000 ordinary strings              runs       1.2       1.3       1.4 median       1.3 spread       0.2 ms
+PROBE join inner: 8000 same-hash strings                   runs       7.6       7.7       7.8 median       7.7 spread       0.1 ms
+PROBE join inner: 8000 ordinary strings                    runs       4.2       4.0       4.3 median       4.2 spread       0.3 ms
+PROBE join left (row cap): 8000 same-hash strings          runs       9.4       9.8       9.7 median       9.7 spread       0.4 ms
+PROBE join left (row cap): 8000 ordinary strings           runs       4.9       4.3       4.4 median       4.4 spread       0.6 ms
+PROBE lookup: 8000 same-hash strings                       runs       7.5       7.5       7.1 median       7.5 spread       0.4 ms
+PROBE lookup: 8000 ordinary strings                        runs       3.7       3.5       3.5 median       3.5 spread       0.3 ms
+PROBE fillnull mode: 8000 same-hash strings                runs       3.0       2.8       2.9 median       2.9 spread       0.2 ms
+PROBE fillnull mode: 8000 ordinary strings                 runs       1.2       1.2       1.1 median       1.2 spread       0.1 ms
+PROBE assert unique: 8000 same-hash strings                runs       3.0       2.8       2.7 median       2.8 spread       0.2 ms
+PROBE assert unique: 8000 ordinary strings                 runs       0.9       0.8       0.8 median       0.8 spread       0.1 ms
+PROBE pivot column: 8000 same-hash strings                 runs     174.5     173.7     174.0 median     174.0 spread       0.8 ms
+PROBE pivot column: 8000 ordinary strings                  runs       3.3       3.3       3.1 median       3.3 spread       0.2 ms
+PROBE aggregate group by: 8000 same-hash Longs             runs       4.8       5.1       4.8 median       4.8 spread       0.3 ms
+PROBE join inner: 8000 same-hash Longs                     runs       7.7       7.1       7.0 median       7.1 spread       0.7 ms
+PROBE aggregate group by: 16000 same-hash strings          runs      10.1       9.9      10.1 median      10.1 spread       0.2 ms
+PROBE aggregate group by: 16000 ordinary strings           runs      12.7       9.2      10.1 median      10.1 spread       3.5 ms
+PROBE aggregate count_distinct: 16000 same-hash strings    runs       5.9       5.9       6.3 median       5.9 spread       0.3 ms
+PROBE aggregate count_distinct: 16000 ordinary strings     runs       2.2       1.9       3.2 median       2.2 spread       1.3 ms
+PROBE groupby: 16000 same-hash strings                     runs       9.3       8.3       8.1 median       8.3 spread       1.2 ms
+PROBE groupby: 16000 ordinary strings                      runs       5.3       5.2       5.4 median       5.3 spread       0.2 ms
+PROBE pivot index: 16000 same-hash strings                 runs      27.9      13.3      12.2 median      13.3 spread      15.7 ms
+PROBE pivot index: 16000 ordinary strings                  runs      11.6      12.1      14.6 median      12.1 spread       3.0 ms
+PROBE window partition: 16000 same-hash strings            runs      10.4      10.4      15.9 median      10.4 spread       5.5 ms
+PROBE window partition: 16000 ordinary strings             runs       7.0       5.1       6.1 median       6.1 spread       2.0 ms
+PROBE dedupe first: 16000 same-hash strings                runs      11.9       7.2       7.5 median       7.5 spread       4.7 ms
+PROBE dedupe first: 16000 ordinary strings                 runs       1.9       1.9       2.1 median       1.9 spread       0.2 ms
+PROBE dedupe last: 16000 same-hash strings                 runs       8.3       8.0       8.1 median       8.1 spread       0.3 ms
+PROBE dedupe last: 16000 ordinary strings                  runs       2.7       2.5       2.6 median       2.6 spread       0.2 ms
+PROBE dedupe whole row: 16000 same-hash strings            runs      14.9      15.1      16.2 median      15.1 spread       1.4 ms
+PROBE dedupe whole row: 16000 ordinary strings             runs       3.2       3.3       2.7 median       3.2 spread       0.6 ms
+PROBE join inner: 16000 same-hash strings                  runs      17.2      16.4      16.4 median      16.4 spread       0.8 ms
+PROBE join inner: 16000 ordinary strings                   runs       8.2       8.0       7.9 median       8.0 spread       0.3 ms
+PROBE join left (row cap): 16000 same-hash strings         runs      18.1      18.9      18.5 median      18.5 spread       0.8 ms
+PROBE join left (row cap): 16000 ordinary strings          runs       8.7       8.5       8.4 median       8.5 spread       0.3 ms
+PROBE lookup: 16000 same-hash strings                      runs      15.4      16.3      15.5 median      15.5 spread       0.9 ms
+PROBE lookup: 16000 ordinary strings                       runs       7.4       7.9       7.7 median       7.7 spread       0.4 ms
+PROBE fillnull mode: 16000 same-hash strings               runs       5.9       5.9       5.7 median       5.9 spread       0.2 ms
+PROBE fillnull mode: 16000 ordinary strings                runs       1.9       1.9       2.2 median       1.9 spread       0.3 ms
+PROBE assert unique: 16000 same-hash strings               runs       5.4       5.6       5.5 median       5.5 spread       0.2 ms
+PROBE assert unique: 16000 ordinary strings                runs       1.6       1.6       2.2 median       1.6 spread       0.6 ms
+PROBE pivot column: 16000 same-hash strings                runs     690.4     709.0     699.8 median     699.8 spread      18.5 ms
+PROBE pivot column: 16000 ordinary strings                 runs       6.4       7.0       6.7 median       6.7 spread       0.6 ms
+PROBE aggregate group by: 16000 same-hash Longs            runs       9.8      10.0      10.0 median      10.0 spread       0.2 ms
+PROBE join inner: 16000 same-hash Longs                    runs      14.1      14.1      14.2 median      14.1 spread       0.1 ms
+PROBE pivot names as a Map: 4000 same-hash values          runs      38.6      37.9      37.8 median      37.9 spread       0.8 ms
+PROBE pivot names as a Map: 4000 ordinary values           runs       0.4       0.5       0.4 median       0.4 spread       0.1 ms
+PROBE pivot names as a Map: 8000 same-hash values          runs     153.2     154.1     164.3 median     154.1 spread      11.1 ms
+PROBE pivot names as a Map: 8000 ordinary values           runs       0.9       0.9       0.9 median       0.9 spread       0.0 ms
+PROBE pivot names as a Map: 16000 same-hash values         runs     655.9     624.8     625.5 median     625.5 spread      31.2 ms
+PROBE pivot names as a Map: 16000 ordinary values          runs       1.9       2.0       1.8 median       1.9 spread       0.1 ms
+PROBE aggregate group by: ordinary table 100000 rows 1000 groups runs      22.7      21.0      21.1      17.4      17.3 median      21.0 spread       5.5 ms
+PROBE aggregate count_distinct: ordinary table 100000 rows 1000 groups runs      12.0      13.1      13.2      13.1      15.4 median      13.1 spread       3.4 ms
+PROBE groupby: ordinary table 100000 rows 1000 groups      runs      16.9      15.8      17.5      21.4      19.0 median      17.5 spread       5.6 ms
+PROBE pivot index: ordinary table 100000 rows 1000 groups  runs      22.9      19.1      20.0      19.7      19.6 median      19.7 spread       3.8 ms
+PROBE window partition: ordinary table 100000 rows 1000 groups runs      71.4      57.4      53.0      54.3      52.1 median      54.3 spread      19.3 ms
+PROBE dedupe first: ordinary table 100000 rows 1000 groups runs      10.5      10.9      11.7      11.5      10.7 median      10.9 spread       1.2 ms
+PROBE dedupe last: ordinary table 100000 rows 1000 groups  runs      19.3      13.0      13.9      13.4      13.3 median      13.4 spread       6.3 ms
+PROBE dedupe whole row: ordinary table 100000 rows 1000 groups runs      14.6      15.9      14.8      13.8      13.1 median      14.6 spread       2.7 ms
+PROBE join inner: ordinary table 100000 rows 1000 groups   runs      38.7      41.1      38.8      37.7      38.2 median      38.7 spread       3.4 ms
+PROBE join left (row cap): ordinary table 100000 rows 1000 groups runs      44.8      41.2      41.1      40.9      43.0 median      41.2 spread       3.9 ms
+PROBE lookup: ordinary table 100000 rows 1000 groups       runs      37.9      37.4      39.4      40.8      38.0 median      38.0 spread       3.4 ms
+PROBE fillnull mode: ordinary table 100000 rows 1000 groups runs      10.1      10.2      11.3      11.8      11.2 median      11.2 spread       1.7 ms
+PROBE assert unique: ordinary table 100000 rows 1000 groups runs       9.6       9.7       9.2      11.5      10.2 median       9.7 spread       2.3 ms
+PROBE aggregate group by: ordinary table 100000 rows 100000 groups runs      95.7      73.4      75.4      80.4      79.4 median      79.4 spread      22.3 ms
+PROBE aggregate count_distinct: ordinary table 100000 rows 100000 groups runs      17.0      14.0      13.1      13.4      13.5 median      13.5 spread       4.0 ms
+PROBE groupby: ordinary table 100000 rows 100000 groups    runs      58.3      70.0      50.7      59.2      60.6 median      59.2 spread      19.3 ms
+PROBE pivot index: ordinary table 100000 rows 100000 groups runs      88.1      83.1      94.5      85.4      93.3 median      88.1 spread      11.4 ms
+PROBE window partition: ordinary table 100000 rows 100000 groups runs      55.7      62.5      61.7      66.7      63.2 median      62.5 spread      11.0 ms
+PROBE dedupe first: ordinary table 100000 rows 100000 groups runs      16.7      13.8      14.1      14.0      13.9 median      14.0 spread       2.9 ms
+PROBE dedupe last: ordinary table 100000 rows 100000 groups runs      22.3      22.1      24.7      24.8      24.3 median      24.3 spread       2.7 ms
+PROBE dedupe whole row: ordinary table 100000 rows 100000 groups runs      21.8      24.2      22.8      20.8      22.1 median      22.1 spread       3.4 ms
+PROBE join inner: ordinary table 100000 rows 100000 groups runs      64.1      71.5      62.6      61.3      64.8 median      64.1 spread      10.2 ms
+PROBE join left (row cap): ordinary table 100000 rows 100000 groups runs      61.3      71.3      70.2      67.2      64.5 median      67.2 spread      10.0 ms
+PROBE lookup: ordinary table 100000 rows 100000 groups     runs      52.5      56.8      51.4      53.2      47.5 median      52.5 spread       9.3 ms
+PROBE fillnull mode: ordinary table 100000 rows 100000 groups runs      14.7      13.6      13.1      13.4      13.2 median      13.4 spread       1.7 ms
+PROBE assert unique: ordinary table 100000 rows 100000 groups runs      11.0      10.8      10.9      11.3      10.6 median      10.9 spread       0.7 ms

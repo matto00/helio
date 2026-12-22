@@ -1,0 +1,220 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedDifferentialSpec:
+[info] aggregate
+[info] - should give today's rows in today's order for any values
+[info] groupby
+[info] - should give today's rows in today's order for any values
+[info] pivot
+[info] - should give today's rows, columns and order for any values
+[info] dedupe
+[info] - should keep today's rows for any values, first or last, one key or whole rows
+[info] window
+[info] - should number rows in today's partitions for any values
+[info] fillnull mode
+[info] - should fill with today's mode (the first of equally frequent values) for any values
+[info] assert unique
+[info] - should count today's duplicates for any values
+[info] join
+08:27:13,025 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:27:13,026 |-INFO in ch.qos.logback.classic.util.ContextInitializer@14428ec8 - No custom configurators were discovered as a service.
+08:27:13,026 |-INFO in ch.qos.logback.classic.util.ContextInitializer@14428ec8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:13,026 |-INFO in ch.qos.logback.classic.util.ContextInitializer@14428ec8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:13,028 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:27:13,035 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:27:13,087 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:27:13,091 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@474809dd - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:27:13,091 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:27:13,097 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:27:13,099 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@474809dd - value "plain" substituted for "${LOG_APPENDER}"
+08:27:13,100 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:27:13,100 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:27:13,100 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:27:13,105 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:27:13,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:27:13,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:27:13,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:27:13,128 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@474809dd - value "INFO" substituted for "${LOG_LEVEL}"
+08:27:13,128 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:27:13,129 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@474809dd - value "plain" substituted for "${LOG_APPENDER}"
+08:27:13,129 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:27:13,129 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@9d2a9cd - End of configuration.
+08:27:13,129 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@30982571 - Registering current configuration as safe fallback point
+08:27:13,133 |-INFO in ch.qos.logback.classic.util.ContextInitializer@14428ec8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 103 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match today's right rows, in today's order, for any values
+[info] lookup
+[info] - should bring today's first matching row for any values
+[info] any step over many groups
+[info] - should give today's order when thousands of different values spread over the hash trie
+[info] the generated inputs
+[info] - should reach crowded hash codes, NaN boxes and mixed equal numbers (guard: the differential is not vacuous)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueGroupsSpec:
+[info] a group
+[info] - should hold the keys that are == (an Int, a Long, a Double and a BigDecimal of one value)
+[info] - should be keyed by the first instance seen (a Long, then a Double of one value)
+[info] - should be keyed by the first instance seen when the Double comes first
+[info] - should hold null keys
+[info] - should keep a NaN box apart from every other NaN box, and find a box again
+[info] - should hold BigDecimal("0.1") with 0.1d, and keep 1.1f apart from 1.1d
+[info] - should hold a Float and a Double of one value, and BigDecimal of a fraction
+[info] - should keep a java.math.BigDecimal apart from every other number, and apart from other scales
+[info] - should hold 1, 1L, 1.0 and BigDecimal(1) in one group among strings of the same ##, in input order
+[info] - should hold a List and a Vector of one content, and keep a Tuple1 apart
+[info] - should hold -0.0 with 0.0 and 0
+[info] - should hold maps and sets that are == however they were built
+[info] - should hold whole doubles beyond 2^53 with the Long of the same value (one ##)
+[info] - should keep a Long beyond 2^53 apart from a different Double
+[info] the groups past the point where a hash code is crowded
+[info] - should give the same groups as before it, 8 keys and 9 keys of one ## (guard at the boundary)
+[info] ValueGroups
+[info] - should give the groups in the order groupBy iterates them
+[info] - should count distinct values as a Set does, and leave null out
+[info] - should count each value and keep the first among equal counts
+[info] - should give the groups in first-seen order across crowded and single hash codes
+[info] - should find a key that is not there as null, and find one that is
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedSameHashSpec:
+[info] the values themselves
+[info] - should be distinct and share one hash code (guard)
+[info] - should be distinct, at most two to a hash code, and share one bucket of a hashed collection (guard)
+[info] each value-keyed step
+[info] - should run aggregate group by over values that share one hash code in about the time of ordinary values
+[info] - should run aggregate count_distinct over values that share one hash code in about the time of ordinary values
+[info] - should run groupby over values that share one hash code in about the time of ordinary values
+[info] - should run pivot index over values that share one hash code in about the time of ordinary values
+[info] - should run window partition over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe first over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe last over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe whole row over values that share one hash code in about the time of ordinary values
+08:27:19,110 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:27:19,110 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5e681f62 - No custom configurators were discovered as a service.
+08:27:19,110 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5e681f62 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:19,111 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5e681f62 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:19,112 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:27:19,113 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:27:19,153 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:27:19,155 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@34567a3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:27:19,155 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:27:19,160 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:27:19,161 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@34567a3 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:19,161 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:27:19,161 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:27:19,161 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:27:19,165 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:27:19,181 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:27:19,181 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:27:19,181 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:27:19,181 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@34567a3 - value "INFO" substituted for "${LOG_LEVEL}"
+08:27:19,181 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:27:19,182 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@34567a3 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:19,182 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:27:19,182 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1676f646 - End of configuration.
+08:27:19,182 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1f0d22bc - Registering current configuration as safe fallback point
+08:27:19,184 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5e681f62 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 71 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should run join inner over values that share one hash code in about the time of ordinary values
+[info] - should run join left (row cap) over values that share one hash code in about the time of ordinary values
+[info] - should run lookup over values that share one hash code in about the time of ordinary values
+[info] - should run fillnull mode over values that share one hash code in about the time of ordinary values
+[info] - should run assert unique over values that share one hash code in about the time of ordinary values
+[info] - should group by Long values that share one hash code in about the time of ordinary values
+[info] a join
+[info] - should match values whose hash codes are different but share one bucket in about the time of ordinary values
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedNumberPairsSpec:
+[info] the premises of the pairs
+[info] - should hold: the R pair is == with one ## and different values, the H pair is == with two ##
+[info] an R pair
+[info] - should be one group while its ## holds 8 keys or fewer, as before
+[info] - should split exactly when 9 keys already hold the ## as the second member arrives (the threshold, off-by-one guard) *** FAILED ***
+[info]   9 was not equal to 10 (ValueKeyedNumberPairsSpec.scala:78)
+[info] - should be two groups when its ## holds 9 keys or more (chosen values only)
+08:27:20,144 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:27:20,145 |-INFO in ch.qos.logback.classic.util.ContextInitializer@505c97b0 - No custom configurators were discovered as a service.
+08:27:20,145 |-INFO in ch.qos.logback.classic.util.ContextInitializer@505c97b0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:20,145 |-INFO in ch.qos.logback.classic.util.ContextInitializer@505c97b0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:20,147 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:27:20,149 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:27:20,191 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:27:20,197 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@756a939 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:27:20,197 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:27:20,204 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:27:20,205 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@756a939 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:20,205 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:27:20,205 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:27:20,205 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:27:20,210 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:27:20,228 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:27:20,228 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:27:20,228 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:27:20,228 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@756a939 - value "INFO" substituted for "${LOG_LEVEL}"
+08:27:20,228 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:27:20,228 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@756a939 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:20,228 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:27:20,229 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@55ecface - End of configuration.
+08:27:20,229 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7d9f6b4f - Registering current configuration as safe fallback point
+08:27:20,232 |-INFO in ch.qos.logback.classic.util.ContextInitializer@505c97b0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 84 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match in a lookup while its ## holds 8 keys or fewer, and not when it holds 9 or more
+[info] count_distinct
+[info] - should count a Long, a Double and a BigDecimal of 2^60 as one value, as groupBy and distinct do (today's toSet could count them as three; chosen values only)
+[info] an H pair
+[info] - should be two groups, as before
+[info] - should never match in a join (inner and left) or in a lookup
+[info] - should never match when it is an exactly equal BigDecimal and Double
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedFixtureSpec:
+[info] the finance template
+08:27:21,085 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+08:27:21,086 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8642aa - No custom configurators were discovered as a service.
+08:27:21,086 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8642aa - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:21,087 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8642aa - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+08:27:21,089 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+08:27:21,090 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/linear-value-keyed-steps/HEL-2222/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+08:27:21,134 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+08:27:21,137 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5c6273c1 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+08:27:21,137 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+08:27:21,141 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+08:27:21,142 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5c6273c1 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:21,142 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+08:27:21,142 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+08:27:21,142 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+08:27:21,146 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+08:27:21,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+08:27:21,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+08:27:21,168 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+08:27:21,168 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5c6273c1 - value "INFO" substituted for "${LOG_LEVEL}"
+08:27:21,168 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+08:27:21,169 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5c6273c1 - value "plain" substituted for "${LOG_APPENDER}"
+08:27:21,169 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+08:27:21,169 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@29d09e2b - End of configuration.
+08:27:21,169 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@710afe6d - Registering current configuration as safe fallback point
+08:27:21,174 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8642aa - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 84 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the founder template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the ops template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the streamer template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 12 seconds, 463 milliseconds.
+[info] Total number of tests run: 61
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 60, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.ValueKeyedNumberPairsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 14 s, cache 93%, 31 disk cache hits, 2 onsite tasks

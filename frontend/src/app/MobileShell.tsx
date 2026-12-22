@@ -42,7 +42,7 @@ export function MobileShell({ isMobileNavSheetOpen, onClose }: MobileShellProps)
     <>
       {/* Phone-only section nav — hidden >=768px via BottomNav.css; every
           protected route renders it so no route is a navigation trap
-          (notes/mobile-pwa-handoff.md §W3.3). */}
+          (docs/mobile-pwa-handoff.md §W3.3). */}
       <BottomNav />
       <MobileNavSheet
         open={isMobileNavSheetOpen}

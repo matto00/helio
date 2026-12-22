@@ -38,11 +38,11 @@ const sqlConnector: Connector = {
   pending: false,
 };
 
-function renderField(items: Connector[]) {
+function renderField(items: Connector[], status: "succeeded" | "failed" = "succeeded") {
   const store = configureStore({
     reducer: { connectors: connectorsReducer },
     preloadedState: {
-      connectors: { items, status: "succeeded" as const, error: null, deleteConflict: {} },
+      connectors: { items, status, error: null, deleteConflict: {} },
     },
   });
   render(
@@ -72,5 +72,23 @@ describe("ConnectorSelectField kind filtering (HEL-845)", () => {
 
     expect(screen.queryByRole("combobox", { name: "Connector" })).not.toBeInTheDocument();
     expect(screen.getAllByText(/no REST Connector/i).length).toBeGreaterThan(0);
+  });
+});
+
+describe("ConnectorSelectField failed list (HEL-2213)", () => {
+  it("shows the failure with a Retry, not the empty state, when the list failed to load", () => {
+    renderField([], "failed");
+
+    expect(screen.getByText("Your connectors could not be loaded.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Retry" })).toBeInTheDocument();
+    expect(screen.queryByText(/No REST Connector yet/)).not.toBeInTheDocument();
+  });
+
+  it("shows the empty state and no failure when the list loaded and is empty", () => {
+    renderField([]);
+
+    expect(screen.getByText(/No REST Connector yet/)).toBeInTheDocument();
+    expect(screen.queryByText("Your connectors could not be loaded.")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
   });
 });

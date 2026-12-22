@@ -1,0 +1,24 @@
+package com.helio.probe
+
+import com.helio.testsupport.ValueKeyedSites
+import org.scalatest.wordspec.AnyWordSpec
+
+/** HEL-2222 task 3.3: ordinary throughput only, 15 runs per row (the main probe takes 5), for the rows whose 5-run medians moved by more than the noise. */
+class Hel2222Throughput extends AnyWordSpec {
+  "probe" should {
+    "measure" in {
+      val tables = Seq(("1000 groups", ValueKeyedSites.ordinaryColumn(100000, 1000)), ("100000 groups", ValueKeyedSites.ordinaryColumn(100000, 100000)))
+      (1 to 3).foreach(_ => ValueKeyedSites.sites.foreach(_.run(ValueKeyedSites.ordinaryColumn(20000, 2000))))
+      for ((name, keys) <- tables; site <- ValueKeyedSites.sites) {
+        val ms = Vector.fill(15) {
+          System.gc()
+          val t = System.nanoTime()
+          site.run(keys)
+          (System.nanoTime() - t) / 1e6
+        }
+        val sorted = ms.sorted
+        println(f"PROBE ${site.name}: ordinary $name%-14s median ${sorted(7)}%9.1f min ${sorted.head}%9.1f spread ${sorted.last - sorted.head}%9.1f ms (15 runs)")
+      }
+    }
+  }
+}

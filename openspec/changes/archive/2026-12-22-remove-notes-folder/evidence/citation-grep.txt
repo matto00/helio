@@ -1,0 +1,33 @@
+docs/README.md:12:(`mobile-pwa-handoff.md`), plus `superpowers/` (design/planning artifacts)
+e2e/README.md:296:`e2e/device-plans/*.devplan.ts` run the Android Chrome equivalent of `docs/mobile-pwa-handoff.md` section 6 in Pixel 7
+e2e/device-plans/hel450-android-chrome.devplan.ts:24:// HEL-450: the Android Chrome emulation run of docs/mobile-pwa-handoff.md section 6, items 1, 2, 3 (in-tab parts),
+frontend/app.html:29:    <!-- PWA / iOS installability (HEL-300, docs/mobile-pwa-handoff.md W1).
+frontend/pwa-assets.config.ts:3:// PWA icon generation (HEL-300 / docs/mobile-pwa-handoff.md W1).
+frontend/src/app/App.mobile.css:156:     save-now) are out of scope for the phone viewer (docs/mobile-pwa-handoff.md
+frontend/src/app/App.mobile.css:169:     (docs/mobile-pwa-handoff.md §W3.0). */
+frontend/src/app/App.navigation.test.tsx:274:  // docs/mobile-pwa-handoff.md §W3.3 ("every section is a picker, never a
+frontend/src/app/CommandBar.tsx:166:            control + MobileNavSheet per docs/mobile-pwa-handoff.md
+frontend/src/app/MobileShell.tsx:45:          (docs/mobile-pwa-handoff.md §W3.3). */}
+frontend/src/features/dashboards/ui/ProposalReview.test.tsx:190:    fireEvent.click(screen.getByRole("button", { name: /remove panel notes/i }));
+frontend/src/features/panels/hooks/useLayoutSave.ts:7:// docs/mobile-pwa-handoff.md, the binding spec). On mount it registers
+frontend/src/features/panels/hooks/usePanelUpdatesFlush.ts:20:// docs/mobile-pwa-handoff.md, the binding spec).
+frontend/src/features/panels/ui/grid/DesktopPanelGrid.tsx:11:// (hazard §4.1 of docs/mobile-pwa-handoff.md). `useLayoutSave` registers its
+frontend/src/features/panels/ui/grid/MobilePanelStack.tsx:5:// docs/mobile-pwa-handoff.md, the binding spec): this file never imports
+frontend/src/features/panels/ui/grid/PanelGrid.tsx:60: * of docs/mobile-pwa-handoff.md (the binding spec).
+frontend/src/features/panels/ui/grid/mobilePanelHeights.ts:2:// of docs/mobile-pwa-handoff.md — the binding spec). Pure and unit-testable
+frontend/src/pwaConfig.ts:6: * PWA manifest + service-worker config (HEL-300, docs/mobile-pwa-handoff.md W1/W2).
+frontend/src/shared/chrome/BottomNav.tsx:14: * a stylesheet change, not a rewrite. See `docs/mobile-pwa-handoff.md` §W3.1.
+frontend/src/shared/chrome/MobileNavSheet.tsx:24: * mechanism, not two, per `docs/mobile-pwa-handoff.md` §W3.2/§W3.3.
+scripts/check-no-credential-in-agent-surface.mjs:92:// `deliverySecret` check (HEL-2231 removed `notes` with the `notes/` folder;
+scripts/release/backfill-tags.sh:35:  NOTES="$OUT/notes/${TAG}.md"
+scripts/release/backfill-tags.sh:53:echo "Review: $OUT/REVIEW.md and $OUT/notes/"
+scripts/check-no-credential-in-agent-surface-selftest/paths.mjs:16:// three new cases, run in this fixed order: (1) helio-mcp secret literal,
+scripts/check-no-credential-in-agent-surface-selftest/paths.mjs:67:// (openspec/) and `docs`; HEL-2231 removed the `notes` one). Following design.md Decision 2a: the
+scripts/check-no-credential-in-agent-surface.mjs:27:// file, including the file-list lookup itself. This closes three siblings
+scripts/check-no-credential-in-agent-surface.mjs:91:// HEL-846 added the `delivery-evidence`/`docs`/`notes` surfaces and the
+scripts/check-no-credential-in-agent-surface.mjs:92:// `deliverySecret` check (HEL-2231 removed `notes` with the `notes/` folder;
+scripts/check-no-credential-in-agent-surface.mjs:112:// A directory in none of the three fails the gate loudly. This is what
+scripts/check-no-credential-in-agent-surface.mjs:185:// HEL-956's own review found three residual "silence reads as green" paths
+scripts/check-no-credential-in-agent-surface.mjs:188:// all three, plus a fourth found by its own design gate:
+scripts/check-no-credential-in-agent-surface.mjs:201:// These are DIFFERENT from, and do not replace, the three unrelated,
+scripts/check-no-credential-in-agent-surface/run.mjs:81:  // none of the three may silently mask another (see `computeDriftErrors`'s

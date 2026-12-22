@@ -94,6 +94,14 @@ class ConnectorCredentialRepository(ctx: DbContext, secretBackend: EncryptedSecr
         }
     }
 
+  /** HEL-2228: DBIO-level "does this row hold a non-empty secret", composable into a caller's transaction. Returns a boolean only, never
+   *  the value. A missing row is `false`; a row that cannot be decrypted counts as holding a secret (`true`), so it is retired, not kept. */
+  def holdsSecretAction(id: ConnectorCredentialId): DBIO[Boolean] =
+    credentials.filter(_.id === UUID.fromString(id.value)).result.headOption.map {
+      case None      => false
+      case Some(row) => secretBackend.decrypt(toPayload(row)).fold(_ => true, _.nonEmpty)
+    }
+
   def delete(id: ConnectorCredentialId, userId: UserId): Future[Boolean] =
     ctx.withUserContext(userId.value)(deleteAction(id)).map(_ > 0)
 

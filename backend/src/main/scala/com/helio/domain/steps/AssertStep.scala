@@ -194,8 +194,8 @@ object AssertStep {
    *  another NULL for uniqueness purposes). */
   private def evalUnique(rows: Seq[PipelineRowJson.Row], rule: AssertRule): AssertionResult =
     requireField(rule) { field =>
-      val nonNullValues  = rows.flatMap(row => Option(row.getOrElse(field, null)))
-      val duplicateCount = nonNullValues.size - nonNullValues.distinct.size
+      val values         = ValueGroups.counted(rows)(_.getOrElse(field, null))
+      val duplicateCount = values.total - values.size
       result(rule, Some(field), passed = duplicateCount == 0, observed = s"$duplicateCount duplicate value(s)",
         failureMessage = s"Field '$field' has $duplicateCount duplicate value(s)")
     }

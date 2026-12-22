@@ -1,0 +1,99 @@
+package com.helio.probe
+
+import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStepId}
+import com.helio.domain.steps._
+import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.testsupport.ValueKeyedSites
+import org.scalatest.wordspec.AnyWordSpec
+import spray.json.JsObject
+
+import java.time.Instant
+import scala.concurrent.duration.DurationInt
+import scala.concurrent.{Await, ExecutionContext, Future}
+
+/** HEL-2222 task 3.3: ordinary throughput of each changed step against today's implementation of it (`OldValueKeyedSteps`, the oracle of the differential test),
+ *  in ONE JVM, alternating old and new 25 times per row, so both see the same machine state (other lanes share this machine and its load changes between runs).
+ *  Prints each median and the median of the per-pair ratios new / old. */
+class Hel2222Paired extends AnyWordSpec {
+  private type Row = Map[String, Any]
+  private implicit val ec: ExecutionContext = ExecutionContext.global
+  private val now                           = Instant.now()
+
+  private def rowsOf(keys: Vector[Any]): Vector[Row] = keys.zipWithIndex.map { case (k, i) => Map[String, Any]("k" -> k, "x" -> i.toLong, "c" -> "a") }
+
+  private def ctx(lane: Seq[Row]): PipelineExecutionContext =
+    PipelineExecutionContext(
+      dataSourceRepo = new DataSourceRepository(null)(ec),
+      loadSource     = _ => Future.failed(new IllegalStateException("unused")),
+      resolveLane    = id => if (id == "r") Some(lane) else None
+    )
+
+  private def timeOf(work: => Int): Double = {
+    System.gc()
+    val t = System.nanoTime()
+    require(work >= 0)
+    (System.nanoTime() - t) / 1e6
+  }
+
+  private def median(xs: Seq[Double]): Double = xs.sorted.apply(xs.size / 2)
+
+  private def pair(label: String, old: => Int, now: => Int): Unit = {
+    (1 to 3).foreach { _ => old; now }
+    val times  = Vector.fill(25)((timeOf(old), timeOf(now)))
+    val ratios = times.map { case (o, n) => n / o }
+    println(f"PROBE $label%-44s old ${median(times.map(_._1))}%7.1f new ${median(times.map(_._2))}%7.1f ms  median pair ratio ${median(ratios)}%.2f")
+  }
+
+  private def sites(keys: Vector[Any], label: String): Unit = {
+    val rows   = rowsOf(keys)
+    val right  = keys.distinct.zipWithIndex.map { case (k, i) => Map[String, Any]("k" -> k, "v" -> i.toLong) }
+    val aggCfg = AggregateConfig(Vector(AggregateField("k", "string")), Vector(Aggregation("s", "sum", "x")))
+    val cdCfg  = AggregateConfig(Vector.empty, Vector(Aggregation("d", "count_distinct", "k")))
+    val gb     = GroupByConfig(Vector("k"), "x", "sum")
+    val pv     = PivotConfig(Vector("k"), "c", "x", "sum")
+    val wcfg   = WindowConfig(Vector("k"), Vector(SortKey("x", "asc")), "row_number", None, "n", None)
+    val wholes = keys.map(k => Map[String, Any]("k" -> k, "c" -> "a"))
+    val withNull = rows :+ Map[String, Any]("k" -> null, "x" -> -1L, "c" -> "a")
+    val mapping  = JoinColumnNaming.resolve(rows.flatMap(_.keys), right.flatMap(_.keys), "k")
+    val merge    = (l: Row, r: Row) => l ++ JoinColumnNaming.renameRightRow(r, mapping)
+    val joinStep = JoinStep(PipelineStepId("j"), PipelineId("p"), 0, JoinConfig(SecondaryInput.Lane("r"), "k", "inner"), now, now)
+    val lkMap    = JoinColumnNaming.resolveWithKey(rows.flatMap(_.keys).toSet, Vector("v"), None)
+    val lkStep   = LookupStep(PipelineStepId("l"), PipelineId("p"), 0, LookupConfig(SecondaryInput.Lane("r"), "k", "k", Vector("v")), now, now)
+    val lkBring  = (l: Row, m: Row) => l ++ Map(lkMap("v") -> m.getOrElse("v", null))
+    pair(s"aggregate group by: $label", OldValueKeyedSteps.aggregate(rows, aggCfg).size, AggregateStep(rows, aggCfg).size)
+    pair(s"aggregate count_distinct: $label", OldValueKeyedSteps.aggregate(rows, cdCfg).size, AggregateStep(rows, cdCfg).size)
+    pair(s"groupby: $label", OldValueKeyedSteps.groupBy(rows, gb).size, GroupByStep(rows, gb).size)
+    pair(s"pivot index: $label", OldValueKeyedSteps.pivot(rows, pv).size, PivotStep(rows, pv).size)
+    pair(s"window partition: $label", OldValueKeyedSteps.windowRowNumber(rows, Vector("k"), "x", "n").size, WindowStep(rows, wcfg).size)
+    Seq("first", "last").foreach { keep =>
+      val cfg = DedupeConfig(Vector("k"), keep)
+      pair(s"dedupe $keep: $label", OldValueKeyedSteps.dedupe(rows, cfg).size, DedupeStep(rows, cfg).size)
+    }
+    val whole = DedupeConfig(Vector.empty, "first")
+    pair(s"dedupe whole row: $label", OldValueKeyedSteps.dedupe(wholes, whole).size, DedupeStep(wholes, whole).size)
+    pair(s"fillnull mode: $label", OldValueKeyedSteps.fillMode(withNull, "k").size, FillNullStep(withNull, FillNullConfig(Vector("k"), "mode", None)).size)
+    pair(
+      s"assert unique: $label",
+      OldValueKeyedSteps.duplicateCount(rows, "k"),
+      AssertStep.evaluateRules(rows, Vector(AssertRule("unique", Some("k"), JsObject(), "error"))).size
+    )
+    pair(
+      s"join inner: $label",
+      OldValueKeyedSteps.join(rows, right, "k", inner = true, merge).size,
+      Await.result(joinStep.evaluate(rows, ctx(right)), 1.minute).size
+    )
+    pair(
+      s"lookup: $label",
+      OldValueKeyedSteps.lookup(rows, right, "k", "k", lkBring, l => l ++ Map(lkMap("v") -> (null: Any))).size,
+      Await.result(lkStep.evaluate(rows, ctx(right)), 1.minute).size
+    )
+  }
+
+  "probe" should {
+    "measure" in {
+      sites(ValueKeyedSites.ordinaryColumn(100000, 1000), "100000 rows 1000 groups")
+      sites(ValueKeyedSites.ordinaryColumn(100000, 100000), "100000 rows 100000 groups")
+      sites(ValueKeyedSites.ordinaryColumn(2000, 50), "2000 rows 50 groups")
+    }
+  }
+}

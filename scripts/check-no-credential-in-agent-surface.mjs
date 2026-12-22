@@ -49,7 +49,7 @@
 //
 // Generic token-shaped secret strings (`helio_pat_`, `sk-ant-`,
 // `*_KEY`/`*_SECRET`/`*_TOKEN` assignments) on the `delivery-evidence`/
-// `docs`/`notes` surfaces are caught by the `deliverySecret` check (HEL-846,
+// `docs` surfaces are caught by the `deliverySecret` check (HEL-846,
 // see below). This script's `mcp`-surface secret-literal check (added for
 // the `mcp` surface, see Decision 4a below) stays narrower and permanent —
 // scoped to `helio-mcp/**` only, where a real PAT client credential would
@@ -81,9 +81,6 @@
 //   docs               — docs/** (HEL-846)
 //                        include: allNonBinary
 //                        checks: deliverySecret
-//   notes              — notes/** (HEL-846)
-//                        include: allNonBinary
-//                        checks: deliverySecret
 //
 // The `mcp` surface deliberately does NOT get `importGraph` or
 // `credentialProp` (design.md Decision 3): `helio-mcp` declares fields
@@ -92,7 +89,8 @@
 // hunts for banned React components that cannot exist in an MCP server.
 //
 // HEL-846 added the `delivery-evidence`/`docs`/`notes` surfaces and the
-// `deliverySecret` check — the generic, token-shaped-secret backstop that
+// `deliverySecret` check (HEL-2231 removed `notes` with the `notes/` folder;
+// its one kept file now lives in `docs/`) — the generic, token-shaped-secret backstop that
 // this file's earlier surfaces' own comments and the `scripts`/`backend`
 // coverage-table entries used to point at as a FUTURE ticket. It is
 // implemented here now, not elsewhere: no sibling script, one more
@@ -104,7 +102,7 @@
 // Every top-level directory in the repo must classify into exactly one of:
 //   - COVERED   — a declared surface root is at/inside/beneath it and covers
 //                 the whole directory (today: `helio-mcp`, `openspec`,
-//                 `docs`, `notes`).
+//                 `docs`).
 //   - PARTIAL   — a declared surface root is beneath it but the rest is
 //                 deliberately not scanned; requires a `PARTIAL_COVERAGE`
 //                 entry naming the scanned subtree and why the rest isn't

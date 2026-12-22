@@ -149,8 +149,6 @@ The ticket-delivery agents are **bound to read** these canonical documents at th
 
 The orchestration system is provided by **Concertino** (`concertino.config.json` →
 `concertino sync` renders the `concertino-*` agents and `/concertino-deliver`).
-Design and architecture notes for the original in-repo system live in
-`notes/orchestration-iron-laws-handoff.md` (historical).
 
 ### Concertino's rendered files are gitignored — do not hand-edit them
 
