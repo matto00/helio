@@ -285,7 +285,7 @@ at propose time: `apply_patch_set` answers HTTP 200 with `failure: "control not 
 | `update_pipeline_step`    | `PATCH /api/pipeline-steps/:id`           | Edit a step's config and/or position in place (**HEL-328**) — no `type` field (immutable at the backend)                                                                                                                                                                                                        |
 | `teardown_resources`      | `POST /api/workspace/teardown`            | Bulk-delete every owned data source/pipeline/dashboard carrying a `tag` (**HEL-366**; dashboards added **HEL-907**); refuses the whole call on any out-of-batch dependent; `dryRun: true` previews without deleting                                                                                             |
 
-Each write tool returns the created resource's id so an agent can chain the
+Each write tool (`create_google_sheets_data_source`, off in production for now: [docs/google-sheets-tool.md](docs/google-sheets-tool.md)) returns the created resource's id so an agent can chain the
 canonical path without re-listing. A panel now binds to an Output via
 `place_outputs` (see the Output tool families noted above), not `bind_panel`
 (removed, **HEL-907** — the DataType-bound field-mapping panel-creation path

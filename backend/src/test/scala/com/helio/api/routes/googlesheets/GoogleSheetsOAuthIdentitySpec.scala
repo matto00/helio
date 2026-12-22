@@ -11,7 +11,7 @@ class GoogleSheetsOAuthIdentitySpec extends AnyWordSpec with Matchers with Googl
 
   override def beforeEach(): Unit = cleanDb()
 
-  private val signedOut = "https://app.helio.test/?googleSheets=signed_out"
+  private val signedOut = "https://app.helio.test/home?googleSheets=signed_out"
 
   "The callback identity" should {
 
@@ -47,7 +47,7 @@ class GoogleSheetsOAuthIdentitySpec extends AnyWordSpec with Matchers with Googl
       val q = startFlow()
       Get(callbackPath(q("state"))).addHeader(sessionCookie(broken)) ~> routes ~> check {
         status shouldBe StatusCodes.Found
-        header("Location").get.value() shouldBe "https://app.helio.test/?googleSheets=unavailable"
+        header("Location").get.value() shouldBe "https://app.helio.test/home?googleSheets=unavailable"
       }
       statesCount() shouldBe 1
     }

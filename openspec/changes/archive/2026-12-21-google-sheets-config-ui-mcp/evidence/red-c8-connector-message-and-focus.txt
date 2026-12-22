@@ -1,0 +1,279 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx
+  ● the connector message follows the connector, not the last submit › goes when a Retry resolves the restored connector
+
+    expect(received).toBeNull()
+
+    Received: <p class="inline-error">Your connectors could not be loaded. Use Retry in the Connector field, then try again.</p>
+
+      170 |       ),
+      171 |     );
+    > 172 |     expect(screen.queryByText(/Use Retry in the Connector field/)).toBeNull();
+          |                                                                    ^
+      173 |     expect(screen.queryByText("A Connector is required.")).toBeNull();
+      174 |   });
+      175 |
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:172:68)
+
+  ● the connector message follows the connector, not the last submit › goes when the user picks a connector after 'A Connector is required.'
+
+    expect(received).toBeNull()
+
+    Received: <p class="inline-error">A Connector is required.</p>
+
+      184 |     fireEvent.click(screen.getByRole("combobox", { name: "Connector" }));
+      185 |     fireEvent.click(await screen.findByRole("option", { name: /Acme sheet connector/ }));
+    > 186 |     expect(screen.queryByText("A Connector is required.")).toBeNull();
+          |                                                            ^
+      187 |   });
+      188 |
+      189 |   it("after a Retry that finds the restored id gone, says a connector is required (not 'use Retry')", async () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:186:60)
+
+  ● the connector message follows the connector, not the last submit › after a Retry that finds the restored id gone, says a connector is required (not 'use Retry')
+
+    Unable to find an element with the text: A Connector is required.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"add-source-modal__form"[39m
+          [33mid[39m=[32m"sheets-test-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"connector-select-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"connector-select-field__label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"No Acme Sheets Connector yet"[39m
+              [33mclass[39m=[32m"ui-empty-state ui-empty-state--sidebar"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"ui-empty-state__icon-wrap"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-empty-state__icon"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-plug"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M12 22v-5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M15 8V2"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 8V2"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-empty-state__title"[39m
+              [36m>[39m
+                [0mNo Acme Sheets Connector yet[0m
+              [36m</p>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-empty-state__description"[39m
+              [36m>[39m
+                [0mNo Acme Sheets Connector exists yet. Create one to authenticate this source's requests.[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-empty-state__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"ui-empty-state__cta"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m+ Create new Connector[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"source-sheets-spreadsheet"[39m
+            [36m>[39m
+              [0mSpreadsheet[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"source-sheets-spreadsheet"[39m
+              [33mplaceholder[39m=[32m"https://docs.google.com/spreadsheets/d/…"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"https://docs.google.com/spreadsheets/d/abc_123-X/edit#gid=0"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mPaste the sheet's link or its ID.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"source-sheets-tab"[39m
+            [36m>[39m
+              [0mTab[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"source-sheets-tab"[39m
+              [33mplaceholder[39m=[32m"e.g. Sheet1"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"Sheet1"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"source-sheets-range"[39m
+            [36m>[39m
+              [0mRange[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"source-sheets-range"[39m
+              [33mplaceholder[39m=[32m"e.g. A1:D100"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"A1:D20"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe first row names the columns.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"google-sheets-grant"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"google-sheets-grant__text"[39m
+            [36m>[39m
+              [0mGoogle Sheets is connected.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"google-sheets-grant__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDisconnect[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"inline-error"[39m
+          [36m>[39m
+            [0mYour connectors could not be loaded. Use Retry in the Connector field, then try again.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      195 |     await screen.findByText(/Use Retry in the Connector field/);
+      196 |     fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    > 197 |     expect(await screen.findByText("A Connector is required.")).toBeInTheDocument();
+          |                         ^
+      198 |     expect(screen.queryByText(/Use Retry in the Connector field/)).toBeNull();
+      199 |   });
+      200 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:197:25)
+
+  ● focus after Retry › keeps focus on the field the user moved to when the retry succeeds
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <input autocomplete="off" class="ui-input" id="source-sheets-tab" placeholder="e.g. Sheet1" type="text" value="Sheet1" />
+    Received element with focus:
+      <button aria-controls="_r_1j_-listbox" aria-expanded="false" aria-haspopup="listbox" aria-label="Connector" class="ui-select__trigger" role="combobox" type="button"><span class="ui-select__trigger-label">Acme sheet connector</span><svg aria-hidden="true" class="lucide lucide-chevron-down ui-select__chevron" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><path d="m6 9 6 6 6-6" /></svg></button>
+
+      224 |     await act(async () => settle(true));
+      225 |     await waitFor(() => expect(screen.queryByRole("button", { name: "Retrying…" })).toBeNull());
+    > 226 |     expect(tab).toHaveFocus();
+          |                 ^
+      227 |   });
+      228 |
+      229 |   it("keeps focus on the field the user moved to when the retry fails again", async () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:226:17)
+
+  ● focus after Retry › keeps focus on the field the user moved to when the retry fails again
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <input autocomplete="off" class="ui-input" id="source-sheets-tab" placeholder="e.g. Sheet1" type="text" value="Sheet1" />
+    Received element with focus:
+      <button class="inline-error__retry" type="button">Retry</button>
+
+      231 |     await act(async () => settle(false));
+      232 |     await waitFor(() => expect(screen.getByRole("button", { name: "Retry" })).toBeEnabled());
+    > 233 |     expect(tab).toHaveFocus();
+          |                 ^
+      234 |   });
+      235 | });
+      236 |
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.test.tsx:233:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 8 passed, 13 total
+Snapshots:   0 total
+Time:        5.161 s
+Ran all test suites matching src/features/sources/googleSheets/GoogleSheetsSourceForm.connectors.

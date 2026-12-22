@@ -84,6 +84,13 @@ export const STORAGE_KEYS_CLEARED_BY_HOOK: readonly StorageKeyEntry[] = [
     clearedBy: "signedInHintListener",
   },
   {
+    key: "helio.googleSheets.return",
+    store: "session",
+    reason:
+      "HEL-514: the Add source values (name, spreadsheet, tab, range) kept across the round trip to Google belong to the signed-out user; the record also names its user and is ignored for anyone else.",
+    clearedBy: "googleSheetsReturn",
+  },
+  {
     key: "helio.recentVisits",
     store: "local",
     reason:

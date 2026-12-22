@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateConnectorRequest, UpdateConnectorRequest}
-import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorHeaders, GoogleSheetsApi}
+import com.helio.domain.connectors.{ConnectorAuthShape, ConnectorBrand, ConnectorBrandRegistry, ConnectorHeaders, GoogleSheetsApi}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.{ConnectorHasDependents, ConnectorRepository, ConnectorRotationNotFound, ConnectorRotationPending}
 import com.helio.services.ServiceError
@@ -31,7 +31,9 @@ final class ConnectorEntityService(
     resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
     isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
     // HEL-504 D3: the one base URL a Google Sheets Connector may carry (the same value the driver pins its reads to).
-    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
+    // HEL-514 D1: the brands a connector's `config.brand` may name (a spec injects its own).
+    brands: Vector[ConnectorBrand] = ConnectorBrandRegistry.all
 )(implicit ec: ExecutionContext) {
 
   /** Returns `(Connector, dependentCount)` pairs -- HEL-824 design.md Decision 1b. Deliberately
@@ -56,8 +58,9 @@ final class ConnectorEntityService(
     val cred       = req.credential
     val rawConfig  = req.config.getOrElse(JsObject.empty).asJsObject
     // HEL-1717 D1/D2: `config.defaultHeaders` is validated (and its values trimmed) before anything is written.
-    val validatedConfig = ConnectorHeaders.validate(rawConfig)
-    val configJObj      = validatedConfig.getOrElse(rawConfig)
+    // HEL-514 D1: then `config.brand` (known, of this kind, with its OAuth provider); a generic brand id is dropped, not stored.
+    val validatedConfig = ConnectorHeaders.validate(rawConfig).flatMap(ConnectorBrandRules(kind, _, brands))
+    val configJObj     = validatedConfig.getOrElse(rawConfig)
     // HEL-822 design.md Decision 6 revised (CR6): a no-auth Connector (authType = "none") is
     // allowed an explicitly-empty credential -- bearer/api_key still require a non-empty one.
     val authType = configJObj.fields.get("authType").collect { case JsString(t) => t }.getOrElse("")
@@ -119,7 +122,14 @@ final class ConnectorEntityService(
         // `false` -- a synthesized implicit Connector must stay `implicit: true` across updates.
         val existingImplicit = ConnectorAuthShape.parse(existing.config).`implicit`
         // HEL-1717 D1/D2: the replacement config's `defaultHeaders` is validated before any write.
-        val validatedConfig = req.config.map(c => ConnectorHeaders.validate(c.asJsObject))
+        // HEL-514 D1: the stored brand rides along like `implicit` when the replacement omits it; one the request sends is validated as at create.
+        val existingBrand = ConnectorAuthShape.parse(existing.config).brand
+        val validatedConfig = req.config.map { c =>
+          ConnectorHeaders
+            .validate(c.asJsObject)
+            .map(v => if (v.fields.contains("brand")) v else JsObject(v.fields ++ existingBrand.map("brand" -> JsString(_))))
+            .flatMap(ConnectorBrandRules(existing.kind, _, brands))
+        }
         val config = validatedConfig
           .map(v => withServerOwnedImplicit(v.getOrElse(JsObject.empty), existingImplicit))
           .getOrElse(existing.config)

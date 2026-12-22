@@ -19,7 +19,7 @@ import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsSettings, GoogleTokenClient, GoogleTokenGrant}
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
-import com.helio.testsupport.RlsTestRoleGrants
+import com.helio.testsupport.{JsonSchemaValidation, RlsTestRoleGrants}
 import com.zaxxer.hikari.{HikariConfig, HikariDataSource}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
@@ -268,10 +268,14 @@ trait GoogleSheetsGrantFixture extends HelioRouteTest with BeforeAndAfterAll { t
       sql"SELECT name FROM connector_credentials WHERE user_id = $userId::uuid AND name LIKE 'google-sheets:%' ORDER BY name".as[String]
     ))
 
+  private lazy val startSchema = JsonSchemaValidation.compile("auth/google-oauth-start-response.schema.json")
+
   /** Starts the flow as `session`; returns the consent URL's query parameters. */
   protected def startFlow(session: String = sessionA): Map[String, String] =
     Post("/api/google-sheets/oauth/start").addHeader(sessionCookie(session)).addHeader(csrfHeader) ~> routes ~> check {
       status shouldBe StatusCodes.OK
+      // HEL-514: the frontend's googleSheetsGrantService.test.ts validates its stubbed start body against this same schema.
+      JsonSchemaValidation.validationErrors(startSchema, responseAs[String]) shouldBe empty
       val url = responseAs[String].parseJson.asJsObject.fields("authorizationUrl").convertTo[String]
       Uri(url).query().toMap
     }

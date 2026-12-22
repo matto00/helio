@@ -1,0 +1,6 @@
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   0 total
+Time:        15.764 s
+Ran all test suites matching src/app/googleSheetsReturnLanding.test.tsx.
+Test results written to: ../../../../../../.concertino/scratch/HEL-514/frontend-4.json

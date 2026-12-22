@@ -20,6 +20,8 @@ export interface ConnectorConfig {
   apiKeyPlacement?: ApiKeyPlacement;
   /** HEL-504: the token provider of an `oauth2` connector (`google_sheets`); such a connector holds no credential of its own. */
   oauthProvider?: string;
+  /** HEL-514: the non-generic brand the connector was created from; absent on generic and pre-brand connectors. */
+  brand?: string;
   /** HEL-1717: extra, non-secret request headers sent on every request to the host (validated server-side). */
   defaultHeaders?: Record<string, string>;
   /** Server-owned (HEL-822 design.md Decision 1a revised) — a synthesized

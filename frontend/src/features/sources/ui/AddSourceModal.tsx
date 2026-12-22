@@ -1,7 +1,11 @@
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import "./AddSourceModal.css";
-import { useAppDispatch } from "../../../hooks/reduxHooks";
+import { useLocation } from "react-router-dom";
+import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { reopenFor } from "../state/addSourceReopen";
+import { clearAddSourceReopen } from "../state/sourcesSlice";
+import { BRAND_FORMS } from "./brandForms";
 import { useToast } from "../../toasts/hooks/useToast";
 import { CsvForm } from "./forms/CsvForm";
 import { ImageSourceForm } from "./forms/ImageSourceForm";
@@ -43,17 +47,45 @@ interface AddSourceModalProps {
   onCreated?: (sourceId: string) => void;
 }
 
-export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
+export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceModalProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
+  // Every way this modal ends (Cancel, X, Escape, and the close after a successful create) spends a reopen saved by the return from Google.
+  const onClose = () => {
+    dispatch(clearAddSourceReopen());
+    onCloseHost();
+  };
 
   const [step, setStep] = useState<Step>("configure");
   const brands = useConnectorBrands();
-  const [brandId, setBrandId] = useState("rest_api");
-  // The brand's kind is validated server-side against the same kind set SourceType enumerates (ConnectorBrandRegistrySpec
-  // pins brand kinds to the connector-types registry), so the narrowing needs no runtime guard.
-  const sourceType = (brands.find((b) => b.id === brandId)?.kind ?? "rest_api") as SourceType;
-  const [name, setName] = useState("");
+  // HEL-514 D6: after the round trip to Google the host mounts this modal with a reopen saved for THIS route; its brand and values are
+  // the initial state, read once at mount (switching tiles and back shows an empty form, like any tile switch). It is cleared when
+  // the modal closes, never by a create that answered a fetchError.
+  const { pathname } = useLocation();
+  const savedReopen = useAppSelector((state) => state.sources.addSourceReopen);
+  const [reopened] = useState(() => reopenFor(savedReopen, pathname));
+  const [brandId, setBrandId] = useState(reopened?.brandId ?? "rest_api");
+  // The restored values belong to the first mount of the brand form only: picking any tile spends them, so a tile switch and back
+  // shows an empty form (and a source already created from them cannot be created a second time by returning to the tile).
+  const [restorePending, setRestorePending] = useState(reopened?.values != null);
+  // A brand form that created the source but could not read it stays open; the name then belongs to a source that exists.
+  const [sourceCreated, setSourceCreated] = useState(false);
+  const brandFormId = useId();
+  const selectBrand = (id: string) => {
+    setRestorePending(false);
+    setSourceCreated(false);
+    // Another tile's message ("URL is required.") must not stay under this tile's name field.
+    setError(null);
+    setNameInvalid(false);
+    setBrandId(id);
+  };
+  // The selected brand, resolved ONCE: its kind picks the form (validated server-side against the same kind set SourceType
+  // enumerates, ConnectorBrandRegistrySpec), and a brand with an entry in BRAND_FORMS brings its own form.
+  const selectedBrand =
+    brands.find((b) => b.id === brandId) ?? brands.find((b) => b.id === "rest_api") ?? brands[0];
+  const sourceType = (selectedBrand?.kind ?? "rest_api") as SourceType;
+  const brandForm = selectedBrand ? BRAND_FORMS[selectedBrand.id] : undefined;
+  const [name, setName] = useState(reopened?.values.name ?? "");
   const restForm = useRestSourceForm();
   const [csvFile, setCsvFile] = useState<File | null>(null);
   const [fields, setFields] = useState<EditableField[]>([]);
@@ -103,6 +135,7 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
   // they skip the configure -> preview schema-inference step).
   const configureFooter =
     step === "configure" &&
+    !brandForm?.ownsFooter &&
     sourceType !== "dataset" &&
     sourceType !== "sql" &&
     sourceType !== "bigquery" &&
@@ -161,8 +194,56 @@ export function AddSourceModal({ onClose, onCreated }: AddSourceModalProps) {
     >
       {step === "configure" ? (
         <div className="add-source-modal__stack">
-          <SourceBrandPicker brands={brands} value={brandId} onChange={setBrandId} />
-          {sourceType === "dataset" ? (
+          <SourceBrandPicker brands={brands} value={brandId} onChange={selectBrand} />
+          {brandForm && selectedBrand ? (
+            <div className="add-source-modal__stack">
+              {reopened?.nested && !sourceCreated && (
+                <p className="add-source-modal__preview-hint">
+                  Finish adding the source, then return to your pipeline.
+                </p>
+              )}
+              <div className="add-source-modal__field">
+                <label className="add-source-modal__label" htmlFor="source-name-brand">
+                  Source name
+                </label>
+                <TextField
+                  ref={nameInputRef}
+                  id="source-name-brand"
+                  value={name}
+                  onChange={(e) => {
+                    handleNameChange(e);
+                    setError(null);
+                  }}
+                  form={brandFormId}
+                  placeholder="e.g. Budget sheet"
+                  aria-invalid={nameInvalid}
+                  aria-describedby={error ? "source-name-brand-error" : undefined}
+                  disabled={sourceCreated}
+                />
+                {/* Beside the field, not below the form's own footer: a phone user would not see it there. */}
+                <InlineError error={error} id="source-name-brand-error" />
+              </div>
+              <brandForm.Form
+                brand={selectedBrand}
+                brands={brands}
+                name={name}
+                formId={brandFormId}
+                onSubmitStart={() => setError(null)}
+                onNameMissing={(message) => {
+                  setError(message);
+                  setNameInvalid(true);
+                  nameInputRef.current?.focus();
+                }}
+                initial={restorePending ? (reopened?.values ?? null) : null}
+                nested={onCreated !== undefined}
+                onCreated={(sourceId) => {
+                  setSourceCreated(true);
+                  onCreated?.(sourceId);
+                }}
+                onClose={onClose}
+              />
+            </div>
+          ) : sourceType === "dataset" ? (
             <div className="add-source-modal__stack">
               <div className="add-source-modal__field">
                 <label className="add-source-modal__label" htmlFor="source-name-static">

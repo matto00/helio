@@ -1,6 +1,8 @@
 import { Modal } from "../../../shared/ui/Modal";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { InlineConnectorSetup } from "../../connectors/ui/InlineConnectorSetup";
+import { brandForDraft } from "../../connectors/brandOfConnector";
+import { FALLBACK_CONNECTOR_BRANDS } from "../../connectors/connectorBrands";
 import { PipelineProposalSummary } from "../../pipelines/ui/proposalReview/PipelineProposalSummary";
 import type { ProposalPanel } from "../../dashboards/types/proposal";
 import { panelSummaryRows } from "../../dashboards/utils/proposalPanelSummary";
@@ -153,7 +155,12 @@ export function CombinedProposalReview({
           </p>
           <PipelineProposalSummary proposal={pipeline} nameIndex={nameIndex} />
           {unresolvedConnectorRefs.map((ref) => (
-            <InlineConnectorSetup key={ref.key} reference={ref} onResolved={onConnectorResolved} />
+            <InlineConnectorSetup
+              key={ref.key}
+              brand={brandForDraft(ref.draft, FALLBACK_CONNECTOR_BRANDS)}
+              reference={ref}
+              onResolved={onConnectorResolved}
+            />
           ))}
         </section>
 

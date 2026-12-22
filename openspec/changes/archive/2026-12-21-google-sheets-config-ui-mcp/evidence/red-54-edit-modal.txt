@@ -1,0 +1,38 @@
+FAIL src/features/connectors/ui/EditConnectorModal.oauth2.test.tsx
+  ● oauth2 connector › shows no masked credential placeholder for a oauth2 connector
+
+    expect(received).toBeNull()
+
+    Received: <span aria-hidden="true" class="connectors-page__credential-mask">••••••••</span>
+
+      77 |   ])("shows no masked credential placeholder for a %s connector", (_label, connector) => {
+      78 |     renderEdit(connector);
+    > 79 |     expect(screen.queryByText(MASK)).toBeNull();
+         |                                      ^
+      80 |     // The explanatory hint stays.
+      81 |     expect(screen.getByText(/holds no credential|no authentication configured/)).toBeTruthy();
+      82 |   });
+
+      at src/features/connectors/ui/EditConnectorModal.oauth2.test.tsx:79:38
+
+  ● oauth2 connector › shows no masked credential placeholder for a none connector
+
+    expect(received).toBeNull()
+
+    Received: <span aria-hidden="true" class="connectors-page__credential-mask">••••••••</span>
+
+      77 |   ])("shows no masked credential placeholder for a %s connector", (_label, connector) => {
+      78 |     renderEdit(connector);
+    > 79 |     expect(screen.queryByText(MASK)).toBeNull();
+         |                                      ^
+      80 |     // The explanatory hint stays.
+      81 |     expect(screen.getByText(/holds no credential|no authentication configured/)).toBeTruthy();
+      82 |   });
+
+      at src/features/connectors/ui/EditConnectorModal.oauth2.test.tsx:79:38
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 3 passed, 5 total
+Snapshots:   0 total
+Time:        4.733 s
+Ran all test suites matching src/features/connectors/ui/EditConnectorModal.oauth2.test.tsx.

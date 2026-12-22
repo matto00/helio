@@ -30,7 +30,7 @@ import type {
   RestRateLimitInput,
 } from "./types.js";
 import type { RawCreateSourceResponse } from "./helioApi/types.js";
-import { HelioApiProposals } from "./helioApi/proposals.js";
+import { HelioApiGoogleSheets } from "./helioApi/googleSheets.js";
 
 export type {
   StaticColumn,
@@ -43,9 +43,9 @@ export type {
 } from "./helioApi/types.js";
 
 /** HEL-1945: `HelioApi` is the end of the class chain defined in `helioApi/*.ts` (base -> dashboards -> panels ->
- *  sources -> pipelines -> pipelineRuns -> outputs -> proposals); this class keeps the connector methods and the
+ *  sources -> pipelines -> pipelineRuns -> outputs -> proposals -> googleSheets); this class keeps the connector methods and the
  *  REST-source creation and re-exports the public result types. */
-export class HelioApi extends HelioApiProposals {
+export class HelioApi extends HelioApiGoogleSheets {
   /** List every registered connector kind with its capability metadata (HEL-484) — what an agent
    *  can connect to and what each kind needs (`requiredFields`), before calling a `create_*`
    *  tool. No credential/secret values are ever included, only field descriptors. */

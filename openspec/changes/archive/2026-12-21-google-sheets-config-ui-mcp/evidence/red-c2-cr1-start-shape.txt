@@ -1,0 +1,138 @@
+FAIL src/features/sources/googleSheets/googleSheetsGrantService.test.ts
+  ● googleSheetsGrantService › starts the grant with POST /api/google-sheets/oauth/start and returns the authorizationUrl
+
+    expect(received).resolves.toBe(expected) // Object.is equality
+
+    Expected: "https://accounts.google.com/o/oauth2/v2/auth?state=s&code_challenge=c"
+    Received: undefined
+
+      47 |   it("starts the grant with POST /api/google-sheets/oauth/start and returns the authorizationUrl", async () => {
+      48 |     http.post.mockResolvedValue({ data: REAL_START_BODY });
+    > 49 |     await expect(startGoogleSheetsGrant()).resolves.toBe(REAL_START_BODY.authorizationUrl);
+         |                                                     ^
+      50 |     expect(http.post).toHaveBeenCalledWith("/api/google-sheets/oauth/start");
+      51 |   });
+      52 |
+
+      at Object.toBe (node_modules/expect/build/index.js:2140:20)
+      at Object.<anonymous> (src/features/sources/googleSheets/googleSheetsGrantService.test.ts:49:53)
+
+  ● googleSheetsGrantService › a start answer with no authorizationUrl is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: undefined
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+  ● googleSheetsGrantService › a start answer with the wrong key (url) is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: "https://accounts.google.com/o/oauth2/v2/auth?state=s"
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+  ● googleSheetsGrantService › a start answer with a non-string authorizationUrl is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: undefined
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+  ● googleSheetsGrantService › a start answer with an empty authorizationUrl is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: undefined
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+  ● googleSheetsGrantService › a start answer with a non-Google authorizationUrl is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: undefined
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+  ● googleSheetsGrantService › a start answer with a non-https authorizationUrl is a failed start that navigates nowhere
+
+    expect(received).toBeInstanceOf(expected)
+
+    Expected constructor: GoogleSheetsGrantStartError
+
+    Received value has no prototype
+    Received value: undefined
+
+      67 |     http.post.mockResolvedValue({ data });
+      68 |     const error = await startGoogleSheetsGrant().catch((e: unknown) => e);
+    > 69 |     expect(error).toBeInstanceOf(GoogleSheetsGrantStartError);
+         |                   ^
+      70 |     expect((error as GoogleSheetsGrantStartError).reason).toBe("other");
+      71 |   });
+      72 |
+
+      at src/features/sources/googleSheets/googleSheetsGrantService.test.ts:69:19
+
+Test Suites: 1 failed, 1 total
+Tests:       7 failed, 7 passed, 14 total
+Snapshots:   0 total
+Time:        3.525 s
+Ran all test suites matching src/features/sources/googleSheets/googleSheetsGrantService.test.ts.

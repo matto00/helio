@@ -1,0 +1,332 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx
+  ● GoogleSheetsGrantPanel › moves focus inside the panel when Connect answers not-available (the pressed button is removed)
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <div aria-live="polite" class="google-sheets-grant"><p class="google-sheets-grant__text">Google Sheets is not available yet.</p></div>
+    Received element with focus:
+      <body><div><div aria-live="polite" class="google-sheets-grant"><p class="google-sheets-grant__text">Google Sheets is not available yet.</p></div></div></body>
+
+      72 |     const panel = screen.getByText("Google Sheets is not available yet.")
+      73 |       .parentElement as HTMLElement;
+    > 74 |     expect(panel).toHaveFocus();
+         |                   ^
+      75 |   });
+      76 |
+      77 |   it("moves focus to Connect when Disconnect removes the grant (the pressed button is removed)", () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx:74:19)
+
+  ● GoogleSheetsGrantPanel › moves focus to Connect when Disconnect removes the grant (the pressed button is removed)
+
+    expect(element).toHaveFocus()
+
+    Expected element with focus:
+      <button class="add-source-modal__btn add-source-modal__btn--secondary" type="button">Connect Google Sheets</button>
+    Received element with focus:
+      <body><div><div aria-live="polite" class="google-sheets-grant"><p class="google-sheets-grant__text">Connect your Google account so Helio can read the sheet. Helio asks for read-only access.</p><button class="add-source-modal__btn add-source-modal__btn--secondary" type="button">Connect Google Sheets</button></div></div></body>
+
+      83 |       <GoogleSheetsGrantPanel grant={grant({ status: "disconnected" })} onConnect={jest.fn()} />,
+      84 |     );
+    > 85 |     expect(screen.getByRole("button", { name: "Connect Google Sheets" })).toHaveFocus();
+         |                                                                           ^
+      86 |   });
+      87 |
+      88 |   it("leaves focus alone when it is elsewhere", () => {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx:85:75)
+
+FAIL src/features/sources/ui/AddSourceModal.brands.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/AddSourceModal.tsx[0m:[93m218[0m:[93m16[0m - [91merror[0m[90m TS2769: [0mNo overload matches this call.
+      Overload 1 of 2, '(props: GoogleSheetsSourceFormProps, context?: any): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | ... 4 more ... | undefined', gave the following error.
+        Property 'formId' is missing in type '{ brand: ConnectorBrand; brands: readonly ConnectorBrand[]; name: string; onNameMissing: (message: string) => void; initial: SheetsFormValues | null; nested: boolean; onCreated: (sourceId: string) => void; onClose: () => void; }' but required in type 'GoogleSheetsSourceFormProps'.
+      Overload 2 of 2, '(props: GoogleSheetsSourceFormProps): string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | ... 4 more ... | undefined', gave the following error.
+        Property 'formId' is missing in type '{ brand: ConnectorBrand; brands: readonly ConnectorBrand[]; name: string; onNameMissing: (message: string) => void; initial: SheetsFormValues | null; nested: boolean; onCreated: (sourceId: string) => void; onClose: () => void; }' but required in type 'GoogleSheetsSourceFormProps'.
+
+    [7m218[0m               <brandForm.Form
+    [7m   [0m [91m               ~~~~~~~~~~~~~~[0m
+
+      [96msrc/features/sources/googleSheets/GoogleSheetsSourceForm.tsx[0m:[93m36[0m:[93m3[0m
+        [7m36[0m   formId: string;
+        [7m  [0m [96m  ~~~~~~[0m
+        'formId' is declared here.
+      [96msrc/features/sources/googleSheets/GoogleSheetsSourceForm.tsx[0m:[93m36[0m:[93m3[0m
+        [7m36[0m   formId: string;
+        [7m  [0m [96m  ~~~~~~[0m
+        'formId' is declared here.
+
+FAIL src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx (5.097 s)
+  ● GoogleSheetsSourceForm read failure after create › shows the server text as is, keeps the modal open, offers Close and never a second Create
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+    Here are the accessible roles:
+
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"add-source-modal__preview-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"add-source-modal__error"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Reconnect Google Sheets":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Disconnect":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Close":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"add-source-modal__form"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"add-source-modal__preview-hint"[39m
+          [36m>[39m
+            [0mCreated, but the sheet could not be read yet:[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"add-source-modal__error"[39m
+          [36m>[39m
+            [0mGoogle Sheets is not connected: connect your Google account, then try again[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33maria-live[39m=[32m"polite"[39m
+            [33mclass[39m=[32m"google-sheets-grant"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"google-sheets-grant__actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mReconnect Google Sheets[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDisconnect[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mClose[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      263 |   it("shows the server text as is, keeps the modal open, offers Close and never a second Create", async () => {
+      264 |     const { onCreated, onClose } = await createWithFailure();
+    > 265 |     expect(screen.getByRole("alert")).toHaveTextContent(FETCH_ERROR);
+          |                   ^
+      266 |     expect(onCreated).toHaveBeenCalledWith("src-1");
+      267 |     expect(onClose).not.toHaveBeenCalled();
+      268 |     expect(screen.queryByRole("button", { name: "Create source" })).toBeNull();
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:265:19)
+
+  ● GoogleSheetsSourceForm is a real form › renders a <form> with the given id whose submit button is Create, and every other button is type=button
+
+    TypeError: Cannot read properties of null (reading 'tagName')
+
+      324 |     await screen.findByText("Google Sheets is connected.");
+      325 |     const form = sheetsForm();
+    > 326 |     expect(form.tagName).toBe("FORM");
+          |                 ^
+      327 |     expect(createButton()).toHaveAttribute("type", "submit");
+      328 |     expect(form.contains(createButton())).toBe(true);
+      329 |     for (const b of Array.from(form.querySelectorAll("button"))) {
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:326:17)
+
+  ● GoogleSheetsSourceForm is a real form › submitting with valid fields creates exactly one source, and tells the modal the submit started
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      337 |     await screen.findByText("Google Sheets is connected.");
+      338 |     await fill();
+    > 339 |     fireEvent.submit(sheetsForm());
+          |               ^
+      340 |     fireEvent.submit(sheetsForm());
+      341 |     await waitFor(() => expect(createMock).toHaveBeenCalledTimes(1));
+      342 |     expect(onSubmitStart).toHaveBeenCalled();
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:339:15)
+
+  ● GoogleSheetsSourceForm is a real form › submitting with invalid fields shows the errors and sends nothing
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      346 |     renderForm();
+      347 |     await screen.findByText("Google Sheets is connected.");
+    > 348 |     fireEvent.submit(sheetsForm());
+          |               ^
+      349 |     expect(await screen.findByText(/spreadsheet ID or a Google Sheets link/i)).toBeInTheDocument();
+      350 |     expect(createMock).not.toHaveBeenCalled();
+      351 |   });
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:348:15)
+
+  ● GoogleSheetsSourceForm is a real form › a submit while a create is in flight does nothing
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      357 |     await screen.findByText("Google Sheets is connected.");
+      358 |     await fill();
+    > 359 |     fireEvent.submit(sheetsForm());
+          |               ^
+      360 |     await waitFor(() => expect(createMock).toHaveBeenCalledTimes(1));
+      361 |     fireEvent.submit(sheetsForm());
+      362 |     expect(createMock).toHaveBeenCalledTimes(1);
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:359:15)
+
+  ● GoogleSheetsSourceForm is a real form › a submit with no grant does nothing
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      369 |     await fill();
+      370 |     await screen.findByRole("button", { name: "Connect Google Sheets" });
+    > 371 |     fireEvent.submit(sheetsForm());
+          |               ^
+      372 |     expect(createMock).not.toHaveBeenCalled();
+      373 |   });
+      374 |
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:371:15)
+
+  ● GoogleSheetsSourceForm is a real form › a submit once the source exists does nothing (the form is gone, and nothing else submits)
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      378 |     await screen.findByText("Google Sheets is connected.");
+      379 |     await fill();
+    > 380 |     fireEvent.submit(sheetsForm());
+          |               ^
+      381 |     await screen.findByText(/Created, but the sheet could not be read yet/);
+      382 |     expect(sheetsForm()).toBeNull();
+      383 |     expect(createMock).toHaveBeenCalledTimes(1);
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:380:15)
+
+  ● GoogleSheetsSourceForm is a real form › an empty tab and an empty range are marked and explained at their own fields
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      402 |     fireEvent.click(screen.getByRole("combobox", { name: "Connector" }));
+      403 |     fireEvent.click(await screen.findByRole("option", { name: /Acme sheet connector/ }));
+    > 404 |     fireEvent.submit(sheetsForm());
+          |               ^
+      405 |     expect(screen.getByLabelText("Tab")).toHaveAttribute("aria-invalid", "true");
+      406 |     expect(screen.getByLabelText("Range")).toHaveAttribute("aria-invalid", "true");
+      407 |     expect(screen.getByText("Tab is required.")).toBeInTheDocument();
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:404:15)
+
+  ● GoogleSheetsSourceForm read-failure state is announced and focused › shows the sentence and the server text as is in one alert banner
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      423 |     await screen.findByText("Google Sheets is connected.");
+      424 |     await fill();
+    > 425 |     fireEvent.submit(sheetsForm());
+          |               ^
+      426 |     return screen.findByRole("alert");
+      427 |   }
+      428 |
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at failedCreate (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:425:15)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:430:19)
+
+  ● GoogleSheetsSourceForm read-failure state is announced and focused › moves focus into the new state
+
+    Unable to fire a "submit" event - please provide a DOM element.
+
+      423 |     await screen.findByText("Google Sheets is connected.");
+      424 |     await fill();
+    > 425 |     fireEvent.submit(sheetsForm());
+          |               ^
+      426 |     return screen.findByRole("alert");
+      427 |   }
+      428 |
+
+      at createEvent (node_modules/@testing-library/dom/dist/events.js:27:11)
+      at Function.createEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:106:38)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/dom/dist/events.js:110:68)
+      at Function.fireEvent.<computed> [as submit] (node_modules/@testing-library/react/dist/fire-event.js:15:52)
+      at failedCreate (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:425:15)
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsSourceForm.test.tsx:436:5)
+
+Test Suites: 3 failed, 5 passed, 8 total
+Tests:       12 failed, 102 passed, 114 total
+Snapshots:   0 total
+Time:        5.644 s, estimated 6 s
+Ran all test suites matching src/features/sources/googleSheets|src/features/sources/ui/AddSourceModal.brands.test.tsx.

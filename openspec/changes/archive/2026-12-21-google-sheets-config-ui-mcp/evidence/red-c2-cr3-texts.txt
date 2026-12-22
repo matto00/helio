@@ -1,0 +1,56 @@
+FAIL src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx
+  ● GoogleSheetsGrantPanel › with Reconnect shown (a read just failed) it does not also claim 'Google Sheets is connected.'
+
+    expect(received).toBeNull()
+
+    Received: <p class="google-sheets-grant__text">Google Sheets is connected.</p>
+
+      61 |       />,
+      62 |     );
+    > 63 |     expect(screen.queryByText("Google Sheets is connected.")).toBeNull();
+         |                                                               ^
+      64 |     expect(screen.getByRole("button", { name: "Reconnect Google Sheets" })).toBeTruthy();
+      65 |     expect(screen.getByRole("button", { name: "Disconnect" })).toBeTruthy();
+      66 |   });
+
+      at Object.<anonymous> (src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx:63:63)
+
+FAIL src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx
+  ● ConnectorSelectField filters by the derived brand › for a brand with an oauthProvider the selected-connector note says it reads with the connected account, not a saved credential
+
+    expect(received).toBeNull()
+
+    Received: <p class="connector-select-field__note">Requests use <strong>New sheet</strong> (rest_api) — its saved credential is applied automatically; there is no separate auth field here.</p>
+
+      90 |   it("for a brand with an oauthProvider the selected-connector note says it reads with the connected account, not a saved credential", () => {
+      91 |     renderField([storedBrand], acmeOAuth, storedBrand);
+    > 92 |     expect(screen.queryByText(/saved credential/)).toBeNull();
+         |                                                    ^
+      93 |     expect(screen.getByText(/connected account/i)).toBeTruthy();
+      94 |   });
+      95 |
+
+      at Object.<anonymous> (src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx:92:52)
+
+  ● ConnectorSelectField filters by the derived brand › a non-generic brand's picker rows show the connector name only; generic REST keeps '(rest_api)'
+
+    expect(received).not.toContain(expected) // indexOf
+
+    Expected substring: not "(rest_api)"
+    Received string:        "New sheet (rest_api)|+ Create new Connector"
+
+      102 |     renderField([storedBrand], acmeOAuth);
+      103 |     fireEvent.click(screen.getByRole("combobox", { name: "Connector" }));
+    > 104 |     expect(optionLabels().join("|")).not.toContain("(rest_api)");
+          |                                          ^
+      105 |   });
+      106 |
+      107 |   it("the generic REST picker rows keep the kind", () => {
+
+      at Object.<anonymous> (src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx:104:42)
+
+Test Suites: 2 failed, 2 total
+Tests:       3 failed, 13 passed, 16 total
+Snapshots:   0 total
+Time:        4.014 s
+Ran all test suites matching src/features/sources/ui/forms/ConnectorSelectField.brand.test.tsx|src/features/sources/googleSheets/GoogleSheetsGrantPanel.test.tsx.

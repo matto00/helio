@@ -2,8 +2,9 @@ package com.helio.domain.connectors
 
 import com.helio.domain.connectors.{ConnectorAuthType => Auth}
 
-/** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The eight shipped brands are
- *  generic, one per source kind, with plain icons: no third-party logo ships until its connector exists.
+/** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The eight shipped kind brands
+ *  are generic, one per source kind, with plain icons; brands built on a kind (Google Sheets, HEL-514) follow them. No
+ *  third-party logo ships until its usage rules have been checked and allow it.
  *
  *  Reads `ConnectorRegistry` only through [[violations]] (a lazy call), so it adds no initialisation cycle with
  *  `DataSourceKind.All`. */
@@ -27,7 +28,20 @@ object ConnectorBrandRegistry {
     generic("pdf", "PDF", ConnectorTransport.File, Vector(Auth.NoAuth), "file"),
     generic("image", "Image", ConnectorTransport.File, Vector(Auth.NoAuth), "image"),
     // HEL-527: no Google logo ships (Google Cloud's brand rules were not checked for this use), so a generic icon.
-    generic("bigquery", "Google BigQuery", ConnectorTransport.Http, Vector(Auth.ServiceAccount), "warehouse")
+    generic("bigquery", "Google BigQuery", ConnectorTransport.Http, Vector(Auth.ServiceAccount), "warehouse"),
+    // HEL-514: after every generic brand. A Sheets source is a rest_api source on an oauth2 connector, not a new kind. No Google logo
+    // ships: Google's brand rules (Partner Marketing Hub, read 2026-12-20) need an approval form Helio has not filed, so a generic icon.
+    ConnectorBrand(
+      id             = "google_sheets",
+      displayName    = "Google Sheets",
+      kind           = "rest_api",
+      transport      = ConnectorTransport.Http,
+      authTypes      = Vector(Auth.OAuth2),
+      icon           = BrandIcon.Generic("sheet"),
+      defaultBaseUrl = Some(GoogleSheetsApi.BaseUrl),
+      logoUsage      = LogoUsage.NoThirdPartyMark,
+      oauthProvider  = Some(GoogleSheetsApi.Provider)
+    )
   )
 
   /** Every broken invariant in `brands`, as readable messages; empty when the list is sound. The invariant test runs
@@ -47,7 +61,15 @@ object ConnectorBrandRegistry {
         case _                                         => Vector.empty
       }
       val authProblem = if (b.authTypes.isEmpty) Vector(s"brand '${b.id}' declares no auth type") else Vector.empty
-      kindProblem ++ logoProblem ++ authProblem
+      // HEL-514: an OAuth brand is oauth2-only with a pinned base URL, and oauth2 means a provider.
+      val oauthOnly = b.authTypes == Vector(Auth.OAuth2)
+      val oauthProblem = (b.oauthProvider, oauthOnly) match {
+        case (Some(_), false) => Vector(s"brand '${b.id}' has an oauthProvider but its auth types are not exactly oauth2")
+        case (None, true)     => Vector(s"brand '${b.id}' is oauth2 but names no oauthProvider")
+        case (Some(_), true) if b.defaultBaseUrl.isEmpty => Vector(s"brand '${b.id}' has an oauthProvider but no pinned base URL")
+        case _                => Vector.empty
+      }
+      kindProblem ++ logoProblem ++ authProblem ++ oauthProblem
     }
     dupes ++ perBrand
   }
