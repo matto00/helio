@@ -14,18 +14,25 @@ snake_case), a `displayName`, the source `kind` it creates (a kind in `GET /api/
 be either a generic icon (a plain icon key) or a third-party logo (an asset key). A brand with a third-party logo SHALL
 carry a logo-usage record naming the brand's published usage guidelines (URL) and the date they were checked; a brand
 with a generic icon SHALL record that no third-party mark is used. The auth-type vocabulary SHALL include
-`service_account` (implemented), used only by the `bigquery` brand.
+`service_account` (implemented), used only by the `bigquery` and `gcs` brands. The transport vocabulary SHALL include
+`object_storage`, used only by the `gcs` brand.
 
 #### Scenario: The shipped brands are generic
 - **WHEN** the brand list is enumerated
-- **THEN** it starts with 8 generic brands, one per current kind (`rest_api`, `csv`, `dataset`, `sql`, `text`, `pdf`,
-  `image`, `bigquery`), in that order, each with a generic icon and a "no third-party mark" logo-usage record; auth
-  types are `none`, `bearer`, `api_key` for `rest_api`, `basic` for `sql`, `service_account` for `bigquery`, and `none`
-  for the other five
+- **THEN** it starts with 8 generic brands, one per pre-existing kind (`rest_api`, `csv`, `dataset`, `sql`, `text`,
+  `pdf`, `image`, `bigquery`), in that order, each with a generic icon and a "no third-party mark" logo-usage record;
+  auth types are `none`, `bearer`, `api_key` for `rest_api`, `basic` for `sql`, `service_account` for `bigquery`, and
+  `none` for the other five
+
+#### Scenario: The Google Cloud Storage brand
+- **WHEN** the brand list is enumerated
+- **THEN** after the 8 generic brands it holds `gcs` ("Google Cloud Storage", kind `gcs`, transport `object_storage`,
+  auth types `service_account`, no default base URL), tied to the `gcsSource` flag, whose icon is either Google's mark
+  with a checked usage record or a generic icon with a "no third-party mark" record
 
 #### Scenario: The Google Sheets brand
 - **WHEN** the brand list is enumerated
-- **THEN** after the generic brands it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
+- **THEN** after the `gcs` brand it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
   types `oauth2`, `oauthProvider` `google_sheets`, default base URL `https://sheets.googleapis.com/v4`), whose icon is
   either the official logo with a checked usage record or a generic icon
 
@@ -49,8 +56,8 @@ one place the brand list is filtered by flag. An unauthenticated request SHALL g
 - **THEN** the response is `200` with every registry brand, byte-equal to the shared fixture the frontend tests read
 
 #### Scenario: Flagged brand hidden
-- **WHEN** an authenticated client whose tier has `googleSheets` off sends `GET /api/connector-brands`
-- **THEN** the response is `200` and has no element with id `google_sheets`
+- **WHEN** an authenticated client whose tier has `googleSheets` and `gcsSource` off sends `GET /api/connector-brands`
+- **THEN** the response is `200` and has no element with id `google_sheets` or `gcs`
 
 #### Scenario: Unauthenticated request is rejected
 - **WHEN** a client sends `GET /api/connector-brands` without a valid session or token
