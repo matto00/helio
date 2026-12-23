@@ -33,7 +33,8 @@ backend healthy after 8s
 e2e-backend: mode=server pgid=2455095 exe=/usr/bin/bash
 ans: Long = 3221225472 (log line); backend/.jvmopts = -Xmx3g
 
-## npm run selftest:e2e-backend-lane exit 0
+## selftests after the `wait` change: selftest:e2e-backend-lane and selftest:ci-sbt, each with CI unset and with CI=true: all four exit 0
+## npm run selftest:e2e-backend-lane exit 0 (earlier run, before the wait change)
 ok   refusal on an answering port wrote no record
 ok   real worktree backend.pid unchanged by this selftest (ABSENT)
 all e2e-backend lane-start checks passed

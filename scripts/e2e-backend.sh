@@ -77,7 +77,7 @@ case "${1:-}" in
     # the old ceiling and leaves room on the 16 GB runner for the forked backend (up to its own 4 GB default), the Vite dev server, and
     # two Chromium workers. HEL-1273 found `-J-Xmx` alone printed 1 GiB on the runner, so CI also gets a `.jvmopts` (gitignored
     # backend/.jvmopts, CI only: a local lane's directory is left alone). The leading `eval` prints the JVM's real max heap into the log
-    # (`ans: Long = 2147483648`): keep it, it is the heap proof. Override the size with E2E_SBT_XMX (e.g. 3g).
+    # (`ans: Long = 2147483648`): keep it, it is the heap proof; `wait` echoes that line on success so every passing job log carries it. Override the size with E2E_SBT_XMX (e.g. 3g).
     xmx="${E2E_SBT_XMX:-2g}"
     ( cd "$DIR" || exit 1; [ -z "${CI:-}" ] || printf '%s\n' "-Xmx$xmx" > .jvmopts; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server "-J-Xmx$xmx" "eval java.lang.Runtime.getRuntime.maxMemory" run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
@@ -87,7 +87,7 @@ case "${1:-}" in
     t0=$SECONDS
     echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"
     while :; do
-      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
+      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; grep -a 'ans: Long' "$LOG" | tail -1; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
       elapsed=$((SECONDS - t0))
       [ "$elapsed" -ge "$TOTAL_TIMEOUT" ] && die "did not become healthy within ${TOTAL_TIMEOUT}s"
       if ! kill -0 -- "-$pgid" 2> /dev/null; then
