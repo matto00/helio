@@ -1,0 +1,20 @@
+RED (undrained neighbour, absolute-0 refresh spec) at 23f54fd0c, testOnly FeatureFlagSheetsRoutesSpec SchemaUnitSqlRefreshSpec, with a temporary withFixture print:
+PROBE-DBG after 'the Sheets connector and source routes should refuse a Sheets connecto' shared.inUse=0
+PROBE-DBG after 'the Sheets connector and source routes should create it for the tier t' shared.inUse=1677576
+PROBE-DBG after 'the Sheets connector and source routes should answer the refusal body ' shared.inUse=1677576
+[info] - should wait for its own read claim while the shared rows pool is momentarily full, and be granted it once the pool frees (not refused at once) *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 308 times over 15.021836023 seconds. Last failure message: 1677576 was not equal to 0. (SchemaUnitSqlRefreshSpec.scala:66)
+[info] Tests: succeeded 15, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+
+GREEN neighbour drained (dbg7): 
+PROBE-DBG after 'the Sheets connector and source routes should refuse a Sheets connecto' shared.inUse=0
+PROBE-DBG after 'the Sheets connector and source routes should create it for the tier t' shared.inUse=0
+PROBE-DBG after 'the Sheets connector and source routes should answer the refusal body ' shared.inUse=0
+[info] Tests: succeeded 16, failed 0, canceled 0, ignored 0, pending 0
+
+GREEN refresh spec relative to before, neighbour still undrained (dbg8):
+PROBE-DBG after 'the Sheets connector and source routes should refuse a Sheets connecto' shared.inUse=0
+PROBE-DBG after 'the Sheets connector and source routes should create it for the tier t' shared.inUse=1677576
+PROBE-DBG after 'the Sheets connector and source routes should answer the refusal body ' shared.inUse=1677576
+[info] Tests: succeeded 16, failed 0, canceled 0, ignored 0, pending 0
