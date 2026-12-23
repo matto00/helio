@@ -1,0 +1,2 @@
+== BEFORE inline: columns=656710 nameChars=10507360 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+RESULT BEFORE inline: status 422: {"code":"STEP_CONFIG_INVALID","message":"Pipeline execution failed at step root (root): Pipeline run memory limit reached: a finished row would be 18276771 char; refusedByPool=false; peak above baseline 283.5 MiB; claim (heldBytes of the list) 154.4 MiB; ratio 1.84; highest used heap seen 1163 MiB of 1536 (other live data 256 MiB)

@@ -101,19 +101,26 @@ object PipelineAnalyzeService {
       val obj  = json.asJsObject
       val name = obj.fields("name").convertTo[String]
       val raw  = obj.fields("type").convertTo[String]
-      val canonicalized = DataFieldType.canonicalizeLegacy(raw)
-      val resolvedType = DataFieldType.fromString(canonicalized) match {
-        case Some(_) => canonicalized
-        case None =>
-          warnUnrecognizedType(name, raw)
-          DataFieldType.asString(DataFieldType.StringType)
-      }
       val nullable = obj.fields.get("nullable") match {
         case Some(JsBoolean(b)) => Some(b)
         case _                  => None
       }
-      SchemaField(name = name, `type` = resolvedType, nullable = nullable)
+      schemaFieldOf(name, raw, nullable)
     }
+  }
+
+  /** HEL-2238 D2: one stored column entry, from its three stored values, exactly as [[schemaFieldJsonFormat]]'s read builds it (the type canonicalised, an
+   *  unrecognised one read as `string` with the same WARN). The streamed projected read of a stored column list builds its entries through this too, so the
+   *  vector it returns equals the one a whole parse returns. */
+  def schemaFieldOf(name: String, raw: String, nullable: Option[Boolean]): SchemaField = {
+    val canonicalized = DataFieldType.canonicalizeLegacy(raw)
+    val resolvedType = DataFieldType.fromString(canonicalized) match {
+      case Some(_) => canonicalized
+      case None =>
+        warnUnrecognizedType(name, raw)
+        DataFieldType.asString(DataFieldType.StringType)
+    }
+    SchemaField(name = name, `type` = resolvedType, nullable = nullable)
   }
 
   /** Minimal step input consumed by inference — decoupled from infrastructure row types. */

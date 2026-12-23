@@ -32,9 +32,10 @@ private[services] final class PipelineRootDryRun(
       r.map(x => Root(x.schema, x.fetchError.map(RemoteErrorText.cap)))
     spec match {
       case Spec.Existing(id) =>
-        dataSourceRepo.findByIdOwned(DataSourceId(id), user).map {
+        // HEL-2238 D1: ownership only; the stored list, when an Output needs it, comes from [[withStoredLists]] under one claim.
+        dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(id), user).map {
           case None     => Left(ServiceError.NotFound(notFound))
-          case Some(ds) => Right(Root(ds.inferredSchema))
+          case Some(_)  => Right(Root(Vector.empty))
         }
       case Spec.Csv => Future.successful(Left(inlineCsv))
       case Spec.Static(name, cfg) =>
@@ -49,6 +50,28 @@ private[services] final class PipelineRootDryRun(
         if (sourceService == null) Future.successful(Left(unavailable))
         else sourceService.dryRunRestSchema(CreateSourceRequest(name, DataSourceKind.RestApi, cfg, fieldOverrides = None), user, unit, beforeFetch).map(inline)
       case Spec.Invalid(err) => Future.successful(Left(err))
+    }
+  }
+
+  private val storedRootSchemas = new StoredRootSchemas(dataSourceRepo)
+
+  /** HEL-2238 D2: `roots` are [[rootSchema]]'s answers for `specs` (an existing root's schema is empty there). When `needLists` (the request has Outputs),
+   *  every existing root's stored column list is read once under one claim ([[StoredRootSchemas]]) and filled in, `f` runs with the filled roots, and the
+   *  claim is released when `f` ends: a dry run's before anything is written. Without Outputs `f` runs at once on the roots as they are, no list read and
+   *  no claim. `notFound` words the answer for a root that vanished since its ownership check. */
+  def withStoredLists[A](specs: Vector[Spec], roots: Vector[Root], needLists: Boolean, user: AuthenticatedUser, unit: SchemaUnit, notFound: Int => ServiceError)(
+      f: Vector[Root] => Future[Either[ServiceError, A]]
+  ): Future[Either[ServiceError, A]] = {
+    val existing = if (needLists) specs.zipWithIndex.collect { case (Spec.Existing(id), i) => DataSourceId(id) -> i } else Vector.empty
+    if (existing.isEmpty) f(roots)
+    else {
+      val indexOf = existing.map { case (id, i) => id -> i }.toMap // the last root naming an id: only used to word a miss
+      storedRootSchemas.withLists(existing.map(_._1), user, unit, id => notFound(indexOf(id))) { lists =>
+        f(roots.zip(specs).map {
+          case (root, Spec.Existing(id)) => lists.get(DataSourceId(id)).fold(root)(schema => root.copy(schema = schema))
+          case (root, _)                 => root
+        })
+      }
     }
   }
 }

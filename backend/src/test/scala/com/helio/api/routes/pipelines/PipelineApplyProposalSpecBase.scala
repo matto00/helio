@@ -233,6 +233,27 @@ abstract class PipelineApplyProposalSpecBase
   // SqlConnectorSpec's own `liveConfig` pattern.
   protected def sqlPort: Int = embeddedPostgres.getPort
 
+  /** HEL-2238: the privileged context, for a spec that seeds or reads a stored column list. */
+  protected def systemDb: DbContext = ctx
+
+  /** HEL-2238: a dataset source owned by `owner` whose stored `inferred_schema` has `columns` entries (`sleeper_f0000001`, `nameLength` (at least 7) characters
+   *  each, 16 by default, type `integer`, `nullable` false), built inside Postgres so a Sleeper-sized list is never one Scala string. Returns its id. */
+  protected def seedStoredSchemaSource(name: String, columns: Int, owner: String = userId, nameLength: Int = 16): String = {
+    val id            = UUID.randomUUID().toString
+    val prefixLength  = nameLength - 7
+    val staticPayload = """{"columns":[{"name":"name","type":"string"}],"rows":[["seed"]]}"""
+    Await.result(
+      ctx.withSystemContext(
+        sqlu"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at, inferred_schema)
+               VALUES ($id::uuid, $name, 'dataset', $staticPayload::jsonb, $owner::uuid, now(), now(),
+                       (SELECT jsonb_agg(jsonb_build_object('name', left('sleeper_f' || repeat('x', 200), $prefixLength) || lpad(i::text, 7, '0'), 'type', 'integer', 'nullable', false) ORDER BY i)
+                          FROM generate_series(1, $columns) AS g(i)))"""
+      ),
+      180.seconds
+    )
+    id
+  }
+
   protected def await[T](f: Future[T]): T = Await.result(f, 10.seconds)
   // HEL-287: session auth via a `helio_session` cookie; mutating requests also need the CSRF header.
   protected def sessionCookie = Cookie(SessionCookies.Name -> session)

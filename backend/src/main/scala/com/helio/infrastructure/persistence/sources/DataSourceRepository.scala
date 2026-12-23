@@ -26,6 +26,7 @@ class DataSourceRepository(
     private[sources] val dashboardWriteGuard: DashboardWriteGuard = DashboardWriteGuard.Enforced
 )(implicit private[sources] val ec: ExecutionContext)
     extends DataSourceReadOps
+    with DataSourceStoredSchemaOps
     with DataSourceWriteOps
     with DataSourceWriteBackOps
     with DataSourceAppendOps
@@ -185,6 +186,15 @@ class DataSourceRepository(
 
 object DataSourceRepository {
 
+  /** HEL-2238 D4: where a spec watches stored `inferred_schema` reads. `fullParseHook` is called with the stored text each time the column mapper below parses a
+   *  whole list; `projectedReadHook` with the source id and its owner's id each time [[DataSourceStoredSchemaOps.readStoredSchemaProjectedOwned]] reads
+   *  one. Both are no-ops in production; a spec sets them to count only the lists it seeded (suites of one JVM run side by side, so a bare counter would count
+   *  other suites' reads). */
+  private[helio] object SchemaParseCounters {
+    @volatile var fullParseHook: String => Unit                  = _ => ()
+    @volatile var projectedReadHook: (String, String) => Unit    = (_, _) => ()
+  }
+
   /** HEL-1796: the result of [[DataSourceRepository.datasetLaterWork]]. */
   final case class DatasetLaterWork(appended: Int, edited: Int, schemaText: Option[String], sourceUpdatedAt: Instant)
 
@@ -253,7 +263,7 @@ object DataSourceRepository {
   implicit val schemaFieldsColumnType: BaseColumnType[Vector[SchemaField]] =
     MappedColumnType.base[Vector[SchemaField], String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[Vector[SchemaField]]
+      { text => SchemaParseCounters.fullParseHook(text); text.parseJson.convertTo[Vector[SchemaField]] }
     )
 
   case class DataSourceRow(

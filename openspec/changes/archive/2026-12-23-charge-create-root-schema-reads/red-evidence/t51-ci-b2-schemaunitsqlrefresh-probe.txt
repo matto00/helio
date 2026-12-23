@@ -1,0 +1,43 @@
+HEL-2238 debugging probe: PR #1569 CI backend (2), SchemaUnitSqlRefreshSpec "wait for its own read claim ..." failed
+"eventually ... 1677576 was not equal to 0 (SchemaUnitSqlRefreshSpec.scala:66)".
+
+FIGURE
+  SchemaReadLimits.SchemaClaimBytes = heldBytes(1000, 1000 * 64) = 117*1000 + 8*64000 + (1 << 20)
+                                    = 117,000 + 512,000 + 1,048,576 = 1,677,576  (exact)
+  So the bytes still held on SourceRowsPool.shared were ONE SchemaUnit's up-front claim, not a stored-root read claim. The remaining 629,000 above the 1 MiB
+  floor is 117*1000 + 8*64000, the unit's fixed 1,000-column x 64-character figure. A StoredRootSchemas claim is heldBytes(columns, nameChars) of a real
+  list's precount; it equals this figure only for a list of exactly 1,000 columns and 64,000 name characters, which no new spec seeds.
+  A unit left open releases at SchemaUnit.MaxOpen = 80 s on its own, consistent with a hold seen for at least 15 s.
+
+CI LOG (ci-b2.raw)
+  Suites in this shard JVM overlap (several Pekko dispatcher and ScalaTest thread names appear inside SchemaUnitSqlRefreshSpec's window 15:42:28 to 15:42:46).
+  StoredRootClaimSpec finished 15:42:17.96, 10 s before SchemaUnitSqlRefreshSpec began; it uses an injected RecordingRowsPool, not the shared pool.
+  Suites reported between them or alongside: SchemaHoldSpec, RestSchemaUnitChargeSpec, ValueKeyedFixtureSpec, PatchSetStepDeleteTiedPositionsRoutesSpec,
+  PipelineRepositorySpec, FeatureFlagSheetsRoutesSpec, PipelineApplyProposalUpsertTargetSpec, PipelineRootEditorGuardsRlsSpec, DurationFormatSeamSpec ...
+  None of those is new in this change.
+
+PROBES (all at HEAD be26034dceb, `nice -n 19 sbt -J-Xmx3g`, HELIO_TEST_JVM_XMX=2g)
+  1. testOnly StoredRootClaimSpec SchemaUnitSqlRefreshSpec (CI order): Tests succeeded 23, failed 0.
+  2. testOnly SchemaUnitSqlRefreshSpec alone: Tests succeeded 2, failed 0.
+  3. Temporary print of SourceRowsPool.shared.inUse in every PipelineApplyProposalSpecBase / FirstRunRoutesFixture afterAll (reverted afterwards), running all
+     six new specs plus SchemaUnitSqlRefreshSpec in one invocation: Tests succeeded 44, failed 0, and
+       FirstRunStoredRootReadsSpec shared.inUse at afterAll = 0
+       StoredRootClaimSpec         shared.inUse at afterAll = 0
+       StoredRootReadCountsSpec    shared.inUse at afterAll = 0
+       StoredSchemaProjectedReadSpec shared.inUse at afterAll = 0
+       StoredRootAstralNameSpec    shared.inUse at afterAll = 0
+       SchemaUnitSqlRefreshSpec    shared.inUse at afterAll = 0
+  4. HEL924_TEST_GROUP_CONCURRENCY=2 (CI's setting) with the CI neighbours StoredRootClaimSpec, SchemaHoldSpec, RestSchemaUnitChargeSpec,
+     PipelineApplyProposalUpsertTargetSpec, PipelineRootEditorGuardsRlsSpec, SchemaUnitSqlRefreshSpec, FirstRunStoredRootReadsSpec, StoredRootReadCountsSpec:
+     Tests succeeded 39, failed 0; shared.inUse 0 at every afterAll.
+  5. HEL924_TEST_GROUP_CONCURRENCY=2 with SchemaUnitSqlRefreshSpec, SchemaUnitRestThenSqlSpec, SchemaUnitRunClaimRouteSpec, SchemaUnitSleeperApplyRouteSpec:
+     Tests succeeded 7, failed 0.
+
+CONCLUSION
+  (a) refuted: no new spec leaves bytes on the shared pool (probe 3 and 4; every new spec that touches the shared pool ends at 0; the others use an injected pool).
+  (b) refuted: StoredRootClaimSpec asserts pool.inUse returns to 0 after every busy, too-wide and granted example, and the drop-release mutation turns it red
+      (t31-mutation-drop-release.txt); the held figure is a SchemaUnit's claim, which StoredRootSchemas never takes.
+  (c) consistent with the evidence: SchemaUnitSqlRefreshSpec asserts an absolute 0 on a pool shared by every suite of the JVM (its siblings
+      SchemaUnitRestThenSqlSpec and SchemaUnitRunClaimRouteSpec assert against a captured `before`), so another suite's open unit on the shared pool fails it.
+      The holder suite is not identifiable from the CI log and the failure did not reproduce in four local runs, so (c) is not proven by a reproduction.
+  No production code changed and no spec changed.

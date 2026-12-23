@@ -46,17 +46,21 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
             indices match {
               case None => Future.successful(Right(()))
               case Some(idxs) =>
-                createDryRun.checkOutputs(req, idxs, roots.map(_.schema), roots.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                // HEL-2238 D2: an existing root's stored list is read (once, under one claim) only for Outputs, and the claim ends with the check.
+                rootDryRun.withStoredLists(proposal.roots.zipWithIndex.map { case (s, i) => dryRunRootSpec(s, i) }, roots, req.outputs.nonEmpty, user, unit,
+                  i => ServiceError.NotFound(s"${PipelineService.rootAddress(i)}: data source not found")) { filled =>
+                  createDryRun.checkOutputs(req, idxs, filled.map(_.schema), filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                }
             }
         }
     }
   }
 
-  private def dryRunRootSchema(source: PipelineProposalSource, idx: Int, user: AuthenticatedUser, unit: SchemaUnit, chargeFetches: Boolean): Future[Either[ServiceError, DryRunRoot]] = {
+  private def dryRunRootSpec(source: PipelineProposalSource, idx: Int): PipelineRootDryRun.Spec = {
     val address = PipelineService.rootAddress(idx)
     val name    = inlineName(source)
     def missingConfig = PipelineRootDryRun.Spec.Invalid(ServiceError.BadRequest(s"$address.config is required for an inline source"))
-    val spec: PipelineRootDryRun.Spec = (source.sourceId, source.`type`.map(DataSourceKind.canonicalize)) match {
+    (source.sourceId, source.`type`.map(DataSourceKind.canonicalize)) match {
       case (Some(sourceId), _)                  => PipelineRootDryRun.Spec.Existing(sourceId)
       case (None, Some(DataSourceKind.Csv))     => PipelineRootDryRun.Spec.Csv
       case (None, Some(DataSourceKind.Dataset)) => source.staticConfig.fold(missingConfig: PipelineRootDryRun.Spec)(PipelineRootDryRun.Spec.Static(name, _))
@@ -64,7 +68,11 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
       case (None, Some(DataSourceKind.RestApi)) => source.restConfig.fold(missingConfig: PipelineRootDryRun.Spec)(c => PipelineRootDryRun.Spec.Rest(name, ProposalRestApiConfig.toRestApiConfigPayload(c)))
       case _                                    => PipelineRootDryRun.Spec.Invalid(ServiceError.BadRequest(s"$address: sourceId or inline type is required"))
     }
-    rootDryRun.rootSchema(spec, address, user, unit, chargeFetches, s"$address: data source not found", inlineCsvRejection(address))
+  }
+
+  private def dryRunRootSchema(source: PipelineProposalSource, idx: Int, user: AuthenticatedUser, unit: SchemaUnit, chargeFetches: Boolean): Future[Either[ServiceError, DryRunRoot]] = {
+    val address = PipelineService.rootAddress(idx)
+    rootDryRun.rootSchema(dryRunRootSpec(source, idx), address, user, unit, chargeFetches, s"$address: data source not found", inlineCsvRejection(address))
   }
 
   private[pipelines] def inlineCsvRejection(address: String): ServiceError =
@@ -88,7 +96,8 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
     source.sourceId match {
       case None => Future.successful(Right(()))
       case Some(sourceId) =>
-        dataSourceRepo.findByIdOwned(DataSourceId(sourceId), user).flatMap {
+        // HEL-2238 D1: ownership only, no stored column list.
+        dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sourceId), user).flatMap {
           case Some(_) => Future.successful(Right(()))
           case None =>
             // HEL-1639 D4: the commonest mistake is an Output id in `sourceId`. Name it, and name the pipeline to extend, but

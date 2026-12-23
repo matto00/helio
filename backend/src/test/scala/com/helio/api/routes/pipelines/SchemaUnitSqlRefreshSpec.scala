@@ -50,7 +50,8 @@ class SchemaUnitSqlRefreshSpec extends PipelineApplyProposalSpecBase with Eventu
     "wait for its own read claim while the shared rows pool is momentarily full, and be granted it once the pool frees (not refused at once)" in {
       val id     = createSqlSource("sql-refresh-waits")
       val shared = SourceRowsPool.shared
-      val held   = shared.capacity - shared.inUse
+      val before = shared.inUse // the pool is shared by every suite of the JVM: another suite's still-open unit is not this test's to expect gone
+      val held   = shared.capacity - before
       shared.tryGrow(held) shouldBe true
       val releaser = new Thread(() => { Thread.sleep(1500); shared.release(held) })
       val started  = System.nanoTime()
@@ -63,7 +64,7 @@ class SchemaUnitSqlRefreshSpec extends PipelineApplyProposalSpecBase with Eventu
             elapsed should be >= 1300.milliseconds
           )
         }
-      } finally { releaser.join(); eventually(SourceRowsPool.shared.inUse shouldBe 0L) }
+      } finally { releaser.join(); eventually(SourceRowsPool.shared.inUse shouldBe before) }
     }
   }
 }

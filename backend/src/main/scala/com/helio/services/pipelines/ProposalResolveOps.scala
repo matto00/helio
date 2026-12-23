@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{PipelineProposalSource, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, DataSourceResponse, SqlCreateSourceRequest, StaticDataSourceRequest}
 import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind}
 
 import scala.concurrent.Future
@@ -61,7 +62,8 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
   }
 
   private def resolveExistingSource(sourceId: String, clientId: Option[String], address: String, user: AuthenticatedUser): Future[Either[ServiceError, ResolvedSource]] =
-    dataSourceRepo.findByIdOwned(DataSourceId(sourceId), user).map {
+    // HEL-2238 D1: only the id and kind are used, so the stored column list is not read.
+    dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sourceId), user).map {
       case None => Left(ServiceError.NotFound(s"$address: data source not found"))
       case Some(ds) =>
         Right(ResolvedSource(ds.id, responseForClient = None, createdByThisCall = false, kind = ds.kind, clientId = clientId))
@@ -71,9 +73,9 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
     source.sqlConfig match {
       case None => Future.successful(Left(ServiceError.BadRequest(s"$address.config is required for an inline source")))
       case Some(cfg) =>
-        sourceService.createSql(SqlCreateSourceRequest(inlineName(source), DataSourceKind.Sql, cfg), user, unit).flatMap {
-          case Left(err)  => Future.successful(Left(err))
-          case Right(csr) => handleInlineCreated(csr, DataSourceKind.Sql, source.clientId)
+        sourceService.createSqlWritten(SqlCreateSourceRequest(inlineName(source), DataSourceKind.Sql, cfg), user, unit).flatMap {
+          case Left(err)      => Future.successful(Left(err))
+          case Right(created) => handleInlineCreated(created.response, DataSourceKind.Sql, source.clientId, written = created.written)
         }
     }
 
@@ -82,14 +84,14 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
       case None => Future.successful(Left(ServiceError.BadRequest(s"$address.config is required for an inline source")))
       case Some(cfg) =>
         sourceService
-          .createRest(
+          .createRestWritten(
             CreateSourceRequest(inlineName(source), DataSourceKind.RestApi, ProposalRestApiConfig.toRestApiConfigPayload(cfg), fieldOverrides = None),
             user,
             unit
           )
           .flatMap {
-            case Left(err)  => Future.successful(Left(err))
-            case Right(csr) => handleInlineCreated(csr, DataSourceKind.RestApi, source.clientId, implicitConnector = cfg.url.isDefined && cfg.connectorId.isEmpty)
+            case Left(err)      => Future.successful(Left(err))
+            case Right(created) => handleInlineCreated(created.response, DataSourceKind.RestApi, source.clientId, implicitConnector = cfg.url.isDefined && cfg.connectorId.isEmpty, written = created.written)
           }
     }
 
@@ -109,7 +111,8 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
                 responseForClient = Some(DataSourceResponse.fromDomain(ds)),
                 createdByThisCall = true,
                 kind              = DataSourceKind.Dataset,
-                clientId          = source.clientId
+                clientId          = source.clientId,
+                writtenSchema     = Some(ds.inferredSchema)
               )))
           }
     }
@@ -120,7 +123,7 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
    *  the connector's curated message is threaded onto `ResolvedSource.fetchError`
    *  so `createPipeline` can surface it as a `blocked` run's `blockedReason`
    *  instead of aborting the whole apply. */
-  private def handleInlineCreated(csr: CreateSourceResponse, kind: String, clientId: Option[String], implicitConnector: Boolean = false): Future[Either[ServiceError, ResolvedSource]] = {
+  private def handleInlineCreated(csr: CreateSourceResponse, kind: String, clientId: Option[String], implicitConnector: Boolean = false, written: Option[Vector[SchemaField]] = None): Future[Either[ServiceError, ResolvedSource]] = {
     val sourceId = DataSourceId(csr.source.id)
     Future.successful(Right(ResolvedSource(
       sourceId,
@@ -129,7 +132,8 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
       kind              = kind,
       fetchError        = csr.fetchError,
       clientId          = clientId,
-      implicitConnector = implicitConnector
+      implicitConnector = implicitConnector,
+      writtenSchema     = written
     )))
   }
 

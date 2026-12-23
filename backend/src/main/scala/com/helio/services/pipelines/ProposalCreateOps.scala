@@ -34,7 +34,9 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
           outputs = proposal.outputs
         ),
         user,
-        unit
+        unit,
+        // HEL-2238 D3: a root this apply created hands its written column list on, so the create reads nothing back for it.
+        writtenSchemas = resolved.flatMap(r => r.writtenSchema.map(r.id -> _)).toMap
       )
       .flatMap {
         case Left(err) =>
