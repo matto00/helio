@@ -1,7 +1,9 @@
 package com.helio.domain.steps
 
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.json.CuratedDecode.jsonKindName
 import spray.json._
+import scala.collection.immutable.TreeMap
 import scala.util.Try
 
 /** HEL-1147: marks a step-CONFIGURATION failure -- a step kind's required-config check, or an
@@ -163,7 +165,7 @@ private[steps] object StepCodecUtil {
     present(obj, key) match {
       case None => Map.empty
       case Some(o: JsObject) =>
-        o.fields.map {
+        def entry(field: (String, JsValue)): (String, String) = field match {
           case (k, JsString(v)) => k -> v
           case (k, other) =>
             throw new StepConfigTypeMismatch(
@@ -171,6 +173,9 @@ private[steps] object StepCodecUtil {
                 s"but '$k' holds ${jsonKindName(other)}."
             )
         }
+        // HEL-2221 D3: today's map, unless more than 8 keys share one hash code (a stored read must not degrade or refuse): then a TreeMap.
+        if (SourceReadLimits.tooManySameHash(o.fields.keys)) TreeMap.from(o.fields.iterator.map(entry))
+        else o.fields.map(entry)
       case Some(other) =>
         throw new StepConfigTypeMismatch(
           s"'$key' must be an object mapping $shapeDescription, got ${jsonKindName(other)}."

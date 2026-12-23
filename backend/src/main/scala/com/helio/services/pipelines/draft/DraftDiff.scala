@@ -1,6 +1,7 @@
 package com.helio.services.pipelines.draft
 
 import com.helio.api.protocols.pipelines.{DraftOutputRequest, DraftRootRequest, DraftSaveRequest, DraftStepRequest, PipelineStepConfigCodec}
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.model.{OutputId, OutputKind, PipelineStepKind}
 import com.helio.domain.outputs.InsightReadsCheck
 import com.helio.domain.steps.{UpsertSourceConfig, UpsertTarget}
@@ -86,6 +87,7 @@ object DraftDiff {
     val curSteps   = current.steps.map(s => s.id -> s).toMap
     val curOutputs = current.outputs.map(o => o.id -> o).toMap
     for {
+      _          <- DraftCallerNames.check(req, allowExplicitIds)
       rootPlan   <- planRoots(current.rootIds, req.roots, allowExplicitIds, newId)
       finalRoots  = if (rootPlan.rootsGiven) rootPlan.finalRootIds else current.rootIds
       resolved   <- resolveSteps(req.steps, curSteps, allowExplicitIds, newId)
@@ -101,7 +103,7 @@ object DraftDiff {
       outputPlan <- planOutputs(req.outputs, current, curOutputs, byId, removed, finalRoots.toSet, rootPlan.clientRoots, allowExplicitIds, newId)
     } yield {
       val finalById = finalSteps.map(w => w.id -> w).toMap
-      val creates   = orderParentsFirst(resolved.filter(_.created).map(r => finalById(r.id)))
+      val creates   = DraftParentOrder(resolved.filter(_.created).map(r => finalById(r.id)))
       val changed = survivors.map(r => (curSteps(r.id), finalById(r.id)))
       val relinks = changed.collect { case (cur, fin) if cur.parentStepId != fin.parentStepId || cur.rootId != fin.rootId || cur.position != fin.position => fin }
       val contentChanged = changed.filter { case (cur, fin) => cur.enabled != fin.enabled || !DraftStepConfigs.sameConfig(cur.config, fin.config) }
@@ -160,7 +162,7 @@ object DraftDiff {
           }
         })
         resolved.flatMap { all =>
-          val dup = all.groupBy(_._1).collect { case (k, v) if v.size > 1 => k }
+          val dup = DistinctNames.duplicates(all.map(_._1)) // HEL-2221: java.util, a Scala `groupBy` is quadratic on same-hash keys
           lazy val survivors = all.filterNot(_._4).map(_._2)
           lazy val firstNew  = all.indexWhere(_._4)
           lazy val lastSurv  = all.lastIndexWhere(!_._4)
@@ -203,7 +205,7 @@ object DraftDiff {
       }
     }
     sequence(resolved).flatMap { all =>
-      val dupKeys = all.groupBy(_.key).collect { case (k, v) if v.size > 1 => k }
+      val dupKeys = DistinctNames.duplicates(all.map(_.key))
       if (dupKeys.nonEmpty) bad(s"Duplicate step id or clientId in the draft: ${dupKeys.toVector.sorted.mkString(", ")}")
       else
         all.zipWithIndex.collectFirst {
@@ -279,15 +281,6 @@ object DraftDiff {
   private def toWrite(r: Resolved, parent: (Option[String], Option[String]), config: String): StepWrite =
     StepWrite(r.id, r.req.`type`, config, r.req.enabled.getOrElse(true), parent._1, parent._2, r.req.position)
 
-  /** Parents before children, so an insert never references a row that does not exist yet. */
-  private def orderParentsFirst(created: Vector[StepWrite]): Vector[StepWrite] = {
-    val ids = created.map(_.id).toSet
-    val byParent = created.groupBy(_.parentStepId)
-    def visit(w: StepWrite): Vector[StepWrite] = w +: byParent.getOrElse(Some(w.id), Vector.empty).flatMap(visit)
-    // Entry points: created steps whose parent is an existing step or a root.
-    created.filter(w => w.parentStepId.forall(p => !ids.contains(p))).flatMap(visit)
-  }
-
   private def upsertsToExistingSource(typed: Any): Boolean = typed match {
     case UpsertSourceConfig(UpsertTarget.ExistingSource(id), _) => id.trim.nonEmpty
     case _                                                       => false
@@ -326,7 +319,7 @@ object DraftDiff {
       } yield (o, idKey._1, idKey._2, idKey._3, kind, node)
     }
     sequence(resolved).flatMap { all =>
-      val dup = all.groupBy(_._2).collect { case (k, v) if v.size > 1 => k }
+      val dup = DistinctNames.duplicates(all.map(_._2))
       if (dup.nonEmpty) bad(s"Duplicate Output id or clientId in the draft: ${dup.toVector.sorted.mkString(", ")}")
       else {
         // HEL-1733 D12: an edit is judged against the STORED config (the PATCH tolerance rule); undo restoring a

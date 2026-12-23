@@ -6,9 +6,9 @@ import spray.json._
 import spray.json.DefaultJsonProtocol._
 
 import java.time.Instant
+import java.util.{HashMap => JHashMap}
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
-import scala.collection.mutable
 
 /** Typed config for the `fillnull` step (HEL-388) — the sixth leaf of the
  *  HEL-336 Pipeline Op Expansion epic. `columns` names the fields to fill;
@@ -140,16 +140,16 @@ object FillNullStep {
    *  null run (tracker still `null`) leaves the cell untouched (design.md
    *  decision 4). */
   private def fillForward(rows: Seq[PipelineRowJson.Row], columns: Vector[String]): Seq[PipelineRowJson.Row] = {
-    val lastSeen = mutable.Map.empty[String, Any]
-    columns.foreach(col => lastSeen(col) = null)
+    // HEL-2221: a `java.util` map (the columns are caller-chosen; a Scala `mutable.Map` is quadratic for names that crowd one bucket); an absent column reads as `null`, the seed.
+    val lastSeen = new JHashMap[String, Any]
     rows.map { row =>
       columns.foldLeft(row) { (r, col) =>
         val current = r.getOrElse(col, null)
         if (current != null) {
-          lastSeen(col) = current
+          lastSeen.put(col, current)
           r
         } else {
-          val carried = lastSeen(col)
+          val carried = lastSeen.get(col)
           if (carried != null) r + (col -> carried) else r
         }
       }

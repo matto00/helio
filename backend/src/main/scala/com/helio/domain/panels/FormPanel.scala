@@ -1,8 +1,12 @@
 package com.helio.domain.panels
 
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.json.CuratedDecode.{curatedDecodeError, jsonKindName}
 import com.helio.domain.model.{DashboardId, DataFieldType, DataSourceId, Panel, PanelAppearance, PanelId, ResourceMeta, UserId}
 import spray.json._
+
+import java.util.{HashSet => JHashSet, TreeSet => JTreeSet}
+import scala.jdk.CollectionConverters._
 
 /** A single entry in a [[FormPanelConfig]]'s ordered `fields` list. References
  *  a dataset field by name (`sourceField`) and chooses a presentation
@@ -329,9 +333,13 @@ final case class FormPanel(
     def fieldErrors: Either[String, Unit] = {
       val blank = config.fields.exists(_.sourceField.trim.isEmpty)
       if (blank) Left("sourceField must not be blank")
+      // HEL-2221: the field names are caller-chosen; refuse names sharing one hash code, and count repeats in `java.util` collections (a Scala `groupBy` is slow on names sharing a bucket).
+      else if (RequestNameLimits.problem(config.fields.map(_.sourceField)).isDefined) Left(RequestNameLimits.Message)
       else {
-        val duplicates = config.fields.groupBy(_.sourceField).collect { case (name, fs) if fs.size > 1 => name }
-        if (duplicates.nonEmpty) Left(s"duplicate sourceField: ${duplicates.toSeq.sorted.mkString(", ")}")
+        val seen       = new JHashSet[String]
+        val duplicates = new JTreeSet[String]
+        config.fields.foreach(f => if (!seen.add(f.sourceField)) duplicates.add(f.sourceField))
+        if (!duplicates.isEmpty) Left(s"duplicate sourceField: ${duplicates.asScala.mkString(", ")}")
         else {
           config.fields.collectFirst {
             case f if !FormFieldSpec.ValidControls.contains(f.control) =>

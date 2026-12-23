@@ -1,7 +1,7 @@
 package com.helio.domain.steps
 
 import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStep, PipelineStepId, StepGroup}
-import com.helio.domain.engine.PipelineRowJson
+import com.helio.domain.engine.{PipelineRowJson, RequestNameLimits}
 import spray.json._
 import spray.json.DefaultJsonProtocol._
 
@@ -13,7 +13,14 @@ import scala.util.Try
 final case class RenameConfig(renames: Map[String, String])
 
 object RenameConfig {
-  implicit val format: RootJsonFormat[RenameConfig] = jsonFormat1(RenameConfig.apply)
+  // HEL-2221: the renames' keys are caller-chosen; this format reads and writes them without a hashed map when more than 8 share a hash code (same JSON and
+  // missing-member error as `jsonFormat1`, which could not be given a map format here without an ambiguity against spray's `mapFormat`).
+  implicit val format: RootJsonFormat[RenameConfig] = new RootJsonFormat[RenameConfig] {
+    def write(c: RenameConfig): JsValue = JsObject("renames" -> RequestNameLimits.writeStringMap(c.renames))
+    def read(json: JsValue): RenameConfig =
+      json.asJsObject.fields.get("renames").map(v => RenameConfig(RequestNameLimits.readStringMap(v)))
+        .getOrElse(deserializationError("Object is missing required member 'renames'"))
+  }
 
   /** Tolerant decoder used at the persistence boundary — a partial config
    *  (e.g. `{}` from a legacy row) decodes to `RenameConfig(Map.empty)`. */

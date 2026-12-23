@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.services.ServiceError
-import com.helio.domain.engine.DatasetSchemaMigration
+import com.helio.domain.engine.{DatasetSchemaMigration, RequestNameLimits}
 import com.helio.api.protocols.sources.{DatasetFieldResponse, DatasetSchemaResponse, DatasetSchemaUpdateResponse, FieldAggregateResponse, SchemaFieldRejection, SchemaUpdateConflictResponse, UpdateDatasetSchemaRequest}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -106,7 +106,10 @@ private[sources] trait DataSourceRowReadOps { self: DataSourceService =>
       req:  UpdateDatasetSchemaRequest,
       user: AuthenticatedUser
   ): Future[Either[DataSourceSchemaUpdateError, DatasetSchemaUpdateResponse]] =
-    dataSourceRepo.findByIdOwned(id, user).flatMap {
+    // HEL-2221: the request-only name check first, like `validateUpdate`, before the migration builds a hashed map of the names.
+    if (RequestNameLimits.problem(req.fields.flatMap(f => f.name +: f.previousName.toVector)).isDefined)
+      Future.successful(Left(DataSourceSchemaUpdateError.plain(ServiceError.BadRequest(RequestNameLimits.Message))))
+    else dataSourceRepo.findByIdOwned(id, user).flatMap {
       case None => Future.successful(Left(DataSourceSchemaUpdateError.plain(ServiceError.NotFound("Data source not found"))))
       case Some(_: DatasetSource) =>
         val now = Instant.now().truncatedTo(ChronoUnit.MICROS)

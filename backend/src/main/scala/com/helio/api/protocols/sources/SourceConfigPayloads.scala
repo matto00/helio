@@ -1,7 +1,7 @@
 package com.helio.api.protocols.sources
 
 import com.helio.domain.connectors.{RestPagination, RestRateLimit}
-import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.engine.{RequestNameLimits, SourceReadLimits}
 import com.helio.domain.model._
 import com.helio.services.auth.{HasSecrets, SecretField}
 import spray.json._
@@ -173,9 +173,14 @@ object RestApiConfigPayload {
 
   /** Every optional read-tuning config of a REST source, validated together (pagination, rate limit, then the limits). */
   def validateTuning(p: RestApiConfigPayload): Either[String, (Option[RestPagination], Option[RestRateLimit], Option[Int], Option[Long])] =
-    validatePagination(p).flatMap(pagination =>
+    namesProblem(p).toLeft(()).flatMap(_ => validatePagination(p)).flatMap(pagination =>
       validateRateLimit(p).flatMap(rateLimit => validateLimits(p).map { case (cap, bytes) => (pagination, rateLimit, cap, bytes) })
     )
+
+  /** HEL-2221: the refusal when more than 8 `headers` or `parameters` names share one hash code (write paths only; a stored read never refuses). */
+  def namesProblem(p: RestApiConfigPayload): Option[String] =
+    // Iterators and a `Vector`, never `Set ++ Set`: `keys` is a Set and concatenating two builds a hashed set of the names, which is the quadratic cost this check prevents.
+    RequestNameLimits.problem(Vector.from(p.headers.iterator.flatMap(_.keysIterator) ++ p.parameters.iterator.flatMap(_.keysIterator)))
 
   /** Write path: everything, limits included, type and range. */
   def toDomain(p: RestApiConfigPayload): Either[String, RestApiConfig] = build(p, validateLimits, write = true)
@@ -203,7 +208,9 @@ object RestApiConfigPayload {
       limits: RestApiConfigPayload => Either[String, (Option[Int], Option[Long])],
       write: Boolean
   ): Either[String, RestApiConfig] =
-    if (p.auth.isDefined)
+    if (write && namesProblem(p).isDefined)
+      Left(RequestNameLimits.Message)
+    else if (p.auth.isDefined)
       Left("auth is not accepted on a REST source — auth lives on the referenced Connector")
     else
       (p.connectorId, p.url) match {

@@ -50,7 +50,8 @@ private[pipelines] final class PipelineProposalAnalyze(
    *  `rootClientId` (or, for a single-root proposal, the implicit root) resolves against the
    *  right root's schema, and a rejoin node's schema derives from BOTH incoming lanes. */
   def analyzeProposal(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineAnalyzeProposalResponse]] =
-    validateStepKinds(proposal.steps) match {
+    // HEL-2221: this route never runs `validateStructure`, so the client-id check runs here, before any map or set keyed by them.
+    ProposalClientIds.checkAnalyze(proposal).flatMap(_ => validateStepKinds(proposal.steps)) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
         // HEL-1236: caller-scoped (`findByIdOwned`) -- an un-applied proposal's join secondary has

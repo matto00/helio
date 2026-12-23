@@ -161,8 +161,11 @@ final class PipelineProposalService(
 object PipelineProposalService {
 
   /** HEL-1900: direct REST source create's pagination rules and message, behind the root's address. */
-  private[services] def paginationProblem(cfg: ProposalRestApiConfig, address: String): Option[ServiceError] =
-    RestApiConfigPayload.validatePagination(ProposalRestApiConfig.toRestApiConfigPayload(cfg)).left.toOption.map(msg => ServiceError.BadRequest(s"$address.config: $msg"))
+  private[services] def paginationProblem(cfg: ProposalRestApiConfig, address: String): Option[ServiceError] = {
+    // HEL-2221: the headers/parameters name check shares this hook, so validate, analyze and apply all run it for an inline REST source.
+    val payload = ProposalRestApiConfig.toRestApiConfigPayload(cfg)
+    RestApiConfigPayload.namesProblem(payload).toLeft(()).flatMap(_ => RestApiConfigPayload.validatePagination(payload)).left.toOption.map(msg => ServiceError.BadRequest(s"$address.config: $msg"))
+  }
 
   private[pipelines] val InlineSourceKinds: Set[String] =
     Set(DataSourceKind.Csv, DataSourceKind.RestApi, DataSourceKind.Sql, DataSourceKind.Dataset)

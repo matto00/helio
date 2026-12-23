@@ -6,6 +6,8 @@ import org.slf4j.LoggerFactory
 import spray.json._
 import spray.json.DefaultJsonProtocol._
 
+import java.util.{HashSet => JHashSet}
+
 import StepSchemaInference.parseConfig
 
 /** HEL-1385: column-shaping per-op schema inference (select, rename, cast, compute, aggregate, groupby). */
@@ -16,21 +18,23 @@ private[engine] object ColumnSchemaInference {
   /** select — keep only fields whose names appear in config.fields (in inputSchema order). */
   private[engine] def inferSelect(config: String, inputSchema: Vector[SchemaField]): (Vector[SchemaField], Option[String]) =
     parseConfig("select", config) { json =>
-      val fields = json.fields("fields").convertTo[Vector[String]]
+      // HEL-2221: one set lookup per field, not a Vector scan per field; a `java.util` set, because a Scala hashed set is slow on names sharing a hash code or bucket.
+      val fields = new JHashSet[String]
+      json.fields("fields").convertTo[Vector[String]].foreach(fields.add)
       inputSchema.filter(f => fields.contains(f.name))
     } (inputSchema)
 
   /** rename — replace field names per config.renames map. */
   private[engine] def inferRename(config: String, inputSchema: Vector[SchemaField]): (Vector[SchemaField], Option[String]) =
     parseConfig("rename", config) { json =>
-      val renames = json.fields("renames").convertTo[Map[String, String]]
+      val renames = RequestNameLimits.readStringMap(json.fields("renames"))
       inputSchema.map(f => f.copy(name = renames.getOrElse(f.name, f.name)))
     } (inputSchema)
 
   /** cast — retype fields per config.casts map (field name → new type string). */
   private[engine] def inferCast(config: String, inputSchema: Vector[SchemaField]): (Vector[SchemaField], Option[String]) =
     parseConfig("cast", config) { json =>
-      val casts = json.fields("casts").convertTo[Map[String, String]]
+      val casts = RequestNameLimits.readStringMap(json.fields("casts"))
       // HEL-1436 D4a: a target outside CastStep.SupportedTargets is the run-time's explicit legacy
       // passthrough, so the field keeps its input type.
       inputSchema.map { f =>
