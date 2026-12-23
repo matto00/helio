@@ -33,10 +33,9 @@ class DraftPreviewSameHashSpec extends DraftPreviewApiFixture {
       val seed = seedPipeline()
       val root = rootOf("r", jobj("a" -> intCell(1)))
       preview(seed, userA, draftBody(Vector(root), Vector(renameStep(SameHashNames.plain(RequestCpu.Probe))))).status shouldBe StatusCodes.OK // warm-up at the probe's size
-      val (_, ms) = RequestCpu.best("draft preview step config, 16,000 same-hash keys") {
+      RequestCpu.belowHashedMap("draft preview step config, 16,000 same-hash keys", probe) {
         refusedBody(preview(seed, userA, draftBody(Vector(root), Vector(renameStep(probe)))))
       }
-      ms should be <= RequestCpu.BudgetMs
     }
 
     "refuse rows that are each under the limit but together hold nine same-hash keys, in one frame or across frames, and accept eight in all" in {
@@ -59,8 +58,7 @@ class DraftPreviewSameHashSpec extends DraftPreviewApiFixture {
       refusedBody(preview(seed, userA, frame(names9)))
       preview(seed, userA, frame(names9.take(8))).status shouldBe StatusCodes.OK
       preview(seed, userA, frame(SameHashNames.plain(RequestCpu.Probe))).status shouldBe StatusCodes.OK // warm-up at the probe's size
-      val (_, ms) = RequestCpu.best("draft preview frame row, 16,000 same-hash keys") { refusedBody(preview(seed, userA, frame(probe))) }
-      ms should be <= RequestCpu.BudgetMs
+      RequestCpu.belowHashedMap("draft preview frame row, 16,000 same-hash keys", probe) { refusedBody(preview(seed, userA, frame(probe))) }
     }
   }
 }

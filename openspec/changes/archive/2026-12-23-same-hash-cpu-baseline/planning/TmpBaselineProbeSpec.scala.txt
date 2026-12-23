@@ -1,0 +1,48 @@
+package com.helio.testsupport
+
+import org.scalatest.flatspec.AnyFlatSpec
+import spray.json._
+
+import scala.collection.immutable.{HashMap, HashSet, VectorMap}
+
+class TmpBaselineProbeSpec extends AnyFlatSpec {
+  private def hm(n: Vector[String]): Int = HashMap(n.map(_ -> 1): _*).size
+  private def hs(n: Vector[String]): Int = HashSet(n: _*).size
+  private def vm(n: Vector[String]): Int = VectorMap(n.map(_ -> 1): _*).size
+
+  "baselines" should "be measured" in {
+    val n16 = SameHashNames.sameHash(16000)
+    val n32 = SameHashNames.sameHash(32000)
+    val keyed16 = "{" + n16.map(k => "\"" + k + "\":1").mkString(",") + "}"
+    val keyed32 = "{" + n32.map(k => "\"" + k + "\":1").mkString(",") + "}"
+    // proposal-like body: ~2 MB, 16,000 steps each with a same-hash client id and a ~90 byte padding
+    val pad     = "x" * 90
+    val steps16 = "[" + n16.map(k => "{\"clientId\":\"" + k + "\",\"type\":\"rename\",\"config\":{\"renames\":{},\"p\":\"" + pad + "\"}}").mkString(",") + "]"
+    println(s"BODYSIZE keyed16=${keyed16.length} keyed32=${keyed32.length} steps16=${steps16.length}")
+    val sink = new java.util.concurrent.atomic.AtomicLong()
+
+    val cases: Seq[(String, () => Int)] = Seq(
+      ("HashMap@16000", () => hm(n16)),
+      ("HashSet@16000", () => hs(n16)),
+      ("VectorMap@16000", () => vm(n16)),
+      ("Set++Set@16000 (keys ++ empty)", () => { val s = n16.toSet; (s ++ Set.empty[String]).size; (Set.empty[String] ++ s).size }),
+      ("Set++Set@16000 (Set(keys) ++ Set(keys))", () => (n16.toSet ++ n16.toSet).size),
+      ("HashMap@32000", () => hm(n32)),
+      ("JsonParser keyed body 16000", () => JsonParser(keyed16).asJsObject.fields.size),
+      ("JsonParser steps body 16000 (~2MB)", () => JsonParser(steps16).asInstanceOf[JsArray].elements.size),
+      ("JsonParser keyed body 32000", () => JsonParser(keyed32).asJsObject.fields.size)
+    )
+    // warm up each once (untimed)
+    cases.foreach { case (_, f) => sink.addAndGet(f()) }
+    val results = cases.map { case (l, _) => l -> scala.collection.mutable.ArrayBuffer.empty[Double] }.toMap
+    (1 to 3).foreach { _ =>
+      cases.foreach { case (l, f) =>
+        val (r, ms) = RequestCpu.millis(s"BASE $l")(f())
+        sink.addAndGet(r)
+        results(l) += ms
+      }
+    }
+    cases.foreach { case (l, _) => println(f"BASEMIN $l: ${results(l).min}%.0f ms (runs ${results(l).map(_.toInt).mkString(",")})") }
+    println(s"sink=${sink.get}")
+  }
+}

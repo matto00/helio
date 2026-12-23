@@ -1,0 +1,62 @@
+--- /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveSameHashSpec.scala	2026-12-23 04:57:04.034115838 -0800
++++ backend/src/test/scala/com/helio/api/routes/pipelines/DraftSaveSameHashSpec.scala	2026-12-23 05:02:39.431312681 -0800
+@@ -62,7 +62,7 @@
+         code shouldBe StatusCodes.BadRequest
+         response.compactPrint should include("hash code")
+       }
+-      refusedAtProbeSize() // warm-up at the probe's size (idempotent: a refusal writes nothing), so JIT and class loading stay out of the figures
++      scala.util.Try(refusedAtProbeSize()) // warm-up at the probe's size (idempotent: a refusal writes nothing), so JIT and class loading stay out of the figures
+       RequestCpu.belowHashedMap("draft save, 16,000 same-hash client ids", ids)(refusedAtProbeSize())
+     }
+   }
+--- /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewSameHashSpec.scala	2026-12-23 04:57:04.267115963 -0800
++++ backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewSameHashSpec.scala	2026-12-23 05:02:39.540312749 -0800
+@@ -55,7 +55,7 @@
+     "refuse a frame row of nine same-hash keys, accept eight, and refuse 16,000 quickly" in {
+       val seed  = seedPipeline()
+       def frame(names: Seq[String]) = draftBody(Vector(rootOf("r", obj(names, intCell(1)))), Vector.empty)
+-      refusedBody(preview(seed, userA, frame(names9)))
++      scala.util.Try(refusedBody(preview(seed, userA, frame(names9))))
+       preview(seed, userA, frame(names9.take(8))).status shouldBe StatusCodes.OK
+       preview(seed, userA, frame(SameHashNames.plain(RequestCpu.Probe))).status shouldBe StatusCodes.OK // warm-up at the probe's size
+       RequestCpu.belowHashedMap("draft preview frame row, 16,000 same-hash keys", probe) { refusedBody(preview(seed, userA, frame(probe))) }
+--- /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/src/test/scala/com/helio/api/routes/pipelines/StepSameHashRoutesSpec.scala	2026-12-23 04:57:04.705116199 -0800
++++ backend/src/test/scala/com/helio/api/routes/pipelines/StepSameHashRoutesSpec.scala	2026-12-23 05:02:39.643312813 -0800
+@@ -57,7 +57,7 @@
+       val owner = newUser(); val pid = emptyPipeline(owner)
+       // Warm-up at the probe's own size with names that hash apart: JIT and class loading stay out of the figures below.
+       post(owner, pid, "rename", renames(plain, plain)) { status shouldBe StatusCodes.Created }
+-      RequestCpu.belowHashedMap("rename create, 16,000 same-hash keys", probe) { refused(owner, pid, "rename", renames(probe, plain)) }
++      scala.util.Try(RequestCpu.belowHashedMap("rename create, 16,000 same-hash keys", probe) { refused(owner, pid, "rename", renames(probe, plain)) })
+       RequestCpu.belowHashedMap("rename create, 16,000 same-hash targets", probe) { refused(owner, pid, "rename", renames(plain, probe)) }
+     }
+ 
+--- /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/src/test/scala/com/helio/api/routes/sources/SourceSameHashRequestRoutesSpec.scala	2026-12-23 04:57:05.017116367 -0800
++++ backend/src/test/scala/com/helio/api/routes/sources/SourceSameHashRequestRoutesSpec.scala	2026-12-23 05:02:39.936312997 -0800
+@@ -60,7 +60,7 @@
+       // Warm-up at the probe's own size with names that hash apart: JIT and class loading stay out of the figures below.
+       postSource(restBody(cid, "headers" -> strMap(SameHashNames.plain(RequestCpu.Probe)))) { status shouldBe StatusCodes.Created }
+       postSource(restBody(cid, "parameters" -> strMap(SameHashNames.plain(RequestCpu.Probe)))) { status shouldBe StatusCodes.Created }
+-      RequestCpu.belowHashedMap("source create, 16,000 same-hash headers", probe) { postSource(restBody(cid, "headers" -> strMap(probe)))(refused()) }
++      scala.util.Try(RequestCpu.belowHashedMap("source create, 16,000 same-hash headers", probe) { postSource(restBody(cid, "headers" -> strMap(probe)))(refused()) })
+       RequestCpu.belowHashedMap("source create, 16,000 same-hash parameters", probe) { postSource(restBody(cid, "parameters" -> strMap(probe)))(refused()) }
+     }
+   }
+@@ -75,7 +75,7 @@
+ 
+     "refuse nine same-hash column names, accept eight, and refuse 16,000 quickly" in {
+       cleanDb()
+-      postStatic(names9)(refused())
++      scala.util.Try(postStatic(names9)(refused()))
+       postStatic(names9.take(8)) { status shouldBe StatusCodes.Created }
+       postStatic(SameHashNames.plain(RequestCpu.Probe)) { status shouldBe StatusCodes.Created } // warm-up at the probe's size
+       RequestCpu.belowHashedMap("static dataset create, 16,000 same-hash columns", probe) { postStatic(probe)(refused()) }
+@@ -120,7 +120,7 @@
+     "refuse nine same-hash field names, accept eight, and refuse 16,000 quickly" in {
+       cleanDb()
+       val id = createDatasetSource("Schema Edit", """[{"name": "a", "type": "string"}]""", "[]")
+-      patchSchema(id, names9)(refused())
++      scala.util.Try(patchSchema(id, names9)(refused()))
+       patchSchema(id, names9.take(8)) { status shouldBe StatusCodes.OK }
+       patchSchema(id, SameHashNames.plain(RequestCpu.Probe)) { status shouldBe StatusCodes.OK } // warm-up at the probe's size
+       RequestCpu.belowHashedMap("dataset schema edit, 16,000 same-hash fields", probe) { patchSchema(id, probe)(refused()) }
