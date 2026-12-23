@@ -30,7 +30,7 @@ generated column names.
 For any input rows, each of those steps SHALL produce the same output rows, in the same order, with the same values,
 as before this change; values that fall in one group today (including equal numbers of different types with the
 same hash code) SHALL still fall in one group, and values that fall in separate groups today (including separate
-not-a-number values, and equal numbers with different hash codes) SHALL still fall in separate groups. The only exceptions concern numbers of different types that compare equal today (two of them, or three where `==` is not transitive):
+not-a-number values, and equal numbers with different hash codes) SHALL still fall in separate groups. The only exceptions concern numbers of different types that compare equal today (two of them, or three where `==` is not transitive), and the one pivot row shape below:
 - A pair equal only through floating-point rounding (a whole number against a decimal of magnitude 2^24 or more for
   single precision, 2^53 or more for double precision) MAY fall in separate groups, and in `join` and `lookup` MAY
   fail to match, where today they are one, only when 9 or more distinct values share its hash code; in such a hash
@@ -44,6 +44,9 @@ not-a-number values, and equal numbers with different hash codes) SHALL still fa
 - Three or more numbers of different types with one hash code where `==` is not transitive (for example `Long` 2^60,
   `Double` 2^60 and `BigDecimal(2^60)`): `count_distinct` MAY count them differently from before, now as `groupBy`,
   `distinct` and `assert unique` count them (today's `toSet` can count that triple as 3 depending on insertion order).
+- `pivot` rows whose generated column names are crowded (more than 8 different names with one hash code, which only a pivot can produce): the row SHALL hold
+  exactly the same keys and values as before, but its map is insertion-ordered (index fields first, then the value columns in group order) instead of a
+  `HashMap`, so its field order and map class differ from before. A pivot with 8 or fewer names per hash code is unchanged, field order and map class included.
 
 #### Scenario: Ordinary data
 - **WHEN** any of those steps runs over a real fixture or generated ordinary rows
@@ -56,3 +59,7 @@ not-a-number values, and equal numbers with different hash codes) SHALL still fa
 #### Scenario: Not-a-number values
 - **WHEN** a column cast to a decimal holds "NaN" in twenty rows
 - **THEN** each of those rows is its own group, as before
+
+#### Scenario: A crowded pivot row
+- **WHEN** a pivot generates more than 8 different column names that share one hash code
+- **THEN** the row equals the row before this change as a map (same keys, same values), and its fields are in insertion order
