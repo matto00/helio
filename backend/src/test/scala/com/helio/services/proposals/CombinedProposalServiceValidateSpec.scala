@@ -4,6 +4,7 @@ package com.helio.services.proposals
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.ServiceError
+import com.helio.testsupport.StoredReadStubs
 import com.helio.services.pipelines.PipelineProposalService
 import com.helio.services.proposals.CombinedProposalService
 import com.helio.api.protocols.proposals.{CombinedProposal, DashboardProposal, ProposalPanel, ProposalPanelLayout}
@@ -85,7 +86,7 @@ class CombinedProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "accept a structurally valid combined proposal, delegating the pipeline portion" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
 
       val combined = CombinedProposal(validPipeline(sourceId), validDashboard())
       val result   = await(newService(dsRepo).validate(combined, user))
@@ -97,7 +98,7 @@ class CombinedProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject a sentinel panel when the pipeline creates two Outputs, with apply's message (HEL-1638)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
       val pipeline = validPipeline(sourceId)
       val two      = pipeline.copy(outputs = pipeline.outputs :+ CreatePipelineTransactionalOutputRequest(None, "table", "Out2"))
       val err = await(newService(dsRepo).validate(CombinedProposal(two, validDashboard()), user)).swap.toOption.getOrElse(fail("accepted"))
@@ -108,7 +109,7 @@ class CombinedProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject overlapping panel layouts, with apply's layout message (HEL-1638)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
       val a = sentinelMetricPanel().copy(layout = Some(ProposalPanelLayout(0, 0, 4, 3)))
       val b = sentinelMetricPanel().copy(title = "Total 2", layout = Some(ProposalPanelLayout(2, 1, 4, 3)))
       val err = await(newService(dsRepo).validate(CombinedProposal(validPipeline(sourceId), DashboardProposal("Sales", Vector(a, b))), user)).swap.toOption.getOrElse(fail("accepted"))
@@ -118,7 +119,7 @@ class CombinedProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject an invalid pipeline portion (nonexistent source), proving the delegation is enforced" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(None))
+      StoredReadStubs.owned(dsRepo, sourceId, user, None)
 
       val combined = CombinedProposal(validPipeline(sourceId), validDashboard())
       val result   = await(newService(dsRepo).validate(combined, user))

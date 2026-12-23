@@ -1,0 +1,2 @@
+== AFTER existing: columns=656710 nameChars=10507360 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+RESULT AFTER existing: status 201: {"outputs":[{"id":"e6b81067-5634-4a6f-a6ad-0171925319b3","kind":"table","name":"Out","nodeStepId":"e742d3cf-b11c-4f54-9926-b3e34b112794"}],"pipeline":{"createdA; refusedByPool=false; peak above baseline 83.7 MiB; claim (heldBytes of the list) 154.4 MiB; ratio 0.54; highest used heap seen 726 MiB of 1536 (other live data 256 MiB)

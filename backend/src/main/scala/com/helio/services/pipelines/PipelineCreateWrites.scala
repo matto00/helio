@@ -5,6 +5,7 @@ import com.helio.services.sources.InlineSourceCleanup
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineSummaryResponse}
 import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSource, DataSourceId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
@@ -49,7 +50,7 @@ private[pipelines] final class PipelineCreateWrites(
    *  on any failed action in the chain, so a bad step 3 of 5 genuinely leaves zero rows behind,
    *  not "steps 1-2 committed, then a separate delete." The exception is caught once, after the
    *  transaction completes, and converted back to the `ServiceError` it carries. */
-  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] = {
+  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit, writtenSchemas: Map[DataSourceId, Vector[SchemaField]] = Map.empty): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     if (req.name.trim.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("name is required")))
     else if (req.roots.isEmpty)
@@ -60,7 +61,7 @@ private[pipelines] final class PipelineCreateWrites(
     else RequestValidation.validateTag(req.tag) match {
       case Left(msg) => Future.successful(Left(ServiceError.BadRequest(msg)))
       case Right(tag) =>
-        checkedCreate(req, tag, user, unit)
+        checkedCreate(req, tag, user, unit, writtenSchemas)
     }
   }
 
@@ -70,7 +71,7 @@ private[pipelines] final class PipelineCreateWrites(
    *  ownership half of `validateStepCrossOwnerRefs`; (3) only then are inline root sources created, and from
    *  there every `Left` or failed Future deletes the inline sources this call created
    *  ([[InlineSourceCompensation.compensating]]). */
-  private def checkedCreate(req: CreatePipelineRequest, tag: Option[String], user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] = {
+  private def checkedCreate(req: CreatePipelineRequest, tag: Option[String], user: AuthenticatedUser, unit: SchemaUnit, writtenSchemas: Map[DataSourceId, Vector[SchemaField]]): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     val transactional = req.steps.nonEmpty || req.outputs.nonEmpty
     checkRootsReadOnly(req.roots, user).flatMap {
       case Left(err) => Future.successful(Left(err))
@@ -83,7 +84,7 @@ private[pipelines] final class PipelineCreateWrites(
             val ownership = if (transactional) validateStepCrossOwnerRefs(req.steps, user) else Future.successful(Right(()))
             ownership.flatMap {
               case Left(err) => Future.successful(Left(err))
-              case Right(()) => createWithInlineRoots(req, indices, tag, user, unit)
+              case Right(()) => createWithInlineRoots(req, indices, tag, user, unit, writtenSchemas)
             }
         }
     }
@@ -101,7 +102,8 @@ private[pipelines] final class PipelineCreateWrites(
             case None =>
               root.sourceId.map(_.trim) match {
                 case Some(sid) =>
-                  dataSourceRepo.findByIdOwned(DataSourceId(sid), user).map {
+                  // HEL-2238 D1: ownership only, no stored column list.
+                  dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).map {
                     case None    => Left(ServiceError.NotFound(s"Data source not found: $sid"))
                     case Some(_) => Right(())
                   }
@@ -119,13 +121,17 @@ private[pipelines] final class PipelineCreateWrites(
       indices: Option[PipelineCreatePreflight.RootIndices],
       tag: Option[String],
       user: AuthenticatedUser,
-      unit: SchemaUnit
+      unit: SchemaUnit,
+      writtenSchemas: Map[DataSourceId, Vector[SchemaField]]
   ): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     val created = ArrayBuffer.empty[(DataSourceId, Boolean)]
     InlineSourceCompensation.compensating(inlineSourceCleanup, created, user, "create cleanup") {
       createRootSources(req.roots, user, unit, created).flatMap {
         case Left(err) => Future.successful(Left(err))
-        case Right(dsIds) =>
+        case Right(resolvedRoots) =>
+          val dsIds   = resolvedRoots.map(_.id)
+          // HEL-2238 D3: the lists this request's own root creations wrote (and any the caller already holds) are used as they are, never read back.
+          val written = writtenSchemas ++ resolvedRoots.flatMap(r => r.written.map(r.id -> _))
           indices match {
             case None =>
               // Simple-create path: `pipelineRepo.create` re-checks each id's ownership itself.
@@ -137,15 +143,30 @@ private[pipelines] final class PipelineCreateWrites(
                 case Left(msg)                               => Left(ServiceError.BadRequest(msg))
               }
             case Some(rootIndices) =>
-              // The transactional path needs every root's DataSource OBJECT (name/inferredSchema).
+              // The transactional path needs every root's DataSource OBJECT (id and name; D1: no stored list), and, for Outputs only, each root's column list.
               lookupOwnedRoots(dsIds, user).flatMap {
-                case Left(err)          => Future.successful(Left(err))
-                case Right(dataSources) => createTransactional(req, dataSources, rootIndices, user, tag)
+                case Left(err) => Future.successful(Left(err))
+                case Right(dataSources) =>
+                  withRootSchemas(req, dataSources.map(_._1), written, user, unit)(rootSchemas => createTransactional(req, dataSources, rootSchemas, rootIndices, user, tag))
               }
           }
       }
     }
   }
+
+  /** HEL-2238 D2/D3: each root's column list, one per root in request order, for the Outputs' column check, which is all that consumes them: none for a
+   *  create without Outputs (steps or not). A root this request wrote uses its written list; every other root's stored list is read once under one claim
+   *  ([[StoredRootSchemas]]), held until `f`'s create completes. */
+  private def withRootSchemas[A](req: CreatePipelineRequest, dsIds: Vector[DataSourceId], written: Map[DataSourceId, Vector[SchemaField]], user: AuthenticatedUser, unit: SchemaUnit)(
+      f: Vector[Vector[SchemaField]] => Future[Either[ServiceError, A]]
+  ): Future[Either[ServiceError, A]] =
+    if (req.outputs.isEmpty) f(dsIds.map(_ => Vector.empty))
+    else
+      storedRootSchemas.withLists(dsIds.filterNot(written.contains), user, unit, id => ServiceError.NotFound(s"Data source not found: ${id.value}")) { lists =>
+        f(dsIds.map(id => written.getOrElse(id, lists(id))))
+      }
+
+  private val storedRootSchemas = new StoredRootSchemas(dataSourceRepo)
 
   /** Root pass (b): resolves each root in request order via [[PipelineRootWrites.resolveOneRootSourceId]], recording the id of
    *  every inline source it creates in `created` (sequential, so no synchronization is needed). */
@@ -154,14 +175,14 @@ private[pipelines] final class PipelineCreateWrites(
       user: AuthenticatedUser,
       unit: SchemaUnit,
       created: ArrayBuffer[(DataSourceId, Boolean)]
-  ): Future[Either[ServiceError, Vector[DataSourceId]]] =
-    roots.foldLeft(Future.successful[Either[ServiceError, Vector[DataSourceId]]](Right(Vector.empty))) { (accF, root) =>
+  ): Future[Either[ServiceError, Vector[PipelineRootWrites.ResolvedRoot]]] =
+    roots.foldLeft(Future.successful[Either[ServiceError, Vector[PipelineRootWrites.ResolvedRoot]]](Right(Vector.empty))) { (accF, root) =>
       accF.flatMap {
         case Left(err) => Future.successful(Left(err))
         case Right(acc) =>
-          resolveOneRootSourceId(root, user, unit).map(_.map { dsId =>
-            if (root.`type`.isDefined) created += ((dsId, InlineSourceCleanup.isImplicitConnectorRoot(root)))
-            acc :+ dsId
+          resolveOneRootSourceId(root, user, unit).map(_.map { resolved =>
+            if (root.`type`.isDefined) created += ((resolved.id, InlineSourceCleanup.isImplicitConnectorRoot(root)))
+            acc :+ resolved
           })
       }
     }
@@ -171,7 +192,7 @@ private[pipelines] final class PipelineCreateWrites(
       accF.flatMap {
         case Left(err) => Future.successful(Left(err))
         case Right(acc) =>
-          dataSourceRepo.findByIdOwned(dsId, user).map {
+          dataSourceRepo.findByIdOwnedWithoutSchema(dsId, user).map {
             case None     => Left(ServiceError.NotFound(s"Data source not found: ${dsId.value}"))
             case Some(ds) => Right(acc :+ ((dsId, ds)))
           }

@@ -5,6 +5,7 @@ import com.helio.services.sources.{DataSourceService, InlineSourceCleanup, Sourc
 import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineRootSummaryResponse, PipelineStepConfigCodec, RemovePipelineRootResponse}
 import com.helio.api.protocols.sources.{CreateSourceRequest, SqlCreateSourceRequest, StaticDataSourceRequest}
 import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId, PipelineRootId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineCycleGuard, PipelineRepository, PipelineRootRepository, PipelineStepRepository}
@@ -36,10 +37,10 @@ private[pipelines] final class PipelineRootWrites(
    *  check and its per-kind dispatch, but returns just the id (not a `ResolvedSource`) since
    *  the caller tracks the id: `create` deletes the inline sources it made if the rest of the
    *  request later fails ([[PipelineCreateWrites.compensatingInlineSources]], HEL-1469); `addRoot` does not. */
-  private[pipelines] def resolveOneRootSourceId(req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSourceId]] =
+  private[pipelines] def resolveOneRootSourceId(req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineRootWrites.ResolvedRoot]] =
     (req.sourceId.map(_.trim), req.`type`) match {
       case (Some(sid), None) if sid.nonEmpty =>
-        Future.successful(Right(DataSourceId(sid)))
+        Future.successful(Right(PipelineRootWrites.ResolvedRoot(DataSourceId(sid))))
       case (Some(_), None) =>
         // HEL-913 R8: the HEL-950 empty-seed-id guard does not extend to roots -- a blank
         // sourceId is a hard 400, no ownership lookup performed.
@@ -57,7 +58,7 @@ private[pipelines] final class PipelineRootWrites(
    *  services `POST /api/sources`/`POST /api/data-sources` use); `csv` is deliberately NOT
    *  supported here, mirroring `PipelineProposalService.resolveSource`'s own documented gap --
    *  no bytes channel exists in a JSON body for `DataSourceService.createCsv`'s upload path. */
-  private def resolveInlineRootSourceId(kind: String, req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSourceId]] =
+  private def resolveInlineRootSourceId(kind: String, req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineRootWrites.ResolvedRoot]] =
     if (sourceService == null || dataSourceService == null)
       Future.successful(Left(ServiceError.InternalError("Inline root sources are unavailable (no SourceService/DataSourceService configured)")))
     else PipelineRootWrites.inlineShapeProblem(kind, req) match {
@@ -66,12 +67,12 @@ private[pipelines] final class PipelineRootWrites(
         val name = req.name.map(_.trim).getOrElse("")
         DataSourceKind.canonicalize(kind) match {
           case DataSourceKind.Sql =>
-            sourceService.createSql(SqlCreateSourceRequest(name, DataSourceKind.Sql, req.sqlConfig.get), user, unit).map(_.map(csr => DataSourceId(csr.source.id)))
+            sourceService.createSqlWritten(SqlCreateSourceRequest(name, DataSourceKind.Sql, req.sqlConfig.get), user, unit).map(_.map(c => PipelineRootWrites.ResolvedRoot(DataSourceId(c.response.source.id), c.written)))
           case DataSourceKind.RestApi =>
-            sourceService.createRest(CreateSourceRequest(name, DataSourceKind.RestApi, req.restConfig.get, fieldOverrides = None), user, unit).map(_.map(csr => DataSourceId(csr.source.id)))
+            sourceService.createRestWritten(CreateSourceRequest(name, DataSourceKind.RestApi, req.restConfig.get, fieldOverrides = None), user, unit).map(_.map(c => PipelineRootWrites.ResolvedRoot(DataSourceId(c.response.source.id), c.written)))
           case _ => // Dataset: `inlineShapeProblem` already rejected every other kind
             val cfg = req.staticConfig.get
-            dataSourceService.createStatic(StaticDataSourceRequest(name, DataSourceKind.Dataset, cfg.columns, cfg.rows), user).map(_.map(_.id))
+            dataSourceService.createStatic(StaticDataSourceRequest(name, DataSourceKind.Dataset, cfg.columns, cfg.rows), user).map(_.map(ds => PipelineRootWrites.ResolvedRoot(ds.id, Some(ds.inferredSchema))))
         }
     }
 
@@ -95,7 +96,8 @@ private[pipelines] final class PipelineRootWrites(
             case Right(_) =>
               resolveOneRootSourceId(req, user, unit).flatMap {
                 case Left(err) => Future.successful(Left(err))
-                case Right(dsId) =>
+                case Right(resolvedRoot) =>
+                  val dsId = resolvedRoot.id // `addRoot` ignores the written list (D3): it reads the source's name only
                   // HEL-1475: an inline root was just created and committed; every failure after this point
                   // (a Left or a failed Future) deletes it, and the implicit Connector of a bare-url REST root.
                   val created = ArrayBuffer.empty[(DataSourceId, Boolean)]
@@ -202,6 +204,11 @@ private[pipelines] final class PipelineRootWrites(
 }
 
 private[services] object PipelineRootWrites {
+
+  /** HEL-2238 D3: a root resolved to the id the caller now owns and, for a root this call created (rest/sql through the save, static from its create), the
+   *  column list that creation wrote, so a pipeline create over it does not read it back. `None` for an existing `sourceId`, and for a source whose save wrote
+   *  nothing (a fetch error, a busy save): the stored (empty) list is then read like any other. */
+  final case class ResolvedRoot(id: DataSourceId, written: Option[Vector[SchemaField]] = None)
 
   /** The request-only shape errors of an inline root (`type` present, no `sourceId`): `name` required, then the kind's config
    *  present, csv unsupported, unknown kind. The ONE place those messages live: [[PipelineRootWrites.resolveOneRootSourceId]]

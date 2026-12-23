@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, RestApiConfig, SqlSourceConfig}
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestApiConnectorDriver, RestPagination, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
-import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.engine.{SchemaField, SourceReadLimits}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
 import java.net.InetAddress
@@ -45,7 +45,7 @@ object CreateSourceEnvelope {
       resolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
-    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides)
+    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides).map(_.response)
 
   /** HEL-2215 D3: [[build]] for a REST source, its column list charged to the request's `unit` (mirrors [[buildSql]]; no trait change). */
   def buildRest(
@@ -58,6 +58,19 @@ object CreateSourceEnvelope {
       unit:           SchemaUnit,
       overrides:      Map[String, FieldOverridePayload] = Map.empty
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    buildRestWritten(connector, config, source, now, dataSourceRepo, user, unit, overrides).map(_.response)
+
+  /** HEL-2238 D3: [[buildRest]] that also hands back the column list it wrote (beside the response, which is unchanged). */
+  def buildRestWritten(
+      connector:      RestApiConnectorDriver,
+      config:         RestApiConfig,
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      unit:           SchemaUnit,
+      overrides:      Map[String, FieldOverridePayload] = Map.empty
+  )(implicit ec: ExecutionContext): Future[Created] =
     envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), unit), source, now, dataSourceRepo, user, overrides, Some(unit))
 
   /** HEL-2000 D2: [[build]] for a SQL source, whose schema read takes its own rows-pool claim from `claim` (no `ConnectorDriver` trait change). */
@@ -71,7 +84,25 @@ object CreateSourceEnvelope {
       isBlocked:      (String, InetAddress) => Boolean,
       claim:          SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    buildSqlWritten(config, source, now, dataSourceRepo, user, resolveHost, isBlocked, claim).map(_.response)
+
+  /** HEL-2238 D3: [[buildSql]] that also hands back the column list it wrote. */
+  def buildSqlWritten(
+      config:         SqlSourceConfig,
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      resolveHost:    String => Try[Array[InetAddress]],
+      isBlocked:      (String, InetAddress) => Boolean,
+      claim:          SqlRowsClaim
+  )(implicit ec: ExecutionContext): Future[Created] =
     envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty)
+
+  /** HEL-2238 D3: a created source's response and, beside it (never a field of it: the JSON and `CreateSourceResponse`'s equality stay as they are), the column
+   *  list the save wrote to `inferred_schema`; `None` when nothing was written (a fetch error, a busy save). A request that creates a root and then a pipeline over it
+   *  passes this list on, so the pipeline create does not read it back. */
+  final case class Created(response: CreateSourceResponse, written: Option[Vector[SchemaField]])
 
   private def envelope(
       inference:      Future[Either[String, InferredSchema]],
@@ -81,23 +112,23 @@ object CreateSourceEnvelope {
       user:           AuthenticatedUser,
       overrides:      Map[String, FieldOverridePayload],
       saveUnit:       Option[SchemaUnit] = None
-  )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+  )(implicit ec: ExecutionContext): Future[Created] =
     inference.flatMap {
       case Left(err) =>
-        Future.successful(CreateSourceResponse(
+        Future.successful(Created(CreateSourceResponse(
           source         = DataSourceResponse.fromDomain(source),
           inferredSchema = None,
           fetchError     = Some(err)
-        ))
+        ), None))
       case Right(schema) =>
         val fields = SchemaInferenceFacade.toSchemaFields(schema, overrides)
         // HEL-2215 D7: a REST save takes the save stage's sub-charge on the request's unit around the write; a refusal is the busy `fetchError`, nothing is written.
         val write = () => dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)
         val saved = saveUnit.fold(write().map(Right(_): Either[String, Option[DataSource]]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
         saved.map {
-          case Left(busy) => CreateSourceResponse(source = DataSourceResponse.fromDomain(source), inferredSchema = None, fetchError = Some(busy))
+          case Left(busy) => Created(CreateSourceResponse(source = DataSourceResponse.fromDomain(source), inferredSchema = None, fetchError = Some(busy)), None)
           case Right(updated) =>
-          CreateSourceResponse(
+          Created(CreateSourceResponse(
             source         = DataSourceResponse.fromDomain(updated.getOrElse(source)),
             inferredSchema = Some(InferredSchemaResponse(schema.fields.map(f => {
               val ov = overrides.get(f.name)
@@ -110,7 +141,7 @@ object CreateSourceEnvelope {
             }).toVector, pagingNotice = pagingNotice(schema))),
             fetchError   = None,
             rowCapNotice = rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap))
-          )
+          ), updated.map(_ => fields))
         }
     }
 

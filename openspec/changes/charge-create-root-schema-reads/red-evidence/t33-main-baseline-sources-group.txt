@@ -1,0 +1,4 @@
+37096:[info] - should apply display name overrides to the committed DataType *** FAILED ***
+38435:[info] Tests: succeeded 321, failed 1, canceled 0, ignored 0, pending 0
+38436:[info] *** 1 TEST FAILED ***
+main 44937da21: testOnly com.helio.api.routes.sources.* (full log kept in scratch, 5 MB)

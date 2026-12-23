@@ -1,0 +1,2 @@
+== BEFORE-final-sample existing: columns=656710 nameChars=10507360 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+RESULT BEFORE-final-sample existing: status 201: {"outputs":[{"id":"a8731c46-8060-4fdf-85fa-39b901e0cd5a","kind":"table","name":"Out","nodeStepId":"8c284a5f-7404-4a84-aa52-705bcc29f7b6"}],"pipeline":{"createdA; refusedByPool=false; peak above baseline 355.4 MiB; claim (heldBytes of the list) 154.4 MiB; ratio 2.30; highest used heap seen 1069 MiB of 1536 (other live data 256 MiB)

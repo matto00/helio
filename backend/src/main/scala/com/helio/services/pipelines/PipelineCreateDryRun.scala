@@ -38,7 +38,9 @@ private[services] final class PipelineCreateDryRun(dataSourceRepo: DataSourceRep
       fetchErrors: Map[Int, String],
       user: AuthenticatedUser
   ): Future[Either[ServiceError, Unit]] =
-    PipelineStepOwnership.resolveSecondarySourceSchemas(req.steps.map(s => s.`type` -> s.config.compactPrint), dataSourceRepo.findByIdOwned(_, user)).map { secondary =>
+    // HEL-2238: only an Output consumes the node schemas, so a request with none projects none (and reads no secondary source's list for it).
+    if (req.outputs.isEmpty) Future.successful(Right(()))
+    else PipelineStepOwnership.resolveSecondarySourceSchemas(req.steps.map(s => s.`type` -> s.config.compactPrint), dataSourceRepo.findByIdOwned(_, user)).map { secondary =>
       val schemas = PipelineOutputSchemas.outputNodeSchemas(req.steps, indices.steps, rootSchemas, secondary)
       firstOutputProblem(req, indices, fetchErrors, schemas)
     }

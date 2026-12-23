@@ -101,6 +101,10 @@ final class SourceService(
     SourceConfigValidation.sql(request.config, sqlResolveHost, sqlIsBlocked)
 
   def createSql(request: SqlCreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
+    createSqlWritten(request, user, unit).map(_.map(_.response))
+
+  /** HEL-2238 D3: [[createSql]] that also hands back the column list the save wrote, beside the response. */
+  def createSqlWritten(request: SqlCreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceEnvelope.Created]] =
     validateSqlCreate(request) match {
       case Left(err) =>
         Future.successful(Left(err))
@@ -116,9 +120,9 @@ final class SourceService(
         )
         dataSourceRepo.insert(source, user).flatMap { inserted =>
           cleaningUpOnFailure(inserted, user) {
-            CreateSourceEnvelope.buildSql(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)).map { response =>
+            CreateSourceEnvelope.buildSqlWritten(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)).map { created =>
               audit(Some(inserted.id.value), user)
-              Right(response)
+              Right(created)
             }
           }
         }
@@ -194,6 +198,10 @@ final class SourceService(
       }
 
   def createRest(request: CreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
+    createRestWritten(request, user, unit).map(_.map(_.response))
+
+  /** HEL-2238 D3: [[createRest]] that also hands back the column list the save wrote, beside the response. */
+  def createRestWritten(request: CreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceEnvelope.Created]] =
     validateRestCreate(request, user).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(SourceService.RestCreatePlan(restConfig, None)) => createRestWithConfig(request, restConfig, user, unit)
@@ -307,7 +315,7 @@ final class SourceService(
         case _ => Right(())
       }
 
-  private def createRestWithConfig(request: CreateSourceRequest, restConfig: RestApiConfig, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
+  private def createRestWithConfig(request: CreateSourceRequest, restConfig: RestApiConfig, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceEnvelope.Created]] = {
     val now = Instant.now()
     val source = RestSource(
       id        = DataSourceId(UUID.randomUUID().toString),
@@ -320,9 +328,9 @@ final class SourceService(
     dataSourceRepo.insert(source, user).flatMap { inserted =>
       cleaningUpOnFailure(inserted, user) {
         val overridesMap = request.fieldOverrides.getOrElse(Vector.empty).map(o => o.name -> o).toMap
-        CreateSourceEnvelope.buildRest(connector, restConfig, inserted, now, dataSourceRepo, user, unit, overridesMap).map { response =>
+        CreateSourceEnvelope.buildRestWritten(connector, restConfig, inserted, now, dataSourceRepo, user, unit, overridesMap).map { created =>
           audit(Some(inserted.id.value), user)
-          Right(response)
+          Right(created)
         }
       }
     }

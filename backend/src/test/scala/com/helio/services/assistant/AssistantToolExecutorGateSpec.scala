@@ -1,6 +1,7 @@
 package com.helio.services.assistant
 
 import com.helio.services.assistant.AssistantToolExecutor
+import com.helio.testsupport.StoredReadStubs
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.pipelines.PipelineProposalService
 import com.helio.services.proposals.{CombinedProposalService, DashboardProposalService}
@@ -229,7 +230,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
     "let propose_pipeline proceed to validate for a sourceId-referenced source with no test_connection call" in {
       val dataSourceRepo = mock(classOf[DataSourceRepository])
       val existing         = RestSource(DataSourceId("src_existing"), "Existing REST", ownerId, now, now, RestApiConfig(connectorId = "conn-1", endpoint = "https://api.example.com", method = "GET", headers = Map.empty))
-      when(dataSourceRepo.findByIdOwned(DataSourceId("src_existing"), user)).thenReturn(Future.successful(Some(existing)))
+      StoredReadStubs.owned(dataSourceRepo, DataSourceId("src_existing"), user, Some(existing))
       val realPipelineService = new PipelineProposalService(null, null, null, null, dataSourceRepo, null, SourceFetchBudget.default())
       val executor              = newExecutor(pipelineProposalServiceOverride = realPipelineService)
 
@@ -245,7 +246,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
       val dataSourceRepo = mock(classOf[DataSourceRepository])
       val rosters = DatasetSource(DataSourceId("src_rosters"), "Rosters", ownerId, now, now,
         inferredSchema = Vector(SchemaField("roster_id", "string"), SchemaField("owner_id", "string")))
-      when(dataSourceRepo.findByIdOwned(DataSourceId("src_rosters"), user)).thenReturn(Future.successful(Some(rosters)))
+      StoredReadStubs.owned(dataSourceRepo, DataSourceId("src_rosters"), user, Some(rosters))
       val executor = newExecutor(pipelineProposalServiceOverride = new PipelineProposalService(null, null, null, null, dataSourceRepo, null, SourceFetchBudget.default()))
       val base = pipelineProposalWith(sourceIdSource("src_rosters"))
       val proposal = base.copy(
