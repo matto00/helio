@@ -1,0 +1,69 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryRowEstimateMarginSpec:
+[info] the estimate of every measured shape (guard)
+[info] - should have a recorded reading for every shape
+[info] - should be at least 1.10 times the highest retained heap read: S8 (50 strings of 8 chars, 25001 rows) *** FAILED ***
+[info]   estimate 184244051, highest retained reading 174121288, ratio 1.0581362745260647: 1.84244051E8 was not greater than or equal to 1.915334168E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: S9 (50 strings of 9 chars, 25001 rows) *** FAILED ***
+[info]   estimate 194744471, highest retained reading 183935960, ratio 1.0587623594646745: 1.94744471E8 was not greater than or equal to 2.0232955600000003E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: S12 (50 strings of 12 chars, 25001 rows) *** FAILED ***
+[info]   estimate 194744471, highest retained reading 183956931, ratio 1.058641661074461: 1.94744471E8 was not greater than or equal to 2.0235262410000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: N50 (50 null strings, 25001 rows) *** FAILED ***
+[info]   estimate 100240691, highest retained reading 94052025, ratio 1.06580045458883: 1.00240691E8 was not greater than or equal to 1.0345722750000001E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows) *** FAILED ***
+[info]   estimate 206569944, highest retained reading 194036416, ratio 1.0645936894649715: 2.06569944E8 was not greater than or equal to 2.1344005760000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: L40 (50 strings of 40 chars, 5000 rows) *** FAILED ***
+[info]   estimate 45256682, highest retained reading 42787144, ratio 1.057716822604472: 4.5256682E7 was not greater than or equal to 4.7065858400000006E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: narrow (1 short string, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: wide (50 short strings, 2000 rows) *** FAILED ***
+[info]   estimate 14749682, highest retained reading 13962992, ratio 1.0563410764684245: 1.4749682E7 was not greater than or equal to 1.5359291200000001E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: timestamps (short epoch, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: nulls (10 NULLABLE columns, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows) *** FAILED ***
+[info]   estimate 11847814, highest retained reading 11109663, ratio 1.0664422494183667: 1.1847814E7 was not greater than or equal to 1.22206293E7 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] - should be at least 1.10 times the highest retained heap read: nested (repeated record, 20 elements, 300 rows)
+[info] - should be at least 1.10 times the highest retained heap read: W8 (50 strings of 8 chars incl. U+0416, 25001 rows) *** FAILED ***
+[info]   estimate 194744471, highest retained reading 183973752, ratio 1.058544867857019: 1.94744471E8 was not greater than or equal to 2.0237112720000002E8 (BigQueryRowEstimateMarginSpec.scala:31)
+[info] the 192 MB total limit
+[info] - should hold 25,001 rows of 50 STRING columns of 8 characters (the 50 x 25,000 read, plus the row that proves truncation)
+[info] - should hold 25,001 rows of 50 null columns
+MAXROWS S8: 25001 rows fit 201326592 B (of 25001)
+MAXROWS S9: 25001 rows fit 201326592 B (of 25001)
+[info] - should report the most rows of each 50-column shape it holds (the boundary the PR states) *** FAILED ***
+[info]   25001 was not less than 25001 (BigQueryRowEstimateMarginSpec.scala:58)
+[info] - should refuse 25,001 rows of 50 STRING columns of 9 or 12 characters, and of 25 INT64 + 25 FLOAT64 columns (owner ruling 2) *** FAILED ***
+[info]   S9: 194744471 was not greater than 201326592 (BigQueryRowEstimateMarginSpec.scala:63)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryRowEstimateSpec:
+[info] BigQueryRowEstimate.rowBytes
+[info] - should never be below the walked heap of the built row, over generated shapes
+[info] - should cover the named shapes: long numbers, short timestamps, control characters, missing cells and passed-through values
+[info] - should cover a long number and a short timestamp inside a record, and names that repeat per element
+[info] - should price a very large Latin-1 cell at 1.10 times its array, before it is built *** FAILED ***
+[info]   1066674 was not greater than or equal to 1100017 (BigQueryRowEstimateSpec.scala:104)
+[info] - should price a very large cell with a character above U+00FF at two bytes a character *** FAILED ***
+[info]   2116674 was not greater than or equal to 2200017 (BigQueryRowEstimateSpec.scala:109)
+[info] - should price a long number by its digits, and an INT64 that fails to parse as the text it stays
+[info] BigQueryRowEstimate.schemaBytes
+[info] - should count 200 B per field at any depth plus 2 B per character of its name, type and mode
+[info] [hel1468-guard] ScalaTest summary: failed=13 aborted=0 unreadable=0
+[info] Run completed in 5 seconds, 337 milliseconds.
+[info] Total number of tests run: 26
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 13, failed 13, canceled 0, ignored 0, pending 0
+[info] *** 13 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryRowEstimateSpec
+[error] 	com.helio.domain.connectors.BigQueryRowEstimateMarginSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

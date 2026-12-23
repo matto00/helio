@@ -78,6 +78,13 @@ with a clear error.
   estimated from the raw reply (`BigQueryRowEstimate`), checked against the limit and charged to the shared rows pool BEFORE it is
   built (`BigQueryHeldRows`); preview, refresh and `/infer` take a rows claim like a run. At the deadline the held rows are dropped even
   while a request is still in flight. Measured in the change `bound-bigquery-read-total` (HEL-2211; its `measurements.md` moves to `openspec/changes/archive/` with the change).
+  Pages are sized to stay under the 8 MiB page limit (HEL-2218, `BigQueryPageSize`): after a reply with rows, the next `maxResults` is the number
+  of rows that fit half the page limit at the widest bytes-per-row of any reply so far (`PageResponse.bodyBytes` over the rows), at most the rows
+  still wanted and 10,000; before one, at most 1,001 rows (the default row cap plus one), fewer in table mode when the top-level column count at
+  64 B a cell says so (a default table read of 66 or more columns takes more than one request). A page still over the limit is refused as before,
+  never retried or split. `BigQueryRowEstimate` follows the measured heap (`BigQueryReadHeapSpec`) at a `HeapMargin` of 1.10, guarded in CI by
+  `BigQueryRowEstimateMarginSpec`; 50 columns of 8-character Latin-1 strings (or nulls) read 25,000 rows inside the 192 MB total, 9-character strings
+  stop at 24,670 rows, numbers at 23,259 (`measurements.md` of the change `bigquery-page-size-from-row-width` has the figures).
 - Same-hash names (HEL-2212): more than 8 different column names with one `String` hash code are refused (`SourceReadLimits.tooManySameHash`) by
   `JsonFlattener.detectMapPaths` (REST/JSON: 422 with `FlattenSameHashMessage`, over every level and every row, counting full dotted names of leaves only),
   by `SqlRowReader` (before the first row), by `CsvLimits.violation`/`headerViolation` (raw and trimmed header; CSV routes answer 413), `CsvObjectRows` and

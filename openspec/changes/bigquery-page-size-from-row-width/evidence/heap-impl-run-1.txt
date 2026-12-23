@@ -1,0 +1,54 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryReadHeapSpec:
+[info] the row estimate
+MEASURED S8 (50 strings of 8 chars, 25001 rows)               estimate    184.08 MB  RestRowEstimate    247.01 MB  retained    166.03 MB  ratio 1.1087  BYTES key=S8 rows=25001 estimate=193019402 retained=174090568
+[info] - should be at least 1.10 times the retained heap of the built rows: S8 (50 strings of 8 chars, 25001 rows)
+MEASURED S9 (50 strings of 9 chars, 25001 rows)               estimate    194.57 MB  RestRowEstimate    249.40 MB  retained    175.41 MB  ratio 1.1092  BYTES key=S9 rows=25001 estimate=204019842 retained=183928848
+[info] - should be at least 1.10 times the retained heap of the built rows: S9 (50 strings of 9 chars, 25001 rows)
+MEASURED S12 (50 strings of 12 chars, 25001 rows)             estimate    194.57 MB  RestRowEstimate    256.55 MB  retained    175.41 MB  ratio 1.1092  BYTES key=S12 rows=25001 estimate=204019842 retained=183927904
+[info] - should be at least 1.10 times the retained heap of the built rows: S12 (50 strings of 12 chars, 25001 rows)
+MEASURED N50 (50 null strings, 25001 rows)                    estimate    100.15 MB  RestRowEstimate    227.94 MB  retained     89.61 MB  ratio 1.1177  BYTES key=N50 rows=25001 estimate=105015882 retained=93960424
+[info] - should be at least 1.10 times the retained heap of the built rows: N50 (50 null strings, 25001 rows)
+MEASURED NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)            estimate    206.37 MB  RestRowEstimate    227.94 MB  retained    185.05 MB  ratio 1.1152  BYTES key=NUM50 rows=25001 estimate=216395337 retained=194036416
+[info] - should be at least 1.10 times the retained heap of the built rows: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)
+MEASURED L40 (50 strings of 40 chars, 5000 rows)              estimate     45.22 MB  RestRowEstimate     64.66 MB  retained     40.80 MB  ratio 1.1082  BYTES key=L40 rows=5000 estimate=47411682 retained=42783368
+[info] - should be at least 1.10 times the retained heap of the built rows: L40 (50 strings of 40 chars, 5000 rows)
+MEASURED narrow (1 short string, 20000 rows)                  estimate      5.38 MB  RestRowEstimate      6.85 MB  retained      3.90 MB  ratio 1.3777  BYTES key=narrow rows=20000 estimate=5640230 retained=4094056
+[info] - should be at least 1.10 times the retained heap of the built rows: narrow (1 short string, 20000 rows)
+MEASURED wide (50 short strings, 2000 rows)                   estimate     14.74 MB  RestRowEstimate     19.62 MB  retained     13.27 MB  ratio 1.1104  BYTES key=wide rows=2000 estimate=15451682 retained=13914888
+[info] - should be at least 1.10 times the retained heap of the built rows: wide (50 short strings, 2000 rows)
+MEASURED numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)      estimate     14.46 MB  RestRowEstimate     13.81 MB  retained     10.00 MB  ratio 1.4458  BYTES key=numbers rows=20000 estimate=15160692 retained=10485840
+[info] - should be at least 1.10 times the retained heap of the built rows: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+MEASURED timestamps (short epoch, 20000 rows)                 estimate      5.87 MB  RestRowEstimate      7.40 MB  retained      4.23 MB  ratio 1.3875  BYTES key=timestamps rows=20000 estimate=6160236 retained=4439848
+[info] - should be at least 1.10 times the retained heap of the built rows: timestamps (short epoch, 20000 rows)
+MEASURED nulls (10 NULLABLE columns, 20000 rows)              estimate     18.01 MB  RestRowEstimate     38.91 MB  retained     15.36 MB  ratio 1.1727  BYTES key=nulls rows=20000 estimate=18882322 retained=16101128
+[info] - should be at least 1.10 times the retained heap of the built rows: nulls (10 NULLABLE columns, 20000 rows)
+MEASURED long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows) estimate     11.84 MB  RestRowEstimate     21.18 MB  retained     10.59 MB  ratio 1.1174  BYTES key=long text rows=40 estimate=12411992 retained=11107920
+[info] - should be at least 1.10 times the retained heap of the built rows: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows)
+MEASURED nested (repeated record, 20 elements, 300 rows)      estimate      2.58 MB  RestRowEstimate      1.24 MB  retained      0.66 MB  ratio 3.9265  BYTES key=nested rows=300 estimate=2700876 retained=687864
+[info] - should be at least 1.10 times the retained heap of the built rows: nested (repeated record, 20 elements, 300 rows)
+MEASURED W8 (50 strings of 8 chars incl. U+0416, 25001 rows)  estimate    194.57 MB  RestRowEstimate    247.01 MB  retained    175.41 MB  ratio 1.1092  BYTES key=W8 rows=25001 estimate=204019842 retained=183928888
+[info] - should be at least 1.10 times the retained heap of the built rows: W8 (50 strings of 8 chars incl. U+0416, 25001 rows)
+MEASURED long text characters: total 11100000, rows of 200000: 9, rows of 300000: 31
+[info] - should carry the long-text fixture's real size: 9 rows of 200000 and 31 of 300000 characters
+[info] the schema estimate
+MEASURED schema 10000 short-named fields                 estimate     2.268 MB  retained     0.355 MB  ratio   6.39
+MEASURED schema 300 nested single-field records          estimate     0.068 MB  retained     0.021 MB  ratio   3.27
+[info] - should be at least the retained heap of a parsed schema: many short-named fields, and nested single-field records
+[info] rendering one large nested cell
+MEASURED one nested cell of 20000 elements: estimate     8.35 MB  peak during rendering above baseline     6.01 MB  (raw cell stays live: 30.49 MB by the REST walk)
+[info] - should peak at a measured multiple of its estimate, reported for the record
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 7 seconds, 794 milliseconds.
+[info] Total number of tests run: 17
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 17, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 9 s, cache 96%, 29 disk cache hits, 1 onsite task

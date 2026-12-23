@@ -1,0 +1,166 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] BigQueryPageSizeSpec:
+[info] the target
+[info] - should be half the page limit it is given, never a second hardcoded 8 MiB
+[info] a request before any reply with rows
+[info] - should ask for the default row cap plus one rows in query mode, and fewer when fewer are wanted
+[info] - should ask for at least one row, whatever is left
+[info] - should size a table-mode first page from its top-level column count at 64 B a cell, never above the seed cap
+[info] - should treat a zero-field schema as one column, and a schema too wide for one row as one row
+[info] a request after a reply with rows
+[info] - should ask for the rows that fit half the page limit at the running bytes a row
+[info] - should not ask for more rows than are still wanted, or than BigQuery returns for one request
+[info] - should ask for one row when a row is as wide as the target or wider
+[info] - should ignore the table's column count once a width is known
+[info] the running bytes a row
+[info] - should be the reply's body over its rows, rounded up
+[info] - should only grow: a narrower reply leaves it, a wider one raises it
+[info] - should ignore a reply with no rows, and one whose size is unknown
+[info] BigQueryRowEstimateMarginSpec:
+[info] the estimate of every measured shape (guard)
+[info] - should have a recorded reading for every shape
+[info] - should be at least 1.10 times the highest retained heap read: S8 (50 strings of 8 chars, 25001 rows)
+[info] - should be at least 1.10 times the highest retained heap read: S9 (50 strings of 9 chars, 25001 rows)
+[info] - should be at least 1.10 times the highest retained heap read: S12 (50 strings of 12 chars, 25001 rows)
+[info] - should be at least 1.10 times the highest retained heap read: N50 (50 null strings, 25001 rows)
+[info] - should be at least 1.10 times the highest retained heap read: NUM50 (25 INT64 + 25 FLOAT64, 25001 rows)
+[info] - should be at least 1.10 times the highest retained heap read: L40 (50 strings of 40 chars, 5000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: narrow (1 short string, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: wide (50 short strings, 2000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: numbers (INT64 + FLOAT64 + NUMERIC, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: timestamps (short epoch, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: nulls (10 NULLABLE columns, 20000 rows)
+[info] - should be at least 1.10 times the highest retained heap read: long text (1 string, ("t"+i)*100000: 9 rows of 200000 and 31 of 300000 chars, 40 rows)
+[info] - should be at least 1.10 times the highest retained heap read: nested (repeated record, 20 elements, 300 rows)
+[info] - should be at least 1.10 times the highest retained heap read: W8 (50 strings of 8 chars incl. U+0416, 25001 rows)
+[info] the 192 MB total limit
+[info] - should hold 25,001 rows of 50 STRING columns of 8 characters (the 50 x 25,000 read, plus the row that proves truncation)
+[info] - should hold 25,001 rows of 50 null columns
+MAXROWS S8: 25001 rows fit 201326592 B (of 25001)
+MAXROWS S9: 24670 rows fit 201326592 B (of 25001)
+MAXROWS S12: 24670 rows fit 201326592 B (of 25001)
+MAXROWS N50: 25001 rows fit 201326592 B (of 25001)
+MAXROWS NUM50: 23259 rows fit 201326592 B (of 25001)
+MAXROWS W8: 24670 rows fit 201326592 B (of 25001)
+[info] - should report the most rows of each 50-column shape it holds (the boundary the PR states)
+[info] - should refuse 25,001 rows of 50 STRING columns of 9 or 12 characters, and of 25 INT64 + 25 FLOAT64 columns (owner ruling 2)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+21:48:36,755 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:48:36,756 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4c225c25 - No custom configurators were discovered as a service.
+21:48:36,756 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4c225c25 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:48:36,756 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4c225c25 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:48:36,758 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:48:36,760 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bigquery-page-size-wide-rows/HEL-2218/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:48:36,815 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:48:36,817 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b66f154 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:48:36,818 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:48:36,825 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:48:36,826 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b66f154 - value "plain" substituted for "${LOG_APPENDER}"
+21:48:36,830 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:48:36,830 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:48:36,830 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:48:36,840 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:48:36,862 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:48:36,862 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:48:36,862 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:48:36,862 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b66f154 - value "INFO" substituted for "${LOG_LEVEL}"
+21:48:36,863 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:48:36,863 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1b66f154 - value "plain" substituted for "${LOG_APPENDER}"
+21:48:36,863 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:48:36,863 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1457bed2 - End of configuration.
+21:48:36,863 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5099b9c - Registering current configuration as safe fallback point
+21:48:36,867 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4c225c25 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 107 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+21:48:36.871 INFO  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] BigQueryWideReadSpec:
+[info] a query-mode read of 50 STRING columns of 8 characters, 25,001 rows, row cap 25,000
+21:48:38.090 WARN  [bigquery-stub-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES S8 query mode, row cap 25000: 1 data requests, asked 10000
+[info] - should return 25,000 rows, truncated, with every reply under 8 MiB (T1) *** FAILED ***
+[info]   read failed with Some(The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns): false was not equal to true (BigQueryWideReadSpec.scala:56)
+[info] a query-mode read of 50 STRING columns of 9 characters, 25,001 rows, row cap 25,000
+21:48:38.415 WARN  [bigquery-stub-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES S9 query mode, row cap 25000: 1 data requests
+[info] - should stop with the total-size message, not the page-limit message (T1b, owner ruling 2) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a query-mode read of one column of 8,000 characters, 25,001 rows, row cap 25,000
+21:48:38.705 WARN  [bigquery-stub-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES T2 query mode: 1 data requests, last offset 0
+[info] - should meet the 192 MB total across many small pages and request no further page (T2) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a query-mode read of 50 STRING columns of 100 characters, 25,001 rows, row cap 25,000
+21:48:39.106 WARN  [bigquery-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(143 bytes) -> 200 OK Default(8582604 bytes)
+21:48:39.125 WARN  [bigquery-stub-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES T3 query mode: 1 data requests
+[info] - should stop with the total-size message (T3) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a query-mode read whose one row is over 8 MiB
+21:48:39.181 WARN  [bigquery-stub-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+[info] - should be refused with the page-limit message after one data request, never retried smaller (T4, GUARD: green on main)
+[info] a default query-mode read (row cap 1,000) of a table of more than 1,001 rows
+PAGES default query mode, 50 columns: 1 data requests
+[info] - should take one data request at 50 columns (T5 GUARD: green on main)
+[info] a table-mode read of 50 STRING columns of 8 characters, 25,001 rows, row cap 25,000
+21:48:39.432 WARN  [bigquery-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(143 bytes) -> 200 OK Default(9082604 bytes)
+21:48:39.723 WARN  [bigquery-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [2 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(143 bytes) -> 200 OK Default(80170211 bytes)
+21:48:39.755 WARN  [bigquery-stub-pekko.actor.default-dispatcher-10] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES S8 table mode, row cap 25000: 1 data requests, asked 10000
+[info] - should return 25,000 rows, truncated, with every reply under 8 MiB (T1) *** FAILED ***
+[info]   read failed with Some(The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns): false was not equal to true (BigQueryWideReadSpec.scala:56)
+[info] a table-mode read of 50 STRING columns of 9 characters, 25,001 rows, row cap 25,000
+21:48:39.958 WARN  [bigquery-stub-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES S9 table mode, row cap 25000: 1 data requests
+[info] - should stop with the total-size message, not the page-limit message (T1b, owner ruling 2) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a table-mode read of one column of 8,000 characters, 25,001 rows, row cap 25,000
+21:48:40.143 WARN  [bigquery-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [3 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(143 bytes) -> 200 OK Default(54582604 bytes)
+21:48:40.166 WARN  [bigquery-stub-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES T2 table mode: 1 data requests, last offset 0
+[info] - should meet the 192 MB total across many small pages and request no further page (T2) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a table-mode read of 50 STRING columns of 100 characters, 25,001 rows, row cap 25,000
+21:48:40.193 WARN  [bigquery-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /bigquery/v2/projects/my-project/queries Strict(143 bytes) -> 200 OK Default(9000203 bytes)
+21:48:40.508 WARN  [bigquery-stub-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+PAGES T3 table mode: 1 data requests
+[info] - should stop with the total-size message (T3) *** FAILED ***
+[info]   "The response body is larger than the 8 MiB limit on one BigQuery page; read fewer rows (a lower row cap), or use a query that selects fewer or narrower columns" did not start with substring "The BigQuery result is larger than the " (BigQueryWideReadSpec.scala:37)
+[info] a table-mode read whose one row is over 8 MiB
+21:48:40.568 WARN  [bigquery-stub-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source body over its 8388608-byte limit
+[info] - should be refused with the page-limit message after one data request, never retried smaller (T4, GUARD: green on main)
+[info] a default table-mode read (row cap 1,000) of a table of more than 1,001 rows
+PAGES default table mode, 50 columns: 1 data requests
+[info] - should take one data request at 50 columns (T5 GUARD: green on main)
+[info] a default table-mode read at 66 columns
+PAGES default table mode, 66 columns: 1 data requests, asked 1001
+[info] - should take more than one data request: 66 columns of 64 B do not fit 1,001 rows in half the page limit (T5, stated) *** FAILED ***
+[info]   1 was not greater than 1 (BigQueryWideReadSpec.scala:131)
+21:48:40.717 INFO  [bigquery-stub-pekko.actor.default-dispatcher-14] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[WARN] [12/22/2026 21:48:40.723] [bigquery-stub-pekko.actor.default-dispatcher-6] [bigquery-stub/Pool(shared->http://127.0.0.1:44513)] [0 (WaitingForResponseEntitySubscription)]Ongoing request [GET /bigquery/v2/projects/my-project/datasets/ds/tables/t/data Empty] was dropped because pool is shutting down
+[WARN] [12/22/2026 21:48:40.724] [bigquery-stub-pekko.actor.default-dispatcher-6] [bigquery-stub/Pool(shared->http://127.0.0.1:44513)] [1 (WaitingForResponseEntitySubscription)]Ongoing request [GET /bigquery/v2/projects/my-project/datasets/ds/tables/t/data Empty] was dropped because pool is shutting down
+[WARN] [12/22/2026 21:48:40.724] [bigquery-stub-pekko.actor.default-dispatcher-6] [bigquery-stub/Pool(shared->http://127.0.0.1:44513)] [2 (WaitingForResponseEntitySubscription)]Ongoing request [GET /bigquery/v2/projects/my-project/datasets/ds/tables/t/data Empty] was dropped because pool is shutting down
+[WARN] [12/22/2026 21:48:40.724] [bigquery-stub-pekko.actor.default-dispatcher-6] [bigquery-stub/Pool(shared->http://127.0.0.1:44513)] [3 (WaitingForResponseEntitySubscription)]Ongoing request [GET /bigquery/v2/projects/my-project/datasets/ds/tables/t/data Empty] was dropped because pool is shutting down
+[WARN] [12/22/2026 21:48:40.724] [bigquery-stub-pekko.actor.default-dispatcher-6] [bigquery-stub/Pool(shared->http://127.0.0.1:44513)] [4 (WaitingForResponseEntitySubscription)]Ongoing request [GET /bigquery/v2/projects/my-project/datasets/ds/tables/t/data Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 227 milliseconds.
+[info] Total number of tests run: 44
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 35, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.BigQueryWideReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 13 s, cache 87%, 27 disk cache hits, 4 onsite tasks

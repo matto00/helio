@@ -28,9 +28,10 @@ class BigQueryReadTotalLimitSpec extends AnyWordSpec with Matchers with BigQuery
   private val schema      = schemaOf(field("blob", "STRING"))
   private val CellChars   = 1300000
   private val RowsPerPage = 5
-  private val AllPages    = 20
+  // HEL-2218: the estimate follows the heap (about 7.3 MB a page, not the 13 MB the old estimate charged), so 192 MB is about 26 pages: 40 pages are on offer.
+  private val AllPages    = 40
 
-  /** A page of five 1.3-million-character cells: about 6.5 MB on the wire, under the 8 MiB page limit, about 13 MB once held. */
+  /** A page of five 1.3-million-character cells: about 6.5 MB on the wire, under the 8 MiB page limit, about 6.5 MB once held (one byte a character), priced at about 7.3 MB. */
   private val pageRows: String = rowsOf(Seq.fill(RowsPerPage)(rowOf(Some("x" * CellChars))): _*)
   private val fields: Vector[BqField]     = Vector(BqField("blob", "STRING", "NULLABLE", Vector.empty))
   private val rowsOnAPage: Vector[JsValue] = pageRows.parseJson.asInstanceOf[JsArray].elements
@@ -81,7 +82,7 @@ class BigQueryReadTotalLimitSpec extends AnyWordSpec with Matchers with BigQuery
           val message = refused(read(config, SourceReadLimits.DefaultRowCap, hold))
           message should startWith(TotalMessage)
           SourceReadLimits.isLimitError(message) shouldBe true
-          // 192 MB at about 13 MB a page is 15 pages: the read must not go on to the twentieth.
+          // 192 MB at about 7.3 MB a page is 26 pages: the read must not go on to the last two of the forty.
           withClue(s"pages requested: ") { pagesRequested should be < (AllPages - 1) }
         } finally hold.close()
       }
@@ -97,7 +98,7 @@ class BigQueryReadTotalLimitSpec extends AnyWordSpec with Matchers with BigQuery
         try {
           read(config, 10, hold)
           // Page one holds five rows. Its estimate is far above the opening claim, so the pool use has to have grown past the claim by then.
-          val built   = RestRowEstimate.bytes(rowsOnAPage.map(BigQueryTypes.row(fields, _): JsValue))
+          val built   = rowsOnAPage.size.toLong * CellChars // the cells' own characters, a byte each: a floor of the heap page one holds
           val pageOne = BigQueryRowEstimate.schemaBytes(fields) + rowsOnAPage.map(BigQueryRowEstimate.rowBytes(fields, _)).sum
           withClue(s"held when page two was requested (claim $claim, built rows $built, estimate $pageOne): ") {
             atPageTwo.get should be >= built

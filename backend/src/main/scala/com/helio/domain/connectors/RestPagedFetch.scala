@@ -10,8 +10,9 @@ import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger, AtomicReferenc
 import scala.concurrent.duration._
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
-/** One response of a REST request: its parsed body and its headers. */
-final case class PageResponse(json: JsValue, headers: Seq[HttpHeader])
+/** One response of a REST request: its parsed body and its headers. `bodyBytes` (HEL-2218) is the size of the body on the wire, set by
+ *  `RestRequestIssuer`; `-1` for a page that was not read from a response. */
+final case class PageResponse(json: JsValue, headers: Seq[HttpHeader], bodyBytes: Long = -1L)
 
 /** The rows of a paged fetch (at most `cap`, already cut) and the number of pages requested. `check` (HEL-1901) is the
  *  page-one early-stop verdict: `Clean` for every ordinary ending. */
