@@ -113,13 +113,12 @@ class ProposalSameHashRoutesSpec extends PipelineApplyProposalSpecBase {
     "refuse 16,000 same-hash step client ids in a fraction of the CPU a hashed set of them costs" in {
       val steps = SameHashNames.sameHash(RequestCpu.Probe).map(stepJson)
       val body  = proposal(inlineRoot, steps)
-      val (_, ms) = RequestCpu.best("analyze-proposal, 16,000 same-hash client ids") {
+      RequestCpu.belowHashedMap("analyze-proposal, 16,000 same-hash client ids", SameHashNames.sameHash(RequestCpu.Probe)) {
         post("/api/pipelines/analyze-proposal", body) ~> routes ~> check {
           status shouldBe StatusCodes.BadRequest
           responseAs[String] should include("hash code")
         }
       }
-      ms should be <= RequestCpu.BudgetMs
     }
   }
 }
