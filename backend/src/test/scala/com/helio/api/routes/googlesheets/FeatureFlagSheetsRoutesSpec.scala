@@ -54,16 +54,16 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
 
   "GET /api/auth/me features" should {
     "carry googleSheets false for everyone when Sheets is off" in {
-      featuresOf(offRoutes, sessionA) shouldBe Map("googleSheets" -> false)
-      featuresOf(offRoutes, sessionB) shouldBe Map("googleSheets" -> false)
+      featuresOf(offRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
+      featuresOf(offRoutes, sessionB) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
     }
     "carry googleSheets true for everyone when Sheets is on for all" in {
-      featuresOf(allRoutes, sessionA) shouldBe Map("googleSheets" -> true)
-      featuresOf(allRoutes, sessionB) shouldBe Map("googleSheets" -> true)
+      featuresOf(allRoutes, sessionA) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
+      featuresOf(allRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
     }
     "carry googleSheets true for the owner tier only when Sheets is on for owner only" in {
-      featuresOf(ownerOnlyRoutes, sessionA) shouldBe Map("googleSheets" -> false)
-      featuresOf(ownerOnlyRoutes, sessionB) shouldBe Map("googleSheets" -> true)
+      featuresOf(ownerOnlyRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
+      featuresOf(ownerOnlyRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
     }
   }
 

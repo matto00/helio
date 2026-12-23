@@ -1,0 +1,18 @@
+FAIL src/features/sources/ui/forms/GcsSourceForm.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/forms/GcsSourceForm.test.tsx[0m:[93m10[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"../../services/dataSourceService"' has no exported member named 'createGcsSource'. Did you mean 'createCsvSource'?
+
+    [7m10[0m import { createGcsSource } from "../../services/dataSourceService";
+    [7m  [0m [91m         ~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/GcsSourceForm.test.tsx[0m:[93m13[0m:[93m31[0m - [91merror[0m[90m TS2307: [0mCannot find module './GcsSourceForm' or its corresponding type declarations.
+
+    [7m13[0m import { GcsSourceForm } from "./GcsSourceForm";
+    [7m  [0m [91m                              ~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.017 s
+Ran all test suites matching GcsSourceForm.
+Test results written to: ../../../../../../.concertino/scratch/HEL-564/red-frontend.json

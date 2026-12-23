@@ -1,0 +1,6 @@
+/* HEL-564: the Cloud Storage form stacks its fields with the same gap as every other add-source form. */
+.gcs-source-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

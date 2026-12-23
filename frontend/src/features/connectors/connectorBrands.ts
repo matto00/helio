@@ -3,7 +3,7 @@
 // the list loads and when the fetch fails, so it never renders empty; `connectorBrands.test.ts` pins it to
 // shared-test-fixtures/connector-brands/brands.json, the same file the backend route test pins the server to.
 
-export type ConnectorTransport = "http" | "sql" | "file" | "manual";
+export type ConnectorTransport = "http" | "sql" | "file" | "manual" | "object_storage";
 
 export interface ConnectorBrand {
   id: string;
@@ -44,6 +44,7 @@ export const FALLBACK_CONNECTOR_BRANDS: readonly ConnectorBrand[] = [
   generic("pdf", "PDF", "file", ["none"], "file"),
   generic("image", "Image", "file", ["none"], "image"),
   generic("bigquery", "Google BigQuery", "http", ["service_account"], "warehouse"),
+  // HEL-564: nor Google Cloud Storage (flag `gcsSource`): it appears only when the server's list returns it.
   // HEL-2216: no named brand here. The fallback is what shows before (or without) the server's list, and a feature-gated brand (Google
   // Sheets) must not flash for a user the flag is off for; it appears only when `GET /api/connector-brands` returns it.
 ];

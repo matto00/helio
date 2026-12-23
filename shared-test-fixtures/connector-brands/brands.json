@@ -64,6 +64,14 @@
     "icon": { "type": "generic", "key": "warehouse" }
   },
   {
+    "id": "gcs",
+    "displayName": "Google Cloud Storage",
+    "kind": "gcs",
+    "transport": "object_storage",
+    "authTypes": ["service_account"],
+    "icon": { "type": "generic", "key": "cloud" }
+  },
+  {
     "id": "google_sheets",
     "displayName": "Google Sheets",
     "kind": "rest_api",

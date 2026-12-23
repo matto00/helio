@@ -1,6 +1,5 @@
 package com.helio.domain.connectors
 
-import com.google.api.client.http.HttpResponseException
 import com.google.auth.http.HttpTransportFactory
 import com.google.auth.oauth2.ServiceAccountCredentials
 import com.helio.domain.engine.SourceReadLimits
@@ -12,11 +11,10 @@ import org.apache.pekko.http.scaladsl.model.HttpRequest
 import org.apache.pekko.pattern
 import org.slf4j.LoggerFactory
 
-import java.net.{InetAddress, URI}
-import java.util.{List => JList}
+import java.net.InetAddress
 import scala.concurrent.duration._
-import scala.concurrent.{ExecutionContext, Future, blocking}
-import scala.util.{Failure, Success, Try}
+import scala.concurrent.{ExecutionContext, Future}
+import scala.util.Try
 
 /** HEL-527: dependency-free companion: the metadata `ConnectorRegistry` reads, the fixed scope, token endpoint and billing cap, and the
  *  pure pieces (credentials, messages, name checks) the specs test without a network call. */
@@ -56,17 +54,11 @@ object BigQueryConnectorDriver {
 
   /** The credentials of `key` with the read-only scope and Google's token endpoint pinned. Built from the validated fields, never from the
    *  key file (which names its own `token_uri`). `transport` is a test seam for the token call. */
-  def scopedCredentials(key: ServiceAccountKey, transport: Option[HttpTransportFactory] = None): ServiceAccountCredentials = {
-    val b = ServiceAccountCredentials.newBuilder()
-      .setClientEmail(key.clientEmail)
-      .setPrivateKey(key.privateKey)
-      .setScopes(JList.of(Scope))
-      .setTokenServerUri(URI.create(TokenUri))
-    key.privateKeyId.foreach(b.setPrivateKeyId)
-    key.projectId.foreach(b.setProjectId)
-    transport.foreach(b.setHttpTransportFactory)
-    b.build()
-  }
+  def scopedCredentials(key: ServiceAccountKey, transport: Option[HttpTransportFactory] = None): ServiceAccountCredentials =
+    tokens.credentials(key, transport)
+
+  /** The shared token exchange (HEL-564 extracted it, behaviour unchanged): the read-only scope, Google's pinned endpoint, curated failure text. */
+  private[connectors] val tokens = new GoogleServiceAccountToken(Scope, AuthMessage, LoggerFactory.getLogger(classOf[BigQueryConnectorDriver]))
 
   /** Create-time and read-time shape check: exactly one read mode, plain identifiers (they go into a URL path), and for a query the
    *  read-only guard. Input-free messages. */
@@ -128,17 +120,7 @@ class BigQueryConnectorDriver(
   /** One access token for one read. `refreshAccessToken` blocks (and retries with backoff), so it runs inside `blocking`; the read's
    *  deadline stops waiting for it. The mapping is by exception type, never by message. */
   protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] =
-    Future {
-      blocking {
-        Try(scopedCredentials(key, tokenTransport).refreshAccessToken().getTokenValue) match {
-          case Success(t) if t != null && t.nonEmpty => Right(t)
-          case Success(_)                            => Left(AuthMessage)
-          case Failure(e) =>
-            log.warn(s"BigQuery token exchange failed: ${e.getClass.getName}${e match { case h: HttpResponseException => s" status=${h.getStatusCode}"; case _ => "" }}")
-            Left(AuthMessage)
-        }
-      }
-    }
+    BigQueryConnectorDriver.tokens.accessToken(key, tokenTransport)
 
   private def ownerOf(ctx: ConnectorResolveContext): Either[String, UserId] = ctx match {
     case ConnectorResolveContext.Owned(user) => Right(user.id)

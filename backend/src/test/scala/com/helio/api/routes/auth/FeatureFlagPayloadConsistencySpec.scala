@@ -42,7 +42,7 @@ class FeatureFlagPayloadConsistencySpec
       featuresOf(responseAs[String].parseJson)
     }
 
-  private val Expected = Map("googleSheets" -> true)
+  private val Expected = Map("googleSheets" -> true, "gcsSource" -> true)
 
   "register" should {
     "answer the same features as /me" in {

@@ -6,12 +6,13 @@
   "oneOf": [
     { "$ref": "#/$defs/CsvSourceResponse" },
     { "$ref": "#/$defs/RestSourceResponse" },
-    { "$ref": "#/$defs/SqlSourceResponse" },
+    { "$ref": "sql-source-response.schema.json" },
     { "$ref": "#/$defs/StaticSourceResponse" },
     { "$ref": "#/$defs/TextSourceResponse" },
     { "$ref": "#/$defs/PdfSourceResponse" },
     { "$ref": "#/$defs/ImageSourceResponse" },
-    { "$ref": "#/$defs/BigQuerySourceResponse" }
+    { "$ref": "bigquery-source-response.schema.json" },
+    { "$ref": "gcs-source-response.schema.json" }
   ],
   "$defs": {
     "RestRateLimit": {
@@ -258,84 +259,6 @@
         "reason": { "enum": ["page_size_clamped", "next_path_missing"] },
         "message": { "type": "string" },
         "observedAt": { "type": "string", "format": "date-time" }
-      },
-      "additionalProperties": false
-    },
-    "BigQuerySourceResponse": {
-      "description": "HEL-527: a Google BigQuery source. The service-account key is never returned: config carries the key's clientEmail and hasServiceAccountKey instead.",
-      "type": "object",
-      "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
-      "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "createdAt": { "type": "string" },
-        "updatedAt": { "type": "string" },
-        "type": { "const": "bigquery" },
-        "config": {
-          "type": "object",
-          "required": ["projectId", "clientEmail", "hasServiceAccountKey"],
-          "properties": {
-            "projectId": { "type": "string" },
-            "dataset": {
-              "type": "string",
-              "description": "Table mode: with table; exclusive with query."
-            },
-            "table": { "type": "string" },
-            "query": {
-              "type": "string",
-              "description": "Query mode: a read-only SELECT; exclusive with dataset and table."
-            },
-            "location": { "type": "string" },
-            "rowCap": { "type": "integer", "minimum": 1, "maximum": 25000 },
-            "clientEmail": { "type": "string" },
-            "hasServiceAccountKey": { "const": true }
-          },
-          "additionalProperties": false
-        },
-        "tag": { "type": "string" },
-        "inferredSchema": { "type": "array" }
-      },
-      "additionalProperties": false
-    },
-    "SqlSourceResponse": {
-      "type": "object",
-      "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
-      "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "createdAt": { "type": "string" },
-        "updatedAt": { "type": "string" },
-        "type": { "const": "sql" },
-        "config": {
-          "type": "object",
-          "required": ["dialect", "host", "port", "database", "user", "password", "query"],
-          "properties": {
-            "dialect": { "type": "string" },
-            "host": { "type": "string" },
-            "port": { "type": "integer" },
-            "database": { "type": "string" },
-            "user": { "type": "string" },
-            "password": { "type": "string" },
-            "query": { "type": "string" },
-            "rowCap": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 25000,
-              "description": "HEL-1012: this source's row cap for a pipeline run; absent means the default 1000. Over 25000 or not an integer is a 400, never clamped."
-            },
-            "tlsMode": {
-              "type": "string",
-              "enum": ["verify", "insecure"],
-              "description": "HEL-1864: how the connection is protected in transit. `verify` (the default when absent) requires TLS and verifies the server certificate and host (Postgres verify-full, MySQL VERIFY_IDENTITY, JVM default trust store); `insecure` is the owner-only opt-out (encrypts when offered, never verified). Any other value is a 400 naming tlsMode."
-            }
-          },
-          "additionalProperties": false
-        },
-        "tag": { "type": "string" },
-        "inferredSchema": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/InferredFieldResponse" }
-        }
       },
       "additionalProperties": false
     },

@@ -4,6 +4,7 @@
 
 import type { ComponentType } from "react";
 
+import { GcsSourceForm } from "./forms/GcsSourceForm";
 import {
   GoogleSheetsSourceForm,
   type GoogleSheetsSourceFormProps,
@@ -15,10 +16,18 @@ export type BrandFormProps = GoogleSheetsSourceFormProps;
 export interface BrandFormEntry {
   Form: ComponentType<BrandFormProps>;
   ownsFooter: boolean;
+  /** The example shown in the modal's name field for this brand (HEL-564); the modal falls back to its own example. */
+  namePlaceholder?: string;
   /** HEL-2216 D7: the feature flag this brand's tile and form need; the client shows neither while the user's answer is not `true`. */
   feature?: string;
 }
 
 export const BRAND_FORMS: Readonly<Record<string, BrandFormEntry>> = {
   google_sheets: { Form: GoogleSheetsSourceForm, ownsFooter: true, feature: "googleSheets" },
+  gcs: {
+    Form: GcsSourceForm,
+    ownsFooter: true,
+    feature: "gcsSource",
+    namePlaceholder: "e.g. Orders export",
+  },
 };

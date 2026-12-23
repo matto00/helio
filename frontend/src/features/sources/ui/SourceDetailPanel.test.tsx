@@ -62,7 +62,34 @@ const sqlSource: DataSource = {
   inferredSchema: [],
 };
 
+// HEL-564: a stored gcs source arrives redacted: the key's email and `hasServiceAccountKey`, never a key field.
+const gcsSource: DataSource = {
+  id: "src-3",
+  name: "Orders bucket",
+  type: "gcs",
+  createdAt: "2026-05-01T00:00:00Z",
+  updatedAt: "2026-05-01T00:00:00Z",
+  config: {
+    bucket: "my-bucket",
+    objectKey: "data/orders.csv",
+    clientEmail: "sa@my-project.iam.gserviceaccount.com",
+    hasServiceAccountKey: true,
+  },
+  inferredSchema: [],
+};
+
 describe("SourceDetailPanel", () => {
+  it("renders a redacted gcs source with its location and the key's email, and no key material", () => {
+    const { container } = renderWithStore(<SourceDetailPanel source={gcsSource} />);
+    expect(screen.getByText("Cloud Storage")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "gs://my-bucket/data/orders.csv · Service account: sa@my-project.iam.gserviceaccount.com",
+      ),
+    ).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/private_key|serviceAccountKey|BEGIN PRIVATE/i);
+  });
+
   beforeEach(() => {
     refreshSourceMock.mockReset();
     deleteSourceMock.mockReset();

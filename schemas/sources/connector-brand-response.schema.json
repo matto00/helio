@@ -14,7 +14,7 @@
       "type": "string",
       "description": "The source kind a tile creates (a kind in GET /api/connector-types)."
     },
-    "transport": { "type": "string", "enum": ["http", "sql", "file", "manual"] },
+    "transport": { "type": "string", "enum": ["http", "sql", "file", "manual", "object_storage"] },
     "authTypes": {
       "type": "array",
       "minItems": 1,

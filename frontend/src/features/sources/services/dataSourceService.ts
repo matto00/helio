@@ -30,6 +30,7 @@ export {
 } from "./dataSourceServiceCreate";
 export type { RestApiConfigBody, TestConnectionResult } from "./dataSourceServiceCreate";
 export { createBigQuerySource, inferBigQuerySource } from "./dataSourceServiceBigQuery";
+export { createGcsSource, inferGcsSource } from "./dataSourceServiceGcs";
 export {
   appendSourceRows,
   deleteSourceRow,
@@ -79,6 +80,7 @@ const SOURCES_ROUTE_KINDS: ReadonlySet<DataSourceKind> = new Set<DataSourceKind>
   "rest_api",
   "sql",
   "bigquery",
+  "gcs",
 ]);
 
 export async function refreshSource(sourceId: string, kind: DataSourceKind): Promise<DataSource> {
