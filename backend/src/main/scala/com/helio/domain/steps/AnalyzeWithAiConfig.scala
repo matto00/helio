@@ -1,5 +1,6 @@
 package com.helio.domain.steps
 
+import com.helio.domain.engine.DistinctNames
 import spray.json._
 
 /** HEL-1106 (design.md D1): the `analyzewithai` step declares an ORDERED output schema --
@@ -68,7 +69,7 @@ object AnalyzeWithAiConfig {
     val emptyNames = cfg.outputSchema.filter(_.name.trim.isEmpty)
     if (emptyNames.nonEmpty) problems += "'outputSchema' entries must have a non-empty 'name'"
     val names          = cfg.outputSchema.map(_.name)
-    val duplicateNames = names.diff(names.distinct).distinct
+    val duplicateNames = DistinctNames.repeatedInOrder(names) // HEL-2221: `java.util` collections (the names are caller-chosen), in the order the message always listed them
     if (duplicateNames.nonEmpty) problems += s"'outputSchema' names must be unique, duplicate(s): ${duplicateNames.mkString(", ")}"
     val collidesWithInput = cfg.outputSchema.filter(f => f.name == cfg.inputField && cfg.inputField.nonEmpty)
     if (collidesWithInput.nonEmpty) problems += s"'outputSchema' entry '${cfg.inputField}' must not equal 'inputField'"

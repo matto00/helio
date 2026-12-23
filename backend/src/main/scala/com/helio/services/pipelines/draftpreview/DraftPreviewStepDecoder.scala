@@ -1,6 +1,7 @@
 package com.helio.services.pipelines.draftpreview
 
 import com.helio.api.protocols.pipelines.DraftPreviewRequest
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.model.{PipelineId, PipelineStep}
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineStepRepository.PipelineStepRow
@@ -16,6 +17,14 @@ object DraftPreviewStepDecoder {
 
   def decode(stepRepo: PipelineStepRepository, pipelineId: PipelineId, req: DraftPreviewRequest): Either[ServiceError, Vector[PipelineStep]] = {
     val now = Instant.now()
+    // HEL-2221: the same name check the step write path runs, before `domainOf` builds any hashed map of a config's names.
+    req.steps.iterator.flatMap(s => RequestNameLimits.jsonProblem(s.config)).nextOption() match {
+      case Some(message) => Left(ServiceError.BadRequest(message))
+      case None          => decodeChecked(stepRepo, pipelineId, req, now)
+    }
+  }
+
+  private def decodeChecked(stepRepo: PipelineStepRepository, pipelineId: PipelineId, req: DraftPreviewRequest, now: Instant): Either[ServiceError, Vector[PipelineStep]] = {
     val rows = req.steps.map { s =>
       PipelineStepRow(s.id, pipelineId.value, s.position, s.kind, s.config.compactPrint, s.enabled, now, now, s.parentStepId, s.rootId)
     }

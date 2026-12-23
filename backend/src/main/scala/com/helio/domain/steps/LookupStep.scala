@@ -1,5 +1,6 @@
 package com.helio.domain.steps
 
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStep, PipelineStepId, StepGroup}
 import spray.json._
 import spray.json.DefaultJsonProtocol._
@@ -89,8 +90,10 @@ final case class LookupStep(
     // renamed identically. The brought copy of the key is dropped only when sourceKey == lookupKey.
     val leftNames = rows.flatMap(_.keys).toSet
     val keyOpt    = if (sourceKey == lookupKey) Some(lookupKey) else None
-    val mapping   = JoinColumnNaming.resolveWithKey(leftNames, columns.distinct, keyOpt)
-    val outputs   = columns.distinct.filter(mapping.contains)
+    // HEL-2221: `DistinctNames.of`, not `distinct` (the lookup columns are caller-chosen names).
+    val distinctColumns = DistinctNames.of(columns)
+    val mapping   = JoinColumnNaming.resolveWithKey(leftNames, distinctColumns, keyOpt)
+    val outputs   = distinctColumns.filter(mapping.contains)
     val nulls: Map[String, Any] = outputs.map(c => mapping(c) -> (null: Any)).toMap
 
     def apply(refRows: Seq[Map[String, Any]]): Seq[Map[String, Any]] = {

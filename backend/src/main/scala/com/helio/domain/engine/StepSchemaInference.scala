@@ -73,7 +73,7 @@ private[engine] object StepSchemaInference {
     val flagged = Try(FillNullConfig.decode(config)).toOption.toVector.flatMap { cfg =>
       if (FillNullStep.NumericFillStrategies.contains(cfg.strategy)) {
         val timestampCols = inputSchema.filter(_.`type` == "timestamp").map(_.name).toSet
-        val hit           = cfg.columns.distinct.filter(timestampCols.contains)
+        val hit           = DistinctNames.of(cfg.columns).filter(timestampCols.contains) // HEL-2221
         if (hit.nonEmpty) Vector(FillNullStep.timestampNumericFillMessage(cfg.strategy, hit)) else Vector.empty
       } else Vector.empty
     }

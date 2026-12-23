@@ -2,10 +2,13 @@ package com.helio.services.pipelines.draftpreview
 
 import com.helio.api.protocols.pipelines.{DraftPreviewFrame, DraftPreviewRequest, DraftPreviewRoot, DraftPreviewSource, DraftPreviewStepDef}
 import com.helio.domain.engine.PipelineRowJson.Row
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.services.ServiceError
 import spray.json._
 
 import DraftPreviewLimits._
+import java.util.{HashSet => JHashSet}
+import scala.jdk.CollectionConverters._
 
 /** HEL-1630 design.md D1/D7: strict decoding of the request body. Every failure names a position in the document, never a
  *  value (a cell may be user data), so a decode error cannot echo the body. A cap violation is `413`, any other defect
@@ -39,8 +42,17 @@ object DraftPreviewRequestDecoder {
       rowsId  <- optString(obj, "rowsStepId", "body")
       extraIds <- rowsStepIds(obj)
       req      = DraftPreviewRequest(roots, steps, lanes, sources, rowsId, extraIds)
+      _       <- frameKeysProblem(req)
       _       <- structure(req)
     } yield req
+
+  /** HEL-2221: rows that are each under the same-hash limit still collide once the engine unions their keys (a frame's schema, a join or lookup of two frames), so
+   *  the keys of EVERY row of every root, lane and source frame are checked together, before any step runs. */
+  private def frameKeysProblem(req: DraftPreviewRequest): Result[Unit] = {
+    val keys = new JHashSet[String]
+    (req.roots.iterator.map(_.rows) ++ req.lanes.valuesIterator.map(_.rows) ++ req.sources.valuesIterator.map(_.rows)).foreach(_.foreach(r => r.keysIterator.foreach(keys.add)))
+    RequestNameLimits.problem(Vector.from(keys.iterator.asScala)).fold[Result[Unit]](Right(()))(m => Left(bad(m)))
+  }
 
   /** HEL-1705: `rowsStepIds`, at most [[MaxRowsStepIds]] distinct strings (whether each names a step is checked in `structure`). */
   private def rowsStepIds(obj: JsObject): Result[Vector[String]] =
@@ -97,6 +109,8 @@ object DraftPreviewRequestDecoder {
         var i   = 0
         while (i < items.size) {
           items(i) match {
+            case o: JsObject if RequestNameLimits.problem(o.fields.keys).isDefined =>
+              return Left(bad(RequestNameLimits.Message))
             case o: JsObject =>
               DraftPreviewCells.decodeRow(o) match {
                 case Some(r) => out += r

@@ -2,6 +2,7 @@ package com.helio.domain.steps
 
 import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStep, PipelineStepId, StepGroup}
 import com.helio.domain.engine.PipelineRowJson
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.engine.TimestampParsing
 import spray.json._
 import spray.json.DefaultJsonProtocol._
@@ -16,7 +17,14 @@ import scala.util.Try
 final case class CastConfig(casts: Map[String, String])
 
 object CastConfig {
-  implicit val format: RootJsonFormat[CastConfig] = jsonFormat1(CastConfig.apply)
+  // HEL-2221: the casts' keys are caller-chosen; this format reads and writes them without a hashed map when more than 8 share a hash code (same JSON and
+  // missing-member error as `jsonFormat1`, which could not be given a map format here without an ambiguity against spray's `mapFormat`).
+  implicit val format: RootJsonFormat[CastConfig] = new RootJsonFormat[CastConfig] {
+    def write(c: CastConfig): JsValue = JsObject("casts" -> RequestNameLimits.writeStringMap(c.casts))
+    def read(json: JsValue): CastConfig =
+      json.asJsObject.fields.get("casts").map(v => CastConfig(RequestNameLimits.readStringMap(v)))
+        .getOrElse(deserializationError("Object is missing required member 'casts'"))
+  }
 
   def decode(raw: String): CastConfig = {
     val obj   = StepCodecUtil.asObject(raw)

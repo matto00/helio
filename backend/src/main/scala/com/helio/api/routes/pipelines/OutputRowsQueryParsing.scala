@@ -4,6 +4,7 @@ import com.helio.infrastructure.persistence.pipelines.NodeSnapshotRepository
 import com.helio.services.pipelines.OutputRowsQuery
 import spray.json._
 
+import scala.collection.mutable
 import scala.util.Try
 
 /** HEL-1190 design.md D6 (task 1.1) — `sort`/`filter` query-parameter SHAPE parsing for
@@ -72,7 +73,9 @@ object OutputRowsQueryParsing {
           case Some(err) => Left(err)
           case None =>
             val terms = parsed.collect { case Right(t) => t }
-            terms.groupBy(t => (t.column, t.opName)).find(_._2.size > 1).map(_._1) match {
+            // HEL-2221: a sorted set, not `groupBy` (a hashed map of caller-chosen column names is quadratic when they share a hash code); the first repeat in request order is reported.
+            val seen = mutable.TreeSet.empty[(String, String)]
+            terms.collectFirst { case t if !seen.add((t.column, t.opName)) => (t.column, t.opName) } match {
               case Some((col, op)) => Left(s"duplicate filter op '$op' for column '$col'")
               case None             => Right(terms)
             }

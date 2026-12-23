@@ -1,5 +1,6 @@
 package com.helio.domain.shapes
 
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.steps.{AggregateConfig, AggregateField, AggregateStep, Aggregation, PivotConfig, PivotStep}
 import spray.json._
 
@@ -125,7 +126,7 @@ object PivotMatrixShape extends PipelineShape {
         val names = items.collect { case JsString(s) => s }
         if (names.length != items.length || names.exists(_.isEmpty))
           Left("pivot-matrix shape: 'index' must be an array of non-empty strings")
-        else if (names.distinct.length != names.length)
+        else if (DistinctNames.of(names).length != names.length) // HEL-2221
           Left(s"pivot-matrix shape: 'index' contains duplicate field name(s): ${names.mkString(", ")}")
         else
           Right(names)

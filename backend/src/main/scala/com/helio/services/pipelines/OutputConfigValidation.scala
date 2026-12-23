@@ -1,5 +1,6 @@
 package com.helio.services.pipelines
 
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.history.{OutputCompare, PayloadOptIn}
 import com.helio.domain.model.OutputKind
 import com.helio.domain.insights.InsightPreset
@@ -76,7 +77,11 @@ object OutputConfigValidation {
 
   /** `written` = what the caller sent (create body / PATCH patch); `stored` = the pre-write config
    *  (empty on create). */
-  def validate(kind: OutputKind, written: JsObject, stored: JsObject): Either[String, Unit] = {
+  def validate(kind: OutputKind, written: JsObject, stored: JsObject): Either[String, Unit] =
+    // HEL-2221: a write's `fieldMapping` names (slot keys and column values) are checked before any later step builds a hashed map of them.
+    written.fields.get("fieldMapping").flatMap(RequestNameLimits.jsonProblem(_)).toLeft(()).flatMap(_ => validateKeys(kind, written, stored))
+
+  private def validateKeys(kind: OutputKind, written: JsObject, stored: JsObject): Either[String, Unit] = {
     val known = KnownKeys.getOrElse(kind, Shared)
     val kindName = OutputKind.asString(kind)
     val offending = written.fields.toVector.collect {

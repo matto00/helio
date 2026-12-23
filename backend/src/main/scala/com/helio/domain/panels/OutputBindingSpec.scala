@@ -1,7 +1,7 @@
 package com.helio.domain.panels
 
 import com.helio.domain.model.{DataFieldType, OutputKind}
-import com.helio.domain.engine.SchemaField
+import com.helio.domain.engine.{DistinctNames, SchemaField}
 
 /** Column-type eligibility rule for one `fieldMapping` slot (design.md D2).
  *  Moved here from the retired `PanelBindingSpec` (HEL-904 task 3.6 collapse)
@@ -197,7 +197,7 @@ object OutputBindingSpec {
    *  contract. */
   def validateFieldMappingColumnsExist(fieldMapping: Map[String, String], schema: Vector[SchemaField]): Either[String, Unit] = {
     val columnNames = schema.map(_.name).toSet
-    val missing     = fieldMapping.values.toVector.distinct.filterNot(columnNames.contains)
+    val missing     = DistinctNames.of(fieldMapping.values).filterNot(columnNames.contains) // HEL-2221
     if (missing.isEmpty) Right(())
     else Left(
       s"fieldMapping references column(s) not present at this node: ${missing.sorted.mkString(", ")}. " +

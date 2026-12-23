@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import java.util.{LinkedHashSet => JLinkedHashSet}
+import java.util.{LinkedHashSet => JLinkedHashSet, Set => JSet, TreeSet => JTreeSet}
 import scala.jdk.CollectionConverters._
 
 /** HEL-2212 D8a: the names of columns that came from a source, once each, in first-seen order.
@@ -15,5 +15,17 @@ object DistinctNames {
     val seen = new JLinkedHashSet[String]
     names.iterator.foreach(n => seen.add(n))
     Vector.from(seen.iterator().asScala)
+  }
+
+  /** HEL-2221: the names that occur more than once, each once, sorted: the `groupBy(identity)` / `diff(distinct)` replacement, in `java.util` collections. */
+  def duplicates(names: IterableOnce[String]): Vector[String] = firstRepeatOrder(names, new JTreeSet[String])
+
+  /** The same names in the order each one is FIRST repeated: exactly `names.diff(names.distinct).distinct`, for messages that listed them that way. */
+  def repeatedInOrder(names: IterableOnce[String]): Vector[String] = firstRepeatOrder(names, new JLinkedHashSet[String])
+
+  private def firstRepeatOrder(names: IterableOnce[String], dups: JSet[String]): Vector[String] = {
+    val seen = new JLinkedHashSet[String]
+    names.iterator.foreach(n => if (!seen.add(n)) dups.add(n))
+    Vector.from(dups.iterator().asScala)
   }
 }

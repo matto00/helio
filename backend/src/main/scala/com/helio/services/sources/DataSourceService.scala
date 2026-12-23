@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.engine.{DatasetRowValidator, PipelineRowJson, SchemaField}
+import com.helio.domain.engine.{DatasetRowValidator, PipelineRowJson, RequestNameLimits, SchemaField}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.stream.Materializer
 import com.helio.api.http.RequestValidation
@@ -264,6 +264,7 @@ object DataSourceService {
   def validateStatic(req: StaticDataSourceRequest, maxRows: Int): Either[ServiceError, StaticChecked] =
     if (req.name.trim.isEmpty) Left(ServiceError.BadRequest("name is required"))
     else if (req.rows.size > maxRows) Left(ServiceError.BadRequest(s"Payload exceeds the maximum of $maxRows rows"))
+    else if (RequestNameLimits.problem(req.columns.map(_.name)).isDefined) Left(ServiceError.BadRequest(RequestNameLimits.Message)) // HEL-2221
     else RequestValidation.validateTag(req.tag).left.map(ServiceError.BadRequest(_)).flatMap { tag =>
       // HEL-906 cycle 5: every column's `type` must resolve to a canonical DataFieldType; every bad column is named at once.
       val invalidColumns = req.columns.flatMap { col =>

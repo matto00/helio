@@ -1,5 +1,6 @@
 package com.helio.domain.shapes
 
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.steps.{
   AggregateConfig,
   AggregateStep,
@@ -135,7 +136,7 @@ object SingleRowShape extends PipelineShape {
           case Some(_) =>
             Left("single-row shape: each measure requires a non-empty 'field' and 'alias'")
           case None =>
-            val duplicateAliases = measures.groupBy(_.alias).collect { case (alias, ms) if ms.size > 1 => alias }
+            val duplicateAliases = DistinctNames.duplicates(measures.map(_.alias)) // HEL-2221
             if (duplicateAliases.nonEmpty)
               Left(s"single-row shape: duplicate measure alias(es): ${duplicateAliases.toSeq.sorted.mkString(", ")}")
             else

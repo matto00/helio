@@ -1,5 +1,6 @@
 package com.helio.domain.shapes
 
+import com.helio.domain.engine.DistinctNames
 import com.helio.domain.steps.{
   AggregateConfig,
   AggregateField,
@@ -158,8 +159,7 @@ object TimeSeriesShape extends PipelineShape {
           case Some(_) =>
             Left("time-series shape: each measure requires a non-empty 'field' and 'alias'")
           case None =>
-            val duplicateAliases =
-              measures.groupBy(_.alias).collect { case (alias, ms) if ms.size > 1 => alias }
+            val duplicateAliases = DistinctNames.duplicates(measures.map(_.alias)) // HEL-2221
             if (duplicateAliases.nonEmpty)
               Left(
                 s"time-series shape: duplicate measure alias(es): ${duplicateAliases.toSeq.sorted.mkString(", ")}"
