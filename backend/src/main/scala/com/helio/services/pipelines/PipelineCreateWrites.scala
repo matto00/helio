@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.services.sources.InlineSourceCleanup
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineSummaryResponse}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSource, DataSourceId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
@@ -48,7 +49,7 @@ private[pipelines] final class PipelineCreateWrites(
    *  on any failed action in the chain, so a bad step 3 of 5 genuinely leaves zero rows behind,
    *  not "steps 1-2 committed, then a separate delete." The exception is caught once, after the
    *  transaction completes, and converted back to the `ServiceError` it carries. */
-  def create(req: CreatePipelineRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineSummaryResponse]] = {
+  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     if (req.name.trim.isEmpty)
       Future.successful(Left(ServiceError.BadRequest("name is required")))
     else if (req.roots.isEmpty)
@@ -59,7 +60,7 @@ private[pipelines] final class PipelineCreateWrites(
     else RequestValidation.validateTag(req.tag) match {
       case Left(msg) => Future.successful(Left(ServiceError.BadRequest(msg)))
       case Right(tag) =>
-        checkedCreate(req, tag, user)
+        checkedCreate(req, tag, user, unit)
     }
   }
 
@@ -69,7 +70,7 @@ private[pipelines] final class PipelineCreateWrites(
    *  ownership half of `validateStepCrossOwnerRefs`; (3) only then are inline root sources created, and from
    *  there every `Left` or failed Future deletes the inline sources this call created
    *  ([[InlineSourceCompensation.compensating]]). */
-  private def checkedCreate(req: CreatePipelineRequest, tag: Option[String], user: AuthenticatedUser): Future[Either[ServiceError, PipelineSummaryResponse]] = {
+  private def checkedCreate(req: CreatePipelineRequest, tag: Option[String], user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     val transactional = req.steps.nonEmpty || req.outputs.nonEmpty
     checkRootsReadOnly(req.roots, user).flatMap {
       case Left(err) => Future.successful(Left(err))
@@ -82,7 +83,7 @@ private[pipelines] final class PipelineCreateWrites(
             val ownership = if (transactional) validateStepCrossOwnerRefs(req.steps, user) else Future.successful(Right(()))
             ownership.flatMap {
               case Left(err) => Future.successful(Left(err))
-              case Right(()) => createWithInlineRoots(req, indices, tag, user)
+              case Right(()) => createWithInlineRoots(req, indices, tag, user, unit)
             }
         }
     }
@@ -117,11 +118,12 @@ private[pipelines] final class PipelineCreateWrites(
       req: CreatePipelineRequest,
       indices: Option[PipelineCreatePreflight.RootIndices],
       tag: Option[String],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, PipelineSummaryResponse]] = {
     val created = ArrayBuffer.empty[(DataSourceId, Boolean)]
     InlineSourceCompensation.compensating(inlineSourceCleanup, created, user, "create cleanup") {
-      createRootSources(req.roots, user, created).flatMap {
+      createRootSources(req.roots, user, unit, created).flatMap {
         case Left(err) => Future.successful(Left(err))
         case Right(dsIds) =>
           indices match {
@@ -150,13 +152,14 @@ private[pipelines] final class PipelineCreateWrites(
   private def createRootSources(
       roots: Vector[CreatePipelineRootRequest],
       user: AuthenticatedUser,
+      unit: SchemaUnit,
       created: ArrayBuffer[(DataSourceId, Boolean)]
   ): Future[Either[ServiceError, Vector[DataSourceId]]] =
     roots.foldLeft(Future.successful[Either[ServiceError, Vector[DataSourceId]]](Right(Vector.empty))) { (accF, root) =>
       accF.flatMap {
         case Left(err) => Future.successful(Left(err))
         case Right(acc) =>
-          resolveOneRootSourceId(root, user).map(_.map { dsId =>
+          resolveOneRootSourceId(root, user, unit).map(_.map { dsId =>
             if (root.`type`.isDefined) created += ((dsId, InlineSourceCleanup.isImplicitConnectorRoot(root)))
             acc :+ dsId
           })

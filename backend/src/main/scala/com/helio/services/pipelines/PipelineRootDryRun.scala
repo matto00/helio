@@ -1,6 +1,6 @@
 package com.helio.services.pipelines
 
-import com.helio.domain.connectors.RemoteErrorText
+import com.helio.domain.connectors.{RemoteErrorText, SchemaUnit}
 import com.helio.services.ServiceError
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.sources.{DataSourceService, SourceService}
@@ -26,7 +26,7 @@ private[services] final class PipelineRootDryRun(
   /** `address` prefixes this root's own messages (`roots[0]`); `notFound` and `inlineCsv` are the caller's messages for those
    *  two cases (the proposal and the transactional create word them differently). `chargeFetches` false skips the C12
    *  budget (apply-time re-runs: the propose that preceded them was charged). */
-  def rootSchema(spec: Spec, address: String, user: AuthenticatedUser, chargeFetches: Boolean, notFound: String, inlineCsv: ServiceError): Future[Either[ServiceError, Root]] = {
+  def rootSchema(spec: Spec, address: String, user: AuthenticatedUser, unit: SchemaUnit, chargeFetches: Boolean, notFound: String, inlineCsv: ServiceError): Future[Either[ServiceError, Root]] = {
     val beforeFetch: () => Either[ServiceError, Unit] = () => if (chargeFetches) sourceFetchBudget.charge(user) else Right(())
     def inline(r: Either[ServiceError, SourceService.InlineDryRunSchema]): Either[ServiceError, Root] =
       r.map(x => Root(x.schema, x.fetchError.map(RemoteErrorText.cap)))
@@ -44,10 +44,10 @@ private[services] final class PipelineRootDryRun(
         )
       case Spec.Sql(name, cfg) =>
         if (sourceService == null) Future.successful(Left(unavailable))
-        else sourceService.dryRunSqlSchema(SqlCreateSourceRequest(name, DataSourceKind.Sql, cfg), user, beforeFetch).map(inline)
+        else sourceService.dryRunSqlSchema(SqlCreateSourceRequest(name, DataSourceKind.Sql, cfg), user, unit, beforeFetch).map(inline)
       case Spec.Rest(name, cfg) =>
         if (sourceService == null) Future.successful(Left(unavailable))
-        else sourceService.dryRunRestSchema(CreateSourceRequest(name, DataSourceKind.RestApi, cfg, fieldOverrides = None), user, beforeFetch).map(inline)
+        else sourceService.dryRunRestSchema(CreateSourceRequest(name, DataSourceKind.RestApi, cfg, fieldOverrides = None), user, unit, beforeFetch).map(inline)
       case Spec.Invalid(err) => Future.successful(Left(err))
     }
   }

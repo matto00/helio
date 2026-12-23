@@ -3,6 +3,7 @@ package com.helio.services.patchsets
 import com.helio.services.ServiceError
 import com.helio.services.auth.AccessChecker
 import com.helio.api.protocols.patchsets.{EditPreview, PatchSet, PatchSetPreviewResponse}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.services.sources.SourceService
@@ -45,8 +46,8 @@ final class PatchSetPreviewService(
   private[services] val context: PatchSetApplyContext =
     PatchSetApplyContext.build(panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo, accessChecker, outputRepo, sourceService, sourceFetchBudget, chargeFetches = true)
 
-  def preview(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, PatchSetPreviewResponse]] =
-    PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context).flatMap {
+  def preview(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PatchSetPreviewResponse]] =
+    PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context, unit).flatMap {
       case Left(err)       => Future.successful(Left(err))
       case Right(resolved) => previewResolved(resolved, user)
     }

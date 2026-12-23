@@ -1,0 +1,41 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:29:54: value heldBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]         withClue(s"$name held: ") { SchemaReadLimits.heldBytes(cols, chars).toDouble should be >= (atRest * 1.10 * MiB) }
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:30:55: value buildBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]         withClue(s"$name build: ") { SchemaReadLimits.buildBytes(cols, chars).toDouble should be >= (build * 1.10 * MiB) }
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:31:54: value saveBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]         withClue(s"$name save: ") { SchemaReadLimits.saveBytes(cols, chars).toDouble should be >= (save * 1.10 * MiB) }
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:39:24: value buildBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.buildBytes(cols, chars) should be < pool                                          // dry-run phase, and the write phase's transient
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:40:24: value heldBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.heldBytes(cols, chars) + SchemaReadLimits.saveBytes(cols, chars) should be < pool // the save stage
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:40:66: value saveBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.heldBytes(cols, chars) + SchemaReadLimits.saveBytes(cols, chars) should be < pool // the save stage
+[error]                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:41:24: value heldBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.heldBytes(cols, chars) + rows should be < pool                                    // after the save, with the in-request run's rows
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:45:24: value SchemaClaimBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.SchemaClaimBytes shouldBe SchemaReadLimits.heldBytes(1000, 1000L * 64L)
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:45:67: value heldBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.SchemaClaimBytes shouldBe SchemaReadLimits.heldBytes(1000, 1000L * 64L)
+[error]                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaChargeEstimateSpec.scala:46:24: value SchemaClaimBytes is not a member of object com.helio.domain.engine.SchemaReadLimits
+[error]       SchemaReadLimits.SchemaClaimBytes should be < (16L * MiB)
+[error]                        ^
+[error] 10 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.engine.SchemaChargeEstimateSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.engine.SchemaChargeEstimateSpec
+[error] Available tests:

@@ -1,0 +1,6 @@
+== after flat4: workers=4 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 1: refused (The response is too dense to read safely (about 930001 JSON values in 8 MiB); select fewer records or narrow the response)
+worker 0: refused (The response is too dense to read safely (about 930001 JSON values in 8 MiB); select fewer records or narrow the response)
+worker 2: refused (The response is too dense to read safely (about 930001 JSON values in 8 MiB); select fewer records or narrow the response)
+worker 3: refused (The response is too dense to read safely (about 930001 JSON values in 8 MiB); select fewer records or narrow the response)
+RESULT after flat4: completed=0 refused=4 outOfMemory=0 of 4 (other live data 256 MiB; peak used heap seen 598 MiB of 1536)

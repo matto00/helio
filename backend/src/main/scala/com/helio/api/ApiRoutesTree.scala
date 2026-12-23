@@ -21,6 +21,7 @@ import com.helio.api.routes.firstrun.FirstRunRoutes
 import com.helio.api.routes.proposals._
 import com.helio.api.routes.sources._
 import com.helio.api.routes.workspace._
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.DashboardId
 import com.helio.services.pipelines.draftpreview.DraftPreviewConfig
 import com.helio.services.pipelines.PipelineRunGuardConfig
@@ -63,6 +64,7 @@ private[api] final class ApiRoutesTree(
     draftPreviewConfig: DraftPreviewConfig,
     converseRequestTimeout: FiniteDuration,
     proposalApplyHooks: ProposalApplyHooks,
+    schemaUnits: SchemaUnits,
     log: Logger
 )(implicit system: ActorSystem[_])
     extends Directives
@@ -76,7 +78,7 @@ private[api] final class ApiRoutesTree(
   private implicit val mat: Materializer = SystemMaterializer(system).materializer
 
   private val assistantRoutes = new AssistantRouteGroup(
-    pipelines, services, dashboardRepo, pipelineRepo, userPreferenceRepo, converseRequestTimeout, proposalApplyHooks
+    pipelines, services, dashboardRepo, pipelineRepo, userPreferenceRepo, converseRequestTimeout, proposalApplyHooks, schemaUnits
   )
 
   // HEL-750: no ExceptionHandler/RejectionHandler was registered anywhere in the
@@ -254,7 +256,7 @@ private[api] final class ApiRoutesTree(
                   new PanelRoutes(panelService, authenticatedUser).routes,
                   new PermissionRoutes(permissionService, authenticatedUser).routes,
                   new ShareTokenRoutes(shareTokenService, authenticatedUser).routes,
-                  new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit)).routes,
+                  new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit), schemaUnits).routes,
                   // HEL-505 (design.md Decision 6): the tighter per-user rate limit is threaded
                   // IN to each route class and applied AFTER its own internal path match, never
                   // wrapped externally around the whole `.routes` value -- an external wrap here
@@ -266,8 +268,8 @@ private[api] final class ApiRoutesTree(
                   // ticket's own route-level test (`ApiRoutesPipelineRunGuardSpec`): an external
                   // wrap here made `analyze` -- never intentionally wrapped -- start 429ing too.
                   new DataSourcePreviewRoutes(dataSourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, Some(csvUploadGate), sourceSampleService).routes,
-                  new SourceRoutes(sourceService, authenticatedUser).routes,
-                  new SourcePreviewRoutes(sourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow).routes,
+                  new SourceRoutes(sourceService, authenticatedUser, schemaUnits).routes,
+                  new SourcePreviewRoutes(sourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, schemaUnits).routes,
                   new ConnectorRoutes(authenticatedUser).routes,
                   // HEL-821: `ConnectorEntityRoutes` is distinct from `ConnectorRoutes` above
                   // (design.md Decision 7) -- serves the new /api/connectors entity CRUD surface,
@@ -295,21 +297,21 @@ private[api] final class ApiRoutesTree(
                   // reason as above.
                   new DraftPreviewRoutes(draftPreviewService, authenticatedUser, draftPreviewRateLimitDirective, draftPreviewGate, draftPreviewConfig).routes,
                   new PipelineDraftRoutes(draftSaveService, authenticatedUser).routes,
-                  new PipelineRoutes(pipelineService, authenticatedUser, Some(draftSaveService)).routes,
+                  new PipelineRoutes(pipelineService, authenticatedUser, Some(draftSaveService), schemaUnits).routes,
                   new PipelineStepRoutes(pipelineService, authenticatedUser).routes,
                   // HEL-906: `/api/pipelines/:id/outputs` + `/api/outputs/:id`.
                   new OutputRoutes(outputService, authenticatedUser, Some(outputHistoryService), Some((resolvedNodePayloadHistoryRepo, payloadHistoryConfig)), Some(outputInsightReadService), Some(InsightRefreshWiring(insightRenderService, insightRefreshRateLimitDirective, insightRefreshRateLimitPerWindow))).routes,
                   provenanceServiceOpt.fold(reject: Route)(svc => new ProvenanceRoutes(svc, authenticatedUser).routes),
-                  new PipelineProposalRoutes(pipelineProposalService, authenticatedUser).routes,
+                  new PipelineProposalRoutes(pipelineProposalService, authenticatedUser, schemaUnits).routes,
                   // HEL-387: brand-new top-level `proposals` prefix (design.md
                   // D6) — shares no path space with any existing route, so
                   // mount order relative to the others is irrelevant.
-                  new CombinedProposalRoutes(combinedProposalService, authenticatedUser).routes,
+                  new CombinedProposalRoutes(combinedProposalService, authenticatedUser, schemaUnits).routes,
                   new FirstRunRoutes(firstRunDashboardService, authenticatedUser).routes,
                   // HEL-406: brand-new top-level `patch-sets` prefix (mirrors
                   // `proposals` above) — shares no path space with any
                   // existing route, so mount order is irrelevant.
-                  new PatchSetRoutes(patchSetApplyService, patchSetPreviewService, authenticatedUser).routes,
+                  new PatchSetRoutes(patchSetApplyService, patchSetPreviewService, authenticatedUser, schemaUnits).routes,
                   // HEL-413: brand-new `patch-sets/:id/undo` path (id = applicationId) — own
                   // route file since it's a path-segment id, unlike apply/preview's bare
                   // PatchSet-in-body shape; mount order relative to PatchSetRoutes is irrelevant.

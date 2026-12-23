@@ -177,8 +177,8 @@ private[connectors] final class RestRequestIssuer(
           Future.successful(PageOutcome.Completed(Left(SourceReadLimits.TooManyValuesMessage)))
         else Future.successful(parse())
       case Some(h) =>
-        val counts   = JsonValueScan.scan(entity.data, Long.MaxValue / 4)
-        val estimate = SourceReadLimits.estimateParseBytes(counts.values, counts.keys, entity.data.length.toLong)
+        val counts   = JsonValueScan.scanWide(entity.data, Long.MaxValue / 4)
+        val estimate = SourceReadLimits.estimateParseBytes(counts.values, counts.keys, entity.data.length.toLong, counts.width)
         if (estimate > h.budgetBytes)
           Future.successful(PageOutcome.Completed(Left(SourceReadLimits.tooDenseMessage(counts.values, entity.data.length.toLong))))
         else

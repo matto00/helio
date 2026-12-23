@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.services.{ServiceError, SourceReadRefusal}
-import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SchemaUnit, SqlConnectorDriver}
 import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse}
@@ -18,14 +18,14 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
   /** HEL-904 (design.md line 92): returns the refreshed `DataSource` itself (its
    *  `inferredSchema` column now carries the re-inferred fields) rather than a
    *  companion `DataType` — there is no companion type anymore. */
-  def refresh(sourceId: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
+  def refresh(sourceId: DataSourceId, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSource]] =
     dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
       case None =>
         Future.successful(Left(ServiceError.NotFound("DataSource not found")))
       case Some(s: SqlSource) =>
         refreshSql(s, user)
       case Some(r: RestSource) =>
-        refreshRest(r, user)
+        refreshRest(r, user, unit)
       case Some(b: BigQuerySource) =>
         refreshBigQuery(b, user)
       case Some(_) =>
@@ -52,18 +52,21 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
         }
     }
 
-  private def refreshRest(source: RestSource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
-    connector.inferSchema(source.config, ConnectorResolveContext.Owned(user)).flatMap {
+  private def refreshRest(source: RestSource, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSource]] =
+    connector.inferSchema(source.config, ConnectorResolveContext.Owned(user), unit).flatMap {
       case Left(err) =>
         // HEL-311: `err` is already a generic, curated category message
         // (RestApiConnectorDriver logs the raw cause server-side) — pass through
         // as-is rather than double-wrapping with a redundant prefix.
         Future.successful(Left(SourceReadRefusal.connectorFailure(err)))
       case Right(schema) =>
-        val now = Instant.now()
-        upsertInferredSchema(source, schema, now, user).map {
-          case Some(ds) => Right(ds)
-          case None     => Left(ServiceError.NotFound("Data source not found"))
+        val now    = Instant.now()
+        val fields = SchemaInferenceFacade.toSchemaFields(schema)
+        // HEL-2215 D7: the save stage's sub-charge is held on the request's unit around the write; a pool without room for it is the busy refusal.
+        unit.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)).map {
+          case Left(busy)       => Left(SourceReadRefusal.connectorFailure(busy))
+          case Right(Some(ds))  => Right(ds)
+          case Right(None)      => Left(ServiceError.NotFound("Data source not found"))
         }
     }
 

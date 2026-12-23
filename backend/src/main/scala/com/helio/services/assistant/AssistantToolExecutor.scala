@@ -14,6 +14,7 @@ import com.helio.api.protocols.patchsets.{PatchSet, PatchSetPreviewProtocol, Pat
 import com.helio.api.protocols.pipelines.{PipelineProposal, PipelineProposalSource, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlInferRequest, SqlSourceConfigPayload}
 import com.helio.api.protocols.workspace.{WorkspaceResourceDetail, WorkspaceResourceSearchProtocol}
+import com.helio.domain.connectors.{RequestWindow, SchemaSiblings, SchemaUnit, SchemaUnits}
 import com.helio.domain.model.{AuthenticatedUser, OutputId, WorkspaceResourceType}
 import spray.json._
 
@@ -57,7 +58,9 @@ final class AssistantToolExecutor(
     hostLookup: SavedHostLookup = SavedHostLookup.Empty,
     // HEL-2011: whether the user asked, in their own words, to turn TLS verification off; false (the default) refuses every
     // non-`verify` sql tlsMode, so a construction site that wires nothing fails closed.
-    tlsConsent: Boolean = false
+    tlsConsent: Boolean = false,
+    // HEL-2215 D3a row 16: where each tool call gets its own schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 ) extends ClaudeToolExecutor
     with WorkspaceResourceSearchProtocol
     with PanelCapabilityProtocol
@@ -99,6 +102,10 @@ final class AssistantToolExecutor(
    *  Integer counts only — never the failing `tool_use.input` payload or its deserialization error
    *  text (design.md D7, mirrors this class's own privacy discipline for `find`/`get_resource`). */
   private val turnHosts = new TurnApprovedHosts(typedHosts, hostLookup, user)
+
+  /** D3e: the units of this converse request's concurrently running tool calls; only the first may wait for its up-front claim. */
+  private val siblings = new SchemaSiblings
+  private val window   = RequestWindow.starting(SchemaUnit.ConverseRequestTimeout) // built per converse request: a tool call's wait counts from here
 
   private val proposeAttemptsCounter: AtomicInteger           = new AtomicInteger(0)
   private val proposeDecodeFailuresCounter: AtomicInteger     = new AtomicInteger(0)
@@ -305,7 +312,7 @@ final class AssistantToolExecutor(
             proposeValidationFailuresCounter.incrementAndGet()
             Future.successful(Left(err))
           case Right(_) =>
-            pipelineProposalService.validate(proposal, user).map {
+            schemaUnits.scopedIn(user.id.value, siblings, window)(unit => pipelineProposalService.validate(proposal, user, unit)).map {
               case Left(err) =>
                 proposeValidationFailuresCounter.incrementAndGet()
                 Left(err.message)
@@ -329,7 +336,7 @@ final class AssistantToolExecutor(
             proposeValidationFailuresCounter.incrementAndGet()
             Future.successful(Left(err))
           case Right(_) =>
-            combinedProposalService.validate(proposal, user).map {
+            schemaUnits.scopedIn(user.id.value, siblings, window)(unit => combinedProposalService.validate(proposal, user, unit)).map {
               case Left(err) =>
                 proposeValidationFailuresCounter.incrementAndGet()
                 Left(err.message)
@@ -362,7 +369,7 @@ final class AssistantToolExecutor(
   }
 
   private def previewPatchSet(patchSet: PatchSet)(implicit ec: ExecutionContext): Future[Either[String, String]] = {
-    patchSetPreviewService.preview(patchSet, user).map {
+    schemaUnits.scopedIn(user.id.value, siblings, window)(unit => patchSetPreviewService.preview(patchSet, user, unit)).map {
       case Left(err) =>
         proposeValidationFailuresCounter.incrementAndGet()
         Left(err.message)

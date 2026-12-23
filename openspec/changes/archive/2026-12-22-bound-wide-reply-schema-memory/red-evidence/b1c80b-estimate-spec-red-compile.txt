@@ -1,0 +1,23 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:36:105: too many arguments (found 4, expected 3) for method estimateParseBytes: (values: Long, keys: Long, bodyBytes: Long): Long
+[error]   private def newMib(r: Row): Double = SourceReadLimits.estimateParseBytes(r.values, r.keys, r.bytes, r.widest) / 1048576.0
+[error]                                                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:54:43: type WideCounts is not a member of object com.helio.domain.connectors.JsonValueScan
+[error]     def wide(json: String): JsonValueScan.WideCounts = JsonValueScan.scanWide(ByteString.fromString(json), Long.MaxValue / 4)
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:54:70: value scanWide is not a member of object com.helio.domain.connectors.JsonValueScan
+[error]     def wide(json: String): JsonValueScan.WideCounts = JsonValueScan.scanWide(ByteString.fromString(json), Long.MaxValue / 4)
+[error]                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:78:21: value scanWide is not a member of object com.helio.domain.connectors.JsonValueScan
+[error]       JsonValueScan.scanWide(body, Long.MaxValue / 4).counts shouldBe JsonValueScan.scan(body, Long.MaxValue / 4)
+[error]                     ^
+[error] four errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.ParseEstimateFitSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.ParseEstimateFitSpec
+[error] Available tests:

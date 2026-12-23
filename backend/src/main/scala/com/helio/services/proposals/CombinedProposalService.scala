@@ -6,6 +6,7 @@ import com.helio.api.protocols.proposals.{CombinedProposal, CombinedProposalAppl
 import com.helio.api.protocols.pipelines.{PipelineProposalApplyResponse, ProposalOutputSummary}
 import com.helio.api.protocols.dashboards.{DashboardResponse, DuplicateDashboardResponse}
 import com.helio.api.protocols.panels.PanelResponse
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.AuthenticatedUser
 import spray.json.{JsObject, JsString}
 
@@ -47,7 +48,7 @@ final class CombinedProposalService(
    *  DB-backed `outputId` resolution: dashboard panels reference the `"$pipelineOutput"` sentinel,
    *  not a real id, until the pipeline this same proposal creates is actually applied — mirrors
    *  `apply`'s own real sequencing (the pipeline is created before the dashboard is ever built). */
-  def validate(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+  def validate(combined: CombinedProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
     validateOutputRefPositions(combined.dashboard.panels) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
@@ -57,12 +58,12 @@ final class CombinedProposalService(
             // HEL-2084: the dashboard's background is checked first, as apply checks it before the pipeline phase writes anything.
             dashboardProposalService.validateAppearance(combined.dashboard.appearance, user).flatMap {
               case Left(err) => Future.successful(Left(err))
-              case Right(_)  => validatePipelineAndPanels(combined, user)
+              case Right(_)  => validatePipelineAndPanels(combined, user, unit)
             }
         }
     }
 
-  private def validatePipelineAndPanels(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] = {
+  private def validatePipelineAndPanels(combined: CombinedProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] = {
     // HEL-1638: in apply's order -- pipeline, then the sentinel count (`resolveSentinelOutputId`, statically knowable),
     // then the dashboard's layout check -- so propose reports the message apply would.
     def staticChecks: Either[ServiceError, Unit] =
@@ -70,7 +71,7 @@ final class CombinedProposalService(
         combined.dashboard.panels,
         combined.pipeline.outputs.map(o => ProposalOutputSummary("placeholder", o.name, o.kind, None))
       ).flatMap(_ => ProposalLayoutSupport.validate(combined.dashboard.panels).left.map(ServiceError.BadRequest(_)))
-    (pipelineProposalService.validate(combined.pipeline, user).map(_.flatMap(_ => staticChecks))
+    (pipelineProposalService.validate(combined.pipeline, user, unit).map(_.flatMap(_ => staticChecks))
     ).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
@@ -106,17 +107,18 @@ final class CombinedProposalService(
 
   def apply(
       combined: CombinedProposal,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, CombinedProposalApplyResponse]] =
-    prewrite(combined, user).flatMap {
+    prewrite(combined, user, unit).flatMap {
       case Left(err) => Future.successful(Left(err))
-      case Right(_)  => write(combined, user)
+      case Right(_)  => write(combined, user, unit)
     }
 
   /** HEL-2043 D2a: everything `apply` checks BEFORE its first write (no side effects, so a refusal here is safe to retry):
    *  the checks it runs ahead of the pipeline phase, then the pipeline service's own `prewrite` (a dry-run refusal inside a
    *  combined proposal writes nothing either). */
-  def prewrite(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+  def prewrite(combined: CombinedProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
     validateOutputRefPositions(combined.dashboard.panels) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
@@ -132,7 +134,7 @@ final class CombinedProposalService(
               case Right(_) =>
                 dashboardProposalService.validateSourceBindings(combined.dashboard.panels, user).flatMap {
                   case Left(err) => Future.successful(Left(err))
-                  case Right(_)  => pipelineProposalService.prewrite(combined.pipeline, user)
+                  case Right(_)  => pipelineProposalService.prewrite(combined.pipeline, user, unit)
                 }
             }
         }
@@ -140,8 +142,8 @@ final class CombinedProposalService(
 
   /** HEL-2043 D2a: `apply` from its first write on: the pipeline phase, then the dashboard phase (the pipeline is rolled back on a
    *  dashboard failure it saw). */
-  private[services] def write(combined: CombinedProposal, user: AuthenticatedUser): Future[Either[ServiceError, CombinedProposalApplyResponse]] =
-    pipelineProposalService.write(combined.pipeline, user).flatMap {
+  private[services] def write(combined: CombinedProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CombinedProposalApplyResponse]] =
+    pipelineProposalService.write(combined.pipeline, user, unit).flatMap {
       case Left(err)           => Future.successful(Left(err))
       case Right(pipelineResp) => applyDashboardPhase(combined, pipelineResp, user)
     }

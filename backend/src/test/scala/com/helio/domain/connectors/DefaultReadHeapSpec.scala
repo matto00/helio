@@ -33,9 +33,9 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
   private val RowCeiling   = 25000
   private val evidencePath = sys.env.get("HELIO_HEAP_EVIDENCE_PATH")
 
-  private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String) {
+  private final case class Measured(name: String, bytes: Long, values: Long, keys: Long, scanMs: Double, readingMb: Double, postMb: Double, detail: String, widest: Long = 0L) {
     /** The production estimate (`SourceReadLimits.estimateParseBytes`) of this body, in MB. */
-    def estimateMb: Double = SourceReadLimits.estimateParseBytes(values, keys, bytes) / 1048576.0
+    def estimateMb: Double = SourceReadLimits.estimateParseBytes(values, keys, bytes, widest) / 1048576.0
   }
   private val results = ArrayBuffer.empty[Measured]
 
@@ -122,7 +122,7 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
     val reading = (samples.max - before) / 1048576.0
     val post    = (usedAfterGc() - before) / 1048576.0
     require(acc.size == kept)
-    results += Measured(name, bytes, values, keys, scan, reading, post, s"$n items, kept $kept")
+    results += Measured(name, bytes, values, keys, scan, reading, post, s"$n items, kept $kept", JsonValueScan.scanWide(page, Long.MaxValue / 4).width)
   }
 
   /** A paged shape: pages of ~`pageBytes` of Sleeper-shaped rows to `RowCeiling` rows; each page's INCREMENT. */
@@ -213,7 +213,7 @@ class DefaultReadHeapSpec extends AnyWordSpec with Matchers {
       val pool = new WeightedReadPool(SourceReadLimits.DefaultReadPoolBytes)
       results.foreach { m =>
         withClue(m.name)(m.estimateMb should be <= SourceReadLimits.DefaultReadBudgetMb.toDouble)
-        val e = SourceReadLimits.estimateParseBytes(m.values, m.keys, m.bytes)
+        val e = SourceReadLimits.estimateParseBytes(m.values, m.keys, m.bytes, m.widest)
         withClue(m.name)(Await.result(pool.acquire(e, 1.second).future, 2.seconds) shouldBe true)
         pool.release(e)
       }

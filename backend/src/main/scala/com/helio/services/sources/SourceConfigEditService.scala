@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
-import com.helio.domain.connectors.{RestApiConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsClaim}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
@@ -34,7 +34,7 @@ final class SourceConfigEditService(
 
   private val log = LoggerFactory.getLogger(classOf[SourceConfigEditService])
 
-  def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+  def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     req.config match {
       case None => Future.successful(Left(ServiceError.BadRequest("config is required")))
       case Some(cfg) =>
@@ -47,7 +47,7 @@ final class SourceConfigEditService(
               case Some(source) =>
                 plan(source, req.name.map(_.trim).getOrElse(source.name), cfg) match {
                   case Left(err)   => Future.successful(Left(err))
-                  case Right(plan) => apply(plan, user)
+                  case Right(plan) => apply(plan, user, unit)
                 }
             }
         }
@@ -89,12 +89,12 @@ final class SourceConfigEditService(
     }
   }
 
-  private def apply(plan: Plan, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+  private def apply(plan: Plan, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     dataSourceRepo.update(plan.updated, user).flatMap {
       case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
       case Some(saved) =>
         recordAudit(saved, plan.changed, user)
-        clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user) else Future.successful(plain(saved))).map(Right(_))
+        clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user, unit) else Future.successful(plain(saved))).map(Right(_))
     }
 
   private def plain(saved: DataSource): CreateSourceResponse = CreateSourceResponse(DataSourceResponse.fromDomain(saved), None, None)
@@ -110,11 +110,11 @@ final class SourceConfigEditService(
       }
 
   /** D3: the create path's own envelope, no overrides. A `Left` is already `fetchError`; an exception becomes one too. */
-  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser): Future[CreateSourceResponse] =
+  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit): Future[CreateSourceResponse] =
     Future.unit.flatMap { _ =>
       saved match {
-        case r: RestSource => CreateSourceEnvelope.build(connector, r.config, r, now, dataSourceRepo, user)
-        case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, sqlRowsClaim)
+        case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit)
+        case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim))
         case other         => Future.successful(plain(other))
       }
     }.recover {

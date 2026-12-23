@@ -1,0 +1,5 @@
+== oldest-sharedpool flat3: workers=3 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 2: refused (The response has more than 750000 different fields to make columns from; set the root selector to a part of the response with fewer fields, or narrow the response)
+worker 0: refused (The response has more than 750000 different fields to make columns from; set the root selector to a part of the response with fewer fields, or narrow the response)
+worker 1: refused (The response has more than 750000 different fields to make columns from; set the root selector to a part of the response with fewer fields, or narrow the response)
+RESULT oldest-sharedpool flat3: completed=0 refused=3 outOfMemory=0 of 3 (other live data 256 MiB; peak used heap seen 1367 MiB of 1536)

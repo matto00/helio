@@ -1,0 +1,19 @@
+== SchemaParseCountMeasure maxHeap=3072 MiB cpus=12 java=21.0.13.0.3
+RESULT shape=nested100k bytes=900124 values=100002 keys=100001 rows=1 100000 columns parsePeakMiB=18.2 treeAtRestMiB=16.2 countPeakMiB=34.5 liveMiB=34.5 estimateMiB=19.3 ratioEstimateOverLive=0.56
+RESULT shape=nested197k bytes=1773166 values=197002 keys=197001 rows=1 197000 columns parsePeakMiB=36.1 treeAtRestMiB=32.1 countPeakMiB=34.8 liveMiB=36.1 estimateMiB=38.0 ratioEstimateOverLive=1.05
+RESULT shape=flat100k bytes=900001 values=100001 keys=100000 rows=1 100000 columns parsePeakMiB=17.0 treeAtRestMiB=16.1 countPeakMiB=16.8 liveMiB=17.0 estimateMiB=19.3 ratioEstimateOverLive=1.14
+RESULT shape=flat700k bytes=6300001 values=700001 keys=700000 rows=1 700000 columns parsePeakMiB=123.2 treeAtRestMiB=115.2 countPeakMiB=237.4 liveMiB=237.4 estimateMiB=135.0 ratioEstimateOverLive=0.57
+RESULT shape=flat930k bytes=8370001 values=930001 keys=930000 rows=1 refused(The response has more than 750000 different fields to make columns from; set the root selector to a part of the response with fewer fields, or narrow the response) parsePeakMiB=158.2 treeAtRestMiB=149.9 countPeakMiB=302.4 liveMiB=302.4 estimateMiB=179.4 ratioEstimateOverLive=0.59
+RESULT shape=sleeper bytes=14665388 values=691030 keys=678474 rows=1 656710 columns parsePeakMiB=124.5 treeAtRestMiB=96.5 countPeakMiB=105.5 liveMiB=124.5 estimateMiB=166.5 ratioEstimateOverLive=1.34
+RESULT shape=S5a bytes=8388609 values=2097153 keys=1048576 rows=25000 1 columns parsePeakMiB=216.7 treeAtRestMiB=206.7 countPeakMiB=207.8 liveMiB=216.7 estimateMiB=280.0 ratioEstimateOverLive=1.29
+RESULT shape=S5b bytes=8388609 values=4194305 keys=0 rows=0 0 columns parsePeakMiB=326.6 treeAtRestMiB=316.6 countPeakMiB=-7.0 liveMiB=326.6 estimateMiB=362.0 ratioEstimateOverLive=1.11
+RESULT shape=S5d bytes=8388615 values=1613196 keys=1290556 rows=25000 4 columns parsePeakMiB=228.6 treeAtRestMiB=218.6 countPeakMiB=219.7 liveMiB=228.6 estimateMiB=261.1 ratioEstimateOverLive=1.14
+RESULT shape=S5e bytes=8388663 values=1488312 keys=1353010 rows=25000 10 columns parsePeakMiB=231.2 treeAtRestMiB=221.2 countPeakMiB=222.3 liveMiB=231.2 estimateMiB=256.2 ratioEstimateOverLive=1.11
+RESULT shape=S5g bytes=8388609 values=4194305 keys=0 rows=0 0 columns parsePeakMiB=285.6 treeAtRestMiB=275.6 countPeakMiB=-7.0 liveMiB=285.6 estimateMiB=362.0 ratioEstimateOverLive=1.27
+RESULT shape=S1 bytes=8388901 values=135514 keys=116154 rows=6453 17 columns parsePeakMiB=43.1 treeAtRestMiB=33.1 countPeakMiB=34.1 liveMiB=43.1 estimateMiB=53.7 ratioEstimateOverLive=1.25
+RESULT shape=S2 bytes=8388855 values=245421 keys=220878 rows=24542 9 columns parsePeakMiB=58.3 treeAtRestMiB=48.3 countPeakMiB=49.4 liveMiB=58.3 estimateMiB=70.5 ratioEstimateOverLive=1.21
+RESULT shape=R1 bytes=8389073 values=176173 keys=151005 rows=8389 17 columns parsePeakMiB=47.6 treeAtRestMiB=37.6 countPeakMiB=38.6 liveMiB=47.6 estimateMiB=59.6 ratioEstimateOverLive=1.25
+RESULT shape=R2 bytes=8388637 values=630491 keys=540420 rows=18014 12 columns parsePeakMiB=95.4 treeAtRestMiB=85.4 countPeakMiB=86.5 liveMiB=95.4 estimateMiB=125.6 ratioEstimateOverLive=1.32
+RESULT shape=R3 bytes=8388951 values=686833 keys=670080 rows=16752 40 columns parsePeakMiB=95.3 treeAtRestMiB=85.3 countPeakMiB=86.4 liveMiB=95.3 estimateMiB=140.1 ratioEstimateOverLive=1.47
+RESULT shape=R4 bytes=8388612 values=1006634 keys=1 rows=0 0 columns parsePeakMiB=90.6 treeAtRestMiB=80.6 countPeakMiB=-7.0 liveMiB=90.6 estimateMiB=112.7 ratioEstimateOverLive=1.24
+RESULT shape=X1 bytes=8388611 values=708311 keys=708310 rows=1 708310 columns parsePeakMiB=128.1 treeAtRestMiB=118.1 countPeakMiB=238.1 liveMiB=238.1 estimateMiB=144.8 ratioEstimateOverLive=0.61

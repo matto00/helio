@@ -1,0 +1,18 @@
+== before dj25000x28w16: workers=16 rows=25000 keysPerRow=28 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 9: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 14: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 8: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 2: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 3: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 4: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 0: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 13: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 1: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 12: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 7: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 15: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 11: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 10: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 6: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 5: completed fields=700000 responseBytes=51704036 contentLength=51704036
+RESULT before dj25000x28w16: completed=2 refused=14 outOfMemory=0 of 16 (other live data 256 MiB; peak used heap seen 1529 MiB of 1536)

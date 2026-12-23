@@ -1,0 +1,100 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaJsonStreamSpec:
+[info] the infer shape
+[info] - should be byte-identical to compactPrint: normal, empty, awkward names, a paging notice, and a wide reply (thousands of fields)
+[info] the refresh shape (the source response)
+[info] - should be byte-identical to compactPrint for every kind of source response
+[info] the create and config-edit shape (BOTH arrays)
+[info] - should be byte-identical with the schema in source.inferredSchema and in inferredSchema, with and without the optional parts *** FAILED ***
+[info]   java.lang.IllegalStateException: the schema placeholder occurs 2 times in the response shell, expected once
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1(SchemaShells.scala:26)
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1$adapted(SchemaShells.scala:24)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.api.routes.SchemaShell.checked(SchemaShells.scala:24)
+[info]   at com.helio.api.routes.SchemaShellBuilder.created(SchemaShells.scala:93)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$13(SchemaJsonStreamSpec.scala:96)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$identicalStrict$2(SchemaJsonStreamSpec.scala:47)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   ...
+[info] the two chunked apply shapes
+[info] - should be byte-identical to CompactPrinter(writer.write(value)) for sources[] and for combined apply's nested pipeline.sources[] *** FAILED ***
+[info]   java.lang.IllegalStateException: the schema placeholder occurs 3 times in the response shell, expected once
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1(SchemaShells.scala:26)
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1$adapted(SchemaShells.scala:24)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.api.routes.SchemaShell.checked(SchemaShells.scala:24)
+[info]   at com.helio.api.routes.SchemaShellBuilder.applied(SchemaShells.scala:110)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$16(SchemaJsonStreamSpec.scala:108)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$16$adapted(SchemaJsonStreamSpec.scala:107)
+[info]   at scala.collection.immutable.List.foreach(List.scala:334)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$15(SchemaJsonStreamSpec.scala:107)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   ...
+[info] - should build the shell without the column lists (no tree node for them) and hold each list once in its splice *** FAILED ***
+[info]   java.lang.IllegalStateException: the schema placeholder occurs 2 times in the response shell, expected once
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1(SchemaShells.scala:26)
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1$adapted(SchemaShells.scala:24)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.api.routes.SchemaShell.checked(SchemaShells.scala:24)
+[info]   at com.helio.api.routes.SchemaShellBuilder.applied(SchemaShells.scala:110)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$17(SchemaJsonStreamSpec.scala:115)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   at org.scalatest.Transformer.apply(Transformer.scala:22)
+[info]   ...
+[info] the splice marker
+[info] - should be random per response: two shells of one value never share a marker *** FAILED ***
+[info]   "helio-schema-0" was equal to "helio-schema-0" (SchemaJsonStreamSpec.scala:126)
+[info] - should leave a marker-shaped source name byte-identical, in the strict and the chunked shapes *** FAILED ***
+[info]   java.lang.IllegalStateException: the schema placeholder occurs 2 times in the response shell, expected once
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1(SchemaShells.scala:26)
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1$adapted(SchemaShells.scala:24)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.api.routes.SchemaShell.checked(SchemaShells.scala:24)
+[info]   at com.helio.api.routes.SchemaShellBuilder.source(SchemaShells.scala:82)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$23(SchemaJsonStreamSpec.scala:133)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$identicalStrict$2(SchemaJsonStreamSpec.scala:47)
+[info]   at org.scalatest.Assertions.withClue(Assertions.scala:1065)
+[info]   at org.scalatest.Assertions.withClue$(Assertions.scala:1052)
+[info]   at org.scalatest.wordspec.AnyWordSpec.withClue(AnyWordSpec.scala:1880)
+[info]   ...
+[info] - should refuse the response, never misplace an array, when a user string equals the marker (a fixed-marker builder with a colliding name)
+[info] - should refuse a response whose marker is missing from the printed shell
+[info] Content-Length
+[info] - should equal the body length for every strict shape, from a counting pass that keeps no bytes *** FAILED ***
+[info]   java.lang.IllegalStateException: the schema placeholder occurs 2 times in the response shell, expected once
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1(SchemaShells.scala:26)
+[info]   at com.helio.api.routes.SchemaShell.$anonfun$checked$1$adapted(SchemaShells.scala:24)
+[info]   at scala.collection.immutable.Vector.foreach(Vector.scala:2125)
+[info]   at com.helio.api.routes.SchemaShell.checked(SchemaShells.scala:24)
+[info]   at com.helio.api.routes.SchemaShellBuilder.created(SchemaShells.scala:93)
+[info]   at com.helio.api.routes.SchemaJsonStreamSpec.$anonfun$new$32(SchemaJsonStreamSpec.scala:162)
+[info]   at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+[info]   at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+[info]   ...
+[info] the chunks
+[info] - should be about the chunk size, lazy, and end exactly at the last byte
+[info] [hel1468-guard] ScalaTest summary: failed=6 aborted=0 unreadable=0
+[info] Run completed in 1 second, 131 milliseconds.
+[info] Total number of tests run: 11
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.SchemaJsonStreamSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

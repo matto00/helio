@@ -9,7 +9,7 @@ import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity}
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.domain.model.{AuthenticatedUser, UserId}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{PipelineRepository, PipelineRunRepository, PipelineStepRepository}
@@ -77,6 +77,12 @@ abstract class CombinedApplyProposalSpecBase
 
   private val stubConnector = new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP"))))
 
+  /** HEL-2215: the REST driver `ApiRoutes` is built with; a subclass that proves a route's schema unit overrides it with a driver that answers rows. */
+  protected def restDriver: RestApiConnectorDriver = stubConnector
+
+  /** HEL-2215: the schema units the routes open; a subclass injects its own pool (production: the shared rows pool). */
+  protected def schemaUnits: SchemaUnits = SchemaUnits.production
+
   private val stubSessionRepo: UserSessionRepository = new UserSessionRepository {
     override def findValidSession(token: String): Future[Option[AuthenticatedUser]] =
       Future.successful(if (token == session) Some(AuthenticatedUser(UserId(userId))) else None)
@@ -143,14 +149,15 @@ abstract class CombinedApplyProposalSpecBase
 
     routes = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
-      stubFileSystem, stubConnector,
+      stubFileSystem, restDriver,
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(routeEc),
       pipelineRunRepo = pipelineRunRepo,
       // HEL-904 task 3.9: wires a real OutputRepository so an "output"-kind
       // panel's binding validates against it.
       dbContext = ctx,
-      pipelineRunGuardConfig = guardConfig
+      pipelineRunGuardConfig = guardConfig,
+      schemaUnits = schemaUnits
     ).routes
 
     seedFixtures()

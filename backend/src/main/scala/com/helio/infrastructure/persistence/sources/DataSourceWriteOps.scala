@@ -145,12 +145,14 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  second upsert — there is no longer a companion `DataType` row to keep in sync,
    *  the schema lives directly on the source. In user context (RLS-gated write). */
   def upsertInferredSchema(id: DataSourceId, schema: Vector[SchemaField], updatedAt: Instant, user: AuthenticatedUser): Future[Option[DataSource]] = {
+    // HEL-2215 D7: the row is read back WITHOUT `inferred_schema` (a Sleeper-sized column parses to ~375 MiB) and answered with the vector just written;
+    // every other field still comes from the database.
     val action = table
       .filter(_.id === id.value)
       .map(r => (r.inferredSchema, r.updatedAt))
       .update((schema, updatedAt))
-      .andThen(table.filter(_.id === id.value).result.headOption)
-      .map(_.map(rowToDomain))
+      .andThen(withoutSchema(table.filter(_.id === id.value)).result.headOption)
+      .map(_.map(domainWithSchema(_, schema)))
     ctx.withUserContext(user.id.value)(action)
   }
 }

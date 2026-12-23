@@ -2,6 +2,7 @@ package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineProposal, PipelineProposalSource, ProposalRestApiConfig}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, OutputId}
 
 import scala.concurrent.Future
@@ -22,7 +23,7 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
    *  Only the Output `fieldMapping` column check needs the fetched schema, so it stays after the roots. With several inline
    *  roots the fold is serial: root 0's charged fetch still precedes root 1's schema-free inline create checks. A step problem
    *  is reported before a root problem; apply runs this same function, so propose and apply agree. */
-  private[pipelines] def dryRun(proposal: PipelineProposal, user: AuthenticatedUser, chargeFetches: Boolean): Future[Either[ServiceError, Unit]] = {
+  private[pipelines] def dryRun(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit, chargeFetches: Boolean): Future[Either[ServiceError, Unit]] = {
     val req = CreatePipelineRequest(
       name    = proposal.pipelineName.trim,
       roots   = proposal.roots.map(r => CreatePipelineRootRequest(sourceId = Some("dry-run"), clientId = r.clientId)),
@@ -37,7 +38,7 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
           case (acc, (root, idx)) =>
             acc.flatMap {
               case Left(err)   => Future.successful(Left(err))
-              case Right(done) => dryRunRootSchema(root, idx, user, chargeFetches).map(_.map(done :+ _))
+              case Right(done) => dryRunRootSchema(root, idx, user, unit, chargeFetches).map(_.map(done :+ _))
             }
         }.flatMap {
           case Left(err) => Future.successful(Left(err))
@@ -51,7 +52,7 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
     }
   }
 
-  private def dryRunRootSchema(source: PipelineProposalSource, idx: Int, user: AuthenticatedUser, chargeFetches: Boolean): Future[Either[ServiceError, DryRunRoot]] = {
+  private def dryRunRootSchema(source: PipelineProposalSource, idx: Int, user: AuthenticatedUser, unit: SchemaUnit, chargeFetches: Boolean): Future[Either[ServiceError, DryRunRoot]] = {
     val address = PipelineService.rootAddress(idx)
     val name    = inlineName(source)
     def missingConfig = PipelineRootDryRun.Spec.Invalid(ServiceError.BadRequest(s"$address.config is required for an inline source"))
@@ -63,7 +64,7 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
       case (None, Some(DataSourceKind.RestApi)) => source.restConfig.fold(missingConfig: PipelineRootDryRun.Spec)(c => PipelineRootDryRun.Spec.Rest(name, ProposalRestApiConfig.toRestApiConfigPayload(c)))
       case _                                    => PipelineRootDryRun.Spec.Invalid(ServiceError.BadRequest(s"$address: sourceId or inline type is required"))
     }
-    rootDryRun.rootSchema(spec, address, user, chargeFetches, s"$address: data source not found", inlineCsvRejection(address))
+    rootDryRun.rootSchema(spec, address, user, unit, chargeFetches, s"$address: data source not found", inlineCsvRejection(address))
   }
 
   private[pipelines] def inlineCsvRejection(address: String): ServiceError =

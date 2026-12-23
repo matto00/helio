@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.services.{ServiceError, SourceReadRefusal}
-import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, SchemaUnit, SqlConnectorDriver}
 import com.helio.api.protocols.sources.{InferredSchemaResponse, RestApiConfigPayload, SqlInferRequest, SqlSourceConfigPayload, TestConnectionResponse}
 import com.helio.domain.model._
 import spray.json._
@@ -26,7 +26,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
    *  bare-`url` request (no `connectorId`) resolves ephemerally instead (task 2a.2) — never a
    *  Connector round-trip, the trap round-2 CR2 flagged (a new `connectors` row on every
    *  "Preview schema" click). */
-  def inferRest(payload: RestApiConfigPayload, user: AuthenticatedUser): Future[Either[ServiceError, InferredSchemaResponse]] =
+  def inferRest(payload: RestApiConfigPayload, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, InferredSchemaResponse]] =
     if (payload.auth.isDefined)
       Future.successful(Left(ServiceError.BadRequest("auth is not accepted on a REST source — auth lives on the referenced Connector")))
     else (payload.connectorId, payload.url) match {
@@ -36,7 +36,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
         RestApiConfigPayload.toDomain(payload) match {
           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(restConfig) =>
-            connector.inferSchema(restConfig, ConnectorResolveContext.Owned(user)).map {
+            connector.inferSchema(restConfig, ConnectorResolveContext.Owned(user), unit).map {
               case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
               case Right(schema) => Right(toInferredSchema(schema))
             }
@@ -47,7 +47,7 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
           case Right(ephemeral) =>
             // HEL-1013 D9: judged on the payload, before `RestEphemeral.from` dropped the (validated, never followed) pagination.
             val configured = payload.pagination.exists(_ != JsNull)
-            connector.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
+            connector.inferSchemaEphemeral(ephemeral, unit, Some(user.id)).map {
               case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
               case Right(schema) => Right(toInferredSchema(if (configured) schema.copy(looksPaged = false) else schema))
             }

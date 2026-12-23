@@ -1,0 +1,26 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaUnitsSharingSpec:
+[info] two units of one SchemaUnits
+[info] - should share one pool: with room for one up-front claim only, the second is refused busy *** FAILED ***
+[info]   Right(<(), the Unit value>) was not equal to Left("Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly") (SchemaUnitsSharingSpec.scala:25)
+[info] - should share one per-user slot table: with one slot, the same user's second unit is refused at once *** FAILED ***
+[info]   Right(<(), the Unit value>) was not equal to Left("Too many REST or BigQuery source reads are running at once for the account that owns this source's connector (at most 4 at a time); wait for its other runs, previews or schema checks of REST or BigQuery sources to finish, then try again") (SchemaUnitsSharingSpec.scala:35)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 578 milliseconds.
+[info] Total number of tests run: 2
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SchemaUnitsSharingSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

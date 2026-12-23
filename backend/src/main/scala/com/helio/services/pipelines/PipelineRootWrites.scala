@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.services.sources.{DataSourceService, InlineSourceCleanup, SourceService}
 import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineRootSummaryResponse, PipelineStepConfigCodec, RemovePipelineRootResponse}
 import com.helio.api.protocols.sources.{CreateSourceRequest, SqlCreateSourceRequest, StaticDataSourceRequest}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId, PipelineRootId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineCycleGuard, PipelineRepository, PipelineRootRepository, PipelineStepRepository}
@@ -35,7 +36,7 @@ private[pipelines] final class PipelineRootWrites(
    *  check and its per-kind dispatch, but returns just the id (not a `ResolvedSource`) since
    *  the caller tracks the id: `create` deletes the inline sources it made if the rest of the
    *  request later fails ([[PipelineCreateWrites.compensatingInlineSources]], HEL-1469); `addRoot` does not. */
-  private[pipelines] def resolveOneRootSourceId(req: CreatePipelineRootRequest, user: AuthenticatedUser): Future[Either[ServiceError, DataSourceId]] =
+  private[pipelines] def resolveOneRootSourceId(req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSourceId]] =
     (req.sourceId.map(_.trim), req.`type`) match {
       case (Some(sid), None) if sid.nonEmpty =>
         Future.successful(Right(DataSourceId(sid)))
@@ -44,7 +45,7 @@ private[pipelines] final class PipelineRootWrites(
         // sourceId is a hard 400, no ownership lookup performed.
         Future.successful(Left(ServiceError.BadRequest("roots: sourceId is required and must not be blank")))
       case (None, Some(kind)) =>
-        resolveInlineRootSourceId(kind, req, user)
+        resolveInlineRootSourceId(kind, req, user, unit)
       case (Some(_), Some(_)) =>
         Future.successful(Left(ServiceError.BadRequest("roots: specify either sourceId or an inline type, not both")))
       case (None, None) =>
@@ -56,7 +57,7 @@ private[pipelines] final class PipelineRootWrites(
    *  services `POST /api/sources`/`POST /api/data-sources` use); `csv` is deliberately NOT
    *  supported here, mirroring `PipelineProposalService.resolveSource`'s own documented gap --
    *  no bytes channel exists in a JSON body for `DataSourceService.createCsv`'s upload path. */
-  private def resolveInlineRootSourceId(kind: String, req: CreatePipelineRootRequest, user: AuthenticatedUser): Future[Either[ServiceError, DataSourceId]] =
+  private def resolveInlineRootSourceId(kind: String, req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, DataSourceId]] =
     if (sourceService == null || dataSourceService == null)
       Future.successful(Left(ServiceError.InternalError("Inline root sources are unavailable (no SourceService/DataSourceService configured)")))
     else PipelineRootWrites.inlineShapeProblem(kind, req) match {
@@ -65,9 +66,9 @@ private[pipelines] final class PipelineRootWrites(
         val name = req.name.map(_.trim).getOrElse("")
         DataSourceKind.canonicalize(kind) match {
           case DataSourceKind.Sql =>
-            sourceService.createSql(SqlCreateSourceRequest(name, DataSourceKind.Sql, req.sqlConfig.get), user).map(_.map(csr => DataSourceId(csr.source.id)))
+            sourceService.createSql(SqlCreateSourceRequest(name, DataSourceKind.Sql, req.sqlConfig.get), user, unit).map(_.map(csr => DataSourceId(csr.source.id)))
           case DataSourceKind.RestApi =>
-            sourceService.createRest(CreateSourceRequest(name, DataSourceKind.RestApi, req.restConfig.get, fieldOverrides = None), user).map(_.map(csr => DataSourceId(csr.source.id)))
+            sourceService.createRest(CreateSourceRequest(name, DataSourceKind.RestApi, req.restConfig.get, fieldOverrides = None), user, unit).map(_.map(csr => DataSourceId(csr.source.id)))
           case _ => // Dataset: `inlineShapeProblem` already rejected every other kind
             val cfg = req.staticConfig.get
             dataSourceService.createStatic(StaticDataSourceRequest(name, DataSourceKind.Dataset, cfg.columns, cfg.rows), user).map(_.map(_.id))
@@ -79,7 +80,7 @@ private[pipelines] final class PipelineRootWrites(
    *  the SAME element shape `POST /api/pipelines`' `roots[]` uses -- resolved via the shared
    *  [[resolveOneRootSourceId]] (existing `sourceId` OR an inline source spec). R8: a blank
    *  `sourceId` is a 400 with NO ownership lookup; an unresolvable/unowned one is a 404. */
-  def addRoot(pipelineId: PipelineId, req: CreatePipelineRootRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineRootSummaryResponse]] =
+  def addRoot(pipelineId: PipelineId, req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineRootSummaryResponse]] =
     if (pipelineRootRepo == null)
       Future.successful(Left(ServiceError.InternalError("Root creation is unavailable (no PipelineRootRepository configured)")))
     else
@@ -92,7 +93,7 @@ private[pipelines] final class PipelineRootWrites(
           editorCheckF.flatMap {
             case Left(err) => Future.successful(Left(err))
             case Right(_) =>
-              resolveOneRootSourceId(req, user).flatMap {
+              resolveOneRootSourceId(req, user, unit).flatMap {
                 case Left(err) => Future.successful(Left(err))
                 case Right(dsId) =>
                   // HEL-1475: an inline root was just created and committed; every failure after this point

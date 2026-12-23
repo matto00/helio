@@ -98,7 +98,14 @@ object JsonFlattener {
    *  worked out from the parent's hash code and the characters of the key, so no name is built), sorts them at the end and looks for nine alike: no outside name
    *  goes into a hashed collection of ours (the collections here are `java.util` ones, which tree a crowded bucket), and the sort has no input a sender can pick.
    *  Classifying reads each field of each row once per level (a level's rows are grouped by name in one pass), not once per row and distinct name. */
-  def detectMapPaths(objects: Seq[JsObject]): Either[String, Set[String]] = {
+  def detectMapPaths(objects: Seq[JsObject]): Either[String, Set[String]] = detectColumns(objects).map(_.mapPaths)
+
+  /** The map paths of a batch and what its columns will cost (HEL-2215 D1/D2), counted by the same pass: the number of different column names (where the
+   *  flattener records a column, not a parent-only name) and their JSON-counted characters, top-level names included. A batch over
+   *  [[SchemaReadLimits.MaxReplyColumns]] columns is a `Left` carrying [[SchemaReadLimits.TooManyColumnsMessage]] before anything is built. */
+  final case class ColumnCounts(mapPaths: Set[String], columns: Int, columnNameChars: Long)
+
+  def detectColumns(objects: Seq[JsObject]): Either[String, ColumnCounts] = {
     val mapPaths = new JHashSet[String]
     val counts   = new NameCounts
     val hashes   = new ColumnHashes
@@ -125,6 +132,7 @@ object JsonFlattener {
         val nameCounted = if (prefix.isEmpty) 0L else prefixCounted + 1L + keyCounted
         counts.addDistinct(nameCounted)
         val nameHash    = hashOfName(prefix.isEmpty, prefixHash, key)
+        val columnChars = if (prefix.isEmpty) keyCounted else nameCounted
         val presentRows = if (depth >= MaxDepth - 1) mutable.ArrayBuffer.empty[JsObject] else entry.objects
         if (presentRows.nonEmpty) {
           counts.addRepeatedWhileClassifying(nameCounted)
@@ -132,14 +140,14 @@ object JsonFlattener {
           val isMap    = presentRows.size >= MinObjectRowsForMapClassification && looksLikeMap(presentRows)
           if (isMap) {
             mapPaths.add(fullPath)
-            hashes.add(nameHash)
+            hashes.add(nameHash, columnChars)
             // Outermost-wins (D2a): a path classified MAP is one leaf under D4 -- nothing
             // beneath it is classified or emitted.
           } else {
-            if (entry.hasNonObject) hashes.add(nameHash)
+            if (entry.hasNonObject) hashes.add(nameHash, columnChars)
             classify(presentRows, fullPath, if (prefix.isEmpty) keyCounted else nameCounted, nameHash, depth + 1)
           }
-        } else hashes.add(nameHash) // a leaf in every row: a non-object, or an object at the depth bound
+        } else hashes.add(nameHash, columnChars) // a leaf in every row: a non-object, or an object at the depth bound
       }
     }
 
@@ -163,10 +171,11 @@ object JsonFlattener {
       else {
         val maps = mapPaths.asScala.toSet
         objects.foreach(charge(_, prefix = "", prefixCounted = 0L, depth = 0, maps))
-        Right(maps)
+        Right(ColumnCounts(maps, hashes.size, hashes.chars))
       }
     } catch {
-      case _: NameLimitExceeded => Left(SourceReadLimits.NestedNamesTooLongMessage)
+      case _: ColumnLimitExceeded => Left(SchemaReadLimits.TooManyColumnsMessage)
+      case _: NameLimitExceeded   => Left(SourceReadLimits.NestedNamesTooLongMessage)
     }
   }
 
@@ -206,10 +215,16 @@ object JsonFlattener {
   private final class ColumnHashes {
     private var codes = new Array[Int](64)
     private var n     = 0
-    def add(h: Int): Unit = {
+    private var columnChars = 0L
+    def size: Int  = n
+    def chars: Long = columnChars
+    /** Records one column; the 750,001st throws before its name hash is stored. */
+    def add(h: Int, counted: Long): Unit = {
+      if (n >= SchemaReadLimits.MaxReplyColumns) throw new ColumnLimitExceeded
       if (n == codes.length) codes = JArrays.copyOf(codes, n * 2)
       codes(n) = h
       n += 1
+      columnChars += counted
     }
     def anyOverLimit: Boolean = {
       JArrays.sort(codes, 0, n)
@@ -222,6 +237,9 @@ object JsonFlattener {
 
   /** Thrown inside [[detectMapPaths]] the moment a count passes its limit, so no more text is built; carries no stack trace and never leaves this object. */
   private final class NameLimitExceeded extends RuntimeException(null, null, false, false)
+
+  /** Thrown inside [[detectColumns]] when a batch would record more than [[SchemaReadLimits.MaxReplyColumns]] columns. */
+  private final class ColumnLimitExceeded extends RuntimeException(null, null, false, false)
 
   /** The three counts of one batch (HEL-2205 D1/D2): repeated text while classifying, repeated text while walking, and the distinct names; each is checked
    *  as it grows. The two repeated counts only count what passes [[SourceReadLimits.NestedNameFreeChars]] of a name. */

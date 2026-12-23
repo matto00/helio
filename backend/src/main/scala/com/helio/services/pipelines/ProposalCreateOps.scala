@@ -2,6 +2,7 @@ package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineProposal, PipelineProposalApplyResponse, ProposalOutputSummary}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, OutputKind, PipelineId}
 import com.helio.api.protocols.pipelines.PipelineSummaryResponse
 
@@ -16,7 +17,8 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
   private[pipelines] def createPipeline(
       proposal: PipelineProposal,
       resolved: Vector[ResolvedSource],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
     pipelineService
       .create(
@@ -31,7 +33,8 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
           steps   = proposal.steps,
           outputs = proposal.outputs
         ),
-        user
+        user,
+        unit
       )
       .flatMap {
         case Left(err) =>
@@ -45,7 +48,7 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
             val outputSummaries = createdOutputs.map(o =>
               ProposalOutputSummary(o.id.value, o.name, OutputKind.asString(o.kind), o.node.stepId.map(_.value))
             )
-            finishPipeline(pipelineId, outputSummaries, summary, resolved, user)
+            finishPipeline(pipelineId, outputSummaries, summary, resolved, user, unit)
           }
       }
 
@@ -57,7 +60,8 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
       outputs: Vector[ProposalOutputSummary],
       summary: PipelineSummaryResponse,
       resolved: Vector[ResolvedSource],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, PipelineProposalApplyResponse]] = {
     val newSources = resolved.collect { case r if r.responseForClient.isDefined => r.responseForClient.get }
     // design.md D2 (of HEL-755) + HEL-758 fix, extended to every root (task 6b.3):
@@ -87,7 +91,8 @@ private[pipelines] trait ProposalCreateOps { this: PipelineProposalService =>
         ))
       }
     } else {
-      pipelineRunService.submit(pipelineId, isDry = false, user).flatMap {
+      // HEL-2215 D3d: the in-request run claims through the request's unit (zero-wait while the unit holds capacity, C3).
+      pipelineRunService.submit(pipelineId, isDry = false, user, claimBudget = Some(unit.runClaimBudget())).flatMap {
         case Left(err) =>
           // D6: run failure is "a failure at any step" — full
           // rollback, not a partial success with run: null.

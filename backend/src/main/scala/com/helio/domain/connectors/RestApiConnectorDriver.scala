@@ -187,44 +187,35 @@ class RestApiConnectorDriver(
         case Right(request)  => issuer.issueTest(request, limit, Some(config.connectorId), connectionTestDeadline)
       })
 
-  /** Forwards to the existing `fetch`/`toRows` methods, routing through the shared
-   *  `SchemaInferenceEngine.inferSchemaFromRows` facade (HEL-473) instead of calling `fromJson`
-   *  directly on the raw response. `toRows` case-matches the same three response shapes `fromJson`
-   *  handles (JSON array, single object, non-object scalar), so this produces byte-for-byte
-   *  identical output to the pre-change `fromJson(json)` call (design.md Decision 1). */
-  /** HEL-861 (design D6): this fetch already materializes the full row vector before schema
-   *  inference runs, so `observedRowCount = Some(rows.size)` is free -- populated here, not in
-   *  `SchemaInferenceEngine.inferSchemaFromRows` itself, which has no notion of a "total" (it
-   *  only ever sees whatever rows it's handed). */
+  /** The trait's SPI method (shared with BigQuery): a driver-owned unit, for callers that are not REST routes (HEL-2215 D3). Every REST caller
+   *  in a route or service passes its request's unit to the overload below. */
   def inferSchema(
       config: RestApiConfig,
       resolveContext: ConnectorResolveContext,
       @annotation.unused overrideResolveHost: String => Try[Array[InetAddress]] = ContentSourceSupport.defaultResolveHost,
       @annotation.unused overrideIsBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr)
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    limited(config)((limit, reads) => firstPageForInference(config, resolveContext, limit, reads).map(_.flatMap(inferFromPage(config, _))))
+    SchemaUnits.production.scoped(RestSchemaInference.principalOf(resolveContext))(unit => inferSchema(config, resolveContext, unit))
+
+  /** Routes through the shared `SchemaInferenceEngine.inferSchemaFromRows` facade (HEL-473); byte-identical to `fromJson(json)` (design.md
+   *  Decision 1). HEL-861 (design D6): `observedRowCount = Some(rows.size)` is free here, the fetch already holds the full row vector. The column
+   *  list is charged to `unit` (HEL-2215 D3), which is opened before the upstream request. */
+  def inferSchema(config: RestApiConfig, resolveContext: ConnectorResolveContext, unit: SchemaUnit)(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
+    RestSchemaInference.opened(unit)(
+      limited(config)((limit, reads) => firstPageForInference(config, resolveContext, limit, reads).map(_.flatMap(RestSchemaInference.fromPage(config, _, unit.schemaCharge()))))
+    )
 
   private def firstPageForInference(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long, reads: ReadReservations): Future[Either[String, PageResponse]] =
     fetchOverride.fold(fetchFirstPage(config, resolveContext, limit, reads))(fn => fn(config).map(_.map(PageResponse(_, Nil))))
-
-  /** Page one's rows to a schema. A configured source's page one is not its size, so `observedRowCount` is withheld (HEL-1013 D8) and the paging
-   *  notice is only ever raised for an unconfigured response. */
-  private def inferFromPage(config: RestApiConfig, page: PageResponse): Either[String, InferredSchema] =
-    RestRootSelector.read(page.json, config).flatMap { read =>
-      SchemaInferenceEngine.inferSchemaFromRows(read.rows).map(_.copy(
-        observedRowCount = if (config.pagination.isDefined) None else Some(read.available),
-        looksPaged       = config.pagination.isEmpty && RestPagination.looksPaged(page.headers, page.json)
-      ))
-    }
 
   /** HEL-1638: schema inference for a config whose Connector is NOT persisted (the propose-time dry run of an inline `url`
    *  REST root: the unpersisted Auto connector, credential `""`) or already resolved by the caller. Composes the request
    *  through the same [[RestRequestComposer.composeRequest]] the persisted path uses, issues it through [[RestRequestIssuer.issueAndParse]] (the HEL-879 SSRF
    *  choke point), then infers exactly as [[inferSchema]]. `fetchOverride`, when wired (test fixtures), replaces the fetch
    *  here as it does in [[fetch]]. */
-  def inferSchemaForConnector(config: RestApiConfig, connector: Connector, credentialValue: String)(implicit
+  def inferSchemaForConnector(config: RestApiConfig, connector: Connector, credentialValue: String, unit: SchemaUnit)(implicit
       ec: ExecutionContext
-  ): Future[Either[String, InferredSchema]] = limited(config) { (limit, reads) =>
+  ): Future[Either[String, InferredSchema]] = RestSchemaInference.opened(unit)(limited(config) { (limit, reads) =>
     reads.principal = connector.ownerId.value
     val page: Future[Either[String, PageResponse]] = fetchOverride match {
       case Some(fn) => fn(config).map(_.map(PageResponse(_, Nil)))
@@ -234,16 +225,16 @@ class RestApiConnectorDriver(
           case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
         }
     }
-    page.map(_.flatMap(inferFromPage(config, _)))
-  }
+    page.map(_.flatMap(RestSchemaInference.fromPage(config, _, unit.schemaCharge())))
+  })
 
   /** HEL-1638: [[inferSchemaForConnector]] for an already-resolved, persisted Connector (decrypts its credential first). */
-  def inferSchemaForResolvedConnector(config: RestApiConfig, connector: Connector)(implicit
+  def inferSchemaForResolvedConnector(config: RestApiConfig, connector: Connector, unit: SchemaUnit)(implicit
       ec: ExecutionContext
   ): Future[Either[String, InferredSchema]] =
     credentialFor(connector, config).flatMap {
       case Left(err)         => Future.successful(Left(err))
-      case Right(credential) => inferSchemaForConnector(config, connector, credential)
+      case Right(credential) => inferSchemaForConnector(config, connector, credential, unit)
     }
 
   /** Forwards to the existing `fetch`/`toRowsEither` methods, truncating to `maxRows` — matching
@@ -376,15 +367,15 @@ class RestApiConnectorDriver(
     }
 
   /** `caller` is the principal whose slots a default-limit read takes (HEL-1961 D4a): the user who asked for the bare-URL infer. */
-  def inferSchemaEphemeral(config: EphemeralRestConfig, caller: Option[UserId] = None): Future[Either[String, InferredSchema]] = {
+  def inferSchemaEphemeral(config: EphemeralRestConfig, unit: SchemaUnit, caller: Option[UserId] = None): Future[Either[String, InferredSchema]] = {
     val limit = config.maxResponseBytes.getOrElse(issuer.defaultLimit)
-    largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit) { reads =>
+    RestSchemaInference.opened(unit)(largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit) { reads =>
       caller.foreach(u => reads.principal = u.value)
       fetchEphemeralPage(config, limit, reads).map(_.flatMap(page =>
         toRowsEither(page.json, config.rootSelector)
-          .flatMap(SchemaInferenceEngine.inferSchemaFromRows)
+          .flatMap(SchemaInferenceEngine.inferSchemaFromRows(_, unit.schemaCharge()))
           .map(_.copy(looksPaged = RestPagination.looksPaged(page.headers, page.json)))))
-    })
+    }))
   }
 
   /** [[fetchEphemeral]] with the response headers (the paging notice reads a `Link` header). */

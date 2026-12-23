@@ -2,6 +2,7 @@ package com.helio.services.pipelines
 
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, PipelineProposal, PipelineProposalSource, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.CreateSourceRequest
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model._
 import com.helio.services.ServiceError
 import com.helio.services.ratelimit.{InMemoryRateLimiter, SourceFetchBudget}
@@ -32,9 +33,9 @@ class ProposalDryRunFetchHardeningSpec extends AnyWordSpec with Matchers {
   private def failingFetch(error: String): SourceService = {
     val ss = mock(classOf[SourceService])
     // Like the real `dryRunRestSchema`: `beforeFetch` (the source-fetch budget charge) runs first, and a refusal skips the fetch.
-    when(ss.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+    when(ss.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]()))
       .thenAnswer { inv =>
-        val beforeFetch = inv.getArgument[() => Either[ServiceError, Unit]](2)
+        val beforeFetch = inv.getArgument[() => Either[ServiceError, Unit]](3)
         Future.successful(beforeFetch().map(_ => SourceService.InlineDryRunSchema(Vector.empty, Some(error))))
       }
     ss
@@ -110,7 +111,7 @@ class ProposalDryRunFetchHardeningSpec extends AnyWordSpec with Matchers {
 
       val err = result.swap.toOption.getOrElse(fail("accepted"))
       err.message should include("Lane reference 'ghost' does not exist in this request")
-      verify(ss, never()).dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]())
+      verify(ss, never()).dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]())
       // the single unit of budget is still available: nothing was charged
       budget.charge(user) shouldBe Right(())
     }
@@ -119,7 +120,7 @@ class ProposalDryRunFetchHardeningSpec extends AnyWordSpec with Matchers {
       val ss = failingFetch("HTTP 500: nope")
       val result = await(service(ss).validate(PipelineProposal("P", Vector(rest), Vector.empty, Vector.empty), user))
       result shouldBe Right(())
-      verify(ss, times(1)).dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]())
+      verify(ss, times(1)).dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]())
     }
   }
 }

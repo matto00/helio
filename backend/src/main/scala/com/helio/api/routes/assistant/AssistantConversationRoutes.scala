@@ -11,6 +11,7 @@ import com.helio.infrastructure.ai.{ClaudeContentBlock, ClaudeError, ClaudeError
 import com.helio.api.http.{CorsResponseHeaders, RequestValidation}
 import com.helio.api.{ErrorResponse, JsonProtocols}
 import com.helio.api.protocols.IdParsing.AssistantConversationIdSegment
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.assistant.AssistantConversationRepository._
 import com.helio.services.assistant.{AssistantConversationService, AssistantModelPolicy, AssistantService, AssistantTelemetry}
@@ -29,7 +30,7 @@ object AssistantConversationRoutes {
 
   /** HEL-2038: how long the converse route may run before it answers `503 CONVERSE_TIMEOUT`. 30 s under Cloud Run's
    *  300 s request limit, so this CORS-carrying answer reaches the browser instead of Cloud Run's own 504. */
-  val DefaultConverseRequestTimeout: FiniteDuration = 270.seconds
+  val DefaultConverseRequestTimeout: FiniteDuration = SchemaUnit.ConverseRequestTimeout // HEL-2215: one value, the schema unit counts its wait against it
 }
 
 /** Thin HTTP shell for `/api/assistant-conversations` (HEL-663). All logic in

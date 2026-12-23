@@ -1,0 +1,77 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Row(name: String, values: Long, keys: Long, bytes: Long, widest: Long, liveMib: Double)
+[warn]                            ^
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParseEstimateFitSpec:
+[info] estimateParseBytes
+[info] - should cover 1.10x the measured parse-plus-count live set of every measured shape
+[info] - should refuse as too dense the one wide object that no longer fits (930,000 keys, 8.0 MiB), and admit 700,000 keys on an empty pool
+[info] - should price a disjoint-rows body, as the scan of its bytes reports it, at 1.10x of what it holds (the column count holds every distinct key, not the widest object's)
+[info] - should never price a shape below the HEL-1961 formula
+[info] - should leave a shape whose widest object is small as the HEL-1961 formula prices it, within the width term
+[info] JsonValueScan.scanWide
+[info] - should report the keys of the widest single object, not the total
+[info] - should count a key of a sibling object after a closed nested one against the parent
+[info] - should report none for arrays, scalars and the empty object
+[info] - should ignore braces and colons inside strings
+[info] - should agree with scan on values and keys
+[info] - should report the distinct keys of the widest nesting depth: rows that repeat their keys count each once, rows that share none count them all
+[info] - should stay bounded on a body nested far deeper than its stack, and over-state a width, never under-state it
+[info] JsonValueScanSpec:
+[info] JsonValueScan.scan keys (HEL-1961)
+[info] - should count the keys of a flat object, and none for arrays and scalars
+[info] - should count the keys of nested objects and of objects inside arrays
+[info] - should count a key containing escaped quotes, colons and brackets once
+[info] - should count a key followed by whitespace before the colon
+[info] - should not count string values, even ones that look like keys, as keys
+[info] - should count an empty object as a value with no keys
+[info] - should keep counting keys across the 8 KiB buffer boundary
+[info] JsonValueScan.count
+[info] - should count scalars, objects and arrays but not object keys
+[info] - should ignore structural characters, colons and escaped quotes inside strings
+[info] - should count multi-character tokens once and tolerate whitespace
+[info] - should stop as soon as the count passes the budget
+[info] - should scan a body larger than its buffer with the same count
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] DefaultReadPoolsSpec:
+[info] WeightedReadPool
+[info] - should never grant more than its capacity under concurrent acquires and releases
+[info] - should grant a small reservation while a larger one waits
+[info] - should fail a timed-out waiter and leak no capacity
+[info] - should cancel a pending waiter
+[info] PrincipalSlots
+[info] - should never let a principal hold more than its slots under concurrent acquires, including an entry removed at zero and recreated
+[info] - should leave the count unchanged for a timed-out waiter and free all four slots after the 5-read sequence
+[info] - should isolate principals: one at its cap does not block another
+[info] ReadReservations
+[info] - should take a slot and a body reservation before the request and release both on releaseAll, exactly once
+[info] - should shrink the body reservation to the Content-Length and never grow it
+[info] - should release the body and the slot when the parse reservation is granted, hand it to the read, and release it before the next page
+[info] - should refuse a request after finish, issue nothing and hold nothing; finish is idempotent
+[info] - should cancel a waiter pending at finish
+[info] - should NOT release a reservation held by in-flight work at finish; the page releases it when it ends
+[info] - should release a parse reservation at once when the read already finished while the page was parsing
+[info] - should end with the per-owner busy message when the principal is at its cap
+[info] - should end with the busy message when the body pool stays full, and give the slot back
+[info] ReadReservations.waitBound
+[info] - should cap a wait at the pool timeout, add a few ms to the paging time left, and allow none once the time is gone
+[info] SourceReadLimits
+[info] - should recognise every limit message with and without a Page n prefix and name the source
+[info] - should estimate the densest 8 MiB body under the 384 MB budget and a denser one over it
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 104 milliseconds.
+[info] Total number of tests run: 43
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 43, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 3 s, cache 84%, 27 disk cache hits, 5 onsite tasks

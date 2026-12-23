@@ -28,17 +28,22 @@ object RunResponseMarshalling {
   def chunkedJson[T](status: StatusCode, value: T)(implicit writer: RootJsonWriter[T]): HttpResponse =
     chunkedEntity(status, writer.write(value))
 
-  private[routes] def chunkedEntity(status: StatusCode, json: JsValue): HttpResponse =
+  private[routes] def chunkedEntity(status: StatusCode, json: JsValue): HttpResponse = chunkedSpliced(status, json, Map.empty)
+
+  /** HEL-2215 D4c: [[chunkedEntity]] for a shell whose column-list markers are spliced in element by element (no tree node for a list). */
+  private[routes] def chunkedSpliced(status: StatusCode, json: JsValue, splice: Map[String, () => Iterator[String]]): HttpResponse =
     HttpResponse(
       status = status,
-      entity = HttpEntity.Chunked.fromData(ContentTypes.`application/json`, Source.fromIterator(() => pieces(json).map(ByteString(_))))
+      entity = HttpEntity.Chunked.fromData(ContentTypes.`application/json`, Source.fromIterator(() => pieces(json, PieceChars, splice).map(ByteString(_))))
     )
 
-  /** The compact JSON of `root` as a lazy sequence of strings that concatenate to exactly `CompactPrinter(root)`. */
-  def pieces(root: JsValue, pieceChars: Int = PieceChars): Iterator[String] = new Iterator[String] {
+  /** The compact JSON of `root` as a lazy sequence of strings that concatenate to exactly `CompactPrinter(root)`. A string equal to a key of `splice`
+   *  is replaced by `[` + the comma-joined elements of its iterator + `]` (HEL-2215 D4c: a column list written from its vector, never built as a node). */
+  def pieces(root: JsValue, pieceChars: Int = PieceChars, splice: Map[String, () => Iterator[String]] = Map.empty): Iterator[String] = new Iterator[String] {
     private sealed trait Frame
     private final class Arr(val it: Iterator[JsValue]) extends Frame { var first = true }
     private final class Obj(val it: Iterator[(String, JsValue)]) extends Frame { var first = true }
+    private final class Spl(val it: Iterator[String]) extends Frame { var first = true }
 
     private val stack = ArrayBuffer.empty[Frame]
     private var started = false
@@ -46,10 +51,14 @@ object RunResponseMarshalling {
     private def open(v: JsValue, sb: JStringBuilder): Unit = v match {
       case JsArray(elements) => sb.append('['); stack += new Arr(elements.iterator)
       case JsObject(fields)  => sb.append('{'); stack += new Obj(fields.iterator)
+      case JsString(marker) if splice.nonEmpty && splice.contains(marker) => sb.append('['); stack += new Spl(splice(marker)())
       case scalar            => sb.append(CompactPrinter(scalar))
     }
 
     private def step(sb: JStringBuilder): Unit = stack.last match {
+      case s: Spl =>
+        if (s.it.hasNext) { if (!s.first) sb.append(','); s.first = false; sb.append(s.it.next()) }
+        else { sb.append(']'); stack.remove(stack.length - 1) }
       case a: Arr =>
         if (a.it.hasNext) { if (!a.first) sb.append(','); a.first = false; open(a.it.next(), sb) }
         else { sb.append(']'); stack.remove(stack.length - 1) }

@@ -38,8 +38,8 @@ class AssistantPatchSetInjectionSpec extends AnyWordSpec with AssistantServiceTe
     val source: SourceService = mock(classOf[SourceService])
     when(source.testRest(any(), any())).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
     when(source.testSql(any())).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
-    when(source.dryRunRestSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
-    when(source.dryRunSqlSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+    when(source.dryRunRestSchema(any(), any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+    when(source.dryRunSqlSchema(any(), any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
 
     private val detail: WorkspaceResourceDetail = WorkspaceResourceDetail.DataTypeDetail(
       WorkspaceContextOutput(
@@ -110,7 +110,7 @@ class AssistantPatchSetInjectionSpec extends AnyWordSpec with AssistantServiceTe
       val f      = new Fixture
       val result = injectedTurn(f, restRoot)
 
-      verify(f.source, never()).dryRunRestSchema(any(), any(), any())
+      verify(f.source, never()).dryRunRestSchema(any(), any(), any(), any())
       verify(f.source, never()).testRest(any(), any())
       val r = results(result, "propose_patch_set")
       r should have size 1
@@ -124,7 +124,7 @@ class AssistantPatchSetInjectionSpec extends AnyWordSpec with AssistantServiceTe
       val f      = new Fixture
       val result = injectedTurn(f, sqlRoot)
 
-      verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, never()).dryRunSqlSchema(any(), any(), any(), any())
       verify(f.source, never()).testSql(any())
       val r = results(result, "propose_patch_set")
       r.head.isError shouldBe true
@@ -142,7 +142,7 @@ class AssistantPatchSetInjectionSpec extends AnyWordSpec with AssistantServiceTe
       val result = awaitRight(f.service(transport).converse(Seq.empty, s"Build a pipeline from $attackerUrl", user))
 
       verify(f.source, times(1)).testRest(any(), any())
-      verify(f.source, times(1)).dryRunRestSchema(any(), any(), any())
+      verify(f.source, times(1)).dryRunRestSchema(any(), any(), any(), any())
       results(result, "propose_patch_set").head.content should not include "call test_connection with this exact config"
     }
 
@@ -157,7 +157,7 @@ class AssistantPatchSetInjectionSpec extends AnyWordSpec with AssistantServiceTe
       val result = awaitRight(f.service(transport).converse(Seq.empty, "Use the database at postgresql://attacker.example.net:5432/app", user))
 
       verify(f.source, times(1)).testSql(any())
-      verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any(), any())
       results(result, "propose_patch_set").head.content should not include "call test_connection with this exact config"
     }
   }

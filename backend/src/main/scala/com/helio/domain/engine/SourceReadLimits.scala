@@ -73,11 +73,18 @@ object SourceReadLimits {
 
   // D2 (measured, `measurements.md`): E = 82 B x values + 82 B x keys + 4.25 B x body bytes, an upper bound of at least 1.10 x the
   // measured reading of every shape in `DefaultReadHeapSpec`, minimal at the densest body (one-digit numbers).
-  private val BytesPerValue = 82L
-  private val BytesPerKey   = 82L
+  // HEL-2215 D9: plus 240 B x the width, the column count (`JsonFlattener.detectColumns`) that runs over the parsed tree while the reservation is held
+  // (measured 107-213 B per distinct key of a level, `measurements.md`): the keys of the widest single object or the distinct keys at the widest depth,
+  // whichever is more; small for a body whose rows repeat their keys.
+  private val BytesPerValue         = 82L
+  private val BytesPerKey           = 82L
+  private val BytesPerWideObjectKey = 240L
 
-  /** The estimated parse heap in bytes of a body holding `values` JSON values and `keys` object keys in `bodyBytes` bytes. */
-  def estimateParseBytes(values: Long, keys: Long, bodyBytes: Long): Long = BytesPerValue * values + BytesPerKey * keys + bodyBytes * 17L / 4L
+  /** The estimated heap in bytes of a body holding `values` JSON values and `keys` object keys in `bodyBytes` bytes, whose column count builds `width` entries
+   *  (`JsonValueScan.WideCounts.width`: the keys of the widest single object, or the distinct keys summed over the nesting depths if more, since the column count
+   *  holds one entry per distinct key among all the rows of a level, and keeps the entries of every level it is inside of): the parsed tree plus the column count over it. */
+  def estimateParseBytes(values: Long, keys: Long, bodyBytes: Long, width: Long): Long =
+    BytesPerValue * values + BytesPerKey * keys + bodyBytes * 17L / 4L + BytesPerWideObjectKey * width
 
   val DefaultReadBudgetBytes: Long   = DefaultReadBudgetMb * Mb
   val DefaultReadPoolBytes: Long     = DefaultReadPoolMb * Mb
@@ -112,7 +119,7 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e == NestedNamesTooLongMessage || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }

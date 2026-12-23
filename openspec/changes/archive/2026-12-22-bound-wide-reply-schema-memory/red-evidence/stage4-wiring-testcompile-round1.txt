@@ -1,0 +1,382 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 220 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:296:41: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]       val created = await(svc.createRest(CreateSourceRequest("RefreshRest", DataSourceKind.RestApi, restConfigPayload, None), testUser)) match {
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:300:43: value source is not a member of Any
+[error]       val sourceId = DataSourceId(created.source.id)
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:302:24: not enough arguments for method refresh: (sourceId: com.helio.domain.model.DataSourceId, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.domain.model.DataSource]].
+[error] Unspecified value parameter unit.
+[error]       await(svc.refresh(sourceId, testUser)).isRight shouldBe true
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:318:48: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]       val created = await(failingSvc.createRest(CreateSourceRequest("RefreshRestFail", DataSourceKind.RestApi, restConfigPayload, None), testUser)) match {
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:322:43: value source is not a member of Any
+[error]       val sourceId = DataSourceId(created.source.id)
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:324:31: not enough arguments for method refresh: (sourceId: com.helio.domain.model.DataSourceId, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.domain.model.DataSource]].
+[error] Unspecified value parameter unit.
+[error]       await(failingSvc.refresh(sourceId, testUser)).isLeft shouldBe true
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:328:55: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]       val barrierCreated = await(successSvc.createRest(CreateSourceRequest("RefreshRestBarrier", DataSourceKind.RestApi, restConfigPayload, None), testUser)) match {
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:332:57: value source is not a member of Any
+[error]       val barrierSourceId = DataSourceId(barrierCreated.source.id)
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/AuditMutationInstrumentationRefreshSpec.scala:333:31: not enough arguments for method refresh: (sourceId: com.helio.domain.model.DataSourceId, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.domain.model.DataSource]].
+[error] Unspecified value parameter unit.
+[error]       await(successSvc.refresh(barrierSourceId, testUser)).isRight shouldBe true
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetApplyOnceRoutesSpec.scala:111:84: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val results = await(Future.sequence(Vector.fill(4)(patchSetApplyService.apply(patchSet, userA))))
+[error]                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewRoutesSpec.scala:157:48: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewRoutesSpec.scala:161:57: value id is not a member of Any
+[error]     await(outputRepo.insertInternal(PipelineId(pipeline.id), None, userA.id, name, OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(userA.id)))
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewStepKindRoutesSpec.scala:171:48: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewStepKindRoutesSpec.scala:176:57: value id is not a member of Any
+[error]       await(pipelineService.addStep(PipelineId(pipeline.id), CreatePipelineStepRequest(k, c, parentStepId = parent, attachAsTail = parent.map(_ => true)), userA)) match {
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewStepKindRoutesSpec.scala:181:46: value id is not a member of Any
+[error]     val step  = add(kind, config, Some(trunk.id))
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewStepKindRoutesSpec.scala:182:63: value id is not a member of Any
+[error]     add("limit", JsObject("count" -> JsNumber(5)), Some(trunk.id))
+[error]                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetPreviewStepKindRoutesSpec.scala:183:25: value id is not a member of Any
+[error]     PipelineStepId(step.id)
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetRoutesFixture.scala:143:33: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(newDataset().id.value)))), userA))
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:146:50: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]       val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:150:37: value id is not a member of Any
+[error]       val pid = PipelineId(pipeline.id)
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:159:73: value id is not a member of Any
+[error]       val b = addStep("limit", JsObject("count" -> JsNumber(5)), Some(a.id))
+[error]                                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:161:77: value id is not a member of Any
+[error]       val cyclicConfig = s"""{"secondaryInput":{"kind":"lane","stepId":"${b.id}"},"joinKey":"id","joinType":"inner"}"""
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:162:75: value id is not a member of Any
+[error]       val body = s"""{"edits":[{"target":{"kind":"pipelineStep","id":"${a.id}"},"op":"update","patch":{"config":$cyclicConfig}}]}"""
+[error]                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:164:77: value id is not a member of Any
+[error]       val benign = s"""{"edits":[{"target":{"kind":"pipelineStep","id":"${a.id}"},"op":"update","patch":{"config":${joinCfg("source", "dataSourceId", "id")}}}]}"""
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:167:57: value id is not a member of Any
+[error]       await(pipelineService.updateStep(PipelineStepId(a.id), UpdatePipelineStepRequest(None, Some(joinCfg("source", "dataSourceId", "other")), None), userA))
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:168:77: value id is not a member of Any
+[error]       val before = await(pipelineStepRepo.findByIdInternal(PipelineStepId(a.id))).map(_.configValue)
+[error]                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSpec.scala:177:64: value id is not a member of Any
+[error]       await(pipelineStepRepo.findByIdInternal(PipelineStepId(a.id))).map(_.configValue) shouldBe before
+[error]                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:153:48: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:157:57: value id is not a member of Any
+[error]     await(outputRepo.insertInternal(PipelineId(pipeline.id), None, userA.id, name, OutputKind.Table, explicitRootId = None, actor = AuthenticatedUser(userA.id)))
+[error]                                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:162:48: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pipeline = await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(ds.id.value)))), userA)) match {
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:166:66: value id is not a member of Any
+[error]     val step = await(pipelineService.addStep(PipelineId(pipeline.id), CreatePipelineStepRequest("limit", JsObject("count" -> JsNumber(10))), userA)) match {
+[error]                                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:170:26: value id is not a member of Any
+[error]     (PipelineId(pipeline.id), PipelineStepId(step.id))
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleCheckRoutesSupport.scala:170:51: value id is not a member of Any
+[error]     (PipelineId(pipeline.id), PipelineStepId(step.id))
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleWidenedFingerprintRoutesSpec.scala:175:33: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     await(pipelineService.create(CreatePipelineRequest("Pipe " + UUID.randomUUID(), Vector(CreatePipelineRootRequest(Some(source.id.value)))), userA)) match {
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleWidenedFingerprintRoutesSpec.scala:176:37: value id is not a member of Any
+[error]       case Right(p) => PipelineId(p.id)
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStaleWidenedFingerprintRoutesSpec.scala:280:40: not enough arguments for method addRoot: (pipelineId: com.helio.domain.model.PipelineId, req: com.helio.api.protocols.pipelines.CreatePipelineRootRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineRootSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]           await(pipelineService.addRoot(pipelineId, CreatePipelineRootRequest(Some(newDataset("other").id.value)), userA)) shouldBe a[Right[_, _]]
+[error]                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStepCreateConfigRoutesSpec.scala:115:47: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val created = await(pipelineService.create(CreatePipelineRequest(name, Vector(CreatePipelineRootRequest(Some(src.value)))), user))
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetStepCreateConfigRoutesSpec.scala:116:53: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]       .fold(e => fail(s"seed pipeline failed: $e"), identity)
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:145:37: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]     await(patchSetApplyService.apply(PatchSet(None, edits), user)) match {
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:146:26: value applicationId is not a member of Any
+[error]       case Right(r) if r.applicationId.isDefined => r.applicationId.get
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:146:55: value applicationId is not a member of Any
+[error]       case Right(r) if r.applicationId.isDefined => r.applicationId.get
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:209:49: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val pid = await(patchSetApplyService.apply(PatchSet(None, Vector(Edit(EditTarget("pipeline", None), "create", None, None, None, None, None, Some(pipelinePatch)))), userA))
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:230:53: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val applied = await(patchSetApplyService.apply(PatchSet(None, Vector(Edit(EditTarget("pipeline", None), "create", None, None, None, None, None, Some(patch)))), userA))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetUndoRoutesSpec.scala:254:53: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val applied = await(patchSetApplyService.apply(PatchSet(None, Vector(Edit(EditTarget("pipeline", None), "create", None, None, None, None, None, Some(patch)))), userA))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetWindowRollingRejectionRoutesSpec.scala:118:47: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val created = await(pipelineService.create(CreatePipelineRequest(name, Vector(CreatePipelineRootRequest(Some(seedSource().value)))), user))
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/patchsets/PatchSetWindowRollingRejectionRoutesSpec.scala:119:53: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]       .fold(e => fail(s"seed pipeline failed: $e"), identity)
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/pipelines/PipelineCycleRouteStatusSpec.scala:108:46: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pid = PipelineId(await(service.create(req, owner)).getOrElse(fail("expected Right")).id)
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/pipelines/StepConfigInvalidRoutesSpec.scala:116:44: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     PipelineId(await(pipelineService.create(req, owner)).getOrElse(fail("pipeline create failed")).id)
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/pipelines/UpsertTargetWritableRoutesSpec.scala:114:44: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     PipelineId(await(pipelineService.create(req, owner)).getOrElse(fail("pipeline create failed")).id)
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/pipelines/WindowRollingSeamSpec.scala:121:44: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     PipelineId(await(pipelineService.create(req, owner)).getOrElse(fail("pipeline create failed")).id)
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/DefaultReadLeakSpec.scala:115:101: type mismatch;
+[error]  found   : Some[com.helio.domain.model.UserId]
+[error]  required: com.helio.domain.connectors.SchemaUnit
+[error]       val f = d.inferSchemaEphemeral(EphemeralRestConfig(url = s"http://localhost:$port/slow"), Some(UserId("caller-e")))
+[error]                                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverPaginationSpec.scala:268:60: not enough arguments for method inferSchemaEphemeral: (config: com.helio.domain.model.EphemeralRestConfig, unit: com.helio.domain.connectors.SchemaUnit, caller: Option[com.helio.domain.model.UserId]): scala.concurrent.Future[Either[String,com.helio.domain.model.InferredSchema]].
+[error] Unspecified value parameter unit.
+[error]       val schema = Await.result(driver.inferSchemaEphemeral(EphemeralRestConfig(url = s"http://localhost:$port/link?p=1", method = "GET")), 15.seconds).toOption.get
+[error]                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/RestApiConnectorDriverSpec.scala:145:56: not enough arguments for method inferSchemaEphemeral: (config: com.helio.domain.model.EphemeralRestConfig, unit: com.helio.domain.connectors.SchemaUnit, caller: Option[com.helio.domain.model.UserId]): scala.concurrent.Future[Either[String,com.helio.domain.model.InferredSchema]].
+[error] Unspecified value parameter unit.
+[error]       val result = await(connector.inferSchemaEphemeral(config("json-array")))
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/RestRateLimitRetrySpec.scala:287:50: not enough arguments for method inferSchemaForConnector: (config: com.helio.domain.model.RestApiConfig, connector: com.helio.domain.model.Connector, credentialValue: String, unit: com.helio.domain.connectors.SchemaUnit)(implicit ec: scala.concurrent.ExecutionContext): scala.concurrent.Future[Either[String,com.helio.domain.model.InferredSchema]].
+[error] Unspecified value parameter unit.
+[error]       Await.result(driver.inferSchemaForConnector(c, connectorFor("c1", "localhost"), ""), 30.seconds) shouldBe Left("HTTP 429: slow down")
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:41:33: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]     when(source.dryRunRestSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:42:32: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]     when(source.dryRunSqlSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+[error]                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:113:49: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunRestSchema(any(), any(), any())
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:127:48: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:145:50: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, times(1)).dryRunRestSchema(any(), any(), any())
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantPatchSetInjectionSpec.scala:160:49: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any())
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:44:32: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]     when(source.dryRunSqlSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+[error]                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:140:48: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:147:48: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:154:48: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:161:48: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantTlsInsecureConsentSpec.scala:197:49: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any())
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorGateSpec.scala:80:43: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorGateSpec.scala:99:43: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorGateSpec.scala:123:42: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       when(sourceServiceM.dryRunSqlSchema(any[SqlCreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+[error]                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorGateSpec.scala:164:43: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]       when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala:200:34: not enough arguments for method preview: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetPreviewResponse]].
+[error] Unspecified value parameter unit.
+[error]       when(previewService.preview(any[PatchSet](), any[AuthenticatedUser]()))
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala:214:37: not enough arguments for method preview: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetPreviewResponse]].
+[error] Unspecified value parameter unit.
+[error]       verify(previewService).preview(captor.capture(), any[AuthenticatedUser]())
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/assistant/AssistantToolExecutorSpec.scala:232:34: not enough arguments for method preview: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetPreviewResponse]].
+[error] Unspecified value parameter unit.
+[error]       when(previewService.preview(any[PatchSet](), any[AuthenticatedUser]()))
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/dashboards/EditorGrantCoverageSpec.scala:226:50: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]       val pipeline = await(pipelineService.create(CreatePipelineRequest("Grant pipeline", Vector(CreatePipelineRootRequest(Some(source.id.value)))), owner))
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/panels/PanelServiceOutputBindingSpec.scala:115:48: not enough arguments for method create: (req: com.helio.api.protocols.pipelines.CreatePipelineRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineSummaryResponse]].
+[error] Unspecified value parameter unit.
+[error]     val pipeline = await(pipelineService.create(CreatePipelineRequest("P", Vector(CreatePipelineRootRequest(Some(ds.id.value)))), owner))
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/panels/PanelServiceOutputBindingSpec.scala:116:53: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]       .fold(e => fail(s"seed pipeline failed: $e"), identity)
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/AssistantInsightNoRenderSpec.scala:84:51: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val response = Await.result(w.applying.apply(ps, user), 30.seconds).getOrElse(fail("apply refused"))
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/AssistantInsightNoRenderSpec.scala:119:58: not enough arguments for method apply: (proposal: com.helio.api.protocols.pipelines.PipelineProposal, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineProposalApplyResponse]] in class PipelineProposalService.
+[error] Unspecified value parameter unit.
+[error]       val applied = Await.result(proposalService(w).apply(p, asOwner(fx)), 60.seconds).getOrElse(fail("apply refused"))
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/AssistantInsightNoRenderSpec.scala:130:44: not enough arguments for method apply: (proposal: com.helio.api.protocols.pipelines.PipelineProposal, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineProposalApplyResponse]] in class PipelineProposalService.
+[error] Unspecified value parameter unit.
+[error]       Await.result(proposalService(w).apply(p, asOwner(fx)), 60.seconds).getOrElse(fail("apply refused"))
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/AssistantInsightNoRenderSpec.scala:139:44: not enough arguments for method apply: (proposal: com.helio.api.protocols.pipelines.PipelineProposal, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineProposalApplyResponse]] in class PipelineProposalService.
+[error] Unspecified value parameter unit.
+[error]       Await.result(proposalService(w).apply(p, asOwner(fx)), 60.seconds) match {
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/AssistantInsightNoRenderSpec.scala:140:31: value message is not a member of Any
+[error]         case Left(err) => err.message should include("reads.outputs")
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigRestorePathsSpec.scala:51:47: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val response  = await(applyService.apply(PatchSet(None, Vector(updateEdit(step.id.value), bad)), userA)).fold(e => fail(s"$e"), identity)
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigRestorePathsSpec.scala:51:135: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]       val response  = await(applyService.apply(PatchSet(None, Vector(updateEdit(step.id.value), bad)), userA)).fold(e => fail(s"$e"), identity)
+[error]                                                                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigRestorePathsSpec.scala:62:49: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val response    = await(applyService.apply(PatchSet(None, Vector(del, bad)), userA)).fold(e => fail(s"$e"), identity)
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigRestorePathsSpec.scala:62:115: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]       val response    = await(applyService.apply(PatchSet(None, Vector(del, bad)), userA)).fold(e => fail(s"$e"), identity)
+[error]                                                                                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:126:45: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val applied = await(applyService.apply(PatchSet(None, Vector(edit)), userA))
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:129:28: value failure is not a member of Any
+[error]         case Right(r) if r.failure.isDefined           => r.failure.get should include("conditions[0].operator")
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:129:61: value failure is not a member of Any
+[error]         case Right(r) if r.failure.isDefined           => r.failure.get should include("conditions[0].operator")
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:139:31: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       await(applyService.apply(PatchSet(None, Vector(edit)), userA)) match {
+[error]                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:141:28: value failure is not a member of Any
+[error]         case Right(r) if r.failure.isDefined           => r.failure.get should include("conditions[0].operator")
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:141:61: value failure is not a member of Any
+[error]         case Right(r) if r.failure.isDefined           => r.failure.get should include("conditions[0].operator")
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/FilterConfigWriteSurfacesSpec.scala:154:53: not enough arguments for method validate: (proposal: com.helio.api.protocols.pipelines.PipelineProposal, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,Unit]].
+[error] Unspecified value parameter unit.
+[error]       val msg = unprocessable(await(service.validate(proposal, userA)))
+[error]                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyBlankPanelTitleRollbackSpec.scala:39:41: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val response = await(service.apply(PatchSet(None, edits), userA)) match {
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyBlankPanelTitleRollbackSpec.scala:43:16: value failure is not a member of Any
+[error]       response.failure shouldBe defined
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyBlankPanelTitleRollbackSpec.scala:44:16: value edits is not a member of Any
+[error]       response.edits.find(_.index == 0).map(_.status) shouldBe Some("rolledBack")
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyFormCreateSpec.scala:144:37: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]     val result = await(service.apply(patchSet, userA))
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyFormCreateSpec.scala:156:26: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       await(service.apply(formCreate(dashboardId.value, Some(formConfig(ownDatasetId))), userA)) match {
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyOutputRollbackReplaceSpec.scala:35:41: not enough arguments for method apply: (patchSet: com.helio.api.protocols.patchsets.PatchSet, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.patchsets.PatchSetApplyResponse]] in class PatchSetApplyService.
+[error] Unspecified value parameter unit.
+[error]       val response = await(service.apply(PatchSet(None, edits), userA)) match {
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyOutputRollbackReplaceSpec.scala:39:16: value failure is not a member of Any
+[error]       response.failure shouldBe defined
+[error]                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/services/patchsets/PatchSetApplyOutputRollbackReplaceSpec.scala:40:16: value edits is not a member of Any
+[error]       response.edits.find(_.index == 0).map(_.status) shouldBe Some("rolledBack")
+[error]                ^
+[error] 100 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 15 s, cache 76%, 13 disk cache hits, 4 onsite tasks

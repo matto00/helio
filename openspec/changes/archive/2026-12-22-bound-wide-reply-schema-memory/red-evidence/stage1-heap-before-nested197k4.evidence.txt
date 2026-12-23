@@ -1,0 +1,6 @@
+== BEFORE nested197k4: workers=4 prefixLen=80 fields=197000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 0: OutOfMemoryError
+worker 2: OutOfMemoryError
+worker 3: OutOfMemoryError
+worker 1: completed fields=197000 responseBytes=93772012
+RESULT BEFORE nested197k4: completed=1 refused=0 outOfMemory=3 of 4 (other live data 256 MiB)

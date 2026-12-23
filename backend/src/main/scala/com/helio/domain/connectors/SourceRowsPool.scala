@@ -71,6 +71,7 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
   private var free                 = 0L
   private var closed               = false
   private var claimed              = false
+  private var claimW               = 0L
   private var running              = 0
   private var pending: Acquisition = _
   private val tickets              = mutable.Queue.empty[Ticket]
@@ -91,7 +92,7 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
             pending = null
             if (!ok) false
             else if (closed) { pool.release(w); false } // a grant that raced close is handed straight back
-            else { held += w; free += w; claimed = true; true }
+            else { held += w; free += w; claimW = w; claimed = true; true }
           }
         }(ExecutionContext.parasitic)
       }
@@ -164,6 +165,23 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
       if (fromPool > 0 && !pool.tryGrow(fromPool)) false
       else { free -= fromFreeNow; held += math.max(0L, fromPool); true }
     }
+  }
+
+  /** HEL-2215 D3b: a phase ends and `bytes` it charged are no longer held. The unit's claim is restored first (the claim is what the request's
+   *  later non-waiting acquisitions rely on), the rest goes back to the pool at once. A no-op after close. */
+  private[connectors] def giveBack(bytes: Long): Unit = {
+    val toPool = lock.synchronized {
+      if (closed) 0L
+      else {
+        val charged = math.max(0L, held - free)
+        val r       = math.min(math.max(0L, bytes), charged)
+        val refill  = math.min(r, math.max(0L, claimW - free))
+        free += refill
+        held -= (r - refill)
+        r - refill
+      }
+    }
+    if (toPool > 0) pool.release(toPool)
   }
 
   /** An account ended with `surplus` bytes of allotment above what it charged: a group keeps them as free share for the roots still waiting,

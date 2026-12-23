@@ -4,6 +4,7 @@ import com.helio.api.protocols.firstrun.FirstRunDashboardResponse
 import com.helio.api.protocols.panels.UpdatePanelRequest
 import com.helio.api.protocols.pipelines.PipelineProposal
 import com.helio.api.protocols.proposals.DashboardProposal
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.{AuthenticatedUser, CsvSource, Dashboard, DataSourceId, Panel, PanelId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
@@ -35,7 +36,9 @@ final class FirstRunDashboardService(
     dataSourceService: DataSourceService,
     pipelineProposalService: PipelineProposalService,
     applyDashboard: FirstRunDashboardService.ApplyDashboard,
-    setChartType: FirstRunDashboardService.SetChartType
+    setChartType: FirstRunDashboardService.SetChartType,
+    // HEL-2215 D3a row 14: the apply's work-scoped schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit ec: ExecutionContext) {
 
   private val log = LoggerFactory.getLogger(getClass)
@@ -138,7 +141,7 @@ final class FirstRunDashboardService(
       user: AuthenticatedUser,
       explicitChartTypes: Boolean = false
   ): Future[Either[ServiceError, FirstRunDashboardResponse]] =
-    pipelineProposalService.apply(proposal, user).flatMap {
+    schemaUnits.scoped(user.id.value)(unit => pipelineProposalService.apply(proposal, user, unit)).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(applied) =>
         FirstRunPlanner.dashboardProposal(dashboardName, proposal, applied.outputs, explicitChartTypes) match {

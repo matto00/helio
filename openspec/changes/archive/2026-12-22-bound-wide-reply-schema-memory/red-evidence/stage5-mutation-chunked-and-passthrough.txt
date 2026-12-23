@@ -1,0 +1,72 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+03:39:11,829 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:39:11,829 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79dcf209 - No custom configurators were discovered as a service.
+03:39:11,829 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79dcf209 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:39:11,829 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79dcf209 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:39:11,830 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:39:11,832 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:39:11,870 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:39:11,872 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7343c7 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:39:11,872 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:39:11,875 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:39:11,876 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7343c7 - value "plain" substituted for "${LOG_APPENDER}"
+03:39:11,876 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:39:11,877 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:39:11,877 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:39:11,881 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:39:11,894 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:39:11,894 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:39:11,894 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:39:11,894 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7343c7 - value "INFO" substituted for "${LOG_LEVEL}"
+03:39:11,894 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:39:11,895 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7343c7 - value "plain" substituted for "${LOG_APPENDER}"
+03:39:11,895 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:39:11,895 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@62d744c7 - End of configuration.
+03:39:11,895 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@33f81f58 - Registering current configuration as safe fallback point
+03:39:11,898 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79dcf209 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+03:39:11.902 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] SchemaHoldSpec:
+[info] a response that carries a column list
+[info] - should reach a client that reads steadily whole and byte-identical, with the status, content type and Content-Length of today, and return the pool afterwards
+03:39:14.511 ERROR [schema-hold-spec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Response stream for [GET /hold] failed with 'The stream has not been completed in 2 seconds.'. Aborting connection.
+org.apache.pekko.stream.CompletionTimeoutException: The stream has not been completed in 2 seconds.
+[info] - should stay charged while the client does not read, then drop the client at the send deadline and return the pool
+[info] - should be released at once by a variant that answers with Source.single: the check above is what separates the two
+03:39:14.636 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.Tcp$ResumeAccepting] from Actor[pekko://schema-hold-spec/system/Materializers/StreamSupervisor-0/$$f#-760657037] to Actor[pekko://schema-hold-spec/system/IO-TCP/selectors/$a/5#-92796736] was not delivered. [1] dead letters encountered. If this is not an expected behavior then Actor[pekko://schema-hold-spec/system/IO-TCP/selectors/$a/5#-92796736] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+[info] - should return the pool when the client goes away before the response, at the latest by the backstop
+[info] - should return the pool at the backstop even when the route itself outlives it
+[info] a response without a column list, a rejection and an exception
+[info] - should close the unit at once *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 309 times over 15.001492737000001 seconds. Last failure message: 52428800 was not equal to 0. (SchemaHoldSpec.scala:224)
+[info] one user's open units
+[info] - should refuse a 5th at once as busy while another user proceeds *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 310 times over 15.042019841 seconds. Last failure message: 8387880 was not equal to 0. (SchemaHoldSpec.scala:263)
+[info] the two apply routes' chunked responses
+[info] - should stay Chunked, keep the charge until the last chunk, and be byte-identical to the compact printing *** FAILED ***
+[info]   0 was not greater than or equal to 52428800 (SchemaHoldSpec.scala:299)
+[info] - should drop a client that does not read at the deadline and return the pool *** FAILED ***
+[info]   The code passed to eventually never returned normally. Attempted 309 times over 15.000092106 seconds. Last failure message: 0 was not greater than or equal to 52428800. (SchemaHoldSpec.scala:311)
+03:40:03.458 INFO  [schema-hold-spec-pekko.actor.default-dispatcher-16] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=4 aborted=0 unreadable=0
+[info] Run completed in 52 seconds, 661 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.SchemaHoldSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 54 s, cache 93%, 27 disk cache hits, 2 onsite tasks

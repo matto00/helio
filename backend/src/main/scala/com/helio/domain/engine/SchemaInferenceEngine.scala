@@ -11,7 +11,11 @@ object SchemaInferenceEngine {
   // Public API
 
   /** A `Left` is the read-limit refusal of a batch whose nested names are too long (HEL-2205, [[JsonFlattener.detectMapPaths]]). */
-  def fromJson(json: JsValue): Either[String, InferredSchema] = inferFromObjects(jsonRows(json)).map(InferredSchema(_))
+  def fromJson(json: JsValue): Either[String, InferredSchema] = fromJson(json, SchemaCharge.None)
+
+  /** [[fromJson]] reporting the counted reply to `charge` before the column list is built (HEL-2215). */
+  def fromJson(json: JsValue, charge: SchemaCharge): Either[String, InferredSchema] =
+    inferFromObjects(jsonRows(json), charge).map(InferredSchema(_))
 
   /** The rows schema inference reads from a JSON document (HEL-578 extracted this from `fromJson`, which calls it): the
    *  object elements of a top-level array (other elements are ignored), or a top-level object as the only row (HEL-858
@@ -28,6 +32,9 @@ object SchemaInferenceEngine {
    *  wrap themselves. A thin delegate, not a new inference path: identical output to
    *  `fromJson(JsArray(rows))` for any input. */
   def inferSchemaFromRows(rows: Vector[JsValue]): Either[String, InferredSchema] = fromJson(JsArray(rows))
+
+  /** [[inferSchemaFromRows]] charging the rows pool through `charge` (HEL-2215). */
+  def inferSchemaFromRows(rows: Vector[JsValue], charge: SchemaCharge): Either[String, InferredSchema] = fromJson(JsArray(rows), charge)
 
   def fromCsv(csv: String): InferredSchema = fromCsvLines(csvLines(csv))
 
@@ -144,11 +151,12 @@ object SchemaInferenceEngine {
   // compared against a constant total is order-independent by construction (addition commutes).
   private case class PathAcc(dataType: Option[DataFieldType], presentNonNullCount: Int)
 
-  private def inferFromObjects(objects: Seq[JsObject]): Either[String, Seq[InferredField]] =
+  private def inferFromObjects(objects: Seq[JsObject], charge: SchemaCharge): Either[String, Seq[InferredField]] =
     // HEL-1015 design D1: classify map-vs-struct ONCE over the whole batch and pass the same
     // set to every per-object `leaves` call, so the schema this method returns and the rows
     // `PipelineRowJson.jsRowToRow` materialises from the same batch always agree.
-    JsonFlattener.detectMapPaths(objects).map(fieldsOver(objects, _))
+    // HEL-2215: the counts are known before `fieldsOver` builds anything, so the charge is taken (or refused) first.
+    JsonFlattener.detectColumns(objects).flatMap(c => charge.around(c.columns, c.columnNameChars)(fieldsOver(objects, c.mapPaths)))
 
   private def fieldsOver(objects: Seq[JsObject], mapPaths: Set[String]): Seq[InferredField] = {
     val accByPath = objects.foldLeft(Map.empty[String, PathAcc]) { (acc, obj) =>
