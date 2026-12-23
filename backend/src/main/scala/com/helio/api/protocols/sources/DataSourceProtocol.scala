@@ -19,7 +19,7 @@ import spray.json._
 // wherever both traits are mixed into `JsonProtocols`, e.g. `check-schema-drift`'s own consumers
 // and every route that already imports both). Mirrors `PipelineProposalProtocol extends
 // DataSourceProtocol`'s existing cross-package reuse precedent, just in the other direction.
-trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with PipelineAnalyzeProtocol {
+trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with NameKeyedMapFormat with PipelineAnalyzeProtocol {
 
   // Declared BEFORE the conflict format: trait `val`s initialise in order, and the macro-derived
   // format captures this one at construction (a later declaration would capture null).

@@ -6,7 +6,7 @@ import com.helio.services.audit.AuditService
 import com.helio.services.auth.AuthRefusal
 import com.helio.services.features.FeatureGate
 import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
-import com.helio.domain.engine.SchemaField
+import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
 import com.helio.domain.model._
@@ -128,7 +128,9 @@ final class SourceService(
    *  `checkConnectorKind`, `checkConnectorPending`) and the config build (url split + `queryParams` merge + `parameters`),
    *  extracted so `createRest` and the propose-time dry run share one function. Persists nothing. */
   private[services] def validateRestCreate(request: CreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, SourceService.RestCreatePlan]] =
-    if (request.`type` != DataSourceKind.RestApi)
+    if (RequestNameLimits.problem(request.fieldOverrides.getOrElse(Vector.empty).map(_.name)).isDefined)
+      Future.successful(Left(ServiceError.BadRequest(RequestNameLimits.Message))) // HEL-2221: before `.toMap` builds a hashed map of the override names
+    else if (request.`type` != DataSourceKind.RestApi)
       Future.successful(Left(ServiceError.BadRequest(s"Expected type='${DataSourceKind.RestApi}', got '${request.`type`}'")))
     else if (request.config.auth.isDefined)
       Future.successful(Left(ServiceError.BadRequest("auth is not accepted on a REST source — auth lives on the referenced Connector")))

@@ -1,5 +1,6 @@
 package com.helio.services.pipelines
 
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.services.ServiceError
 import com.helio.domain.shapes.{OutputContract, PipelineShape, ShapeParamDescriptor, ShapeStepExpansion}
 import spray.json.JsObject
@@ -52,6 +53,8 @@ final class PipelineShapeService {
     Future.successful {
       for {
         shape      <- PipelineShape.shapeFor(id).left.map(ServiceError.NotFound(_))
+        // HEL-2221: the params' object keys and string values (field names) are caller-chosen; checked before any shape builds a hashed collection of them.
+        _          <- RequestNameLimits.jsonProblem(params).toLeft(()).left.map(ServiceError.UnprocessableEntity(_))
         expansions <- shape.expand(params).left.map(ServiceError.UnprocessableEntity(_))
       } yield expansions
     }

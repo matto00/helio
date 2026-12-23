@@ -114,7 +114,11 @@ private[pipelines] trait ProposalStructureOps { this: PipelineProposalService =>
    *  `PipelineStepConfigCodec.secondaryDataSourceId`). Recorded because that
    *  reliance was previously silent -- a reader adding an ownership check here
    *  would be duplicating one that already runs one layer down. */
-  private def validateSteps(steps: Vector[CreatePipelineTransactionalStepRequest], roots: Vector[PipelineProposalSource]): Either[ServiceError, Unit] = {
+  private def validateSteps(steps: Vector[CreatePipelineTransactionalStepRequest], roots: Vector[PipelineProposalSource]): Either[ServiceError, Unit] =
+    // HEL-2221: client ids are caller-chosen; refused (400, like a duplicate id) before any hashed set of them is built.
+    ProposalClientIds.check(steps, roots).flatMap(_ => validateStepsChecked(steps, roots))
+
+  private def validateStepsChecked(steps: Vector[CreatePipelineTransactionalStepRequest], roots: Vector[PipelineProposalSource]): Either[ServiceError, Unit] = {
     val rootClientIds = roots.flatMap(_.clientId).toSet
     steps.zipWithIndex.foldLeft[Either[ServiceError, (Set[String], Unit)]](Right((Set.empty[String], ()))) {
       case (Left(err), _) => Left(err)

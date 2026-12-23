@@ -1,6 +1,7 @@
 package com.helio.domain.model
 
 import com.helio.domain.ai.AiStepClient
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.steps._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json.{JsObject, JsValue}
@@ -327,7 +328,9 @@ object PipelineStep {
    *  config is acceptable OR the kind is unregistered / has not opted in (callers handle an
    *  unknown kind separately). The one shared lookup behind every `validateRawConfig` call site. */
   def rawConfigProblem(kind: String, raw: String): Option[String] =
-    companionFor(kind).toOption.flatMap(c => c.validateRawConfig(raw).orElse(c.writeConfigProblem(raw)))
+    companionFor(kind).toOption.flatMap(c =>
+      // HEL-2221: first, before any decode builds a hashed map of the config's names; only this write path runs it (a stored read never refuses).
+      RequestNameLimits.rawProblem(raw).orElse(c.validateRawConfig(raw)).orElse(c.writeConfigProblem(raw)))
 
   /** Look up a kind's companion, or `Left` with a descriptive error. */
   def companionFor(kind: String): Either[String, Companion] =

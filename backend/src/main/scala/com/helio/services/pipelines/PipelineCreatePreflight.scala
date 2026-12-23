@@ -2,6 +2,7 @@ package com.helio.services.pipelines
 
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, PipelineStepConfigCodec}
 import com.helio.domain.{JoinConfig, LookupConfig, UnionConfig}
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.history.{OutputCompare, PayloadOptIn}
 import com.helio.domain.model.{OutputKind, PipelineStep, PipelineStepKind}
 import com.helio.domain.outputs.{ConditionalFormats, InsightReadsCheck}
@@ -30,12 +31,18 @@ private[services] object PipelineCreatePreflight {
    *  checks in request order. */
   def run(req: CreatePipelineRequest): Either[ServiceError, RootIndices] =
     for {
+      // HEL-2221: client ids are caller-chosen; refused (400, like a duplicate clientId) before any hashed map or set of them is built.
+      _          <- RequestNameLimits.problem(clientIdsOf(req)).toLeft(()).left.map(m => ServiceError.BadRequest(m))
       stepIdxs   <- traverse(req.steps)(resolveStepRootIndex(_, _, req.roots))
       outputIdxs <- traverse(req.outputs)(resolveOutputRootIndex(_, _, req.roots))
       _          <- laneChecks(req.steps)
       _          <- checkSteps(req.steps)
       _          <- checkOutputs(req.outputs, req.steps.map(_.clientId).toSet)
     } yield RootIndices(stepIdxs, outputIdxs)
+
+  private def clientIdsOf(req: CreatePipelineRequest): Vector[String] =
+    req.steps.flatMap(s => s.clientId +: (s.parentStepId.toVector ++ s.rootClientId)) ++ req.roots.flatMap(_.clientId) ++
+      req.outputs.flatMap(o => o.nodeStepClientId.toVector ++ o.rootClientId)
 
   private def traverse[A, B](xs: Vector[A])(f: (A, Int) => Either[ServiceError, B]): Either[ServiceError, Vector[B]] =
     xs.zipWithIndex.foldLeft[Either[ServiceError, Vector[B]]](Right(Vector.empty)) { case (acc, (x, idx)) =>

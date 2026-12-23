@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.services.ServiceError
-import com.helio.domain.engine.{SchemaField, SchemaInferenceEngine}
+import com.helio.domain.engine.{RequestNameLimits, SchemaField, SchemaInferenceEngine}
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.sources.FieldOverridePayload
 import com.helio.domain.model._
@@ -24,6 +24,8 @@ private[sources] trait DataSourceCsvTextCreateOps { self: DataSourceService =>
   ): Future[Either[ServiceError, DataSource]] =
     CsvLimits.violation(bytes) match {
       case Some(msg) => Future.successful(Left(ServiceError.PayloadTooLarge(msg)))
+      case None if RequestNameLimits.problem(overrides.map(_.name)).isDefined =>
+        Future.successful(Left(ServiceError.BadRequest(RequestNameLimits.Message))) // HEL-2221: before `.toMap` hashes the override names
       case None      => createCsvWithinLimits(name, bytes, overrides, user, tag)
     }
 

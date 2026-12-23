@@ -7,7 +7,7 @@ import com.helio.services.auth.AccessChecker
 import com.helio.services.audit.AuditService
 import com.helio.services.sources.{DataSourceService, RowWriteResult}
 import com.helio.api.protocols.panels.{CreatePanelRequest, CreatePanelsBatchRequest, PanelBatchItem, UpdatePanelRequest}
-import com.helio.domain.engine.DatasetRowValidator
+import com.helio.domain.engine.{DatasetRowValidator, RequestNameLimits}
 import com.helio.domain.model._
 import com.helio.domain.panels._
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -119,7 +119,9 @@ final class PanelService(
       files:   Map[String, (String, Array[Byte])] = Map.empty,
       submitKey: Option[UUID] = None
   ): Future[Either[FormSubmitError, FormSubmitResult]] =
-    panelRepo.findById(panelId, Some(user)).flatMap {
+    // HEL-2221: the submitted value names are caller-chosen; refuse same-hash ones before the field checks build hashed collections of them.
+    if (RequestNameLimits.problem(values.keys).isDefined) Future.successful(Left(FormSubmitError(ServiceError.BadRequest(RequestNameLimits.Message))))
+    else panelRepo.findById(panelId, Some(user)).flatMap {
       case None => Future.successful(Left(FormSubmitError(ServiceError.NotFound("Panel not found"))))
       case Some(panel: FormPanel) =>
         authorizeEditorOnDashboard(panel.dashboardId, user).flatMap {

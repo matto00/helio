@@ -13,7 +13,7 @@ import spray.json._
  *  Legacy CSV configs that stored their path under `filePath` (HEL-237) are
  *  tolerated transparently — the decoder falls back to that key when `path`
  *  is missing. */
-object DataSourceConfigCodec extends DefaultJsonProtocol {
+object DataSourceConfigCodec extends DefaultJsonProtocol with NameKeyedMapFormat {
 
   private implicit val csvCfgFmt: RootJsonFormat[CsvSourceConfigPayload] = jsonFormat2(CsvSourceConfigPayload.apply)
   private implicit val sqlCfgFmt: RootJsonFormat[SqlSourceConfigPayload] = jsonFormat9(SqlSourceConfigPayload.apply)

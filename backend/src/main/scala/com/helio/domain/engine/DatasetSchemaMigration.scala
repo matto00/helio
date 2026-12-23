@@ -62,12 +62,13 @@ object DatasetSchemaMigration {
       }
     }
     // No two payload fields may share the same previousName.
-    edits.flatMap(_.previousName).groupBy(identity).foreach { case (pn, occurrences) =>
-      if (occurrences.size > 1) errors += s"previousName '$pn' is targeted by more than one field"
+    // HEL-2221: `DistinctNames.duplicates` (java.util collections, sorted), because the names are caller-chosen and a Scala `groupBy` is slow on names sharing a bucket.
+    DistinctNames.duplicates(edits.flatMap(_.previousName)).foreach { pn =>
+      errors += s"previousName '$pn' is targeted by more than one field"
     }
     // No two payload fields may share the same (new) name.
-    edits.map(_.name).groupBy(identity).foreach { case (n, occurrences) =>
-      if (occurrences.size > 1) errors += s"field name '$n' is used by more than one field in the request"
+    DistinctNames.duplicates(edits.map(_.name)).foreach { n =>
+      errors += s"field name '$n' is used by more than one field in the request"
     }
 
     if (errors.nonEmpty) Left(errors.toVector)

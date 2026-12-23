@@ -43,7 +43,7 @@ private[engine] object MultiInputSchemaInference {
       val sourceKey = json.fields.get("sourceKey").collect { case JsString(v) => v }.getOrElse("")
       val lookupKey = json.fields.get("lookupKey").collect { case JsString(v) => v }.getOrElse("")
       val keyOpt    = if (sourceKey == lookupKey) Some(lookupKey) else None
-      val requested = columns.distinct
+      val requested = DistinctNames.of(columns) // HEL-2221
       val mapping   = JoinColumnNaming.resolveWithKey(inputSchema.map(_.name), requested, keyOpt)
       inputSchema ++ requested.flatMap { col =>
         mapping.get(col).map(out => SchemaField(name = out, `type` = secondaryTypes.getOrElse(col, "string")))

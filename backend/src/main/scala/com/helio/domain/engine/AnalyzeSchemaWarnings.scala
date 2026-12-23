@@ -159,7 +159,7 @@ object AnalyzeSchemaWarnings {
 
         // 1. field-not-in-input-schema (input side)
         if (in.names) {
-          referencedFields(step.op, step.config).filterNot(inputNames.contains).distinct.foreach { fieldName =>
+          DistinctNames.of(referencedFields(step.op, step.config).filterNot(inputNames.contains)).foreach { fieldName =>
             out += a.position -> Warning(step.id, FieldNotInInputSchema, missingMessage(step.op, fieldName, a.inputSchema, "this step's inferred input schema"))
           }
         }
@@ -245,7 +245,7 @@ object AnalyzeSchemaWarnings {
     Try(LookupConfig.decode(step.config)).toOption.fold(Vector.empty[Warning]) { cfg =>
       if (!(in.names && sec.exists(_.flags.names))) Vector.empty
       else {
-        val requested = cfg.columns.distinct
+        val requested = DistinctNames.of(cfg.columns) // HEL-2221
         val keyOpt    = if (cfg.sourceKey == cfg.lookupKey) Some(cfg.lookupKey) else None
         val mapping   = JoinColumnNaming.resolveWithKey(a.inputSchema.map(_.name), requested, keyOpt)
         requested.flatMap(col => mapping.get(col).filter(_ != col).map(renamed => Warning(step.id, JoinColumnRenamed, renameMessage("lookup", col, renamed))))

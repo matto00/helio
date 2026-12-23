@@ -11,6 +11,7 @@ import com.helio.api._
 import com.helio.api.protocols.IdParsing.PanelIdSegment
 import com.helio.api.protocols.panels.{DashboardLayoutEcho, PanelResponse, FieldValidationError, FieldValidationErrorResponse, FormSchemaResponse, FormSubmitRequest, FormSubmitResponse}
 import com.helio.api.protocols.sources.DatasetFieldResponse
+import com.helio.domain.engine.RequestNameLimits
 import com.helio.domain.model._
 import com.helio.domain.panels.GroupPanel
 import com.helio.services.FormSubmitError
@@ -178,6 +179,8 @@ final class PanelRoutes(
           .mapAsync(1)(p => p.toStrict(60.seconds).map(s => (p.name, s.entity.data, p.filename)))
           .runWith(Sink.seq)
       onSuccess(collectedF) { parts =>
+        // HEL-2221: part names are caller-chosen; refuse same-hash ones before `.toMap` builds a hashed map of them.
+        if (RequestNameLimits.problem(parts.map(_._1)).isDefined) complete(StatusCodes.BadRequest, ErrorResponse(RequestNameLimits.Message)) else {
         val valuesJsonOpt = parts.collectFirst { case ("values", data, _) => data.utf8String }
         val values: Map[String, JsValue] =
           valuesJsonOpt.map(_.parseJson.asJsObject.fields).getOrElse(Map.empty)
@@ -185,6 +188,7 @@ final class PanelRoutes(
           case (name, data, Some(filename)) if name != "values" => name -> (filename, data.toArray)
         }.toMap
         completeSubmit(panelService.submitForm(panelId, values, user, files))
+        }
       }
     }
 }
