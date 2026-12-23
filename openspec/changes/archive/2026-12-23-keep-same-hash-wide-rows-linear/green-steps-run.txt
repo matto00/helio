@@ -1,0 +1,1545 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WindowStepRollingSpec:
+[info] rolling_avg over rows
+[info] - should match the hand-computed 7-row fixture including the leading partial frames
+[info] - should order by orderBy, not input order, and re-emit rows in input order
+[info] - should default to rows when frameUnit is absent
+[info] - should compute sum, min, max and count over the same frame
+[info] - should respect partitions with interleaved input
+[info] - should break orderBy ties by input index
+[info] - should skip null, non-numeric and NaN values, and emit null / 0 over an empty frame
+[info] - should give a size-1 frame the row's own value
+[info] rolling functions over days
+[info] - should not fill gaps and share one value between same-date peers
+[info] - should count the frame boundary inclusively (7 days covers the current day plus 6 before)
+[info] - should give an unparseable or null key null and keep it out of every frame
+[info] - should order mixed timestamp formats by date, not by string
+[info] - should respect partitions
+[info] WindowStep error order for rolling functions
+[info] - should report a missing field, then a missing frameSize, then an empty orderBy
+[info] - should report an out-of-range frameSize, an unknown frameUnit and a days frame with the wrong ordering
+[info] - should accept a case-insensitive ASC direction in days mode
+[info] - should ignore frame keys on a non-rolling function
+[info] CastSupportedTargetsSpec:
+[info] CastStep.SupportedTargets
+[info] - should have an explicit runtime case: no supported target is the legacy passthrough
+[info] CastStepSpec:
+[info] CastStep float / number (RED)
+[info] - should RED: cast "1.5" to float yields Double 1.5
+[info] - should RED: cast "1.5" to number yields Double 1.5
+[info] - should RED: cast of unparseable text to float yields null
+[info] - should GUARD: double still yields Double
+[info] CastStep timestamp / date
+[info] - should GUARD: timestamp keeps '2026-03-14T09:30:00Z' unchanged (original string, untrimmed)
+[info] - should GUARD: timestamp keeps '2026-03-14' unchanged (original string, untrimmed)
+[info] - should GUARD: timestamp keeps '03/14/2026' unchanged (original string, untrimmed)
+[info] - should GUARD: timestamp keeps '2026-07-01 12:00:00' unchanged (original string, untrimmed)
+[info] - should GUARD: timestamp keeps '1751371200' unchanged (original string, untrimmed)
+[info] - should GUARD: timestamp keeps ' 2026-03-14 ' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps '2026-03-14T09:30:00Z' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps '2026-03-14' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps '03/14/2026' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps '2026-07-01 12:00:00' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps '1751371200' unchanged (original string, untrimmed)
+[info] - should GUARD: date keeps ' 2026-03-14 ' unchanged (original string, untrimmed)
+[info] - should GUARD: an integer-looking string is kept under timestamp (epoch, matching datebucket)
+[info] - should RED: a Long epoch input yields its ISO instant
+[info] - should RED: a whole Double epoch (a JSON epoch number) yields its ISO instant, never scientific notation
+[info] - should RED: a millisecond epoch keeps non-zero milliseconds only
+[info] - should GUARD: a numeric STRING keeps its original text
+[info] - should RED: an epoch outside years 0001-9999 yields null
+[info] - should RED: Postgres-offset, region-zoned and MM/dd/yyyy shapes are kept; 02/30/2026 is not
+[info] - should a fractional Double epoch yields null
+[info] - should RED: timestamp of 'tomorrow' yields null
+[info] - should RED: timestamp of 'abc' yields null
+[info] - should RED: date of 'tomorrow' yields null
+[info] - should RED: date of 'abc' yields null
+[info] - should GUARD: null stays null
+[info] CastStep stored legacy targets (explicit passthrough)
+[info] - should RED: 'string-body' passes the ORIGINAL value through (a Double stays a Double)
+[info] - should GUARD: 'string-body' passes a String through
+[info] - should RED: 'binary-ref' passes the ORIGINAL value through (a Double stays a Double)
+[info] - should GUARD: 'binary-ref' passes a String through
+[info] - should RED: 'foo' passes the ORIGINAL value through (a Double stays a Double)
+[info] - should GUARD: 'foo' passes a String through
+[info] CastStep existing targets
+[info] - should GUARD: string/integer/long/double/boolean unchanged
+[info] write validation (rawConfigProblem)
+[info] - should RED: rejects target 'binary-ref', naming it and the supported list
+[info] - should RED: rejects target 'string-body', naming it and the supported list
+[info] - should RED: rejects target 'foo', naming it and the supported list
+[info] - should GUARD: accepts supported target 'string'
+[info] - should GUARD: accepts supported target 'integer'
+[info] - should GUARD: accepts supported target 'long'
+[info] - should GUARD: accepts supported target 'float'
+[info] - should GUARD: accepts supported target 'double'
+[info] - should GUARD: accepts supported target 'number'
+[info] - should GUARD: accepts supported target 'boolean'
+[info] - should GUARD: accepts supported target 'date'
+[info] - should GUARD: accepts supported target 'timestamp'
+[info] - should GUARD: still rejects a mistyped casts map
+[info] write-only gating of an unsupported target (C5)
+09:52:10,590 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:10,591 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25418daa - No custom configurators were discovered as a service.
+09:52:10,591 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25418daa - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:10,591 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25418daa - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:10,593 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:10,595 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:10,625 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:10,627 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71215f36 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:10,627 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:10,633 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:10,633 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71215f36 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:10,634 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:10,634 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:10,634 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:10,637 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:10,650 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:10,650 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:10,650 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:10,651 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71215f36 - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:10,651 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:10,651 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@71215f36 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:10,651 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:10,651 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@17828a43 - End of configuration.
+09:52:10,651 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4a72c34f - Registering current configuration as safe fallback point
+09:52:10,654 |-INFO in ch.qos.logback.classic.util.ContextInitializer@25418daa - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should GUARD: validateRawConfig and analyze stepConfigProblem do not report a legacy target
+[info] analyze projection of cast targets
+[info] - should RED: legacy 'string-body' projects the input type unchanged with no validationError
+[info] - should RED: legacy 'binary-ref' projects the input type unchanged with no validationError
+[info] - should RED: legacy 'foo' projects the input type unchanged with no validationError
+[info] - should GUARD: float and number project float
+[info] - should GUARD: date and timestamp project timestamp
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] AnalyzeWithAiStepSpec:
+[info] AnalyzeWithAiStep.apply (response enforcement)
+09:52:11,066 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:11,066 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15304bae - No custom configurators were discovered as a service.
+09:52:11,066 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15304bae - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:11,067 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15304bae - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:11,068 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:11,070 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:11,099 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:11,101 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@52ffac3e - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:11,101 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:11,107 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:11,107 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@52ffac3e - value "plain" substituted for "${LOG_APPENDER}"
+09:52:11,108 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:11,108 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:11,108 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:11,111 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:11,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:11,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:11,128 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:11,129 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@52ffac3e - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:11,129 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:11,129 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@52ffac3e - value "plain" substituted for "${LOG_APPENDER}"
+09:52:11,129 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:11,129 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@67689fe0 - End of configuration.
+09:52:11,129 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@c0e3196 - Registering current configuration as safe fallback point
+09:52:11,132 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15304bae - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should accept a conforming response and append the declared columns, typed as declared, in declared order
+[info] - should fail with response-missing-field when the response omits a declared key
+[info] - should fail with response-missing-field when a declared key is present but JSON null
+[info] - should fail with response-wrong-type when a declared string key holds a number
+[info] - should fail with response-wrong-type when a declared float key holds a string
+[info] - should fail with response-wrong-type when a declared integer key holds a fractional number
+[info] - should fail with response-wrong-type when a declared boolean key holds a string
+[info] - should fail with response-extra-field when the response includes an undeclared key
+[info] - should fail with response-malformed-json for unparseable JSON
+[info] - should fail with response-malformed-json for a valid object followed by trailing content
+[info] - should fail with response-not-object when the response is a JSON array
+[info] - should accept a response wrapped in exactly one markdown code fence
+[info] AnalyzeWithAiStep.apply (input and client failures)
+[info] - should fail with field-missing when the input row lacks the configured inputField
+[info] - should treat a CSV-loaded blank (null) input as empty text, not field-missing
+[info] - should fail with field-not-string when the input field is present but not a string
+[info] - should fail with ai-unavailable when the context uses the default (unconfigured) AiStepClient
+[info] - should fail with ai-guardrail for an oversized input, making zero transport calls
+09:52:11.420 WARN  [scala-execution-context-global-35] c.h.infrastructure.ai.ClaudeClient - Claude API request failed with status 500
+[info] - should fail with ai-error when the transport reports an API error
+[info] - should fail with ai-quota-exceeded, naming the limit, the UTC reset, and the shared chat budget
+[info] the engine
+[info] - should surface an analyzewithai failure through StepExecutionException carrying the named reason, and materialize no rows
+[info] - should surface a QuotaExceeded denial's message VERBATIM, never the generic 'step execution failed'
+[info] WindowRollingValidationSpec:
+[info] validateRawConfig
+[info] - should reject frameSize 0, negative, 1001, fractional and not-an-int32
+[info] - should accept frameSize 1 and 1000, and an explicit null frameSize (a draft)
+[info] - should reject an unknown frameUnit
+[info] - should reject days with two orderBy keys or a descending key, accept one ascending (any case)
+[info] - should accept drafts: no frameSize, no field, empty orderBy, even with days
+[info] - should ignore frame keys on a non-rolling function
+[info] - should accept every supported function name
+[info] a legacy window config
+[info] - should decode, and re-encode without frame keys
+[info] - should round-trip a rolling config
+[info] ChunkByTokenCountStepSpec:
+[info] ChunkByTokenCountStep.chunkTokens
+[info] - should round-trip encode -> chunk -> decode -> re-encode to the same token counts (o200k_base)
+[info] - should round-trip encode -> chunk -> decode -> re-encode to the same token counts (cl100k_base)
+[info] - should splits an exact multiple of chunkSize into equal-sized chunks with no remainder
+[info] - should final chunk holds the remainder when total tokens isn't an exact multiple of chunkSize
+[info] - should empty content yields zero chunks
+[info] ChunkByTokenCountStep.apply (row-level flatMap semantics)
+[info] - should emits one row per chunk with passthrough fields, index, and token count
+[info] - should drops the row when the field value is null
+[info] - should drops the row when the field is absent entirely
+[info] - should drops the row when the field value is an empty string (zero tokens)
+[info] - should uses custom indexField and tokenCountField names
+[info] - should indexField/tokenCountField collision with existing passthrough fields: metadata wins (last write wins)
+[info] - should clamps a non-positive targetTokenCount to 1 rather than looping infinitely
+[info] ChunkByTokenCountConfig.decode
+[info] - should an unrecognized encoding value is preserved verbatim rather than rewritten to o200k_base
+[info] - should a case-variant encoding value normalizes to its canonical member
+[info] - should accepts cl100k_base as a valid encoding value
+[info] - should applies typed defaults for a partial config
+[info] ExtractHeadingsStepSpec:
+[info] ExtractHeadingsStep.extractHeadings
+[info] - should extract headings of mixed levels in document order
+[info] - should normalize \r\n to \n before matching
+[info] - should trim the heading title text
+[info] - should no heading lines yields zero pairs
+[info] ExtractHeadingsStep.apply (row-level flatMap semantics)
+[info] - should emits one row per heading with passthrough fields
+[info] - should drops the row when the field value is null
+[info] - should drops the row when the field is absent entirely
+[info] - should drops the row when the content has no headings
+[info] - should uses custom indexField and levelField names
+[info] - should indexField/levelField collision with existing passthrough fields: metadata wins (last write wins)
+[info] ConvertFormatStepSpec:
+[info] ConvertFormatStep.apply (csv -> json)
+[info] - should converts simple CSV to a JSON array of string-valued objects, keys in header order
+[info] - should handles commas, doubled quotes and an embedded newline inside a quoted field
+[info] - should handles CRLF row separators identically to LF
+[info] - should header-only CSV converts to an empty array (documented lossy case)
+[info] - should empty string converts to an empty array
+[info] ConvertFormatStep.apply (json -> csv)
+[info] - should converts an array of string-valued objects to header + rows, no trailing newline
+[info] - should quotes a field iff it contains a comma, quote, CR or LF, doubling internal quotes
+[info] - should an empty array converts to an empty string
+[info] - should header follows the first object's own key order, not alphabetical, with more than 4 keys
+[info] CSV <-> JSON round trip
+[info] - should csv -> json -> csv reproduces the canonical form, every cell byte-identical
+[info] - should json -> csv -> json is structurally equal (same keys, order, string values)
+[info] - should csv -> json -> csv reproduces a non-alphabetical, more-than-4-column header exactly
+[info] - should json -> csv -> json preserves a non-alphabetical, more-than-4-key order
+[info] - should property: round trip holds over generated CSV-safe string cells
+[info] ConvertFormatConfig.decode
+[info] - should tolerantly decode a legacy/unconfigured row without throwing
+[info] - should outputField defaults to field when absent
+[info] - should outputField is honored when present and distinct
+[info] ConvertFormatConfig.pairError (write-path)
+[info] - should accepts every supported pair
+[info] - should rejects a cross pair
+[info] - should rejects from == to
+[info] - should does not reject a partially-configured draft (either key absent)
+[info] ConvertFormatStep.companion.requiredConfigProblems
+[info] - should flags a missing field
+[info] - should flags an unsupported pair
+[info] - should is empty for a fully valid config
+[info] ValueKeyedDifferentialSpec:
+[info] aggregate
+[info] - should give today's rows in today's order for any values
+[info] groupby
+[info] - should give today's rows in today's order for any values
+[info] pivot
+[info] - should give an empty Map, not a HashMap, when no index and no pivot value, so a column-adding step downstream builds in insertion order
+[info] - should give today's rows, columns and order for any values, except a crowded row (HEL-2234), which keeps its keys and values in insertion order
+[info] dedupe
+[info] - should keep today's rows for any values, first or last, one key or whole rows
+[info] window
+[info] - should number rows in today's partitions for any values
+[info] fillnull mode
+[info] - should fill with today's mode (the first of equally frequent values) for any values
+[info] assert unique
+[info] - should count today's duplicates for any values
+[info] join
+[info] - should match today's right rows, in today's order, for any values
+[info] lookup
+[info] - should bring today's first matching row for any values
+[info] any step over many groups
+[info] - should give today's order when thousands of different values spread over the hash trie
+[info] the generated inputs
+[info] - should reach crowded hash codes, NaN boxes and mixed equal numbers (guard: the differential is not vacuous)
+[info] JoinColumnNamingSpec:
+[info] JoinColumnNaming.resolve
+[info] - should keep a non-colliding right column's name
+[info] - should prefix a single colliding right column
+[info] - should prefix several colliding columns
+[info] - should drop the right copy of the join key when both sides carry it (kept once, from the left)
+[info] - should keep the right join key when the left side does not carry it
+[info] - should skip a name already taken on the left: right_x on the left -> right_x_2
+[info] - should never land on a real right-side column: right_x on the right is kept, x -> right_x_2
+[info] - should count up past several taken suffixes
+[info] - should resolve renames that would clash with each other in ascending name order, independent of input order
+[info] - should pin the spec scenario: left and right both {a, a_2, right_a} resolve in sorted-name order
+[info] - should never rename or drop a left column (output names are all distinct from the left names)
+[info] - should resolveWithKey(None) drops nothing: a colliding key-named right column is renamed (HEL-1250)
+[info] - should resolveWithKey(Some(key)) is exactly resolve
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] AssertStepSpec:
+[info] AssertConfig.decode
+[info] - should missing rules key decodes to an empty rule vector
+[info] - should a well-formed rule round-trips through decode
+[info] - should a malformed rule entry (missing field/params/severity) does not throw and applies typed defaults
+[info] - should a rule entry missing kind defaults to an empty-string kind rather than being dropped
+[info] - should a non-object rule array element FAILS the whole config rather than decoding to three all-defaults rules
+[info] - should a non-object top-level config FAILS rather than decoding to an all-defaults config
+[info] - should params preserves an arbitrary JsObject payload verbatim
+[info] - should a non-object params value FAILS rather than falling back to an empty object
+[info] - should GUARD: an absent rules key, and an absent params/severity within a rule, still decode to their defaults
+[info] AssertStep.evaluate
+[info] - should passes rows through unchanged
+[info] - should records one AssertionResult per rule into ctx.assertionSink, stamped with the step's id
+[info] AssertStep.evaluateRules
+[info] - should notNull rule fails when any row has a null in the target field
+[info] - should notNull rule passes when no row has a null in the target field
+[info] - should notNull rule fails when the field is entirely absent from a row (not just null)
+[info] - should unique rule fails on a duplicate non-null value
+[info] - should unique rule does not fail on multiple nulls
+[info] - should unique rule passes when all non-null values are distinct
+[info] - should range rule fails when a value falls outside the bound
+[info] - should range rule passes when every value is within the bound
+[info] - should range rule with only min set fails a value below it
+[info] - should range rule treats a non-numeric value as a failure (can't prove it's in range)
+[info] - should range rule with neither min nor max is malformed and never throws
+[info] - should rowCountMin rule fails when the row count is below the threshold
+[info] - should rowCountMin rule passes when the row count meets the threshold
+[info] - should rowCountMax rule fails when the row count exceeds the threshold
+[info] - should rowCountMax rule passes when the row count is within the threshold
+[info] - should rowCountMin/rowCountMax never consult 'field' even when one is set
+[info] - should rowCountMin rule missing 'count' in params is malformed and never throws
+[info] - should regex rule fails when a value doesn't match the pattern
+[info] - should regex rule passes when every value matches the pattern
+[info] - should regex rule matches partially (find, not matches) mirroring StringOpsStep.extractRegexFn
+[info] - should regex rule fails gracefully on a null or absent field, without throwing
+[info] - should regex rule with an invalid pattern is malformed and never throws
+[info] - should regex rule missing params.pattern is malformed and never throws
+[info] - should notNull/unique/range/regex rules missing 'field' are malformed and never throw
+[info] - should an unknown rule kind is malformed and never throws
+[info] - should an invalid severity is malformed and never throws
+[info] - should multiple rules each produce their own AssertionResult, aggregated across the row set (not per row)
+[info] StepConfigErrorClassificationSpec:
+[info] Every D2 step-configuration row
+[info] - should raise StepConfigError and flag the StepExecutionException: Aggregate:96 unsupported fn (empty input, no groupBy)
+[info] - should raise StepConfigError and flag the StepExecutionException: Aggregate:119 unsupported fn (grouped)
+[info] - should raise StepConfigError and flag the StepExecutionException: Window:100 unsupported function
+[info] - should raise StepConfigError and flag the StepExecutionException: Window:107 lag without field
+[info] - should raise StepConfigError and flag the StepExecutionException: Window:115 lag with non-positive offset
+[info] - should raise StepConfigError and flag the StepExecutionException: Pivot:81 unsupported agg
+[info] - should raise StepConfigError and flag the StepExecutionException: GroupBy:74 unsupported fn
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:100 unsupported operation
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:110 split without separator
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:113 split without index
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:118 extractRegex without pattern
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:162 extractRegex with an invalid pattern
+[info] - should raise StepConfigError and flag the StepExecutionException: StringOps:165 extractRegex pattern without a capturing group
+[info] - should raise StepConfigError and flag the StepExecutionException: Join:71 unsupported join type
+[info] - should raise StepConfigError and flag the StepExecutionException: Union:70 unsupported mode
+[info] - should raise StepConfigError and flag the StepExecutionException: ChunkByTokenCount:107 unsupported encoding
+[info] - should raise StepConfigError and flag the StepExecutionException: FillNull:85 unsupported strategy
+[info] - should raise StepConfigError and flag the StepExecutionException: FillNull:92 constant without value
+[info] - should raise StepConfigError and flag the StepExecutionException: DateBucket:63 unsupported granularity
+[info] - should flag the engine's requiredConfigProblems branch (a compute step with an empty column)
+[info] - should flag a StepConfigTypeMismatch (re-parented onto StepConfigError)
+[info] StepExecutionException.isStepConfigError
+[info] - should be false for a plain IllegalArgumentException (data, reference and provider failures)
+[info] - should be false for a non-IAE fault
+[info] - should keep the inner flag when a StepExecutionException is passed through unwrapped
+[info] - should run a datebucket data failure through the engine as NOT a config error (guard)
+[info] DateBucketCharacterisationSpec:
+[info] DateBucketStep.apply characterisation
+[info] - should keep Z instant
+[info] - should keep offset crossing midnight
+[info] - should keep T-local
+[info] - should keep T-local nanos
+[info] - should keep space-local
+[info] - should keep space-local no seconds
+[info] - should keep space-local micros
+[info] - should keep bare date
+[info] - should keep padded
+[info] - should keep epoch seconds string
+[info] - should keep epoch millis string
+[info] - should keep epoch seconds Long
+[info] - should keep epoch seconds Int
+[info] - should keep plain BigDecimal epoch
+[info] - should keep negative epoch
+[info] - should keep garbage
+[info] - should keep blank
+[info] - should keep invalid month
+[info] - should keep invalid hour
+[info] - should keep fractional epoch string
+[info] - should keep fractional Double
+[info] - should keep NaN
+[info] - should keep Infinity
+[info] - should keep null
+[info] - should change MM/dd/yyyy (HEL-1502 widen-parser: now a shared shape) (was null)
+[info] - should pin clamped 29 Feb
+[info] - should pin space-local hour 24
+[info] - should pin instant hour 24
+[info] - should pin leap second
+[info] - should pin empty fraction
+[info] - should pin extended year
+[info] - should pin year 0000
+[info] - should pin US year 0000
+[info] - should pin fraction without seconds
+[info] - should pin real leap-year 29 Feb stays
+[info] - should parse whole Double epoch (was null)
+[info] - should parse exponent BigDecimal epoch (was null)
+[info] - should parse decimal-point string (was null)
+[info] - should parse exponent string (was null)
+[info] - should parse small exponent string (was null)
+[info] DateBucketStep.parseNonEpochDate (ColumnClassifier's date-like test)
+[info] - should stay epoch-free: an epoch-looking cell is never date-like
+[info] - should still read every non-epoch shape
+[info] SortStepSpec:
+[info] SortStep.apply
+[info] - should sorts numeric-looking String values numerically, not lexicographically (HEL-893)
+[info] - should sorts numeric-looking String values descending, numerically
+[info] - should is irreflexive over a mixed value set (HEL-981 2.1)
+[info] - should is antisymmetric over all pairs of the mixed value set, permitting equivalence (HEL-981 2.2)
+[info] - should is transitive over all triples of the mixed value set, in both directions (HEL-981 2.3)
+[info] - should keeps the ticket's exact repro's numeric values in numeric order (HEL-981 2.4)
+[info] - should reverses tiers when descending, with a null still last (HEL-981 2.5)
+[info] - should produces the same sort-key equivalence-class sequence regardless of input order (HEL-981 2.6)
+[info] - should sorts "NaN" and "Infinity" as non-coercible tier-2 values, not as numbers (HEL-981 2.7)
+[info] AggregateStepPercentileSpec:
+[info] AggregateStep median/percentile/count_distinct
+[info] - should compute the median of an odd and an even count
+[info] - should compute percentile with linear interpolation (p90 of 1..10 is 9.1)
+[info] - should return min and max for percentile p=0 and p=100
+[info] - should accept an upper-case fn name
+[info] - should let numeric strings participate and ignore nulls and non-numeric values
+[info] - should exclude NaN from median/percentile
+[info] - should keep infinity: [Inf, Inf] at a fractional position is Inf, not NaN
+[info] - should count distinct non-null values, with 1L and 1.0 counting once and "1" distinct from 1
+[info] - should compute per group when grouped
+[info] - should return null/null/0 for a group whose field is entirely null
+[info] - should yield null/null/0 for empty input with empty groupBy
+[info] - should yield zero rows for empty input with non-empty groupBy
+[info] - should throw StepConfigError for invalid aggregation configs, on empty and non-empty input
+[info] - should round-trip a config without p byte-identically
+[info] AggregateStep.companion.validateRawConfig
+[info] - should accept median, count_distinct, percentile with p, and upper-case PERCENTILE with p
+[info] - should reject each invalid aggregation, joining all problems
+[info] - should leave a malformed (non-numeric p) config to the decode-mismatch message
+[info] FilterConfigWriteProblemSpec:
+[info] the engine's operator set
+[info] - should be exactly the nine documented operators (the spec's list)
+[info] - should be accepted on write, every member
+[info] - should keep a row that satisfies it: EVERY member, so an operator with no evaluator arm fails here
+[info] an unknown operator
+[info] - should be rejected naming conditions[i].operator, the token and the supported operators
+[info] - should stay unsupported by the engine: neq matches nothing, it is never an alias of !=
+[info] - should not echo an operator token longer than 32 characters
+[info] - should not echo a non-printable operator token
+[info] - should not echo a token with markup characters, even a short one
+[info] - should echo a plain short unsupported token
+[info] - should be matched exactly (case and whitespace)
+[info] a wrong shape
+[info] - should reject the flat {field, operator, value} config without echoing field or value
+[info] - should reject an unknown top-level key by count, never by name
+[info] - should reject a condition with no operator
+[info] well-formed incomplete drafts
+[info] - should still be accepted
+[info] the check
+09:52:17,428 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:17,428 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2ba5cc2b - No custom configurators were discovered as a service.
+09:52:17,428 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2ba5cc2b - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:17,428 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2ba5cc2b - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:17,430 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:17,431 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:17,460 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:17,462 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@acd87cc - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:17,462 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:17,466 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:17,466 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@acd87cc - value "plain" substituted for "${LOG_APPENDER}"
+09:52:17,467 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:17,467 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:17,467 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:17,470 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:17,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:17,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:17,481 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:17,482 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@acd87cc - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:17,482 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:17,482 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@acd87cc - value "plain" substituted for "${LOG_APPENDER}"
+09:52:17,482 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:17,482 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5c78c526 - End of configuration.
+09:52:17,482 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@45aea904 - Registering current configuration as safe fallback point
+09:52:17,484 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2ba5cc2b - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 54 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be write-only: validateRawConfig, requiredConfigProblems and the analyze/run-gate validator keep admitting a stored neq filter
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PipelineStepKindRegistrySpec:
+[info] The step-kind registry
+[info] - should hold exactly the 27 kinds the HEL-814 enumeration plus HEL-1100's upsertsource, HEL-1105's convertformat, HEL-1106's analyzewithai and HEL-1107's generatetext cover
+[info] - should reject a wrong-TYPE top-level config on EVERY kind, naming that kind
+[info] - should GUARD: accept the picker's empty `{}` seed config on EVERY kind except analyzewithai and generatetext (HEL-1106/HEL-1107 design.md D1/D2)
+[info] - should analyzewithai rejects the picker's empty `{}` seed config, naming the missing fields (HEL-1106 design.md D1)
+[info] - should generatetext rejects the picker's empty `{}` seed config, naming the missing fields (HEL-1107 design.md D2)
+[info] AnalyzeWithAiDuplicateOrderSpec:
+[info] AnalyzeWithAiConfig.validate
+[info] - should list duplicate output names in first-repeat order
+[info] ConvertFormatStepMarkdownSpec:
+[info] text -> markdown -> text round trip
+[info] - should plain text with no special characters
+[info] - should Markdown-significant characters survive (headings, emphasis, links, leading spaces)
+[info] - should leading and trailing spaces and tabs
+[info] - should blank lines are preserved as paragraph breaks
+[info] - should a line of only spaces and tabs is fully encoded and round-trips
+[info] - should a literal &#32; and &#9; in the input survive
+[info] - should a line ending in one literal backslash before a newline
+[info] - should a line ending in two literal backslashes before a newline
+[info] - should a line ending in three literal backslashes before a newline
+[info] - should a text that is exactly one backslash
+[info] - should CRLF and CR line endings normalize to LF
+[info] - should property: round trip holds over generated strings (normalized to LF)
+[info] textToMarkdown (intermediate Markdown output)
+[info] - should two adjacent non-empty lines are joined with a backslash hard break (\ + \n)
+[info] - should a blank line between two lines is preserved as bare newlines, not a hard break
+[info] - should three non-empty lines each get their own hard break
+[info] - should leading and trailing spaces become &#32; tokens
+[info] - should leading and trailing tabs become &#9; tokens
+[info] - should a Markdown-significant character is backslash-escaped
+[info] - should a heading-like line is escaped, not rendered as a real ATX heading
+[info] WideRowByteIdentitySpec:
+[info] an ordinary row
+[info] - should print the same text through rowToJsMap, SampleRowJson.encode and ofRow as the code they replaced
+[info] - should be ordered by RowColumnOrder exactly as the VectorMap it replaced
+[info] - should keep its fields in the order the previous insight pack printed them
+[info] an ordinary summary
+[info] - should group exactly as groupBy did: category order, and rows in input order within a group (a float sum is order-sensitive)
+[info] an ordinary pivot
+[info] - should build the same rows, field order included, as the code it replaced (empty index: the value-column map's own order shows)
+[info] a pivot with crowded same-hash names
+[info] - should build a row equal to the one the previous code builds, a value column winning over an index field of its name
+[info] PipelineStepRequiredConfigSpec:
+[info] The RUN surface (InProcessPipelineEngine)
+[info] - should fail a compute step whose column is empty, naming the step and the field, instead of writing a field named ""
+[info] - should fail a compute step whose expression is empty, naming the field
+[info] - should fail a compute step whose expression is unparseable under either grammar, naming the step, kind, and parse error
+[info] - should GUARD: an empty expression is reported as missing configuration, not a parse error
+[info] - should GUARD: a compute step with a parseable expression over divide-by-zero and null-operand rows — those rows are null, others compute, run succeeds
+[info] - should fail a join step whose joinKey is empty, naming the step and the field
+[info] - should fail a window step whose outputColumn is empty, rather than appending a column named ""
+[info] - should fail a stringops step whose outputColumn is empty
+[info] - should GUARD: still RUN a stringops concat step with an empty field, because concat reads `fields` instead
+[info] - should GUARD: a fully-configured compute step still produces its column and value
+[info] The ANALYZE surface (PipelineAnalyzeService)
+09:52:18,309 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:18,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@551daa2c - No custom configurators were discovered as a service.
+09:52:18,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@551daa2c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:18,310 |-INFO in ch.qos.logback.classic.util.ContextInitializer@551daa2c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:18,312 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:18,313 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:18,346 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:18,348 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@af0a438 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:18,348 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:18,351 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:18,352 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@af0a438 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:18,353 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:18,353 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:18,353 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:18,356 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:18,369 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:18,369 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:18,369 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:18,369 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@af0a438 - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:18,369 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:18,369 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@af0a438 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:18,369 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:18,370 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5289ca96 - End of configuration.
+09:52:18,370 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5aa3728 - Registering current configuration as safe fallback point
+09:52:18,372 |-INFO in ch.qos.logback.classic.util.ContextInitializer@551daa2c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 60 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should report a compute step whose column and expression are both empty, and fall back to the input schema
+[info] - should report a join step whose joinKey is empty
+[info] - should report a compute step with an unparseable expression, and fall back to the input schema
+[info] - should combine a required-value failure with a draft failure on the same step into one message
+[info] - should report only the enum failure (once) when a clearly invalid enum value accompanies a missing required value (HEL-1416)
+[info] ValueGroupsSpec:
+[info] a group
+[info] - should hold the keys that are == (an Int, a Long, a Double and a BigDecimal of one value)
+[info] - should be keyed by the first instance seen (a Long, then a Double of one value)
+[info] - should be keyed by the first instance seen when the Double comes first
+[info] - should hold null keys
+[info] - should keep a NaN box apart from every other NaN box, and find a box again
+[info] - should hold BigDecimal("0.1") with 0.1d, and keep 1.1f apart from 1.1d
+[info] - should hold a Float and a Double of one value, and BigDecimal of a fraction
+[info] - should keep a java.math.BigDecimal apart from every other number, and apart from other scales
+[info] - should hold 1, 1L, 1.0 and BigDecimal(1) in one group among strings of the same ##, in input order
+[info] - should hold a List and a Vector of one content, and keep a Tuple1 apart
+[info] - should hold -0.0 with 0.0 and 0
+[info] - should hold maps and sets that are == however they were built
+[info] - should hold whole doubles beyond 2^53 with the Long of the same value (one ##)
+[info] - should keep a Long beyond 2^53 apart from a different Double
+[info] the groups past the point where a hash code is crowded
+[info] - should give the same groups as before it, 8 keys and 9 keys of one ## (guard at the boundary)
+[info] ValueGroups
+[info] - should give the groups in the order groupBy iterates them
+[info] - should count distinct values as a Set does, and leave null out
+[info] - should count each value and keep the first among equal counts
+[info] - should hold the rows of a group in the kind of Seq the input is, as groupBy did (a sum of negative zeros depends on it)
+[info] - should give the groups in first-seen order across crowded and single hash codes
+[info] - should find a key that is not there as null, and find one that is
+[info] RegexTimeBoxCorpusSpec:
+[info] wrapped matching
+[info] - should return the same find result and group text as plain matching across the corpus
+[info] - should expire on a short budget once enough characters are read, with the step's description
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] UpsertSourceConfigSpec:
+09:52:18,760 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:18,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@64307ae6 - No custom configurators were discovered as a service.
+09:52:18,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@64307ae6 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:18,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@64307ae6 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:18,762 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:18,764 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:18,796 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:18,798 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@307dc1ac - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:18,798 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:18,804 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:18,804 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@307dc1ac - value "plain" substituted for "${LOG_APPENDER}"
+09:52:18,805 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:18,805 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:18,805 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:18,808 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:18,824 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:18,824 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:18,824 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:18,824 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@307dc1ac - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:18,824 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:18,824 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@307dc1ac - value "plain" substituted for "${LOG_APPENDER}"
+09:52:18,824 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:18,824 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@195ef342 - End of configuration.
+09:52:18,825 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@762d8260 - Registering current configuration as safe fallback point
+09:52:18,827 |-INFO in ch.qos.logback.classic.util.ContextInitializer@64307ae6 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+09:52:18.835 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+09:52:18.845 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+09:52:18.847 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+09:52:18.875 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg5866863526432755343 ... ok
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+09:52:18.881 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+09:52:18.887 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+09:52:18.896 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+09:52:18.903 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+09:52:18.903 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+09:52:18.966 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+09:52:19.153 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg5866863526432755343 -l logfile start
+09:52:19.158 INFO  [initdb:pid(2844357)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+09:52:19.158 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 95478910-1d7f-4521-aedd-d24adcecb8d2 initdb completed in 00:00:00.282
+09:52:19.161 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 95478910-1d7f-4521-aedd-d24adcecb8d2 postmaster started as Process[pid=2844490, exitValue="not exited"] on port 38161.  Waiting up to PT10S for server startup to finish.
+09:52:19.177 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-23 09:52:19.177 PST [2844493] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+09:52:19.177 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:19.177 PST [2844493] LOG:  listening on IPv6 address "::1", port 38161
+09:52:19.177 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:19.177 PST [2844493] LOG:  listening on IPv4 address "127.0.0.1", port 38161
+09:52:19.177 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:19.177 PST [2844493] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38161"
+09:52:19.178 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:19.178 PST [2844494] LOG:  database system was shut down at 2026-12-23 09:52:19 PST
+09:52:19.179 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:19.179 PST [2844493] LOG:  database system is ready to accept connections
+09:52:19.266 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+09:52:19.266 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+09:52:19.314 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 95478910-1d7f-4521-aedd-d24adcecb8d2 postmaster startup finished in 00:00:00.153
+09:52:19.453 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38161/postgres?user=postgres (PostgreSQL 14.10)
+09:52:19.498 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+09:52:19.501 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 159 migrations (execution time 00:00.030s)
+09:52:19.508 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+09:52:19.529 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+09:52:19.533 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+09:52:19.542 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+09:52:19.546 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+09:52:19.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+09:52:19.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+09:52:19.558 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+09:52:19.562 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+09:52:19.566 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+09:52:19.569 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+09:52:19.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+09:52:19.577 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+09:52:19.581 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+09:52:19.584 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+09:52:19.588 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+09:52:19.590 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+09:52:19.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+09:52:19.598 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+09:52:19.602 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+09:52:19.606 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+09:52:19.608 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+09:52:19.610 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+09:52:19.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+09:52:19.616 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+09:52:19.619 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+09:52:19.622 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+09:52:19.624 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+09:52:19.626 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+09:52:19.628 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+09:52:19.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+09:52:19.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+09:52:19.635 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+09:52:19.637 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+09:52:19.641 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+09:52:19.647 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+09:52:19.652 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+09:52:19.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+09:52:19.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+09:52:19.668 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+09:52:19.672 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+09:52:19.674 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+09:52:19.678 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+09:52:19.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+09:52:19.684 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+09:52:19.687 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+09:52:19.689 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+09:52:19.691 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+09:52:19.693 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+09:52:19.696 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+09:52:19.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+09:52:19.700 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+09:52:19.702 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+09:52:19.704 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+09:52:19.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+09:52:19.708 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+09:52:19.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+09:52:19.712 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+09:52:19.714 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+09:52:19.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+09:52:19.718 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+09:52:19.721 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+09:52:19.723 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+09:52:19.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+09:52:19.732 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+09:52:19.735 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+09:52:19.737 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+09:52:19.740 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+09:52:19.742 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+09:52:19.744 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+09:52:19.746 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+09:52:19.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+09:52:19.749 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+09:52:19.752 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+09:52:19.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+09:52:19.756 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+09:52:19.760 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+09:52:19.762 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+09:52:19.766 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+09:52:19.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+09:52:19.772 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+09:52:19.774 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+09:52:19.777 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+09:52:19.779 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+09:52:19.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+09:52:19.784 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+09:52:19.786 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+09:52:19.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+09:52:19.792 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+09:52:19.794 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+09:52:19.795 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+09:52:19.798 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+09:52:19.803 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+09:52:19.807 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+09:52:19.811 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+09:52:19.814 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+09:52:19.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+09:52:19.853 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+09:52:19.855 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+09:52:19.858 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+09:52:19.864 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+09:52:19.876 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+09:52:19.879 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+09:52:19.881 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+09:52:19.885 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+09:52:19.886 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+09:52:19.889 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+09:52:19.891 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+09:52:19.894 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+09:52:19.897 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+09:52:19.899 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+09:52:19.901 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+09:52:19.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+09:52:19.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+09:52:19.907 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+09:52:19.909 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+09:52:19.915 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+09:52:19.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+09:52:19.920 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+09:52:19.924 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+09:52:19.925 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+09:52:19.927 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+09:52:19.929 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+09:52:19.931 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+09:52:19.933 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+09:52:19.933 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+09:52:19.935 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+09:52:19.937 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+09:52:19.938 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+09:52:19.941 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+09:52:19.943 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+09:52:19.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+09:52:19.946 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+09:52:19.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+09:52:19.948 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+09:52:19.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+09:52:19.955 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+09:52:19.958 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+09:52:19.960 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+09:52:19.963 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+09:52:19.967 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+09:52:19.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+09:52:19.973 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+09:52:19.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+09:52:19.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+09:52:19.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+09:52:19.980 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+09:52:19.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+09:52:19.984 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+09:52:19.988 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+09:52:19.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+09:52:19.992 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+09:52:19.994 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+09:52:19.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+09:52:19.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+09:52:20.000 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+09:52:20.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+09:52:20.003 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+09:52:20.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+09:52:20.006 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+09:52:20.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+09:52:20.009 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+09:52:20.015 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+09:52:20.018 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+09:52:20.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+09:52:20.023 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+09:52:20.027 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+09:52:20.030 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 159 migrations to schema "public", now at version v167 (execution time 00:00.154s)
+[info] UpsertSourceConfig.decode
+[info] - should not throw on a legacy/malformed persisted row -- a decode failure here would 500 PipelineStepRepository.rowToDomain on every read of an unconfigured step
+[info] - should decode an absent target as the incomplete-draft default, not a decode failure
+[info] - should decode a newSource target with an absent or non-string name as NewSource("") (decode-only tolerance)
+[info] - should keep the strict target format and the write-path validator rejecting a newSource without a name
+[info] - should keep an existingSource without a dataSourceId a decode failure (tolerance is newSource-name only)
+[info] - should decode an absent mode as the tolerant default 'append'
+[info] - should round-trip a newSource target
+[info] - should round-trip an existingSource target
+[info] - should raise for a present-but-wrong-typed target (a string instead of an object)
+[info] - should raise for an unrecognised target.kind
+[info] UpsertSourceConfig.validateRawConfig
+[info] - should accept a fully-specified valid newSource config
+[info] - should accept a fully-specified valid existingSource config
+[info] - should accept an absent target/mode -- an incomplete draft is not a write-time error
+[info] - should reject a wrong-typed target (a number instead of an object), naming 'target'
+[info] - should reject a wrong-typed mode (a number instead of a string), naming 'mode'
+[info] - should reject a wrong-typed target.name (a number instead of a string)
+[info] - should reject a wrong-typed target.dataSourceId (a boolean instead of a string)
+[info] - should reject an unrecognised target.kind, naming the offending value
+[info] - should reject an unsupported mode value, naming it and the supported set -- HEL-871 class: a typo'd mode must be rejected, not silently defaulted to 'append'
+[info] - should accept mode absent (not the same as mode invalid)
+[info] - should reject a top-level config that is not a JSON object
+[info] - should return None (not raise) for malformed JSON -- the pre-existing 'invalid config' category the calling surface already reports from its own decode Try
+[info] UpsertTargetCheck.check
+[info] - should accept a NewSource target unconditionally -- nothing to own yet
+[info] - should accept an empty existingSource dataSourceId as an incomplete draft, not a lookup
+[info] - should accept an existingSource dataset target the caller owns
+[info] - should refuse an owned non-dataset target as NotWritable, naming its id, name and kind (HEL-1265)
+[info] - should reject a genuinely unknown dataSourceId
+[info] - should reject another tenant's dataSourceId with the SAME message as an unknown id -- no cross-tenant existence oracle: a non-owner cannot distinguish 'not found' from 'found, but not yours', and never learns the foreign source's kind
+[info] DataSourceKind.isWritableDataset
+[info] - should be true only for dataset, including the retired static alias
+09:52:20.352 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:20.352 PST [2844493] LOG:  received fast shutdown request
+09:52:20.352 INFO  [postgres:pid(2844490)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 09:52:20.352 PST [2844493] LOG:  aborting any active transactions
+09:52:20.452 INFO  [pg_ctl:pid(2844609)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+09:52:20.453 INFO  [pg_ctl:pid(2844609)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+09:52:20.453 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 95478910-1d7f-4521-aedd-d24adcecb8d2 shut down postmaster in 00:00:00.102
+[info] TimestampAgreementSpec:
+[info] datebucket, compute and cast
+[info] - should agree that String 2026-07-01T12:00:00Z is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01T14:00:00+02:00 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01T12:00:00 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 12:00:00.123456 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 12:00 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 is the 2026-07-01 instant
+[info] - should agree that String 1782907200 is the 2026-07-01 instant
+[info] - should agree that Double 1.7829072E9 is the 2026-07-01 instant
+[info] - should agree that Double 1.7829072E12 is the 2026-07-01 instant
+[info] - should agree that Long 1782907200 is the 2026-07-01 instant
+[info] - should agree that String 1.7829072E9 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 12:00:00+00 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 17:30:00+0530 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01T14:00:00+02:00[Europe/Paris] is the 2026-07-01 instant
+[info] - should agree that String 07/01/2026 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01T12:00:00+00 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 14:00:00+02 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 09:00:00-0300 is the 2026-07-01 instant
+[info] - should agree that String 2026-07-01 07:00:00-05:00:00 is the 2026-07-01 instant
+[info] - should agree that 'not a date' is not a timestamp
+[info] - should agree that '' is not a timestamp
+[info] - should agree that '2026-13-01' is not a timestamp
+[info] - should agree that '2026-07-01T25:00:00Z' is not a timestamp
+[info] - should agree that '1782907200.5' is not a timestamp
+[info] - should agree that '02/30/2026' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00Z' is not a timestamp
+[info] - should agree that '2026-07-01T12:00:00[Europe/Paris]' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00+18:30' is not a timestamp
+[info] - should agree that '2026-07-01T12:00:00+18:00:01' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00+053015' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00+0530:15' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00+5' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00+05:3' is not a timestamp
+[info] - should agree that '-9223372036854775808' is not a timestamp
+[info] - should agree that '253402300800000' is not a timestamp
+[info] - should agree that '-62135596800001' is not a timestamp
+[info] - should agree that '2026-07-01T12:00:00.Z' is not a timestamp
+[info] - should agree that '2026-07-01T23:59:60Z' is not a timestamp
+[info] - should agree that '+12026-07-01T12:00:00Z' is not a timestamp
+[info] - should agree that '0000-07-01T12:00:00Z' is not a timestamp
+[info] - should agree that '0000-07-01 12:00' is not a timestamp
+[info] - should agree that '0000-07-01' is not a timestamp
+[info] - should agree that '07/01/0000' is not a timestamp
+[info] - should agree that '07/01/+12026' is not a timestamp
+[info] - should agree that '2026-07-01 12:00:00.' is not a timestamp
+[info] - should agree that '2026-02-29 12:00' is not a timestamp
+[info] - should agree that '2026-07-01 24:00' is not a timestamp
+[info] - should agree that '2026-07-01 12:00.5' is not a timestamp
+[info] - should agree that '2026-07-01T12:00.5' is not a timestamp
+[info] - should agree that '2026-07-01T24:00' is not a timestamp
+[info] - should agree that '2026-07-01T12:00:60.5Z' is not a timestamp
+[info] the cast step (GUARD, HEL-1502: mutation-failable)
+[info] - should keep no value that datebucket or date_trunc then reads as null
+[info] - should keep every accepted shape (so the guard above is not vacuous)
+[info] - should emit an ISO instant for a JSON-number epoch that datebucket and date_trunc read
+[info] seconds_between
+[info] - should read Postgres timestamptz text at its offset (end - start = -5400)
+[info] the window step's day-based rolling frames
+[info] - should read a JSON-number epoch like datebucket does (a fourth consumer of the shared parser)
+[info] FilterStepSpec:
+[info] FilterStep.apply
+[info] - should retain only the row whose dotted column matches the condition
+[info] - should return a row whose numeric years_exp is 0 when the condition value is "0"
+[info] - should return a row whose numeric years_exp is 0 when the condition value is "0.0"
+[info] - should exclude a row whose numeric years_exp does not equal the condition value
+[info] - should exclude a numeric row value from = when the condition value does not parse as a number
+[info] - should keep string equality for a non-numeric column
+[info] - should not numerically match a numeric-looking string column (player_id "007" vs "7")
+[info] - should match a numeric-looking string column on its exact textual value
+[info] - should exclude a null years_exp row from =
+[info] - should exclude a numeric row value from != when the numeric value matches
+[info] - should not numerically match a numeric-looking string column from !=
+[info] - should always satisfy != for a null years_exp row
+[info] - should keep contains textual and unaffected by numeric coercion
+[info] - should blank-cell compat over CSV-loaded rows (HEL-1408 D3)
+[info] ConvertFormatStepFailureSpec:
+[info] ConvertFormatStep.apply failure reasons
+[info] - should field-missing when the field is absent
+[info] - should a CSV-loaded blank (null) is treated as empty text, not field-missing
+[info] - should field-not-string when the field holds a non-string value
+[info] - should csv-malformed on an unterminated quoted field
+[info] - should csv-malformed on a ragged row (column count mismatch)
+[info] - should csv-malformed on a duplicate header name
+[info] - should csv-malformed on an empty header name
+[info] - should json-malformed on unparseable JSON
+[info] - should json-malformed on trailing garbage after an otherwise-valid array
+[info] - should json-malformed on an extra trailing closing bracket
+[info] - should json-malformed on a trailing comment after an otherwise-valid array
+[info] - should json-malformed on an empty string
+[info] - should json-malformed on a whitespace-only string
+[info] - should json-not-array-of-objects when the top-level value is not an array
+[info] - should json-not-array-of-objects when an array element is not an object
+[info] - should json-nested-value when a cell holds an object
+[info] - should json-nested-value when a cell holds an array
+[info] - should json-non-string-value when a cell holds a number
+[info] - should json-non-string-value when a cell holds a boolean
+[info] - should json-non-string-value when a cell holds null
+[info] - should json-inconsistent-keys when objects do not share the same key set
+[info] - should no rows are emitted on failure -- the whole run fails on the first bad row
+[info] ConvertFormatStep.apply row shape
+[info] - should passes through other row fields unchanged and writes to outputField
+[info] - should outputField defaults to field, overwriting it in place
+[info] - should each input row yields exactly one output row (three in, three out)
+[info] the engine
+[info] - should surface a convertformat failure through StepExecutionException carrying the named reason, not the opaque fallback
+[info] DateBucketStepSpec:
+[info] DateBucketStep.evaluate — accepted timezone-less shapes
+[info] - should buckets a T-separated tz-less timestamp (2026-03-14T22:08:39) to the correct month
+[info] - should buckets a T-separated tz-less timestamp with 3-digit fractional seconds
+[info] - should buckets a space-separated tz-less timestamp (2026-07-01 12:00:00) to the correct month
+[info] - should buckets a space-separated tz-less timestamp with no seconds (2026-07-01 12:00)
+[info] - should buckets a space-separated tz-less timestamp with 1-digit fractional seconds (variable-width fraction, not a fixed [.SSS] pattern)
+[info] - should buckets a space-separated tz-less timestamp with 6-digit (microsecond, Postgres/pandas default) fractional seconds
+[info] - should the two months from the ticket's own repro land in two distinct buckets (no all-null collapse)
+[info] - should an already-offset-bearing string still takes the OffsetDateTime/Instant branch unchanged
+[info] - should a bare yyyy-MM-dd LocalDate still matches, not short-circuited by the new LocalDateTime branches
+[info] - should a partially-parseable input nulls only the unparseable row, without failing the step (discriminate parser, per-row null-on-failure preserved)
+[info] DateBucketStep.evaluate — zero-parse-rate guard
+[info] - should fails execution when every row's field value is present but unparseable (single-row case)
+[info] - should fails execution when every row's field value is present but unparseable (multi-row, all-unparseable case)
+[info] - should does not fail on empty input (nothing to bucket, nothing silently lost)
+[info] - should does not fail when every row's field value is absent/null/blank (nothing to bucket)
+[info] DateBucketStep.apply epoch bounds
+[info] - should bucket 253402300799999 to 9999-12-31
+[info] - should bucket -62135596800000 to 0001-01-01
+[info] GenerateTextConfigSpec:
+[info] GenerateTextConfig.decode
+[info] - should default every field to empty string when the raw config is an empty object (legacy/partial row tolerance)
+[info] - should decode a fully populated config
+[info] - should raise StepConfigTypeMismatch when a present key has the wrong JSON type
+[info] GenerateTextConfig.format (round trip)
+[info] - should round trip through write then read unchanged
+[info] GenerateTextConfig.validate
+[info] - should accept a fully valid config
+[info] - should reject an empty inputField
+[info] - should reject an empty instruction
+[info] - should reject an empty outputField
+[info] - should reject a config with every key absent (all-keys-absent case)
+[info] JoinColumnCollisionSpec:
+[info] JoinStep.evaluate (lane-kind) on a column collision
+[info] - should keep the left value under the original name and surface the right value as right_<name>
+[info] - should rename every colliding column, deterministically
+[info] - should never overwrite a pre-existing right_<name> column on the left
+[info] - should never land a rename on a real right-side column named right_<name>
+[info] - should left join: a matched row carries both values; an unmatched row keeps the left value
+[info] JoinStep.evaluate (source-kind) on a column collision
+[info] - should keep the left value and surface the right value as right_<name>
+[info] PipelineAnalyzeService.analyzeNodes join (lane-kind) on a column collision
+[info] - should project the left column unchanged and the right column as right_<name>
+[info] PipelineAnalyzeService.analyzeNodes join (source-kind) on a column collision
+[info] - should project the renamed right column when the secondary source's schema is supplied
+[info] - should fall back to the left-schema passthrough (no error) when the secondary source schema is unresolvable
+[info] apply/infer parity (runtime JoinStep.evaluate vs analyzeNodes)
+[info] - should agree on the column set: no collision / lane-kind / inner join
+[info] - should agree on the column set: no collision / lane-kind / left join
+[info] - should agree on the column set: no collision / source-kind / inner join
+[info] - should agree on the column set: no collision / source-kind / left join
+[info] - should agree on the column set: single collision / lane-kind / inner join
+[info] - should agree on the column set: single collision / lane-kind / left join
+[info] - should agree on the column set: single collision / source-kind / inner join
+[info] - should agree on the column set: single collision / source-kind / left join
+[info] - should agree on the column set: several collisions / lane-kind / inner join
+[info] - should agree on the column set: several collisions / lane-kind / left join
+[info] - should agree on the column set: several collisions / source-kind / inner join
+[info] - should agree on the column set: several collisions / source-kind / left join
+[info] - should agree on the column set: right_x pre-existing on the left / lane-kind / inner join
+[info] - should agree on the column set: right_x pre-existing on the left / lane-kind / left join
+[info] - should agree on the column set: right_x pre-existing on the left / source-kind / inner join
+[info] - should agree on the column set: right_x pre-existing on the left / source-kind / left join
+[info] - should agree on the column set: right_x pre-existing on the right / lane-kind / inner join
+[info] - should agree on the column set: right_x pre-existing on the right / lane-kind / left join
+[info] - should agree on the column set: right_x pre-existing on the right / source-kind / inner join
+[info] - should agree on the column set: right_x pre-existing on the right / source-kind / left join
+[info] - should agree on the column set: right_x on both sides plus x / lane-kind / inner join
+[info] - should agree on the column set: right_x on both sides plus x / lane-kind / left join
+[info] - should agree on the column set: right_x on both sides plus x / source-kind / inner join
+[info] - should agree on the column set: right_x on both sides plus x / source-kind / left join
+[info] - should agree on the column set: join key on both sides only / lane-kind / inner join
+[info] - should agree on the column set: join key on both sides only / lane-kind / left join
+[info] - should agree on the column set: join key on both sides only / source-kind / inner join
+[info] - should agree on the column set: join key on both sides only / source-kind / left join
+[info] - should left join with no match: right-only columns are absent from the unmatched row but still listed by analyze
+[info] - should ragged left rows: the rename mapping is stable across rows (a column present in only some rows)
+[info] - should DOCUMENTED DIVERGENCE: a column declared in the analyze schema but absent from every left row is not renamed at runtime
+[info] ConvertFormatCsvTableSpec:
+[info] the csv -> json outcome
+[info] - should cover every generated input
+[info] - should match the outcome of the code before the change: even rows
+[info] - should match the outcome of the code before the change: header only
+[info] - should match the outcome of the code before the change: empty text
+[info] - should match the outcome of the code before the change: crlf, short second row
+[info] - should match the outcome of the code before the change: one wide row
+[info] - should match the outcome of the code before the change: first uneven row wins, later ones ignored
+[info] - should match the outcome of the code before the change: a short row
+[info] - should match the outcome of the code before the change: uneven row with no final newline
+[info] - should match the outcome of the code before the change: blank line is a one-field row
+[info] - should match the outcome of the code before the change: empty header name beats an uneven row
+[info] - should match the outcome of the code before the change: duplicate header beats an uneven row
+[info] - should match the outcome of the code before the change: unterminated quote after an uneven row
+[info] - should match the outcome of the code before the change: unterminated quote inside a field past the width
+[info] - should match the outcome of the code before the change: unterminated quote in the header
+[info] - should match the outcome of the code before the change: quoted field past the width holds a comma
+[info] - should match the outcome of the code before the change: quoted field past the width holds a newline
+[info] - should match the outcome of the code before the change: quote in the middle of a field past the width
+[info] - should match the outcome of the code before the change: empty quoted field then a quote reopens, past the width
+[info] - should match the outcome of the code before the change: doubled quotes inside a quoted field past the width
+[info] - should match the outcome of the code before the change: uneven row after a closed quote that starts mid-field
+[info] - should match the outcome of the code before the change: budget over the cap beats an uneven row
+[info] - should match the outcome of the code before the change: budget passes, uneven row fails
+[info] - should match the outcome of the code before the change: budget over the cap from fields past the width
+[info] - should match the outcome of the code before the change: budget running total, even rows
+[info] LookupColumnCollisionSpec:
+[info] LookupStep.evaluate on a same-named column
+[info] - should keep the left value and expose the looked-up value as right_<name> (lane and source kind)
+[info] - should keep the left value on an unmatched row, with null under right_<name>
+[info] - should rename several collisions independent of the order of columns, avoiding an existing right_<name>
+[info] - should keep the key once when sourceKey == lookupKey and the key is requested (matched and unmatched)
+[info] - should treat a requested lookupKey as an ordinary column when sourceKey != lookupKey
+[info] PipelineAnalyzeService.analyzeNodes lookup on a same-named column
+[info] - should append the requested column as right_<name>, never replacing the input field
+[info] apply/infer parity (runtime LookupStep.evaluate vs analyzeNodes)
+[info] - should agree on the column set: no collision / lane-kind
+[info] - should agree on the column set: no collision / source-kind
+[info] - should agree on the column set: single collision / lane-kind
+[info] - should agree on the column set: single collision / source-kind
+[info] - should agree on the column set: several collisions / lane-kind
+[info] - should agree on the column set: several collisions / source-kind
+[info] - should agree on the column set: right_x on the left / lane-kind
+[info] - should agree on the column set: right_x on the left / source-kind
+[info] - should agree on the column set: right_x requested alongside x / lane-kind
+[info] - should agree on the column set: right_x requested alongside x / source-kind
+[info] - should agree on the column set: right_x on both sides / lane-kind
+[info] - should agree on the column set: right_x on both sides / source-kind
+[info] - should agree on the column set: key only / lane-kind
+[info] - should agree on the column set: key only / source-kind
+[info] - should agree on the column set: sourceKey != lookupKey, lookupKey requested / lane-kind
+[info] - should agree on the column set: sourceKey != lookupKey, lookupKey requested / source-kind
+[info] - should lane-kind: a renamed column is typed from the ORIGINAL requested name
+[info] - should DOCUMENTED DIVERGENCE: empty left input -> nothing to collide with at runtime, analyze still renames
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ValueKeyedSameHashSpec:
+[info] the values themselves
+[info] - should be distinct and share one hash code (guard)
+[info] - should be distinct, at most two to a hash code, and share one bucket of a hashed collection (guard)
+[info] each value-keyed step
+[info] - should run aggregate group by over values that share one hash code in about the time of ordinary values
+[info] - should run aggregate count_distinct over values that share one hash code in about the time of ordinary values
+[info] - should run groupby over values that share one hash code in about the time of ordinary values
+[info] - should run pivot index over values that share one hash code in about the time of ordinary values
+[info] - should run window partition over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe first over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe last over values that share one hash code in about the time of ordinary values
+[info] - should run dedupe whole row over values that share one hash code in about the time of ordinary values
+09:52:22,313 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:22,313 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15ef984 - No custom configurators were discovered as a service.
+09:52:22,313 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15ef984 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:22,314 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15ef984 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:22,315 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:22,316 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:22,350 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:22,352 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@758883ee - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:22,352 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:22,356 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:22,356 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@758883ee - value "plain" substituted for "${LOG_APPENDER}"
+09:52:22,357 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:22,357 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:22,357 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:22,360 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:22,374 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:22,374 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:22,374 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:22,375 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@758883ee - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:22,375 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:22,375 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@758883ee - value "plain" substituted for "${LOG_APPENDER}"
+09:52:22,375 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:22,375 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@47691ba4 - End of configuration.
+09:52:22,375 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@da7bd3a - Registering current configuration as safe fallback point
+09:52:22,377 |-INFO in ch.qos.logback.classic.util.ContextInitializer@15ef984 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should run join inner over values that share one hash code in about the time of ordinary values
+[info] - should run join left (row cap) over values that share one hash code in about the time of ordinary values
+[info] - should run lookup over values that share one hash code in about the time of ordinary values
+[info] - should run fillnull mode over values that share one hash code in about the time of ordinary values
+[info] - should run assert unique over values that share one hash code in about the time of ordinary values
+[info] - should group by Long values that share one hash code in about the time of ordinary values
+[info] a join
+[info] - should match values whose hash codes are different but share one bucket in about the time of ordinary values
+[info] RowBudgetSpec:
+[info] join
+[info] - should pass at exactly the ceiling and refuse one pair over, naming the limit
+[info] - should count a left join's unmatched rows as one output row each
+[info] - should refuse a 150 x 150 one-key join (22,500 rows) against the real ceiling without merging a single pair
+[info] - should merge every pair when under the ceiling, which is what makes the renames counter above mean something
+[info] unpivot
+[info] - should pass at exactly the ceiling and refuse above it before reading any input row
+[info] splittext
+[info] - should stop reading input once past the ceiling, with its own message
+[info] - should pass at exactly the ceiling
+[info] chunkbytokencount
+[info] - should stop reading input once past the ceiling, with its own message
+[info] extractheadings
+[info] - should stop reading input once past the ceiling, with its own message
+[info] a run (maxNodeRows = None)
+[info] - should stay unbounded for every guarded kind
+[info] DraftRoundTripWriteSafetySpec:
+[info] every registered step kind
+[info] - should have a draft case in this table (a new kind must declare its drafts)
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): window {"partitionBy":[],"orderBy":[],"function":"row_number","outputColumn":""}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): window {"partitionBy":[],"orderBy":[],"function":"","outputColumn":""}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): stringops {"operation":"trim","field":"","outputColumn":"","pattern":null,"separator":null,"index":null,"fields":null}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): join {"secondaryInput":{"kind":"source","dataSourceId":""},"joinKey":"","joinType":"inner"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): datebucket {"field":"","granularity":"day"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): upsertsource {"mode":"append"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): generatetext {"inputField":"doc","instruction":"summarise","outputField":"out"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): select {"fields":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): cast {"casts":{}}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): sort {"sortBy":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): groupby {"groupBy":[],"aggColumn":"","aggFunction":"sum"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): assert {"rules":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): lookup {"secondaryInput":{"kind":"source","dataSourceId":""},"sourceKey":"","lookupKey":"","columns":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): union {"secondaryInput":{"kind":"source","dataSourceId":""},"mode":"byPosition"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): chunkbytokencount {"field":"","targetTokenCount":500,"encoding":"o200k_base","indexField":"chunkIndex","tokenCountField":"tokenCount"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): convertformat {"field":""}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): pivot {"index":[],"column":"","values":"","agg":"sum"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): pivot {"index":[],"column":"","values":"","agg":""}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): analyzewithai {"inputField":"doc","instruction":"summarise","outputSchema":[{"name":"s","type":"string"}]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): aggregate {"groupBy":[],"aggregations":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): compute {"column":"","expression":"","type":"number"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): dedupe {"keys":[],"keep":"first"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): fillnull {"columns":[],"strategy":"constant","value":null}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): fillnull {"columns":[],"strategy":""}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): rename {"renames":{}}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): filter {"combinator":"AND","conditions":[]}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): splittext {"field":"","mode":"paragraph","headingLevel":1,"indexField":"segmentIndex"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): unpivot {"idVars":[],"valueVars":[],"varName":"variable","valueName":"value"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): extractheadings {"field":"","indexField":"headingIndex","levelField":"headingLevel"}
+[info] - should GUARD: accept its create-accepted draft after encode(decode(draft)): limit {"count":100}
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] AnalyzeWithAiConfigSpec:
+[info] AnalyzeWithAiConfig.decode
+[info] - should default every field when the raw config is an empty object (legacy/partial row tolerance)
+[info] - should preserve outputSchema array order exactly as written
+[info] - should raise StepConfigTypeMismatch when a present key has the wrong JSON type
+[info] AnalyzeWithAiConfig.format (round trip)
+[info] - should write outputSchema as a JsArray (order-preserving) rather than a JsObject
+[info] - should round trip through write then read unchanged
+[info] AnalyzeWithAiConfig.validate
+[info] - should accept a fully valid config
+[info] - should reject an empty inputField
+[info] - should reject an empty instruction
+[info] - should reject an empty outputSchema
+[info] - should reject more than 50 outputSchema entries
+[info] - should reject a duplicate output name
+[info] - should reject an output name equal to inputField
+[info] - should reject an output type outside the allowed subset (e.g. timestamp)
+[info] UpsertSourceStepSpec:
+[info] PipelineStep.Registry
+[info] - should include 'upsertsource'
+[info] PipelineStep.companionFor("upsertsource")
+[info] - should round-trip a config through decode/encode
+[info] - should reject a config with an unrecognised mode via validateRawConfig
+[info] - should report a required-config problem for a blank ExistingSource target
+[info] - should report a required-config problem for a blank NewSource name
+[info] - should report no required-config problem for a real ExistingSource target
+[info] UpsertSourceStep.evaluate
+[info] - should record a PendingWrite into ctx.writeBackSink and return the input rows unchanged
+[info] StringBudgetSpec:
+[info] a compute step under a text budget
+[info] - should refuse a text value over the per-value cap with its own message, and still build it without a budget (runs)
+[info] - should refuse a nested concat inside the expression, before it is built (a per-value check only on the result would not)
+[info] - should refuse the `+` text operator over the cap too
+[info] - should stop while it emits once the node's running total passes what the request has left
+[info] - should count a number or a null result as free
+[info] a stringops step under a text budget
+[info] - should charge upper, trim, lower, split and extractRegex results against the running total
+[info] - should refuse a concat whose joined text would pass the per-value cap, before joining
+[info] - should build any text without a budget (runs and the saved preview)
+[info] the other text-emitting kinds under a text budget (owner ruling C8)
+[info] - should charge every splittext segment (paragraph and heading modes), and build them all without a budget
+[info] - should charge every extractheadings title
+[info] - should charge every chunkbytokencount chunk
+[info] - should charge every pivot column name, and still build them without a budget (runs)
+[info] - should charge every convertformat result, and refuse a csv -> json expansion before it is built
+[info] - should charge the string a cast to string builds from a number, but not a string cast to string (the same object)
+[info] the text price
+[info] - should be two bytes a character over 46 bytes a cell, rounded down
+[info] GenerateTextStepSpec:
+[info] GenerateTextStep.apply (success arms)
+09:52:24,030 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:24,031 |-INFO in ch.qos.logback.classic.util.ContextInitializer@519fbfc2 - No custom configurators were discovered as a service.
+09:52:24,031 |-INFO in ch.qos.logback.classic.util.ContextInitializer@519fbfc2 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:24,031 |-INFO in ch.qos.logback.classic.util.ContextInitializer@519fbfc2 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:24,033 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:24,034 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:24,071 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:24,073 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@c966149 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:24,073 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:24,077 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:24,078 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@c966149 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:24,078 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:24,078 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:24,078 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:24,082 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:24,097 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:24,097 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:24,097 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:24,097 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@c966149 - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:24,097 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:24,098 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@c966149 - value "plain" substituted for "${LOG_APPENDER}"
+09:52:24,098 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:24,098 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@720c7a57 - End of configuration.
+09:52:24,098 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3c8d98fa - Registering current configuration as safe fallback point
+09:52:24,101 |-INFO in ch.qos.logback.classic.util.ContextInitializer@519fbfc2 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should write the model's response text into outputField, passing other fields through
+[info] - should overwrite a colliding input column named by outputField
+[info] - should issue exactly one call per row, in input order, with each row's own text
+[info] GenerateTextStep.apply (row-count arms)
+[info] - should make zero calls and yield zero rows for an empty input
+09:52:24.234 WARN  [scala-execution-context-global-39] c.h.infrastructure.ai.ClaudeClient - Claude API request failed with status 500
+[info] - should issue no call for row 3 when the call for row 2 of 3 fails
+[info] GenerateTextStep.apply (input arms)
+[info] - should fail with field-missing when the input row lacks the configured inputField
+[info] - should treat a CSV-loaded blank (null) input as empty text, not field-missing
+[info] - should fail with field-not-string when the input field holds a number
+[info] GenerateTextStep.apply (seam arms)
+[info] - should fail with ai-unavailable when the context uses the default (unconfigured) AiStepClient
+[info] - should fail with ai-guardrail for an oversized input, making zero transport calls
+09:52:24.263 WARN  [scala-execution-context-global-36] c.h.infrastructure.ai.ClaudeClient - Claude API request failed with status 500
+[info] - should fail with ai-error when the transport reports an API status error
+09:52:24.264 ERROR [scala-execution-context-global-40] c.h.infrastructure.ai.ClaudeClient - Claude API request failed
+java.io.IOException: connection reset
+	at com.helio.domain.steps.GenerateTextStepSpec.$anonfun$new$24(GenerateTextStepSpec.scala:198)
+	at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+	at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+	at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+	at org.scalatest.Transformer.apply(Transformer.scala:22)
+	at org.scalatest.Transformer.apply(Transformer.scala:20)
+	at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+	at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+	at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+	at org.scalatest.wordspec.AnyWordSpec.withFixture(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.invokeWithFixture$1(AnyWordSpecLike.scala:1238)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTest$1(AnyWordSpecLike.scala:1250)
+	at org.scalatest.SuperEngine.runTestImpl(Engine.scala:306)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest(AnyWordSpecLike.scala:1250)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest$(AnyWordSpecLike.scala:1232)
+	at org.scalatest.wordspec.AnyWordSpec.runTest(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTests$1(AnyWordSpecLike.scala:1309)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:413)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:390)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:427)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:396)
+	at org.scalatest.SuperEngine.runTestsImpl(Engine.scala:475)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests(AnyWordSpecLike.scala:1309)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests$(AnyWordSpecLike.scala:1308)
+	at org.scalatest.wordspec.AnyWordSpec.runTests(AnyWordSpec.scala:1880)
+	at org.scalatest.Suite.run(Suite.scala:1114)
+	at org.scalatest.Suite.run$(Suite.scala:1096)
+	at org.scalatest.wordspec.AnyWordSpec.org$scalatest$wordspec$AnyWordSpecLike$$super$run(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$run$1(AnyWordSpecLike.scala:1354)
+	at org.scalatest.SuperEngine.runImpl(Engine.scala:535)
+	at org.scalatest.wordspec.AnyWordSpecLike.run(AnyWordSpecLike.scala:1354)
+	at org.scalatest.wordspec.AnyWordSpecLike.run$(AnyWordSpecLike.scala:1352)
+	at com.helio.domain.steps.GenerateTextStepSpec.org$scalatest$BeforeAndAfterAll$$super$run(GenerateTextStepSpec.scala:28)
+	at org.scalatest.BeforeAndAfterAll.liftedTree1$1(BeforeAndAfterAll.scala:213)
+	at org.scalatest.BeforeAndAfterAll.run(BeforeAndAfterAll.scala:210)
+	at org.scalatest.BeforeAndAfterAll.run$(BeforeAndAfterAll.scala:208)
+	at com.helio.domain.steps.GenerateTextStepSpec.run(GenerateTextStepSpec.scala:28)
+	at org.scalatest.tools.Framework.org$scalatest$tools$Framework$$runSuite(Framework.scala:321)
+	at org.scalatest.tools.Framework$ScalaTestTask.execute(Framework.scala:517)
+	at sbt.internal.worker1.ForkTestMain$Run.lambda$runTest$1(ForkTestMain.java:436)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should fail with ai-error when the transport fails at the network/transport level
+[info] - should fail with ai-quota-exceeded, naming the limit, the UTC reset, and the shared chat budget
+[info] GenerateTextStep.apply (response arms)
+[info] - should fail with response-empty for an empty response, and does not write outputField
+[info] - should fail with response-empty for a whitespace-only response
+[info] the engine
+[info] - should surface a generatetext failure through StepExecutionException carrying the named reason, and materialize no rows
+[info] - should surface a QuotaExceeded denial's message VERBATIM, never the generic 'step execution failed'
+[info] StepTypeContractSeamSpec:
+[info] the shared step-type-contract fixture
+[info] - should list exactly the authorable step types, sorted
+[info] - should list exactly the filter operators the engine evaluates, in engine order
+[info] - should carry one example per authorable type that passes the write validator and decodes
+[info] - should list exactly the engine's combinators
+[info] ValueKeyedFixtureSpec:
+[info] the finance template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the founder template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the ops template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+[info] the streamer template
+[info] - should give the same JSON from every changed step, as text and as typed cells
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ConvertFormatSameHashUnchangedSpec:
+[info] csv to json
+[info] - should refuse a duplicate header name, as `distinct` did, and read every other header as before
+[info] json to csv
+[info] - should refuse objects that do not share a key set, as `toSet` did, and keep the first object's key order
+[info] - should refuse an object with the same number of keys but one different (guard: the size check alone is not enough)
+[info] ValueKeyedNumberPairsSpec:
+[info] the premises of the pairs
+[info] - should hold: the R pair is == with one ## and different values, the H pair is == with two ##
+[info] an R pair
+[info] - should be one group while its ## holds 8 keys or fewer, as before
+[info] - should split exactly when 9 keys already hold the ## as the second member arrives (the threshold, off-by-one guard)
+[info] - should be two groups when its ## holds 9 keys or more (chosen values only)
+09:52:25,403 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+09:52:25,404 |-INFO in ch.qos.logback.classic.util.ContextInitializer@65ddf5a2 - No custom configurators were discovered as a service.
+09:52:25,404 |-INFO in ch.qos.logback.classic.util.ContextInitializer@65ddf5a2 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:25,404 |-INFO in ch.qos.logback.classic.util.ContextInitializer@65ddf5a2 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+09:52:25,406 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+09:52:25,407 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+09:52:25,441 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+09:52:25,443 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9321dc - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+09:52:25,443 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+09:52:25,447 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+09:52:25,448 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9321dc - value "plain" substituted for "${LOG_APPENDER}"
+09:52:25,448 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+09:52:25,448 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+09:52:25,448 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+09:52:25,452 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+09:52:25,464 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+09:52:25,464 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+09:52:25,464 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+09:52:25,464 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9321dc - value "INFO" substituted for "${LOG_LEVEL}"
+09:52:25,464 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+09:52:25,464 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2d9321dc - value "plain" substituted for "${LOG_APPENDER}"
+09:52:25,464 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+09:52:25,464 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7cd32395 - End of configuration.
+09:52:25,465 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4d794f88 - Registering current configuration as safe fallback point
+09:52:25,467 |-INFO in ch.qos.logback.classic.util.ContextInitializer@65ddf5a2 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should match in a lookup while its ## holds 8 keys or fewer, and not when it holds 9 or more
+[info] count_distinct
+[info] - should count a Long, a Double and a BigDecimal of 2^60 as one value, as groupBy and distinct do (today's toSet could count them as three; chosen values only)
+[info] an H pair
+[info] - should be two groups, as before
+[info] - should never match in a join (inner and left) or in a lookup
+[info] - should count as two values in count_distinct, where today's toSet (== with no hash check) counts one (chosen values only)
+[info] - should never match when it is an exactly equal BigDecimal and Double
+[info] StepEnumWriteValidationSpec:
+[info] FillNullStep.companion.validateRawConfig
+[info] - should reject a non-empty unknown strategy with the run/analyze message
+[info] - should reject a case-near-miss strategy
+[info] - should accept every supported strategy
+[info] - should accept drafts: constant with no value, empty strategy, absent strategy
+[info] WindowStep.companion.validateRawConfig
+[info] - should reject a non-empty unknown function
+[info] - should reject lag/lead with an offset <= 0
+[info] - should accept every supported function and a positive offset
+[info] - should accept drafts: lag with no field, lag with no offset, empty/absent function
+[info] - should accept an offset <= 0 on a function that ignores it
+[info] PivotStep.companion.validateRawConfig
+[info] - should reject a non-empty unknown agg
+[info] - should accept every supported agg and drafts (empty / absent agg)
+[info] analyze
+[info] - should report each invalid value exactly once (no duplicated message)
+[info] - should keep reporting drafts
+[info] apply (run path, legacy stored configs)
+[info] - should still refuse unknown values with the same message
+[info] WindowStep.apply error order (HEL-1422)
+[info] - should report a missing field before a non-positive offset for lag
+[info] - should report a missing field before a non-positive offset for lead
+[info] - should report an unsupported function before a missing field
+[info] - should still report a bad offset when the field is present
+[info] SplitTextStepSpec:
+[info] SplitTextStep.splitParagraphs
+[info] - should split on one-or-more blank lines, trimming each segment
+[info] - should collapse multiple consecutive blank lines into a single break
+[info] - should normalize \r\n to \n before splitting
+[info] - should drop empty segments and trim whitespace
+[info] - should single paragraph with no blank line yields one segment
+[info] SplitTextStep.splitHeadings
+[info] - should split at each level-2 ATX heading line
+[info] - should drops preamble content before the first matching heading
+[info] - should does not match a heading of a different level
+[info] - should no matching heading of the target level yields zero segments
+[info] - should level-1 heading split does not match level-2 heading lines
+[info] SplitTextStep.apply (row-level flatMap semantics)
+[info] - should emits one row per paragraph segment with a 0-based segmentIndex
+[info] - should passes through other row fields unchanged
+[info] - should drops the row when the field value is null
+[info] - should drops the row when the field is absent entirely
+[info] - should drops the row when heading mode finds no matching heading
+[info] - should heading mode emits one row per matched section with custom indexField
+[info] - should indexField collision with an existing passthrough field: numeric index wins (last write wins)
+[info] ComputeStepSpec:
+[info] ComputeStep.companion.validateRawConfig
+[info] - should reject the production expression 'stats.adp_ppr - stats.pts_ppr', carrying the parser's message
+[info] - should GUARD: accept an empty expression as a savable draft
+[info] - should GUARD: accept a whitespace-only expression as a savable draft, not a parse error about blank input
+[info] - should GUARD: accept a legacy bare-identifier expression that fails strict validate but parses under parseLegacy
+[info] - should still reject a non-object top-level config, naming the kind (shared shape check, D3's super call)
+[info] ComputeStep.companion.decodeConfig (the read path)
+[info] - should GUARD: decode an unparseable stored expression without raising, returning a usable config
+[info] ComputeStep.apply with numeric functions
+[info] - should produce rounded and bucketed column values, null for bad rows
+[info] - should write path rejects an unknown function with the supported-function listing
+[info] - should write path accepts round/mod and rejects wrong arity
+[info] ComputeStep.apply date_trunc over bracketed-id inputs
+[info] - should read 2026-07-01T17:00:00+05:00[Europe/Paris] at its written offset
+[info] - should read 2026-07-01T14:00:00+02:00[Bogus/Zone] at its written offset
+[info] PipelineStepEnumCoercionSpec:
+[info] filter.combinator
+[info] - should be reported by ANALYZE when it is XOR, naming the value and the supported set
+[info] - should fail the RUN when it is XOR, rather than silently applying AND
+[info] - should GUARD: a lowercase 'or' is honoured as OR on the RUN surface
+[info] dedupe.keep
+[info] - should accept LAST on ANALYZE and actually keep the last matching row on RUN
+[info] - should be reported by ANALYZE when it is bogus, naming the value and the supported set
+[info] - should fail the RUN when it is bogus, rather than silently keeping the first row
+[info] limit.count
+[info] - should be reported by ANALYZE when it is not representable, naming count
+[info] - should the RUN surface is knowingly NOT covered for this one value — decode narrows it before the run path can see it
+[info] - should GUARD: a zero, negative, or absent count stays a blessed no-op on both surfaces
+[info] chunkbytokencount.encoding and splittext.mode
+[info] - should be reported by ANALYZE and fail the RUN when unknown (5.3 sweep)
+[info] - should GUARD: a case-variant encoding and mode are honoured, not reported as unsupported
+[info] The analyze surface's wrong-type handling (task 7.4b)
+[info] - should report a wrong-TYPE key rather than swallowing it into an empty problem set
+[info] AggregateStepSpec:
+[info] AggregateStep.apply
+[info] - should return empty Seq when rows input is empty AND groupBy is non-empty
+[info] - should return exactly one row with count=0 when rows AND groupBy are both empty
+[info] - should return one row with null for sum/avg/min/max when rows AND groupBy are both empty
+[info] - should collapse all rows to one output row when groupBy is empty
+[info] - should return 0.0 for sum of an all-null field
+[info] - should return null for avg of an all-null field
+[info] - should return null for min of an all-null field
+[info] - should return null for max of an all-null field
+[info] - should return 0L for count of an all-null field
+[info] - should produce correct sum per group for multi-group input
+[info] - should return count as Long, consistent with inferred integer type
+[info] - should return null for min on a string-typed field (toDouble yields no numerics)
+[info] - should return null for max on a string-typed field (toDouble yields no numerics)
+[info] - should handle single-row input for sum
+[info] - should handle single-row input for count
+[info] - should handle single-row input for avg
+[info] - should handle single-row input for min and max
+[info] ConvertFormatWideRowSpec:
+[info] a csv -> json read of a very wide row under a narrow header
+[info] - should refuse it naming the real column count, storing none of the extra fields
+[info] - should store no rows after the first uneven one
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 16 seconds, 262 milliseconds.
+[info] Total number of tests run: 840
+[info] Suites: completed 49, aborted 0
+[info] Tests: succeeded 840, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 18 s, cache 96%, 75 disk cache hits, 3 onsite tasks

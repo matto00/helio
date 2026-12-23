@@ -170,7 +170,7 @@ private[pipelines] final class PipelineRunBackfill(
 
   private def persistBackfilledRowsWithinLimit(pipelineId: PipelineId, nodeKey: Option[PipelineStepId], rows: Seq[Map[String, Any]], explicitRootId: Option[PipelineRootId], user: AuthenticatedUser): Future[Unit] = {
     val nodeJsRows = rows.map { rowMap =>
-      JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+      JsObject(PipelineRowJson.rowToJsMap(rowMap))
     }.toVector
     // HEL-1882 D2: the guard runs as the snapshot transaction's first action, so a refusal replaces nothing.
     nodeSnapshotRepo.overwriteRows(pipelineId.value, nodeKey.map(_.value), nodeJsRows, explicitRootId.map(_.value), guard = Some(PipelineWriteAccess.requireAction(pipelineId.value, user))).flatMap { _ =>

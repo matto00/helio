@@ -43,7 +43,7 @@ private[pipelines] trait RunExecutorSuccessOps { this: PipelineRunExecutor =>
       autoRunGeneration: Option[Long]
   ): Future[Either[ServiceError, RunResultResponse]] = {
         val jsRows = resultRows.map { rowMap =>
-          JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+          JsObject(PipelineRowJson.rowToJsMap(rowMap))
         }.toVector
         // HEL-369: `runId` was already generated above for insertRun/insertDryRun;
         // surfacing it here is what lets HookTriggerService return it to the

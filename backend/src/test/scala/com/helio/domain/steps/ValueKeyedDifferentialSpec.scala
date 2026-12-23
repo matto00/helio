@@ -1,5 +1,6 @@
 package com.helio.domain.steps
 
+import com.helio.domain.engine.{LinkedNameMap, SourceReadLimits}
 import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStepId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.domain.steps.ValueDiffGen.{show, showRows, Draws}
@@ -84,9 +85,30 @@ class ValueKeyedDifferentialSpec extends AnyWordSpec with Matchers {
       widened.keys.toList shouldBe List("zeta", "alpha", "mid", "beta")
     }
 
-    "give today's rows, columns and order for any values" in forEveryTrial { (rng, rows, _) =>
-      val cfg = PivotConfig(groupFields(rng), Vector("k", "v", "k2")(rng.nextInt(3)), "x", Vector("sum", "count", "first")(rng.nextInt(3)))
-      sameOutput(OldValueKeyedSteps.pivot(rows, cfg), PivotStep(rows, cfg))
+    "give today's rows, columns and order for any values, except a crowded row (HEL-2234), which keeps its keys and values in insertion order" in {
+      var crowdedRows = 0
+      forEveryTrial { (rng, rows, _) =>
+        val cfg     = PivotConfig(groupFields(rng), Vector("k", "v", "k2")(rng.nextInt(3)), "x", Vector("sum", "count", "first")(rng.nextInt(3)))
+        val oldRows = OldValueKeyedSteps.pivot(rows, cfg)
+        val newRows = PivotStep(rows, cfg)
+        // The generated value-column names of each output row, in group order, as production computes them.
+        val groups     = ValueGroups(rows)(row => cfg.index.map(name => row.getOrElse(name, null))).inGroupByOrder
+        val valueNames = groups.map { g =>
+          ValueGroups(g.rows.filter(_.getOrElse(cfg.column, null) != null))(_.getOrElse(cfg.column, null)).inGroupByOrder.map(p => s"${cfg.values}_${p.key}")
+        }
+        if (valueNames.exists(SourceReadLimits.tooManySameHash(_))) {
+          // More than 8 generated names share one hash code: the same keys and values (Map equality), held in an insertion-ordered map, index fields first, then the value columns in group order.
+          newRows shouldBe oldRows
+          newRows.zip(oldRows).zip(valueNames).foreach { case ((n, o), names) =>
+            if (SourceReadLimits.tooManySameHash(names)) {
+              n shouldBe a[LinkedNameMap[_, _]]
+              n.keys.toSeq shouldBe (cfg.index ++ names).distinct
+              crowdedRows += 1
+            } else showRows(Seq(n)) shouldBe showRows(Seq(o))
+          }
+        } else sameOutput(oldRows, newRows)
+      }
+      withClue("the crowded exemption must be exercised by at least one generated row: ")(crowdedRows should be > 0)
     }
   }
 

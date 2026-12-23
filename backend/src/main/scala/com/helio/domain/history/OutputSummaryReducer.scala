@@ -7,6 +7,7 @@ import spray.json._
 
 import java.lang.{Math => JMath}
 import java.util.{HashMap => JHashMap}
+import scala.collection.mutable.ArrayBuffer
 import scala.jdk.CollectionConverters._
 
 /** Pure reducer behind `output_snapshot_history.summary` (version 1): a faithful port of
@@ -40,9 +41,12 @@ object OutputSummaryReducer {
 
   /** Port of `groupAndAggregate`: categories sorted by UTF-16 code units, value `?? 0`. */
   def groupAndAggregate(rows: Vector[JsObject], groupBy: String, agg: String, yField: String): (Vector[String], Vector[Double]) = {
-    val groups     = rows.groupBy(r => jsString(cell(r, groupBy)))
-    val categories = groups.keys.toVector.sorted
-    (categories, categories.map(k => computeAggregate(groups(k), yField, agg).getOrElse(0.0)))
+    // HEL-2234: a `java.util` map (a crowded bin becomes a tree), filled in row order so each group holds its rows in input order as `groupBy` did; `Vector.groupBy` is quadratic for
+    // cell texts that share one hash code.
+    val groups = new JHashMap[String, ArrayBuffer[JsObject]]
+    rows.foreach(r => groups.computeIfAbsent(jsString(cell(r, groupBy)), _ => new ArrayBuffer[JsObject]) += r)
+    val categories = groups.keySet().asScala.toVector.sorted
+    (categories, categories.map(k => computeAggregate(groups.get(k).toVector, yField, agg).getOrElse(0.0)))
   }
 
   /** `Some(finite)` as a JSON number, anything else (absent, NaN, +-Infinity) as `null`. */

@@ -1,0 +1,124 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WideRowConsumersSameHashSpec:
+[info] PivotStep (P1)
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 1): 510 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 1): 180 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 2): 550 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 2): 90 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 3): 490 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 3): 20 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns: ratio 0.04 (request 20 ms, hashed map 490 ms, allowance 0.25)
+[info] - should build one row of 16,000 same-hash value columns in a fraction of a hashed map of those names
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 1): 460 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 1): 70 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 2): 530 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 2): 70 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 3): 470 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 3): 30 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values: ratio 0.07 (request 30 ms, hashed map 460 ms, allowance 0.80)
+[info] - should control: the same pivot over 16,000 ordinary values stays far below the same baseline
+[info] JsonTextLength.ofRow (P2)
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 1): 470 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 1): 30 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 2): 520 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 2): 0 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 3): 0 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns: ratio 0.00 (request 0 ms, hashed map 460 ms, allowance 0.25)
+[info] - should measure a 16,000-column same-hash row in a fraction of a hashed map of its names
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 1): 20 ms CPU
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 2): 10 ms CPU
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 3): 0 ms CPU
+MEASURED P2 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 460 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] PipelineRowJson.rowToJsMap (P3)
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 1): 450 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 1): 0 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 2): 10 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 3): 0 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns: ratio 0.00 (request 0 ms, hashed map 450 ms, allowance 0.25)
+[info] - should convert a 16,000-column same-hash row in a fraction of a hashed map of its names
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 1): 0 ms CPU
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 2): 470 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 2): 0 ms CPU
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 3): 0 ms CPU
+MEASURED P3 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 450 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] OutputSummaryReducer.groupAndAggregate (P5)
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 1): 460 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 1): 120 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 2): 490 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 2): 30 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 3): 450 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 3): 20 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts: ratio 0.04 (request 20 ms, hashed map 450 ms, allowance 0.25)
+[info] - should group 16,000 rows whose cell texts share one hash code in a fraction of a hashed map of those texts
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 1): 460 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 1): 10 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 2): 470 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 2): 0 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 3): 470 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 3): 10 ms CPU
+[info] - should control: ordinary cell texts
+MEASURED P5 control, 16,000 ordinary cell texts: ratio 0.00 (request 0 ms, hashed map 460 ms, allowance 0.80)
+[info] InsightContextBuilder.pack (P6)
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 1): 550 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 1): 930 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 2): 580 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 2): 700 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 3): 680 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns: ratio 1.51 (request 680 ms, hashed map 450 ms, allowance 0.25)
+[info] - should build a head row of 16,000 same-hash columns in a fraction of a hashed map of those names *** FAILED ***
+[info]   P6 insight head row, 16,000 same-hash columns: the request cost 680 ms of CPU, ratio 1.51 of one hashed map of its names (450 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 1): 480 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 1): 50 ms CPU
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 2): 40 ms CPU
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 3): 30 ms CPU
+MEASURED P6 control, 16,000 ordinary columns: ratio 0.07 (request 30 ms, hashed map 460 ms, allowance 0.80)
+[info] - should control: ordinary column names
+[info] SampleRowJson.encode (P7)
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 1): 10 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 2): 470 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 2): 0 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 3): 10 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns: ratio 0.00 (request 0 ms, hashed map 460 ms, allowance 0.25)
+[info] - should encode a 16,000-column same-hash row in a fraction of a hashed map of its names
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 1): 450 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 1): 0 ms CPU
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 2): 0 ms CPU
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 3): 460 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 3): 0 ms CPU
+MEASURED P7 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 450 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 21 seconds, 20 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 11, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.WideRowConsumersSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 23 s, cache 93%, 27 disk cache hits, 2 onsite tasks

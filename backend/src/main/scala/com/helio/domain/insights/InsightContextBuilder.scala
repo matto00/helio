@@ -1,6 +1,6 @@
 package com.helio.domain.insights
 
-import com.helio.domain.engine.ColumnPositions
+import com.helio.domain.engine.{ColumnPositions, LinkedNameMap, SourceReadLimits}
 import com.helio.domain.history.OutputCompare
 import spray.json._
 
@@ -183,8 +183,11 @@ object InsightContextBuilder {
       )
     }
 
-    private def rowJson(h: InsightHead, positions: ColumnPositions, row: JsObject, at: Option[Instant]): JsObject =
-      JsObject(positions.order(row.fields).map { case (k, v) => trunc(k) -> valueCell(h.outputId, k, v, at) }.toMap)
+    // HEL-2234: names crowded onto one hash code (checked on the truncated names, the keys of the map) go into one insertion-ordered map built in a single pass, never a `HashMap`.
+    private def rowJson(h: InsightHead, positions: ColumnPositions, row: JsObject, at: Option[Instant]): JsObject = {
+      val cells = positions.order(row.fields).map { case (k, v) => trunc(k) -> valueCell(h.outputId, k, v, at) }
+      JsObject(if (SourceReadLimits.tooManySameHash(cells.map(_._1))) LinkedNameMap.from(cells) else cells.toMap)
+    }
 
     private def valueCell(outputId: String, field: String, value: JsValue, at: Option[Instant]): JsValue = value match {
       case JsNumber(n) if !n.toDouble.isInfinite && !n.toDouble.isNaN => num(outputId, field, n.toDouble, at, JsNumber(n))

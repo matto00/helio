@@ -85,7 +85,7 @@ object HistoryBaseline {
 
   /** The current run's summary, built exactly as the history write path builds the stored one. */
   def currentSummary(rows: Seq[PipelineRowJson.Row]): JsObject = {
-    val jsRows = rows.map(r => JsObject(r.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })).toVector
+    val jsRows = rows.map(r => JsObject(PipelineRowJson.rowToJsMap(r))).toVector
     OutputSummaryReducer.summarize(jsRows, OutputKind.Table, JsObject.empty)
   }
 

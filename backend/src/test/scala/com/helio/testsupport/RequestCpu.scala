@@ -61,6 +61,34 @@ object RequestCpu {
     if (req > fraction * base) fail(f"$label: the request cost $req%.0f ms of CPU, ratio $ratio%.2f of one hashed map of its names ($base%.0f ms); allowed $fraction%.2f")
   }
 
+  /** HEL-2234: for a WHOLE-RUN probe (a pipeline run: CSV read, engine, snapshot write), whose fixed cost is not the quadratic part under test. Three back-to-back triples of
+   *  (build one hashed map of `names`, run `twin`, run `request`), where `twin` is the same work over ordinary names of the same size; asserts that the smallest `request` CPU
+   *  minus the smallest `twin` CPU (the EXCESS the same-hash names add) is at most `fraction` of the smallest baseline. Subtracting the twin removes the fixed cost, which a
+   *  slower CI runner inflates on both sides alike, so the allowance measures only what the crowded names add, not the run's own work. Every figure is printed as `MEASURED`, the excess ratio
+   *  last, even when `request`'s own assertion throws. `twin` and `request` must be repeatable (a run of a stored pipeline is). */
+  def excessBelowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(twin: => Any)(request: => Any): Unit = {
+    val baselines                  = Vector.newBuilder[Double]
+    val twins                      = Vector.newBuilder[Double]
+    val requests                   = Vector.newBuilder[Double]
+    var failure: Option[Throwable] = None
+    var run                        = 1
+    while (run <= 3 && failure.isEmpty) {
+      baselines += cpuOf(s"$label, hashed map of the names (run $run)") { consumed = HashMap.from(names.iterator.map(_ -> 1)).size }._1
+      val (twinMs, twinOutcome) = cpuOf(s"$label, ordinary-names twin (run $run)")(twin)
+      twins += twinMs
+      val (ms, outcome) = cpuOf(s"$label (run $run)")(request)
+      requests += ms
+      failure = twinOutcome.failed.toOption.orElse(outcome.failed.toOption)
+      run += 1
+    }
+    val (base, twinMin, req) = (baselines.result().min, twins.result().min, requests.result().min)
+    val excess               = req - twinMin
+    val ratio                = excess / math.max(base, 1.0)
+    println(f"MEASURED $label: excess ratio $ratio%.2f (request $req%.0f ms - ordinary twin $twinMin%.0f ms = $excess%.0f ms, hashed map $base%.0f ms, allowance $fraction%.2f)")
+    failure.foreach(throw _)
+    if (excess > fraction * base) fail(f"$label: the request cost $excess%.0f ms of CPU more than its ordinary twin, ratio $ratio%.2f of one hashed map of its names ($base%.0f ms); allowed $fraction%.2f")
+  }
+
   /** Process CPU of `work`, in ms, with the outcome; the figure is printed whether `work` returns or throws. */
   private def cpuOf[A](label: String)(work: => A): (Double, Try[A]) = {
     val before  = bean.getProcessCpuTime
