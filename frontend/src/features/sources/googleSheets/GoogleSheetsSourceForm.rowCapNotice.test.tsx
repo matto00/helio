@@ -5,6 +5,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 
 import { renderWithStore } from "../../../test/renderWithStore";
+import { SHEETS_ON } from "../../../test/sheetsOn";
 import { GoogleSheetsSourceForm } from "./GoogleSheetsSourceForm";
 import {
   SOURCE,
@@ -63,6 +64,7 @@ function renderSheets() {
           avatarUrl: null,
           createdAt: "2026-01-01T00:00:00Z",
           tier: "free",
+          features: SHEETS_ON,
         },
       },
     },

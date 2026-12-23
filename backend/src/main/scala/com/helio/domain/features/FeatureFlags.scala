@@ -1,0 +1,31 @@
+package com.helio.domain.features
+
+import com.helio.domain.model.UserTier
+
+/** HEL-2216: one feature flag. `name` is camelCase because it is a JSON key on the wire (`UserResponse.features`); `description` says what
+ *  the flag controls; `onFor` is the account tiers it is on for (empty: off for everyone). */
+final case class FeatureFlag(name: String, description: String, onFor: Set[UserTier])
+
+/** HEL-2216: THE config object. Every feature flag of the backend is declared here, and nowhere else.
+ *
+ *  - Turn a flag on or off for a group: edit its `onFor` line (for example `onFor = Set(UserTier.Owner)` to turn it on for the owner tier
+ *    only, `Set()` for nobody). No other file changes.
+ *  - Add a flag: one `val` below, one entry in [[all]], then the check at each refusal point (the backend) and component (the frontend)
+ *    that the feature has. `docs/feature-flags.md` has the whole how-to, and says to delete a flag once its feature is fully live.
+ *
+ *  `HELIO_FEATURE_FLAGS` can override any of these at startup without a release (see [[FeatureFlagResolver]]). */
+object FeatureFlags {
+
+  val GoogleSheets: FeatureFlag = FeatureFlag(
+    "googleSheets",
+    "Google Sheets sources: the Add source tile, the grant and every Sheets read.",
+    onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
+  )
+
+  /** The curated text of a Sheets read refused because the connector owner's tier has [[GoogleSheets]] off. It lives in the domain layer so the engine
+   *  can recognise it as a curated refusal (`SourceReadLimits.isLimitError`): a run reports it as is and logs it at WARN, with no stack. */
+  val GoogleSheetsOffMessage: String = "Google Sheets is turned off for this account. The source and its data are kept."
+
+  /** Every declared flag, in the order `/me` lists them. A spec fails when a flag declared above is missing here. */
+  val all: Vector[FeatureFlag] = Vector(GoogleSheets)
+}

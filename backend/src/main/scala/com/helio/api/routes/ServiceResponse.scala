@@ -115,6 +115,7 @@ object ServiceResponse extends JsonProtocols {
   private[routes] def authRefusalStatus(refusal: AuthRefusal): StatusCode = refusal.kind match {
     case AuthRefusalKind.Unverified => StatusCodes.Forbidden
     case AuthRefusalKind.Conflict   => StatusCodes.Conflict
+    case AuthRefusalKind.FeatureOff => StatusCodes.Forbidden
   }
 
   /** Wire `code` of a [[ServiceError.PatchSetAlreadyApplied]] body (HEL-1522). */

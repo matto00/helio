@@ -1,0 +1,98 @@
+# Feature flags (HEL-2216)
+
+Turn a feature on or off for a group of users (an account tier: `free`, `beta`, `owner`) from ONE config object. The backend decides and
+refuses; the frontend only checks an on/off boolean and treats a missing flag as off.
+
+## Where the flags live
+
+`backend/src/main/scala/com/helio/domain/features/FeatureFlags.scala` is the config object. Each flag has a camelCase `name`, a one-line
+`description`, and `onFor`, the set of tiers it is on for:
+
+```scala
+val GoogleSheets: FeatureFlag = FeatureFlag(
+  "googleSheets",
+  "Google Sheets sources: the Add source tile, the grant and every Sheets read.",
+  onFor = Set() // off for every tier
+)
+```
+
+A flag is on for a user when the user's tier is in `onFor`. `FeatureFlagResolver` answers it (pure, no I/O); `FeatureGate` is the one helper
+that looks up a user's tier for a route or service check.
+
+## Turn a flag on or off
+
+**For a group, in code (the normal way):** edit `onFor` in `FeatureFlags.scala` (for example `Set(UserTier.Owner)` for the owner only, or all
+three tiers for everyone), merge, and let CD deploy. One line, reviewed like any change.
+
+**On the running service, without a deploy:** set `HELIO_FEATURE_FLAGS` (`name=tier,tier;name=none`):
+
+```bash
+gcloud run services update helio-backend --region=us-west1 --update-env-vars=HELIO_FEATURE_FLAGS=googleSheets=none
+```
+
+- `googleSheets=owner` or `googleSheets=beta,owner`: on for those tiers only. `googleSheets=none`: off for everyone. Several flags are
+  separated by `;`. A flag the variable does not name keeps its code default.
+- An unknown flag, an unknown tier or a malformed entry is ignored with one WARN each; the backend still boots.
+- CD (`.github/workflows/cd-backend.yml`) uses `--update-env-vars`, so a value set this way survives deploys. `infra/deploy-backend.sh` uses
+  `--set-env-vars` and WIPES it: set it again after running that script.
+- A flag whose setup is missing is off for every tier whatever the override says, with one startup WARN naming the setting (never its value).
+  Google Sheets needs `GOOGLE_SHEETS_REDIRECT_URI`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. `HELIO_APP_URL` is deliberately not
+  required: without it the flag stays on, the tile shows and Connect answers the curated `503 GOOGLE_SHEETS_UNAVAILABLE` ("not available
+  yet"); the backend logs one WARN. (`scripts/e2e-backend.sh` blanks it on purpose.)
+
+The flag takes effect for a user on their next `/me` (a page load or sign-in); the backend refuses at once.
+
+## Before turning Google Sheets on
+
+Do these in the Google Cloud console first. Both production deploy paths (`cd-backend.yml` and `infra/deploy-backend.sh`) already set
+`GOOGLE_SHEETS_REDIRECT_URI`, so the flag is now the only switch: the moment `onFor` (or `HELIO_FEATURE_FLAGS`) turns Sheets on for a
+group, Connect works for that group. If a step below is missing, Connect sends the user to a Google error page.
+
+1. On the Google OAuth client already used for sign-in (the one behind `GOOGLE_CLIENT_ID`), add the authorized redirect URI
+   `https://api.helioapp.dev/api/google-sheets/oauth/callback`.
+2. On the OAuth consent screen, add the scope `https://www.googleapis.com/auth/spreadsheets.readonly` (Google treats it as sensitive) and
+   complete Google's verification for it.
+3. Make sure the Google Sheets API is enabled in the same Google Cloud project.
+4. Make sure the backend service has the Google client id and secret and `HELIO_APP_URL` (without `HELIO_APP_URL` the tile shows but
+   Connect says "not available yet").
+5. Only then change `onFor` or set `HELIO_FEATURE_FLAGS`.
+
+These steps come from the HEL-514 change's archived notes (`openspec/changes/archive/2026-12-21-google-sheets-config-ui-mcp/leftovers.md`,
+"Owner console steps"). That file is archived and left as written, but its last step is out of date: it says setting
+`GOOGLE_SHEETS_REDIRECT_URI` turns Connect on. Since HEL-2216 the flag turns Connect on, and the variable is already set in production.
+
+## What "off" means for Google Sheets
+
+The Add source tile is left out of `GET /api/connector-brands`; the grant start and status routes, a Sheets connector create (or a
+config/base-URL edit of one) and a Sheets source create answer `403 {"code": "FEATURE_OFF"}`; every read of an existing Sheets source (preview,
+refresh, a scheduled or pipeline run) fails with "Google Sheets is turned off for this account. The source and its data are kept." and never
+reaches Google. The decision for a read is the CONNECTOR OWNER's tier, so a shared dashboard reads exactly as its owner is allowed to. Always
+allowed while off: disconnecting the grant (`DELETE /api/google-sheets/oauth`), deleting connectors and sources, name-only connector edits and
+reading stored rows. MCP gets the same refusal (the backend's `403` is relayed as the tool error).
+
+## Add a flag
+
+1. Add a `FeatureFlag` to `FeatureFlags.scala` and list it in `FeatureFlags.all`. A spec fails if a declared flag is missing from `all`, or
+   a name is empty, duplicated or not camelCase.
+2. If it needs setup, add its readiness settings to `FeatureFlagWiring` (a flag with missing setup resolves off).
+3. Gate the backend where the feature is reached (a route or service check through `FeatureGate`, never a tier comparison of your own).
+4. Gate the frontend with `useFeature("<name>")` only to hide a component; it holds no rule of its own. A flag tied to a connector brand
+   also needs `feature: "<name>"` on that brand's entry in `frontend/src/features/sources/ui/brandForms.ts`. The server already leaves a
+   flagged brand out of `GET /api/connector-brands`; the key makes the Add source picker (`useFeatureGatedBrands`) also hide that brand's
+   tile, and so its form, for a user the flag is off for, including in the fallback list shown before the server's list loads. Any other
+   component of the feature (Sheets' grant panel, for example) needs its own `useFeature("<name>")` check.
+5. Add the flag to `shared-test-fixtures/feature-flags/` (the `me-*.json` bodies) so both sides pin the same wire.
+
+## Delete a flag once the feature is live for everyone
+
+Remove the flag from `FeatureFlags.all`, delete its `onFor`, its gate checks and its `useFeature` call sites, and remove its key from the seam
+fixtures. A flag nobody can turn off is dead configuration.
+
+## Running the e2e specs that need Google Sheets
+
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS=googleSheets=owner` and a placeholder
+`GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
+needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
+tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh
+lane-start` (not `start-servers.sh`, which does not set the override), and export the lane `DATABASE_URL` and `DB_USER` for every Playwright
+run, because `e2e/support/db.cjs` silently falls back to the shared dev database when they are unset.

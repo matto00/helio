@@ -9,6 +9,7 @@ import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.sources.ConnectorEntityService
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.FeatureFlagTestSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -71,7 +72,8 @@ class ConnectorBrandRoutesSpec extends AnyWordSpec with Matchers with HelioRoute
 
   private def routes: Route = {
     implicit val ec: ExecutionContext = routeEc
-    new ConnectorEntityRoutes(new ConnectorEntityService(connectorRepo, brands = brands), user)(typedSystem).routes
+    // HEL-2216 D2b: the injected brand carries the google_sheets provider, so these creates need Sheets on; passed as set-up.
+    new ConnectorEntityRoutes(new ConnectorEntityService(connectorRepo, brands = brands, featureGate = FeatureFlagTestSupport.sheetsOnGate), user)(typedSystem).routes
   }
 
   private def oauthConfig(brand: Option[String], provider: String = "google_sheets"): JsObject =

@@ -6,6 +6,7 @@ import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, ConnectorRepositorySupport}
 import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
+import com.helio.testsupport.FeatureFlagTestSupport
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import slick.jdbc.PostgresProfile.api._
@@ -24,7 +25,7 @@ class ConnectorAuthChangeCredentialSpec extends AnyWordSpec with Matchers with C
   private val Other  = "https://api.example.test"
 
   private def service(r: ConnectorRepository = repo) =
-    new ConnectorEntityService(r, resolveHost = _ => Success(Array(InetAddress.getByName("93.184.216.34"))))
+    new ConnectorEntityService(r, resolveHost = _ => Success(Array(InetAddress.getByName("93.184.216.34"))), featureGate = FeatureFlagTestSupport.sheetsOnGate)
 
   private def config(authType: Option[String], extra: (String, JsValue)*): JsValue =
     JsObject(authType.map(t => "authType" -> (JsString(t): JsValue)).toMap ++ extra.toMap)

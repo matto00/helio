@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { reopenFor } from "../state/addSourceReopen";
 import { clearAddSourceReopen } from "../state/sourcesSlice";
 import { BRAND_FORMS } from "./brandForms";
+import { useFeatureGatedBrands } from "./useFeatureGatedBrands";
 import { useToast } from "../../toasts/hooks/useToast";
 import { CsvForm } from "./forms/CsvForm";
 import { ImageSourceForm } from "./forms/ImageSourceForm";
@@ -14,6 +15,7 @@ import type { EditableField } from "./InferredFieldsTable";
 import { PdfSourceForm } from "./forms/PdfSourceForm";
 import { RestApiForm } from "./forms/RestApiForm";
 import { SourceBrandPicker } from "./SourceBrandPicker";
+import { SourceNameField } from "./SourceNameField";
 import { StaticSourceForm } from "./forms/StaticSourceForm";
 import { SqlTab } from "./forms/SqlTab";
 import { BigQueryForm } from "./forms/BigQueryForm";
@@ -57,7 +59,8 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   };
 
   const [step, setStep] = useState<Step>("configure");
-  const brands = useConnectorBrands();
+  const { brands: listedBrands, settled: brandsSettled } = useConnectorBrands();
+  const brands = useFeatureGatedBrands(listedBrands);
   // HEL-514 D6: after the round trip to Google the host mounts this modal with a reopen saved for THIS route; its brand and values are
   // the initial state, read once at mount (switching tiles and back shows an empty form, like any tile switch). It is cleared when
   // the modal closes, never by a create that answered a fetchError.
@@ -83,6 +86,9 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   // enumerates, ConnectorBrandRegistrySpec), and a brand with an entry in BRAND_FORMS brings its own form.
   const selectedBrand =
     brands.find((b) => b.id === brandId) ?? brands.find((b) => b.id === "rest_api") ?? brands[0];
+  // HEL-2216: a reopened brand the fallback list leaves out (Sheets) is unknown only until the server's list settles (answers or fails):
+  // until then no form is shown, never the REST form. Once settled, an absent brand falls back to REST as before (the flag is off).
+  const awaitingBrand = !brandsSettled && !brands.some((b) => b.id === brandId);
   const sourceType = (selectedBrand?.kind ?? "rest_api") as SourceType;
   const brandForm = selectedBrand ? BRAND_FORMS[selectedBrand.id] : undefined;
   const [name, setName] = useState(reopened?.values.name ?? "");
@@ -135,6 +141,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   // they skip the configure -> preview schema-inference step).
   const configureFooter =
     step === "configure" &&
+    !awaitingBrand &&
     !brandForm?.ownsFooter &&
     sourceType !== "dataset" &&
     sourceType !== "sql" &&
@@ -243,22 +250,20 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
                 onClose={onClose}
               />
             </div>
+          ) : awaitingBrand ? (
+            <p className="add-source-modal__preview-hint" role="status">
+              Loading…
+            </p>
           ) : sourceType === "dataset" ? (
             <div className="add-source-modal__stack">
-              <div className="add-source-modal__field">
-                <label className="add-source-modal__label" htmlFor="source-name-static">
-                  Source name
-                </label>
-                <TextField
-                  ref={nameInputRef}
-                  id="source-name-static"
-                  value={name}
-                  onChange={handleNameChange}
-                  placeholder="e.g. Reference table"
-                  aria-label="Source name"
-                  aria-invalid={nameInvalid}
-                />
-              </div>
+              <SourceNameField
+                id="source-name-static"
+                value={name}
+                onChange={handleNameChange}
+                placeholder="e.g. Reference table"
+                invalid={nameInvalid}
+                inputRef={nameInputRef}
+              />
               <StaticSourceForm
                 name={name}
                 onSubmit={(columns, rows) => void handleCreateStatic(columns, rows)}
@@ -269,20 +274,14 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
             </div>
           ) : sourceType === "text" ? (
             <div className="add-source-modal__stack">
-              <div className="add-source-modal__field">
-                <label className="add-source-modal__label" htmlFor="source-name-text">
-                  Source name
-                </label>
-                <TextField
-                  ref={nameInputRef}
-                  id="source-name-text"
-                  value={name}
-                  onChange={handleNameChange}
-                  placeholder="e.g. Release notes"
-                  aria-label="Source name"
-                  aria-invalid={nameInvalid}
-                />
-              </div>
+              <SourceNameField
+                id="source-name-text"
+                value={name}
+                onChange={handleNameChange}
+                placeholder="e.g. Release notes"
+                invalid={nameInvalid}
+                inputRef={nameInputRef}
+              />
               <TextSourceForm
                 onSubmit={(mode, file, textUrl) => void handleCreateText(mode, file, textUrl)}
                 isLoading={isLoading}
@@ -292,20 +291,14 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
             </div>
           ) : sourceType === "pdf" ? (
             <div className="add-source-modal__stack">
-              <div className="add-source-modal__field">
-                <label className="add-source-modal__label" htmlFor="source-name-pdf">
-                  Source name
-                </label>
-                <TextField
-                  ref={nameInputRef}
-                  id="source-name-pdf"
-                  value={name}
-                  onChange={handleNameChange}
-                  placeholder="e.g. Quarterly report"
-                  aria-label="Source name"
-                  aria-invalid={nameInvalid}
-                />
-              </div>
+              <SourceNameField
+                id="source-name-pdf"
+                value={name}
+                onChange={handleNameChange}
+                placeholder="e.g. Quarterly report"
+                invalid={nameInvalid}
+                inputRef={nameInputRef}
+              />
               <PdfSourceForm
                 onSubmit={(mode, file, pdfUrl) => void handleCreatePdf(mode, file, pdfUrl)}
                 isLoading={isLoading}
@@ -315,20 +308,14 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
             </div>
           ) : sourceType === "image" ? (
             <div className="add-source-modal__stack">
-              <div className="add-source-modal__field">
-                <label className="add-source-modal__label" htmlFor="source-name-image">
-                  Source name
-                </label>
-                <TextField
-                  ref={nameInputRef}
-                  id="source-name-image"
-                  value={name}
-                  onChange={handleNameChange}
-                  placeholder="e.g. Product photo"
-                  aria-label="Source name"
-                  aria-invalid={nameInvalid}
-                />
-              </div>
+              <SourceNameField
+                id="source-name-image"
+                value={name}
+                onChange={handleNameChange}
+                placeholder="e.g. Product photo"
+                invalid={nameInvalid}
+                inputRef={nameInputRef}
+              />
               <ImageSourceForm
                 onSubmit={(mode, file, imageUrl) => void handleCreateImage(mode, file, imageUrl)}
                 isLoading={isLoading}

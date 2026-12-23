@@ -10,6 +10,7 @@ import { useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
+import { useFeature } from "../../featureFlags/useFeature";
 import { useToast } from "../../toasts/hooks/useToast";
 import { reopenFor, reopenPathname } from "../state/addSourceReopen";
 import { clearAddSourceReopen, setAddSourceReopen } from "../state/sourcesSlice";
@@ -23,6 +24,7 @@ export function useOAuthReturn(): void {
   const location = useLocation();
   const { push } = useToast();
   const userId = useAppSelector((state) => state.auth.currentUser?.id ?? null);
+  const sheetsOn = useFeature("googleSheets");
   const reopen = useAppSelector((state) => state.sources.addSourceReopen ?? null);
   const consumed = useRef(false);
   const reached = useRef(false);
@@ -35,6 +37,13 @@ export function useOAuthReturn(): void {
     consumed.current = true;
     params.delete(PARAM);
     const record = takeReturnRecord(userId);
+    // HEL-2216 D7: with the flag off for this user a landing is stale (a bookmark, an old tab): spend the saved record, clear the
+    // parameter, and say or open nothing.
+    if (!sheetsOn) {
+      const rest = params.toString();
+      navigate({ pathname: location.pathname, search: rest ? `?${rest}` : "" }, { replace: true });
+      return;
+    }
     const notice = returnNotice(status, record);
     push({ variant: notice.tone, message: notice.message });
     if (record === null) {
@@ -54,7 +63,7 @@ export function useOAuthReturn(): void {
       );
     }
     navigate(record.returnPath, { replace: true });
-  }, [location.pathname, location.search, userId, dispatch, navigate, push]);
+  }, [location.pathname, location.search, userId, sheetsOn, dispatch, navigate, push]);
 
   // Leaving the saved route after reaching it ends the reopen (pathnames only: a search change on the same page is not leaving). The
   // clearing is tracked here, in the shell, and not in `SourcesPage`'s unmount cleanup, which StrictMode runs at mount.

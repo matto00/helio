@@ -48,7 +48,12 @@ const storedBrand = make("c-new", "New sheet", {
   brand: "acme_sheets",
 });
 
-function renderField(items: Connector[], brand: ConnectorBrand, selected: Connector | null = null) {
+function renderField(
+  items: Connector[],
+  brand: ConnectorBrand,
+  selected: Connector | null = null,
+  brandList: readonly ConnectorBrand[] = brands,
+) {
   const store = configureStore({
     reducer: { connectors: connectorsReducer },
     preloadedState: {
@@ -59,7 +64,7 @@ function renderField(items: Connector[], brand: ConnectorBrand, selected: Connec
     <Provider store={store}>
       <ConnectorSelectField
         brand={brand}
-        brands={brands}
+        brands={brandList}
         connector={selected}
         onChange={() => {}}
       />
@@ -121,5 +126,26 @@ describe("ConnectorSelectField filters by the derived brand", () => {
   it("the generic REST empty state keeps its wording", () => {
     renderField([], restBrand);
     expect(screen.getAllByText(/no REST Connector/i).length).toBeGreaterThan(0);
+  });
+});
+
+// HEL-2216 D7a: while a brand's feature is off for the user, the server's brand list lacks it. A connector stored under that brand
+// must not fall back to generic REST (picking it is refused server-side); it is offered under no tile. It stays on the Connectors page.
+describe("ConnectorSelectField with a stored connector whose brand is not in the visible list (HEL-2216)", () => {
+  const visible = FALLBACK_CONNECTOR_BRANDS;
+
+  it("does not offer a stored OAuth-brand connector, or a pre-brand OAuth one, under generic REST", () => {
+    renderField([plain, oldOAuth, storedBrand], restBrand, null, visible);
+    fireEvent.click(screen.getByRole("combobox", { name: "Connector" }));
+    const labels = optionLabels().join("|");
+    expect(labels).toContain("Stripe");
+    expect(labels).not.toContain("Old sheet");
+    expect(labels).not.toContain("New sheet");
+  });
+
+  it("still offers a plain bearer connector under generic REST", () => {
+    renderField([plain], restBrand, null, visible);
+    fireEvent.click(screen.getByRole("combobox", { name: "Connector" }));
+    expect(optionLabels().join("|")).toContain("Stripe (rest_api)");
   });
 });

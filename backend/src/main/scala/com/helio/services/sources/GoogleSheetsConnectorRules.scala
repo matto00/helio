@@ -10,6 +10,11 @@ object GoogleSheetsConnectorRules {
 
   def isOAuth2(config: JsObject): Boolean = text(config, "authType").contains("oauth2")
 
+  /** HEL-2216 D4.3: the config names Google Sheets, by its OAuth provider or by its brand (both are `google_sheets`). Checked on a raw or
+   *  merged config before anything is stored, to decide whether the Sheets feature flag applies. */
+  def isSheets(config: JsObject): Boolean =
+    text(config, "oauthProvider").contains(GoogleSheetsApi.Provider) || text(config, "brand").contains(GoogleSheetsApi.Provider)
+
   def validate(kind: String, baseUrl: String, config: JsObject, hasCredential: Boolean, sheetsBaseUrl: String): Either[String, Unit] =
     if (!isOAuth2(config)) Right(())
     else if (kind != DataSourceKind.RestApi) Left(s"authType 'oauth2' requires a '${DataSourceKind.RestApi}' connector")

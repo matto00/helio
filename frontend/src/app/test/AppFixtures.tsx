@@ -81,6 +81,8 @@ export function renderApp(options: RenderAppOptions = {}) {
               avatarUrl: null,
               createdAt: "2026-01-01T00:00:00Z",
               tier: "owner" as const,
+              // HEL-2216 set-up: the shell's default user has the Sheets flag on (the round-trip specs are about Sheets).
+              features: { googleSheets: true },
             },
             status: "authenticated" as const,
             submitStatus: "idle" as const,

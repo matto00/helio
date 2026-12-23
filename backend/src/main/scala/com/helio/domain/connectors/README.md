@@ -190,7 +190,8 @@ Sheets is a `rest_api` Connector, not a new kind, and a `ConnectorBrandRegistry`
 pinned `defaultBaseUrl`, `oauthProvider` `google_sheets`, the generic `sheet` icon with `LogoUsage.NoThirdPartyMark`
 because Google's product icons need an approval form). Its tile opens `GoogleSheetsSourceForm`, and the MCP tool
 `create_google_sheets_data_source` creates the same connector and source. The flow is off in production for now
-(`GOOGLE_SHEETS_REDIRECT_URI` is unset), so Connect answers "Google Sheets is not available yet".
+(the `googleSheets` feature flag, `FeatureFlags.scala`, is off for every tier): the brand is left out of the list and the Sheets routes answer
+`403 FEATURE_OFF`. With the flag on and `HELIO_APP_URL` unset, Connect answers "Google Sheets is not available yet".
 
 1. Connector: `POST /api/connectors` with `baseUrl` `https://sheets.googleapis.com/v4` and
    `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.

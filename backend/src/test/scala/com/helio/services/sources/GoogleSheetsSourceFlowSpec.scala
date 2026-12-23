@@ -21,6 +21,7 @@ import com.helio.services.pipelines.PipelineRunService
 import com.helio.services.ServiceError
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.FeatureFlagTestSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -117,14 +118,15 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
     connectorRepo  = new ConnectorRepository(ctx, credentials)
     dataSourceRepo = new DataSourceRepository(ctx)
     grants         = new GoogleSheetsGrantRepository(ctx, credentials)
-    wiring         = GoogleSheetsTokenWiring.build(credentials, grants, stub, clock)
+    // HEL-2216 D2b: Sheets is off by default; this spec exercises Sheets, so it passes an explicit Sheets-on resolver as set-up.
+    wiring         = GoogleSheetsTokenWiring.build(credentials, grants, stub, clock, FeatureFlagTestSupport.sheetsOn, _ => Future.successful(Some(UserTier.Free)))
     val blocked = (host: String, addr: InetAddress) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
     driver = new RestApiConnectorDriver(
       connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentials), isBlocked = blocked,
       tokenSource = Some(wiring.tokenSource), sheetsBaseUrl = sheetsBase
     )
-    sourceService    = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo)
-    connectorService = new ConnectorEntityService(connectorRepo, isBlocked = blocked, sheetsBaseUrl = sheetsBase)
+    sourceService    = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo, featureGate = FeatureFlagTestSupport.sheetsOnGate)
+    connectorService = new ConnectorEntityService(connectorRepo, isBlocked = blocked, sheetsBaseUrl = sheetsBase, featureGate = FeatureFlagTestSupport.sheetsOnGate)
     runService = new PipelineRunService(
       new PipelineRepository(ctx, dataSourceRepo), new PipelineStepRepository(ctx), dataSourceRepo, new PipelineRunRepository(ctx),
       new PipelineRunCache(), registry = null, new LocalFileSystem(Paths.get("/")), connector = driver,

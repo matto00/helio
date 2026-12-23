@@ -1,5 +1,6 @@
 package com.helio.services.auth
 
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.api.protocols.auth.{MfaBackupCodesResponse, MfaConfirmRequest, MfaEnrollResponse, MfaReauthRequest, MfaStatusResponse, MfaVerifyRequest}
@@ -28,12 +29,14 @@ final class MfaService(
     // HEL-499: shared with AuthService; `None` leaves verify unthrottled (fixtures).
     loginThrottle: Option[LoginThrottle] = None,
     // HEL-1715: the session this service establishes returns the user with `emailVerification`.
-    emailVerification: EmailVerificationStates
+    emailVerification: EmailVerificationStates,
+    // HEL-2216: the process's one resolver; a fixture that passes none gets the shipped default (Sheets off).
+    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default
 )(implicit ec: ExecutionContext) {
 
   import MfaService._
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification)
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification, featureFlags)
 
   private def audit(
       actorUserId: Option[UserId],

@@ -58,6 +58,8 @@ const SKIP = new Set([
   "AuditEventsListQuery", // HEL-2047: query parameters read from raw `parameterMultiMap` (a repeated `sort` must be
   // seen and refused), not a JSON body, so no case class exists; AuditEventSortSeamSpec asserts the allow-list ==
   // shared-test-fixtures/audit-sort/sort-options.json == this schema's enums, replacing the case-class diff.
+  "UserFeatures", // HEL-2216: UserResponse.features is a Map[String, Boolean] (one key per flag), so no case class exists;
+  // FeatureFlagSeamSpec validates the real /me `features` against this schema and the committed fixtures.
   "UpdateShellPreferencesRequest", // HEL-1574: PATCH /api/users/me/preferences is validated from raw JSON
   // (an explicit unknown-key check; spray-json would ignore unknown fields), so no case class exists.
   "MoveDashboardFolderRequest", // HEL-1574: PUT /api/dashboards/:id/folder reads raw JSON because the

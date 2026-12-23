@@ -1,0 +1,24 @@
+FAIL src/features/sources/ui/AddSourceModal.reopenPending.test.tsx
+  ● AddSourceModal reopened on google_sheets before the brand list answers › shows no REST form while the list is pending, then the Sheets form once it answers
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      80 |     renderWithSheetsOn(<ReopenedModal />, undefined, "/sources");
+      81 |     await screen.findByRole("dialog");
+    > 82 |     expect(restFieldsShown()).toBe(false);
+         |                               ^
+      83 |     expect(screen.getByText("Loading…")).toBeInTheDocument();
+      84 |     expect(screen.queryByLabelText("Spreadsheet")).not.toBeInTheDocument();
+      85 |
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.reopenPending.test.tsx:82:31)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        5.488 s
+Ran all test suites matching AddSourceModal.reopenPending.
+Test results written to: ../openspec/changes/archive/2026-12-22-feature-flags-per-tier/evidence/red-reopen-pending-jest.json

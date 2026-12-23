@@ -1,5 +1,6 @@
 package com.helio.api.routes.auth
 
+import com.helio.domain.features.FeatureFlagResolver
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -29,14 +30,16 @@ final class BetaAccessRoutes(
     // HEL-1574: redeem returns the user with their saved preferences (shell layout) intact.
     preferenceRepo: Option[UserPreferenceRepository] = None,
     // HEL-1715: the redeemed user is returned with `emailVerification`.
-    emailVerification: EmailVerificationStates
+    emailVerification: EmailVerificationStates,
+    // HEL-2216: the process's one resolver; a fixture that passes none gets the shipped default (Sheets off).
+    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
 
   private implicit val ec: ExecutionContextExecutor = system.executionContext
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification)
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification, featureFlags)
 
   private def completeBetaAccessError(err: BetaAccessError): Route = err match {
     case e: BetaAccessError.EmailUnconfigured => complete(StatusCodes.ServiceUnavailable, ErrorResponse(e.message))

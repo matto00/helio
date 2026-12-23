@@ -1,0 +1,73 @@
+
+Running 32 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2213-fail-desktop-light-1798001577353-44654@example.test
+[HEL-1300 e2e] throwaway user: hel2181-arrows-1798001577353-2173@example.test
+  ✓   1 [dev] › e2e/hel2213-rest-connector-list-failure.spec.ts:33:9 › REST form, failed connector list, desktop light: failure + Retry, then the picker with the fields kept (8.8s)
+[HEL-1300 e2e] throwaway user: hel2213-fail-desktop-dark-1798001585454-39406@example.test
+  ✓   2 [dev] › e2e/hel2181-add-source-brand-tiles.spec.ts:30:7 › HEL-2181 add-source brand tiles › loads the brands (never connector-types) and arrows CSV, Manual, SQL keep focus, both themes (12.9s)
+[HEL-1300 e2e] throwaway user: hel2181-phone-1798001589579-55654@example.test
+  ✓   3 [dev] › e2e/hel2213-rest-connector-list-failure.spec.ts:33:9 › REST form, failed connector list, desktop dark: failure + Retry, then the picker with the fields kept (8.1s)
+[HEL-1300 e2e] throwaway user: hel2213-fail-phone-light-1798001593586-91523@example.test
+  ✓   5 [dev] › e2e/hel2213-rest-connector-list-failure.spec.ts:33:9 › REST form, failed connector list, phone light: failure + Retry, then the picker with the fields kept (7.5s)
+[HEL-1300 e2e] throwaway user: hel2213-fail-phone-dark-1798001601121-53285@example.test
+  ✓   4 [dev] › e2e/hel2181-add-source-brand-tiles.spec.ts:61:7 › HEL-2181 add-source brand tiles › 390px: every tile is visible and neither the picker nor the REST form scrolls sideways (11.6s)
+[HEL-1300 e2e] throwaway user: hel2216-tile-1798001601170-96473@example.test
+[HEL-2216 e2e] created user e3b4ab59-5b80-4973-9bb5-ebdbab5a9362; tier set for e3b4ab59-5b80-4973-9bb5-ebdbab5a9362
+  ✓   6 [dev] › e2e/hel2213-rest-connector-list-failure.spec.ts:33:9 › REST form, failed connector list, phone dark: failure + Retry, then the picker with the fields kept (7.9s)
+[HEL-1300 e2e] throwaway user: hel2213-empty-1798001609054-47037@example.test
+  ✓   7 [dev] › e2e/hel2216-feature-flag-sheets-tile.spec.ts:27:7 › HEL-2216 Google Sheets feature flag › a free user sees no Google Sheets tile; an owner-tier user sees it after a reload (8.7s)
+[HEL-1300 e2e] throwaway user: hel2225-rest-1798001609849-35739@example.test
+  ✓   8 [dev] › e2e/hel2213-rest-connector-list-failure.spec.ts:71:5 › REST form, a list that loaded and is empty: the empty state, no failure (7.2s)
+[HEL-1300 e2e] throwaway user: hel514-slow-desktop-1798001616299-72573@example.test
+  ✓   9 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:95:7 › HEL-2225 Add source forms show the row cap notice › REST: the notice is shown after the modal closes (8.7s)
+[HEL-1300 e2e] throwaway user: hel2225-sheets-1798001618533-51064@example.test
+  ✓  11 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:136:7 › HEL-2225 Add source forms show the row cap notice › Google Sheets: the notice is shown after the modal closes (9.3s)
+[HEL-1300 e2e] throwaway user: hel2225-bigquery-1798001627805-27359@example.test
+  ✓  10 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, desktop › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (11.6s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001627892-49697@example.test
+  ✓  12 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:156:7 › HEL-2225 Add source forms show the row cap notice › BigQuery: the notice is shown after the modal closes (6.3s)
+[HEL-1300 e2e] throwaway user: hel2225-layout-desktop-light-1798001634083-20145@example.test
+  ✓  13 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.1s)
+[HEL-1300 e2e] throwaway user: hel514-typing-desktop-1798001639972-34574@example.test
+  ✓  14 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:167:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, light (8.1s)
+[HEL-1300 e2e] throwaway user: hel2225-layout-desktop-dark-1798001642222-31711@example.test
+  ✓  16 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:167:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: desktop, dark (8.2s)
+[HEL-1300 e2e] throwaway user: hel2225-layout-phone-light-1798001650426-88648@example.test
+  ✓  15 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, desktop › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (11.3s)
+[HEL-1300 e2e] throwaway user: hel514-slow-phone-1798001651314-81154@example.test
+  ✓  17 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:167:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, light (7.8s)
+[HEL-1300 e2e] throwaway user: hel2225-layout-phone-dark-1798001658224-8583@example.test
+  ✓  18 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:21:9 › HEL-514 Google Sheets source, phone › after the return, Create waits for a slow connector list instead of claiming no connector (probe-confirmed defect) (10.8s)
+[HEL-1300 e2e] throwaway user: hel514-fail-phone-1798001662095-3980@example.test
+  ✓  19 [dev] › e2e/hel2225-add-source-row-cap-notice.spec.ts:167:11 › HEL-2225 Add source forms show the row cap notice › the notice toast fits and clears the nav: phone, dark (7.8s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1798001666046-24017@example.test
+  ✓  20 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, phone › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (11.2s)
+[HEL-1300 e2e] throwaway user: hel514-typing-phone-1798001673318-26752@example.test
+  ✓  21 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (13.5s)
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1798001679542-35468@example.test
+  ✓  22 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:113:9 › HEL-514 Google Sheets source, phone › failed list, user typing elsewhere during Retry keeps focus; after Retry the connector message goes with the pick and Create works (11.3s)
+[HEL-1300 e2e] throwaway user: hel514-trip-desktop-1798001684653-2695@example.test
+  ✓  23 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (8.9s)
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1798001688441-57623@example.test
+  ✓  25 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (9.5s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1798001697923-47436@example.test
+  ✓  26 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (13.3s)
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1798001711277-27558@example.test
+  ✓  24 [dev] › e2e/hel514-google-sheets-return.spec.ts:25:9 › HEL-514 Google Sheets source, desktop › round trip: values return after Google, a failed read offers Reconnect, a good read closes (31.8s)
+[HEL-1300 e2e] throwaway user: hel514-trip-phone-1798001716490-15528@example.test
+  ✓  27 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (8.6s)
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1798001719906-44280@example.test
+  ✓  29 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (8.6s)
+  ✓  28 [dev] › e2e/hel514-google-sheets-return.spec.ts:25:9 › HEL-514 Google Sheets source, phone › round trip: values return after Google, a failed read offers Reconnect, a good read closes (27.6s)
+[HEL-1300 e2e] throwaway user: hel514-owner-a-1798001744093-20530@example.test
+[HEL-1300 e2e] throwaway user: hel514-owner-b-1798001751231-54464@example.test
+  ✓  30 [dev] › e2e/hel514-google-sheets-return.spec.ts:103:7 › HEL-514 Google Sheets source, ownership and API › a record saved by one user is not shown to a second user on the same tab (9.5s)
+[HEL-1300 e2e] throwaway user: hel514-disconnect-1798001753569-91326@example.test
+  ✓  31 [dev] › e2e/hel514-google-sheets-return.spec.ts:135:7 › HEL-514 Google Sheets source, ownership and API › disconnect is a real 204 and the form returns to the connect state (7.1s)
+[HEL-1300 e2e] throwaway user: hel514-api-1798001760654-60470@example.test
+  ✓  32 [dev] › e2e/hel514-google-sheets-return.spec.ts:161:7 › HEL-514 Google Sheets source, ownership and API › API: a Sheets source created with no grant exists and carries the read failure (2.6s)
+userCleanup: removed 0 of 33 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 33 recorded throwaway user(s)
+
+  32 passed (3.1m)

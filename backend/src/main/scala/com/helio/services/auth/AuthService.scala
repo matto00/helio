@@ -1,5 +1,6 @@
 package com.helio.services.auth
 
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.telemetry.ProductEventService
@@ -65,12 +66,14 @@ final class AuthService(
     verifyPassword: (String, String) => Boolean = AuthService.bcryptVerify,
     // HEL-1715: issues the sign-up verification link, sends the welcome email for a new Google account, and supplies the wire
     // `emailVerification`; `None` (fixtures) keeps today's behaviour: no mail, field omitted.
-    emailVerification: Option[EmailVerificationService] = None
+    emailVerification: Option[EmailVerificationService] = None,
+    // HEL-2216: the process's one resolver (`ApiRoutes` forwards it); a fixture that passes none gets the shipped default (Sheets off).
+    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default
 )(implicit ec: ExecutionContext) {
 
   import AuthService._
 
-  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification.getOrElse(EmailVerificationStates.NotTracked))
+  private val userResponses = new UserResponseAssembler(preferenceRepo, emailVerification.getOrElse(EmailVerificationStates.NotTracked), featureFlags)
   private val googleResolver = new GoogleSignInResolver(userRepo, tierConfig)
 
   /** HEL-477: `actorUserId = None` for a failed login (no established

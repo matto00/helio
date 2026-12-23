@@ -10,6 +10,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.sources.{ConnectorCompletionService, ConnectorEntityService}
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
+import com.helio.testsupport.FeatureFlagTestSupport
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -67,7 +68,8 @@ class GoogleSheetsConnectorRoutesSpec extends AnyWordSpec with Matchers with Hel
 
   private def routes: Route = {
     implicit val ec: ExecutionContext = routeEc
-    new ConnectorEntityRoutes(new ConnectorEntityService(connectorRepo), user)(typedSystem).routes
+    // HEL-2216 D2b: Sheets is off by default; this spec exercises Sheets connectors, so it passes an explicit Sheets-on gate as set-up.
+    new ConnectorEntityRoutes(new ConnectorEntityService(connectorRepo, featureGate = FeatureFlagTestSupport.sheetsOnGate), user)(typedSystem).routes
   }
 
   private val sheetsConfig = JsObject("authType" -> JsString("oauth2"), "oauthProvider" -> JsString("google_sheets"))

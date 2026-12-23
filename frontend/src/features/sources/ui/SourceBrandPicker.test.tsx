@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 
-import { FALLBACK_CONNECTOR_BRANDS } from "../../connectors/connectorBrands";
+import brandsOn from "../../../../../shared-test-fixtures/connector-brands/brands.json";
+import { FALLBACK_CONNECTOR_BRANDS, type ConnectorBrand } from "../../connectors/connectorBrands";
 import { SourceBrandPicker } from "./SourceBrandPicker";
 
 const EXPECTED_LABELS = [
@@ -19,7 +20,8 @@ describe("SourceBrandPicker (HEL-2181)", () => {
   it("renders 9 tiles in the pre-brand order, BigQuery then Google Sheets last, with the same labels, as one named radiogroup", () => {
     render(
       <SourceBrandPicker
-        brands={FALLBACK_CONNECTOR_BRANDS}
+        // HEL-2216 D2b set-up: the full list (Sheets on), not the fallback, which no longer carries Sheets.
+        brands={brandsOn as ConnectorBrand[]}
         value="rest_api"
         onChange={jest.fn()}
       />,

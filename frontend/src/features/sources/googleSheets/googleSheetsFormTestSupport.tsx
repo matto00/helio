@@ -3,6 +3,7 @@
 import { fireEvent, screen } from "@testing-library/react";
 
 import { renderWithStore } from "../../../test/renderWithStore";
+import { SHEETS_ON } from "../../../test/sheetsOn";
 import { fetchConnectors } from "../../connectors/services/connectorEntityService";
 import type { ConnectorBrand } from "../../connectors/connectorBrands";
 import type { Connector } from "../../connectors/types/connector";
@@ -40,6 +41,8 @@ export const URL_INPUT = "https://docs.google.com/spreadsheets/d/abc_123-X/edit#
 
 export function renderForm(
   props: Partial<React.ComponentProps<typeof GoogleSheetsSourceForm>> = {},
+  // HEL-2216 set-up: the client checks the Sheets flag before it shows the grant panel; the form specs are about Sheets, so the user has it on.
+  features: Record<string, boolean> = { ...SHEETS_ON },
 ) {
   const onCreated = jest.fn();
   const onClose = jest.fn();
@@ -67,6 +70,7 @@ export function renderForm(
           avatarUrl: null,
           createdAt: "2026-01-01T00:00:00Z",
           tier: "free",
+          features,
         },
       },
     },

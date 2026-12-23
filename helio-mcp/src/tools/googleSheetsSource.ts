@@ -26,7 +26,9 @@ export const GOOGLE_SHEETS_SOURCE_DESCRIPTION =
   "`rowCapNotice` says when the sheet holds more rows than are read. Reads use the user's own Google grant, which can only be made in the " +
   "Helio web app (Add source, Google Sheets, Connect): when the first read fails and the user has no grant, the result carries a `note` " +
   "saying so. Relay that to the user: an agent cannot make the grant. After they connect, refresh the source. Read-only: the tool never " +
-  "writes to the sheet.";
+  "writes to the sheet. Google Sheets is a feature flag, off unless Helio turns it on for the user's account tier: when it is off the " +
+  "backend refuses this tool's connector and source creates with 403 `FEATURE_OFF` and the tool reports that refusal as an error; tell " +
+  "the user Google Sheets is not available for their account, and do not retry.";
 
 export const googleSheetsSourceSchema = {
   name: z.string().min(1),
@@ -37,8 +39,8 @@ export const googleSheetsSourceSchema = {
 
 const NO_GRANT_NOTE =
   "No Google account is connected for Sheets yet, so the source could not read the sheet. Ask the user to connect Google Sheets in the " +
-  "Helio web app (Add source, Google Sheets, Connect), then refresh this source. An agent cannot make the grant. Google Sheets may be off " +
-  'on this Helio server for now: if Connect answers "Google Sheets is not available yet", the user cannot connect until it is turned on.';
+  "Helio web app (Add source, Google Sheets, Connect), then refresh this source. An agent cannot make the grant. If Connect is missing or " +
+  'answers "Google Sheets is not available yet", Google Sheets is off for this account or server, and the user cannot connect until it is turned on.';
 
 export function registerGoogleSheetsSourceTool(server: McpServer, api: HelioApi): void {
   server.registerTool(

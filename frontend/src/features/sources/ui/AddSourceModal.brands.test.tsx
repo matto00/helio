@@ -1,7 +1,9 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 
-import { FALLBACK_CONNECTOR_BRANDS } from "../../connectors/connectorBrands";
-import { renderWithStore } from "../../../test/renderWithStore";
+import brandsOn from "../../../../../shared-test-fixtures/connector-brands/brands.json";
+import { FALLBACK_CONNECTOR_BRANDS, type ConnectorBrand } from "../../connectors/connectorBrands";
+// HEL-2216 set-up: the client shows the Sheets tile only for a user the flag is on for, so these specs render as one.
+import { renderWithSheetsOn as renderWithStore } from "../../../test/sheetsOn";
 import { listConnectorBrands as listConnectorBrandsRequest } from "../services/connectorService";
 import { inferFromJson as inferFromJsonRequest } from "../services/dataSourceService";
 import * as grantService from "../googleSheets/googleSheetsGrantService";
@@ -89,7 +91,8 @@ describe("AddSourceModal brand picker (HEL-2181)", () => {
 
   describe("the Google Sheets brand (HEL-514 3.4)", () => {
     beforeEach(() => {
-      listConnectorBrandsMock.mockResolvedValue([...FALLBACK_CONNECTOR_BRANDS]);
+      // HEL-2216 D2b set-up: the server's list for a user Sheets is ON for (the fallback no longer carries it).
+      listConnectorBrandsMock.mockResolvedValue(brandsOn as ConnectorBrand[]);
     });
 
     it("selecting the tile shows the Sheets form and its own Create, with no Preview schema footer", async () => {
@@ -195,17 +198,18 @@ describe("AddSourceModal brand picker (HEL-2181)", () => {
     });
   });
 
-  it("keeps the 9 fallback tiles when the brand fetch fails", async () => {
+  // HEL-2216 task 3.2: the fallback no longer carries Google Sheets, so it is 8 tiles (it was 9).
+  it("keeps the 8 fallback tiles when the brand fetch fails", async () => {
     listConnectorBrandsMock.mockRejectedValueOnce(new Error("network error"));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
     await waitFor(() => expect(listConnectorBrandsMock).toHaveBeenCalled());
-    expect(screen.getAllByRole("radio")).toHaveLength(9);
+    expect(screen.getAllByRole("radio")).toHaveLength(8);
   });
 
-  it("renders the 9 fallback tiles before the fetch resolves", () => {
+  it("renders the 8 fallback tiles before the fetch resolves", () => {
     listConnectorBrandsMock.mockReturnValueOnce(new Promise(() => {}));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    expect(screen.getAllByRole("radio")).toHaveLength(9);
+    expect(screen.getAllByRole("radio")).toHaveLength(8);
   });
 
   it("shows the BigQuery form, with no Preview schema footer, for the BigQuery tile", async () => {

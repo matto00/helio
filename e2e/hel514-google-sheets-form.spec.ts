@@ -1,9 +1,9 @@
 import { expect, test } from "@playwright/test";
 
-import { registerAndLogin } from "./support/auth";
 import { THEMES } from "./support/hel2034-spacing";
 import {
   AUTH,
+  registerSheetsOwner,
   SHEET_URL,
   VIEWPORTS,
   createSheetsConnector,
@@ -22,7 +22,7 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `nogrant-${vp.name}` });
+      await registerSheetsOwner(page, request, { ...AUTH, label: `nogrant-${vp.name}` });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       for (const theme of THEMES) {
@@ -46,7 +46,7 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `keys-${vp.name}` });
+      await registerSheetsOwner(page, request, { ...AUTH, label: `keys-${vp.name}` });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: true });
@@ -86,7 +86,7 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(120_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `detached-${vp.name}` });
+      await registerSheetsOwner(page, request, { ...AUTH, label: `detached-${vp.name}` });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       await stubGoogle(page, { on: true });
