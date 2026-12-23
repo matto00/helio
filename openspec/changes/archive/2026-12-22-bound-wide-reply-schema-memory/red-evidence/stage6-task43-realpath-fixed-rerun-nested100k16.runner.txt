@@ -1,0 +1,120 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaReplyFixedHeapSpec:
+[info] wide replies at the ticket's concurrency, through the fixed infer path
+04:26:14,510 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+04:26:14,510 |-INFO in ch.qos.logback.classic.util.ContextInitializer@ec0fd3e - No custom configurators were discovered as a service.
+04:26:14,510 |-INFO in ch.qos.logback.classic.util.ContextInitializer@ec0fd3e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:26:14,510 |-INFO in ch.qos.logback.classic.util.ContextInitializer@ec0fd3e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+04:26:14,512 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+04:26:14,513 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+04:26:14,548 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+04:26:14,550 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4e06ad9d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+04:26:14,550 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+04:26:14,552 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+04:26:14,553 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4e06ad9d - value "plain" substituted for "${LOG_APPENDER}"
+04:26:14,553 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+04:26:14,553 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+04:26:14,553 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+04:26:14,556 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+04:26:14,567 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+04:26:14,567 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+04:26:14,567 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+04:26:14,567 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4e06ad9d - value "INFO" substituted for "${LOG_LEVEL}"
+04:26:14,567 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+04:26:14,567 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4e06ad9d - value "plain" substituted for "${LOG_APPENDER}"
+04:26:14,567 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+04:26:14,567 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@21495289 - End of configuration.
+04:26:14,567 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@35b2f1dc - Registering current configuration as safe fallback point
+04:26:14,569 |-INFO in ch.qos.logback.classic.util.ContextInitializer@ec0fd3e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+04:26:14.572 INFO  [schema-fixed-heap-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+Uncaught error from thread [schema-fixed-heap-pekko.actor.default-dispatcher-3]: Java heap space, shutting down JVM since 'pekko.jvm-exit-on-fatal-error' is enabled for ActorSystem[schema-fixed-heap]
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOfRange(Arrays.java:3856)
+	at java.base/java.lang.StringUTF16.compress(StringUTF16.java:241)
+	at java.base/java.lang.String.<init>(String.java:4785)
+	at java.base/java.lang.String.<init>(String.java:1496)
+	at java.base/java.lang.StringBuilder.toString(StringBuilder.java:475)
+	at scala.collection.StringOps$.updated$extension(StringOps.scala:556)
+	at scala.collection.StringOps$.capitalize$extension(StringOps.scala:729)
+	at com.helio.domain.engine.SchemaInferenceEngine$.word$1(SchemaInferenceEngine.scala:113)
+	at com.helio.domain.engine.SchemaInferenceEngine$.displayName(SchemaInferenceEngine.scala:122)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$fieldsOver$5(SchemaInferenceEngine.scala:188)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f459da40.apply(Unknown Source)
+	at scala.collection.immutable.List.map(List.scala:251)
+	at scala.collection.immutable.List.map(List.scala:79)
+	at com.helio.domain.engine.SchemaInferenceEngine$.fieldsOver(SchemaInferenceEngine.scala:184)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$inferFromObjects$2(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f462a030.apply(Unknown Source)
+	at com.helio.domain.connectors.UnitSchemaCharge.$anonfun$around$1(SchemaUnit.scala:37)
+	at com.helio.domain.connectors.UnitSchemaCharge$$Lambda/0x00007ff6f462a2f0.apply(Unknown Source)
+	at scala.util.Either.map(Either.scala:390)
+	at com.helio.domain.connectors.UnitSchemaCharge.around(SchemaUnit.scala:35)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$inferFromObjects$1(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f4629c60.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.engine.SchemaInferenceEngine$.inferFromObjects(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$.fromJson(SchemaInferenceEngine.scala:18)
+	at com.helio.domain.engine.SchemaInferenceEngine$.inferSchemaFromRows(SchemaInferenceEngine.scala:37)
+	at com.helio.domain.connectors.RestApiConnectorDriver.$anonfun$inferSchemaEphemeral$8(RestApiConnectorDriver.scala:376)
+	at com.helio.domain.connectors.RestApiConnectorDriver$$Lambda/0x00007ff6f4626950.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.RestApiConnectorDriver.$anonfun$inferSchemaEphemeral$7(RestApiConnectorDriver.scala:376)
+	at com.helio.domain.connectors.RestApiConnectorDriver$$Lambda/0x00007ff6f4625578.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+Uncaught error from thread [schema-fixed-heap-pekko.actor.default-dispatcher-10]: Java heap space, shutting down JVM since 'pekko.jvm-exit-on-fatal-error' is enabled for ActorSystem[schema-fixed-heap]
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.lang.StringUTF16.toLowerCase(StringUTF16.java:995)
+	at java.base/java.lang.String.toLowerCase(String.java:3629)
+	at java.base/java.lang.String.toLowerCase(String.java:3652)
+	at com.helio.domain.engine.SchemaInferenceEngine$.word$1(SchemaInferenceEngine.scala:113)
+	at com.helio.domain.engine.SchemaInferenceEngine$.displayName(SchemaInferenceEngine.scala:122)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$fieldsOver$5(SchemaInferenceEngine.scala:188)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f459da40.apply(Unknown Source)
+	at scala.collection.immutable.List.map(List.scala:251)
+	at scala.collection.immutable.List.map(List.scala:79)
+	at com.helio.domain.engine.SchemaInferenceEngine$.fieldsOver(SchemaInferenceEngine.scala:184)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$inferFromObjects$2(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f462a030.apply(Unknown Source)
+	at com.helio.domain.connectors.UnitSchemaCharge.$anonfun$around$1(SchemaUnit.scala:37)
+	at com.helio.domain.connectors.UnitSchemaCharge$$Lambda/0x00007ff6f462a2f0.apply(Unknown Source)
+	at scala.util.Either.map(Either.scala:390)
+	at com.helio.domain.connectors.UnitSchemaCharge.around(SchemaUnit.scala:35)
+	at com.helio.domain.engine.SchemaInferenceEngine$.$anonfun$inferFromObjects$1(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$$$Lambda/0x00007ff6f4629c60.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.engine.SchemaInferenceEngine$.inferFromObjects(SchemaInferenceEngine.scala:159)
+	at com.helio.domain.engine.SchemaInferenceEngine$.fromJson(SchemaInferenceEngine.scala:18)
+	at com.helio.domain.engine.SchemaInferenceEngine$.inferSchemaFromRows(SchemaInferenceEngine.scala:37)
+	at com.helio.domain.connectors.RestApiConnectorDriver.$anonfun$inferSchemaEphemeral$8(RestApiConnectorDriver.scala:376)
+	at com.helio.domain.connectors.RestApiConnectorDriver$$Lambda/0x00007ff6f4626950.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.RestApiConnectorDriver.$anonfun$inferSchemaEphemeral$7(RestApiConnectorDriver.scala:376)
+	at com.helio.domain.connectors.RestApiConnectorDriver$$Lambda/0x00007ff6f4625578.apply(Unknown Source)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.RestApiConnectorDriver.$anonfun$inferSchemaEphemeral$6(RestApiConnectorDriver.scala:374)
+	at com.helio.domain.connectors.RestApiConnectorDriver$$Lambda/0x00007ff6f452e9b8.apply(Unknown Source)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+[error] java.lang.RuntimeException: Forked test process exited with code 255
+[error] 	at sbt.React.notifyExit(ForkTests.scala:203)
+[error] 	at sbt.internal.WorkerProxy.$init$$$anonfun$1$$anonfun$1(WorkerExchange.scala:197)
+[error] 	at scala.runtime.function.JProcedure1.apply(JProcedure1.java:15)
+[error] 	at scala.runtime.function.JProcedure1.apply(JProcedure1.java:10)
+[error] 	at scala.collection.IterableOnceOps.foreach(IterableOnce.scala:632)
+[error] 	at scala.collection.IterableOnceOps.foreach$(IterableOnce.scala:336)
+[error] 	at scala.collection.AbstractIterable.foreach(Iterable.scala:941)
+[error] 	at sbt.internal.WorkerProxy.$init$$$anonfun$1(WorkerExchange.scala:197)
+[error] 	at java.base/java.lang.Thread.run(Thread.java:1583)
+[error] (Test / testSelected) Forked test process exited with code 255
+[error] elapsed time: 17 s, cache 100%, 29 disk cache hits

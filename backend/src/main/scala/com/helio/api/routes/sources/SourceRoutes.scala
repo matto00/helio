@@ -1,13 +1,15 @@
 package com.helio.api.routes.sources
 
 import com.helio.api.http.BodyDecodeErrors
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.sources.BigQueryCreateSourceRequest
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
 import spray.json._
@@ -20,7 +22,9 @@ import scala.util.{Failure, Success, Try}
  *  all logic in [[SourceService]]. */
 final class SourceRoutes(
     sourceService: SourceService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-2215 D3: where this route gets the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -48,8 +52,11 @@ final class SourceRoutes(
             } else if (typeStr == DataSourceKind.Sql) {
               Try(json.convertTo[SqlCreateSourceRequest]) match {
                 case Success(request) =>
-                  ServiceResponse.run(sourceService.createSql(request, user)) { resp =>
-                    StatusCodes.Created -> resp
+                  // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
+                  schemaHold(schemaUnits, user.id.value) { unit =>
+                    ServiceResponse.run(sourceService.createSql(request, user, unit)) { resp =>
+                      SchemaResponse(StatusCodes.Created, SchemaShells.created(resp))
+                    }
                   }
                 case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
@@ -69,8 +76,11 @@ final class SourceRoutes(
                     )
                   )
                 case Success(request) =>
-                  ServiceResponse.run(sourceService.createRest(request, user)) { resp =>
-                    StatusCodes.Created -> resp
+                  // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
+                  schemaHold(schemaUnits, user.id.value) { unit =>
+                    ServiceResponse.run(sourceService.createRest(request, user, unit)) { resp =>
+                      SchemaResponse(StatusCodes.Created, SchemaShells.created(resp))
+                    }
                   }
                 case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }

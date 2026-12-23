@@ -5,6 +5,7 @@ import com.helio.services.ServiceError
 import com.helio.services.dashboards.DashboardAccessMessages
 import com.helio.api.protocols.dashboards.{CreateDashboardRequest, DashboardResponse}
 import com.helio.api.protocols.patchsets.Edit
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, OutputKind, PipelineId, ResourceAccess}
 import PatchSetApplyServiceJson._
 import spray.json.JsonReader
@@ -42,7 +43,8 @@ private[services] object PatchSetApplyResolvers {
   def resolveAll(
       edits: Vector[Edit],
       user: AuthenticatedUser,
-      ctx: PatchSetApplyContext
+      ctx: PatchSetApplyContext,
+      unit: SchemaUnit
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, Vector[ResolvedEdit]]] = {
     // HEL-1722 D7: pipelines whose step graph an EARLIER edit of this set changes. Every edit here is judged against the STORED graph
     // (apply runs this pass too, then forwards edits one at a time), so a later step edit on such a pipeline skips its graph-dependent
@@ -54,7 +56,7 @@ private[services] object PatchSetApplyResolvers {
           PatchSetRefs.checkDefinition(edit, index, refs) match {
             case Left(err) => Future.successful(Left(err))
             case Right(_) =>
-              resolveEdit(edit, index, user, ctx, refs, touched).flatMap {
+              resolveEdit(edit, index, user, ctx, unit, refs, touched).flatMap {
                 case Left(err) => Future.successful(Left(err))
                 case Right(resolved) =>
                   val tagged = resolved.copy(ref = edit.target.ref)
@@ -75,6 +77,7 @@ private[services] object PatchSetApplyResolvers {
       index: Int,
       user: AuthenticatedUser,
       ctx: PatchSetApplyContext,
+      unit: SchemaUnit,
       refs: PatchSetRefs,
       touched: Set[String]
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
@@ -102,7 +105,7 @@ private[services] object PatchSetApplyResolvers {
       // reaches here) -- an unmatched fallthrough case below covers it.
       case ("pipeline", "update")     => resolvePipelineUpdate(edit, index, user, ctx)
       case ("pipeline", "delete")     => resolvePipelineDelete(edit, index, user, ctx)
-      case ("pipeline", "create")     => resolvePipelineCreate(edit, index, user, ctx)
+      case ("pipeline", "create")     => resolvePipelineCreate(edit, index, user, ctx, unit)
       case ("pipelineStep", "update") => resolvePipelineStepUpdate(edit, index, user, ctx, touched)
       case ("pipelineStep", "delete") => resolvePipelineStepDelete(edit, index, user, ctx)
       case ("pipelineStep", "create") => resolvePipelineStepCreate(edit, index, user, ctx, touched)

@@ -1,6 +1,7 @@
 package com.helio.infrastructure.persistence.pipelines
 
 import com.helio.domain.model._
+import com.helio.infrastructure.persistence.sources.StoredSchemaTypeWarnings
 import slick.jdbc.PostgresProfile.api._
 
 import java.time.Instant
@@ -113,6 +114,39 @@ private[pipelines] trait PipelineLastRunOps { self: PipelineRepository =>
     ctx.withSystemContext(
       pipelinesTable.filter(_.id === id.value).map(_.lastSourceSchema).update(Some(schemaJson))
     ).map(_ => ())
+
+  /** HEL-2215 D8: the schema-drift baseline copied in ONE statement from the pipeline owner's view of the source (a source the owner does not own, or
+    * that is missing, gives `[]`), normalised exactly as `schemaFieldJsonFormat` reading and `compactPrint` writing would: legacy types `number`/`double`
+    * to `float`, `long` to `integer`, `date` to `timestamp`; a type outside `DataFieldType.CanonicalWireValues` to `string`; only `name`, `type` and a
+    * boolean `nullable` kept, in element order. A stored column that is not an array of objects with a string `name` and `type` writes nothing (the
+    * old path's parse failure). `ownerRun` is the owner's own run (user context, the owner-scoped write of [[updateLastSourceSchema]]); otherwise an
+    * editor's admitted run writes privileged, as [[updateLastSourceSchemaInternal]] does. No stored column is read into the backend. */
+  def copyLastSourceSchemaBaseline(id: PipelineId, sourceId: DataSourceId, sourceOwner: UserId, ownerRun: Option[AuthenticatedUser]): Future[Unit] = {
+    val ownerText = sourceOwner.value
+    val canonical = DataFieldType.CanonicalWireValues.map(v => s"'$v'").mkString(",")
+    val anyOwner   = ownerRun.isEmpty
+    val writerText = ownerRun.map(_.id.value).getOrElse(ownerText)
+    val update =
+      sqlu"""WITH src AS (SELECT inferred_schema AS s FROM data_sources WHERE id = ${sourceId.value} AND owner_id = ${ownerText}::uuid),
+            ok AS (SELECT s FROM src WHERE jsonb_typeof(s) = 'array' AND NOT EXISTS (
+              SELECT 1 FROM jsonb_array_elements(s) e(v) WHERE jsonb_typeof(v) <> 'object'
+                OR jsonb_typeof(v->'name') IS DISTINCT FROM 'string' OR jsonb_typeof(v->'type') IS DISTINCT FROM 'string')),
+            norm AS (SELECT COALESCE((SELECT jsonb_agg(
+                jsonb_build_object('name', e.v->'name', 'type', CASE WHEN x.c IN (#$canonical) THEN x.c ELSE 'string' END)
+                || CASE WHEN jsonb_typeof(e.v->'nullable') = 'boolean' THEN jsonb_build_object('nullable', e.v->'nullable') ELSE '{}'::jsonb END
+                ORDER BY e.ord)
+              FROM jsonb_array_elements((SELECT s FROM ok)) WITH ORDINALITY e(v, ord),
+              LATERAL (SELECT CASE e.v->>'type' WHEN 'number' THEN 'float' WHEN 'double' THEN 'float' WHEN 'long' THEN 'integer'
+                              WHEN 'date' THEN 'timestamp' ELSE e.v->>'type' END AS c) x), '[]'::jsonb) AS s)
+            UPDATE pipelines p SET last_source_schema = CASE WHEN EXISTS (SELECT 1 FROM src) THEN (SELECT s FROM norm) ELSE '[]'::jsonb END
+            WHERE p.id = ${id.value} AND (${anyOwner} OR p.owner_id = ${writerText}::uuid) AND (NOT EXISTS (SELECT 1 FROM src) OR EXISTS (SELECT 1 FROM ok)) """
+    // the unknown-type WARN the parse of the stored column used to log (D8), from the elements the database reports (name and raw type only)
+    val withWarn = StoredSchemaTypeWarnings.offenders(sourceId.value, Some(ownerText)).flatMap { found =>
+      StoredSchemaTypeWarnings.log(found)
+      update
+    }
+    ownerRun.fold(ctx.withSystemContext(withWarn))(user => ctx.withUserContext(user.id.value)(withWarn)).map(_ => ())
+  }
 
   /** HEL-1516 (design.md D1): the schema-drift baseline keyed by an already-authorized pipeline id, read as the pipeline
     * owner sees it -- the read counterpart of [[updateLastSourceSchemaInternal]]. `None`: no baseline yet, or no such

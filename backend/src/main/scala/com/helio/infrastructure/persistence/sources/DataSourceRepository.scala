@@ -40,6 +40,16 @@ class DataSourceRepository(
 
   private[sources] val referenceRepo = new DataSourceReferenceRepository(ctx)
 
+  /** HEL-2215: a row's columns EXCEPT `inferred_schema` (a Sleeper-sized column parses to ~375 MiB), and the `DataSource` built from them with the
+   *  caller's vector in the column's place. */
+  private[sources] def withoutSchema(q: Query[DataSourceTable, DataSourceRow, Seq]) =
+    q.map(r => (r.id, r.name, r.sourceType, r.config, r.createdAt, r.updatedAt, r.ownerId, r.tag, r.pagingWarning, r.pagingObservedAt))
+
+  private[sources] def domainWithSchema(
+      t: (String, String, String, String, Instant, Instant, UUID, Option[String], Option[String], Option[Instant]),
+      schema: Vector[SchemaField]
+  ): DataSource = rowToDomain(DataSourceRow(t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, schema, t._9, t._10))
+
   // HEL-822 design.md Decision 6 revised (CR5): once-per-process `warn` logging for a
   // sentinel-decoded row, keyed by source id, to avoid log-spamming every list call.
   private val warnedRowIds = ConcurrentHashMap.newKeySet[String]()

@@ -1,0 +1,37 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParseEstimateFitSpec:
+[info] estimateParseBytes
+[info] - should cover 1.10x the measured parse-plus-count live set of every measured shape
+[info] - should refuse as too dense the one wide object that no longer fits (930,000 keys, 8.0 MiB), and admit 700,000 keys on an empty pool
+[info] - should price a disjoint-rows body, as the scan of its bytes reports it, at 1.10x of what it holds (the column count holds every distinct key, not the widest object's) *** FAILED ***
+[info]   25000 rows x 28 distinct keys, live 186.2 MiB: 136.9861192703247 was not greater than or equal to 204.82 (ParseEstimateFitSpec.scala:68)
+[info] - should never price a shape below the HEL-1961 formula
+[info] - should leave a shape whose widest object is small as the HEL-1961 formula prices it, within the width term
+[info] JsonValueScan.scanWide
+[info] - should report the keys of the widest single object, not the total
+[info] - should count a key of a sibling object after a closed nested one against the parent
+[info] - should report none for arrays, scalars and the empty object
+[info] - should ignore braces and colons inside strings
+[info] - should agree with scan on values and keys
+[info] - should report the distinct keys of the widest nesting depth: rows that repeat their keys count each once, rows that share none count them all *** FAILED ***
+[info]   2 was not equal to 4 (ParseEstimateFitSpec.scala:113)
+[info] - should stay bounded on a body nested far deeper than its stack, and over-state a width, never under-state it
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 549 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 10, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ParseEstimateFitSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

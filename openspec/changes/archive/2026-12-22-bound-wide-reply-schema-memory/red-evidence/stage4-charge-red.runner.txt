@@ -1,0 +1,23 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaInferenceChargeSpec.scala:15:41: not found: type SchemaCharge
+[error]   private final class Recording extends SchemaCharge {
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaInferenceChargeSpec.scala:29:68: too many arguments (found 2, expected 1) for method inferSchemaFromRows: (rows: Vector[spray.json.JsValue]): Either[String,com.helio.domain.model.InferredSchema]
+[error]       val out    = SchemaInferenceEngine.inferSchemaFromRows(rows, charge)
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaInferenceChargeSpec.scala:35:24: not found: type SchemaCharge
+[error]       val refuse = new SchemaCharge {
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/engine/SchemaInferenceChargeSpec.scala:43:24: not found: type SchemaCharge
+[error]       val charge = new SchemaCharge {
+[error]                        ^
+[error] four errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.engine.SchemaInferenceChargeSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.engine.SchemaInferenceChargeSpec
+[error] Available tests:

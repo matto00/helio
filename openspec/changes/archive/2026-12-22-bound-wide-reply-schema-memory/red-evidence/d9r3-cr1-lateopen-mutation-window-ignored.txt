@@ -1,0 +1,30 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaUnitsLateOpenSpec:
+[info] a unit opened late in a request
+[info] - should be refused busy before the request timeout: 15 s into a 20 s request it waits the 4 s that are left, not 10 s *** FAILED ***
+[info]   a unit 15 s into a 20 s request took 10004 ms to refuse (4 s are left before the request timeout, minus the 1 s margin = 4,000 ms at most): 10004 was greater than or equal to 3000, but 10004 was not less than 5500 (SchemaUnitsLateOpenSpec.scala:40)
+[info] - should be refused busy at once when the request has no time left (19.5 s into a 20 s request) *** FAILED ***
+[info]   10000 was not less than 1500 (SchemaUnitsLateOpenSpec.scala:55)
+[info] - should count the wait from the request's start on a converse tool call too, against that route's own (270 s) timeout
+[info] SchemaUnits.open
+[info] - should take the request window the caller gives it *** FAILED ***
+[info]   10000 was not less than 1500 (SchemaUnitsLateOpenSpec.scala:89)
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 31 seconds, 491 milliseconds.
+[info] Total number of tests run: 4
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SchemaUnitsLateOpenSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 33 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,0 +1,5 @@
+== SchemaHeldSetMeasure maxHeap=2048 MiB java=21.0.13.0.3
+HELD infer status=200 heldLiveHeapMiB=99.4 unitChargedMiB=157.7 heldBytesSleeperMiB=156.1 ratio(charge/held)=1.59
+HELD create status=201 heldLiveHeapMiB=121.4 unitChargedMiB=157.7 heldBytesSleeperMiB=156.1 ratio(charge/held)=1.30
+APPLY Sleeper: status=422 body={"code":"STEP_CONFIG_INVALID","message":"Pipeline execution failed at step root (root): Pipeline run memory limit reached: a finished row would be 18268475 characters wide as JSON, more than 2000000. Shorten the text in the row, or drop its widest columns.","r
+APPLY Sleeper: unitPeakMiB=327.6 refusals=0 unitInUseAfterMiB=0.0

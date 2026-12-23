@@ -129,7 +129,8 @@ private[pipelines] final class PipelineRunSupport(
   private[pipelines] def resolveAllRootDataSourcesInternal(pipelineId: PipelineId): Future[Vector[(String, DataSource)]] =
     pipelineRepo.listRootDataSourceIdsInternal(pipelineId).flatMap { rootDsIds =>
       Future.sequence(rootDsIds.map { case (rootId, dsId) =>
-        dataSourceRepo.findByIdInternal(dsId).map(dsOpt => (rootId.value, dsOpt))
+        // HEL-2215 D8: a run reads no root's `inferredSchema`, so the roots are read without the stored column list.
+        dataSourceRepo.findByIdForRunInternal(dsId).map(dsOpt => (rootId.value, dsOpt))
       })
     }.map(_.collect { case (rootId, Some(ds)) => (rootId, ds) })
 }

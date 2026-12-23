@@ -1,0 +1,6 @@
+== RUN-PATH nested197k4: workers=4 prefixLen=80 fields=197000 maxRows=10 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 1: completed rows=1
+worker 3: completed rows=1
+worker 0: completed rows=1
+worker 2: completed rows=1
+RESULT RUN-PATH nested197k4: completed=4 refused=0 outOfMemory=0 of 4 (other live data 256 MiB)

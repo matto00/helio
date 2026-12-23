@@ -1,0 +1,49 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.concertino/scratch/HEL-2215/wt-before/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.concertino/scratch/HEL-2215/wt-before/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaReplyFixedHeapSpec:
+[info] wide replies at the ticket's concurrency, through the fixed infer path
+14:33:29,357 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+14:33:29,357 |-INFO in ch.qos.logback.classic.util.ContextInitializer@541d1065 - No custom configurators were discovered as a service.
+14:33:29,357 |-INFO in ch.qos.logback.classic.util.ContextInitializer@541d1065 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:33:29,357 |-INFO in ch.qos.logback.classic.util.ContextInitializer@541d1065 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:33:29,359 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:33:29,361 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.concertino/scratch/HEL-2215/wt-before/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+14:33:29,404 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+14:33:29,406 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@db9c4cb - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+14:33:29,406 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+14:33:29,408 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+14:33:29,409 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@db9c4cb - value "plain" substituted for "${LOG_APPENDER}"
+14:33:29,410 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+14:33:29,410 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+14:33:29,410 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:33:29,414 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:33:29,426 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+14:33:29,426 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+14:33:29,426 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+14:33:29,426 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@db9c4cb - value "INFO" substituted for "${LOG_LEVEL}"
+14:33:29,426 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:33:29,426 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@db9c4cb - value "plain" substituted for "${LOG_APPENDER}"
+14:33:29,426 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+14:33:29,427 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@619aa7d4 - End of configuration.
+14:33:29,427 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1b122f5e - Registering current configuration as safe fallback point
+14:33:29,430 |-INFO in ch.qos.logback.classic.util.ContextInitializer@541d1065 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 70 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+14:33:29.433 INFO  [schema-fixed-heap-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+14:33:34.941 INFO  [schema-fixed-heap-pekko.actor.default-dispatcher-13] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] - should complete, be refused, or wait, and never run the JVM out of memory
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 256 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 7 s, cache 100%, 30 disk cache hits

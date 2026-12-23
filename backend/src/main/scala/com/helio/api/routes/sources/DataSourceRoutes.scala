@@ -11,6 +11,7 @@ import org.apache.pekko.stream.scaladsl.Sink
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
 import com.helio.api.protocols.sources.{CsvLimitsResponse, DataSourceReferenceSummaryResponse, DataSourceReferencesResponse, DataSourceDeleteConflictPanelResponse, DataSourceDeleteConflictPipelineResponse, DatasetSchemaResponse, DatasetSchemaUpdateResponse, RowListResponse, RowPatchRequest, RowResponse, RowWriteRequest, RowWriteResponse, SchemaUpdateConflictResponse, UpdateDatasetSchemaRequest}
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.{CsvLimits, DataSourceDeleteError, DataSourceSchemaUpdateError, DataSourceService, SourceConfigEditService}
 import spray.json._
@@ -26,13 +27,15 @@ final class DataSourceRoutes(
     dataSourceService: DataSourceService,
     user: AuthenticatedUser,
     uploadGate: Option[CsvUploadGate] = None,
-    configEdit: Option[SourceConfigEditService] = None
+    configEdit: Option[SourceConfigEditService] = None,
+    // HEL-2215 D3: handed to the config-edit route (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
 
   /** HEL-1907: owns `PATCH /api/data-sources/:id` (rename and config), so no handler here can shadow `config`. */
-  private val configEditRoutes = new SourceConfigEditRoutes(dataSourceService, configEdit, user)
+  private val configEditRoutes = new SourceConfigEditRoutes(dataSourceService, configEdit, user, schemaUnits)
 
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
   private implicit val mat: Materializer                         = SystemMaterializer(system).materializer

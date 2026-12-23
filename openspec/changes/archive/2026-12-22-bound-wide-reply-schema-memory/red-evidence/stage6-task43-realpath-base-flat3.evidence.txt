@@ -1,0 +1,5 @@
+== base flat3: workers=3 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 0: OutOfMemoryError
+worker 2: completed fields=930000 responseBytes=69750012
+worker 1: completed fields=930000 responseBytes=69750012
+RESULT base flat3: completed=2 refused=0 outOfMemory=1 of 3 (other live data 256 MiB; peak used heap seen 1530 MiB of 1536)

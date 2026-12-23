@@ -1,0 +1,18 @@
+== after nw3000x24x10w16: workers=16 rows=3000 keysPerRow=24 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 14: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 3: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 11: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 5: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 2: completed fields=648001 responseBytes=58752328 contentLength=58752328
+worker 1: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 12: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 0: completed fields=648001 responseBytes=58752328 contentLength=58752328
+worker 13: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 8: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 4: completed fields=648001 responseBytes=58752328 contentLength=58752328
+worker 9: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 15: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 6: completed fields=648001 responseBytes=58752328 contentLength=58752328
+worker 7: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 10: completed fields=648001 responseBytes=58752328 contentLength=58752328
+RESULT after nw3000x24x10w16: completed=5 refused=11 outOfMemory=0 of 16 (other live data 256 MiB; peak used heap seen 1517 MiB of 1536)

@@ -1,0 +1,32 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] JsonValueScanAdversarialSpec:
+[info] the crafted keys
+[info] - should really share one FNV-1a hash (the offline search worked) and be 65,536 different strings
+[info] S1, keys chosen to collide under the unkeyed hash
+[info] - should still be counted as the distinct keys they are: the width is not 1 *** FAILED ***
+[info]   width 1 for 65536 distinct keys that share one hash: 1 was not greater than or equal to 62259 (JsonValueScanAdversarialSpec.scala:61)
+[info] - should price the crafted body like a same-size body of ordinary distinct keys *** FAILED ***
+[info]   crafted vs ordinary same-length keys: 42.73468589782715 was not greater than or equal to 54.843820285797115 (JsonValueScanAdversarialSpec.scala:70)
+[info] S2, a shape that is wide at every level
+[info] - should be priced at the keys of ALL its levels, which the column count holds at once, not the widest depth's *** FAILED ***
+[info]   width 10008: 10008 was not greater than or equal to 59000 (JsonValueScanAdversarialSpec.scala:91)
+[info] - should leave a shape that repeats its keys across rows priced at the keys it really has
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 1 second, 77 milliseconds.
+[info] Total number of tests run: 5
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.JsonValueScanAdversarialSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

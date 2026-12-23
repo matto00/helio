@@ -5,6 +5,7 @@ import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.sources.{DataSourceService, InlineSourceCleanup, SourceService}
 import com.helio.api.protocols.pipelines.{PipelineProposal, PipelineProposalApplyResponse, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.{DataSourceResponse, RestApiConfigPayload}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
@@ -87,13 +88,13 @@ final class PipelineProposalService(
    *  preflight; cross-owner refs; Output `fieldMapping` column-at-node), writing nothing. An inline rest/sql root needs one
    *  live fetch for its schema, charged to the source-fetch budget here (a refusal is a 429); a fetch failure follows the
    *  same rule as apply (the source is kept with an empty schema, and only an Output with a `fieldMapping` then fails). */
-  def validate(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+  def validate(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
     validateStructure(proposal) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_)  =>
         validateAllSourceReferences(proposal.roots, user).flatMap {
           case Left(err) => Future.successful(Left(err))
-          case Right(_)  => dryRun(proposal, user, chargeFetches = true)
+          case Right(_)  => dryRun(proposal, user, unit, chargeFetches = true)
         }
     }
 
@@ -105,26 +106,28 @@ final class PipelineProposalService(
 
   def apply(
       proposal: PipelineProposal,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
-    prewrite(proposal, user).flatMap {
+    prewrite(proposal, user, unit).flatMap {
       case Left(err) => Future.successful(Left(err))
-      case Right(_)  => write(proposal, user)
+      case Right(_)  => write(proposal, user, unit)
     }
 
   /** HEL-2043 D2a: everything `apply` checks BEFORE its first write: structure and the dry run (no side effects, so a refusal
    *  here is safe to retry). apply's own dry-run call does not charge the fetch budget (HEL-1638 C12): the propose that preceded it did. */
-  def prewrite(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
+  def prewrite(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
     validateStructure(proposal) match {
       case Left(err) => Future.successful(Left(err))
-      case Right(_)  => dryRun(proposal, user, chargeFetches = false).map(_.map(_ => ()))
+      // D3b: the dry run's schemas are discarded; its charges return to the pool when the phase ends, before the write phase's own.
+      case Right(_)  => unit.releasingPhase(dryRun(proposal, user, unit, chargeFetches = false)).map(_.map(_ => ()))
     }
 
   /** HEL-2043 D2a: `apply` from its first write on: the inline sources, then the pipeline and its run (rolled back on a failure it saw). */
-  private[services] def write(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
-    resolveAllRoots(proposal.roots, user).flatMap {
+  private[services] def write(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineProposalApplyResponse]] =
+    resolveAllRoots(proposal.roots, user, unit).flatMap {
       case Left(err)       => Future.successful(Left(err))
-      case Right(resolved) => createPipeline(proposal, resolved, user)
+      case Right(resolved) => createPipeline(proposal, resolved, user, unit)
     }
 
   /** Undo an already-successful `apply` result FROM OUTSIDE this service —

@@ -1,0 +1,18 @@
+== after dj25000x28w16: workers=16 rows=25000 keysPerRow=28 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 15: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 11: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 13: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 10: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 2: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 9: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 4: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 3: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 6: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 7: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 14: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 8: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 12: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 1: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 0: completed fields=700000 responseBytes=51704036 contentLength=51704036
+worker 5: completed fields=700000 responseBytes=51704036 contentLength=51704036
+RESULT after dj25000x28w16: completed=16 refused=0 outOfMemory=0 of 16 (other live data 256 MiB; peak used heap seen 1531 MiB of 1536)

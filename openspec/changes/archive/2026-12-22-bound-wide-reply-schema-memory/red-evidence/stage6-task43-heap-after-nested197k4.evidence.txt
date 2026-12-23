@@ -1,0 +1,6 @@
+== AFTER nested197k4: workers=4 prefixLen=80 fields=197000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 1: completed fields=197000 responseBytes=93772012 contentLength=93772012
+worker 3: completed fields=197000 responseBytes=93772012 contentLength=93772012
+worker 0: completed fields=197000 responseBytes=93772012 contentLength=93772012
+worker 2: completed fields=197000 responseBytes=93772012 contentLength=93772012
+RESULT AFTER nested197k4: completed=4 refused=0 outOfMemory=0 of 4 (other live data 256 MiB)

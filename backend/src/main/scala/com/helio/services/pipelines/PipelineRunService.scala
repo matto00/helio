@@ -9,7 +9,7 @@ import com.helio.api.protocols.pipelines.{AssertionSummary, LatestRunResponse, P
 import com.helio.api.routes.pipelines.PipelineRunRegistry
 import com.helio.domain.model.{AuthenticatedUser, OutputId, PipelineId, PipelineRootId, PipelineRunId, PipelineStepId, TruncatedRead, UserId}
 import com.helio.domain.engine.{InProcessExecutionBackend, InProcessPipelineEngine, PipelineExecutionBackend}
-import com.helio.domain.connectors.{BigQueryConnectorDriver, RestApiConnectorDriver}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, ClaimBudget, RestApiConnectorDriver}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -182,7 +182,9 @@ final class PipelineRunService(
       triggeredByTokenId: Option[String] = None,
       // HEL-1784: replaces ONLY the stored trigger attribution (`pipeline_runs.triggered_by_user_id`); `user` still
       // drives ownership, admission and every authorization. `None` records `user` (every caller but the auto-run firer).
-      triggeredByUserId: Option[UserId] = None
+      triggeredByUserId: Option[UserId] = None,
+      // HEL-2215 D3d: the claim budget of a run started inside a request that holds a schema unit; `None` everywhere else.
+      claimBudget: Option[ClaimBudget] = None
   ): Future[Either[ServiceError, RunResultResponse]] =
     pipelineRepo.findByIdShared(pipelineId, Some(user)).flatMap {
       case None =>
@@ -192,13 +194,13 @@ final class PipelineRunService(
         pipelineRepo.findGrantRole(pipelineId, user).flatMap {
           case Some("editor") =>
             auditSubmit(pipelineId, user, isDry)
-            runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId)
+            runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId, claimBudget)
           case _              => Future.successful(Left(ServiceError.Forbidden("Forbidden")))
         }
       case Some(pipeline) =>
         // Owner path — always permitted.
         auditSubmit(pipelineId, user, isDry)
-        runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId)
+        runPipeline(pipeline, pipelineId, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId, claimBudget)
     }
 
   /** Persist a "never attempted" run for a pipeline whose resolved source

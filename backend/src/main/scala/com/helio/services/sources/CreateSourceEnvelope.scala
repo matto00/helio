@@ -1,8 +1,8 @@
 package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceResponse, FieldOverridePayload, InferredFieldResponse, InferredSchemaResponse}
-import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, SqlSourceConfig}
-import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestPagination, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSource, InferredSchema, RestApiConfig, SqlSourceConfig}
+import com.helio.domain.connectors.{ConnectorDriver, ConnectorResolveContext, RestApiConnectorDriver, RestPagination, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 
@@ -47,6 +47,19 @@ object CreateSourceEnvelope {
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked), source, now, dataSourceRepo, user, overrides)
 
+  /** HEL-2215 D3: [[build]] for a REST source, its column list charged to the request's `unit` (mirrors [[buildSql]]; no trait change). */
+  def buildRest(
+      connector:      RestApiConnectorDriver,
+      config:         RestApiConfig,
+      source:         DataSource,
+      now:            Instant,
+      dataSourceRepo: DataSourceRepository,
+      user:           AuthenticatedUser,
+      unit:           SchemaUnit,
+      overrides:      Map[String, FieldOverridePayload] = Map.empty
+  )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
+    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), unit), source, now, dataSourceRepo, user, overrides, Some(unit))
+
   /** HEL-2000 D2: [[build]] for a SQL source, whose schema read takes its own rows-pool claim from `claim` (no `ConnectorDriver` trait change). */
   def buildSql(
       config:         SqlSourceConfig,
@@ -66,7 +79,8 @@ object CreateSourceEnvelope {
       now:            Instant,
       dataSourceRepo: DataSourceRepository,
       user:           AuthenticatedUser,
-      overrides:      Map[String, FieldOverridePayload]
+      overrides:      Map[String, FieldOverridePayload],
+      saveUnit:       Option[SchemaUnit] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
     inference.flatMap {
       case Left(err) =>
@@ -77,7 +91,12 @@ object CreateSourceEnvelope {
         ))
       case Right(schema) =>
         val fields = SchemaInferenceFacade.toSchemaFields(schema, overrides)
-        dataSourceRepo.upsertInferredSchema(source.id, fields, now, user).map { updated =>
+        // HEL-2215 D7: a REST save takes the save stage's sub-charge on the request's unit around the write; a refusal is the busy `fetchError`, nothing is written.
+        val write = () => dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)
+        val saved = saveUnit.fold(write().map(Right(_): Either[String, Option[DataSource]]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
+        saved.map {
+          case Left(busy) => CreateSourceResponse(source = DataSourceResponse.fromDomain(source), inferredSchema = None, fetchError = Some(busy))
+          case Right(updated) =>
           CreateSourceResponse(
             source         = DataSourceResponse.fromDomain(updated.getOrElse(source)),
             inferredSchema = Some(InferredSchemaResponse(schema.fields.map(f => {

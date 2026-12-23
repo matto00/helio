@@ -1,0 +1,5 @@
+== RUN-PATH flat3: workers=3 prefixLen=0 fields=930000 maxRows=10 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 2: completed rows=1
+worker 1: completed rows=1
+worker 0: completed rows=1
+RESULT RUN-PATH flat3: completed=3 refused=0 outOfMemory=0 of 3 (other live data 256 MiB)

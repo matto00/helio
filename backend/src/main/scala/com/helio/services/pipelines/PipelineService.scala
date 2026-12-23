@@ -8,7 +8,7 @@ import com.helio.api.protocols.pipelines.{ExpressionValidationResponse, NodeCapa
 import com.helio.api.protocols.pipelines.{PipelineAnalyzeConciseResponse, PipelineLaneTreeNode}
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, Output, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
 import com.helio.domain.engine.{InvalidGraph, LaneReferenceError}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineCycleGuard, PipelineRepository, PipelineRootRepository, PipelineStepRepository, ReparentRejected}
 import org.postgresql.util.PSQLException
@@ -114,8 +114,8 @@ final class PipelineService(
       case None          => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
     }
 
-  def create(req: CreatePipelineRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineSummaryResponse]] =
-    createWrites.create(req, user)
+  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] =
+    createWrites.create(req, user, unit)
 
   /** Owner-only rename. Grantees (editor or viewer) receive 403 because
    *  findByIdOwned returns None for non-owners, surfaced as NotFound (no existence leak). */
@@ -150,8 +150,8 @@ final class PipelineService(
         }
     }
 
-  def addRoot(pipelineId: PipelineId, req: CreatePipelineRootRequest, user: AuthenticatedUser): Future[Either[ServiceError, PipelineRootSummaryResponse]] =
-    rootWrites.addRoot(pipelineId, req, user)
+  def addRoot(pipelineId: PipelineId, req: CreatePipelineRootRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineRootSummaryResponse]] =
+    rootWrites.addRoot(pipelineId, req, user, unit)
 
   def removeRoot(pipelineId: PipelineId, rootId: PipelineRootId, user: AuthenticatedUser): Future[Either[ServiceError, RemovePipelineRootResponse]] =
     rootWrites.removeRoot(pipelineId, rootId, user)
@@ -210,8 +210,8 @@ final class PipelineService(
   ): Future[Either[ServiceError, ExpressionValidationResponse]] =
     nodeReads.validateExpression(pipelineId, stepId, expression, user)
 
-  def analyzeProposal(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, PipelineAnalyzeProposalResponse]] =
-    proposalAnalyze.analyzeProposal(proposal, user)
+  def analyzeProposal(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineAnalyzeProposalResponse]] =
+    proposalAnalyze.analyzeProposal(proposal, user, unit)
 
   /** Sharing-aware step list. Owner, editor, and viewer can list steps. */
   def listSteps(pipelineId: PipelineId, user: AuthenticatedUser): Future[Either[ServiceError, Vector[PipelineStepResponse]]] =

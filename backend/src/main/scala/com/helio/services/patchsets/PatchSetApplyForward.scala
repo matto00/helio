@@ -6,6 +6,7 @@ import com.helio.api.protocols.dashboards.DashboardResponse
 import com.helio.api.protocols.sources.DataSourceResponse
 import com.helio.api.protocols.patchsets.EditOutcome
 import com.helio.api.protocols.panels.PanelResponse
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.AuthenticatedUser
 import PatchSetApplyServiceJson._
 
@@ -25,7 +26,8 @@ private[services] object PatchSetApplyForward {
   def applyOne(
       edit: ResolvedEdit,
       user: AuthenticatedUser,
-      services: PatchSetApplyServices
+      services: PatchSetApplyServices,
+      unit: SchemaUnit
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, EditOutcome]] =
     edit.action match {
 
@@ -84,7 +86,7 @@ private[services] object PatchSetApplyForward {
       case ResolvedAction.PipelineDelete(id, _) =>
         services.pipelineService.delete(id, user).map(_.map(_ => edit.toOutcome("applied")))
       case ResolvedAction.PipelineCreate(request) =>
-        services.pipelineService.create(request, user).map(_.map { summary =>
+        services.pipelineService.create(request, user, unit).map(_.map { summary =>
           edit.toOutcome("applied", newId = Some(summary.id), resultingState = Some(pipelineSummaryResponseFormat.write(summary)))
         })
 

@@ -1,0 +1,3 @@
+== SchemaParseCountMeasure maxHeap=2048 MiB cpus=12 java=21.0.13.0.3
+RESULT shape=nw2500x30x8 bytes=5726097 values=620001 keys=617500 widest=31 level=75097 rows=2500 525001 columns parsePeakMiB=105.8 treeAtRestMiB=99.8 countPeakMiB=181.3 liveMiB=181.3 oldEstimateMiB=120.0 estimateMiB=137.2 ratioEstimateOverLive=0.76
+RESULT shape=nw3000x24x10 bytes=6888121 values=750001 keys=747000 widest=25 level=72138 rows=3000 648001 columns parsePeakMiB=127.1 treeAtRestMiB=120.1 countPeakMiB=197.5 liveMiB=197.5 oldEstimateMiB=145.0 estimateMiB=161.5 ratioEstimateOverLive=0.82

@@ -1,0 +1,32 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:116:22: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       val c      = u.schemaCharge()
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:128:17: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       val c = u.schemaCharge()
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:139:54: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       an[IllegalStateException] should be thrownBy u.schemaCharge().around(cols, chars)(throw new IllegalStateException("x"))
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:148:9: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       u.schemaCharge().around(cols, chars)(()).isRight shouldBe true
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:150:9: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       u.schemaCharge().around(cols, chars) { built = true }.left.value shouldBe SourceReadLimits.SourceRowsBusyMessage
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:159:19: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       val dry = u.schemaCharge()
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:162:21: value schemaCharge is not a member of com.helio.domain.connectors.SchemaUnit
+[error]       val write = u.schemaCharge()
+[error]                     ^
+[error] 7 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.SchemaUnitSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.SchemaUnitSpec
+[error] Available tests:

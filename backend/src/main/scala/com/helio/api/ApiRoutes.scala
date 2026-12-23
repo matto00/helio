@@ -9,7 +9,7 @@ import com.helio.api.routes.assistant.AssistantConversationRoutes
 import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.api.routes.pipelines._
 import scala.concurrent.duration.FiniteDuration
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.ContentSourceSupport
@@ -209,7 +209,9 @@ final class ApiRoutes(
     googleSheets: GoogleSheetsSettings = GoogleSheetsSettings(),
     // HEL-2216: the process's ONE feature-flag resolver (`Main` builds it from the environment via `FeatureFlagWiring`). The default is the
     // config object as written with every flag ready, so a spec gets Google Sheets off, exactly as production ships.
-    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default
+    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default,
+    // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -257,6 +259,6 @@ final class ApiRoutes(
   val routes: Route = new ApiRoutesTree(
       core, pipelines, services, dashboardRepo, panelRepo, dataSourceRepo, userRepo, userPreferenceRepo,
       pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig,
-      converseRequestTimeout, proposalApplyHooks, log
+      converseRequestTimeout, proposalApplyHooks, schemaUnits, log
   ).routes
 }

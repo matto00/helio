@@ -1,0 +1,119 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 19 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/RestRowShapeCornersSpec.scala:18:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Corner(label: String, names: Vector[String], rows: Int)
+[warn]                            ^
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaInferenceEngineWideningSpec:
+[info] SchemaInferenceEngine.fromJson (HEL-858 recursive merge / widening)
+[info] - should infer an identical schema regardless of row order (reversed and shuffled)
+[info] - should include a nested path even when the first element lacks it
+[info] - should widen types across sampled values per the JSON lattice
+[info] - should infer a nullable StringType for a path that is null in every sampled object
+[info] - should emit both a scalar path and its subtree path on a cross-row leaf-vs-subtree collision
+[info] - should still collapse a within-object literal-dotted-key vs nested-path collision to one field
+[info] - should hold the three-sided agreement property on inputs where it already held pre-fix
+[info] - should hold the three-sided agreement property on heterogeneous shapes and cross-row collisions (fix-dependent)
+[info] - should infer the full stats.rec* family from the live mixed-position Sleeper fixture
+[info] - should mark stats.rec nullable and player_id non-nullable on the live mixed-position Sleeper fixture
+[info] - should infer identical (name, type, nullable) triples regardless of row order over a heterogeneous array
+[info] - should characterise the existing WR-only fixture's field-NAME set (unaffected by this ticket)
+[info] - should pin the WR-only fixture's full field-by-field schema (name, type, nullable)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaInferenceChargeSpec:
+[info] inference with a charge
+[info] - should report the counted columns and name characters, then return the same schema as the uncharged call
+[info] - should return the charge's refusal as is
+[info] - should never call the charge when the column cap refuses first
+[info] SchemaInferenceEngineCsvSpec:
+[info] SchemaInferenceEngine.fromCsv
+[info] - should use header row as field names
+[info] - should infer StringType (was IntegerType) when all values are whole numbers
+[info] - should infer StringType (was FloatType) when column contains a decimal
+[info] - should infer StringType (was BooleanType) when all values are true/false (case-insensitive)
+[info] - should infer StringType (was TimestampType) when all values match a date pattern
+[info] - should infer StringType for mixed values
+[info] - should mark field nullable when any cell is empty
+[info] - should not mark field nullable when no empty cells
+[info] - should mark a ragged short row's missing trailing column nullable (agrees with JSON's absence rule)
+[info] - should sample every row, not only the first 100 (HEL-1424)
+[info] - should handle a CSV with only a header row
+[info] - should return empty schema for empty CSV
+[info] - should parse quoted field containing a comma as a single field
+[info] - should unescape double-quotes inside quoted fields
+[info] - should accept CRLF line endings
+[info] SchemaInferenceEngine CSV head reading
+[info] - should parse the same header and rows as the eager split for LF, CRLF and bare-CR files
+[info] - should stop reading after maxRows non-empty rows
+[info] - should return empty headers and rows for an empty file and a blank header line
+[info] - should not treat the trailing empty line after a final newline as a data row
+[info] - should skip blank and whitespace-only lines but still mark a blank CELL nullable (HEL-1424)
+[info] - should report an all-blank column as nullable (HEL-1424)
+[info] - should see a blank beyond the first hundred data rows (HEL-1424)
+[info] - should infer shallow nullability from JsNull and absent keys (HEL-1424)
+[info] - should give byte-input inference and preview identical results to the String input, including multi-byte text
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaInferenceEngineSpec:
+[info] SchemaInferenceEngine.fromJson
+[info] - should infer fields from a root JsObject with mixed types
+[info] - should infer union of keys from a root JsArray
+[info] - should return empty schema for non-object/array root
+[info] - should flatten nested objects with dot notation
+[info] - should collapses a literal dotted key colliding with a nested path to exactly one field
+[info] - should agrees with PipelineRowJson.jsRowToRow on which value wins a dotted-key collision
+[info] - should mark field nullable when any object has null for that key
+[info] - should mark field nullable when merely absent from some sampled objects (ABSENT encoding)
+[info] - should not mark field nullable when every sampled object supplies an empty string (PRESENT-BUT-EMPTY encoding)
+[info] - should distinguish all three encodings (absent / explicit null / present-but-empty) in one test
+[info] - should mark a field nullable when it is present in only 1 of 100 sampled rows
+[info] - should infer IntegerType (not StringType) for a field that is integral in some rows and absent from the rest
+[info] - should infer StringType (not widened) for a field that is a string in some rows and absent from the rest
+[info] - should keep every key non-nullable for a single root JsObject whose values are all non-null
+[info] - should infer IntegerType for whole numbers
+[info] - should infer FloatType for numbers with decimal
+[info] - should infer TimestampType from ISO-8601 date string
+[info] - should infer TimestampType from ISO-8601 datetime string
+[info] - should keep StringType for non-timestamp strings
+[info] - should return empty schema for empty JsArray
+[info] SchemaInferenceEngine.inferSchemaFromRows
+[info] - should produce output identical to fromJson(JsArray(rows)) for a Vector of row objects
+[info] - should produce output identical to fromJson(JsArray(rows)) for an empty Vector
+[info] - should produce output identical to fromJson(JsArray(rows)) when rows contain non-object elements
+[info] - should produce output identical to fromJson(JsArray(rows)) for a single-row Vector (mirrors a JsObject root)
+[info] - should derive field names, types, and nullability from arbitrary supplied rows (HEL-473 task 4.4)
+[info] SchemaInferenceEngine.displayName
+[info] - should convert snake_case to title case
+[info] - should convert camelCase to title case
+[info] - should convert dot-separated path to title case
+[info] - should handle single-word names
+[info] - should handle mixed snake and camel
+[info] DataFieldType.asString
+[info] - should return canonical lowercase strings
+[info] ReplyColumnCapSpec:
+[info] detectMapPaths
+[info] - should refuse a reply of 750,001 different columns with the fixed message
+[info] - should not refuse a reply of exactly 750,000 different columns
+[info] - should not count a parent whose own name is not a column
+[info] - should not count the names under a path classified as a map
+[info] - should refuse through the schema inference with the same message and quote no name
+[info] - should count columns and their name characters, top-level names included, with the map paths
+[info] - should give a message the read-limit classifier recognises
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 829 milliseconds.
+[info] Total number of tests run: 78
+[info] Suites: completed 5, aborted 0
+[info] Tests: succeeded 78, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 6 s, cache 79%, 27 disk cache hits, 7 onsite tasks

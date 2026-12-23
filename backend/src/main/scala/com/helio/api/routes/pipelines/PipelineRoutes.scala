@@ -7,6 +7,7 @@ import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.{CreatePipelineRequest, ErrorResponse, JsonProtocols, UpdatePipelineRequest}
 import com.helio.api.protocols.IdParsing.PipelineIdSegment
 import com.helio.api.protocols.pipelines.{CreatePipelineRootRequest, PipelineProposal, ValidateExpressionRequest}
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.{AuthenticatedUser, PipelineRootId, PipelineStepId}
 import com.helio.services.pipelines.PipelineService
 import com.helio.services.pipelines.draft.DraftSaveService
@@ -18,7 +19,9 @@ class PipelineRoutes(
     pipelineService: PipelineService,
     user:            AuthenticatedUser,
     // HEL-1629: serves the single-pipeline GET with its `fingerprint` (and `?definition=true`); None keeps the plain read.
-    draftSave:       Option[DraftSaveService] = None
+    draftSave:       Option[DraftSaveService] = None,
+    // HEL-2215 D3: where these routes get their work-scoped schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits:     SchemaUnits = SchemaUnits.production
 )(implicit ec: ExecutionContext)
     extends JsonProtocols {
 
@@ -38,7 +41,7 @@ class PipelineRoutes(
             },
             post {
               entity(as[CreatePipelineRequest]) { req =>
-                ServiceResponse.run(pipelineService.create(req, user)) { summary =>
+                ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => pipelineService.create(req, user, unit))) { summary =>
                   StatusCodes.Created -> summary
                 }
               }
@@ -52,7 +55,7 @@ class PipelineRoutes(
         path("analyze-proposal") {
           post {
             entity(as[PipelineProposal]) { proposal =>
-              ServiceResponse.run(pipelineService.analyzeProposal(proposal, user))(identity)
+              ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => pipelineService.analyzeProposal(proposal, user, unit)))(identity)
             }
           }
         },
@@ -100,7 +103,7 @@ class PipelineRoutes(
         path(PipelineIdSegment / "roots") { pipelineId =>
           post {
             entity(as[CreatePipelineRootRequest]) { req =>
-              ServiceResponse.run(pipelineService.addRoot(pipelineId, req, user)) { root =>
+              ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => pipelineService.addRoot(pipelineId, req, user, unit))) { root =>
                 StatusCodes.Created -> root
               }
             }

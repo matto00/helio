@@ -1,0 +1,347 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RunRootReadAndBaselineSpec:
+11:40:48,143 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:40:48,144 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67dc4aa - No custom configurators were discovered as a service.
+11:40:48,144 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67dc4aa - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:40:48,144 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67dc4aa - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:40:48,146 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:40:48,147 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:40:48,176 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:40:48,178 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53e2a79e - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:40:48,178 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:40:48,183 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:40:48,183 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53e2a79e - value "plain" substituted for "${LOG_APPENDER}"
+11:40:48,184 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:40:48,184 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:40:48,184 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:40:48,187 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:40:48,202 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:40:48,202 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:40:48,202 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:40:48,203 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53e2a79e - value "INFO" substituted for "${LOG_LEVEL}"
+11:40:48,203 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:40:48,203 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@53e2a79e - value "plain" substituted for "${LOG_APPENDER}"
+11:40:48,203 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:40:48,203 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@558da580 - End of configuration.
+11:40:48,203 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7c4f8241 - Registering current configuration as safe fallback point
+11:40:48,205 |-INFO in ch.qos.logback.classic.util.ContextInitializer@67dc4aa - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 59 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:40:48.213 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+11:40:48.224 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+11:40:48.225 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+11:40:48.253 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+11:40:48.259 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg15132283203420601159 ... ok
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+11:40:48.260 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+11:40:48.266 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+11:40:48.276 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+11:40:48.282 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+11:40:48.283 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+11:40:48.343 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+11:40:48.532 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg15132283203420601159 -l logfile start
+11:40:48.537 INFO  [initdb:pid(1617602)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+11:40:48.538 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 69bc1c25-81bd-4b92-9fb0-4a149848a46a initdb completed in 00:00:00.284
+11:40:48.541 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 69bc1c25-81bd-4b92-9fb0-4a149848a46a postmaster started as Process[pid=1617632, exitValue="not exited"] on port 38417.  Waiting up to PT10S for server startup to finish.
+11:40:48.557 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-22 11:40:48.557 PST [1617635] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+11:40:48.557 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:48.557 PST [1617635] LOG:  listening on IPv6 address "::1", port 38417
+11:40:48.557 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:48.557 PST [1617635] LOG:  listening on IPv4 address "127.0.0.1", port 38417
+11:40:48.557 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:48.557 PST [1617635] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38417"
+11:40:48.558 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:48.558 PST [1617636] LOG:  database system was shut down at 2026-12-22 11:40:48 PST
+11:40:48.560 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:48.560 PST [1617635] LOG:  database system is ready to accept connections
+11:40:48.646 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+11:40:48.646 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+11:40:48.698 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 69bc1c25-81bd-4b92-9fb0-4a149848a46a postmaster startup finished in 00:00:00.158
+11:40:48.847 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:38417/postgres?user=postgres (PostgreSQL 14.10)
+11:40:48.890 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+11:40:48.893 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 159 migrations (execution time 00:00.032s)
+11:40:48.900 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+11:40:48.920 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+11:40:48.924 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+11:40:48.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+11:40:48.938 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+11:40:48.942 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+11:40:48.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+11:40:48.950 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+11:40:48.954 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+11:40:48.958 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+11:40:48.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+11:40:48.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+11:40:48.968 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+11:40:48.973 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+11:40:48.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+11:40:48.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+11:40:48.980 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+11:40:48.982 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+11:40:48.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+11:40:48.989 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+11:40:48.992 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+11:40:48.994 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+11:40:48.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+11:40:48.998 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+11:40:49.001 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+11:40:49.004 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+11:40:49.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+11:40:49.008 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+11:40:49.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+11:40:49.013 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+11:40:49.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+11:40:49.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+11:40:49.019 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+11:40:49.021 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+11:40:49.025 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+11:40:49.032 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+11:40:49.036 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+11:40:49.043 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+11:40:49.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+11:40:49.052 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+11:40:49.057 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+11:40:49.059 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+11:40:49.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+11:40:49.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+11:40:49.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+11:40:49.074 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+11:40:49.076 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+11:40:49.078 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+11:40:49.081 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+11:40:49.085 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+11:40:49.087 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+11:40:49.089 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+11:40:49.091 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+11:40:49.093 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+11:40:49.095 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+11:40:49.097 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+11:40:49.100 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+11:40:49.104 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+11:40:49.106 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+11:40:49.108 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+11:40:49.110 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+11:40:49.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+11:40:49.113 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+11:40:49.118 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+11:40:49.123 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+11:40:49.126 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+11:40:49.128 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+11:40:49.129 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+11:40:49.131 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+11:40:49.133 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+11:40:49.134 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+11:40:49.136 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+11:40:49.137 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+11:40:49.139 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+11:40:49.141 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+11:40:49.143 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+11:40:49.146 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+11:40:49.149 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+11:40:49.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+11:40:49.154 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+11:40:49.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+11:40:49.158 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+11:40:49.161 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+11:40:49.164 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+11:40:49.168 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+11:40:49.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+11:40:49.173 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+11:40:49.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+11:40:49.177 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+11:40:49.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+11:40:49.180 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+11:40:49.183 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+11:40:49.187 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+11:40:49.190 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+11:40:49.194 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+11:40:49.197 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+11:40:49.207 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+11:40:49.231 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+11:40:49.234 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+11:40:49.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+11:40:49.239 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+11:40:49.248 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+11:40:49.250 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+11:40:49.253 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+11:40:49.255 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+11:40:49.257 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+11:40:49.260 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+11:40:49.262 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+11:40:49.265 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+11:40:49.270 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+11:40:49.271 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+11:40:49.273 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+11:40:49.276 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+11:40:49.278 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+11:40:49.280 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+11:40:49.282 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+11:40:49.287 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+11:40:49.290 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+11:40:49.293 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+11:40:49.297 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+11:40:49.299 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+11:40:49.301 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+11:40:49.303 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+11:40:49.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+11:40:49.308 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+11:40:49.308 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+11:40:49.311 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+11:40:49.313 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+11:40:49.314 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+11:40:49.317 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+11:40:49.319 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+11:40:49.320 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+11:40:49.322 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+11:40:49.323 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+11:40:49.324 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+11:40:49.326 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+11:40:49.330 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+11:40:49.333 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+11:40:49.335 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+11:40:49.339 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+11:40:49.344 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+11:40:49.346 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+11:40:49.350 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+11:40:49.351 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+11:40:49.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+11:40:49.354 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+11:40:49.356 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+11:40:49.357 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+11:40:49.360 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+11:40:49.364 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+11:40:49.366 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+11:40:49.369 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+11:40:49.371 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+11:40:49.374 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+11:40:49.376 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+11:40:49.377 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+11:40:49.379 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+11:40:49.380 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+11:40:49.382 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+11:40:49.384 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+11:40:49.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+11:40:49.387 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+11:40:49.393 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+11:40:49.396 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+11:40:49.397 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+11:40:49.401 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+11:40:49.405 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+11:40:49.408 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 159 migrations to schema "public", now at version v167 (execution time 00:00.153s)
+[info] the drift baseline copied in SQL
+[info] - should hold the bytes of today's path for: canonical (owner's run)
+[info] - should hold the bytes of today's path for: canonical (editor's run)
+[info] - should hold the bytes of today's path for: every canonical value (owner's run)
+[info] - should hold the bytes of today's path for: every canonical value (editor's run)
+[info] - should hold the bytes of today's path for: legacy synonyms (owner's run)
+[info] - should hold the bytes of today's path for: legacy synonyms (editor's run)
+11:40:49.807 WARN  [AsyncExecutor.default-3] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.807 WARN  [AsyncExecutor.default-3] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.807 WARN  [AsyncExecutor.default-3] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'c' carries unrecognized persisted type '' (canonicalized to '', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.807 WARN  [AsyncExecutor.default-3] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.807 WARN  [AsyncExecutor.default-3] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'e' carries unrecognized persisted type 'datetime' (canonicalized to 'datetime', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.822 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.822 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.822 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'c' carries unrecognized persisted type '' (canonicalized to '', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.822 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.822 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'e' carries unrecognized persisted type 'datetime' (canonicalized to 'datetime', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should hold the bytes of today's path for: unrecognised and cased types (owner's run)
+11:40:49.837 WARN  [AsyncExecutor.default-19] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.837 WARN  [AsyncExecutor.default-19] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.837 WARN  [AsyncExecutor.default-19] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'c' carries unrecognized persisted type '' (canonicalized to '', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.837 WARN  [AsyncExecutor.default-19] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.837 WARN  [AsyncExecutor.default-19] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'e' carries unrecognized persisted type 'datetime' (canonicalized to 'datetime', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.849 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.849 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.849 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'c' carries unrecognized persisted type '' (canonicalized to '', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.849 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:49.849 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'e' carries unrecognized persisted type 'datetime' (canonicalized to 'datetime', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should hold the bytes of today's path for: unrecognised and cased types (editor's run)
+[info] - should hold the bytes of today's path for: extra keys (owner's run)
+[info] - should hold the bytes of today's path for: extra keys (editor's run)
+[info] - should hold the bytes of today's path for: nullable not boolean (owner's run)
+[info] - should hold the bytes of today's path for: nullable not boolean (editor's run)
+[info] - should hold the bytes of today's path for: empty (owner's run)
+[info] - should hold the bytes of today's path for: empty (editor's run)
+[info] - should hold the bytes of today's path for: unicode and escapes (owner's run)
+[info] - should hold the bytes of today's path for: unicode and escapes (editor's run)
+[info] - should hold the bytes of today's path for: duplicate names (owner's run)
+[info] - should hold the bytes of today's path for: duplicate names (editor's run)
+[info] - should hold the bytes of today's path for: missing name (parse fails) (owner's run)
+[info] - should hold the bytes of today's path for: missing name (parse fails) (editor's run)
+11:40:50.171 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type '5' (canonicalized to '5', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should hold the bytes of today's path for: type not a string (parse fails) (owner's run)
+11:40:50.193 WARN  [scala-execution-context-global-64] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type '5' (canonicalized to '5', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should hold the bytes of today's path for: type not a string (parse fails) (editor's run)
+[info] - should hold the bytes of today's path for: element not an object (parse fails) (owner's run)
+[info] - should hold the bytes of today's path for: element not an object (parse fails) (editor's run)
+[info] - should hold the bytes of today's path for: not an array (parse fails) (owner's run)
+[info] - should hold the bytes of today's path for: not an array (parse fails) (editor's run)
+[info] - should hold the bytes of today's path for: source missing (owner's run)
+[info] - should hold the bytes of today's path for: source missing (editor's run)
+[info] - should write [] for a source the pipeline owner does not own, as today
+[info] - should hold the bytes of today's path for the real Sleeper schema (HELIO_SLEEPER_PATH), and the run's root read carries none of it
+[info]   + Sleeper: 31882663 stored bytes (today's path) against 31882663 (SQL copy), equal=true 
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f11' carries unrecognized persisted type 'Integer' (canonicalized to 'Integer', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f12' carries unrecognized persisted type 'str' (canonicalized to 'str', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f13' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f14' carries unrecognized persisted type 'datetime' (canonicalized to 'datetime', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f15' carries unrecognized persisted type 'bool' (canonicalized to 'bool', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f16' carries unrecognized persisted type 'text' (canonicalized to 'text', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.065 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'f17' carries unrecognized persisted type '' (canonicalized to '', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should map every type exactly as canonicalizeLegacy and CanonicalWireValues do
+[info] the unknown-type WARN
+11:40:59.080 WARN  [AsyncExecutor.default-10] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.080 WARN  [AsyncExecutor.default-10] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.080 WARN  [AsyncExecutor.default-10] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.084 WARN  [AsyncExecutor.default-5] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.084 WARN  [AsyncExecutor.default-5] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.084 WARN  [AsyncExecutor.default-5] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.089 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.090 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.090 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.095 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'a' carries unrecognized persisted type 'varchar' (canonicalized to 'varchar', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.096 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'b' carries unrecognized persisted type 'String' (canonicalized to 'String', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+11:40:59.096 WARN  [scala-execution-context-global-47] c.h.d.engine.PipelineAnalyzeService$ - schemaFieldJsonFormat.read: field 'd' carries unrecognized persisted type 'int' (canonicalized to 'int', still not a canonical DataFieldType) -- falling back to 'string' rather than 500ing on read. Valid types: string, integer, float, boolean, timestamp, string-body, binary-ref
+[info] - should be logged as many times and with the same lines when the run reads its root and captures its baseline without a parse: unrecognised and cased types
+[info] - should be logged as many times and with the same lines when the run reads its root and captures its baseline without a parse: canonical only
+[info] the run's root read
+[info] - should carry no stored column list and every other field as a full read gives it
+[info] - should answer None for a source that is not there
+[info] - should still fail as today for a stored column that does not parse: [{"type":"string"}]
+[info] - should still fail as today for a stored column that does not parse: [{"name":"a","type":5}]
+[info] - should still fail as today for a stored column that does not parse: ["a"]
+[info] - should still fail as today for a stored column that does not parse: {"name":"a"}
+11:40:59.192 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:59.192 PST [1617635] LOG:  received fast shutdown request
+11:40:59.192 INFO  [postgres:pid(1617632)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 11:40:59.192 PST [1617635] LOG:  aborting any active transactions
+11:40:59.292 INFO  [pg_ctl:pid(1618168)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+11:40:59.292 INFO  [pg_ctl:pid(1618168)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+11:40:59.293 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 69bc1c25-81bd-4b92-9fb0-4a149848a46a shut down postmaster in 00:00:00.102
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 11 seconds, 757 milliseconds.
+[info] Total number of tests run: 39
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 39, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 13 s, cache 90%, 27 disk cache hits, 3 onsite tasks

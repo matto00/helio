@@ -1,7 +1,8 @@
 package com.helio.api.routes.sources
 
 import com.helio.api.http.{BodyDecodeErrors, RateLimitDirective}
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.{Directive0, Directives}
@@ -9,6 +10,7 @@ import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
 import com.helio.api.protocols.sources.BigQueryInferRequest
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
 import spray.json._
@@ -33,7 +35,9 @@ final class SourcePreviewRoutes(
     sourceService: SourceService,
     user: AuthenticatedUser,
     rateLimitDirective: RateLimitDirective = null,
-    rateLimitPerWindow: Int = 0
+    rateLimitPerWindow: Int = 0,
+    // HEL-2215 D3: where this route gets the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -69,7 +73,10 @@ final class SourcePreviewRoutes(
               } else {
                 Try(json.convertTo[RestApiConfigPayload]) match {
                   case Success(payload) =>
-                    ServiceResponse.run(sourceService.inferRest(payload, user))(identity)
+                    // HEL-2215 D4: the column list is streamed from the response and the unit is held until its bytes are written.
+                    schemaHold(schemaUnits, user.id.value) { unit =>
+                      ServiceResponse.run(sourceService.inferRest(payload, user, unit))(r => SchemaResponse(StatusCodes.OK, SchemaShells.inferred(r)))
+                    }
                   case Failure(e) =>
                     complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
@@ -111,7 +118,10 @@ final class SourcePreviewRoutes(
           post {
             // HEL-904: `refresh` now returns the `DataSource` itself (its `inferredSchema`
             // column carries the re-inferred fields) — there is no companion `DataType`.
-            ServiceResponse.run(sourceService.refresh(id, user))(DataSourceResponse.fromDomain)
+            // HEL-2215 D4: the source's column list is streamed from the response and the unit is held until its bytes are written.
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              ServiceResponse.run(sourceService.refresh(id, user, unit))(ds => SchemaResponse(StatusCodes.OK, SchemaShells.source(DataSourceResponse.fromDomain(ds))))
+            }
           }
         },
         path(DataSourceIdSegment / "preview") { id =>

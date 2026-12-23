@@ -1,0 +1,94 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaReplyConcurrentHeapSpec:
+[info] wide replies at the ticket's concurrency
+[info] com.helio.domain.engine.SchemaReplyConcurrentHeapSpec *** ABORTED ***
+[info]   java.lang.OutOfMemoryError: Java heap space
+[info]   at java.base/java.util.Arrays.copyOfRangeByte(Arrays.java:3863)
+[info]   at java.base/java.util.Arrays.copyOfRange(Arrays.java:3854)
+[info]   at java.base/java.lang.String.<init>(String.java:4781)
+[info]   at java.base/java.lang.String.<init>(String.java:1496)
+[info]   at java.base/java.lang.StringBuilder.toString(StringBuilder.java:475)
+[info]   at java.base/sun.invoke.util.BytecodeDescriptor.unparseMethod(BytecodeDescriptor.java:141)
+[info]   at java.base/java.lang.invoke.MethodType.toMethodDescriptorString(MethodType.java:1244)
+[info]   at java.base/java.lang.invoke.InvokerBytecodeGenerator.methodPrologue(InvokerBytecodeGenerator.java:279)
+[info]   at java.base/java.lang.invoke.InvokerBytecodeGenerator.addMethod(InvokerBytecodeGenerator.java:766)
+[info]   at java.base/java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCodeBytes(InvokerBytecodeGenerator.java:754)
+[info]   ...
+[error] Uncaught exception when running com.helio.domain.engine.SchemaReplyConcurrentHeapSpec: java.lang.OutOfMemoryError: Java heap space
+[error] sbt.internal.worker1.ForkTestMain$ForkError: sbt.internal.worker1.PersistedException: java.lang.OutOfMemoryError: Java heap space
+[error] 	at java.util.Arrays.copyOfRangeByte(Arrays.java:3863)
+[error] 	at java.util.Arrays.copyOfRange(Arrays.java:3854)
+[error] 	at java.lang.String.<init>(String.java:4781)
+[error] 	at java.lang.String.<init>(String.java:1496)
+[error] 	at java.lang.StringBuilder.toString(StringBuilder.java:475)
+[error] 	at sun.invoke.util.BytecodeDescriptor.unparseMethod(BytecodeDescriptor.java:141)
+[error] 	at java.lang.invoke.MethodType.toMethodDescriptorString(MethodType.java:1244)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.methodPrologue(InvokerBytecodeGenerator.java:279)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.addMethod(InvokerBytecodeGenerator.java:766)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCodeBytes(InvokerBytecodeGenerator.java:754)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCode(InvokerBytecodeGenerator.java:712)
+[error] 	at java.lang.invoke.LambdaForm.compileToBytecode(LambdaForm.java:849)
+[error] 	at java.lang.invoke.DirectMethodHandle.makePreparedLambdaForm(DirectMethodHandle.java:303)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:231)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:216)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:225)
+[error] 	at java.lang.invoke.DirectMethodHandle.make(DirectMethodHandle.java:106)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodCommon(MethodHandles.java:4109)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodNoSecurityManager(MethodHandles.java:4065)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodForConstant(MethodHandles.java:4314)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.linkMethodHandleConstant(MethodHandles.java:4262)
+[error] 	at java.lang.invoke.MethodHandleNatives.linkMethodHandleConstant(MethodHandleNatives.java:602)
+[error] 	at org.scalatest.tools.StringReporter$.recordedEventFragments(StringReporter.scala:506)
+[error] 	at org.scalatest.tools.StringReporter$.fragmentsForEvent(StringReporter.scala:842)
+[error] 	at org.scalatest.tools.Framework$SbtLogInfoReporter.apply(Framework.scala:631)
+[error] 	at org.scalatest.tools.FilterReporter.apply(FilterReporter.scala:42)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.dispatchToRegisteredSuiteReporter(SuiteSortingReporter.scala:128)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.handleTestEvents(SuiteSortingReporter.scala:162)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.doApply(SuiteSortingReporter.scala:80)
+[error] 	at org.scalatest.CatchReporter.apply(CatchReporter.scala:36)
+[error] 	at org.scalatest.CatchReporter.apply$(CatchReporter.scala:34)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.apply(SuiteSortingReporter.scala:26)
+[error] sbt.internal.worker1.ForkTestMain$ForkError: sbt.internal.worker1.PersistedException: java.lang.OutOfMemoryError: Java heap space
+[error] 	at java.util.Arrays.copyOfRangeByte(Arrays.java:3863)
+[error] 	at java.util.Arrays.copyOfRange(Arrays.java:3854)
+[error] 	at java.lang.String.<init>(String.java:4781)
+[error] 	at java.lang.String.<init>(String.java:1496)
+[error] 	at java.lang.StringBuilder.toString(StringBuilder.java:475)
+[error] 	at sun.invoke.util.BytecodeDescriptor.unparseMethod(BytecodeDescriptor.java:141)
+[error] 	at java.lang.invoke.MethodType.toMethodDescriptorString(MethodType.java:1244)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.methodPrologue(InvokerBytecodeGenerator.java:279)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.addMethod(InvokerBytecodeGenerator.java:766)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCodeBytes(InvokerBytecodeGenerator.java:754)
+[error] 	at java.lang.invoke.InvokerBytecodeGenerator.generateCustomizedCode(InvokerBytecodeGenerator.java:712)
+[error] 	at java.lang.invoke.LambdaForm.compileToBytecode(LambdaForm.java:849)
+[error] 	at java.lang.invoke.DirectMethodHandle.makePreparedLambdaForm(DirectMethodHandle.java:303)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:231)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:216)
+[error] 	at java.lang.invoke.DirectMethodHandle.preparedLambdaForm(DirectMethodHandle.java:225)
+[error] 	at java.lang.invoke.DirectMethodHandle.make(DirectMethodHandle.java:106)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodCommon(MethodHandles.java:4109)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodNoSecurityManager(MethodHandles.java:4065)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.getDirectMethodForConstant(MethodHandles.java:4314)
+[error] 	at java.lang.invoke.MethodHandles$Lookup.linkMethodHandleConstant(MethodHandles.java:4262)
+[error] 	at java.lang.invoke.MethodHandleNatives.linkMethodHandleConstant(MethodHandleNatives.java:602)
+[error] 	at org.scalatest.tools.StringReporter$.recordedEventFragments(StringReporter.scala:506)
+[error] 	at org.scalatest.tools.StringReporter$.fragmentsForEvent(StringReporter.scala:842)
+[error] 	at org.scalatest.tools.Framework$SbtLogInfoReporter.apply(Framework.scala:631)
+[error] 	at org.scalatest.tools.FilterReporter.apply(FilterReporter.scala:42)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.dispatchToRegisteredSuiteReporter(SuiteSortingReporter.scala:128)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.handleTestEvents(SuiteSortingReporter.scala:162)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.doApply(SuiteSortingReporter.scala:80)
+[error] 	at org.scalatest.CatchReporter.apply(CatchReporter.scala:36)
+[error] 	at org.scalatest.CatchReporter.apply$(CatchReporter.scala:34)
+[error] 	at org.scalatest.tools.SuiteSortingReporter.apply(SuiteSortingReporter.scala:26)
+[error] (Test / testSelected) sbt.internal.worker1.ForkTestMain$ForkError: sbt.internal.worker1.PersistedException: java.lang.OutOfMemoryError: Java heap space
+[error] elapsed time: 17 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -2,7 +2,9 @@ package com.helio.api.routes.sources
 
 import com.helio.api._
 import com.helio.api.protocols.sources.{PatchDataSourceRequest, SourceConfigEditProtocol}
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId}
 import com.helio.services.ServiceError
 import com.helio.services.sources.{DataSourceService, SourceConfigEditService}
@@ -19,7 +21,9 @@ import scala.concurrent.Future
 final class SourceConfigEditRoutes(
     dataSourceService: DataSourceService,
     configEdit:        Option[SourceConfigEditService],
-    user:              AuthenticatedUser
+    user:              AuthenticatedUser,
+    // HEL-2215 D3: where this route gets the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits:       SchemaUnits = SchemaUnits.production
 ) extends Directives
     with JsonProtocols {
   import SourceConfigEditProtocol.patchDataSourceRequestFormat
@@ -30,7 +34,10 @@ final class SourceConfigEditRoutes(
         case (None, _) =>
           ServiceResponse.run(dataSourceService.update(sourceId, UpdateDataSourceRequest(req.name), user))(DataSourceResponse.fromDomain)
         case (Some(_), Some(service)) =>
-          ServiceResponse.run(service.patch(sourceId, req, user))(response => response)
+          // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
+          schemaHold(schemaUnits, user.id.value) { unit =>
+            ServiceResponse.run(service.patch(sourceId, req, user, unit))(response => SchemaResponse(StatusCodes.OK, SchemaShells.created(response)))
+          }
         case (Some(_), None) =>
           ServiceResponse.run(Future.successful[Either[ServiceError, Unit]](Left(ServiceError.BadRequest("config edits are not available"))))(_ => StatusCodes.NoContent)
       }

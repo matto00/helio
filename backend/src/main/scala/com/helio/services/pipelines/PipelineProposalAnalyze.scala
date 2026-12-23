@@ -6,7 +6,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputReque
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
 import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, InferredSchema, OutputKind, PipelineStepKind}
 import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
-import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json._
 
@@ -49,13 +49,13 @@ private[pipelines] final class PipelineProposalAnalyze(
    *  (its own `clientId` when given, else its request index as a string) so a step's
    *  `rootClientId` (or, for a single-root proposal, the implicit root) resolves against the
    *  right root's schema, and a rejoin node's schema derives from BOTH incoming lanes. */
-  def analyzeProposal(proposal: PipelineProposal, user: AuthenticatedUser): Future[Either[ServiceError, PipelineAnalyzeProposalResponse]] =
+  def analyzeProposal(proposal: PipelineProposal, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineAnalyzeProposalResponse]] =
     validateStepKinds(proposal.steps) match {
       case Left(err) => Future.successful(Left(err))
       case Right(_) =>
         // HEL-1236: caller-scoped (`findByIdOwned`) -- an un-applied proposal's join secondary has
         // not passed `validateStepCrossOwnerRefs`, so it must never resolve another tenant's schema.
-        resolveAllProposalRootSchemas(proposal, user).flatMap {
+        resolveAllProposalRootSchemas(proposal, user, unit).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(rootSchemas) =>
           for {
@@ -198,14 +198,15 @@ private[pipelines] final class PipelineProposalAnalyze(
    *  address (task 6b.4a). */
   private def resolveAllProposalRootSchemas(
       proposal: PipelineProposal,
-      user:     AuthenticatedUser
+      user:     AuthenticatedUser,
+      unit:     SchemaUnit
   ): Future[Either[ServiceError, Vector[(String, Vector[SchemaField])]]] =
     proposal.roots.zipWithIndex.foldLeft(Future.successful[Either[ServiceError, Vector[(String, Vector[SchemaField])]]](Right(Vector.empty))) {
       case (acc, (root, idx)) =>
         acc.flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(soFar) =>
-            resolveOneProposalRootSchema(root, idx, proposal.pipelineName, user).map {
+            resolveOneProposalRootSchema(root, idx, proposal.pipelineName, user, unit).map {
               case Left(err)       => Left(err)
               case Right(resolved) => Right(soFar :+ resolved)
             }
@@ -216,7 +217,8 @@ private[pipelines] final class PipelineProposalAnalyze(
       source:       PipelineProposalSource,
       idx:          Int,
       fallbackName: String,
-      user:         AuthenticatedUser
+      user:         AuthenticatedUser,
+      unit:         SchemaUnit
   ): Future[Either[ServiceError, (String, Vector[SchemaField])]] = {
     val address = PipelineService.rootAddress(idx)
     source.sourceId match {
@@ -229,7 +231,7 @@ private[pipelines] final class PipelineProposalAnalyze(
             Future.successful(Right((ds.name, ds.inferredSchema)))
         }
       case None =>
-        resolveInlineSourceSchema(source, fallbackName, user, address)
+        resolveInlineSourceSchema(source, fallbackName, user, address, unit)
     }
   }
 
@@ -257,7 +259,8 @@ private[pipelines] final class PipelineProposalAnalyze(
       source:       PipelineProposalSource,
       fallbackName: String,
       user:         AuthenticatedUser,
-      address:      String
+      address:      String,
+      unit:         SchemaUnit
   ): Future[Either[ServiceError, (String, Vector[SchemaField])]] = {
     val name = source.name.getOrElse(fallbackName)
     // HEL-1073 design.md Decision 2: canonicalize before matching so a "static" inline
@@ -281,7 +284,7 @@ private[pipelines] final class PipelineProposalAnalyze(
                   case Some(svc) => (svc.sqlResolveHost, svc.sqlIsBlocked, svc.sqlRowsClaim)
                   case None      => (ContentSourceSupport.defaultResolveHost _, (h: String, addr: InetAddress) => ContentSourceSupport.isBlockedAddress(addr), SqlRowsClaim.default)
                 }
-                SqlConnectorDriver.inferSchema(domainConfig, ConnectorResolveContext.Internal, resolveHost, isBlocked, claim).map {
+                SqlConnectorDriver.inferSchema(domainConfig, ConnectorResolveContext.Internal, resolveHost, isBlocked, unit.sqlRowsClaimOr(claim)).map {
                   case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                   case Right(schema) => Right((name, toSchemaFields(schema)))
                 }
@@ -318,14 +321,14 @@ private[pipelines] final class PipelineProposalAnalyze(
                         RestApiConfigPayload.toDomain(ProposalRestApiConfig.toRestApiConfigPayload(payload)) match {
                           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
                           case Right(domainConfig) =>
-                            c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user)).map {
+                            c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user), unit).map {
                               case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                               case Right(schema) => Right((name, toSchemaFields(schema)))
                             }
                         }
                       case (None, Some(url)) =>
                         val ephemeral = RestEphemeral.build(ProposalRestApiConfig.toRestApiConfigPayload(payload))
-                        c.inferSchemaEphemeral(ephemeral, Some(user.id)).map {
+                        c.inferSchemaEphemeral(ephemeral, unit, Some(user.id)).map {
                           case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
                           case Right(schema) => Right((name, toSchemaFields(schema)))
                         }

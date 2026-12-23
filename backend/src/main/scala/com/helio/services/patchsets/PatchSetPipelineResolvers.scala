@@ -4,6 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineRootSummaryResponse, PipelineSummaryResponse}
 import com.helio.api.protocols.patchsets.Edit
 import com.helio.services.pipelines.{PipelineCreateDryRun, PipelineRootDryRun, PipelineRootWrites}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository.PipelineSummary
 import PatchSetApplyServiceJson._
@@ -91,7 +92,8 @@ private[patchsets] object PatchSetPipelineResolvers {
       edit: Edit,
       index: Int,
       user: AuthenticatedUser,
-      ctx: PatchSetApplyContext
+      ctx: PatchSetApplyContext,
+      unit: SchemaUnit
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     decodeCreatePatch[CreatePipelineRequest](edit, index) match {
       case Left(err) => Future.successful(Left(err))
@@ -146,7 +148,7 @@ private[patchsets] object PatchSetPipelineResolvers {
                 acc.flatMap {
                   case Left(err) => Future.successful(Left(err))
                   case Right(done) =>
-                    ctx.rootDryRun.rootSchema(rootSpec(root), s"roots[$i]", user, ctx.chargeFetches, "data source not found", ServiceError.UnprocessableEntity("inline csv sources are not supported for pipeline roots")).map(_.map(done :+ _))
+                    ctx.rootDryRun.rootSchema(rootSpec(root), s"roots[$i]", user, unit, ctx.chargeFetches, "data source not found", ServiceError.UnprocessableEntity("inline csv sources are not supported for pipeline roots")).map(_.map(done :+ _))
                 }
             }
           val checked: Future[Either[ServiceError, Unit]] =

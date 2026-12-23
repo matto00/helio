@@ -1,0 +1,239 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:43:61: too many arguments (found 3, expected 2) for constructor SchemaUnits: (pool: => com.helio.domain.connectors.WeightedReadPool, slots: => com.helio.domain.connectors.PrincipalSlots): com.helio.domain.connectors.SchemaUnits
+[error]     (pool, new SchemaUnits(pool, new PrincipalSlots(slots), maxOpen))
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:60:34: type mismatch;
+[error]  found   : String
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String to ?{def apply: ?}
+[error]         SchemaHold.schemaHold(u, user, deadline) { unit =>
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:60:9: not found: value SchemaHold
+[error]         SchemaHold.schemaHold(u, user, deadline) { unit =>
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:61:34: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]           onSuccess(unit.open()) { _ =>
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:118:36: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]           SchemaHold.schemaHold(u, "u1", 2.seconds) { unit =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:139:36: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]           SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:162:36: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]           SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:118:11: not found: value SchemaHold
+[error]           SchemaHold.schemaHold(u, "u1", 2.seconds) { unit =>
+[error]           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:119:36: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]             onSuccess(unit.open()) { _ =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:139:11: not found: value SchemaHold
+[error]           SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:140:36: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]             onSuccess(unit.open()) { _ =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:162:11: not found: value SchemaHold
+[error]           SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:163:36: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]             onSuccess(unit.open()) { _ =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:185:38: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:191:38: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:197:38: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:203:38: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:185:13: not found: value SchemaHold
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:186:38: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]               onSuccess(unit.open()) { _ => unit.charge(50 * MiB); complete(StatusCodes.ServiceUnavailable, ErrorResponse("busy")) }
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:191:13: not found: value SchemaHold
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:192:38: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]               onSuccess(unit.open()) { _ => unit.charge(50 * MiB); reject }
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:197:13: not found: value SchemaHold
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:198:38: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]               onSuccess(unit.open()) { _ => unit.charge(50 * MiB); failWith(new IllegalStateException("boom")) }
+[error]                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:203:13: not found: value SchemaHold
+[error]             SchemaHold.schemaHold(u, "u1", 60.seconds) { unit =>
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:204:142: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]               onSuccess(unit.open().flatMap { _ => unit.charge(50 * MiB); Future.failed[Unit](new IllegalStateException("failed future")) }) { _ => complete(StatusCodes.OK) }
+[error]                                                                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:228:36: type mismatch;
+[error]  found   : String
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String to ?{def apply: ?}
+[error]           SchemaHold.schemaHold(u, user, 60.seconds) { unit =>
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:228:11: not found: value SchemaHold
+[error]           SchemaHold.schemaHold(u, user, 60.seconds) { unit =>
+[error]           ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:229:36: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]             onSuccess(unit.open()) {
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:266:34: type mismatch;
+[error]  found   : String("u1")
+[error]  required: ?{def apply: ?}
+[error] Note that implicit conversions are not applicable because they are ambiguous:
+[error]  both method augmentString in object Predef of type (x: String): scala.collection.StringOps
+[error]  and method _segmentStringToPathMatcher in trait ImplicitPathMatcherConstruction of type (segment: String): org.apache.pekko.http.scaladsl.server.PathMatcher0
+[error]  are possible conversion functions from String("u1") to ?{def apply: ?}
+[error]         SchemaHold.schemaHold(u, "u1", deadline) { unit =>
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:266:9: not found: value SchemaHold
+[error]         SchemaHold.schemaHold(u, "u1", deadline) { unit =>
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaHoldSpec.scala:267:34: org.apache.pekko.http.scaladsl.server.Directive[magnet.Out] does not take parameters
+[error]           onSuccess(unit.open()) { _ =>
+[error]                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:38:28: not found: type SchemaShell
+[error]   private def bytes(shell: SchemaShell, chunkSize: Int = 65536): Array[Byte] =
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:39:9: not found: type SchemaJsonStream
+[error]     new SchemaJsonStream(shell, chunkSize).chunks.foldLeft(ByteString.empty)(_ ++ _).toArray
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:45:69: not found: type SchemaShell
+[error]   private def identicalStrict[T](shape: String, value: T, shell: => SchemaShell)(implicit w: JsonWriter[T]): Unit =
+[error]                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:68:80: not found: value SchemaShells
+[error]           identicalStrict(s"infer fields=${fs.size} notice=${n.isDefined}", r, SchemaShells.inferred(r))
+[error]                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:84:102: not found: value SchemaShells
+[error]       sources.foreach(s => identicalStrict(s"source ${s.`type`} fields=${s.inferredSchema.size}", s, SchemaShells.source(s)))
+[error]                                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:96:95: not found: value SchemaShells
+[error]       cases.foreach(c => identicalStrict(s"create fields=${c.source.inferredSchema.size}", c, SchemaShells.created(c)))
+[error]                                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:101:24: not found: type SchemaShell
+[error]     def spliced(shell: SchemaShell, pieceChars: Int): String = RunResponseMarshalling.pieces(shell.json, pieceChars, shell.splices).mkString
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:101:124: too many arguments (found 3, expected 2) for method pieces: (root: spray.json.JsValue, pieceChars: Int): Iterator[String]
+[error]     def spliced(shell: SchemaShell, pieceChars: Int): String = RunResponseMarshalling.pieces(shell.json, pieceChars, shell.splices).mkString
+[error]                                                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:108:17: not found: value SchemaShells
+[error]         spliced(SchemaShells.applied(apply), n) shouldBe CompactPrinter(pipelineProposalApplyResponseFormat.write(apply))
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:109:17: not found: value SchemaShells
+[error]         spliced(SchemaShells.combined(both), n) shouldBe CompactPrinter(combinedProposalApplyResponseFormat.write(both))
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:115:19: not found: value SchemaShells
+[error]       val shell = SchemaShells.applied(apply)
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:122:49: not found: value SchemaShells
+[error]     val TokenShaped = Seq("helio-schema-0", s"${SchemaShells.TokenPrefix}0", SchemaShells.TokenPrefix, "__SCHEMA_0__", "\"fields\"")
+[error]                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:122:78: not found: value SchemaShells
+[error]     val TokenShaped = Seq("helio-schema-0", s"${SchemaShells.TokenPrefix}0", SchemaShells.TokenPrefix, "__SCHEMA_0__", "\"fields\"")
+[error]                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:126:7: not found: value SchemaShells
+[error]       SchemaShells.inferred(r).arrays.head._1 should not be SchemaShells.inferred(r).arrays.head._1
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:126:61: not found: value SchemaShells
+[error]       SchemaShells.inferred(r).arrays.head._1 should not be SchemaShells.inferred(r).arrays.head._1
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:127:7: not found: value SchemaShells
+[error]       SchemaShells.inferred(r).arrays.head._1 should startWith(SchemaShells.TokenPrefix)
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:127:64: not found: value SchemaShells
+[error]       SchemaShells.inferred(r).arrays.head._1 should startWith(SchemaShells.TokenPrefix)
+[error]                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:143:23: not found: type SchemaShellBuilder
+[error]       val fixed = new SchemaShellBuilder(() => "helio-schema-fixed")
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:145:56: not found: type SchemaJsonStream
+[error]       an[IllegalStateException] should be thrownBy new SchemaJsonStream(fixed.source(s)).chunks.toVector
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:152:20: not found: value SchemaShell
+[error]       val broken = SchemaShell(JsObject("fields" -> JsArray.empty), Vector("helio-schema-absent" -> wide(2)))
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:153:56: not found: type SchemaJsonStream
+[error]       an[IllegalStateException] should be thrownBy new SchemaJsonStream(broken).chunks.toVector
+[error]                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:160:9: not found: value SchemaShells
+[error]         SchemaShells.inferred(InferredSchemaResponse(wide(6000) ++ awkward, notice)),
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:161:9: not found: value SchemaShells
+[error]         SchemaShells.source(rest(awkward)),
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:162:9: not found: value SchemaShells
+[error]         SchemaShells.created(CreateSourceResponse(rest(wide(100)), Some(InferredSchemaResponse(wide(100))), None))
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:170:20: not found: value SchemaShells
+[error]       val shell  = SchemaShells.inferred(InferredSchemaResponse(wide(20000)))
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala:171:24: not found: type SchemaJsonStream
+[error]       val stream = new SchemaJsonStream(shell, 65536)
+[error]                        ^
+[error] 57 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 4 s, cache 94%, 16 disk cache hits, 1 onsite task
