@@ -1,0 +1,39 @@
+
+Running 16 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001457937-90030@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001457937-57514@example.test
+  ✓   1 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (15.8s)
+  ✓   2 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (15.9s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001474122-19140@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001474236-53735@example.test
+  ✓   3 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (14.0s)
+  ✓   4 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (14.4s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001488460-91560@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001488910-64744@example.test
+  ✓   5 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (11.9s)
+  ✓   6 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (11.7s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001500997-3784@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001501192-16344@example.test
+  ✓   7 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.4s)
+  ✓   8 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.5s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001514813-73954@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001515147-61967@example.test
+  ✓  10 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.7s)
+  ✓   9 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.2s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001528465-22259@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001528615-72989@example.test
+  ✓  11 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.8s)
+  ✓  12 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.4s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001541649-45847@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001542378-17387@example.test
+  ✓  13 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.9s)
+  ✓  14 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (12.3s)
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001555112-44763@example.test
+[HEL-1300 e2e] throwaway user: hel514-fail-desktop-1798001555245-94699@example.test
+  ✓  15 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.0s)
+  ✓  16 [dev] › e2e/hel514-google-sheets-connector-list.spec.ts:59:9 › HEL-514 Google Sheets source, desktop › after the return, a failed connector list shows the failure with Retry, and Retry restores the connector (13.2s)
+userCleanup: removed 0 of 16 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 16 recorded throwaway user(s)
+
+  16 passed (1.9m)

@@ -3,11 +3,10 @@
 // moment. The modal must not show the REST form in that moment (its fields and its own Retry would flash up under a toast that says the form
 // is back); it shows a loading line until the list settles, then the Sheets form, or the REST fallback when the brand is truly absent.
 
-import { act, screen, waitFor } from "@testing-library/react";
-import { useEffect, useState } from "react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { useState } from "react";
 
 import brandsOn from "../../../../../shared-test-fixtures/connector-brands/brands.json";
-import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { renderWithSheetsOn } from "../../../test/sheetsOn";
 import type { ConnectorBrand } from "../../connectors/connectorBrands";
 import { fetchConnectors } from "../../connectors/services/connectorEntityService";
@@ -32,23 +31,40 @@ jest.mock("../googleSheets/googleSheetsGrantService", () => ({
 
 const ALL = brandsOn as ConnectorBrand[];
 
-/** Saves the reopen first, then mounts the modal (the modal reads the saved reopen once, at mount, as the hosts do after a return). */
-function ReopenedModal() {
-  const dispatch = useAppDispatch();
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    dispatch(
+/** Stands for the host: the modal mounts only when the button is pressed, after the test has saved the reopen (the modal reads it once, at mount). */
+function Host() {
+  const [open, setOpen] = useState(false);
+  return open ? (
+    <AddSourceModal onClose={jest.fn()} />
+  ) : (
+    <button type="button" onClick={() => setOpen(true)}>
+      mount
+    </button>
+  );
+}
+
+/** Saves a Sheets reopen for /sources, then mounts the modal as the host does after a return from Google. */
+function mountReopened() {
+  const rendered = renderWithSheetsOn(<Host />, undefined, "/sources");
+  act(() => {
+    rendered.store.dispatch(
       setAddSourceReopen({
         brandId: "google_sheets",
-        values: { name: "Failed list", connectorId: null, spreadsheet: "abc_123", tab: "Sheet1", range: "A1:D10" },
+        values: {
+          name: "Failed list",
+          connectorId: null,
+          spreadsheet: "abc_123",
+          tab: "Sheet1",
+          range: "A1:D10",
+        },
         returnPath: "/sources",
         nested: false,
         savedAt: 1,
       }),
     );
-    setReady(true);
-  }, [dispatch]);
-  return ready ? <AddSourceModal onClose={jest.fn()} /> : null;
+  });
+  fireEvent.click(screen.getByRole("button", { name: "mount" }));
+  return rendered;
 }
 
 let settle: { resolve: (b: ConnectorBrand[]) => void; reject: (e: Error) => void };
@@ -77,7 +93,7 @@ const restFieldsShown = () =>
 
 describe("AddSourceModal reopened on google_sheets before the brand list answers", () => {
   it("shows no REST form while the list is pending, then the Sheets form once it answers", async () => {
-    renderWithSheetsOn(<ReopenedModal />, undefined, "/sources");
+    mountReopened();
     await screen.findByRole("dialog");
     expect(restFieldsShown()).toBe(false);
     expect(screen.getByText("Loading…")).toBeInTheDocument();
@@ -90,7 +106,7 @@ describe("AddSourceModal reopened on google_sheets before the brand list answers
   });
 
   it("falls back to the REST form, with no endless loading line, when the list fails", async () => {
-    renderWithSheetsOn(<ReopenedModal />, undefined, "/sources");
+    mountReopened();
     await screen.findByRole("dialog");
     await act(async () => settle.reject(new Error("down")));
     await waitFor(() => expect(restFieldsShown()).toBe(true));
@@ -98,7 +114,7 @@ describe("AddSourceModal reopened on google_sheets before the brand list answers
   });
 
   it("falls back to the REST form when the list has loaded without the brand (the flag is off)", async () => {
-    renderWithSheetsOn(<ReopenedModal />, undefined, "/sources");
+    mountReopened();
     await screen.findByRole("dialog");
     await act(async () => settle.resolve(ALL.filter((b) => b.id !== "google_sheets")));
     await waitFor(() => expect(restFieldsShown()).toBe(true));
