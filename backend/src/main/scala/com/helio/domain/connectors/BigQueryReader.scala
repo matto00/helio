@@ -16,16 +16,23 @@ import scala.util.Try
 /** HEL-527: what one BigQuery read produced: the result schema, the rows held (already built, at most the `want` asked for) and BigQuery's own row total. */
 private[connectors] final case class BqResult(schema: Vector[BqField], rows: Vector[JsValue], total: Option[Long])
 
+/** HEL-2218: one reply as the reader sees it: its parsed body and its size on the wire (`-1` when unknown). */
+private[connectors] final case class BqReply(json: JsValue, bodyBytes: Long)
+
 /** HEL-527: the REST calls of one BigQuery read, from the v2 discovery document (revision 20261203):
  *  `jobs.query` (`POST projects/{p}/queries`), `jobs.getQueryResults` (`GET projects/{p}/queries/{jobId}`), `tables.get` and `tabledata.list`.
  *  One instance serves one read: `deadline` is the read's single 30 s budget, covering the token and every call and page.
  *  `issue` sends a request through the SSRF-guarded transport (with the time left as its body timeout) and parses the JSON body (a non-2xx status is its `Left`).
  *
  *  HEL-2211: every reply goes through `reads` (slot, body and parse reservations) and every page's rows go through `held`, inside `reads.extracting`, so
- *  a page's parse reservation is kept until its rows are counted and the read stops with the total-size message once they pass the limit. */
+ *  a page's parse reservation is kept until its rows are counted and the read stops with the total-size message once they pass the limit.
+ *
+ *  HEL-2218: every request sizes its page (`maxResults`) with `BigQueryPageSize`, from the widest bytes-per-row of any reply so far; `pageLimit` is the
+ *  issuer's body limit. */
 private[connectors] final class BigQueryReader(
     apiBase: String,
-    issue: (HttpRequest, () => Option[FiniteDuration]) => Future[Either[String, JsValue]],
+    issue: (HttpRequest, () => Option[FiniteDuration]) => Future[Either[String, BqReply]],
+    pageLimit: Long,
     reads: ReadReservations,
     held: BigQueryHeldRows,
     deadline: Deadline,
@@ -73,7 +80,9 @@ private[connectors] final class BigQueryReader(
         // A limit error is passed through whole: the run classifies it by its text. An upstream error starts with `HTTP <code>:`, so it cannot imitate one.
         case Left(e) if SourceReadLimits.isLimitError(e) => Left(e)
         case Left(e) => Left(s"BigQuery request failed: ${RestTokenRedaction.scrub(request, e)}")
-        case right   => right
+        case Right(reply) =>
+          perRow = BigQueryPageSize.widest(perRow, reply.bodyBytes, rowsOf(obj(reply.json)).size)
+          Right(reply.json)
       }
     }
 
@@ -83,7 +92,12 @@ private[connectors] final class BigQueryReader(
   private def totalOf(o: JsObject): Option[Long] = str(o, "totalRows").flatMap(s => Try(s.toLong).toOption)
   private def remainingMs: Long = math.max(1000L, deadline.timeLeft.toMillis)
   private def pollMs: Long = math.min(PollWaitMs, remainingMs)
-  private def page(want: Int): String = math.min(want, 10000).toString
+
+  /** The widest bytes-per-row of any reply with rows so far (0 until one arrives); replies are handled one at a time, in order. */
+  @volatile private var perRow: Long = 0L
+
+  /** The `maxResults` of the next request: `remaining` rows are still wanted; a table-mode read passes its top-level column count. */
+  private def page(remaining: Int, tableCols: Option[Int] = None): String = BigQueryPageSize.rows(pageLimit, perRow, remaining, tableCols).toString
 
   /** Counts and keeps one reply's schema and rows inside `reads.extracting`; `Left(timeoutMessage)` when the read closed before that began. */
   private def keep(schema: Option[JsValue], rows: Vector[JsValue]): Either[String, Unit] =
@@ -146,7 +160,7 @@ private[connectors] final class BigQueryReader(
       case Right(()) =>
         jobRef match {
           case None if !complete => Future.successful(Left("BigQuery did not return a job reference"))
-          case Some((id, loc)) if !complete => next(id, loc, Seq("timeoutMs" -> pollMs.toString, "maxResults" -> page(want)), PollPause)
+          case Some((id, loc)) if !complete => next(id, loc, Seq("timeoutMs" -> pollMs.toString, "maxResults" -> page(want - held.size)), PollPause)
           case Some((id, loc)) if held.size < want && token.isDefined =>
             next(id, loc, Seq("pageToken" -> token.get, "maxResults" -> page(want - held.size)), Duration.Zero)
           case _ => Future.successful(Right(BqResult(held.schema, held.snapshot, totalNow)))
@@ -188,7 +202,7 @@ private[connectors] final class BigQueryReader(
   def tableCheck(config: BigQuerySourceConfig): Future[Either[String, Unit]] = tableInfo(tableBase(config)).map(_.map(_ => ()))
 
   private def tableRows(base: String, want: Int, token: Option[String], total: Option[Long]): Future[Either[String, BqResult]] =
-    send(HttpMethods.GET, url(s"$base/data", Seq("maxResults" -> page(want - held.size)) ++ token.map("pageToken" -> _))).flatMap {
+    send(HttpMethods.GET, url(s"$base/data", Seq("maxResults" -> page(want - held.size, Some(held.schema.size))) ++ token.map("pageToken" -> _))).flatMap {
       case Left(e) => Future.successful(Left(e))
       case Right(v) =>
         val o   = obj(v)

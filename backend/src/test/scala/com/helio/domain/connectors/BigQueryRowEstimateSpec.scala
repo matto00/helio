@@ -6,13 +6,31 @@ import spray.json._
 
 import scala.util.Random
 
-/** HEL-2211: the estimate of a raw BigQuery row (taken BEFORE the row is built) is never below `RestRowEstimate.bytes` of the built row. */
+/** HEL-2211, re-expressed by HEL-2218: the estimate of a raw BigQuery row (taken BEFORE the row is built) is never below an independent walk of the
+ *  heap the built row holds. The walk below is this spec's own model of the JVM's object sizes (compressed oops: a `String` is 24 B and its array
+ *  16 B of header plus a byte a character, two for a string with a character above U+00FF, rounded up to 8; a `JsString` 16 B; a map entry 56 B),
+ *  not `RestRowEstimate` and not the constants of `BigQueryRowEstimate`; the measured margin is `BigQueryRowEstimateMarginSpec`. */
 class BigQueryRowEstimateSpec extends AnyWordSpec with Matchers {
 
   private def f(name: String, tpe: String, mode: String = "NULLABLE", sub: Vector[BqField] = Vector.empty) = BqField(name, tpe, mode, sub)
   private def cell(v: JsValue): JsValue = JsObject("v" -> v)
   private def row(cells: JsValue*): JsValue = JsObject("f" -> JsArray(cells.map(cell).toVector))
-  private def built(fields: Vector[BqField], raw: JsValue): Long = RestRowEstimate.bytes(Seq(BigQueryTypes.row(fields, raw): JsValue))
+
+  private def align8(n: Long): Long = (n + 7L) / 8L * 8L
+  private def stringHeap(s: String): Long = 40L + align8(16L + s.length.toLong * (if (s.exists(_ > 'ÿ')) 2L else 1L))
+
+  /** The heap of one value of a built row, walked from the value itself. */
+  private def walk(v: JsValue): Long = v match {
+    case JsNull | JsTrue | JsFalse => 0L
+    case JsString(s)               => stringHeap(s)
+    case JsNumber(n)               => 80L + (if (n.precision > 18) 40L + n.precision / 2L else 0L)
+    case JsArray(es)               => 24L + es.iterator.map(e => 8L + walk(e)).sum
+    case JsObject(m)               => 56L + m.iterator.map { case (k, x) => 56L + stringHeap(k) + walk(x) }.sum
+  }
+
+  /** The heap of a built row: its map, and per column an entry (the key is the schema's shared string) and the value. */
+  private def built(fields: Vector[BqField], raw: JsValue): Long =
+    96L + BigQueryTypes.row(fields, raw).fields.valuesIterator.map(v => 56L + walk(v)).sum
   private def estimate(fields: Vector[BqField], raw: JsValue): Long = BigQueryRowEstimate.rowBytes(fields, raw)
   private def holds(fields: Vector[BqField], raw: JsValue): Unit =
     withClue(s"fields ${fields.toString.take(400)} raw ${raw.toString.take(600)}: ") { estimate(fields, raw) should be >= built(fields, raw) }
@@ -55,7 +73,7 @@ class BigQueryRowEstimateSpec extends AnyWordSpec with Matchers {
     else scalarCell(r, fld.tpe)
 
   "BigQueryRowEstimate.rowBytes" should {
-    "never be below the RestRowEstimate of the built row, over generated shapes" in {
+    "never be below the walked heap of the built row, over generated shapes" in {
       val r = new Random(2211L)
       (1 to 4000).foreach { _ =>
         val fields = (1 to 1 + r.nextInt(5)).map(i => genField(r, 0, s"c$i")).toVector
@@ -81,9 +99,21 @@ class BigQueryRowEstimateSpec extends AnyWordSpec with Matchers {
       estimate(Vector(record), row(JsArray(items))) should be > 2L * 50 * "longlonglongfieldname".length
     }
 
-    "price a very large cell by its characters, before it is built" in {
+    "price a very large Latin-1 cell at 1.10 times its array, before it is built" in {
       val fields = Vector(f("blob", "STRING"))
-      estimate(fields, row(JsString("x" * 1000000))) should be >= 2000000L
+      estimate(fields, row(JsString("x" * 1000000))) should be >= (1.10 * 1000016).toLong
+    }
+
+    "price a very large cell with a character above U+00FF at two bytes a character" in {
+      val fields = Vector(f("blob", "STRING"))
+      estimate(fields, row(JsString("Ж" * 1000000))) should be >= (1.10 * 2000016).toLong
+    }
+
+    "price a long number by its digits, and an INT64 that fails to parse as the text it stays" in {
+      estimate(Vector(f("n", "NUMERIC")), row(JsString("5" * 400))) should be >= 400L
+      val unparsed = "x" * 500
+      BigQueryTypes.row(Vector(f("i", "INT64")), row(JsString(unparsed))).fields("i") shouldBe JsString(unparsed)
+      estimate(Vector(f("i", "INT64")), row(JsString(unparsed))) should be >= (1.10 * (40 + 520)).toLong
     }
   }
 

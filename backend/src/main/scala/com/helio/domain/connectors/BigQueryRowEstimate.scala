@@ -1,25 +1,49 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.SourceReadLimits
 import spray.json._
 
-/** HEL-2211: the heap one BigQuery result row will hold, computed from the RAW wire row (`{f:[{v}]}`) BEFORE the row is built, so a row that would
- *  pass the read's limit is refused without being built. An upper bound of `RestRowEstimate.bytes` of the built row (a spec checks it over
- *  generated shapes; `measurements.md` compares it with measured retained heap).
+/** HEL-2211, refitted by HEL-2218: the heap one BigQuery result row will hold, computed from the RAW wire row (`{f:[{v}]}`) BEFORE the row is built,
+ *  so a row that would pass the read's limit is refused without being built.
  *
- *  A row costs `SqlRowOverheadBytes` plus, for EVERY schema field (a missing cell still becomes a null entry), the value and key prices of
- *  `SourceReadLimits.restRowBytes` and the content of its cell. A scalar is 2 B per raw character (a timestamp at least 32 characters, since a
- *  short epoch becomes an ISO text). A record or repeated column is kept as JSON text, so its content is 2 B per character of an upper bound of
- *  that text, which can be many times the wire size (sub-field names repeat per element). A value `BigQueryTypes` passes through as it is (an
- *  array in a plain column, an object in a non-record column, a number or boolean) is priced by the `RestRowEstimate` walk. */
+ *  The price follows the heap the built row was measured to retain (`BigQueryReadHeapSpec`, `measurements.md`), times [[HeapMargin]]: a row is
+ *  [[RowBase]] plus, for EVERY schema field (a missing cell still becomes a null entry), a [[FieldEntry]] and the heap of its cell.
+ *  - null and boolean: nothing more (a null, `true` and `false` are shared instances);
+ *  - a string, and any scalar kept as text (a timestamp's ISO text is priced at least [[MinTimestampChars]] characters): [[StringBase]] (the
+ *    `JsString` and the `String`) plus the character array, 16 bytes of header and the characters at one byte each when every character is
+ *    <= U+00FF (a compact Latin-1 string) and two otherwise, rounded up to 8;
+ *  - INT64, FLOAT64, NUMERIC, BIGNUMERIC: a `JsNumber`, [[NumberBase]] when it fits a long and [[BigNumberBase]] plus a byte a digit above that;
+ *    a value that does not parse is kept as its text, so the dearer of the two is the price;
+ *  - a record or repeated column is kept as JSON text: the string rule over an upper bound of that text's characters at two bytes each, which can
+ *    be many times the wire size (sub-field names repeat per element);
+ *  - a value passed through as it is (an array in a plain column, an object in a non-record column, a number or boolean) is priced by the
+ *    `RestRowEstimate` walk, as before.
+ *  A row's price is rounded up. A spec guards the margin over every measured shape (`BigQueryRowEstimateMarginSpec`). */
 object BigQueryRowEstimate {
 
-  private val FieldBytes     = 152L + 36L  // the value and key prices of `restRowBytes`
+  /** The margin over the measured heap, never lowered (owner ruling): every measured shape is priced at least this times its retained heap. */
+  val HeapMargin: Double = 1.10
+
+  // The constants are the measured per-object sizes (compressed oops) with a cushion of a few bytes each, so a JVM's rounding cannot flicker the guard.
+  private val RowBase        = 118L // the row's `JsObject` and its `VectorMap`
+  private val FieldEntry     = 74L  // one `name -> value` entry of the row's map, the key string being shared with the schema
+  private val StringBase     = 40L  // a `JsString` (16) and the `String` it holds (24)
+  private val ArrayHeader    = 16L  // the character array's header
+  /** A long text's array is priced one byte in 64 above its characters: the long-text reading sits within 0.1% of one byte a character, so the
+   *  margin alone would leave that shape no cushion. Below 64 characters it adds nothing. */
+  private val LongTextSlackDivisor = 64L
+  private val NumberBase     = 81L  // a `JsNumber` of a `BigDecimal` that fits a long
+  private val BigNumberBase  = 150L // a `JsNumber` of a `BigDecimal` with more digits (a `BigInteger` and its magnitude)
+  private val LongDigits     = 18   // the digits a `BigDecimal` keeps in a long
   private val SchemaFieldBytes = 200L
   /** Characters added to every printed scalar: a number can print a few characters longer than its raw text, a timestamp becomes ISO text. */
   private val ScalarSlack    = 32L
   /** A short epoch becomes an ISO text of 20 to 27 characters, so a timestamp is priced at least this long. */
   private val MinTimestampChars = 32L
+
+  private val NumberTypes = Set("INT64", "INTEGER", "FLOAT64", "FLOAT", "NUMERIC", "BIGNUMERIC")
+  private val BoolTypes   = Set("BOOL", "BOOLEAN")
+
+  private def align8(n: Long): Long = (n + 7L) / 8L * 8L
 
   /** The estimate of one raw row under `fields`. */
   def rowBytes(fields: Vector[BqField], raw: JsValue): Long = {
@@ -27,14 +51,13 @@ object BigQueryRowEstimate {
       case o: JsObject => o.fields.get("f").collect { case JsArray(c) => c }.getOrElse(Vector.empty)
       case _           => Vector.empty
     }
-    var total = SourceReadLimits.SqlRowOverheadBytes
-    var i     = 0
+    var heap = RowBase
+    var i    = 0
     while (i < fields.length) {
-      val f = fields(i)
-      total += FieldBytes + (if (i < cells.length) content(f, valueOf(cells(i))) else 0L)
+      heap += FieldEntry + (if (i < cells.length) content(fields(i), valueOf(cells(i))) else 0L)
       i += 1
     }
-    total
+    math.ceil(HeapMargin * heap).toLong
   }
 
   /** The estimate of a result schema: 200 B per field at any depth, plus 2 B per character of its name, type and mode. */
@@ -46,12 +69,30 @@ object BigQueryRowEstimate {
     case _           => JsNull
   }
 
+  /** The heap of a string of `chars` characters: the objects plus the array, a byte a character (Latin-1) or two. */
+  private def stringHeap(chars: Long, bytesPerChar: Long): Long = StringBase + align8(ArrayHeader + chars * bytesPerChar + chars / LongTextSlackDivisor)
+
+  /** 1 when every character is <= U+00FF (the JVM keeps such a string as one byte a character), else 2. */
+  private def width(s: String): Long = {
+    var i      = 0
+    var result = 1L
+    while (result == 1L && i < s.length) { if (s.charAt(i) > 'ÿ') result = 2L; i += 1 }
+    result
+  }
+
   private def content(f: BqField, v: JsValue): Long = v match {
     case JsNull => 0L
-    case _ if f.repeated || f.nested => 2L * textBound(f, v, ignoreRepeated = false)
-    case JsString(s) => 2L * (if (f.tpe.equalsIgnoreCase("TIMESTAMP")) math.max(s.length.toLong, MinTimestampChars) else s.length.toLong)
-    case other       => RestRowEstimate.bytes(Seq(other)) // an array, an object, a number or a boolean passed through as it is
+    case _ if f.repeated || f.nested => stringHeap(textBound(f, v, ignoreRepeated = false), 2L)
+    case JsString(s) =>
+      val upper = f.tpe.toUpperCase
+      if (BoolTypes.contains(upper)) 0L
+      else if (upper == "TIMESTAMP") stringHeap(math.max(s.length.toLong, MinTimestampChars), width(s))
+      else if (NumberTypes.contains(upper)) math.max(numberHeap(s.length), stringHeap(s.length.toLong, width(s)))
+      else stringHeap(s.length.toLong, width(s))
+    case other => RestRowEstimate.bytes(Seq(other)) // an array, an object, a number or a boolean passed through as it is
   }
+
+  private def numberHeap(chars: Int): Long = if (chars <= LongDigits) NumberBase else BigNumberBase + chars
 
   /** An upper bound of the characters of the JSON text `BigQueryTypes.cellValue` prints for this cell: mirrors `BigQueryTypes.natural`. */
   private def textBound(f: BqField, v: JsValue, ignoreRepeated: Boolean): Long = v match {

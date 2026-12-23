@@ -170,13 +170,13 @@ class BigQueryConnectorDriver(
         reads.principal = principal.value
         val held = new BigQueryHeldRows(account, readBudgetBytes, want)
         heldCreated(held)
-        val issue = (request: HttpRequest, bodyTimeout: () => Option[FiniteDuration]) => issuer.issuePage(request, bodyTimeout = bodyTimeout, reads = reads).map(_.map(_.json))
+        val issue = (request: HttpRequest, bodyTimeout: () => Option[FiniteDuration]) => issuer.issuePage(request, bodyTimeout = bodyTimeout, reads = reads).map(_.map(p => BqReply(p.json, p.bodyBytes)))
         val run = Future.unit.flatMap(_ => keySource()).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(key) =>
             accessToken(key).flatMap {
               case Left(err)    => Future.successful(Left(err))
-              case Right(token) => body(new BigQueryReader(apiBase, issue, reads, held, deadline, totalTimeout, token, system))
+              case Right(token) => body(new BigQueryReader(apiBase, issue, issuer.defaultLimit, reads, held, deadline, totalTimeout, token, system))
             }
         }.recover { case e =>
           log.warn(s"BigQuery read failed: ${e.getClass.getName}")

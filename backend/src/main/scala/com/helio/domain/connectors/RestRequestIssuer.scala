@@ -161,7 +161,7 @@ private[connectors] final class RestRequestIssuer(
   ): Future[PageOutcome] = {
     def parse(): PageOutcome = PageOutcome.Completed(
       Try(entity.data.utf8String.parseJson).toEither
-        .map(PageResponse(_, response.headers))
+        .map(PageResponse(_, response.headers, entity.data.length))
         .left
         .map { e =>
           // HEL-311: keep the curated category prefix, drop the raw parser-exception tail. The exception is not logged either: its message
