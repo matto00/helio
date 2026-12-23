@@ -72,7 +72,14 @@ case "${1:-}" in
     # HEL-2216: Google Sheets is OFF for every tier in production; the e2e backend turns it ON for the owner tier only (HELIO_FEATURE_FLAGS), with
     # a placeholder redirect URI so the flag's readiness check passes (GOOGLE_CLIENT_ID/SECRET are already required). A hel514 spec sets its user to
     # the owner tier; every other user sees Sheets off, exactly as production ships. HELIO_APP_URL stays blank, so Connect still answers 503.
-    ( cd "$DIR" || exit 1; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
+    # HEL-564: the sbt JVM that COMPILES the backend ran at the runner's default heap (~1 GB) and died with `Java heap space` while
+    # emitting ObjectFormat.scala (CI e2e legs 2, 12, 14). `run` itself is forked, so this heap is the compile's alone. 2 GiB doubles
+    # the old ceiling and leaves room on the 16 GB runner for the forked backend (up to its own 4 GB default), the Vite dev server, and
+    # two Chromium workers. HEL-1273 found `-J-Xmx` alone printed 1 GiB on the runner, so CI also gets a `.jvmopts` (gitignored
+    # backend/.jvmopts, CI only: a local lane's directory is left alone). The leading `eval` prints the JVM's real max heap into the log
+    # (`ans: Long = 2147483648`): keep it, it is the heap proof. Override the size with E2E_SBT_XMX (e.g. 3g).
+    xmx="${E2E_SBT_XMX:-2g}"
+    ( cd "$DIR" || exit 1; [ -z "${CI:-}" ] || printf '%s\n' "-Xmx$xmx" > .jvmopts; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server "-J-Xmx$xmx" "eval java.lang.Runtime.getRuntime.maxMemory" run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
   wait)
     pgid="$(cat "$PGIDFILE" 2>/dev/null)"

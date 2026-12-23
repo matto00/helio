@@ -1,0 +1,39 @@
+# HEL-564 e2e backend sbt heap, local proof (runner-written logs, copied whole)
+# This machine has 62 GB, so sbt's default heap is ~15.5 GiB: the runner's ~1 GiB default is NOT reproducible here. What is proven: the setting reaches the --server JVM and the printed number matches it.
+
+## default (no flag): sbt --server eval maxMemory
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/)
+[info] ans: Long = 16651386880
+
+## -J-Xmx2g via --server
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/)
+[info] ans: Long = 2147483648
+
+## .jvmopts -Xmx2g alone via --server
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/)
+[info] ans: Long = 2147483648
+
+## scripts/e2e-backend.sh lane-start (fixed script, default 2g): log line
+[0m[[0m[0minfo[0m] [0m[0mans: Long = 3221225472[0m
+e2e-backend: lane-start pid=2452500 record=/home/matt/Development/helio/.git/worktrees/HEL-564/concertino-servers/backend.pid log=/home/matt/Development/helio/.git/worktrees/HEL-564/concertino-servers/e2e-backend.log cors=http://localhost:5996
+e2e-backend: mode=server pgid=2452500 exe=/usr/bin/bash
+backend healthy after 6s
+e2e-backend: mode=server pgid=2452500 exe=/usr/bin/bash
+
+## CI=true E2E_SBT_XMX=3g lane-start: .jvmopts written and ans printed
+e2e-backend: lane-start pid=2455095 record=/home/matt/Development/helio/.git/worktrees/HEL-564/concertino-servers/backend.pid log=/home/matt/Development/helio/.git/worktrees/HEL-564/concertino-servers/e2e-backend.log cors=http://localhost:5996
+e2e-backend: mode=server pgid=2455095 exe=/usr/bin/bash
+backend healthy after 8s
+e2e-backend: mode=server pgid=2455095 exe=/usr/bin/bash
+ans: Long = 3221225472 (log line); backend/.jvmopts = -Xmx3g
+
+## npm run selftest:e2e-backend-lane exit 0
+ok   refusal on an answering port wrote no record
+ok   real worktree backend.pid unchanged by this selftest (ABSENT)
+all e2e-backend lane-start checks passed
