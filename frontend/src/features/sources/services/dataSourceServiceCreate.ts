@@ -1,6 +1,7 @@
 import type {
   BigQuerySourceConfigBody,
   DataSource,
+  GcsSourceConfigBody,
   InferredField,
   SqlSourceConfig,
   StaticColumn,
@@ -247,8 +248,8 @@ interface TestConnectionWireResponse {
  *  for an absent/unrecognized `type`). Normalizes the response's possibly-absent `error` key to
  *  `null` so callers never have to distinguish "key omitted" from "key null". */
 export async function testConnection(
-  type: "sql" | "rest_api" | "bigquery",
-  config: SqlSourceConfig | RestApiConfigBody | BigQuerySourceConfigBody,
+  type: "sql" | "rest_api" | "bigquery" | "gcs",
+  config: SqlSourceConfig | RestApiConfigBody | BigQuerySourceConfigBody | GcsSourceConfigBody,
 ): Promise<TestConnectionResult> {
   const body = type === "rest_api" ? config : { type, config };
   const response = await httpClient.post<TestConnectionWireResponse>("/api/sources/test", body);

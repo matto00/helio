@@ -12,11 +12,20 @@ object FeatureFlagWiring {
    *  and a missing one only makes Connect answer the curated `503 GOOGLE_SHEETS_UNAVAILABLE` ("not available yet"). */
   private val SheetsSetting = Vector("GOOGLE_SHEETS_REDIRECT_URI", "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET")
 
+  /** HEL-564: a `gcs` source's key is stored in an encrypted connector credential, which needs these two settings (without them create is a 500). */
+  private val GcsSetting = Vector("CONNECTOR_MASTER_KEY", "CONNECTOR_MASTER_KEY_ID")
+
   def build(env: Map[String, String], log: FeatureFlagLog = FeatureFlagLog.Slf4j): FeatureFlagResolver = {
     def present(name: String): Boolean = env.get(name).exists(_.trim.nonEmpty)
+    def readinessOf(settings: Vector[String]): Readiness = {
+      val missing = settings.filterNot(present)
+      if (missing.isEmpty) Readiness.Ready else Readiness.Missing(missing)
+    }
 
-    val missing   = SheetsSetting.filterNot(present)
-    val readiness = Map(FeatureFlags.GoogleSheets.name -> (if (missing.isEmpty) Readiness.Ready else Readiness.Missing(missing)))
+    val readiness = Map(
+      FeatureFlags.GoogleSheets.name -> readinessOf(SheetsSetting),
+      FeatureFlags.GcsSource.name    -> readinessOf(GcsSetting)
+    )
     val resolver  = FeatureFlagResolver.build(FeatureFlags.all, env.get("HELIO_FEATURE_FLAGS"), readiness, log)
 
     if (resolver.onForAnyTier(FeatureFlags.GoogleSheets) && !present("HELIO_APP_URL"))

@@ -51,6 +51,18 @@ final case class BigQuerySourceConfig(
     clientEmail: String
 )
 
+/** HEL-564: one object (`bucket` + `objectKey`) of a user's own Cloud Storage bucket. `format` (`csv`, `json`, `ndjson`, `parquet`) is optional: the key's
+ *  extension decides without it. The service-account key is a `connector_credentials` row linked by `credentialId` (never on the wire); `clientEmail`
+ *  is its non-secret identity. `rowCap`: as `SqlSourceConfig`. */
+final case class GcsSourceConfig(
+    bucket: String,
+    objectKey: String,
+    format: Option[String] = None,
+    rowCap: Option[Int] = None,
+    credentialId: ConnectorCredentialId,
+    clientEmail: String
+)
+
 /** HEL-822: `RestApiConfig` no longer carries a host or credential — both live on the
  *  referenced Connector (`connectorId`). `auth` is removed entirely (not defaulted, not
  *  left as a vestigial `Option`) so "no credential remains on the source" is enforced by

@@ -8,7 +8,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
-import com.helio.api.protocols.sources.BigQueryCreateSourceRequest
+import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest}
 import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
@@ -48,6 +48,12 @@ final class SourceRoutes(
                     StatusCodes.Created -> resp
                   }
                 case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+              }
+            } else if (typeStr == DataSourceKind.Gcs) {
+              // HEL-564: its own dispatch too; the service checks the `gcsSource` flag before it parses or stores anything.
+              Try(json.convertTo[GcsCreateSourceRequest]) match {
+                case Success(request) => ServiceResponse.run(sourceService.createGcs(request, user))(resp => StatusCodes.Created -> resp)
+                case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Sql) {
               Try(json.convertTo[SqlCreateSourceRequest]) match {

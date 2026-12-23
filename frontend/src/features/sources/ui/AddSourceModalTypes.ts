@@ -6,5 +6,6 @@ export type SourceType =
   | "text"
   | "pdf"
   | "image"
-  | "bigquery";
+  | "bigquery"
+  | "gcs";
 export type Step = "configure" | "preview";

@@ -46,6 +46,8 @@ function labelForKind(kind: DataSourceKind): string {
       return "Image";
     case "bigquery":
       return "BigQuery";
+    case "gcs":
+      return "Cloud Storage";
   }
 }
 
@@ -219,6 +221,11 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             </>
           )}
           <span className="source-detail-panel__type">{labelForKind(source.type)}</span>
+          {source.type === "gcs" && (
+            <span className="source-detail-panel__type">
+              {`gs://${source.config.bucket}/${source.config.objectKey} · Service account: ${source.config.clientEmail}`}
+            </span>
+          )}
         </div>
         {/* HEL-1080 design.md Decision 7: a dataset-kind source's rows ARE its data —
             `DatasetRowGrid` below replaces the read-only Preview entirely for this kind, so the

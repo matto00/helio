@@ -11,6 +11,8 @@ object ConnectorTransport {
   case object File   extends ConnectorTransport("file")
   /** Rows typed in by the user; nothing is fetched. */
   case object Manual extends ConnectorTransport("manual")
+  /** HEL-564: one object read from a user's own bucket (GCS today; S3 slots in as another client of the same reader). */
+  case object ObjectStorage extends ConnectorTransport("object_storage")
 
-  val all: Vector[ConnectorTransport] = Vector(Http, Sql, File, Manual)
+  val all: Vector[ConnectorTransport] = Vector(Http, Sql, File, Manual, ObjectStorage)
 }

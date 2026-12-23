@@ -1,4 +1,5 @@
 import {
+  Cloud,
   Database,
   File,
   FileSpreadsheet,
@@ -27,6 +28,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   image: ImageIcon,
   warehouse: Warehouse,
   sheet: Sheet,
+  cloud: Cloud,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {

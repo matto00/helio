@@ -9,7 +9,7 @@ import org.apache.pekko.http.scaladsl.server.{Directive0, Directives}
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.IdParsing.DataSourceIdSegment
-import com.helio.api.protocols.sources.BigQueryInferRequest
+import com.helio.api.protocols.sources.{BigQueryInferRequest, GcsInferRequest}
 import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
 import com.helio.services.sources.SourceService
@@ -63,6 +63,11 @@ final class SourcePreviewRoutes(
                   case Success(request) => ServiceResponse.run(sourceService.inferBigQuery(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
+              } else if (typeStr == DataSourceKind.Gcs) {
+                Try(json.convertTo[GcsInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.inferGcs(request, user))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
               } else if (typeStr == DataSourceKind.Sql) {
                 Try(json.convertTo[SqlInferRequest]) match {
                   case Success(request) =>
@@ -94,6 +99,11 @@ final class SourcePreviewRoutes(
               if (typeStr == DataSourceKind.BigQuery) {
                 Try(json.convertTo[BigQueryInferRequest]) match {
                   case Success(request) => ServiceResponse.run(sourceService.testBigQuery(request, user))(identity)
+                  case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                }
+              } else if (typeStr == DataSourceKind.Gcs) {
+                Try(json.convertTo[GcsInferRequest]) match {
+                  case Success(request) => ServiceResponse.run(sourceService.testGcs(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
                 }
               } else if (typeStr == DataSourceKind.Sql) {

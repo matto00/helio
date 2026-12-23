@@ -1,14 +1,12 @@
 package com.helio.infrastructure.persistence.workspace
 
-import com.helio.api.protocols.sources.BigQueryConfigCodec
-import com.helio.domain.model.DataSourceKind
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.pipelines.{LockSite, PipelineDefinitionLocks}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
-import com.helio.infrastructure.persistence.sources.{DataSourceReferenceRepository, DataSourceRepository}
+import com.helio.infrastructure.persistence.sources.{DataSourceReferenceRepository, DataSourceRepository, SourceCredentialLinks}
 import com.helio.infrastructure.persistence.sources.DataSourceReferenceRepository.SourceReferences
 import com.helio.domain.model.AuthenticatedUser
 import org.postgresql.util.PSQLException
@@ -17,7 +15,6 @@ import slick.jdbc.PostgresProfile.api._
 
 import java.util.UUID
 import scala.concurrent.{ExecutionContext, Future}
-import scala.util.Try
 
 /** HEL-366: tag-scoped bulk teardown — plan computation AND execution inside
  *  a single app-pool DB transaction (design.md Decision 3's hard constraint).
@@ -165,10 +162,8 @@ class WorkspaceTeardownRepository(
           val sourceIds    = taggedSources.map(_.id).toSet
           val dashboardIds = taggedDashboards.map(_.id).toSet
           val deletePipelines  = pipelinesTable.filter(_.id.inSet(pipelineIds)).delete
-          // HEL-527: a tagged BigQuery source's encrypted key goes in the same transaction as its row (no orphaned key).
-          val bigQueryCredentialIds = taggedSources.filter(_.sourceType == DataSourceKind.BigQuery).flatMap { s =>
-            Try(UUID.fromString(BigQueryConfigCodec.decode(s.config).credentialId.value)).toOption
-          }.toSet
+          // HEL-527/HEL-564: a tagged keyed source's (BigQuery, gcs) encrypted key goes in the same transaction as its row (no orphaned key).
+          val bigQueryCredentialIds = taggedSources.flatMap(s => SourceCredentialLinks.credentialUuid(s.sourceType, s.config)).toSet
           val deleteSources    =
             dataSourcesTable.filter(_.id.inSet(sourceIds)).delete andThen
               TableQuery[ConnectorCredentialRepository.ConnectorCredentialTable].filter(_.id.inSet(bigQueryCredentialIds)).delete

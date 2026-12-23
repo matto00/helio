@@ -74,6 +74,9 @@ const SKIP = new Set([
   // sample shared-test-fixtures/csp-reports/chromium-inline-script-report.json, which the e2e spec compares to a live report.
   "DataSourceResponse", // HEL-933: response composed across the sealed trait's 7 case-class
   // subtypes (Csv/Rest/Sql/Static/Text/Pdf/Image), each with its own field list.
+  "SqlSourceResponse", // HEL-564: branches of DataSourceResponse split into their own files (file-length rule). Each case class's
+  "BigQuerySourceResponse", // wire object also carries the `type` discriminator, injected by `dataSourceResponseFormat.write`, so the
+  "GcsSourceResponse", // schema has one property the case class lacks; they were unchecked while inside the skipped DataSourceResponse.
 ]);
 
 // Walks every schema file, diffing it against its case class; returns every discovered entry.
