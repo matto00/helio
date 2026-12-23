@@ -1,0 +1,3333 @@
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to EditSourceSettingsRest inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+FAIL src/features/sources/ui/EditSourceSettingsSheets.test.tsx
+  ● EditSourceSettings (Google Sheets source) › shows Spreadsheet, Tab and Range and none of the derived request controls
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "Spreadsheet"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Edit settings":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Edit settings"[39m
+        [33mclass[39m=[32m"edit-source-settings"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Edit settings":
+      [36m<h4[39m
+        [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Endpoint path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Endpoint path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-endpoint"[39m
+        [33mplaceholder[39m=[32m"/v1/accounts"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+      [36m/>[39m
+
+      Name "JSON path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"JSON path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-json-path"[39m
+        [33mplaceholder[39m=[32m"e.g. data.items"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"values"[39m
+      [36m/>[39m
+
+      Name "Row cap":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_b_-hint"[39m
+        [33maria-label[39m=[32m"Row cap"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_b_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"1000"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"2000"[39m
+      [36m/>[39m
+
+      Name "Max response bytes":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_d_-hint"[39m
+        [33maria-label[39m=[32m"Max response bytes"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_d_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"8388608"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max retries":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max retries"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_f_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"3"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max wait seconds":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max wait seconds"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_h_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"60"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Min interval (ms)":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Min interval (ms)"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_j_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"0"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Method":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_3_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Method"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Pagination style":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_9_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Pagination style"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_7_-style"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Retry on 503":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_m_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Retry on 503"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_a_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Save settings":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__save"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "Pagination":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-pagination-field"[39m
+      [36m/>[39m
+
+      Name "Read limits":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-read-limits"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_b_-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_d_-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-value"[39m
+            [36m>[39m
+              [0mconn-sheets[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint path[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_0_"[39m
+            [36m>[39m
+              [0mMethod[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_3_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Method"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_0_"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mGET[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mQuery params[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mHeaders[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-json-path"[39m
+            [36m>[39m
+              [0mJSON path[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"JSON path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-json-path"[39m
+              [33mplaceholder[39m=[32m"e.g. data.items"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"values"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-pagination-field"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+            [36m>[39m
+              [0mPagination[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_7_-style"[39m
+              [36m>[39m
+                [0mStyle[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_9_-listbox"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Pagination style"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"_r_7_-style"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mNone[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-read-limits"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-read-limits__legend"[39m
+            [36m>[39m
+              [0mRead limits[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_b_"[39m
+              [36m>[39m
+                [0mRow cap[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_b_-hint"[39m
+                [33maria-label[39m=[32m"Row cap"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_b_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"1000"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"2000"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_b_-hint"[39m
+              [36m>[39m
+                [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_d_"[39m
+              [36m>[39m
+                [0mMax response bytes[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_d_-hint"[39m
+                [33maria-label[39m=[32m"Max response bytes"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_d_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"8388608"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_d_-hint"[39m
+              [36m>[39m
+                [0mLargest single response body accepted (1 to 16777216). Leave empty for the server default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rest-read-limits__rate"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"rest-read-limits__rate-title"[39m
+              [36m>[39m
+                [0mRate limit handling[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_f_"[39m
+                [36m>[39m
+                  [0mMax retries[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max retries"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_f_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"3"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_h_"[39m
+                [36m>[39m
+                  [0mMax wait seconds[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max wait seconds"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_h_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"60"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_j_"[39m
+                [36m>[39m
+                  [0mMin interval (ms)[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Min interval (ms)"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_j_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_a_"[39m
+                [36m>[39m
+                  [0mRetry on 503[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_m_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Retry on 503"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mid[39m=[32m"_r_a_"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mDefault (off)[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      92 |   it("shows Spreadsheet, Tab and Range and none of the derived request controls", () => {
+      93 |     open(sheetsSource, loaded);
+    > 94 |     expect(screen.getByRole("textbox", { name: "Spreadsheet" })).toHaveValue("abc123");
+         |                   ^
+      95 |     expect(screen.getByRole("textbox", { name: "Tab" })).toHaveValue("Tab");
+      96 |     expect(screen.getByRole("textbox", { name: "Range" })).toHaveValue("A1:B3");
+      97 |     expect(screen.getByRole("textbox", { name: "Row cap" })).toHaveValue("2000");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:94:19)
+
+  ● EditSourceSettings (Google Sheets source) › sends parameters as the whole stored map with range replaced, after the re-detect confirmation
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "Range"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Edit settings":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Edit settings"[39m
+        [33mclass[39m=[32m"edit-source-settings"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Edit settings":
+      [36m<h4[39m
+        [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Endpoint path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Endpoint path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-endpoint"[39m
+        [33mplaceholder[39m=[32m"/v1/accounts"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+      [36m/>[39m
+
+      Name "JSON path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"JSON path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-json-path"[39m
+        [33mplaceholder[39m=[32m"e.g. data.items"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"values"[39m
+      [36m/>[39m
+
+      Name "Row cap":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_12_-hint"[39m
+        [33maria-label[39m=[32m"Row cap"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_12_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"1000"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"2000"[39m
+      [36m/>[39m
+
+      Name "Max response bytes":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_14_-hint"[39m
+        [33maria-label[39m=[32m"Max response bytes"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_14_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"8388608"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max retries":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max retries"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_16_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"3"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max wait seconds":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max wait seconds"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_18_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"60"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Min interval (ms)":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Min interval (ms)"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_1a_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"0"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Method":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_q_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Method"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_n_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Pagination style":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_10_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Pagination style"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_u_-style"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Retry on 503":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1d_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Retry on 503"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_11_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Save settings":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__save"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "Pagination":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-pagination-field"[39m
+      [36m/>[39m
+
+      Name "Read limits":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-read-limits"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_12_-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_14_-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-value"[39m
+            [36m>[39m
+              [0mconn-sheets[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint path[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_n_"[39m
+            [36m>[39m
+              [0mMethod[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_q_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Method"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_n_"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mGET[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mQuery params[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mHeaders[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-json-path"[39m
+            [36m>[39m
+              [0mJSON path[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"JSON path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-json-path"[39m
+              [33mplaceholder[39m=[32m"e.g. data.items"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"values"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-pagination-field"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+            [36m>[39m
+              [0mPagination[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_u_-style"[39m
+              [36m>[39m
+                [0mStyle[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_10_-listbox"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Pagination style"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"_r_u_-style"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mNone[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-read-limits"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-read-limits__legend"[39m
+            [36m>[39m
+              [0mRead limits[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_12_"[39m
+              [36m>[39m
+                [0mRow cap[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_12_-hint"[39m
+                [33maria-label[39m=[32m"Row cap"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_12_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"1000"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"2000"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_12_-hint"[39m
+              [36m>[39m
+                [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_14_"[39m
+              [36m>[39m
+                [0mMax response bytes[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_14_-hint"[39m
+                [33maria-label[39m=[32m"Max response bytes"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_14_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"8388608"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_14_-hint"[39m
+              [36m>[39m
+                [0mLargest single response body accepted (1 to 16777216). Leave empty for the server default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rest-read-limits__rate"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"rest-read-limits__rate-title"[39m
+              [36m>[39m
+                [0mRate limit handling[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_16_"[39m
+                [36m>[39m
+                  [0mMax retries[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max retries"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_16_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"3"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_18_"[39m
+                [36m>[39m
+                  [0mMax wait seconds[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max wait seconds"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_18_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"60"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_1a_"[39m
+                [36m>[39m
+                  [0mMin interval (ms)[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Min interval (ms)"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_1a_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_11_"[39m
+                [36m>[39m
+                  [0mRetry on 503[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_1d_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Retry on 503"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mid[39m=[32m"_r_11_"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mDefault (off)[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      80 | const loaded = { items: [sheetsConnector], status: "succeeded" as const };
+      81 | const type = (label: string, value: string) =>
+    > 82 |   fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value } });
+         |                           ^
+      83 | const save = () => fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+      84 |
+      85 | describe("EditSourceSettings (Google Sheets source)", () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at type (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:82:27)
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:107:5)
+
+  ● EditSourceSettings (Google Sheets source) › accepts a Google Sheets URL in Spreadsheet and sends the parsed id
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "Spreadsheet"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Edit settings":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Edit settings"[39m
+        [33mclass[39m=[32m"edit-source-settings"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Edit settings":
+      [36m<h4[39m
+        [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Endpoint path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Endpoint path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-endpoint"[39m
+        [33mplaceholder[39m=[32m"/v1/accounts"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+      [36m/>[39m
+
+      Name "JSON path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"JSON path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-json-path"[39m
+        [33mplaceholder[39m=[32m"e.g. data.items"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"values"[39m
+      [36m/>[39m
+
+      Name "Row cap":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_1p_-hint"[39m
+        [33maria-label[39m=[32m"Row cap"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_1p_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"1000"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"2000"[39m
+      [36m/>[39m
+
+      Name "Max response bytes":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_1r_-hint"[39m
+        [33maria-label[39m=[32m"Max response bytes"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_1r_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"8388608"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max retries":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max retries"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_1t_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"3"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max wait seconds":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max wait seconds"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_1v_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"60"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Min interval (ms)":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Min interval (ms)"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_21_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"0"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Method":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1h_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Method"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_1e_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Pagination style":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1n_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Pagination style"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_1l_-style"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Retry on 503":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_24_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Retry on 503"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_1o_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Save settings":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__save"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "Pagination":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-pagination-field"[39m
+      [36m/>[39m
+
+      Name "Read limits":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-read-limits"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_1p_-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_1r_-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-value"[39m
+            [36m>[39m
+              [0mconn-sheets[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint path[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_1e_"[39m
+            [36m>[39m
+              [0mMethod[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1h_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Method"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_1e_"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mGET[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mQuery params[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mHeaders[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-json-path"[39m
+            [36m>[39m
+              [0mJSON path[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"JSON path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-json-path"[39m
+              [33mplaceholder[39m=[32m"e.g. data.items"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"values"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-pagination-field"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+            [36m>[39m
+              [0mPagination[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_1l_-style"[39m
+              [36m>[39m
+                [0mStyle[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_1n_-listbox"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Pagination style"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"_r_1l_-style"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mNone[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-read-limits"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-read-limits__legend"[39m
+            [36m>[39m
+              [0mRead limits[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_1p_"[39m
+              [36m>[39m
+                [0mRow cap[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_1p_-hint"[39m
+                [33maria-label[39m=[32m"Row cap"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_1p_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"1000"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"2000"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_1p_-hint"[39m
+              [36m>[39m
+                [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_1r_"[39m
+              [36m>[39m
+                [0mMax response bytes[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_1r_-hint"[39m
+                [33maria-label[39m=[32m"Max response bytes"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_1r_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"8388608"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_1r_-hint"[39m
+              [36m>[39m
+                [0mLargest single response body accepted (1 to 16777216). Leave empty for the server default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rest-read-limits__rate"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"rest-read-limits__rate-title"[39m
+              [36m>[39m
+                [0mRate limit handling[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_1t_"[39m
+                [36m>[39m
+                  [0mMax retries[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max retries"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_1t_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"3"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_1v_"[39m
+                [36m>[39m
+                  [0mMax wait seconds[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max wait seconds"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_1v_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"60"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_21_"[39m
+                [36m>[39m
+                  [0mMin interval (ms)[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Min interval (ms)"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_21_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_1o_"[39m
+                [36m>[39m
+                  [0mRetry on 503[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_24_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Retry on 503"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mid[39m=[32m"_r_1o_"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mDefault (off)[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      80 | const loaded = { items: [sheetsConnector], status: "succeeded" as const };
+      81 | const type = (label: string, value: string) =>
+    > 82 |   fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value } });
+         |                           ^
+      83 | const save = () => fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+      84 |
+      85 | describe("EditSourceSettings (Google Sheets source)", () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at type (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:82:27)
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:121:5)
+
+  ● EditSourceSettings (Google Sheets source) › flags an unparseable Spreadsheet on the field and sends nothing
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "Spreadsheet"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Edit settings":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Edit settings"[39m
+        [33mclass[39m=[32m"edit-source-settings"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Edit settings":
+      [36m<h4[39m
+        [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Endpoint path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Endpoint path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-endpoint"[39m
+        [33mplaceholder[39m=[32m"/v1/accounts"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+      [36m/>[39m
+
+      Name "JSON path":
+      [36m<input[39m
+        [33maria-label[39m=[32m"JSON path"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-json-path"[39m
+        [33mplaceholder[39m=[32m"e.g. data.items"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"values"[39m
+      [36m/>[39m
+
+      Name "Row cap":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_2g_-hint"[39m
+        [33maria-label[39m=[32m"Row cap"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_2g_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"1000"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"2000"[39m
+      [36m/>[39m
+
+      Name "Max response bytes":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_2i_-hint"[39m
+        [33maria-label[39m=[32m"Max response bytes"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_2i_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"8388608"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max retries":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max retries"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_2k_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"3"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Max wait seconds":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Max wait seconds"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_2m_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"60"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Min interval (ms)":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Min interval (ms)"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_2o_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"0"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Method":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_28_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Method"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_25_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Pagination style":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_2e_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Pagination style"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_2c_-style"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Retry on 503":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_2r_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33maria-label[39m=[32m"Retry on 503"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"_r_2f_"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Add row":
+      [36m<button[39m
+        [33maria-label[39m=[32m"Add row"[39m
+        [33mclass[39m=[32m"key-value-list-field__add"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Save settings":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__save"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "Pagination":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-pagination-field"[39m
+      [36m/>[39m
+
+      Name "Read limits":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-read-limits"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_2g_-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_2i_-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-value"[39m
+            [36m>[39m
+              [0mconn-sheets[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint path[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Endpoint path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-endpoint"[39m
+              [33mplaceholder[39m=[32m"/v1/accounts"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"/spreadsheets/abc123/values/'Tab'!A1:B3"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"_r_25_"[39m
+            [36m>[39m
+              [0mMethod[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_28_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33maria-label[39m=[32m"Method"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"_r_25_"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mGET[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mQuery params[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"key-value-list-field"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"key-value-list-field__label"[39m
+            [36m>[39m
+              [0mHeaders[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33maria-label[39m=[32m"Add row"[39m
+              [33mclass[39m=[32m"key-value-list-field__add"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"14"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"14"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd row[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-json-path"[39m
+            [36m>[39m
+              [0mJSON path[0m
+              [36m<span[39m
+                [33mclass[39m=[32m"ui-form-field__optional"[39m
+              [36m>[39m
+                [0m (optional)[0m
+              [36m</span>[39m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"JSON path"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-json-path"[39m
+              [33mplaceholder[39m=[32m"e.g. data.items"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"values"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-pagination-field"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-pagination-field__legend"[39m
+            [36m>[39m
+              [0mPagination[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_2c_-style"[39m
+              [36m>[39m
+                [0mStyle[0m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-select"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"_r_2e_-listbox"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-haspopup[39m=[32m"listbox"[39m
+                  [33maria-label[39m=[32m"Pagination style"[39m
+                  [33mclass[39m=[32m"ui-select__trigger"[39m
+                  [33mid[39m=[32m"_r_2c_-style"[39m
+                  [33mrole[39m=[32m"combobox"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                  [36m>[39m
+                    [0mNone[0m
+                  [36m</span>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-read-limits"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-read-limits__legend"[39m
+            [36m>[39m
+              [0mRead limits[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_2g_"[39m
+              [36m>[39m
+                [0mRow cap[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_2g_-hint"[39m
+                [33maria-label[39m=[32m"Row cap"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_2g_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"1000"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"2000"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_2g_-hint"[39m
+              [36m>[39m
+                [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_2i_"[39m
+              [36m>[39m
+                [0mMax response bytes[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_2i_-hint"[39m
+                [33maria-label[39m=[32m"Max response bytes"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_2i_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"8388608"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_2i_-hint"[39m
+              [36m>[39m
+                [0mLargest single response body accepted (1 to 16777216). Leave empty for the server default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"rest-read-limits__rate"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"rest-read-limits__rate-title"[39m
+              [36m>[39m
+                [0mRate limit handling[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_2k_"[39m
+                [36m>[39m
+                  [0mMax retries[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max retries"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_2k_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"3"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_2m_"[39m
+                [36m>[39m
+                  [0mMax wait seconds[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Max wait seconds"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_2m_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"60"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_2o_"[39m
+                [36m>[39m
+                  [0mMin interval (ms)[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<input[39m
+                  [33maria-label[39m=[32m"Min interval (ms)"[39m
+                  [33mclass[39m=[32m"ui-input"[39m
+                  [33mid[39m=[32m"_r_2o_"[39m
+                  [33minputmode[39m=[32m"numeric"[39m
+                  [33mplaceholder[39m=[32m"0"[39m
+                  [33mtype[39m=[32m"text"[39m
+                  [33mvalue[39m=[32m""[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"ui-form-field"[39m
+              [36m>[39m
+                [36m<label[39m
+                  [33mclass[39m=[32m"ui-form-field__label"[39m
+                  [33mfor[39m=[32m"_r_2f_"[39m
+                [36m>[39m
+                  [0mRetry on 503[0m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"ui-form-field__optional"[39m
+                  [36m>[39m
+                    [0m (optional)[0m
+                  [36m</span>[39m
+                [36m</label>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-select"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33maria-controls[39m=[32m"_r_2r_-listbox"[39m
+                    [33maria-expanded[39m=[32m"false"[39m
+                    [33maria-haspopup[39m=[32m"listbox"[39m
+                    [33maria-label[39m=[32m"Retry on 503"[39m
+                    [33mclass[39m=[32m"ui-select__trigger"[39m
+                    [33mid[39m=[32m"_r_2f_"[39m
+                    [33mrole[39m=[32m"combobox"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                    [36m>[39m
+                      [0mDefault (off)[0m
+                    [36m</span>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"14"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"2"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"14"[39m
+                      [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      80 | const loaded = { items: [sheetsConnector], status: "succeeded" as const };
+      81 | const type = (label: string, value: string) =>
+    > 82 |   fireEvent.change(screen.getByRole("textbox", { name: label }), { target: { value } });
+         |                           ^
+      83 | const save = () => fireEvent.click(screen.getByRole("button", { name: "Save settings" }));
+      84 |
+      85 | describe("EditSourceSettings (Google Sheets source)", () => {
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at type (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:82:27)
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:133:5)
+
+  ● EditSourceSettings (Google Sheets source) › shows a loading state with no request controls and Save disabled while the connectors load
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <input aria-label="Endpoint path" class="ui-input" id="edit-source-endpoint" placeholder="/v1/accounts" type="text" value="/spreadsheets/abc123/values/'Tab'!A1:B3" /> instead
+
+      168 |     for (const status of ["idle", "loading"] as const) {
+      169 |       const { unmount } = open(sheetsSource, { items: [], status });
+    > 170 |       expect(screen.queryByRole("textbox", { name: "Endpoint path" })).not.toBeInTheDocument();
+          |                                                                            ^
+      171 |       expect(screen.queryByRole("textbox", { name: "Spreadsheet" })).not.toBeInTheDocument();
+      172 |       expect(screen.getByRole("button", { name: "Save settings" })).toBeDisabled();
+      173 |       unmount();
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:170:76)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 5 passed, 10 total
+Snapshots:   0 total
+Time:        4.524 s, estimated 8 s
+Ran all test suites matching EditSourceSettingsSheets.

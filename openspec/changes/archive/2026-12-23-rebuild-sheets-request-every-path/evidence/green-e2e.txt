@@ -1,0 +1,23 @@
+
+Running 8 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1907-edit-1798015060997-92609@example.test
+[HEL-1300 e2e] throwaway user: hel2227-range-1798015060999-10270@example.test
+  ✓  2 [dev] › e2e/hel2227-sheets-edit-range.spec.ts:29:7 › HEL-2227 Sheets source Edit settings, live › editing the Range stores the endpoint derived for the new range (9.9s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-desktop-1798015070314-48037@example.test
+  ✓  1 [dev] › e2e/hel1907-edit-source-settings.spec.ts:60:7 › HEL-1907 edit source settings, live › a tuning edit sends only the touched key; an endpoint edit confirms first; untouched keys survive (10.8s)
+  ✓  3 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, desktop › no grant: Create is disabled; Connect against the real backend says it is not available yet (11.5s)
+[HEL-1300 e2e] throwaway user: hel514-keys-desktop-1798015081778-53098@example.test
+  ✓  4 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, desktop › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.5s)
+[HEL-1300 e2e] throwaway user: hel514-detached-desktop-1798015089282-6214@example.test
+  ✓  5 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, desktop › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (8.5s)
+[HEL-1300 e2e] throwaway user: hel514-nogrant-phone-1798015097751-33661@example.test
+  ✓  6 [dev] › e2e/hel514-google-sheets-form.spec.ts:20:9 › HEL-514 Google Sheets source, phone › no grant: Create is disabled; Connect against the real backend says it is not available yet (11.5s)
+[HEL-1300 e2e] throwaway user: hel514-keys-phone-1798015109269-43005@example.test
+  ✓  7 [dev] › e2e/hel514-google-sheets-form.spec.ts:44:9 › HEL-514 Google Sheets source, phone › keyboard only: the name error clears, Enter submits once, focus lands in the unread state (7.2s)
+[HEL-1300 e2e] throwaway user: hel514-detached-phone-1798015116451-14868@example.test
+  ✓  8 [dev] › e2e/hel514-google-sheets-form.spec.ts:84:9 › HEL-514 Google Sheets source, phone › a create still running when the user picks another tile is said where they are, and the modal and their typing stay (7.3s)
+userCleanup: removed 0 of 8 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 8 recorded throwaway user(s)
+
+  8 passed (1.1m)

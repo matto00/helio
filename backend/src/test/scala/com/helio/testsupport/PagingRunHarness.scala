@@ -52,6 +52,8 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
   protected var driver: RestApiConnectorDriver       = _
   /** HEL-1012: the source service over the same driver, for the preview, infer, test and dry-run read paths. */
   protected var sourceService: SourceService         = _
+  /** HEL-2227: the stub connector repository `sourceService` and `driver` use, for a spec that builds its own service over them (a connectorId edit, infer, test or analyze needs a repository). */
+  protected var stubConnectorRepo: ConnectorRepository = _
 
   /** Flipped by a test to make `/toggle` stop clamping (the server fixed its page size). */
   protected val toggleClamps = new AtomicBoolean(true)
@@ -134,6 +136,7 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
     val blocked = (host: String, addr: java.net.InetAddress) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
     driver = new RestApiConnectorDriver(connectorRepoOpt = Some(connectorRepo), credentialRepoOpt = Some(credentialRepo), isBlocked = blocked, retryTiming = Some(retryClock.timing), largeReadGate = largeReadGate, defaultReadPools = defaultReadPools, pagingTotalTimeout = pagingDeadline)
     sourceService = new SourceService(dataSourceRepo, driver, connectorRepo = connectorRepo)
+    stubConnectorRepo = connectorRepo
     service = new PipelineRunService(
       new PipelineRepository(ctx, dataSourceRepo), new PipelineStepRepository(ctx), dataSourceRepo, new PipelineRunRepository(ctx),
       new PipelineRunCache(), registry = null, new LocalFileSystem(Paths.get("/")), connector = driver,

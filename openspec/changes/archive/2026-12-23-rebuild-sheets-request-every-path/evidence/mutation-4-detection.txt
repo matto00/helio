@@ -1,0 +1,335 @@
+FAIL src/features/sources/ui/EditSourceSettingsSheets.test.tsx
+  ● EditSourceSettings (Google Sheets source) › GUARD (green today, fails if detection is loosened): recognises Sheets by the connector config, not the brand: an oauth2 connector of another provider keeps the REST controls
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "textbox" and name "Endpoint path"
+
+    Here are the accessible roles:
+
+      region:
+
+      Name "Edit settings":
+      [36m<section[39m
+        [33maria-label[39m=[32m"Edit settings"[39m
+        [33mclass[39m=[32m"edit-source-settings"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      heading:
+
+      Name "Edit settings":
+      [36m<h4[39m
+        [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      textbox:
+
+      Name "Spreadsheet":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Spreadsheet"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-sheets-spreadsheetId"[39m
+        [33mplaceholder[39m=[32m"Spreadsheet ID or URL"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"abc123"[39m
+      [36m/>[39m
+
+      Name "Tab":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Tab"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-sheets-tab"[39m
+        [33mplaceholder[39m=[32m"Sheet1"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"Tab"[39m
+      [36m/>[39m
+
+      Name "Range":
+      [36m<input[39m
+        [33maria-label[39m=[32m"Range"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"edit-source-sheets-range"[39m
+        [33mplaceholder[39m=[32m"A1:D10"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"A1:B3"[39m
+      [36m/>[39m
+
+      Name "Row cap":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_24_-hint"[39m
+        [33maria-label[39m=[32m"Row cap"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_24_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"1000"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"2000"[39m
+      [36m/>[39m
+
+      Name "Max response bytes":
+      [36m<input[39m
+        [33maria-describedby[39m=[32m"_r_26_-hint"[39m
+        [33maria-label[39m=[32m"Max response bytes"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"_r_26_"[39m
+        [33minputmode[39m=[32m"numeric"[39m
+        [33mplaceholder[39m=[32m"8388608"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_24_-hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+        [33mid[39m=[32m"_r_26_-hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      group:
+
+      Name "Read limits":
+      [36m<fieldset[39m
+        [33mclass[39m=[32m"rest-read-limits"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Save settings":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__save"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"Edit settings"[39m
+          [33mclass[39m=[32m"edit-source-settings"[39m
+        [36m>[39m
+          [36m<h4[39m
+            [33mclass[39m=[32m"eyebrow edit-source-settings__title"[39m
+          [36m>[39m
+            [0mEdit settings[0m
+          [36m</h4>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__readonly"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-label"[39m
+            [36m>[39m
+              [0mConnector[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-value"[39m
+            [36m>[39m
+              [0mOther (rest_api)[0m
+            [36m</span>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"edit-source-settings__readonly-hint"[39m
+            [36m>[39m
+              [0mFixed when the source is created.[0m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-sheets-spreadsheetId"[39m
+            [36m>[39m
+              [0mSpreadsheet[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Spreadsheet"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-sheets-spreadsheetId"[39m
+              [33mplaceholder[39m=[32m"Spreadsheet ID or URL"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"abc123"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mPaste the ID or the address of the spreadsheet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-sheets-tab"[39m
+            [36m>[39m
+              [0mTab[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Tab"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-sheets-tab"[39m
+              [33mplaceholder[39m=[32m"Sheet1"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"Tab"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"edit-source-sheets-range"[39m
+            [36m>[39m
+              [0mRange[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33maria-label[39m=[32m"Range"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"edit-source-sheets-range"[39m
+              [33mplaceholder[39m=[32m"A1:D10"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"A1:B3"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mIn A1 notation, for example A1:D10.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<fieldset[39m
+            [33mclass[39m=[32m"rest-read-limits"[39m
+          [36m>[39m
+            [36m<legend[39m
+              [33mclass[39m=[32m"eyebrow rest-read-limits__legend"[39m
+            [36m>[39m
+              [0mRead limits[0m
+            [36m</legend>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_24_"[39m
+              [36m>[39m
+                [0mRow cap[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_24_-hint"[39m
+                [33maria-label[39m=[32m"Row cap"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_24_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"1000"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"2000"[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_24_-hint"[39m
+              [36m>[39m
+                [0mMost rows a run reads from this source (1 to 25000). Leave empty for the default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-form-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"ui-form-field__label"[39m
+                [33mfor[39m=[32m"_r_26_"[39m
+              [36m>[39m
+                [0mMax response bytes[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-form-field__optional"[39m
+                [36m>[39m
+                  [0m (optional)[0m
+                [36m</span>[39m
+              [36m</label>[39m
+              [36m<input[39m
+                [33maria-describedby[39m=[32m"_r_26_-hint"[39m
+                [33maria-label[39m=[32m"Max response bytes"[39m
+                [33mclass[39m=[32m"ui-input"[39m
+                [33mid[39m=[32m"_r_26_"[39m
+                [33minputmode[39m=[32m"numeric"[39m
+                [33mplaceholder[39m=[32m"8388608"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"ui-form-field__hint"[39m
+                [33mid[39m=[32m"_r_26_-hint"[39m
+              [36m>[39m
+                [0mLargest single response body accepted (1 to 16777216). Leave empty for the server default.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</fieldset>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"edit-source-settings__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__save"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave settings[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"edit-source-settings__cancel"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      171 |   it("GUARD (green today, fails if detection is loosened): recognises Sheets by the connector config, not the brand: an oauth2 connector of another provider keeps the REST controls", () => {
+      172 |     open(sheetsSource, { items: [otherOauthConnector], status: "succeeded" });
+    > 173 |     expect(screen.getByRole("textbox", { name: "Endpoint path" })).toBeInTheDocument();
+          |                   ^
+      174 |     expect(screen.queryByRole("textbox", { name: "Spreadsheet" })).not.toBeInTheDocument();
+      175 |   });
+      176 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:173:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        5.013 s
+Ran all test suites matching EditSourceSettingsSheets.

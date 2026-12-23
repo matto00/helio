@@ -1,0 +1,190 @@
+## MODIFIED Requirements
+
+### Requirement: The owner can patch a REST or SQL source's config
+
+`PATCH /api/data-sources/:id` SHALL accept an optional `config` object alongside the optional `name`. For a `rest_api`
+source the editable keys SHALL be `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes`, `endpoint`, `method`,
+`queryParams`, `headers`, `body`, `bodyContentType`, `rootSelector` and `parameters`. For a `sql` source they SHALL be
+`rowCap`, `query` and `tlsMode` (HEL-1864: the one editable connection field). A key absent from `config` SHALL keep its
+stored value. An explicit `null` on an optional key SHALL clear it, so a cleared `rowCap`, `maxResponseBytes`,
+`pagination` or `rateLimit` falls back to its default and a cleared `tlsMode` falls back to `verify`. The next run of any
+pipeline reading the source SHALL use the new config. A source on a Google Sheets connector is the exception (see
+`google-sheets-source`): its request fields (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`,
+`rootSelector`, `rowShape`, `pagination`, `rateLimit`) are derived from its `parameters`, so a patch naming `parameters`
+stores the request the merged parameters derive, and a patch setting a derived field to another value is a `400`.
+
+#### Scenario: Adding pagination to an existing REST source
+
+- **WHEN** the owner patches a REST source with `config: {pagination: {style: "link"}}`
+- **THEN** the response is `200`, the stored config carries that pagination, and every other stored key is unchanged
+
+#### Scenario: An unrelated edit keeps a source without pagination
+
+- **WHEN** the owner patches a REST source that has no `pagination` with `config: {rowCap: 5000}`
+- **THEN** the stored config still has no `pagination` key and its `rowCap` is 5000
+
+#### Scenario: Null resets a limit to the default
+
+- **WHEN** the owner patches a source whose `rowCap` is 5000 with `config: {rowCap: null}`
+- **THEN** the stored config has no `rowCap` and the next run reads at the default cap of 1000
+
+#### Scenario: The next run uses the new row cap
+
+- **WHEN** the owner raises a SQL source's `rowCap` to 2000 and a pipeline reading it then runs
+- **THEN** that run reads up to 2000 rows from the source
+
+#### Scenario: Switching a grandfathered source to verify
+
+- **WHEN** the owner patches a SQL source stored with `tlsMode: "insecure"` with `config: {tlsMode: "verify"}`
+- **THEN** the response is `200`, the stored `tlsMode` is `verify`, every other stored key (the password included) is
+  unchanged, and the next connection uses verified TLS
+
+### Requirement: A config edit is validated exactly like create
+
+The merged config (stored values overlaid with the patch) SHALL be validated by the same rules source create applies,
+including pagination, rate-limit, row-cap and body-limit ranges, the body-on-GET rule and, for SQL, the read-only query
+guard. A failure SHALL be a `400` whose message names the field, SHALL write nothing, and SHALL NOT clamp any value.
+A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
+`password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
+than `rest_api` or `sql` SHALL be a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
+For a source on a Google Sheets connector the merged `parameters` SHALL also be validated as create validates them
+(only when the patch names `parameters` or a derived field), and the googleSheets flag SHALL be checked after the rules above and before that parameter validation: while it
+is off for the caller every config edit of such a source that passes the rules above is a `403 FEATURE_OFF` that writes
+nothing and derives nothing.
+
+#### Scenario: Out-of-range row cap is refused
+
+- **WHEN** the owner patches a REST source with `config: {rowCap: 25001}`
+- **THEN** the response is `400` naming `rowCap` and its range, and the stored config is unchanged
+
+#### Scenario: Wrong type is refused
+
+- **WHEN** the owner patches a REST source with `config: {maxResponseBytes: "big"}`
+- **THEN** the response is `400` naming `maxResponseBytes`
+
+#### Scenario: A create-only field is refused
+
+- **WHEN** the owner patches a REST source with `config: {connectorId: "other"}`, or a SQL source with
+  `config: {host: "db.example"}`
+- **THEN** the response is `400` naming that field as not changeable after create, and nothing is written
+
+#### Scenario: A write query is refused
+
+- **WHEN** the owner patches a SQL source with `config: {query: "DELETE FROM t"}`
+- **THEN** the response is `400` with the same message create gives, and the stored query is unchanged
+
+#### Scenario: A wrongly typed structured field is a 400, not a 500
+
+- **WHEN** the owner patches a REST source with `config: {headers: 5}`
+- **THEN** the response is `400` naming `headers`, and nothing is written
+
+#### Scenario: An empty config is refused
+
+- **WHEN** the owner patches a REST source with `config: {}`
+- **THEN** the response is `400`, and nothing is written
+
+#### Scenario: A stored limit over a lowered ceiling blocks a config edit but not a rename
+
+- **WHEN** a source's stored `rowCap` is above the current ceiling and the owner patches `config: {endpoint: "/v2"}`
+- **THEN** the response is `400` naming `rowCap`; a PATCH with only `name` on the same source still succeeds
+
+### Requirement: A data-shaping edit re-infers the schema
+
+When a patch changes the value of `endpoint`, `method`, `queryParams`, `headers`, `body`, `bodyContentType`,
+`rootSelector` or `parameters` (REST) or `query` (SQL), the server SHALL save the edit and then re-infer the source's
+schema with the new config. On success the stored inferred schema SHALL be replaced. On a fetch failure the edit SHALL
+stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit that changes
+only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source. A response to
+a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`; a
+PATCH without `config` SHALL return the data source as before. For a source on a Google Sheets connector the edit SHALL
+also count as data-shaping (re-infer, and name the changed request fields in the audit) whenever the derived request it
+stores differs from the stored request, even when the patch's own values equal the stored ones.
+
+#### Scenario: Endpoint change re-infers
+
+- **WHEN** the owner changes a REST source's `endpoint` and the new endpoint returns rows with a new column
+- **THEN** the response carries `inferredSchema` with that column and the listed source's schema includes it
+
+#### Scenario: Failed fetch keeps the edit and the old schema
+
+- **WHEN** the owner changes a REST source's `endpoint` to one that returns `500`
+- **THEN** the response is `200` with `fetchError`, the new endpoint is stored, and the previous schema is kept
+
+#### Scenario: Re-inference re-detects column types
+
+- **WHEN** a REST source was created with the numeric column `amount` overridden to type `string`, and the owner changes
+  the endpoint to one that still returns numeric `amount`
+- **THEN** the re-inferred schema types `amount` as detected from the new data (numeric), not `string`
+
+#### Scenario: Tuning-only edit does not fetch
+
+- **WHEN** the owner patches only `rowCap`
+- **THEN** no request is made to the source and the response has neither `inferredSchema` nor `fetchError`
+
+#### Scenario: A TLS mode edit does not fetch
+
+- **WHEN** the owner patches only a SQL source's `tlsMode`
+- **THEN** no connection is made to the database and the response has neither `inferredSchema` nor `fetchError`
+
+#### Scenario: Repairing a Sheets source whose request disagrees
+
+- **WHEN** a Sheets source's stored endpoint disagrees with its stored `parameters`, and the owner patches
+  `parameters` with the same stored value
+- **THEN** the stored endpoint becomes the derived one, the schema is re-inferred, and the audit names `endpoint`
+
+### Requirement: The source detail panel edits REST and SQL settings
+
+The source detail panel SHALL offer "Edit settings" to the owner of a `rest_api` or `sql` source. The REST form SHALL
+edit every REST editable field, prefilled with the stored config (including `rowCap`, `maxResponseBytes` and
+`rateLimit`), with the connector shown but not editable; the SQL form SHALL edit `query`, `rowCap` and the TLS
+verification setting (`tlsMode`), with the other connection fields shown but not editable, and SHALL show the insecure
+warning while `tlsMode` is `insecure`. On save the client SHALL send exactly the keys whose controls the user changed,
+with a cleared optional field sent as `null`; saving an untouched form SHALL send no request. Before saving any
+data-shaping change, the UI SHALL ask for confirmation that says the source is re-read and its column types re-detected,
+and, when pipelines read the source, how many. A returned `fetchError` SHALL be shown, and a `400` message SHALL be shown
+on the form. For a `rest_api` source on a Google Sheets connector (connector config `authType: "oauth2"` with
+`oauthProvider: "google_sheets"`) the REST form SHALL instead offer Spreadsheet (an ID or a Sheets URL), Tab and Range,
+prefilled from the stored `parameters`, plus `rowCap` and `maxResponseBytes`, and SHALL NOT offer the derived request
+fields or headers; a changed Spreadsheet, Tab or Range SHALL be sent as the whole stored `parameters` map with those keys
+replaced and is data-shaping. While the connector list is still loading the form SHALL show a loading state and no
+editable request controls. A Spreadsheet value that is neither an ID nor a Sheets URL SHALL be shown as a field error
+and nothing sent.
+
+#### Scenario: Save sends only changed keys
+
+- **WHEN** the owner opens Edit settings on a REST source and changes only the row cap
+- **THEN** the PATCH body is `{config: {rowCap: <n>}}`
+
+#### Scenario: Untouched save sends nothing
+
+- **WHEN** the owner opens Edit settings and saves without changing anything
+- **THEN** no request is sent and no confirmation is shown
+
+#### Scenario: An endpoint edit leaves stored values alone
+
+- **WHEN** a REST source has a stored `rowCap`, `rateLimit`, duplicate-free headers and a `parameters` entry no
+  placeholder references, and the owner changes only the endpoint
+- **THEN** the PATCH body is `{config: {endpoint: "<new>"}}` and nothing else
+
+#### Scenario: Warning before a shaping change on a used source
+
+- **WHEN** the owner changes the endpoint of a source that two pipelines read and presses Save
+- **THEN** a confirmation names 2 pipelines and says column types are re-detected, and nothing is sent until it is
+  confirmed
+
+#### Scenario: Tuning-only save needs no confirmation
+
+- **WHEN** the owner changes only the row cap of a source that two pipelines read and presses Save
+- **THEN** the PATCH is sent with no confirmation
+
+#### Scenario: Turning verification on sends only tlsMode
+
+- **WHEN** the owner opens Edit settings on an `insecure` SQL source, which shows the warning, turns verification on and
+  saves
+- **THEN** the PATCH body is `{config: {tlsMode: "verify"}}`, no re-read confirmation is shown, and the warning is gone
+
+#### Scenario: Editing a Sheets source's range
+
+- **WHEN** the owner opens Edit settings on a Sheets source, changes Range to `A1:D20`, and confirms the re-read
+- **THEN** the PATCH body is `{config: {parameters: {<stored parameters with range "A1:D20">}}}`, no endpoint, query or
+  root selector control is shown, and the stored endpoint afterwards is the one derived for `A1:D20`

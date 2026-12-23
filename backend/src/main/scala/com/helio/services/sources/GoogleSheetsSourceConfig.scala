@@ -5,8 +5,8 @@ import com.helio.domain.model.{Connector, QueryParams, RestApiConfig, RowShape}
 import org.apache.pekko.http.scaladsl.model.Uri
 
 /** HEL-504 D8: derives the whole request of a Sheets source from `parameters` `spreadsheetId`, `tab` and `range`, so a client can never aim a
- *  Sheets source anywhere else. Used by source create (and the inline-root dry run) for a source whose connector is the Sheets one; a config on
- *  any other connector passes through untouched. The derived values are literal text, not templates: a `{{` in a tab is percent-encoded. */
+ *  Sheets source anywhere else. Called only from [[SheetsRequestDerivation]] (HEL-2227), which every write and client-config read of a source
+ *  whose connector is the Sheets one goes through; a config on any other connector passes through untouched. The derived values are literal text, not templates: a `{{` in a tab is percent-encoded. */
 object GoogleSheetsSourceConfig {
 
   private val SpreadsheetId = "^[A-Za-z0-9_-]+$".r

@@ -11,6 +11,7 @@ import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
 import { isShapingPatch } from "../editSettings/editSourceSettings";
 import { useEditSourceSettings } from "../editSettings/useEditSourceSettings";
+import { useRestSourceKind } from "../editSettings/useRestSourceKind";
 import { patchSourceConfig } from "../services/sourceConfigEditService";
 import { fetchSourceReferences, fetchSources } from "../state/sourcesSlice";
 import type { RestSource, SqlSource } from "../types/dataSource";
@@ -36,6 +37,8 @@ function messageOf(err: unknown): string {
 export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps) {
   const dispatch = useAppDispatch();
   const form = useEditSourceSettings(source);
+  // HEL-2227 D8: Save waits (REST only) until the connector list says whether this is a Sheets source.
+  const kind = useRestSourceKind(source);
   const references = useAppSelector((s) => s.sources.references[source.id]);
   const referencesStatus = useAppSelector((s) => s.sources.referencesStatus);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -79,7 +82,7 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
   }
 
   function handleSave() {
-    const { patch, errors: found } = form.build();
+    const { patch, errors: found } = form.build(kind === "sheets");
     setErrors(found);
     setSaveError(null);
     if (Object.keys(found).length > 0) return;
@@ -103,7 +106,7 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
       {source.type === "sql" ? (
         <EditSourceSettingsSql source={source} form={form} errors={errors} />
       ) : (
-        <EditSourceSettingsRest source={source} form={form} errors={errors} />
+        <EditSourceSettingsRest source={source} form={form} errors={errors} kind={kind} />
       )}
       <InlineError error={saveError} variant="banner" />
       <InlineError
@@ -123,7 +126,7 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
           <button
             type="button"
             className="edit-source-settings__save"
-            disabled={saving}
+            disabled={saving || kind === "loading"}
             onClick={handleSave}
           >
             {saving ? "Saving…" : "Save settings"}

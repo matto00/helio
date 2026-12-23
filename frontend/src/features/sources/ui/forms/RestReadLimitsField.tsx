@@ -70,6 +70,8 @@ interface RestReadLimitsFieldProps {
   onRowCap: (value: string) => void;
   onMaxResponseBytes: (value: string) => void;
   onRateLimit: (next: RateLimitState) => void;
+  /** HEL-2227: a Google Sheets source's rate limit is derived from its parameters, so its form offers the two limits only. */
+  hideRateLimit?: boolean;
 }
 
 export function RestReadLimitsField({
@@ -80,6 +82,7 @@ export function RestReadLimitsField({
   onRowCap,
   onMaxResponseBytes,
   onRateLimit,
+  hideRateLimit = false,
 }: RestReadLimitsFieldProps) {
   const retryId = useId();
   const sub = (key: keyof RateLimitState) => (value: string) =>
@@ -103,39 +106,41 @@ export function RestReadLimitsField({
         error={errors.maxResponseBytes}
         onChange={onMaxResponseBytes}
       />
-      <div className="rest-read-limits__rate">
-        <span className="rest-read-limits__rate-title">Rate limit handling</span>
-        <IntegerField
-          label="Max retries"
-          value={rateLimit.maxRetries}
-          placeholder="3"
-          error={errors["rateLimit.maxRetries"]}
-          onChange={sub("maxRetries")}
-        />
-        <IntegerField
-          label="Max wait seconds"
-          value={rateLimit.maxWaitSeconds}
-          placeholder="60"
-          error={errors["rateLimit.maxWaitSeconds"]}
-          onChange={sub("maxWaitSeconds")}
-        />
-        <IntegerField
-          label="Min interval (ms)"
-          value={rateLimit.minIntervalMs}
-          placeholder="0"
-          error={errors["rateLimit.minIntervalMs"]}
-          onChange={sub("minIntervalMs")}
-        />
-        <FormField label="Retry on 503" htmlFor={retryId} optional>
-          <Select
-            id={retryId}
-            value={rateLimit.retryOn503}
-            options={RETRY_503_OPTIONS}
-            onChange={sub("retryOn503")}
-            ariaLabel="Retry on 503"
+      {!hideRateLimit && (
+        <div className="rest-read-limits__rate">
+          <span className="rest-read-limits__rate-title">Rate limit handling</span>
+          <IntegerField
+            label="Max retries"
+            value={rateLimit.maxRetries}
+            placeholder="3"
+            error={errors["rateLimit.maxRetries"]}
+            onChange={sub("maxRetries")}
           />
-        </FormField>
-      </div>
+          <IntegerField
+            label="Max wait seconds"
+            value={rateLimit.maxWaitSeconds}
+            placeholder="60"
+            error={errors["rateLimit.maxWaitSeconds"]}
+            onChange={sub("maxWaitSeconds")}
+          />
+          <IntegerField
+            label="Min interval (ms)"
+            value={rateLimit.minIntervalMs}
+            placeholder="0"
+            error={errors["rateLimit.minIntervalMs"]}
+            onChange={sub("minIntervalMs")}
+          />
+          <FormField label="Retry on 503" htmlFor={retryId} optional>
+            <Select
+              id={retryId}
+              value={rateLimit.retryOn503}
+              options={RETRY_503_OPTIONS}
+              onChange={sub("retryOn503")}
+              ariaLabel="Retry on 503"
+            />
+          </FormField>
+        </div>
+      )}
     </fieldset>
   );
 }

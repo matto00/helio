@@ -1,9 +1,7 @@
 package com.helio.services.sources
 
-import com.helio.domain.features.FeatureFlags
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.services.auth.AuthRefusal
 import com.helio.services.features.FeatureGate
 import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
@@ -72,8 +70,11 @@ final class SourceService(
 
 
   private val log = LoggerFactory.getLogger(classOf[SourceService])
+  /** HEL-2227 D1: the one derivation of a Sheets source's request, shared by every caller (create, edit, infer, test, analyze-proposal). */
+  private[services] val sheetsDerivation: SheetsRequestDerivation = new SheetsRequestDerivation(connectorRepo, featureGate)
+
   /** HEL-1907: the owner's config merge-patch over this service's own deps. */
-  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim)
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */
@@ -149,7 +150,7 @@ final class SourceService(
               case Left(err) => Future.successful(Left(err))
               case Right(()) => checkConnectorPending(restConfig.connectorId, user).flatMap {
                 case Left(err) => Future.successful(Left(err))
-                case Right(()) => normalizeForConnector(restConfig, user).map(_.map(config => SourceService.RestCreatePlan(config, implicitBaseUrl = None)))
+                case Right(()) => sheetsDerivation.derive(restConfig, user).map(_.map(config => SourceService.RestCreatePlan(config, implicitBaseUrl = None)))
               }
             }
           }
@@ -268,20 +269,6 @@ final class SourceService(
           case Left(err)     => Right(SourceService.InlineDryRunSchema(Vector.empty, Some(err)))
           case Right(schema) => Right(SourceService.InlineDryRunSchema(SchemaInferenceFacade.toSchemaFields(schema), None))
         }
-    }
-
-  /** HEL-504 D8: a source on a Google Sheets connector has its whole request derived from `parameters` (`spreadsheetId`, `tab`, `range`); any
-   *  other connector's config passes through. `checkConnectorKind` just proved the connector exists and is owned, so a miss is not an error here. */
-  private def normalizeForConnector(config: RestApiConfig, user: AuthenticatedUser): Future[Either[ServiceError, RestApiConfig]] =
-    connectorRepo.findByIdOwned(ConnectorId(config.connectorId), user).flatMap {
-      // HEL-2216 D4.4: the flag first, so a refused create stores nothing and reads nothing.
-      case Some(c) if GoogleSheetsSourceConfig.isSheetsConnector(c) =>
-        featureGate.require(FeatureFlags.GoogleSheets, user.id, AuthRefusal.GoogleSheetsOff).map {
-          case Left(refusal) => Left(refusal)
-          case Right(())     => GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_))
-        }
-      case Some(c) => Future.successful(GoogleSheetsSourceConfig.normalize(config, c).left.map(ServiceError.BadRequest(_)))
-      case None    => Future.successful(Right(config))
     }
 
   /** HEL-845 design.md Decision 2a: the create-time guarantee against binding a REST source to

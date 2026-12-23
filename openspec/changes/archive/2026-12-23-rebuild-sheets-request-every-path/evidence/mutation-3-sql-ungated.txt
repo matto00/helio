@@ -1,0 +1,23 @@
+FAIL src/features/sources/ui/EditSourceSettingsSheets.test.tsx
+  ● EditSourceSettings (Google Sheets source) › GUARD (green today): a SQL source's Save is never gated on the connectors loading
+
+    expect(element).toBeEnabled()
+
+    Received element is not enabled:
+      <button class="edit-source-settings__save" disabled="" type="button" />
+
+      193 |   it("GUARD (green today): a SQL source's Save is never gated on the connectors loading", () => {
+      194 |     open(sqlSource, { items: [], status: "loading" });
+    > 195 |     expect(screen.getByRole("button", { name: "Save settings" })).toBeEnabled();
+          |                                                                   ^
+      196 |   });
+      197 | });
+      198 |
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettingsSheets.test.tsx:195:67)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 9 passed, 10 total
+Snapshots:   0 total
+Time:        4.907 s
+Ran all test suites matching EditSourceSettingsSheets.

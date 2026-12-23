@@ -56,7 +56,7 @@ import type {
   PanelPaginationState,
   SelectionDescriptor,
 } from "../features/panels/types/panel";
-import type { DataSource, SourceReferenceSummary } from "../features/sources/types/dataSource";
+import type { PreloadedConnectorsState, PreloadedSourcesState } from "./renderWithStoreSourceTypes";
 import type { ResourceMeta } from "../types/models";
 const defaultMeta: ResourceMeta = {
   createdBy: "system",
@@ -114,19 +114,8 @@ interface TestState {
     /** HEL-1575 task 4.5(6) -- see `panelsSlice.ts`'s `PanelsState.restoringDashboardId`. */
     restoringDashboardId?: string | null;
   };
-  sources?: {
-    items?: DataSource[];
-    status?: "idle" | "loading" | "succeeded" | "failed";
-    error?: string | null;
-    /** HEL-554: preloads `AddSourceModal`'s open flag — needed to prove the
-     *  unmount-cleanup guard (`SourcesPage.tsx`) red against the
-     *  pre-cleanup build: a freshly-mounted `SourcesPage` with this `true`
-     *  must NOT show the modal once the cleanup exists. */
-    addModalOpen?: boolean;
-    /** HEL-1258: preloads the server reference summary behind "Used by" and the delete warnings. */
-    references?: Record<string, SourceReferenceSummary>;
-    referencesStatus?: "idle" | "loading" | "succeeded" | "failed";
-  };
+  sources?: PreloadedSourcesState;
+  connectors?: PreloadedConnectorsState;
   pipelines?: {
     items?: PipelineSummary[];
     status?: "idle" | "loading" | "succeeded" | "failed";
@@ -319,6 +308,14 @@ export function renderWithStore(
           references: preloadedState.sources?.references ?? {},
           referencesStatus: preloadedState.sources?.referencesStatus ?? "idle",
         },
+        ...(preloadedState.connectors !== undefined && {
+          connectors: {
+            items: preloadedState.connectors.items ?? [],
+            status: preloadedState.connectors.status ?? "idle",
+            error: null,
+            deleteConflict: {},
+          },
+        }),
         pipelines: {
           items: preloadedState.pipelines?.items ?? [],
           status: preloadedState.pipelines?.status ?? "idle",

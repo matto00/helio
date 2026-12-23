@@ -10,7 +10,9 @@ import { FormField } from "../../../shared/ui/FormField";
 import { Select } from "../../../shared/ui/Select";
 import { TextField } from "../../../shared/ui/TextField";
 import { Textarea } from "../../../shared/ui/Textarea";
+import type { RestSourceKind } from "../editSettings/useRestSourceKind";
 import type { EditSourceSettingsForm } from "../editSettings/useEditSourceSettings";
+import { EditSourceSettingsSheets } from "./EditSourceSettingsSheets";
 import {
   BODIED_METHODS,
   detectTemplateParameterNames,
@@ -30,9 +32,16 @@ interface EditSourceSettingsRestProps {
   source: RestSource;
   form: EditSourceSettingsForm;
   errors: Record<string, string>;
+  /** Which form the connector list says this source gets (`useRestSourceKind`). */
+  kind: RestSourceKind;
 }
 
-export function EditSourceSettingsRest({ source, form, errors }: EditSourceSettingsRestProps) {
+export function EditSourceSettingsRest({
+  source,
+  form,
+  errors,
+  kind,
+}: EditSourceSettingsRestProps) {
   const { state, set } = form;
   const methodId = useId();
   const stored = source.config as unknown as RestConfigRead;
@@ -59,15 +68,34 @@ export function EditSourceSettingsRest({ source, form, errors }: EditSourceSetti
     state.body,
   ]);
 
+  const connectorRow = (
+    <div className="edit-source-settings__readonly">
+      <span className="edit-source-settings__readonly-label">Connector</span>
+      <span className="edit-source-settings__readonly-value">{connectorLabel}</span>
+      <span className="edit-source-settings__readonly-hint">Fixed when the source is created.</span>
+    </div>
+  );
+  // HEL-2227 D8: no request control renders until the connector list says whether this is a Sheets source (Save waits in the parent).
+  if (kind === "loading")
+    return (
+      <>
+        {connectorRow}
+        <p className="edit-source-settings__readonly-hint" role="status">
+          Loading the connector details…
+        </p>
+      </>
+    );
+  if (kind === "sheets")
+    return (
+      <>
+        {connectorRow}
+        <EditSourceSettingsSheets form={form} errors={errors} />
+      </>
+    );
+
   return (
     <>
-      <div className="edit-source-settings__readonly">
-        <span className="edit-source-settings__readonly-label">Connector</span>
-        <span className="edit-source-settings__readonly-value">{connectorLabel}</span>
-        <span className="edit-source-settings__readonly-hint">
-          Fixed when the source is created.
-        </span>
-      </div>
+      {connectorRow}
 
       <FormField label="Endpoint path" htmlFor="edit-source-endpoint">
         <TextField

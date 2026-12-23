@@ -10,6 +10,7 @@ import {
   validateRestPagination,
   type RestPaginationFormState,
 } from "../pagination/restPagination";
+import { parseSpreadsheetId } from "../googleSheets/parseSpreadsheetId";
 import type { KeyValueEntry } from "../hooks/useRestSourceForm";
 import type { RestSource, SqlSource, SqlTlsMode } from "../types/dataSource";
 import type {
@@ -161,6 +162,8 @@ interface SqlSourceConfigRead {
   tlsMode?: SqlTlsMode;
 }
 
+export const SPREADSHEET_ERROR = "Enter a spreadsheet ID or a Google Sheets URL";
+
 const orNull = (s: string): string | null => (s.trim() === "" ? null : s.trim());
 
 function integerOrNull(
@@ -213,6 +216,7 @@ export function buildConfigPatch(
   source: RestSource | SqlSource,
   state: EditFormState,
   touched: ReadonlySet<EditKey>,
+  sheets = false,
 ): { patch: SourceConfigPatch; errors: Record<string, string> } {
   const patch: SourceConfigPatch = {};
   const errors: Record<string, string> = {};
@@ -237,7 +241,14 @@ export function buildConfigPatch(
         patch[key] = orNull(state[key]);
         break;
       case "parameters":
-        patch.parameters = Object.keys(state.parameters).length === 0 ? null : state.parameters;
+        if (sheets) {
+          // HEL-2227: the WHOLE stored map goes back with the spreadsheet id parsed out of whatever was typed (an id or a URL).
+          const id = parseSpreadsheetId(state.parameters.spreadsheetId ?? "");
+          if (id === null) errors.spreadsheetId = SPREADSHEET_ERROR;
+          else patch.parameters = { ...state.parameters, spreadsheetId: id };
+        } else {
+          patch.parameters = Object.keys(state.parameters).length === 0 ? null : state.parameters;
+        }
         break;
       case "pagination": {
         const fieldErrors = validateRestPagination(state.pagination);

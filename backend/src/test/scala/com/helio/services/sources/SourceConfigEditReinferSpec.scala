@@ -56,7 +56,7 @@ class SourceConfigEditReinferSpec extends AnyWordSpec with Matchers with PagingR
           Future.failed(new IllegalStateException("boom"))
       }
       val (_, ds) = seedWith("/rows10", None, None, "")
-      val res     = patch(ds, """{"endpoint":"/named"}""", new SourceService(dataSourceRepo, throwing, connectorRepo = null))
+      val res     = patch(ds, """{"endpoint":"/named"}""", new SourceService(dataSourceRepo, throwing, connectorRepo = stubConnectorRepo))
       res.fetchError.isDefined shouldBe true
       stored(ds).config.endpoint shouldBe "/named"
     }
