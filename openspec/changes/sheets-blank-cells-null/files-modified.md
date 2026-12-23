@@ -1,6 +1,0 @@
-- `backend/src/main/scala/com/helio/domain/connectors/RestRowShape.scala` — a `""` row cell reads as `null` (new `blankAsNull`), class comment states the rule
-- `backend/src/main/scala/com/helio/domain/connectors/README.md` — Sheets worked example step 5 states the blank-cell rule
-- `backend/src/test/scala/com/helio/domain/connectors/RestRowShapeBlankCellsSpec.scala` — new: blank/ragged/trailing/whitespace/header guards, nullable integer inference, mixed-type parity with REST objects, no-rowShape keeps `""`
-- `backend/src/test/scala/com/helio/services/sources/GoogleSheetsRefreshSpec.scala` — new: blank cell end to end, refresh in place, failed read keeps schema, empty range, omitted/blank tab
-- `openspec/changes/sheets-blank-cells-null/red-unit.txt`, `red-service.txt` — raw red runner output (committed before the fix)
-- `openspec/changes/sheets-blank-cells-null/tasks.md` — tasks ticked
