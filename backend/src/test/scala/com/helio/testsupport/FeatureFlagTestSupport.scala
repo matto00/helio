@@ -11,7 +11,20 @@ import scala.concurrent.Future
 object FeatureFlagTestSupport {
 
   private def sheets(tiers: String): FeatureFlagResolver =
-    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers"), log = FeatureFlagLog.Silent)
+    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers"), log = FeatureFlagLog.Silent)
+
+  /** HEL-564: only `gcsSource` on for `tiers`; every other flag follows its shipped default. */
+  private def gcs(tiers: String): FeatureFlagResolver =
+    FeatureFlagResolver.build(overrideSpec = Some(s"gcsSource=$tiers"), log = FeatureFlagLog.Silent)
+
+  /** Cloud Storage on for free, beta and owner (Sheets unchanged). */
+  val gcsOn: FeatureFlagResolver = gcs("free,beta,owner")
+
+  /** Cloud Storage off for every tier, stated explicitly. */
+  val gcsOff: FeatureFlagResolver = gcs("none")
+
+  val gcsOnGate: FeatureGate  = gate(gcsOn)
+  val gcsOffGate: FeatureGate = gate(gcsOff)
 
   /** Google Sheets on for free, beta and owner. */
   val sheetsOn: FeatureFlagResolver = sheets("free,beta,owner")

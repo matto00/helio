@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
-/** Aggregates the `ConnectorMetadata` for all eight source kinds (HEL-527 added `bigquery`, sourced from `BigQueryConnectorDriver.metadata`) — the read/discovery surface
+/** Aggregates the `ConnectorMetadata` for all nine source kinds (HEL-527 added `bigquery`, sourced from `BigQueryConnectorDriver.metadata`;
+ *  HEL-564 added `gcs` on the `object_storage` transport, from `GcsConnectorDriver.metadata`) — the read/discovery surface
  *  `GET /api/connector-types` and the MCP `list_connector_types` tool serve verbatim (HEL-484).
  *
  *  Every entry is a dependency-free static `ConnectorMetadata` value (design.md Decision 1):
@@ -92,6 +93,7 @@ object ConnectorRegistry {
     textMetadata,
     pdfMetadata,
     imageMetadata,
-    BigQueryConnectorDriver.metadata
+    BigQueryConnectorDriver.metadata,
+    GcsConnectorDriver.metadata
   )
 }

@@ -1,0 +1,334 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1567 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:5:8: object GcsSourceConfig is not a member of package com.helio.domain.model
+[error] did you mean CsvSourceConfig, PdfSourceConfig, or SqlSourceConfig?
+[error] import com.helio.domain.model.{GcsSourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:33:13: not found: type GcsConnectorDriver
+[error]   ) extends GcsConnectorDriver(
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:34:9: no arguments allowed for nullary constructor Object: (): Object
+[error]         null,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:45:44: not found: type GcsSourceConfig
+[error]     override protected def loadKey(config: GcsSourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] = {
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:52:24: not found: type GcsConnectorDriver
+[error]   private def fetch(d: GcsConnectorDriver, config: GcsSourceConfig, maxRows: Int = 100): Either[String, FetchOutcome] =
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:52:52: not found: type GcsSourceConfig
+[error]   private def fetch(d: GcsConnectorDriver, config: GcsSourceConfig, maxRows: Int = 100): Either[String, FetchOutcome] =
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:3:8: object GcsSourceConfig is not a member of package com.helio.domain.model
+[error] did you mean CsvSourceConfig, PdfSourceConfig, or SqlSourceConfig?
+[error] import com.helio.domain.model.{AuthenticatedUser, ConnectorCredentialId, GcsSourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:80:6: not found: type GcsSourceConfig
+[error]   ): GcsSourceConfig =
+[error]      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:206:50: value GcsSourceOffMessage is not a member of object com.helio.domain.features.FeatureFlags
+[error]       SourceReadLimits.isLimitError(FeatureFlags.GcsSourceOffMessage) shouldBe true
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:221:19: not found: type GcsConnectorDriver
+[error]       val d = new GcsConnectorDriver(null, resolveHost = (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), isBlocked = (_, _) => false)(gcsSystem) {
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:239:22: value testWithKey is not a member of GcsConnectorDriverSpec.this.TestDriver
+[error]       Await.result(d.testWithKey(cfg(), () => Future.successful(ServiceAccountKey.parse(validKeyJson)), caller.id), 30.seconds) shouldBe Right(())
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsConnectorDriverSpec.scala:246:45: value inferSchemaFor is not a member of GcsConnectorDriverSpec.this.TestDriver
+[error]       val s = Await.result(new TestDriver().inferSchemaFor(cfg(), caller.id), 30.seconds).toOption.get
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsNoAmbientCredentialsSpec.scala:5:8: object GcsSourceConfig is not a member of package com.helio.domain.model
+[error] did you mean CsvSourceConfig, PdfSourceConfig, or SqlSourceConfig?
+[error] import com.helio.domain.model.{GcsSourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsNoAmbientCredentialsSpec.scala:54:15: not found: type GcsConnectorDriver
+[error]       extends GcsConnectorDriver(
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsNoAmbientCredentialsSpec.scala:55:9: no arguments allowed for nullary constructor Object: (): Object
+[error]         null,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsNoAmbientCredentialsSpec.scala:62:44: not found: type GcsSourceConfig
+[error]     override protected def loadKey(config: GcsSourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] = key
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsNoAmbientCredentialsSpec.scala:66:24: not found: type GcsConnectorDriver
+[error]   private def fetch(d: GcsConnectorDriver): Either[String, FetchOutcome] =
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:22:47: value ObjectStorage is not a member of object com.helio.domain.connectors.ConnectorTransport
+[error]       m.transport shouldBe ConnectorTransport.ObjectStorage
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:27:22: value Gcs is not a member of object com.helio.domain.model.DataSourceKind
+[error]       DataSourceKind.Gcs shouldBe "gcs"
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:37:44: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       b.feature shouldBe Some(FeatureFlags.GcsSource)
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:38:47: value ObjectStorage is not a member of object com.helio.domain.connectors.ConnectorTransport
+[error]       b.transport shouldBe ConnectorTransport.ObjectStorage
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:59:52: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.all should contain(FeatureFlags.GcsSource)
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:60:20: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.GcsSource.name shouldBe "gcsSource"
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:61:20: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       FeatureFlags.GcsSource.onFor shouldBe empty
+[error]                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:75:46: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]       Tiers.foreach(t => r.isOn(FeatureFlags.GcsSource, t) shouldBe true)
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsRegistrationSpec.scala:82:48: value GcsSource is not a member of object com.helio.domain.features.FeatureFlags
+[error]         Tiers.foreach(t => r.isOn(FeatureFlags.GcsSource, t) shouldBe false)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GcsStub.scala:81:5: not found: value GcsSourceConfig
+[error]     GcsSourceConfig(bucket, objectKey, format, rowCap, ConnectorCredentialId("cred-1"), "sa@my-project.iam.gserviceaccount.com")
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GuardedObjectFetchSpec.scala:3:36: object GuardedObjectFetch is not a member of package com.helio.domain.connectors
+[error] import com.helio.domain.connectors.GuardedObjectFetch.Failure
+[error]                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GuardedObjectFetchSpec.scala:20:19: not found: type GuardedObjectFetch
+[error]     if (open) new GuardedObjectFetch((_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(gcsSystem)
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GuardedObjectFetchSpec.scala:21:14: not found: type GuardedObjectFetch
+[error]     else new GuardedObjectFetch()(gcsSystem)
+[error]              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/GuardedObjectFetchSpec.scala:23:22: not found: type GuardedObjectFetch
+[error]   private def get(f: GuardedObjectFetch, cap: Long = 100L) =
+[error]                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:17:21: not found: value ObjectLocation
+[error]   private val loc = ObjectLocation("b", "k.csv")
+[error]                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:19:70: not found: type ObjectStoreClient
+[error]   private final class Fake(size: String, bytes: Array[Byte]) extends ObjectStoreClient {
+[error]                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:22:65: not found: type ObjectStoreSession
+[error]     override def open(l: ObjectLocation): Future[Either[String, ObjectStoreSession]] = {
+[error]                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:22:26: not found: type ObjectLocation
+[error]     override def open(l: ObjectLocation): Future[Either[String, ObjectStoreSession]] = {
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:24:35: not found: type ObjectStoreSession
+[error]       Future.successful(Right(new ObjectStoreSession {
+[error]                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:25:52: not found: type ObjectStat
+[error]         override def stat(): Future[Either[String, ObjectStat]] = {
+[error]                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:29:30: not found: type ObjectStat
+[error]         override def read(s: ObjectStat, maxBytes: Long): Future[Either[String, Array[Byte]]] = {
+[error]                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:27:71: not found: value ObjectStat
+[error]           Future.successful(size.toLongOption.filter(_ >= 0).map(s => ObjectStat(s, "v1")).toRight(ObjectStorageRead.BadSizeMessage))
+[error]                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:27:100: not found: value ObjectStorageRead
+[error]           Future.successful(size.toLongOption.filter(_ >= 0).map(s => ObjectStat(s, "v1")).toRight(ObjectStorageRead.BadSizeMessage))
+[error]                                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:39:7: not found: value ObjectStorageRead
+[error]       ObjectStorageRead.read(c, ObjectLocation("b", key), format, caps, new LargeReadGate(), 8L * 1024 * 1024, () => false, "timed out"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:39:33: not found: value ObjectLocation
+[error]       ObjectStorageRead.read(c, ObjectLocation("b", key), format, caps, new LargeReadGate(), 8L * 1024 * 1024, () => false, "timed out"),
+[error]                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/domain/connectors/ObjectStorageReadSpec.scala:70:20: not found: value ObjectStorageRead
+[error]       Await.result(ObjectStorageRead.check(c, loc), 10.seconds) shouldBe Right(())
+[error]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:3:8: object GcsCreateSourceRequest is not a member of package com.helio.api.protocols.sources
+[error] did you mean CreateSourceRequest or SqlCreateSourceRequest?
+[error] import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, GcsCreateSourceRequest, GcsInferRequest, GcsSourceConfigPayload, PatchDataSourceRequest}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:4:8: object GcsConnectorDriver is not a member of package com.helio.domain.connectors
+[error] did you mean ConnectorDriver or SqlConnectorDriver?
+[error] import com.helio.domain.connectors.{GcsConnectorDriver, GcsStub, SchemaUnit, ServiceAccountKey, SqlRowsClaim}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:41:23: not found: type GcsConnectorDriver
+[error]   private var driver: GcsConnectorDriver = _
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:61:18: not found: type GcsConnectorDriver
+[error]     driver = new GcsConnectorDriver(creds, id => onGate.decide(FeatureFlags.GcsSource, id), (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(gcsSystem) {
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:65:48: unknown parameter name: gcs
+[error]     on  = new SourceService(sources, null, gcs = driver, featureGate = onGate)
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:66:48: unknown parameter name: gcs
+[error]     off = new SourceService(sources, null, gcs = driver, featureGate = gate(None))
+[error]                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:75:5: not found: value GcsSourceConfigPayload
+[error]     GcsSourceConfigPayload(bucket = bucket, objectKey = objectKey, serviceAccountKey = Some(key))
+[error]     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:75:35: reassignment to val
+[error]     GcsSourceConfigPayload(bucket = bucket, objectKey = objectKey, serviceAccountKey = Some(key))
+[error]                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:75:55: reassignment to val
+[error]     GcsSourceConfigPayload(bucket = bucket, objectKey = objectKey, serviceAccountKey = Some(key))
+[error]                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:75:68: not found: value serviceAccountKey
+[error]     GcsSourceConfigPayload(bucket = bucket, objectKey = objectKey, serviceAccountKey = Some(key))
+[error]                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:77:25: not found: type GcsSourceConfigPayload
+[error]   private def create(p: GcsSourceConfigPayload, name: String = "gcs", svc: SourceService = on): Either[ServiceError, CreateSourceResponse] =
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:78:15: value createGcs is not a member of com.helio.services.sources.SourceService
+[error] did you mean createRest or createSql?
+[error]     await(svc.createGcs(GcsCreateSourceRequest(name, "gcs", p), user))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:78:25: not found: value GcsCreateSourceRequest
+[error]     await(svc.createGcs(GcsCreateSourceRequest(name, "gcs", p), user))
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:88:90: not found: type GcsSource
+[error]       await(sources.findByIdOwned(DataSourceId(created.source.id), user)).get shouldBe a[GcsSource]
+[error]                                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:99:41: not enough arguments for method findAll: (ownerId: com.helio.domain.model.UserId, page: com.helio.domain.model.Page, tag: Option[String]): scala.concurrent.Future[com.helio.domain.model.PagedResult[com.helio.domain.model.DataSource]].
+[error] Unspecified value parameter page.
+[error]       val listed = await(sources.findAll(user)).map(DataSourceResponse.fromDomain(_).toJson.compactPrint).mkString
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:100:71: not found: type GcsSource
+[error]       val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[GcsSource].copy(name = "renamed")).toJson.compactPrint
+[error]                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:100:87: not found: value name
+[error]       val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[GcsSource].copy(name = "renamed")).toJson.compactPrint
+[error]                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:144:17: value inferGcs is not a member of com.helio.services.sources.SourceService
+[error] did you mean inferRest or inferSql?
+[error]       await(off.inferGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:144:26: not found: value GcsInferRequest
+[error]       await(off.inferGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:144:134: value GcsSourceOff is not a member of object com.helio.services.auth.AuthRefusal
+[error]       await(off.inferGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                                                                                                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:145:17: value testGcs is not a member of com.helio.services.sources.SourceService
+[error] did you mean testRest or testSql?
+[error]       await(off.testGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:145:25: not found: value GcsInferRequest
+[error]       await(off.testGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:145:133: value GcsSourceOff is not a member of object com.helio.services.auth.AuthRefusal
+[error]       await(off.testGcs(GcsInferRequest("gcs", unparseable), user)).left.toOption.get shouldBe ServiceError.AuthRefused(AuthRefusal.GcsSourceOff)
+[error]                                                                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:146:19: value GcsSourceOff is not a member of object com.helio.services.auth.AuthRefusal
+[error]       AuthRefusal.GcsSourceOff.code shouldBe "FEATURE_OFF"
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:155:170: too many arguments (found 7, expected 6) for constructor SourceConfigEditService: (dataSourceRepo: com.helio.infrastructure.persistence.sources.DataSourceRepository, connector: com.helio.domain.connectors.RestApiConnectorDriver, auditService: com.helio.services.audit.AuditService, sqlResolveHost: String => scala.util.Try[Array[java.net.InetAddress]], sqlIsBlocked: (String, java.net.InetAddress) => Boolean, sqlRowsClaim: com.helio.domain.connectors.SqlRowsClaim)(implicit ec: scala.concurrent.ExecutionContext): com.helio.services.sources.SourceConfigEditService
+[error]         await(new SourceConfigEditService(sources, null, null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, SqlRowsClaim.default, g)
+[error]                                                                                                                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:167:46: type mismatch;
+[error]  found   : com.helio.domain.connectors.PrincipalSlots
+[error]  required: com.helio.domain.connectors.SchemaUnit
+[error]       await(off.refresh(id, user, SchemaUnit.userSlots)).isLeft shouldBe true
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:177:45: type mismatch;
+[error]  found   : com.helio.domain.connectors.PrincipalSlots
+[error]  required: com.helio.domain.connectors.SchemaUnit
+[error]       await(on.refresh(id, user, SchemaUnit.userSlots)).toOption.get shouldBe a[GcsSource]
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:177:81: not found: type GcsSource
+[error]       await(on.refresh(id, user, SchemaUnit.userSlots)).toOption.get shouldBe a[GcsSource]
+[error]                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:183:74: type mismatch;
+[error]  found   : com.helio.domain.connectors.PrincipalSlots
+[error]  required: com.helio.domain.connectors.SchemaUnit
+[error]       await(on.preview(id, user)); await(on.refresh(id, user, SchemaUnit.userSlots))
+[error]                                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:190:76: not found: type GcsSource
+[error]       val credId = await(sources.findByIdOwned(id, user)).get.asInstanceOf[GcsSource].config.credentialId
+[error]                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/gcs-source-connector/HEL-564/backend/src/test/scala/com/helio/services/sources/GcsSourceServiceSpec.scala:199:76: not found: type GcsSource
+[error]       val credId = await(sources.findByIdOwned(id, user)).get.asInstanceOf[GcsSource].config.credentialId
+[error]                                                                            ^
+[warn] two warnings found
+[error] 74 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 38 s, cache 94%, 16 disk cache hits, 1 onsite task

@@ -112,6 +112,20 @@ final case class BigQuerySource(
   override val kind: String = "bigquery"
 }
 
+/** HEL-564: one object in a user's own Google Cloud Storage bucket, read with a stored service-account key. See [[GcsSourceConfig]]. */
+final case class GcsSource(
+    id: DataSourceId,
+    name: String,
+    ownerId: UserId,
+    createdAt: Instant,
+    updatedAt: Instant,
+    config: GcsSourceConfig,
+    tag: Option[String] = None,
+    inferredSchema: Vector[SchemaField] = Vector.empty
+) extends DataSource {
+  override val kind: String = "gcs"
+}
+
 /** Text/Markdown-backed source (HEL-215, first content connector of the v1.4
  *  Unstructured Data release). `path` is a FileSystem-relative key into the
  *  uploads root, populated for both ingestion modes — uploaded bytes are
@@ -279,6 +293,7 @@ object DataSourceKind {
   val Pdf: String     = "pdf"
   val Image: String   = "image"
   val BigQuery: String = "bigquery"
+  val Gcs: String      = "gcs"
 
   /** HEL-1073: the retired `"static"` wire literal. Kept as a named public
    *  constant solely for [[canonicalize]] and the `DataSourceProtocol.scala`

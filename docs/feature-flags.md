@@ -88,9 +88,17 @@ reading stored rows. MCP gets the same refusal (the backend's `403` is relayed a
 Remove the flag from `FeatureFlags.all`, delete its `onFor`, its gate checks and its `useFeature` call sites, and remove its key from the seam
 fixtures. A flag nobody can turn off is dead configuration.
 
+## Google Cloud Storage (`gcsSource`, HEL-564)
+
+`gcsSource` gates the Cloud Storage tile, create/infer/test, a config edit and every read of a `gcs` source. It is off for every tier and
+its readiness settings are `CONNECTOR_MASTER_KEY` and `CONNECTOR_MASTER_KEY_ID` (the key is stored encrypted under them): with either
+missing the flag resolves off whatever `HELIO_FEATURE_FLAGS` says, with one startup WARN naming the setting. The refusal is `403
+FEATURE_OFF`; a stored source whose owner loses the flag keeps its data and refuses its reads. Turning it on for production is the owner's
+call: `gcsSource=owner` first. The e2e backend runs with `gcsSource=owner` next to `googleSheets=owner`.
+
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS=googleSheets=owner` and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner"` and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

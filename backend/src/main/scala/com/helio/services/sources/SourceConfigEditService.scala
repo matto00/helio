@@ -5,7 +5,10 @@ import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsC
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.ServiceError
+import com.helio.domain.features.FeatureFlags
 import com.helio.services.audit.AuditService
+import com.helio.services.auth.AuthRefusal
+import com.helio.services.features.FeatureGate
 import org.slf4j.LoggerFactory
 import spray.json._
 
@@ -30,7 +33,9 @@ final class SourceConfigEditService(
     sqlIsBlocked:   (String, InetAddress) => Boolean,
     sqlRowsClaim:   SqlRowsClaim,
     // HEL-2227 D1: the one Sheets derivation (never null: a wiring with no connector repository fails a connector-backed REST edit closed).
-    derivation:     SheetsRequestDerivation
+    derivation:     SheetsRequestDerivation,
+    // HEL-564: a `gcs` source's config edit is refused 403 FEATURE_OFF while `gcsSource` is off for the caller (rename stays allowed: it is not this route).
+    featureGate:    FeatureGate = FeatureGate.Closed
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
 
@@ -46,6 +51,12 @@ final class SourceConfigEditService(
           case Right(()) =>
             dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+              // HEL-564: the flag first, then the same refusal BigQuery gives ("create a new source").
+              case Some(_: GcsSource) =>
+                featureGate.require(FeatureFlags.GcsSource, user.id, AuthRefusal.GcsSourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("A Google Cloud Storage source's config cannot be edited; create a new source"))
+                }
               case Some(source) =>
                 plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
                   case Left(err)   => Future.successful(Left(err))

@@ -67,10 +67,19 @@ case "${1:-}" in
     # e2e-prod-build and a lane's lane-start. The backend ignores the flag on Cloud Run (K_SERVICE) and for any value but `true`.
     # HEL-1715: HELIO_APP_URL is blanked so no e2e or local backend can ever build an emailed link (verification mail is then
     # "unavailable" even with a Resend key in the environment); the e2e specs seed token hashes and never receive mail.
+    # HEL-564: Google Cloud Storage (`gcsSource`) is the same: off for every tier in production, on for the owner tier here. Its readiness
+    # settings (CONNECTOR_MASTER_KEY / CONNECTOR_MASTER_KEY_ID) come from the environment, as for every connector credential.
     # HEL-2216: Google Sheets is OFF for every tier in production; the e2e backend turns it ON for the owner tier only (HELIO_FEATURE_FLAGS), with
     # a placeholder redirect URI so the flag's readiness check passes (GOOGLE_CLIENT_ID/SECRET are already required). A hel514 spec sets its user to
     # the owner tier; every other user sees Sheets off, exactly as production ships. HELIO_APP_URL stays blank, so Connect still answers 503.
-    ( cd "$DIR" || exit 1; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS=googleSheets=owner GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
+    # HEL-564: the sbt JVM that COMPILES the backend ran at the runner's default heap (~1 GB) and died with `Java heap space` while
+    # emitting ObjectFormat.scala (CI e2e legs 2, 12, 14). `run` itself is forked, so this heap is the compile's alone. 2 GiB doubles
+    # the old ceiling and leaves room on the 16 GB runner for the forked backend (up to its own 4 GB default), the Vite dev server, and
+    # two Chromium workers. HEL-1273 found `-J-Xmx` alone printed 1 GiB on the runner, so CI also gets a `.jvmopts` (gitignored
+    # backend/.jvmopts, CI only: a local lane's directory is left alone). The leading `eval` prints the JVM's real max heap into the log
+    # (`ans: Long = 2147483648`): keep it, it is the heap proof; `wait` echoes that line on success so every passing job log carries it. Override the size with E2E_SBT_XMX (e.g. 3g).
+    xmx="${E2E_SBT_XMX:-2g}"
+    ( cd "$DIR" || exit 1; [ -z "${CI:-}" ] || printf '%s\n' "-Xmx$xmx" > .jvmopts; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server "-J-Xmx$xmx" "eval java.lang.Runtime.getRuntime.maxMemory" run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
   wait)
     pgid="$(cat "$PGIDFILE" 2>/dev/null)"
@@ -78,7 +87,7 @@ case "${1:-}" in
     t0=$SECONDS
     echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"
     while :; do
-      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
+      curl -sf --max-time 3 "$HEALTH_URL" > /dev/null 2>&1 && { echo "backend healthy after $((SECONDS - t0))s"; grep -a 'ans: Long' "$LOG" | tail -1; echo "e2e-backend: mode=$MODE pgid=$pgid exe=$(readlink "/proc/$pgid/exe" 2> /dev/null || echo unknown)"; exit 0; }
       elapsed=$((SECONDS - t0))
       [ "$elapsed" -ge "$TOTAL_TIMEOUT" ] && die "did not become healthy within ${TOTAL_TIMEOUT}s"
       if ! kill -0 -- "-$pgid" 2> /dev/null; then

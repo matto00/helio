@@ -16,7 +16,7 @@ engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or sourc
 
 ## The layers, as code
 
-**Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`), required on every
+**Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`, `object_storage`), required on every
 `ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
 Two kinds ride `http`: `rest_api` and `bigquery` (HEL-527). The BigQuery driver sends its requests through
 `RestRequestIssuer`'s SSRF-guarded `issuePage`, but it does not take part in REST retries, paging or rate
@@ -26,11 +26,25 @@ REST reads; `/infer` and `/test` use the caller's), a body reservation, the dens
 a wait of at most 10 s that ends in the busy refusal. The server-side wait of one call is at most 2 s, so a slow query
 gives its slot back between polls.
 
+**`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
+/ `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.
+`ObjectStorageRead` fixes the order: resolve the format, stat the object (size and version), refuse a size over the format's cap before
+reading, take the large-read permit, read exactly the statted version bounded at the cap, parse. The GCS client speaks the JSON API
+(metadata `?fields=size,generation`, media `?alt=media&generation=<g>`; the object key is percent-encoded, `/` as `%2F`) through
+`GuardedObjectFetch` (egress guard with a pinned address, redirects never followed, non-2xx bodies discarded), not the Google SDK. Only
+the user's own service-account key is ever used: never Application Default Credentials, the metadata server or the uploads backend's
+credentials (`GcsNoAmbientCredentialsSpec`). The flag `gcsSource` (off for every tier) gates the tile, create/infer/test, config edit and
+every read. Operational notes: a read takes the instance's one large-read permit (`LargeReadPermits = 1`), so concurrent large reads queue
+behind it (and a queued read that waits out the deadline ends in the timeout message with no media request made); one 15 s total deadline
+covers the wait, the token exchange and the read; a Parquet file is read whole before parsing, so its worst case is the whole size cap
+held at once, plus the decoded rows.
+
 | Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, and the SSRF guard in `services/sources/ContentSourceSupport` |
 | `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`                                                                                                                        |
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                            |
+| `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `services/sources/SourceGcsOps`                                                                                                                                                                          |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                            |
 | `manual`          | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                        |
 

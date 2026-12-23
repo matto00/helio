@@ -222,7 +222,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
                     setError(null);
                   }}
                   form={brandFormId}
-                  placeholder="e.g. Budget sheet"
+                  placeholder={brandForm.namePlaceholder ?? "e.g. Budget sheet"}
                   aria-invalid={nameInvalid}
                   aria-describedby={error ? "source-name-brand-error" : undefined}
                   disabled={sourceCreated}

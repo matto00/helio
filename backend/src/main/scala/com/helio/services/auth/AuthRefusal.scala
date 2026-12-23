@@ -30,6 +30,13 @@ object AuthRefusal {
     "Google Sheets is not available for your account"
   )
 
+  /** HEL-564: the refusal of a `gcs` source create, infer, test or config edit while `gcsSource` is off for the caller. */
+  val GcsSourceOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Google Cloud Storage is not available for your account"
+  )
+
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(
     AuthRefusalKind.Unverified,
     GoogleEmailUnverifiedCode,

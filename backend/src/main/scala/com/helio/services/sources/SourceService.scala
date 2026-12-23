@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.features.FeatureGate
-import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -55,11 +55,15 @@ final class SourceService(
     private[sources] val bigQuery: BigQueryConnectorDriver = null,
     // HEL-2216 D4.4: a source create on a Sheets connector is refused with 403 FEATURE_OFF while the flag is off for the caller, before any row
     // is written. The default is closed (Sheets off), the shipped state; `ApiRoutes` passes the process's gate.
-    featureGate: FeatureGate = FeatureGate.Closed
+    private[sources] val featureGate: FeatureGate = FeatureGate.Closed,
+    // HEL-564: the Cloud Storage driver (it carries the credential repository the key is stored and read through); `null` degrades every `gcs`
+    // method to a curated 500, never a source created without its key.
+    private[sources] val gcs: GcsConnectorDriver = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
-    with SourceBigQueryOps {
+    with SourceBigQueryOps
+    with SourceGcsOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)
@@ -74,7 +78,7 @@ final class SourceService(
   private[services] val sheetsDerivation: SheetsRequestDerivation = new SheetsRequestDerivation(connectorRepo, featureGate)
 
   /** HEL-1907: the owner's config merge-patch over this service's own deps. */
-  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation)
+  lazy val configEdit: SourceConfigEditService = new SourceConfigEditService(dataSourceRepo, connector, auditService, sqlResolveHost, sqlIsBlocked, sqlRowsClaim, sheetsDerivation, featureGate)
 
   /** HEL-1475: lets `PipelineService` build its [[InlineSourceCleanup]] over the SAME connector repository this service
    *  synthesizes implicit Connectors through. */

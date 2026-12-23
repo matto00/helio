@@ -111,7 +111,7 @@ without modifying the existing public methods (`execute`, `inferSchema(rows)`, `
 ### Requirement: ConnectorDriver capability metadata
 Every `ConnectorDriver[Config]` implementation SHALL expose a `metadata: ConnectorMetadata` value with
 fields `kind: String`, `displayName: String`, `supportsIncremental: Boolean`, `authKind: String`,
-`transport` (one of `http`, `sql`, `file`, `manual`), and
+`transport` (one of `http`, `sql`, `file`, `manual`, `object_storage`), and
 `requiredFields: Vector[ConnectorFieldDescriptor]` (each descriptor carrying `name: String`,
 `label: String`, `secret: Boolean`, describing a required config field with no value), describing
 static capabilities of the connector (not a specific config instance).
@@ -126,6 +126,12 @@ static capabilities of the connector (not a specific config instance).
   `RestApiConnectorDriver` instance's `metadata` member (which delegates to it) is read
 - **THEN** it returns a `ConnectorMetadata` with `kind == "rest_api"`, `supportsIncremental == false`, transport
   `http`, and `requiredFields` containing an entry named `url` with `secret == false`
+
+#### Scenario: GcsConnector exposes metadata
+- **WHEN** `GcsConnectorDriver.metadata` is read
+- **THEN** it returns a `ConnectorMetadata` with `kind == "gcs"`, `supportsIncremental == false`, transport
+  `object_storage`, `authKind == "service_account"`, and `requiredFields` containing `serviceAccountKey` with
+  `secret == true`
 
 ### Requirement: Auth-type vocabulary with a reserved OAuth slot
 The connector layer SHALL declare one auth-type vocabulary: `none`, `bearer`, `api_key`, `basic` and `oauth2`. Each

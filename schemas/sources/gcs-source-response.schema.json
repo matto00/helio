@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/gcs-source-response.schema.json",
+  "title": "GcsSourceResponse",
+  "description": "HEL-564: a Google Cloud Storage source: one object read through the user's own service-account key. The key is never returned: config carries the key's clientEmail and hasServiceAccountKey instead. One branch of the DataSourceResponse union (data-source.schema.json), split out to keep that file small.",
+  "type": "object",
+  "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "type": { "const": "gcs" },
+    "config": {
+      "type": "object",
+      "required": ["bucket", "objectKey", "clientEmail", "hasServiceAccountKey"],
+      "properties": {
+        "bucket": { "type": "string" },
+        "objectKey": { "type": "string" },
+        "format": { "enum": ["csv", "json", "ndjson", "parquet"] },
+        "rowCap": { "type": "integer", "minimum": 1, "maximum": 25000 },
+        "clientEmail": { "type": "string" },
+        "hasServiceAccountKey": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "tag": { "type": "string" },
+    "inferredSchema": { "type": "array" }
+  },
+  "additionalProperties": false
+}

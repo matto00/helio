@@ -5,7 +5,7 @@ import { registerSheetsOwner } from "./support/hel514Sheets";
 
 // HEL-2181: the Add source modal picks a connector brand from accessible tiles (radio semantics, arrow keys move and
 // select), loaded from GET /api/connector-brands. Real layout and focus, so jsdom is not enough.
-// HEL-2216 set-up: both tests expect all 9 tiles, Google Sheets included, and Sheets is on for the owner tier only on the e2e backend, so
+// HEL-2216 / HEL-564 set-up: both tests expect all 10 tiles, Google Sheets and Google Cloud Storage included, and both flags are on for the owner tier only on the e2e backend, so
 // the users are owners (a lane needs its lane DATABASE_URL/DB_USER exported; see hel2216-feature-flag-sheets-tile.spec.ts).
 const AUTH = { prefix: "hel2181", displayName: "HEL-2181", domain: "example.test" } as const;
 
@@ -42,7 +42,8 @@ test.describe("HEL-2181 add-source brand tiles", () => {
       await setTheme(page, theme);
       await openAddSource(page);
       const group = page.getByRole("radiogroup", { name: "Source type" });
-      await expect(group.getByRole("radio")).toHaveCount(9);
+      await expect(group.getByRole("radio")).toHaveCount(10);
+      await expect(group.getByRole("radio", { name: "Google Cloud Storage" })).toHaveCount(1);
       await group.getByRole("radio", { name: "CSV File" }).click();
       await group.getByRole("radio", { name: "CSV File" }).focus();
       await page.keyboard.press("ArrowRight");

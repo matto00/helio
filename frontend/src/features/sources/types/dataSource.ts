@@ -11,6 +11,8 @@
 // verbatim -- see that type's own doc for why (one shape, one deny-copy mapping).
 import type { CostReason } from "../../pipelines/types/pipelineStep";
 import type { BigQuerySourceConfig, BigQuerySourceConfigBody } from "./bigQuerySourceConfig";
+import type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat } from "./gcsSourceConfig";
+import type { RestApiSourceConfig, SqlSourceConfig } from "./restSqlSourceConfig";
 
 // HEL-1073: the API returns "dataset" on read; "static" is still accepted on
 // write for one minor release as a legacy alias (backend `DataSourceKind.canonicalize`).
@@ -22,59 +24,20 @@ export type DataSourceKind =
   | "text"
   | "pdf"
   | "image"
-  | "bigquery";
+  | "bigquery"
+  | "gcs";
 
 export interface CsvSourceConfig {
   path: string;
 }
 
-export type RestApiMethod = "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
-
-export interface RestApiAuth {
-  type: "none" | "bearer" | "api_key";
-  token?: string;
-  name?: string;
-  value?: string;
-  in?: "header" | "query";
-}
-
-/**
- * Exactly one of `url` (bare-URL branch) or `connectorId` (saved-Connector
- * branch) is present — the backend's own `RestApiConfigPayload` invariant
- * (HEL-824 Decision 1, enforced in `SourceService.createRest`).
- *
- * `url` was previously typed as a required `string`, which was wrong for
- * every connector-backed source: those serialize as
- * `{ connectorId, endpoint, method }` with no `url` at all, so the field
- * arrived `undefined` while TypeScript insisted it was a `string`. Nothing
- * dereferenced it unguarded, so the mistake stayed latent — the `/sources`
- * overview's Location column was the first consumer to read it and get blank
- * cells for real, connector-backed sources.
- */
-export interface RestApiSourceConfig {
-  url?: string;
-  /** Saved-Connector branch; mutually exclusive with `url`. */
-  connectorId?: string;
-  /** Request path, read INSTEAD of `url` on the `connectorId` branch. */
-  endpoint?: string;
-  method?: RestApiMethod;
-  auth?: RestApiAuth;
-  headers?: Record<string, string>;
-}
-
-/** HEL-1864: `verify` (the default when absent) requires verified TLS; `insecure` is the owner-only opt-out. */
-export type SqlTlsMode = "verify" | "insecure";
-
-export interface SqlSourceConfig {
-  dialect: "postgresql" | "mysql";
-  host: string;
-  port: number;
-  database: string;
-  user: string;
-  password: string;
-  query: string;
-  tlsMode?: SqlTlsMode;
-}
+export type {
+  RestApiAuth,
+  RestApiMethod,
+  RestApiSourceConfig,
+  SqlSourceConfig,
+  SqlTlsMode,
+} from "./restSqlSourceConfig";
 
 interface DataSourceBase {
   id: string;
@@ -111,6 +74,13 @@ export interface SqlSource extends DataSourceBase {
 }
 
 export type { BigQuerySourceConfig, BigQuerySourceConfigBody };
+export type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat };
+
+// HEL-564: a Google Cloud Storage source (config in `gcsSourceConfig.ts`).
+export interface GcsSource extends DataSourceBase {
+  type: "gcs";
+  config: GcsSourceConfig;
+}
 
 // HEL-527: a Google BigQuery source (config in `bigQuerySourceConfig.ts`).
 export interface BigQuerySource extends DataSourceBase {
@@ -169,7 +139,8 @@ export type DataSource =
   | TextSource
   | PdfSource
   | ImageSource
-  | BigQuerySource;
+  | BigQuerySource
+  | GcsSource;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we
 // lift them out of the call sites.

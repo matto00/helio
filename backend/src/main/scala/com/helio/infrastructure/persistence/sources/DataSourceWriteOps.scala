@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -51,6 +51,7 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case r: RestSource   => DataSourceConfigCodec.encodeRest(r.config)
       case s: SqlSource    => DataSourceConfigCodec.encodeSql(s.config)
       case b: BigQuerySource => BigQueryConfigCodec.encode(b.config)
+      case g: GcsSource      => GcsConfigCodec.encode(g.config)
       case _: DatasetSource => "{}"
       case t: TextSource   => DataSourceConfigCodec.encodeText(t.config)
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
@@ -85,18 +86,18 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
         locks.choose(LockSite.SourceDeleteSourceRow, owned.map(_.id).forUpdate.result.map(_ => ()), DBIO.successful(())) andThen
           PanelRowLocks.lockForDeletion(dataSources = Seq(sid)) andThen
           locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)) andThen
-          owned.delete.flatMap(n => deleteBigQueryCredential(n, sourceType, config))
+          owned.delete.flatMap(n => deleteSourceCredential(n, sourceType, config))
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
   }
 
-  /** HEL-527: a BigQuery source's encrypted key is deleted in the SAME transaction as its row, so no key row outlives its source. Built from the
-   *  public `ConnectorCredentialTable` (no repository instance is needed, so no construction site can skip it). Three paths remove a
-   *  `data_sources` row, and each removes the key: this [[delete]], `WorkspaceTeardownRepository`'s tagged teardown (same transaction), and a user's
-   *  deletion, which cascades both tables (V92). */
-  private def deleteBigQueryCredential(deleted: Int, sourceType: String, config: String): DBIO[Int] =
-    if (deleted > 0 && sourceType == DataSourceKind.BigQuery)
-      Try(UUID.fromString(BigQueryConfigCodec.decode(config).credentialId.value)).toOption match {
+  /** HEL-527 (BigQuery), HEL-564 (`gcs`): a keyed source's encrypted key is deleted in the SAME transaction as its row, so no key row outlives its
+   *  source. The kinds and how to find their key row are `SourceCredentialLinks`' map. Built from the public `ConnectorCredentialTable` (no
+   *  repository instance is needed, so no construction site can skip it). Three paths remove a `data_sources` row, and each removes the key: this
+   *  [[delete]], `WorkspaceTeardownRepository`'s tagged teardown (same transaction), and a user's deletion, which cascades both tables (V92). */
+  private def deleteSourceCredential(deleted: Int, sourceType: String, config: String): DBIO[Int] =
+    if (deleted > 0)
+      SourceCredentialLinks.credentialUuid(sourceType, config) match {
         case Some(credentialId) =>
           TableQuery[ConnectorCredentialRepository.ConnectorCredentialTable].filter(_.id === credentialId).delete.map(_ => deleted)
         case None => DBIO.successful(deleted)
@@ -107,10 +108,16 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  and a failed key insert leaves no source. `build` makes the source from the new credential's id. The credential repository is a
    *  parameter (never a defaulted field), so no construction site can silently skip the key. A missing master key fails the Future with
    *  `ConnectorCredentialEncryptionFailed` before anything is written. */
-  def insertWithCredential[S <: DataSource](user: AuthenticatedUser, credentialRepo: ConnectorCredentialRepository, keyJson: String, sourceId: DataSourceId)(
+  def insertWithCredential[S <: DataSource](
+      user: AuthenticatedUser,
+      credentialRepo: ConnectorCredentialRepository,
+      keyJson: String,
+      sourceId: DataSourceId,
+      kind: String = DataSourceKind.BigQuery
+  )(
       build: ConnectorCredentialId => S
   ): Future[S] =
-    credentialRepo.insertAction(user.id, s"bigquery:${sourceId.value}", keyJson) match {
+    credentialRepo.insertAction(user.id, SourceCredentialLinks.credentialName(kind, sourceId.value), keyJson) match {
       case Left(err) => Future.failed(ConnectorCredentialEncryptionFailed(err))
       case Right((credentialInsert, meta)) =>
         Try(build(meta.id)) match {

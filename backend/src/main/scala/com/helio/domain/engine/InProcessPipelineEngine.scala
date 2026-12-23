@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.{BigQueryConnectorDriver, RestApiConnectorDriver, RowsHold, WeightedReadPool}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, RowsHold, WeightedReadPool}
 import com.helio.domain.model.{PagingSink, AssertionSink, DataSource, PipelineExecutionContext, PipelineStep, TruncatedRead, TruncationSink, WriteBackSink}
 import com.helio.domain.steps.{JoinStep, LimitLabel, LookupStep, SecondaryInput, StepConfigError, UnionStep}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -121,7 +121,9 @@ class InProcessPipelineEngine(
     private[engine] val rowsPoolOverride: WeightedReadPool = null,
     // HEL-527: the BigQuery driver, null-by-default like `connector` (the draft-preview engine stays without it, as with REST): a
     // BigQuery root then fails fast with a named message instead of silently reading nothing.
-    private[engine] val bigQuery: BigQueryConnectorDriver = null
+    private[engine] val bigQuery: BigQueryConnectorDriver = null,
+    // HEL-564: the Cloud Storage driver a run over a `gcs` root reads through; null fails that root fast with a named message.
+    private[engine] val gcs: GcsConnectorDriver = null
 )(implicit private[engine] val ec: ExecutionContext) extends EngineTreeWalkOps with EngineSourceLoadOps with EngineFileParseOps with EnginePreReadOps {
 
   /** Row bound for a real `rest_api`/`sql` run (design.md D2) — distinct from

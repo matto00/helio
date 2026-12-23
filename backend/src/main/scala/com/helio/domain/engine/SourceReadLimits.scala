@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{LargeReadGate, SqlTls}
 import com.helio.domain.features.FeatureFlags
-import com.helio.domain.model.{BigQuerySource, DataSource, RestApiConfig, RestSource, SqlSource}
+import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
 import java.util.{HashMap => JHashMap}
@@ -119,11 +119,17 @@ object SourceReadLimits {
    *  message is matched by its fixed prefix, with or without the `Page n: ` prefix a later page's error carries (D4d). */
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == FeatureFlags.GoogleSheetsOffMessage || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
+    e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
     e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
+
+  /** HEL-564: the fixed middle of `ObjectFormatLimits.message` ("CSV object is too large: objects are limited to ..."), the one text every object-format limit breach carries. */
+  val ObjectTooLargeMarker: String = " object is too large: objects are limited to "
+
+  /** The opening claim of an object-storage read of up to `maxRows` rows: the same per-row rate and ceiling as a BigQuery read. */
+  def objectClaimBytes(maxRows: Int): Long = bigQueryClaimBytes(maxRows)
 
   // ---- HEL-2211: the total a BigQuery read may hold -------------------------------------------------------------------------------
 
@@ -344,6 +350,7 @@ object SourceReadLimits {
       case r: RestSource => r.config.rowCap
       case s: SqlSource  => s.config.rowCap
       case b: BigQuerySource => b.config.rowCap
+      case g: GcsSource      => g.config.rowCap
       case _             => None
     }
     configured.fold[Either[String, Int]](Right(DefaultRowCap))(n =>

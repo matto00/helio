@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{BigQuerySource, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.{JsObject, JsValue}
@@ -144,11 +144,27 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           case Right(outcome) =>
             flattenedRows(b.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
+    case g: GcsSource =>
+      if (gcs == null)
+        Future.failed(
+          new IllegalArgumentException(
+            "Google Cloud Storage data source '" + g.name + "' (id=" + g.id.value +
+              ") cannot be executed: no GcsConnectorDriver was configured for this pipeline engine"
+          )
+        )
+      else
+        // The rows claim, then the read (`fetchInUnit` takes the claim in the run's unit), inside the source's row cap. The driver checks the
+        // `gcsSource` flag for the owner first: a refusal is a limit-style curated text, reported as is.
+        withRowCap(g) { cap => gcs.fetchInUnit(g.config, cap, g.ownerId, rowsHold).flatMap {
+          case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(g.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
+          case Right(outcome) =>
+            flattenedRows(g.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+        } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, and bigquery are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, and gcs are supported."
         )
       )
   }
