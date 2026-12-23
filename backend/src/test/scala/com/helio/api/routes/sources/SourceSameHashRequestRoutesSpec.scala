@@ -60,10 +60,8 @@ class SourceSameHashRequestRoutesSpec
       // Warm-up at the probe's own size with names that hash apart: JIT and class loading stay out of the figures below.
       postSource(restBody(cid, "headers" -> strMap(SameHashNames.plain(RequestCpu.Probe)))) { status shouldBe StatusCodes.Created }
       postSource(restBody(cid, "parameters" -> strMap(SameHashNames.plain(RequestCpu.Probe)))) { status shouldBe StatusCodes.Created }
-      val (_, h) = RequestCpu.best("source create, 16,000 same-hash headers") { postSource(restBody(cid, "headers" -> strMap(probe)))(refused()) }
-      val (_, p) = RequestCpu.best("source create, 16,000 same-hash parameters") { postSource(restBody(cid, "parameters" -> strMap(probe)))(refused()) }
-      h should be <= RequestCpu.BudgetMs
-      p should be <= RequestCpu.BudgetMs
+      RequestCpu.belowHashedMap("source create, 16,000 same-hash headers", probe) { postSource(restBody(cid, "headers" -> strMap(probe)))(refused()) }
+      RequestCpu.belowHashedMap("source create, 16,000 same-hash parameters", probe) { postSource(restBody(cid, "parameters" -> strMap(probe)))(refused()) }
     }
   }
 
@@ -80,8 +78,7 @@ class SourceSameHashRequestRoutesSpec
       postStatic(names9)(refused())
       postStatic(names9.take(8)) { status shouldBe StatusCodes.Created }
       postStatic(SameHashNames.plain(RequestCpu.Probe)) { status shouldBe StatusCodes.Created } // warm-up at the probe's size
-      val (_, ms) = RequestCpu.best("static dataset create, 16,000 same-hash columns") { postStatic(probe)(refused()) }
-      ms should be <= RequestCpu.BudgetMs
+      RequestCpu.belowHashedMap("static dataset create, 16,000 same-hash columns", probe) { postStatic(probe)(refused()) }
     }
   }
 
@@ -126,8 +123,7 @@ class SourceSameHashRequestRoutesSpec
       patchSchema(id, names9)(refused())
       patchSchema(id, names9.take(8)) { status shouldBe StatusCodes.OK }
       patchSchema(id, SameHashNames.plain(RequestCpu.Probe)) { status shouldBe StatusCodes.OK } // warm-up at the probe's size
-      val (_, ms) = RequestCpu.best("dataset schema edit, 16,000 same-hash fields") { patchSchema(id, probe)(refused()) }
-      ms should be <= RequestCpu.BudgetMs
+      RequestCpu.belowHashedMap("dataset schema edit, 16,000 same-hash fields", probe) { patchSchema(id, probe)(refused()) }
     }
   }
 }

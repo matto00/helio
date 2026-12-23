@@ -1,0 +1,58 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/task/same-run-cpu-baseline/hel-2248/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] TmpBaselineProbeSpec:
+[info] baselines
+BODYSIZE keyed16=592001 keyed32=1184001 steps16=2960001
+MEASURED BASE HashMap@16000: 530 ms CPU
+MEASURED BASE HashSet@16000: 610 ms CPU
+MEASURED BASE VectorMap@16000: 1470 ms CPU
+MEASURED BASE Set++Set@16000 (keys ++ empty): 1180 ms CPU
+MEASURED BASE Set++Set@16000 (Set(keys) ++ Set(keys)): 1300 ms CPU
+MEASURED BASE HashMap@32000: 2120 ms CPU
+MEASURED BASE JsonParser keyed body 16000: 10 ms CPU
+MEASURED BASE JsonParser steps body 16000 (~2MB): 10 ms CPU
+MEASURED BASE JsonParser keyed body 32000: 20 ms CPU
+MEASURED BASE HashMap@16000: 540 ms CPU
+MEASURED BASE HashSet@16000: 540 ms CPU
+MEASURED BASE VectorMap@16000: 1430 ms CPU
+MEASURED BASE Set++Set@16000 (keys ++ empty): 1100 ms CPU
+MEASURED BASE Set++Set@16000 (Set(keys) ++ Set(keys)): 1410 ms CPU
+MEASURED BASE HashMap@32000: 2140 ms CPU
+MEASURED BASE JsonParser keyed body 16000: 10 ms CPU
+MEASURED BASE JsonParser steps body 16000 (~2MB): 10 ms CPU
+MEASURED BASE JsonParser keyed body 32000: 10 ms CPU
+MEASURED BASE HashMap@16000: 540 ms CPU
+MEASURED BASE HashSet@16000: 520 ms CPU
+MEASURED BASE VectorMap@16000: 1400 ms CPU
+MEASURED BASE Set++Set@16000 (keys ++ empty): 1020 ms CPU
+MEASURED BASE Set++Set@16000 (Set(keys) ++ Set(keys)): 1340 ms CPU
+MEASURED BASE HashMap@32000: 2020 ms CPU
+MEASURED BASE JsonParser keyed body 16000: 10 ms CPU
+MEASURED BASE JsonParser steps body 16000 (~2MB): 10 ms CPU
+MEASURED BASE JsonParser keyed body 32000: 20 ms CPU
+BASEMIN HashMap@16000: 530 ms (runs 530,540,540)
+BASEMIN HashSet@16000: 520 ms (runs 610,540,520)
+BASEMIN VectorMap@16000: 1400 ms (runs 1470,1430,1400)
+BASEMIN Set++Set@16000 (keys ++ empty): 1020 ms (runs 1180,1100,1020)
+BASEMIN Set++Set@16000 (Set(keys) ++ Set(keys)): 1300 ms (runs 1300,1410,1340)
+BASEMIN HashMap@32000: 2020 ms (runs 2120,2140,2020)
+BASEMIN JsonParser keyed body 16000: 10 ms (runs 10,10,10)
+BASEMIN JsonParser steps body 16000 (~2MB): 10 ms (runs 10,10,10)
+BASEMIN JsonParser keyed body 32000: 10 ms (runs 20,10,20)
+sink=704000
+[info] - should be measured
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 28 seconds, 157 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 30 s, cache 90%, 27 disk cache hits, 3 onsite tasks

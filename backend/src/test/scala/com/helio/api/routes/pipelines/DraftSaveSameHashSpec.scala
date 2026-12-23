@@ -57,12 +57,13 @@ class DraftSaveSameHashSpec extends DraftSaveApiFixture {
       val (draft, _) = draftWith(seed, Vector.empty)
       val ids        = SameHashNames.sameHash(RequestCpu.Probe)
       val body       = JsObject(draft.fields + ("steps" -> JsArray(stepsOf(draft) ++ ids.map(id => newStep(id, Left(seed.t4))))))
-      val (_, ms)    = RequestCpu.best("draft save, 16,000 same-hash client ids") {
+      def refusedAtProbeSize(): Unit = {
         val (code, response) = save(seed, userA, body)
         code shouldBe StatusCodes.BadRequest
         response.compactPrint should include("hash code")
       }
-      ms should be <= RequestCpu.BudgetMs
+      refusedAtProbeSize() // warm-up at the probe's size (idempotent: a refusal writes nothing), so JIT and class loading stay out of the figures
+      RequestCpu.belowHashedMap("draft save, 16,000 same-hash client ids", ids)(refusedAtProbeSize())
     }
   }
 }

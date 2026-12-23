@@ -1,21 +1,30 @@
 package com.helio.testsupport
 
+import org.scalatest.Assertions.fail
 import spray.json._
 
 import java.lang.management.ManagementFactory
+import scala.collection.immutable.HashMap
+import scala.util.{Failure, Success, Try}
+import scala.util.control.NonFatal
 
-/** HEL-2221: CPU time of the WHOLE process around one request (a route spec's request is decoded and run on pool threads, not on the calling thread, so
+/** HEL-2221 / HEL-2248: CPU time of the WHOLE process around one request (a route spec's request is decoded and run on pool threads, not on the calling thread, so
  *  [[CpuTime]]'s per-thread figure would miss it). The specs run one request at a time; a warm-up request first keeps JIT and class loading out of the figure.
- *  Every figure is printed as `MEASURED <label>: <n> ms CPU` so a saved runner output carries it. */
+ *
+ *  The bar is relative, never a number of milliseconds: a request over names that share one hash code must cost less than building ONE hashed map of those same names,
+ *  measured in the same test, back to back, with the same meter, so a slower or busier machine slows both sides alike. */
 object RequestCpu {
   private val bean = ManagementFactory.getOperatingSystemMXBean.asInstanceOf[com.sun.management.OperatingSystemMXBean]
 
-  /** The most CPU one request over 16,000 refused or non-degrading names may take. The fixed code measured 40 to 310 ms (a 2 MB body parse is most of the larger ones);
-   *  the unfixed code spends 1.7 to 4.6 s and every mutation 0.9 s or more, so 600 ms keeps them all red and leaves headroom for a slower machine. */
-  val BudgetMs: Double = 600.0
-
   /** The 16,000 names the probes send, all with one hash code. */
   val Probe: Int = 16000
+
+  /** A request must cost at most this share of one hashed map of its names. Below one on purpose: code that still builds even one such map (the stray `Set ++ Set`
+   *  class of HEL-2221) costs at least a whole baseline more than the refusal and fails on every probe. */
+  val Fraction: Double = 0.8
+
+  /** The result of the last baseline, read here so building the map cannot be optimised away. */
+  @volatile private var consumed: Int = 0
 
   /** A JSON object of `entries`, built as text and parsed (spray parses into a `TreeMap`). `JsObject(VectorMap(...))` would put 16,000 same-hash keys in a
    *  hashed index of its own and spend the very CPU the probes measure on the client side. */
@@ -30,23 +39,34 @@ object RequestCpu {
     JsonParser(text.append('}').toString).asJsObject
   }
 
-  /** The smallest of three runs of an idempotent request (a refusal, a GET). Process CPU also counts JIT and background threads (an earlier test's follow-up work), which
-   *  a repeat drops; a quadratic hashed map costs the same every run, so the minimum still shows it. Every run is printed. */
-  def best[A](label: String)(work: => A): (A, Double) = {
-    val runs = (1 to 3).map(i => millis(s"$label (run $i)")(work))
-    (runs.last._1, runs.map(_._2).min)
+  /** Three back-to-back pairs of (build one immutable `HashMap` of `names`, then run `request`); asserts that the smallest request CPU is at most `fraction` of the
+   *  smallest baseline CPU. Every figure is printed as `MEASURED`, the ratio last, even when the request's own assertion throws (that run's figure still counts, and the
+   *  assertion error is rethrown after the ratio is printed, so a red run carries its ratio). `request` must be idempotent (a refusal, a GET). */
+  def belowHashedMap(label: String, names: Seq[String], fraction: Double = Fraction)(request: => Any): Unit = {
+    val baselines                = Vector.newBuilder[Double]
+    val requests                 = Vector.newBuilder[Double]
+    var failure: Option[Throwable] = None
+    var run                      = 1
+    while (run <= 3 && failure.isEmpty) {
+      baselines += cpuOf(s"$label, hashed map of the names (run $run)") { consumed = HashMap.from(names.iterator.map(_ -> 1)).size }._1
+      val (ms, outcome) = cpuOf(s"$label (run $run)")(request)
+      requests += ms
+      failure = outcome.failed.toOption
+      run += 1
+    }
+    val (base, req) = (baselines.result().min, requests.result().min)
+    val ratio       = req / math.max(base, 1.0)
+    println(f"MEASURED $label: ratio $ratio%.2f (request $req%.0f ms, hashed map $base%.0f ms, allowance $fraction%.2f)")
+    failure.foreach(throw _)
+    if (req > fraction * base) fail(f"$label: the request cost $req%.0f ms of CPU, ratio $ratio%.2f of one hashed map of its names ($base%.0f ms); allowed $fraction%.2f")
   }
 
-  def millis[A](label: String)(work: => A): (A, Double) = {
-    val before = bean.getProcessCpuTime
-    var ms = 0.0
-    // Printed even when `work` throws (an unfixed run's refusal assertion fails after the request has already cost its CPU).
-    try {
-      val result = work
-      ms = (bean.getProcessCpuTime - before) / 1e6
-      (result, ms)
-    } finally {
-      println(f"MEASURED $label: ${(bean.getProcessCpuTime - before) / 1e6}%.0f ms CPU")
-    }
+  /** Process CPU of `work`, in ms, with the outcome; the figure is printed whether `work` returns or throws. */
+  private def cpuOf[A](label: String)(work: => A): (Double, Try[A]) = {
+    val before  = bean.getProcessCpuTime
+    val outcome = try Success(work) catch { case NonFatal(e) => Failure(e) }
+    val ms      = (bean.getProcessCpuTime - before) / 1e6
+    println(f"MEASURED $label: $ms%.0f ms CPU")
+    (ms, outcome)
   }
 }
