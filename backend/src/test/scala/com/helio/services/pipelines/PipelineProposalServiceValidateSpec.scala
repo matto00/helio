@@ -2,6 +2,7 @@ package com.helio.services.pipelines
 
 
 import com.helio.services.ServiceError
+import com.helio.testsupport.StoredReadStubs
 import com.helio.services.ratelimit.SourceFetchBudget
 import com.helio.services.pipelines.PipelineProposalService
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, PipelineProposal, PipelineProposalSource}
@@ -68,7 +69,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
       val schema   = Vector(SchemaField("team", "string"), SchemaField("wins", "integer"), SchemaField("losses", "integer"))
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(DatasetSource(sourceId, "Existing", ownerId, now, now, inferredSchema = schema))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(DatasetSource(sourceId, "Existing", ownerId, now, now, inferredSchema = schema)))
       val select = CreatePipelineTransactionalStepRequest("sel", "select", """{"fields":["team","wins"]}""".parseJson.asJsObject)
       def withMapping(col: String) = proposal(existingSourceRef(sourceId.value)).copy(
         steps = Vector(select),
@@ -89,7 +90,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "accept a structurally valid proposal referencing an existing, owned source" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
 
       val result = await(newService(dsRepo).validate(proposal(existingSourceRef(sourceId.value)), user))
 
@@ -112,7 +113,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject a proposal step whose window partitionBy holds a string rather than an array, with a 422 naming the key (HEL-814)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
 
       val badStep = CreatePipelineTransactionalStepRequest(
         clientId = "s1",
@@ -133,7 +134,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "accept a valid percentile aggregate and reject an invalid one with a 422 (HEL-1310)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
       def aggStep(item: String) = CreatePipelineTransactionalStepRequest(
         clientId = "s1",
         `type`   = "aggregate",
@@ -154,7 +155,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject invalid fillnull/window/pivot enum values with a 422, and incomplete drafts too (HEL-1416, HEL-1639)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
       def run(kind: String, config: String) = await(newService(dsRepo).validate(
         proposal(existingSourceRef(sourceId.value)).copy(steps = Vector(
           CreatePipelineTransactionalStepRequest(clientId = "s1", `type` = kind, config = config.parseJson.asJsObject))), user))
@@ -183,7 +184,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject a proposal step whose required values are empty, naming the missing keys (HEL-1639, was the HEL-814 GUARD)" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
 
       val draftStep = CreatePipelineTransactionalStepRequest(
         clientId = "s1",
@@ -212,7 +213,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "reject a nonexistent/unowned existing-source reference with NotFound" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(None))
+      StoredReadStubs.owned(dsRepo, sourceId, user, None)
 
       val result = await(newService(dsRepo).validate(proposal(existingSourceRef(sourceId.value)), user))
 
@@ -248,7 +249,7 @@ class PipelineProposalServiceValidateSpec extends AnyWordSpec with Matchers {
     "RED: reject a cast step with a string-body target (422) and accept a float target" in {
       val sourceId = DataSourceId(UUID.randomUUID().toString)
       val dsRepo   = mock(classOf[DataSourceRepository])
-      when(dsRepo.findByIdOwned(sourceId, user)).thenReturn(Future.successful(Some(existingSource(sourceId))))
+      StoredReadStubs.owned(dsRepo, sourceId, user, Some(existingSource(sourceId)))
       def run(target: String) = await(newService(dsRepo).validate(
         proposal(existingSourceRef(sourceId.value)).copy(steps = Vector(
           CreatePipelineTransactionalStepRequest(clientId = "s1", `type` = "cast",

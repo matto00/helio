@@ -42,6 +42,9 @@ private[pipelines] final class PipelineCreateTransaction(
   private[pipelines] def createTransactional(
       req: CreatePipelineRequest,
       dataSources: Vector[(DataSourceId, DataSource)],
+      // HEL-2238: each root's column list, parallel to `dataSources` (the lists are not on the `DataSource`s, which carry none): only the Outputs' column check
+      // reads them, so they are empty for a request without Outputs.
+      rootSchemas: Vector[Vector[SchemaField]],
       rootIndices: PipelineCreatePreflight.RootIndices,
       user: AuthenticatedUser,
       tag: Option[String]
@@ -57,9 +60,15 @@ private[pipelines] final class PipelineCreateTransaction(
     // persisted id at this point in the call.
     val nodeInputsForAnalyze = PipelineOutputSchemas.nodeInputs(req.steps, stepRootIdxs)
     // HEL-1236: cross-referenced sources already passed `validateStepCrossOwnerRefs` (run by `checkedCreate`).
-    resolveSecondarySourceSchemas(nodeInputsForAnalyze.map(n => n.op -> n.config), dataSourceRepo.findByIdInternal).flatMap { secondarySchemas =>
+    // HEL-2238: only an Output consumes the node schemas (`buildStepsAction` takes none), so a request without Outputs projects none and reads no secondary list.
+    val secondaryF =
+      if (req.outputs.isEmpty) Future.successful(Map.empty[String, Vector[SchemaField]])
+      else resolveSecondarySourceSchemas(nodeInputsForAnalyze.map(n => n.op -> n.config), dataSourceRepo.findByIdInternal)
+    secondaryF.flatMap { secondarySchemas =>
       // HEL-1638: the same projection the propose-time dry run uses (disabled steps are transparent, as in analyze).
-      val nodeSchemas = PipelineOutputSchemas.outputNodeSchemas(req.steps, stepRootIdxs, dataSources.map(_._2.inferredSchema), secondarySchemas)
+      val nodeSchemas =
+        if (req.outputs.isEmpty) PipelineOutputSchemas.NodeSchemas(Map.empty, Map.empty)
+        else PipelineOutputSchemas.outputNodeSchemas(req.steps, stepRootIdxs, rootSchemas, secondarySchemas)
       val action: DBIO[PipelineSummary] = for {
         createResult      <- pipelineRepo.createAction(req.name.trim, dataSources, user, tag)
         (summary, rootIds) = createResult

@@ -86,7 +86,8 @@ private[patchsets] object PatchSetPreviewPipelineProjection {
             case Some(sid) if overlay.isRemoved("dataSource", sid) =>
               Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
             case Some(sid) =>
-              ctx.dataSourceRepo.findByIdOwned(DataSourceId(sid), user).flatMap {
+              // HEL-2238 D1: id and name only, no stored column list.
+              ctx.dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).flatMap {
                 case None     => Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
                 case Some(ds) => loop(rest, acc :+ ((ds.id.value, ds.name)))
               }

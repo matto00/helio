@@ -121,7 +121,8 @@ private[patchsets] object PatchSetPipelineResolvers {
                 case None =>
                   root.sourceId.map(_.trim) match {
                     case Some(sid) =>
-                      ctx.dataSourceRepo.findByIdOwned(DataSourceId(sid), user).flatMap {
+                      // HEL-2238 D1: ownership only, no stored column list.
+                      ctx.dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).flatMap {
                         case None    => Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
                         case Some(_) => rootsLoop(rest)
                       }
@@ -167,7 +168,10 @@ private[patchsets] object PatchSetPipelineResolvers {
                     rootSchemas().flatMap {
                       case Left(err)    => Future.successful(Left(err))
                       case Right(roots) =>
-                        dryRun.checkOutputs(request, indices, roots.map(_.schema), roots.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                        // HEL-2238 D2: an existing root's stored list is read (once, under one claim) only for Outputs; the claim ends with the check.
+                        ctx.rootDryRun.withStoredLists(request.roots.map(rootSpec), roots, request.outputs.nonEmpty, user, unit, _ => ServiceError.NotFound("data source not found")) { filled =>
+                          dryRun.checkOutputs(request, indices, filled.map(_.schema), filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                        }
                     }
                 }
             }

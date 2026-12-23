@@ -119,7 +119,9 @@ class PipelineCreateInlineSourceCleanupSpec extends AnyWordSpec with Matchers wi
       val secondary = existingSource()
       val before    = ownedSourceCount()
       dataSourceRepo.failFindInternal = true
-      val outcome = Try(await(service.create(CreatePipelineRequest("p", Vector(inlineRoot()), steps = Vector(joinStep(secondary))), owner)))
+      // HEL-2238: the secondary's schema is read only when an Output needs the node's schema, so the request names one (without Outputs the call is never made).
+      val out     = CreatePipelineTransactionalOutputRequest(Some("j"), "table", "Out")
+      val outcome = Try(await(service.create(CreatePipelineRequest("p", Vector(inlineRoot()), steps = Vector(joinStep(secondary)), outputs = Vector(out)), owner)))
       dataSourceRepo.failFindInternal = false
       val thrown = outcome.failed.getOrElse(fail(s"expected a failed Future, got $outcome"))
       thrown.getMessage shouldBe "boom: findByIdInternal"

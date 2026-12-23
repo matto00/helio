@@ -176,6 +176,7 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
       count(sql"SELECT COUNT(*) FROM data_sources".as[Int].head) shouldBe before
       Post("/api/sources", json(source)).addHeader(sessionCookie(sessionB)).addHeader(csrfHeader) ~> ownerOnlyRoutes ~> check {
         status should not be StatusCodes.Forbidden
+        responseAs[String] // drain the body: a source create's response is chunked and its schema unit stays open on the shared rows pool until the last chunk is read (80 s otherwise)
       }
     }
 

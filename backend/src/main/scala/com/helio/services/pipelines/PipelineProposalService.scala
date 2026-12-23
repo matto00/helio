@@ -6,6 +6,7 @@ import com.helio.services.sources.{DataSourceService, InlineSourceCleanup, Sourc
 import com.helio.api.protocols.pipelines.{PipelineProposal, PipelineProposalApplyResponse, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.{DataSourceResponse, RestApiConfigPayload}
 import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
@@ -191,6 +192,9 @@ object PipelineProposalService {
       clientId: Option[String] = None,
       // HEL-1475: a bare-`url` REST root made `SourceService.createRest` synthesize an implicit "Auto:" Connector,
       // which this call's own failure cleanup must remove with the source.
-      implicitConnector: Boolean = false
+      implicitConnector: Boolean = false,
+      // HEL-2238 D3: the column list this call's creation of the root wrote, passed to the pipeline create so it does not read it back; `None` for an
+      // existing root and for a source whose save wrote nothing.
+      writtenSchema: Option[Vector[SchemaField]] = None
   )
 }

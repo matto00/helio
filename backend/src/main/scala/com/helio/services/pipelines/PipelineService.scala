@@ -7,7 +7,7 @@ import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineR
 import com.helio.api.protocols.pipelines.{ExpressionValidationResponse, NodeCapabilitiesResponse, PipelineContextAnalyzeItem}
 import com.helio.api.protocols.pipelines.{PipelineAnalyzeConciseResponse, PipelineLaneTreeNode}
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, Output, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
-import com.helio.domain.engine.{InvalidGraph, LaneReferenceError}
+import com.helio.domain.engine.{InvalidGraph, LaneReferenceError, SchemaField}
 import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineCycleGuard, PipelineRepository, PipelineRootRepository, PipelineStepRepository, ReparentRejected}
@@ -114,8 +114,10 @@ final class PipelineService(
       case None          => Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}"))
     }
 
-  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PipelineSummaryResponse]] =
-    createWrites.create(req, user, unit)
+  /** `writtenSchemas` (HEL-2238 D3, internal: set only by a caller that created the roots itself, never from a request body) holds the column list each root it
+   *  created wrote, so the create reads nothing back for those roots. */
+  def create(req: CreatePipelineRequest, user: AuthenticatedUser, unit: SchemaUnit, writtenSchemas: Map[DataSourceId, Vector[SchemaField]] = Map.empty): Future[Either[ServiceError, PipelineSummaryResponse]] =
+    createWrites.create(req, user, unit, writtenSchemas)
 
   /** Owner-only rename. Grantees (editor or viewer) receive 403 because
    *  findByIdOwned returns None for non-owners, surfaced as NotFound (no existence leak). */
