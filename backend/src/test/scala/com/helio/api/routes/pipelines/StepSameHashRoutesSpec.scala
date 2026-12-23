@@ -57,10 +57,8 @@ class StepSameHashRoutesSpec extends AnyWordSpec with Matchers with StepWriteRou
       val owner = newUser(); val pid = emptyPipeline(owner)
       // Warm-up at the probe's own size with names that hash apart: JIT and class loading stay out of the figures below.
       post(owner, pid, "rename", renames(plain, plain)) { status shouldBe StatusCodes.Created }
-      val (_, keysMs) = RequestCpu.best("rename create, 16,000 same-hash keys") { refused(owner, pid, "rename", renames(probe, plain)) }
-      val (_, valsMs) = RequestCpu.best("rename create, 16,000 same-hash targets") { refused(owner, pid, "rename", renames(plain, probe)) }
-      keysMs should be <= RequestCpu.BudgetMs
-      valsMs should be <= RequestCpu.BudgetMs
+      RequestCpu.belowHashedMap("rename create, 16,000 same-hash keys", probe) { refused(owner, pid, "rename", renames(probe, plain)) }
+      RequestCpu.belowHashedMap("rename create, 16,000 same-hash targets", probe) { refused(owner, pid, "rename", renames(plain, probe)) }
     }
 
     "answer a pipeline create with 16,000 same-hash client ids with the refusal quickly" in {
@@ -68,13 +66,12 @@ class StepSameHashRoutesSpec extends AnyWordSpec with Matchers with StepWriteRou
       val steps = JsArray(probe.map(id => JsObject("clientId" -> JsString(id), "type" -> JsString("rename"), "config" -> JsObject("renames" -> JsObject.empty))).toVector)
       val body  = JsObject("name" -> JsString("p"), "roots" -> JsArray(JsObject("sourceId" -> JsString(newSource(owner)))), "steps" -> steps,
         "outputs" -> JsArray(JsObject("name" -> JsString("o"), "kind" -> JsString("no-such-kind"))))
-      val (_, ms) = RequestCpu.best("pipeline create, 16,000 same-hash client ids") {
+      RequestCpu.belowHashedMap("pipeline create, 16,000 same-hash client ids", probe) {
         Post("/pipelines", HttpEntity(ContentTypes.`application/json`, json(body))) ~> routesFor(owner) ~> check {
           status shouldBe StatusCodes.BadRequest
           responseAs[String] should include(Marker)
         }
       }
-      ms should be <= RequestCpu.BudgetMs
     }
   }
 
@@ -84,10 +81,9 @@ class StepSameHashRoutesSpec extends AnyWordSpec with Matchers with StepWriteRou
       val big   = renames(probe, plain).compactPrint
       val step  = seedStep(pid, "rename", big, None, 0)
       Get(s"/pipelines/${pid.value}/steps") ~> routesFor(owner) ~> check { status shouldBe StatusCodes.OK } // warm-up
-      val (_, ms) = RequestCpu.best("GET steps of a stored 16,000 same-hash rename config") {
+      RequestCpu.belowHashedMap("GET steps of a stored 16,000 same-hash rename config", probe) {
         Get(s"/pipelines/${pid.value}/steps") ~> routesFor(owner) ~> check { status shouldBe StatusCodes.OK }
       }
-      ms should be <= RequestCpu.BudgetMs
       val legacy = seedStep(pid, "rename", renames(names9, SameHashNames.plain(9)).compactPrint, None, 1)
       Post(s"/pipeline-steps/$legacy/duplicate") ~> routesFor(owner) ~> check {
         status shouldBe StatusCodes.UnprocessableEntity
