@@ -9,6 +9,7 @@ import com.helio.api.protocols.assistant.AssistantProposal
 import com.helio.api.protocols.patchsets.{PatchSet, PatchSetPreviewResponse}
 import com.helio.api.protocols.proposals.{DashboardProposal, ProposalPanel}
 import com.helio.api.protocols.sources.{SqlInferRequest, TestConnectionResponse}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model._
 import com.helio.infrastructure.ai.ClaudeContentBlock
 import com.helio.infrastructure.persistence.assistant.AssistantConversationRepository
@@ -197,7 +198,7 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers with Assistant
 
     "discard a model-emitted fingerprint before previewing and capture the stripped patch set" in {
       val previewService = mock(classOf[PatchSetPreviewService])
-      when(previewService.preview(any[PatchSet](), any[AuthenticatedUser]()))
+      when(previewService.preview(any[PatchSet](), any[AuthenticatedUser](), any[SchemaUnit]()))
         .thenReturn(Future.successful(Right(PatchSetPreviewResponse(Vector.empty))))
       val executor = newExecutor(patchSetPreviewService = previewService)
       val input = JsObject(
@@ -211,7 +212,7 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers with Assistant
       await(executor.execute("propose_patch_set", input)) shouldBe a[Right[_, _]]
 
       val captor = ArgumentCaptor.forClass(classOf[PatchSet])
-      verify(previewService).preview(captor.capture(), any[AuthenticatedUser]())
+      verify(previewService).preview(captor.capture(), any[AuthenticatedUser](), any[SchemaUnit]())
       captor.getValue.edits.head.target.fingerprint shouldBe None
       executor.proposal.collect { case AssistantProposal.Patch(patchSet, _) => patchSet.edits.head.target.fingerprint } shouldBe Some(None)
     }
@@ -229,7 +230,7 @@ class AssistantToolExecutorSpec extends AnyWordSpec with Matchers with Assistant
 
     def executorWithPreview(): AssistantToolExecutor = {
       val previewService = mock(classOf[PatchSetPreviewService])
-      when(previewService.preview(any[PatchSet](), any[AuthenticatedUser]()))
+      when(previewService.preview(any[PatchSet](), any[AuthenticatedUser](), any[SchemaUnit]()))
         .thenReturn(Future.successful(Right(PatchSetPreviewResponse(Vector.empty))))
       newExecutor(patchSetPreviewService = previewService)
     }

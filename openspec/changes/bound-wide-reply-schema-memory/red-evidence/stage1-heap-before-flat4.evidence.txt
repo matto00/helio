@@ -1,0 +1,6 @@
+== BEFORE flat4: workers=4 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 3: OutOfMemoryError
+worker 1: OutOfMemoryError
+worker 2: OutOfMemoryError
+worker 0: OutOfMemoryError
+RESULT BEFORE flat4: completed=0 refused=0 outOfMemory=4 of 4 (other live data 256 MiB)

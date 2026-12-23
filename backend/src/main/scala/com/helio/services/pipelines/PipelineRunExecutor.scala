@@ -51,7 +51,8 @@ private[pipelines] final class PipelineRunExecutor(
       user: AuthenticatedUser,
       triggerSource: String,
       triggeredByTokenId: Option[String],
-      triggeredByUserId: Option[UserId] = None
+      triggeredByUserId: Option[UserId] = None,
+      claimBudget: Option[ClaimBudget] = None
   ): Future[Either[ServiceError, RunResultResponse]] =
     // Privileged: pipeline ACL is the authoritative gate; source is part of the
     // pipeline definition. findByIdInternal is correct here.
@@ -91,7 +92,7 @@ private[pipelines] final class PipelineRunExecutor(
               Future.successful(Left(ServiceError.UnprocessableEntity(
                 "The 'upsertsource' step requires the in-process engine"
               )))
-            else executeRun(pipeline, roots, allSteps, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId)
+            else executeRun(pipeline, roots, allSteps, isDry, user, triggerSource, triggeredByTokenId, triggeredByUserId, claimBudget)
           }
     }
 
@@ -109,7 +110,8 @@ private[pipelines] final class PipelineRunExecutor(
       user:               AuthenticatedUser,
       triggerSource:      String,
       triggeredByTokenId: Option[String] = None,
-      triggeredByUserId:  Option[UserId] = None
+      triggeredByUserId:  Option[UserId] = None,
+      claimBudget:        Option[ClaimBudget] = None
   ): Future[Either[ServiceError, RunResultResponse]] = {
     val pipelineId     = pipeline.id
     val runId          = PipelineRunId(UUID.randomUUID().toString)
@@ -130,8 +132,9 @@ private[pipelines] final class PipelineRunExecutor(
     // HEL-861 (design D8): caller-supplied output parameter mirroring assertionSink exactly --
     // constructed here, before the engine call, and merged with the primary read's stats below.
     // HEL-1987 D5: a run no HTTP request awaits (the scheduler, dataset-write auto-runs) waits per claim; every other trigger is request-bound.
+    // HEL-2215 D3d: a run started inside a request whose schema unit is open claims with the unit's zero-wait budget (`claimBudget`).
     val truncationSink = new TruncationSink(
-      if (triggerSource == TriggerSource.Scheduled || triggerSource == TriggerSource.AutoRun) ClaimBudget.background() else ClaimBudget.request()
+      claimBudget.getOrElse(if (triggerSource == TriggerSource.Scheduled || triggerSource == TriggerSource.AutoRun) ClaimBudget.background() else ClaimBudget.request())
     )
     // HEL-1100 (design.md Decision 2): caller-supplied output parameter every `upsertsource`
     // step's evaluated write is deferred into. Constructed here (mirrors assertionSink/

@@ -8,6 +8,7 @@ import com.helio.services.panels.PanelService
 import com.helio.services.pipelines.{OutputService, PipelineService}
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.patchsets.{EditOutcome, PatchSet, PatchSetApplyResponse}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.panels.PanelConfigCodec
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputId, PatchSetApplicationId, PipelineId}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -81,23 +82,24 @@ final class PatchSetApplyService(
   private val services: PatchSetApplyServices =
     PatchSetApplyServices(panelService, dashboardService, dataSourceService, pipelineService, outputService)
 
-  def apply(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, PatchSetApplyResponse]] =
-    resolveChecked(patchSet, user).flatMap {
+  def apply(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PatchSetApplyResponse]] =
+    // D3b: `resolveChecked` discards its schemas; its charges return to the pool when it ends, before the forward create's own.
+    unit.releasingPhase(resolveChecked(patchSet, user, unit)).flatMap {
       case Left(err)       => Future.successful(Left(err))
-      case Right(resolved) => PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user)(applyResolved(resolved, user))
+      case Right(resolved) => PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user)(applyResolved(resolved, user, unit))
     }
 
   /** HEL-2043: the checks `apply` runs before its first write, in its order (the proposalId UUID guard, resolve, then the stale
    *  check), read-only and uncharged. A `Left` is exactly what `apply` would answer; the assistant's apply route calls this
    *  before it records anything, so a stale patch set is refused without leaving an outcome behind. */
-  def checkStale(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
-    resolveChecked(patchSet, user).map(_.map(_ => ()))
+  def checkStale(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
+    unit.releasingPhase(resolveChecked(patchSet, user, unit)).map(_.map(_ => ())) // D3b: the check phase's schemas are discarded
 
-  private def resolveChecked(patchSet: PatchSet, user: AuthenticatedUser): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
+  private def resolveChecked(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
     patchSet.proposalId.filterNot(isUuid) match {
       case Some(_) => Future.successful(Left(ServiceError.BadRequest("proposalId must be a UUID")))
       case None =>
-        PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context).flatMap {
+        PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context, unit).flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(resolved) =>
             // HEL-1458: after authorization (a 403/404 wins, so a fingerprint never reveals existence) and before any write.
@@ -140,7 +142,8 @@ final class PatchSetApplyService(
    *  the application (design.md D2); the failure path never touches it. */
   private def applyResolved(
       resolved: Vector[ResolvedEdit],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, PatchSetApplyResponse]] = {
     def loop(
         remaining: Vector[ResolvedEdit],
@@ -161,7 +164,7 @@ final class PatchSetApplyService(
           PatchSetRefs.substitute(declared, createdByRef) match {
             case Left(err) => Future.successful(Left((err, applied)))
             case Right(edit) =>
-              PatchSetApplyForward.applyOne(edit, user, services).flatMap {
+              PatchSetApplyForward.applyOne(edit, user, services, unit).flatMap {
                 case Left(err) => Future.successful(Left((err, applied)))
                 case Right(outcome) =>
                   for {

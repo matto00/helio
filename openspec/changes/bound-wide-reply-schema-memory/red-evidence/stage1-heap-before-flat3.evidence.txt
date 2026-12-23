@@ -1,0 +1,5 @@
+== BEFORE flat3: workers=3 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 1: OutOfMemoryError
+worker 0: OutOfMemoryError
+worker 2: OutOfMemoryError
+RESULT BEFORE flat3: completed=0 refused=0 outOfMemory=3 of 3 (other live data 256 MiB)

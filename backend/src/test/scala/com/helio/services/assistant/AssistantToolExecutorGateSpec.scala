@@ -10,6 +10,7 @@ import com.helio.api.protocols.proposals.{CombinedProposal, DashboardProposal}
 import com.helio.services.ServiceError
 import com.helio.api.protocols.sources.{CreateSourceRequest, SqlCreateSourceRequest, CsvSourceConfigPayload, RestApiConfigPayload, SqlInferRequest, TestConnectionResponse}
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, PipelineProposalSource}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -77,7 +78,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
       val sourceServiceM  = mock(classOf[SourceService])
       when(sourceServiceM.testRest(config, user)).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
       // HEL-1638: validate now dry-runs the inline root's schema through the source service; the fetch itself is not under test here.
-      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]()))
         .thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
       val executor = newExecutor(sourceService = sourceServiceM)
 
@@ -96,7 +97,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
       val config         = restConfig()
       val sourceServiceM = mock(classOf[SourceService])
       when(sourceServiceM.testRest(config, user)).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
-      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]()))
         .thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, Some("HTTP 500: " + ("x" * 100000))))))
       val realPipeline = new PipelineProposalService(sourceServiceM, null, null, null, null, null, SourceFetchBudget.default())
       val executor     = newExecutor(sourceService = sourceServiceM, pipelineProposalServiceOverride = realPipeline)
@@ -120,7 +121,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
       val config         = sqlConfig()
       val sourceServiceM = mock(classOf[SourceService])
       when(sourceServiceM.testSql(SqlInferRequest("sql", config))).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
-      when(sourceServiceM.dryRunSqlSchema(any[SqlCreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+      when(sourceServiceM.dryRunSqlSchema(any[SqlCreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]()))
         .thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
       val realCombined = new CombinedProposalService(
         new PipelineProposalService(sourceServiceM, null, null, null, null, null, SourceFetchBudget.default()),
@@ -161,7 +162,7 @@ class AssistantToolExecutorGateSpec extends AnyWordSpec with Matchers with Assis
       val sourceServiceM = mock(classOf[SourceService])
       when(sourceServiceM.testRest(tested.convertTo[RestApiConfigPayload](executorJson.restApiConfigPayloadFormat), user))
         .thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
-      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[() => Either[ServiceError, Unit]]()))
+      when(sourceServiceM.dryRunRestSchema(any[CreateSourceRequest](), any[AuthenticatedUser](), any[SchemaUnit](), any[() => Either[ServiceError, Unit]]()))
         .thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
       val real = new CombinedProposalService(
         new PipelineProposalService(sourceServiceM, null, null, null, null, null, SourceFetchBudget.default()),

@@ -1,0 +1,116 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] Executing in batch mode. For better performance use sbt's shell
+[error] ${BASE}/src/main/scala/com/helio/api/routes/pipelines/PipelineRoutes.scala:55:65: not enough arguments for method analyzeProposal: (proposal: com.helio.api.protocols.pipelines.PipelineProposal, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.pipelines.PipelineAnalyzeProposalResponse]].
+[error] Unspecified value parameter unit.
+[error]               ServiceResponse.run(pipelineService.analyzeProposal(proposal, user))(identity)
+[error]                                                                  ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/pipelines/PipelineRoutes.scala:55:83: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]               ServiceResponse.run(pipelineService.analyzeProposal(proposal, user))(identity)
+[error]                                                                                    ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourceConfigEditRoutes.scala:33:43: not enough arguments for method patch: (id: com.helio.domain.model.DataSourceId, req: com.helio.api.protocols.sources.PatchDataSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]           ServiceResponse.run(service.patch(sourceId, req, user))(response => response)
+[error]                                            ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourcePreviewRoutes.scala:72:63: not enough arguments for method inferRest: (payload: com.helio.api.protocols.sources.RestApiConfigPayload, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.InferredSchemaResponse]].
+[error] Unspecified value parameter unit.
+[error]                     ServiceResponse.run(sourceService.inferRest(payload, user))(identity)
+[error]                                                                ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourcePreviewRoutes.scala:72:80: missing argument list for method identity in object Predef
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `identity _` or `identity(_)` instead of `identity`.
+[error]                     ServiceResponse.run(sourceService.inferRest(payload, user))(identity)
+[error]                                                                                 ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourcePreviewRoutes.scala:114:53: not enough arguments for method refresh: (sourceId: com.helio.domain.model.DataSourceId, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.domain.model.DataSource]].
+[error] Unspecified value parameter unit.
+[error]             ServiceResponse.run(sourceService.refresh(id, user))(DataSourceResponse.fromDomain)
+[error]                                                      ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourcePreviewRoutes.scala:114:84: missing argument list for method fromDomain in object DataSourceResponse
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `fromDomain _` or `fromDomain(_)` instead of `fromDomain`.
+[error]             ServiceResponse.run(sourceService.refresh(id, user))(DataSourceResponse.fromDomain)
+[error]                                                                                     ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala:51:61: not enough arguments for method createSql: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]                   ServiceResponse.run(sourceService.createSql(request, user)) { resp =>
+[error]                                                              ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala:58:49: value config is not a member of Any
+[error]                 case Success(request) if request.config.connectorId.isEmpty && request.config.url.isDefined =>
+[error]                                                  ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala:58:87: value config is not a member of Any
+[error]                 case Success(request) if request.config.connectorId.isEmpty && request.config.url.isDefined =>
+[error]                                                                                        ^
+[error] ${BASE}/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala:72:62: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]                   ServiceResponse.run(sourceService.createRest(request, user)) { resp =>
+[error]                                                               ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootDryRun.scala:47:42: not enough arguments for method dryRunSqlSchema: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]         else sourceService.dryRunSqlSchema(SqlCreateSourceRequest(name, DataSourceKind.Sql, cfg), user, beforeFetch).map(inline)
+[error]                                           ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootDryRun.scala:47:121: missing argument list for method inline
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `inline _` or `inline(_)` instead of `inline`.
+[error]         else sourceService.dryRunSqlSchema(SqlCreateSourceRequest(name, DataSourceKind.Sql, cfg), user, beforeFetch).map(inline)
+[error]                                                                                                                          ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootDryRun.scala:50:43: not enough arguments for method dryRunRestSchema: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit, beforeFetch: () => Either[com.helio.services.ServiceError,Unit]): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.services.sources.SourceService.InlineDryRunSchema]].
+[error] Unspecified value parameter beforeFetch.
+[error]         else sourceService.dryRunRestSchema(CreateSourceRequest(name, DataSourceKind.RestApi, cfg, fieldOverrides = None), user, beforeFetch).map(inline)
+[error]                                            ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootDryRun.scala:50:146: missing argument list for method inline
+[error] Unapplied methods are only converted to functions when a function type is expected.
+[error] You can make this conversion explicit by writing `inline _` or `inline(_)` instead of `inline`.
+[error]         else sourceService.dryRunRestSchema(CreateSourceRequest(name, DataSourceKind.RestApi, cfg, fieldOverrides = None), user, beforeFetch).map(inline)
+[error]                                                                                                                                                   ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootWrites.scala:68:35: not enough arguments for method createSql: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]             sourceService.createSql(SqlCreateSourceRequest(name, DataSourceKind.Sql, req.sqlConfig.get), user).map(_.map(csr => DataSourceId(csr.source.id)))
+[error]                                    ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/PipelineRootWrites.scala:70:36: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]             sourceService.createRest(CreateSourceRequest(name, DataSourceKind.RestApi, req.restConfig.get, fieldOverrides = None), user).map(_.map(csr => DataSourceId(csr.source.id)))
+[error]                                     ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/ProposalResolveOps.scala:71:31: not enough arguments for method createSql: (request: com.helio.api.protocols.sources.SqlCreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]         sourceService.createSql(SqlCreateSourceRequest(inlineName(source), DataSourceKind.Sql, cfg), user).flatMap {
+[error]                                ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/ProposalResolveOps.scala:73:49: type mismatch;
+[error]  found   : Any
+[error]  required: com.helio.api.protocols.sources.CreateSourceResponse
+[error]           case Right(csr) => handleInlineCreated(csr, DataSourceKind.Sql, source.clientId)
+[error]                                                  ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/ProposalResolveOps.scala:82:21: not enough arguments for method createRest: (request: com.helio.api.protocols.sources.CreateSourceRequest, user: com.helio.domain.model.AuthenticatedUser, unit: com.helio.domain.connectors.SchemaUnit): scala.concurrent.Future[Either[com.helio.services.ServiceError,com.helio.api.protocols.sources.CreateSourceResponse]].
+[error] Unspecified value parameter unit.
+[error]           .createRest(
+[error]                      ^
+[error] ${BASE}/src/main/scala/com/helio/services/pipelines/ProposalResolveOps.scala:88:51: type mismatch;
+[error]  found   : Any
+[error]  required: com.helio.api.protocols.sources.CreateSourceResponse
+[error]             case Right(csr) => handleInlineCreated(csr, DataSourceKind.RestApi, source.clientId, implicitConnector = cfg.url.isDefined && cfg.connectorId.isEmpty)
+[error]                                                    ^
+[error] sbt.util.CachedCompileFailure$$anon$1: Compilation failed
+[error] 	at sbt.util.CachedCompileFailure.toException(CachedCompileFailure.scala:23)
+[error] 	at sbt.util.ActionCache$.cache(ActionCache.scala:185)
+[error] 	at sbt.Defaults$.$init$$$anonfun$1(Defaults.scala:2351)
+[error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[error] 	at scala.Function1.$anonfun$compose$1(Function1.scala:79)
+[error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:79)
+[error] 	at sbt.std.Transform$$anon$3.work(Transform.scala:79)
+[error] 	at sbt.Execute.submit$$anonfun$1$$anonfun$1(Execute.scala:283)
+[error] 	at sbt.internal.util.ErrorHandling$.wideConvert(ErrorHandling.scala:24)
+[error] 	at sbt.Execute.work(Execute.scala:294)
+[error] 	at sbt.Execute.submit$$anonfun$1(Execute.scala:283)
+[error] 	at sbt.ConcurrentRestrictions$$anon$4.$anonfun$2(ConcurrentRestrictions.scala:269)
+[error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:75)
+[error] 	at sbt.CompletionService$$anon$2.call(CompletionService.scala:73)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+[error] 	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+[error] 	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+[error] 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+[error] 	at java.base/java.lang.Thread.run(Thread.java:1583)
+[error] (Compile / compileIncremental) sbt.util.CachedCompileFailure$$anon$1: Compilation failed
+[error] elapsed time: 1 s, cache 100%, 1 cached-failure cache hit, 7 disk cache hits

@@ -7,6 +7,7 @@ import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.patchsets.PatchSet
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.patchsets.{PatchSetApplyService, PatchSetPreviewService}
 
@@ -27,7 +28,9 @@ import scala.concurrent.ExecutionContextExecutor
 final class PatchSetRoutes(
     patchSetApplyService: PatchSetApplyService,
     patchSetPreviewService: PatchSetPreviewService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-2215 D3: where these routes get the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -39,7 +42,7 @@ final class PatchSetRoutes(
       path("apply") {
         post {
           entity(as[PatchSet]) { patchSet =>
-            ServiceResponse.run(patchSetApplyService.apply(patchSet, user)) { response =>
+            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => patchSetApplyService.apply(patchSet, user, unit))) { response =>
               StatusCodes.OK -> response
             }
           }
@@ -48,7 +51,7 @@ final class PatchSetRoutes(
       path("preview") {
         post {
           entity(as[PatchSet]) { patchSet =>
-            ServiceResponse.run(patchSetPreviewService.preview(patchSet, user)) { response =>
+            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => patchSetPreviewService.preview(patchSet, user, unit))) { response =>
               StatusCodes.OK -> response
             }
           }

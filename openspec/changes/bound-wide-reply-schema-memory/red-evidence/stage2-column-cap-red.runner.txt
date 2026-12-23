@@ -1,0 +1,27 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ReplyColumnCapSpec:
+[info] detectMapPaths
+[info] - should refuse a reply of 750,001 different columns with the fixed message *** FAILED ***
+[info]   Right(Set()) was not equal to Left("The response has more than 750000 different fields to make columns from; set the root selector to a part of the response with fewer fields, or narrow the response") (ReplyColumnCapSpec.scala:18)
+[info] - should not refuse a reply of exactly 750,000 different columns
+[info] - should not count a parent whose own name is not a column
+[info] - should not count the names under a path classified as a map
+[info] - should give a message the read-limit classifier recognises *** FAILED ***
+[info]   false was not equal to true (ReplyColumnCapSpec.scala:43)
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 389 milliseconds.
+[info] Total number of tests run: 5
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.engine.ReplyColumnCapSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 100%, 29 disk cache hits

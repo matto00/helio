@@ -1,0 +1,41 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] 1 feature warning; re-run with -feature for details
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaUnitSpec:
+[info] an opened unit
+[info] - should take only the small up-front claim, and give everything back on close, exactly once
+[info] - should refuse a charge larger than the whole pool as too wide and one that does not fit the free pool as busy, never waiting
+[info] - should return a phase charge to the pool when the phase ends, once, before the unit closes
+[info] - should release a build transient when the build returns, even when it throws
+[info] - should refuse every charge after close as busy
+[info] - should close itself at the backstop
+[info] - should hand out a zero-wait run claim budget and SQL claim, taken from the unit's own pool
+[info] - should leave a unit that was never opened with today's waiting SQL claim and no charge
+[info] the unit's inference charge
+[info] - should hold the build peak while the list is built, then keep only the held part until the unit closes
+[info] - should give the held part back when the phase it served ends (dry run, D3b), once
+[info] - should release the whole build charge when the build throws
+[info] - should refuse a second Sleeper-sized build while one Sleeper schema is held (the two-wide-roots busy cost), without building
+[info] - should let a Sleeper-sized apply pass on an empty pool of the real size (dry run, write build, save, run rows)
+[info] a user's open units
+[info] - should be limited to the slot count: a 5th is refused busy at once while another user proceeds
+[info] sibling units of one request (D3e)
+[info] - should never wait: the second is refused busy at once when its claim does not fit, the first may wait
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 783 milliseconds.
+[info] Total number of tests run: 15
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 15, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 3 s, cache 90%, 27 disk cache hits, 3 onsite tasks

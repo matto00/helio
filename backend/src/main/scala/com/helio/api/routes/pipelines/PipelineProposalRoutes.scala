@@ -1,6 +1,7 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.api.routes.{RunResponseMarshalling, ServiceResponse}
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -11,6 +12,7 @@ import com.helio.api.JsonProtocols
 // now) — import directly from its authoritative package.
 import com.helio.api.protocols.pipelines.PipelineProposal
 import com.helio.api.protocols.proposals.ProposalValidateResponse
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.pipelines.PipelineProposalService
 
@@ -25,7 +27,9 @@ import scala.concurrent.ExecutionContextExecutor
  *  `DashboardProposalRoutes`'s structure exactly. */
 final class PipelineProposalRoutes(
     proposalService: PipelineProposalService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-2215 D3: where these routes get the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -38,7 +42,7 @@ final class PipelineProposalRoutes(
       path("validate-proposal") {
         post {
           entity(as[PipelineProposal]) { proposal =>
-            ServiceResponse.run(proposalService.validate(proposal, user).map(_.map(_ => ProposalValidateResponse(valid = true)))) {
+            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => proposalService.validate(proposal, user, unit)).map(_.map(_ => ProposalValidateResponse(valid = true)))) {
               response => StatusCodes.OK -> response
             }
           }
@@ -47,8 +51,11 @@ final class PipelineProposalRoutes(
       path("apply-proposal") {
         post {
           entity(as[PipelineProposal]) { proposal =>
-            ServiceResponse.run(proposalService.apply(proposal, user)) { response =>
-              RunResponseMarshalling.chunkedJson(StatusCodes.Created, response)
+            // HEL-2215 D4c: stays chunked, each source's column list spliced in from its vector; the unit is held until the last chunk is written.
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              ServiceResponse.run(proposalService.apply(proposal, user, unit)) { response =>
+                SchemaResponse.chunked(StatusCodes.Created, SchemaShells.applied(response))
+              }
             }
           }
         }

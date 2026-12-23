@@ -1,0 +1,6 @@
+== after nested197k4: workers=4 prefixLen=80 fields=197000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 3: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 0: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 2: refused (Server busy holding other source reads' rows (at most 352 MB per server at a time); try again shortly)
+worker 1: completed fields=197000 responseBytes=93772012 contentLength=93772012
+RESULT after nested197k4: completed=1 refused=3 outOfMemory=0 of 4 (other live data 256 MiB; peak used heap seen 1463 MiB of 1536)

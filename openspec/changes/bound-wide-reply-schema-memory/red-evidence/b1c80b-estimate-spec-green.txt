@@ -1,0 +1,96 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/ParseEstimateFitSpec.scala:13:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Row(name: String, values: Long, keys: Long, bytes: Long, widest: Long, liveMib: Double)
+[warn]                            ^
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ParseEstimateFitSpec:
+[info] estimateParseBytes
+[info] - should cover 1.10x the measured parse-plus-count live set of every measured shape
+[info] - should refuse as too dense the one wide object that no longer fits (930,000 keys, 8.0 MiB), and admit 700,000 keys on an empty pool
+[info] - should never price a shape below the HEL-1961 formula
+[info] - should leave a shape whose widest object is small as the HEL-1961 formula prices it, within the width term
+[info] JsonValueScan.scanWide
+[info] - should report the keys of the widest single object, not the total
+[info] - should count a key of a sibling object after a closed nested one against the parent
+[info] - should report none for arrays, scalars and the empty object
+[info] - should ignore braces and colons inside strings
+[info] - should agree with scan on values and keys
+[info] - should stay bounded on a body nested far deeper than its stack, and over-state a width, never under-state it
+[info] JsonValueScanSpec:
+[info] JsonValueScan.scan keys (HEL-1961)
+[info] - should count the keys of a flat object, and none for arrays and scalars
+[info] - should count the keys of nested objects and of objects inside arrays
+[info] - should count a key containing escaped quotes, colons and brackets once
+[info] - should count a key followed by whitespace before the colon
+[info] - should not count string values, even ones that look like keys, as keys
+[info] - should count an empty object as a value with no keys
+[info] - should keep counting keys across the 8 KiB buffer boundary
+[info] JsonValueScan.count
+[info] - should count scalars, objects and arrays but not object keys
+[info] - should ignore structural characters, colons and escaped quotes inside strings
+[info] - should count multi-character tokens once and tolerate whitespace
+[info] - should stop as soon as the count passes the budget
+[info] - should scan a body larger than its buffer with the same count
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] DefaultReadPoolsSpec:
+[info] WeightedReadPool
+[info] - should never grant more than its capacity under concurrent acquires and releases
+[info] - should grant a small reservation while a larger one waits
+[info] - should fail a timed-out waiter and leak no capacity
+[info] - should cancel a pending waiter
+[info] PrincipalSlots
+[info] - should never let a principal hold more than its slots under concurrent acquires, including an entry removed at zero and recreated
+[info] - should leave the count unchanged for a timed-out waiter and free all four slots after the 5-read sequence
+[info] - should isolate principals: one at its cap does not block another
+[info] ReadReservations
+[info] - should take a slot and a body reservation before the request and release both on releaseAll, exactly once
+[info] - should shrink the body reservation to the Content-Length and never grow it
+[info] - should release the body and the slot when the parse reservation is granted, hand it to the read, and release it before the next page
+[info] - should refuse a request after finish, issue nothing and hold nothing; finish is idempotent
+[info] - should cancel a waiter pending at finish
+[info] - should NOT release a reservation held by in-flight work at finish; the page releases it when it ends
+[info] - should release a parse reservation at once when the read already finished while the page was parsing
+[info] - should end with the per-owner busy message when the principal is at its cap
+[info] - should end with the busy message when the body pool stays full, and give the slot back
+[info] ReadReservations.waitBound
+[info] - should cap a wait at the pool timeout, add a few ms to the paging time left, and allow none once the time is gone
+[info] SourceReadLimits
+[info] - should recognise every limit message with and without a Page n prefix and name the source
+[info] - should estimate the densest 8 MiB body under the 384 MB budget and a denser one over it
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] DefaultReadHeapSpec:
+[info] A default-limit (8 MiB) REST read
+[info] - should measure the heap each shape holds
+[info]   + 
+[info] S5a tiny objects                             bytes   8388609 values   2097153 keys   1048576 scan    10.6 ms reading   216.9 MB E   280.0 MB post    14.8 MB  1048576 items, kept 25000
+[info] S5b one-digit numbers                        bytes   8388609 values   4194305 keys         0 scan    12.7 ms reading   326.9 MB E   362.0 MB post    11.8 MB  4194304 items, kept 25000
+[info] S5d 4-field objects                          bytes   8388615 values   1613196 keys   1290556 scan    10.8 ms reading   228.4 MB E   261.1 MB post    26.2 MB  322639 items, kept 25000
+[info] S5e 10-field objects                         bytes   8388663 values   1488312 keys   1353010 scan    10.5 ms reading   231.5 MB E   256.2 MB post    49.1 MB  135301 items, kept 25000
+[info] S5f short strings                            bytes   8388609 values   2097153 keys         0 scan     8.3 ms reading   157.6 MB E   198.0 MB post    11.7 MB  2097152 items, kept 25000
+[info] S5g nested arrays                            bytes   8388609 values   4194305 keys         0 scan    15.4 ms reading   285.7 MB E   362.0 MB post    13.2 MB  2097152 items, kept 25000
+[info] S1 sleeper-shaped single doc                 bytes   8388901 values    135514 keys    116154 scan     6.4 ms reading    43.1 MB E    53.7 MB post    33.1 MB  6453 items, kept 6453
+[info] S2 flat objects (25000 max)                  bytes   8300001 values    250001 keys    225000 scan     6.5 ms reading    54.8 MB E    70.8 MB post    46.8 MB  25000 items, kept 25000
+[info] R1 paged list envelope (~1KB records)        bytes   8389073 values    176173 keys    151005 scan     6.8 ms reading    47.7 MB E    59.6 MB post    37.7 MB  8389 items, kept 8389
+[info] R2 nested orders                             bytes   8388637 values    630491 keys    540420 scan    11.6 ms reading    95.6 MB E   125.6 MB post    85.6 MB  18014 items, kept 18014
+[info] R3 40-field wide rows                        bytes   8388951 values    686833 keys    670080 scan    10.4 ms reading    95.4 MB E   140.1 MB post    85.4 MB  16752 items, kept 16752
+[info] R4 time-series pairs                         bytes   8388612 values   1006634 keys         1 scan    15.8 ms reading    90.7 MB E   112.7 MB post    15.3 MB  335544 items, kept 25000
+[info] R5 long-text records (~4KB)                  bytes   8392513 values      8209 keys      6156 scan     5.0 ms reading    29.2 MB E    35.1 MB post    19.2 MB  2052 items, kept 2052
+[info] X1 one object, many short distinct keys      bytes   8388611 values    708311 keys    708310 scan     8.3 ms reading   128.2 MB E   306.9 MB post   118.2 MB  708310 items, kept 1
+[info] X2 one 8 MiB string                          bytes   8388608 values         2 keys         0 scan     7.3 ms reading    30.0 MB E    34.0 MB post    20.0 MB  0 items, kept 1
+[info] S3 paged 25000 rows, 8MiB pages              bytes   8388608 values    135514 keys    116154 scan     5.8 ms reading    43.2 MB E    53.7 MB post    89.8 MB  4 pages, worst per-page increment, kept 25000 
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 13 seconds, 594 milliseconds.
+[info] Total number of tests run: 42
+[info] Suites: completed 4, aborted 0
+[info] Tests: succeeded 42, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 15 s, cache 81%, 27 disk cache hits, 6 onsite tasks

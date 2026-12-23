@@ -3,7 +3,7 @@ package com.helio.api.routes.assistant
 import com.helio.testsupport.RlsTestRoleGrants
 import com.helio.api._
 import com.helio.api.http.{AuthDirectives, SessionCookies}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.domain.model.{AuthenticatedUser, Panel, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.{ResourcePermissionRepository, UserPreferenceRepository, UserRepository, UserSessionRepository}
@@ -102,6 +102,10 @@ abstract class AssistantProposalOutcomeSpecBase
   protected def guardConfig: PipelineRunGuardConfig = PipelineRunGuardConfig.fromEnv()
 
   private val stubConnector = new RestApiConnectorDriver(Some(_ => Future.successful(Left("no HTTP"))))
+
+  /** HEL-2215: the REST driver and the schema units `ApiRoutes` is built with; a subclass proving a route's unit overrides them. */
+  protected def restDriver: RestApiConnectorDriver = stubConnector
+  protected def schemaUnits: SchemaUnits           = SchemaUnits.production
   private val stubSessionRepo: UserSessionRepository = new UserSessionRepository {
     override def findValidSession(token: String): Future[Option[AuthenticatedUser]] =
       Future.successful(if (token == session) Some(AuthenticatedUser(UserId(userId))) else None)
@@ -150,13 +154,14 @@ abstract class AssistantProposalOutcomeSpecBase
 
     routes = new ApiRoutes(
       dashboardRepo, panelRepo, dataSourceRepo, permissionRepo,
-      new LocalFileSystem(newTempDir("assistant-proposal-outcome-spec")), stubConnector,
+      new LocalFileSystem(newTempDir("assistant-proposal-outcome-spec")), restDriver,
       userRepo, stubSessionRepo, userPrefRepo, pipelineRepo, pipelineStepRepo,
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo)(ec),
       pipelineRunRepo = pipelineRunRepo,
       dbContext = ctx,
       pipelineRunGuardConfig = guardConfig,
-      proposalApplyHooks = GateHooks
+      proposalApplyHooks = GateHooks,
+      schemaUnits = schemaUnits
     ).routes
 
     await(ctx.withSystemContext(DBIO.seq(

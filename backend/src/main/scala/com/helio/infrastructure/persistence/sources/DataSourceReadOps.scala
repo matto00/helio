@@ -67,6 +67,28 @@ private[sources] trait DataSourceReadOps { self: DataSourceRepository =>
       ).map(_.map(rowToDomain).map(d => d.id -> d).toMap)
     }
 
+  /** HEL-2215 D8: [[findByIdInternal]] for a pipeline run's roots, WITHOUT the stored column list (nothing in a run reads a root's `inferredSchema`; a
+   *  Sleeper-sized column parses to ~390 MiB). The `DataSource` carries an empty vector. One SQL flag says whether the column is an array of objects with a
+   *  string `name` and `type`, exactly when `schemaFieldJsonFormat` reads it; when it is not, this falls back to the full read, which fails in the
+   *  column mapper exactly as [[findByIdInternal]] does, so a run over a stored column that does not parse still fails as before. */
+  def findByIdForRunInternal(id: DataSourceId): Future[Option[DataSource]] = {
+    val shapeOk = sql"""SELECT CASE WHEN jsonb_typeof(inferred_schema) = 'array' THEN NOT EXISTS (
+                          SELECT 1 FROM jsonb_array_elements(inferred_schema) e(v)
+                          WHERE jsonb_typeof(v) <> 'object' OR jsonb_typeof(v->'name') IS DISTINCT FROM 'string' OR jsonb_typeof(v->'type') IS DISTINCT FROM 'string')
+                        ELSE false END
+                        FROM data_sources WHERE id = ${id.value}""".as[Boolean].headOption
+    ctx.withSystemContext(shapeOk.flatMap {
+      case None        => DBIO.successful(None)
+      case Some(true) =>
+        // the unknown-type WARN the column's parse would have logged (D8): only the offending elements' name and raw type come back
+        StoredSchemaTypeWarnings.offenders(id.value, None).flatMap { found =>
+          StoredSchemaTypeWarnings.log(found)
+          withoutSchema(table.filter(_.id === id.value)).result.headOption.map(_.map(domainWithSchema(_, Vector.empty)))
+        }
+      case Some(false) => table.filter(_.id === id.value).result.headOption.map(_.map(rowToDomain))
+    })
+  }
+
   /** HEL-1625: [[findByIdInternal]] for a set of ids in ONE statement -- system context, no owner filter. Same
    *  permitted callers as [[findByIdInternal]] (access to the pipeline that names these ids is already established). */
   def findByIdsInternal(ids: Set[DataSourceId]): Future[Map[DataSourceId, DataSource]] =

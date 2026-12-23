@@ -1,0 +1,6 @@
+== base flat4: workers=4 prefixLen=0 fields=930000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 1: OutOfMemoryError
+worker 2: completed fields=930000 responseBytes=69750012
+worker 3: OutOfMemoryError
+worker 0: completed fields=930000 responseBytes=69750012
+RESULT base flat4: completed=2 refused=0 outOfMemory=2 of 4 (other live data 256 MiB; peak used heap seen 1533 MiB of 1536)

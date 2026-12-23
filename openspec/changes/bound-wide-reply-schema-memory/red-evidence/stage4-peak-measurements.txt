@@ -1,0 +1,10 @@
+== SchemaPeakMeasure maxHeap=3072 MiB cpus=12 java=21.0.13.0.3
+RESULT shape=flat100k columns=100000 columnNameChars=400000 replyChars=100000 heldPeakMiB=27.4 heldAtRestMiB=12.7 schemaOnlyAtRestMiB=9.9 dryPeakMiB=18.9 savePeakExtraMiB=16.1 (bytes=3300001 dryKeep=(100000,100000))
+RESULT shape=flat400k columns=400000 columnNameChars=1600000 replyChars=400000 heldPeakMiB=102.5 heldAtRestMiB=50.6 schemaOnlyAtRestMiB=39.7 dryPeakMiB=71.9 savePeakExtraMiB=60.3 (bytes=13200001 dryKeep=(400000,400000))
+RESULT shape=flat700k columns=700000 columnNameChars=2800000 replyChars=700000 heldPeakMiB=124.7 heldAtRestMiB=89.0 schemaOnlyAtRestMiB=69.5 dryPeakMiB=124.1 savePeakExtraMiB=104.5 (bytes=23100001 dryKeep=(700000,700000))
+RESULT shape=nested100k columns=100000 columnNameChars=6400000 replyChars=1 heldPeakMiB=66.4 heldAtRestMiB=51.8 schemaOnlyAtRestMiB=48.9 dryPeakMiB=67.8 savePeakExtraMiB=42.1 (bytes=15200001 dryKeep=(100000,100000))
+RESULT shape=nested197k columns=197000 columnNameChars=16745000 replyChars=1 heldPeakMiB=154.4 heldAtRestMiB=126.1 schemaOnlyAtRestMiB=120.3 dryPeakMiB=151.0 savePeakExtraMiB=97.9 (bytes=38218001 dryKeep=(197000,197000))
+RESULT shape=cjknested columns=1000 columnNameChars=4005000 replyChars=1 heldPeakMiB=13.4 heldAtRestMiB=15.6 schemaOnlyAtRestMiB=15.6 dryPeakMiB=13.9 savePeakExtraMiB=20.1 (bytes=12034001 dryKeep=(1000,1000))
+RESULT shape=cjkflat600 columns=600 columnNameChars=2400000 replyChars=600 heldPeakMiB=4.5 heldAtRestMiB=4.6 schemaOnlyAtRestMiB=4.6 dryPeakMiB=0.6 savePeakExtraMiB=14.0 (bytes=7217401 dryKeep=(600,600))
+RESULT shape=cjkflat3k columns=3000 columnNameChars=2400000 replyChars=3000 heldPeakMiB=5.8 heldAtRestMiB=5.0 schemaOnlyAtRestMiB=4.9 dryPeakMiB=4.1 savePeakExtraMiB=14.2 (bytes=7287001 dryKeep=(3000,3000))
+RESULT shape=sleeper columns=656710 columnNameChars=10721855 replyChars=12229 heldPeakMiB=138.2 heldAtRestMiB=128.2 schemaOnlyAtRestMiB=110.1 dryPeakMiB=160.9 savePeakExtraMiB=109.0 (bytes=29255824 dryKeep=(656710,656710))

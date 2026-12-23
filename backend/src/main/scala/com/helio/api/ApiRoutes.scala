@@ -9,7 +9,7 @@ import com.helio.api.routes.assistant.AssistantConversationRoutes
 import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.api.routes.pipelines._
 import scala.concurrent.duration.FiniteDuration
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
@@ -205,7 +205,9 @@ final class ApiRoutes(
     clientIpClock: Clock = SystemClock,
     clientIpTopologyLog: Option[TopologyLog] = None,
     // HEL-492: Main passes only `GOOGLE_SHEETS_REDIRECT_URI`; a spec passes its own token client, key backend and clock.
-    googleSheets: GoogleSheetsSettings = GoogleSheetsSettings()
+    googleSheets: GoogleSheetsSettings = GoogleSheetsSettings(),
+    // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -253,6 +255,6 @@ final class ApiRoutes(
   val routes: Route = new ApiRoutesTree(
       core, pipelines, services, dashboardRepo, panelRepo, dataSourceRepo, userRepo, userPreferenceRepo,
       pipelineRepo, pipelineRunGuardConfig, productTelemetryConfig, payloadHistoryConfig, draftPreviewConfig,
-      converseRequestTimeout, proposalApplyHooks, log
+      converseRequestTimeout, proposalApplyHooks, schemaUnits, log
   ).routes
 }

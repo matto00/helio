@@ -1,0 +1,13 @@
+== SchemaBodyShaSpec maxHeap=2048 MiB java=21.0.13.0.3
+SHA ordinary infer status=200 bytes=466093 maskedSha256=5dcfb054b866cbef588620685efb45d15e8d2bad0a01d4d7b129be25e775b0ba ms=712
+SHA ordinary create status=201 bytes=931899 maskedSha256=8e69384d5b7254fe5529ec18f09bef27df623107ae1fd5ec7310d7b1d812f99e ms=239
+SHA ordinary refresh status=200 bytes=465777 maskedSha256=55110bc95e4400494ad271036c56f20f968bcddeee88ee03ac20311c23ecddf4 ms=138
+SHA ordinary config-edit status=200 bytes=931917 maskedSha256=af4e3da06e35d39048f665f6c932963f7e8fd7338d2e248c5450d965011dbffd ms=137
+SHA ordinary proposal-apply status=201 bytes=732608 maskedSha256=ffe280f1bd7fcf1c7a72604e5b72b9f6bfe8cb6b33755f9b276bf60c34940a33 ms=420
+SHA ordinary combined-apply status=201 bytes=733104 maskedSha256=58e76d357abb69d83da79af37ea1bf49400293e62f551d0cd72bd0d009e4333f ms=269
+SHA sleeper infer status=200 bytes=64668525 maskedSha256=7461ea68e046910dfc58a0a55893d7e261e1e5bc227def8e921ab279ecec6eb4 ms=4112
+SHA sleeper create status=201 bytes=129601478 maskedSha256=04961b7f21858aaeda1dda6a7ea34b36ddec2df64622a88ef3534bdfe63d2f28 ms=9351
+SHA sleeper refresh status=200 bytes=64932924 maskedSha256=59e5f51bdd334acaa93967f54bbc15e10b8b66917502defca66113567c4f07b6 ms=5383
+SHA sleeper config-edit status=200 bytes=129601496 maskedSha256=7ad5f553dff77c1fbb36252d42e134c17bb509182cefd9f8a623c4df630b5007 ms=6208
+SHA sleeper proposal-apply status=422 bytes=472 maskedSha256=1d0c6339b83087d587711ce178b508d0e7d6e1ef7d3fa14fffa75f7aecaf1e1c ms=10727
+SHA sleeper combined-apply status=422 bytes=472 maskedSha256=1d0c6339b83087d587711ce178b508d0e7d6e1ef7d3fa14fffa75f7aecaf1e1c ms=10559

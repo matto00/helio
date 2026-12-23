@@ -4,6 +4,7 @@ import com.helio.api.protocols.assistant.{AssistantProposalOutcomeProtocol, Prop
 import com.helio.api.protocols.patchsets.{PatchSet, PatchSetApplyResponse}
 import com.helio.api.protocols.pipelines.PipelineProposal
 import com.helio.api.protocols.proposals.{CombinedProposal, DashboardProposal}
+import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model.{AssistantConversationId, AuthenticatedUser}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.ai.ClaudeToolMessage
@@ -54,7 +55,9 @@ final class AssistantProposalOutcomeService(
     patchSets: PatchSetApplyService,
     names: LinkNames,
     clock: Clock = SystemClock,
-    hooks: ProposalApplyHooks = ProposalApplyHooks.None
+    hooks: ProposalApplyHooks = ProposalApplyHooks.None,
+    // HEL-2215 D3a row 15: the apply's work-scoped schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit ec: ExecutionContext) {
 
   import AssistantProposalOutcomeService._
@@ -67,19 +70,21 @@ final class AssistantProposalOutcomeService(
     repo.list(user.id.value, conversationId).map(_.map(view))
 
   def apply(user: AuthenticatedUser, id: AssistantConversationId, toolUseId: String, body: JsValue): Future[ProposalApplyResult] =
-    withProposal(user, id, toolUseId) { (proposal, replaced) =>
-      decode(proposal, body) match {
-        case Left(err)                  => Future.successful(Refused(err))
-        case Right(_) if replaced       => Future.successful(Replaced)
-        case Right(decoded)             =>
-          repo.find(user.id.value, id.value, toolUseId).flatMap {
-            case Some(row) if !(row.status == "failed" && row.retryable) => Future.successful(Decided(view(row)))
-            case _ =>
-              preClaimCheck(decoded, user).flatMap {
-                case Some(stale) => Future.successful(Refused(stale))
-                case None        => claimAndApply(user, id, proposal, decoded)
-              }
-          }
+    schemaUnits.scoped(user.id.value) { unit =>
+      withProposal(user, id, toolUseId) { (proposal, replaced) =>
+        decode(proposal, body) match {
+          case Left(err)                  => Future.successful(Refused(err))
+          case Right(_) if replaced       => Future.successful(Replaced)
+          case Right(decoded)             =>
+            repo.find(user.id.value, id.value, toolUseId).flatMap {
+              case Some(row) if !(row.status == "failed" && row.retryable) => Future.successful(Decided(view(row)))
+              case _ =>
+                preClaimCheck(decoded, user, unit).flatMap {
+                  case Some(stale) => Future.successful(Refused(stale))
+                  case None        => claimAndApply(user, id, proposal, decoded, unit)
+                }
+            }
+        }
       }
     }
 
@@ -109,17 +114,17 @@ final class AssistantProposalOutcomeService(
 
   /** The read-only patch-set stale check, before the claim (design D2a): only a stale answer is returned; a resolve or UUID
    *  refusal falls through to the claim, where the apply reproduces it and records a retryable failure. */
-  private def preClaimCheck(decoded: Decoded, user: AuthenticatedUser): Future[Option[ServiceError]] =
+  private def preClaimCheck(decoded: Decoded, user: AuthenticatedUser, unit: SchemaUnit): Future[Option[ServiceError]] =
     decoded match {
       case Decoded.Patch(ps) =>
-        patchSets.checkStale(ps, user).map {
+        patchSets.checkStale(ps, user, unit).map {
           case Left(stale: ServiceError.PatchSetStale) => Some(stale)
           case _                                       => None
         }
       case _ => Future.successful(None)
     }
 
-  private def claimAndApply(user: AuthenticatedUser, id: AssistantConversationId, proposal: AssistantProposalTranscript.Proposal, decoded: Decoded): Future[ProposalApplyResult] =
+  private def claimAndApply(user: AuthenticatedUser, id: AssistantConversationId, proposal: AssistantProposalTranscript.Proposal, decoded: Decoded, unit: SchemaUnit): Future[ProposalApplyResult] =
     hooks.beforeClaim(proposal.kind).flatMap(_ => repo.claim(user.id.value, id.value, proposal.toolUseId, proposal.kind)).flatMap {
       case false =>
         repo.find(user.id.value, id.value, proposal.toolUseId).map {
@@ -127,10 +132,10 @@ final class AssistantProposalOutcomeService(
           case None      => Refused(ServiceError.NotFound("Proposal not found"))
         }
       case true =>
-        runApply(user, proposal, decoded).transformWith(settled => finalizeOutcome(user, id, proposal, settled))
+        runApply(user, proposal, decoded, unit).transformWith(settled => finalizeOutcome(user, id, proposal, settled))
     }
 
-  private def runApply(user: AuthenticatedUser, proposal: AssistantProposalTranscript.Proposal, decoded: Decoded): Future[Result] =
+  private def runApply(user: AuthenticatedUser, proposal: AssistantProposalTranscript.Proposal, decoded: Decoded, unit: SchemaUnit): Future[Result] =
     hooks.beforeWrite(proposal.kind).flatMap { _ =>
       decoded match {
         case Decoded.Dashboard(p) =>
@@ -138,17 +143,17 @@ final class AssistantProposalOutcomeService(
             Future.successful(Done(ProposalLinks(Vector(ProposalOutcomeLink("dashboard", d.id.value, d.name)), Vector.empty), None))
           }
         case Decoded.Pipeline(p) =>
-          guarded(pipelines.prewrite(p, user), pipelines.write(p, user)) { r =>
+          guarded(pipelines.prewrite(p, user, unit), pipelines.write(p, user, unit)) { r =>
             Future.successful(Done(ProposalLinks(Vector(ProposalOutcomeLink("pipeline", r.pipeline.id, r.pipeline.name)), Vector.empty), None))
           }
         case Decoded.Combined(p) =>
-          guarded(combined.prewrite(p, user), combined.write(p, user)) { r =>
+          guarded(combined.prewrite(p, user, unit), combined.write(p, user, unit)) { r =>
             Future.successful(Done(ProposalLinks(Vector(
               ProposalOutcomeLink("pipeline", r.pipeline.pipeline.id, r.pipeline.pipeline.name),
               ProposalOutcomeLink("dashboard", r.dashboard.dashboard.id, r.dashboard.dashboard.name)
             ), Vector.empty), None))
           }
-        case Decoded.Patch(ps) => applyPatch(user, proposal, ps)
+        case Decoded.Patch(ps) => applyPatch(user, proposal, ps, unit)
       }
     }
 
@@ -163,11 +168,11 @@ final class AssistantProposalOutcomeService(
         }
     }
 
-  private def applyPatch(user: AuthenticatedUser, proposal: AssistantProposalTranscript.Proposal, ps: PatchSet): Future[Result] = {
+  private def applyPatch(user: AuthenticatedUser, proposal: AssistantProposalTranscript.Proposal, ps: PatchSet, unit: SchemaUnit): Future[Result] = {
     // the server REPLACES any body proposalId with the one it minted (when that is a UUID): the body is the client's copy
     val minted = Try(proposal.resultContent.parseJson.asJsObject.fields.get("proposalId")).toOption.flatten
       .collect { case JsString(s) if Try(UUID.fromString(s)).isSuccess => s }
-    patchSets.apply(ps.copy(proposalId = minted), user).flatMap {
+    patchSets.apply(ps.copy(proposalId = minted), user, unit).flatMap {
       case Left(err: ServiceError.PatchSetAlreadyApplied) => Future.successful(Failed(err.message, retryable = false))
       case Left(err)                                       => Future.successful(Failed(err.message, retryable = true))
       case Right(resp) if resp.failure.isEmpty =>
@@ -234,11 +239,12 @@ object AssistantProposalOutcomeService extends AssistantProposalOutcomeProtocol 
       patchSets: PatchSetApplyService,
       dashboardRepo: DashboardRepository,
       pipelineRepo: PipelineRepository,
-      hooks: ProposalApplyHooks
+      hooks: ProposalApplyHooks,
+      schemaUnits: SchemaUnits = SchemaUnits.production
   )(implicit ec: ExecutionContext): AssistantProposalOutcomeService =
     new AssistantProposalOutcomeService(
       conversations, repo, dashboards, pipelines, combined, patchSets,
-      LinkNames.fromRepositories(dashboardRepo, pipelineRepo), SystemClock, hooks
+      LinkNames.fromRepositories(dashboardRepo, pipelineRepo), SystemClock, hooks, schemaUnits
     )
 
   /** An `applying` outcome older than this reads as `interrupted`: three times the pipeline-run stale window, well past any apply. */

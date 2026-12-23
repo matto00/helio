@@ -1,0 +1,70 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+03:16:26,181 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+03:16:26,181 |-INFO in ch.qos.logback.classic.util.ContextInitializer@544f8595 - No custom configurators were discovered as a service.
+03:16:26,181 |-INFO in ch.qos.logback.classic.util.ContextInitializer@544f8595 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:16:26,182 |-INFO in ch.qos.logback.classic.util.ContextInitializer@544f8595 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+03:16:26,183 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+03:16:26,184 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+03:16:26,214 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+03:16:26,216 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@522db63f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+03:16:26,216 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+03:16:26,218 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+03:16:26,219 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@522db63f - value "plain" substituted for "${LOG_APPENDER}"
+03:16:26,220 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+03:16:26,220 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+03:16:26,220 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+03:16:26,223 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+03:16:26,237 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+03:16:26,237 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+03:16:26,237 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+03:16:26,238 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@522db63f - value "INFO" substituted for "${LOG_LEVEL}"
+03:16:26,238 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+03:16:26,238 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@522db63f - value "plain" substituted for "${LOG_APPENDER}"
+03:16:26,238 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+03:16:26,238 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1b480337 - End of configuration.
+03:16:26,238 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@703f2f47 - Registering current configuration as safe fallback point
+03:16:26,241 |-INFO in ch.qos.logback.classic.util.ContextInitializer@544f8595 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 56 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+03:16:26.243 INFO  [com-helio-domain-connectors-RestSchemaUnitChargeSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] RestSchemaUnitChargeSpec:
+[info] the REST driver's inference
+[info] - should charge the handed unit's own pool: a pool with no room for the column charge refuses it too wide, and nothing stays held
+[info] - should succeed on the same input with a roomy unit, and hold the schema until the unit closes
+[info] a releasing phase
+[info] - should give back every charge made inside it when its future completes, while the claim and earlier charges stay
+[info] - should give the phase's charges back even when the phase fails
+03:16:26.492 INFO  [com-helio-domain-connectors-RestSchemaUnitChargeSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] SchemaUnitSpec:
+[info] an opened unit
+[info] - should take only the small up-front claim, and give everything back on close, exactly once
+[info] - should refuse a charge larger than the whole pool as too wide and one that does not fit the free pool as busy, never waiting
+[info] - should return a phase charge to the pool when the phase ends, once, before the unit closes
+[info] - should release a build transient when the build returns, even when it throws
+[info] - should refuse every charge after close as busy
+[info] - should close itself at the backstop
+[info] - should hand out a zero-wait run claim budget and SQL claim, taken from the unit's own pool
+[info] - should leave a unit that was never opened with today's waiting SQL claim and no charge
+[info] the unit's inference charge
+[info] - should hold the build peak while the list is built, then keep only the held part until the unit closes
+[info] - should give the held part back when the phase it served ends (dry run, D3b), once
+[info] - should release the whole build charge when the build throws
+[info] - should refuse a second Sleeper-sized build while one Sleeper schema is held (the two-wide-roots busy cost), without building
+[info] - should let a Sleeper-sized apply pass on an empty pool of the real size (dry run, write build, save, run rows)
+[info] a user's open units
+[info] - should be limited to the slot count: a 5th is refused busy at once while another user proceeds
+[info] sibling units of one request (D3e)
+[info] - should never wait: the second is refused busy at once when its claim does not fit, the first may wait
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 1 second, 273 milliseconds.
+[info] Total number of tests run: 19
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 19, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 3 s, cache 90%, 28 disk cache hits, 3 onsite tasks

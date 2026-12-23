@@ -41,7 +41,7 @@ class AssistantTlsInsecureConsentSpec extends AnyWordSpec with AssistantServiceT
   private class Fixture {
     val source: SourceService = mock(classOf[SourceService])
     when(source.testSql(any())).thenReturn(Future.successful(Right(TestConnectionResponse(ok = true, error = None))))
-    when(source.dryRunSqlSchema(any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
+    when(source.dryRunSqlSchema(any(), any(), any(), any())).thenReturn(Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, None))))
 
     private val search: WorkspaceSearchService = mock(classOf[WorkspaceSearchService])
     private val outputRepo: OutputRepository   = mock(classOf[OutputRepository])
@@ -137,28 +137,28 @@ class AssistantTlsInsecureConsentSpec extends AnyWordSpec with AssistantServiceT
     "refuse a proposal of a config the model tested as insecure, with nothing captured (the consent check runs before the verified check)" in {
       val f = new Fixture
       val result = f.run(notAsked, ("c1", "test_connection", testCall(insecure)), ("p1", "propose_pipeline", pipelineCall(insecure)))
-      verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, never()).dryRunSqlSchema(any(), any(), any(), any())
       refused(result, "propose_pipeline")
     }
 
     "refuse propose_pipeline with an inline insecure sql root, nothing validated or captured" in {
       val f = new Fixture
       val result = f.run(notAsked, ("p1", "propose_pipeline", pipelineCall(insecure)))
-      verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, never()).dryRunSqlSchema(any(), any(), any(), any())
       refused(result, "propose_pipeline")
     }
 
     "refuse propose_combined with an inline insecure sql root" in {
       val f = new Fixture
       val result = f.run(notAsked, ("p1", "propose_combined", combinedCall(insecure)))
-      verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, never()).dryRunSqlSchema(any(), any(), any(), any())
       refused(result, "propose_combined")
     }
 
     "refuse propose_patch_set with an inline insecure sql root of a pipeline create, before the preview fetches" in {
       val f = new Fixture
       val result = f.run(notAsked, ("p1", "propose_patch_set", patchCall(insecure)))
-      verify(f.source, never()).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, never()).dryRunSqlSchema(any(), any(), any(), any())
       refused(result, "propose_patch_set")
     }
 
@@ -194,7 +194,7 @@ class AssistantTlsInsecureConsentSpec extends AnyWordSpec with AssistantServiceT
     "preview a propose_patch_set insecure root once its config was tested" in {
       val f = new Fixture
       val result = f.run(asked, ("c1", "test_connection", testCall(insecure)), ("p1", "propose_patch_set", patchCall(insecure)))
-      verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any())
+      verify(f.source, times(1)).dryRunSqlSchema(any(), any(), any(), any())
       results(result, "propose_patch_set").head.isError shouldBe false
     }
 

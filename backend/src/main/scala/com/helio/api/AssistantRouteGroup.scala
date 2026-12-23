@@ -2,6 +2,7 @@ package com.helio.api
 
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.server.{Directives, Route}
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.api.routes.ask.AskRoutes
 import com.helio.api.routes.patchsets.RefinementRoutes
@@ -24,7 +25,8 @@ private[api] final class AssistantRouteGroup(
     pipelineRepo: PipelineRepository,
     userPreferenceRepo: UserPreferenceRepository,
     converseRequestTimeout: FiniteDuration,
-    proposalApplyHooks: ProposalApplyHooks
+    proposalApplyHooks: ProposalApplyHooks,
+    schemaUnits: SchemaUnits
 )(implicit system: ActorSystem[_])
     extends Directives {
 
@@ -35,7 +37,7 @@ private[api] final class AssistantRouteGroup(
 
   private val assistantProposalOutcomeService = AssistantProposalOutcomeService.wired(
     assistantConversationService, assistantProposalOutcomeRepo, proposalService, pipelineProposalService,
-    combinedProposalService, patchSetApplyService, dashboardRepo, pipelineRepo, proposalApplyHooks
+    combinedProposalService, patchSetApplyService, dashboardRepo, pipelineRepo, proposalApplyHooks, schemaUnits
   )
 
   def routes(authenticatedUser: AuthenticatedUser): Route =

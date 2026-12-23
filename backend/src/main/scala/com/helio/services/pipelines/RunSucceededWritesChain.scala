@@ -266,13 +266,8 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
       // against), whoever submitted; the write follows the run's persistence mode -- owner-scoped for the owner's own
       // run, privileged for an editor's admitted run (its owner-scoped write would touch 0 rows).
       def baselineUpsert(): Future[Unit] =
-        dataSourceRepo.findByIdOwnedByInternal(sourceDataSourceId, pipelineOwnerId)
-          .map(_.map(_.inferredSchema).getOrElse(Vector.empty))
-          .flatMap { schema =>
-            val json = schema.toJson.compactPrint
-            if (ownerRun) pipelineRepo.updateLastSourceSchema(pipelineId, json, user)
-            else pipelineRepo.updateLastSourceSchemaInternal(pipelineId, json)
-          }
+        // HEL-2215 D8: copied and normalised in one SQL statement (`copyLastSourceSchemaBaseline`), so a wide stored column is never read into the backend.
+        pipelineRepo.copyLastSourceSchemaBaseline(pipelineId, sourceDataSourceId, pipelineOwnerId, if (ownerRun) Some(user) else None)
           .recoverWith { case ex =>
             log.warn(s"HEL-462: schema-drift baseline capture failed for pipeline ${pipelineId.value}", ex)
             Future.successful(())

@@ -3,6 +3,7 @@ package com.helio.services.pipelines
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{PipelineProposalSource, ProposalRestApiConfig}
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, DataSourceResponse, SqlCreateSourceRequest, StaticDataSourceRequest}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind}
 
 import scala.concurrent.Future
@@ -18,14 +19,15 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
    *  roll back. */
   private[pipelines] def resolveAllRoots(
       roots: Vector[PipelineProposalSource],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, Vector[ResolvedSource]]] =
     roots.zipWithIndex.foldLeft(Future.successful[Either[ServiceError, Vector[ResolvedSource]]](Right(Vector.empty))) {
       case (acc, (root, idx)) =>
         acc.flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(resolvedSoFar) =>
-            resolveSource(root, idx, user).flatMap {
+            resolveSource(root, idx, user, unit).flatMap {
               case Left(err) =>
                 Future.sequence(resolvedSoFar.map(rollbackSourceOnly(_, user))).map(_ => Left(err))
               case Right(resolved) => Future.successful(Right(resolvedSoFar :+ resolved))
@@ -36,7 +38,8 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
   private def resolveSource(
       source: PipelineProposalSource,
       idx: Int,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      unit: SchemaUnit
   ): Future[Either[ServiceError, ResolvedSource]] = {
     val address = PipelineService.rootAddress(idx)
     // HEL-1073 design.md Decision 2: canonicalize before matching so a "static" inline
@@ -48,8 +51,8 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
         // D3: schema-valid but apply-time-rejected — no bytes channel exists
         // in a JSON proposal for `DataSourceService.createCsv`'s upload path.
         Future.successful(Left(inlineCsvRejection(address)))
-      case (None, Some(DataSourceKind.Sql))      => resolveSqlSource(source, address, user)
-      case (None, Some(DataSourceKind.RestApi))  => resolveRestSource(source, address, user)
+      case (None, Some(DataSourceKind.Sql))      => resolveSqlSource(source, address, user, unit)
+      case (None, Some(DataSourceKind.RestApi))  => resolveRestSource(source, address, user, unit)
       case (None, Some(DataSourceKind.Dataset))  => resolveStaticSource(source, address, user)
       case _ =>
         // Unreachable: validateStructure already rejected every other shape.
@@ -64,24 +67,25 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
         Right(ResolvedSource(ds.id, responseForClient = None, createdByThisCall = false, kind = ds.kind, clientId = clientId))
     }
 
-  private def resolveSqlSource(source: PipelineProposalSource, address: String, user: AuthenticatedUser): Future[Either[ServiceError, ResolvedSource]] =
+  private def resolveSqlSource(source: PipelineProposalSource, address: String, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, ResolvedSource]] =
     source.sqlConfig match {
       case None => Future.successful(Left(ServiceError.BadRequest(s"$address.config is required for an inline source")))
       case Some(cfg) =>
-        sourceService.createSql(SqlCreateSourceRequest(inlineName(source), DataSourceKind.Sql, cfg), user).flatMap {
+        sourceService.createSql(SqlCreateSourceRequest(inlineName(source), DataSourceKind.Sql, cfg), user, unit).flatMap {
           case Left(err)  => Future.successful(Left(err))
           case Right(csr) => handleInlineCreated(csr, DataSourceKind.Sql, source.clientId)
         }
     }
 
-  private def resolveRestSource(source: PipelineProposalSource, address: String, user: AuthenticatedUser): Future[Either[ServiceError, ResolvedSource]] =
+  private def resolveRestSource(source: PipelineProposalSource, address: String, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, ResolvedSource]] =
     source.restConfig match {
       case None => Future.successful(Left(ServiceError.BadRequest(s"$address.config is required for an inline source")))
       case Some(cfg) =>
         sourceService
           .createRest(
             CreateSourceRequest(inlineName(source), DataSourceKind.RestApi, ProposalRestApiConfig.toRestApiConfigPayload(cfg), fieldOverrides = None),
-            user
+            user,
+            unit
           )
           .flatMap {
             case Left(err)  => Future.successful(Left(err))

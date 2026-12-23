@@ -1,0 +1,188 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] 1 feature warning; re-run with -feature for details
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaUnitSpec:
+[info] an opened unit
+[info] - should take only the small up-front claim, and give everything back on close, exactly once
+[info] - should refuse a charge larger than the whole pool as too wide and one that does not fit the free pool as busy, never waiting
+[info] - should return a phase charge to the pool when the phase ends, once, before the unit closes
+[info] - should release a build transient when the build returns, even when it throws
+[info] - should refuse every charge after close as busy
+[info] - should close itself at the backstop
+[info] - should hand out a zero-wait run claim budget and SQL claim, taken from the unit's own pool
+[info] - should leave a unit that was never opened with today's waiting SQL claim and no charge
+[info] a user's open units
+[info] - should be limited to the slot count: a 5th is refused busy at once while another user proceeds
+[info] sibling units of one request (D3e)
+[info] - should never wait: the second is refused busy at once when its claim does not fit, the first may wait
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+02:29:56,435 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:29:56,436 |-INFO in ch.qos.logback.classic.util.ContextInitializer@148a7618 - No custom configurators were discovered as a service.
+02:29:56,436 |-INFO in ch.qos.logback.classic.util.ContextInitializer@148a7618 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:29:56,436 |-INFO in ch.qos.logback.classic.util.ContextInitializer@148a7618 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:29:56,437 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:29:56,438 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:29:56,472 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:29:56,473 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@43770656 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:29:56,474 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:29:56,477 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:29:56,478 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@43770656 - value "plain" substituted for "${LOG_APPENDER}"
+02:29:56,479 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:29:56,479 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:29:56,479 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:29:56,482 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:29:56,498 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:29:56,498 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:29:56,498 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:29:56,498 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@43770656 - value "INFO" substituted for "${LOG_LEVEL}"
+02:29:56,498 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:29:56,498 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@43770656 - value "plain" substituted for "${LOG_APPENDER}"
+02:29:56,498 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:29:56,498 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@42581b74 - End of configuration.
+02:29:56,499 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5c3c3ac2 - Registering current configuration as safe fallback point
+02:29:56,501 |-INFO in ch.qos.logback.classic.util.ContextInitializer@148a7618 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 63 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:29:56.504 INFO  [com-helio-domain-connectors-SourceRowsRestSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SourceRowsRestSpec:
+[info] A REST read through the rows pool
+[info] - should take its claim before the first slot or body acquisition: a full pool fails busy with no request sent and nothing held
+[info] - should charge a single page's kept rows BEFORE its parse reservation is released, and never wait while holding body or parse
+[info] - should charge every page of a paged read before that page's parse reservation is released, and a truncated final page only its kept rows
+[info] - should fail busy at once, holding nothing, when a page's rows do not fit the pool
+[info] - should charge nothing for the HEL-1901 probe page
+[info] - should release a standalone unit's rows when the read ends
+02:29:57.546 INFO  [com-helio-domain-connectors-SourceRowsRestSpec-pekko.actor.default-dispatcher-8] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] SourceRowsPoolSpec:
+[info] A RowsHold
+[info] - should never grant more than the capacity under concurrent claims
+[info] - should grant a small claim while a large one waits
+[info] - should answer a timed-out claim false and leak nothing
+[info] - should make grow non-waiting: granted when it fits, refused at once when not
+[info] - should refuse a grow larger than the capacity as a busy refusal, never an IllegalArgumentException
+[info] - should reject a second waiting claim on a holding unit
+[info] - should treat close as idempotent, cancel a pending waiter and refuse everything after it
+[info] - should release a grant that races close
+[info] - should release exactly once on success, failure and exception
+[info] - should settle an account's surplus back to the pool while the unit holds the rest
+[info] - should grant a zero-weight claim at once even with an aged waiter
+[info] The rows pool fairness
+[info] - should queue a new small claim behind an aged waiter and keep it ungranted across a release that frees less than the aged waiter needs
+[info] - should grant a small claim queued behind an aged waiter at once when that waiter TIMES OUT (final-gate CR1)
+[info] - should grant a small claim queued behind an aged waiter at once when that waiter is CANCELLED by close (final-gate CR1)
+[info] - should not treat a waiter as aged before the ruled 10 s threshold: a small claim that fits is granted at once past 2 s, queues past 10 s (owner ruling, option 2)
+[info] - should grant the same small claim at once when fairness is off
+[info] - should let a holder's grow that fits bypass the aged waiter
+[info] The claim budget
+[info] - should give every claim of one request the same absolute deadline
+[info] - should give a background claim its own wait each time
+[info] - should carry the ruled limits
+[info] - should build the shared rows pool at the ruled capacity with fairness on, and HEL-1961's pools with fairness off
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SourceRowsDeadlockSpec:
+[info] Readers whose combined growth passes the capacity
+[info] - should park every reader on a waiting grow once their prefixes fill the pool (the round-1 stall), and end only when cancelled
+[info] - should refuse at once, never wait and hold nothing afterwards with 2 readers on the shipped design
+[info] - should refuse at once, never wait and hold nothing afterwards with 4 readers on the shipped design
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SourceRowsSqlSpec:
+02:29:59,548 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:29:59,548 |-INFO in ch.qos.logback.classic.util.ContextInitializer@32e7bc3f - No custom configurators were discovered as a service.
+02:29:59,548 |-INFO in ch.qos.logback.classic.util.ContextInitializer@32e7bc3f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:29:59,549 |-INFO in ch.qos.logback.classic.util.ContextInitializer@32e7bc3f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:29:59,551 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:29:59,552 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:29:59,597 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:29:59,600 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38c62ecb - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:29:59,600 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:29:59,609 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:29:59,611 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38c62ecb - value "plain" substituted for "${LOG_APPENDER}"
+02:29:59,611 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:29:59,611 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:29:59,611 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:29:59,617 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:29:59,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:29:59,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:29:59,639 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:29:59,639 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38c62ecb - value "INFO" substituted for "${LOG_LEVEL}"
+02:29:59,639 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:29:59,639 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@38c62ecb - value "plain" substituted for "${LOG_APPENDER}"
+02:29:59,639 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:29:59,640 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7243b8fc - End of configuration.
+02:29:59,640 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7f449edf - Registering current configuration as safe fallback point
+02:29:59,643 |-INFO in ch.qos.logback.classic.util.ContextInitializer@32e7bc3f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 91 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+02:29:59.653 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+02:29:59.673 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+02:29:59.674 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+02:29:59.710 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg3517902426255726215 ... ok
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+02:29:59.719 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+02:29:59.726 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+02:29:59.737 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+02:29:59.743 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+02:29:59.743 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+02:29:59.836 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+02:30:00.031 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg3517902426255726215 -l logfile start
+02:30:00.035 INFO  [initdb:pid(308989)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+02:30:00.036 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 76c0d9bb-b31e-498b-bba2-591616c49285 initdb completed in 00:00:00.324
+02:30:00.039 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 76c0d9bb-b31e-498b-bba2-591616c49285 postmaster started as Process[pid=309184, exitValue="not exited"] on port 32969.  Waiting up to PT10S for server startup to finish.
+02:30:00.055 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-22 02:30:00.055 PST [309187] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+02:30:00.055 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.055 PST [309187] LOG:  listening on IPv6 address "::1", port 32969
+02:30:00.055 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.055 PST [309187] LOG:  listening on IPv4 address "127.0.0.1", port 32969
+02:30:00.055 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.055 PST [309187] LOG:  listening on Unix socket "/tmp/.s.PGSQL.32969"
+02:30:00.056 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.056 PST [309190] LOG:  database system was shut down at 2026-12-22 02:30:00 PST
+02:30:00.058 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.058 PST [309187] LOG:  database system is ready to accept connections
+02:30:00.144 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+02:30:00.144 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+02:30:00.189 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 76c0d9bb-b31e-498b-bba2-591616c49285 postmaster startup finished in 00:00:00.150
+[info] A SQL read against the rows pool
+02:30:00.637 WARN  [scala-execution-context-global-43] c.h.d.connectors.SqlConnectorDriver$ - SQL read refused: the per-instance rows pool is full
+[info] - should take its claim before it acquires a connection, and wait then fail busy holding none when the pool is full
+02:30:00.686 INFO  [postgres:pid(309184)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-22 02:30:00.686 PST [309671] LOG:  unexpected EOF on client connection with an open transaction
+02:30:00.688 WARN  [scala-execution-context-global-44] c.h.d.connectors.SqlConnectorDriver$ - SQL read refused: the per-instance rows pool is full
+[info] - should make growth past the claim non-waiting: a refused grow fails busy at once and the pool is clean
+[info] - should report a refused grow of a saved source as a busy SourceReadLimitException naming the source
+02:30:00.715 WARN  [scala-execution-context-global-43] c.h.d.connectors.SqlConnectorDriver$ - SQL read refused by a read limit: The query result is larger than the 1000 KB a SQL source read may hold; select fewer rows or narrower columns, or lower the source's row cap
+[info] - should still refuse over the per-read budget with the budget message, never busy
+[info] - should shrink its claim to the estimate at the end of the read and hold it until the unit closes
+[info] - should release a standalone unit's rows when the read ends
+02:30:00.836 INFO  [pg_ctl:pid(309766)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:30:00.836 INFO  [pg_ctl:pid(309766)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:30:00.836 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 76c0d9bb-b31e-498b-bba2-591616c49285 shut down postmaster in 00:00:00.102
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SourceRowsFairnessWorkloadSpec:
+[info] The workload evidence header
+[info] - should name the fairness and pool values the pool was built with
+[info] Workload (i): a waiting background group claim against a trickle of small request-bound claims
+[info] - should record the queueing and refusals of the small claims (gated) !!! CANCELED !!!
+[info]   SourceRowsFairnessWorkloadSpec.this.evidencePath.isDefined was false HELIO_ROWS_HEAP_EVIDENCE_PATH or HELIO_ROWS_FAIRNESS_SCENARIO is not set (SourceRowsFairnessWorkloadSpec.scala:47)
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 6 seconds, 154 milliseconds.
+[info] Total number of tests run: 47
+[info] Suites: completed 6, aborted 0
+[info] Tests: succeeded 47, failed 0, canceled 1, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 8 s, cache 77%, 27 disk cache hits, 8 onsite tasks

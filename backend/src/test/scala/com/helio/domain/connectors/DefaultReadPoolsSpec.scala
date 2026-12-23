@@ -245,8 +245,8 @@ class DefaultReadPoolsSpec extends AnyWordSpec with Matchers with ScalaFutures {
 
     "estimate the densest 8 MiB body under the 384 MB budget and a denser one over it" in {
       val eight = 8L * 1024 * 1024
-      SourceReadLimits.estimateParseBytes(eight / 2, 0, eight) should be < SourceReadLimits.DefaultReadBudgetBytes
-      SourceReadLimits.estimateParseBytes(eight, 0, eight) should be > SourceReadLimits.DefaultReadBudgetBytes
+      SourceReadLimits.estimateParseBytes(eight / 2, 0, eight, 0) should be < SourceReadLimits.DefaultReadBudgetBytes
+      SourceReadLimits.estimateParseBytes(eight, 0, eight, 0) should be > SourceReadLimits.DefaultReadBudgetBytes
     }
   }
 }

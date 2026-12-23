@@ -1,0 +1,35 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:22:119: not found: type SchemaSiblings
+[error]   private def unit(p: WeightedReadPool, user: String = "u1", slots: PrincipalSlots = new PrincipalSlots(4), siblings: SchemaSiblings = new SchemaSiblings,
+[error]                                                                                                                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:24:9: not found: type SchemaUnit
+[error]     new SchemaUnit(p, user, slots, siblings, maxOpen = maxOpen)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:24:54: reassignment to val
+[error]     new SchemaUnit(p, user, slots, siblings, maxOpen = maxOpen)
+[error]                                                      ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:22:140: not found: type SchemaSiblings
+[error]   private def unit(p: WeightedReadPool, user: String = "u1", slots: PrincipalSlots = new PrincipalSlots(4), siblings: SchemaSiblings = new SchemaSiblings,
+[error]                                                                                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:87:7: not found: value eventually
+[error]       eventually { p.inUse shouldBe 0L }
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:112:72: value open is not a member of Nothing
+[error]       val open  = (1 to 4).map(_ => unit(p, "u1", slots)).map { u => u.open().futureValue shouldBe Right(()); u }
+[error]                                                                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:115:17: value close is not a member of Nothing
+[error]       open.head.close()
+[error]                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/src/test/scala/com/helio/domain/connectors/SchemaUnitSpec.scala:124:27: not found: type SchemaSiblings
+[error]       val siblings  = new SchemaSiblings
+[error]                           ^
+[error] 8 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.SchemaUnitSpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.SchemaUnitSpec
+[error] Available tests:

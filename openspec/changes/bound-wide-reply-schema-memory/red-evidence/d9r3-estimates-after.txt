@@ -1,0 +1,25 @@
+== SchemaParseCountMeasure maxHeap=2048 MiB cpus=12 java=21.0.13.0.3
+ESTIMATE shape=flat100k bytes=900001 values=100001 keys=100000 widest=100000 level=99806 width=100000 estimateMiB=42.2
+ESTIMATE shape=flat700k bytes=6300001 values=700001 keys=700000 widest=700000 level=699900 width=700000 estimateMiB=295.2
+ESTIMATE shape=flat930k bytes=8370001 values=930001 keys=930000 widest=930000 level=929739 width=930000 estimateMiB=392.2
+ESTIMATE shape=nested100k bytes=900124 values=100002 keys=100001 widest=100000 level=99807 width=100000 estimateMiB=42.2
+ESTIMATE shape=nested197k bytes=1773166 values=197002 keys=197001 widest=197000 level=196731 width=197000 estimateMiB=83.1
+ESTIMATE shape=sleeper bytes=14665388 values=691030 keys=678474 widest=12229 level=12337 width=12337 estimateMiB=169.4
+ESTIMATE shape=S5a bytes=8388609 values=2097153 keys=1048576 widest=1 level=1 width=1 estimateMiB=280.0
+ESTIMATE shape=S5b bytes=8388609 values=4194305 keys=0 widest=0 level=0 width=0 estimateMiB=362.0
+ESTIMATE shape=S5d bytes=8388615 values=1613196 keys=1290556 widest=4 level=4 width=4 estimateMiB=261.1
+ESTIMATE shape=S5e bytes=8388663 values=1488312 keys=1353010 widest=10 level=10 width=10 estimateMiB=256.2
+ESTIMATE shape=S5g bytes=8388609 values=4194305 keys=0 widest=0 level=0 width=0 estimateMiB=362.0
+ESTIMATE shape=S1 bytes=8388901 values=135514 keys=116154 widest=15 level=18 width=18 estimateMiB=53.7
+ESTIMATE shape=S2 bytes=8388855 values=245421 keys=220878 widest=9 level=9 width=9 estimateMiB=70.5
+ESTIMATE shape=R1 bytes=8389073 values=176173 keys=151005 widest=15 level=21 width=21 estimateMiB=59.6
+ESTIMATE shape=R2 bytes=8388637 values=630491 keys=540420 widest=7 level=18 width=18 estimateMiB=125.6
+ESTIMATE shape=R3 bytes=8388951 values=686833 keys=670080 widest=40 level=40 width=40 estimateMiB=140.1
+ESTIMATE shape=R4 bytes=8388612 values=1006634 keys=1 widest=1 level=1 width=1 estimateMiB=112.7
+ESTIMATE shape=X1 bytes=8388611 values=708311 keys=708310 widest=708310 level=708480 width=708480 estimateMiB=306.9
+ESTIMATE shape=dj25000x28 bytes=6302013 values=725001 keys=700000 widest=28 level=699766 width=699766 estimateMiB=297.1
+ESTIMATE shape=dj26000x28 bytes=6556013 values=754001 keys=728000 widest=28 level=727784 width=727784 estimateMiB=309.0
+ESTIMATE shape=dj27000x28 bytes=6810013 values=783001 keys=756000 widest=28 level=755758 width=755758 estimateMiB=320.9
+ESTIMATE shape=dj100000x9 bytes=8252013 values=1000001 keys=900000 widest=9 level=899881 width=899881 estimateMiB=388.0
+ESTIMATE shape=nw2500x30x8 bytes=5726097 values=620001 keys=617500 widest=31 level=600162 width=600162 estimateMiB=257.3
+ESTIMATE shape=nw3000x24x10 bytes=6888121 values=750001 keys=747000 widest=25 level=720210 width=720210 estimateMiB=309.8

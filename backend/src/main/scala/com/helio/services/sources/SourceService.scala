@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
-import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -93,7 +93,7 @@ final class SourceService(
   private[services] def validateSqlCreate(request: SqlCreateSourceRequest): Either[ServiceError, SqlSourceConfig] =
     SourceConfigValidation.sql(request.config, sqlResolveHost, sqlIsBlocked)
 
-  def createSql(request: SqlCreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+  def createSql(request: SqlCreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     validateSqlCreate(request) match {
       case Left(err) =>
         Future.successful(Left(err))
@@ -109,7 +109,7 @@ final class SourceService(
         )
         dataSourceRepo.insert(source, user).flatMap { inserted =>
           cleaningUpOnFailure(inserted, user) {
-            CreateSourceEnvelope.buildSql(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, sqlRowsClaim).map { response =>
+            CreateSourceEnvelope.buildSql(sqlConfig, inserted, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)).map { response =>
               audit(Some(inserted.id.value), user)
               Right(response)
             }
@@ -184,10 +184,10 @@ final class SourceService(
             }
       }
 
-  def createRest(request: CreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
+  def createRest(request: CreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     validateRestCreate(request, user).flatMap {
       case Left(err) => Future.successful(Left(err))
-      case Right(SourceService.RestCreatePlan(restConfig, None)) => createRestWithConfig(request, restConfig, user)
+      case Right(SourceService.RestCreatePlan(restConfig, None)) => createRestWithConfig(request, restConfig, user, unit)
       case Right(SourceService.RestCreatePlan(planned, Some(baseUrl))) =>
         val (name, configJson, credentialPlaintext, credentialName) =
           ImplicitConnectorConfig.forLegacySource(s"Auto: ${request.name}", baseUrl, RestApiAuth.NoAuth)
@@ -205,7 +205,7 @@ final class SourceService(
             // HEL-1475: the Connector is committed BEFORE the source insert, so any failure from here on (the insert
             // itself, or createRestWithConfig's own post-insert cleanup having already removed the source) must also
             // remove the Connector this call made. Source first, then Connector.
-            Future.unit.flatMap(_ => createRestWithConfig(request, planned.copy(connectorId = createdConnector.id.value), user)).transformWith {
+            Future.unit.flatMap(_ => createRestWithConfig(request, planned.copy(connectorId = createdConnector.id.value), user, unit)).transformWith {
               case Success(result) => Future.successful(result)
               case Failure(ex) =>
                 new ImplicitConnectorCleanup(dataSourceRepo, connectorRepo)
@@ -220,7 +220,7 @@ final class SourceService(
    *  fetch budget; a `Left` refuses with no fetch), then the schema inferred through ONE request composition
    *  ([[RestApiConnectorDriver.inferSchemaForConnector]]) from the unpersisted Auto connector (url) or the owned connector
    *  (connectorId). Persists nothing. */
-  def dryRunRestSchema(request: CreateSourceRequest, user: AuthenticatedUser, beforeFetch: () => Either[ServiceError, Unit]): Future[Either[ServiceError, SourceService.InlineDryRunSchema]] =
+  def dryRunRestSchema(request: CreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit, beforeFetch: () => Either[ServiceError, Unit]): Future[Either[ServiceError, SourceService.InlineDryRunSchema]] =
     validateRestCreate(request, user).flatMap {
       case Left(err) => Future.successful(Left(err))
       case Right(plan) =>
@@ -240,8 +240,8 @@ final class SourceService(
             resolved.flatMap {
               case None => Future.successful(Right(SourceService.InlineDryRunSchema(Vector.empty, Some("Connector not found"))))
               case Some((config, conn, credential)) =>
-                (if (plan.implicitBaseUrl.isDefined) connector.inferSchemaForConnector(config, conn, credential)
-                 else connector.inferSchemaForResolvedConnector(config, conn)).map {
+                (if (plan.implicitBaseUrl.isDefined) connector.inferSchemaForConnector(config, conn, credential, unit)
+                 else connector.inferSchemaForResolvedConnector(config, conn, unit)).map {
                   case Left(err) => Right(SourceService.InlineDryRunSchema(Vector.empty, Some(err)))
                   case Right(schema) =>
                     Right(SourceService.InlineDryRunSchema(SchemaInferenceFacade.toSchemaFields(schema, request.fieldOverrides.getOrElse(Vector.empty).map(o => o.name -> o).toMap), None))
@@ -252,11 +252,11 @@ final class SourceService(
 
   /** HEL-1638: dry run of `createSql` for an inline SQL root: `validateSqlCreate`, `beforeFetch`, then the same
    *  `inferSchema` call `CreateSourceEnvelope.build` makes, projected through the same `toSchemaFields`. */
-  def dryRunSqlSchema(request: SqlCreateSourceRequest, user: AuthenticatedUser, beforeFetch: () => Either[ServiceError, Unit]): Future[Either[ServiceError, SourceService.InlineDryRunSchema]] =
+  def dryRunSqlSchema(request: SqlCreateSourceRequest, user: AuthenticatedUser, unit: SchemaUnit, beforeFetch: () => Either[ServiceError, Unit]): Future[Either[ServiceError, SourceService.InlineDryRunSchema]] =
     validateSqlCreate(request).flatMap(sqlConfig => beforeFetch().map(_ => sqlConfig)) match {
       case Left(err) => Future.successful(Left(err))
       case Right(sqlConfig) =>
-        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Owned(user), sqlResolveHost, sqlIsBlocked, sqlRowsClaim).map {
+        SqlConnectorDriver.inferSchema(sqlConfig, ConnectorResolveContext.Owned(user), sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim)).map {
           case Left(err)     => Right(SourceService.InlineDryRunSchema(Vector.empty, Some(err)))
           case Right(schema) => Right(SourceService.InlineDryRunSchema(SchemaInferenceFacade.toSchemaFields(schema), None))
         }
@@ -306,7 +306,7 @@ final class SourceService(
         case _ => Right(())
       }
 
-  private def createRestWithConfig(request: CreateSourceRequest, restConfig: RestApiConfig, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] = {
+  private def createRestWithConfig(request: CreateSourceRequest, restConfig: RestApiConfig, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
     val now = Instant.now()
     val source = RestSource(
       id        = DataSourceId(UUID.randomUUID().toString),
@@ -319,7 +319,7 @@ final class SourceService(
     dataSourceRepo.insert(source, user).flatMap { inserted =>
       cleaningUpOnFailure(inserted, user) {
         val overridesMap = request.fieldOverrides.getOrElse(Vector.empty).map(o => o.name -> o).toMap
-        CreateSourceEnvelope.build(connector, restConfig, inserted, now, dataSourceRepo, user, overridesMap).map { response =>
+        CreateSourceEnvelope.buildRest(connector, restConfig, inserted, now, dataSourceRepo, user, unit, overridesMap).map { response =>
           audit(Some(inserted.id.value), user)
           Right(response)
         }

@@ -1,0 +1,18 @@
+== BEFORE nested100k16: workers=16 prefixLen=59 fields=100000 maxHeap=1536 MiB cpus=12 java=21.0.13.0.3
+worker 14: OutOfMemoryError
+worker 9: OutOfMemoryError
+worker 5: OutOfMemoryError
+worker 13: OutOfMemoryError
+worker 11: OutOfMemoryError
+worker 10: OutOfMemoryError
+worker 12: OutOfMemoryError
+worker 6: OutOfMemoryError
+worker 3: OutOfMemoryError
+worker 8: OutOfMemoryError
+worker 7: OutOfMemoryError
+worker 4: OutOfMemoryError
+worker 15: completed fields=100000 responseBytes=37100012
+worker 0: completed fields=100000 responseBytes=37100012
+worker 1: completed fields=100000 responseBytes=37100012
+worker 2: completed fields=100000 responseBytes=37100012
+RESULT BEFORE nested100k16: completed=4 refused=0 outOfMemory=12 of 16 (other live data 256 MiB)

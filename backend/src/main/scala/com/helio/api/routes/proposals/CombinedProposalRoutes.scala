@@ -1,12 +1,14 @@
 package com.helio.api.routes.proposals
 
-import com.helio.api.routes.{RunResponseMarshalling, ServiceResponse}
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.proposals.{CombinedProposal, ProposalValidateResponse}
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.proposals.CombinedProposalService
 
@@ -24,7 +26,9 @@ import scala.concurrent.ExecutionContextExecutor
  *  structure exactly. */
 final class CombinedProposalRoutes(
     combinedProposalService: CombinedProposalService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-2215 D3: where these routes get the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -39,7 +43,7 @@ final class CombinedProposalRoutes(
       path("validate") {
         post {
           entity(as[CombinedProposal]) { combined =>
-            ServiceResponse.run(combinedProposalService.validate(combined, user).map(_.map(_ => ProposalValidateResponse(valid = true)))) {
+            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => combinedProposalService.validate(combined, user, unit)).map(_.map(_ => ProposalValidateResponse(valid = true)))) {
               response => StatusCodes.OK -> response
             }
           }
@@ -48,8 +52,11 @@ final class CombinedProposalRoutes(
       path("apply") {
         post {
           entity(as[CombinedProposal]) { combined =>
-            ServiceResponse.run(combinedProposalService.apply(combined, user)) { response =>
-              RunResponseMarshalling.chunkedJson(StatusCodes.Created, response)
+            // HEL-2215 D4c: stays chunked, the nested pipeline.sources[] column lists spliced in from their vectors; the unit is held until the last chunk.
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              ServiceResponse.run(combinedProposalService.apply(combined, user, unit)) { response =>
+                SchemaResponse.chunked(StatusCodes.Created, SchemaShells.combined(response))
+              }
             }
           }
         }

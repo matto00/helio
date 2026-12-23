@@ -1,0 +1,34 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-wide-reply-memory/HEL-2215/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ReplyColumnCapSpec:
+[info] detectMapPaths
+[info] - should refuse a reply of 750,001 different columns with the fixed message
+[info] - should not refuse a reply of exactly 750,000 different columns
+[info] - should not count a parent whose own name is not a column
+[info] - should not count the names under a path classified as a map
+[info] - should refuse through the schema inference with the same message and quote no name
+[info] - should count columns and their name characters, top-level names included, with the map paths
+[info] - should give a message the read-limit classifier recognises
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SchemaChargeEstimateSpec:
+[info] the fitted charges
+[info] - should cover 1.10 x the measured peak of every shape, for each of the three charge kinds
+[info] - should keep a Sleeper apply under the 352 MiB pool at every stage (C4)
+[info] - should make the up-front claim small and independent of the reply
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 161 milliseconds.
+[info] Total number of tests run: 10
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 10, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 5 s, cache 87%, 27 disk cache hits, 4 onsite tasks

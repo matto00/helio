@@ -11,7 +11,7 @@ import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity}
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.domain.model.{AuthenticatedUser, UserId}
-import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
@@ -114,6 +114,9 @@ abstract class PipelineApplyProposalSpecBase
   protected def restDriver(connectorRepo: ConnectorRepository, credentialRepo: ConnectorCredentialRepository): RestApiConnectorDriver =
     stubConnector
 
+  /** HEL-2215: the schema units the routes open; a subclass injects its own pool (production: the shared rows pool). */
+  protected def schemaUnits: SchemaUnits = SchemaUnits.production
+
   private val stubSessionRepo: UserSessionRepository = new UserSessionRepository {
     override def findValidSession(token: String): Future[Option[AuthenticatedUser]] =
       Future.successful(if (token == session) Some(AuthenticatedUser(UserId(userId))) else None)
@@ -194,7 +197,8 @@ abstract class PipelineApplyProposalSpecBase
       // egress guard (real, unmodified isBlockedAddress for every other host) — repairs the
       // inline-sql-source create/run coverage in sibling specs sharing this base now that
       // createSql/connect enforce the guard.
-      sqlUrlIsBlocked = (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
+      sqlUrlIsBlocked = (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr),
+      schemaUnits = schemaUnits
     ).routes
 
     seedFixtures()

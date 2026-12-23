@@ -79,6 +79,18 @@ object PipelineAnalyzeService {
    *  reads from ever 500ing on stray persisted data while still surfacing the anomaly
    *  operationally (searchable log line) instead of silently normalizing it away. Write is
    *  unaffected -- every in-process value is already canonical by construction. */
+  /** The WARN [[schemaFieldJsonFormat]]'s read logs for a persisted type that is not canonical even after `canonicalizeLegacy`. HEL-2215 D8: the run's
+   *  root read and the drift baseline copy no longer parse the stored column, so they log this same line, from this same logger, for each element
+   *  their SQL statement reports (its `name` and raw `type` only). */
+  def warnUnrecognizedType(name: String, raw: String): Unit =
+    log.warn(
+      "schemaFieldJsonFormat.read: field '{}' carries unrecognized persisted type '{}' " +
+        "(canonicalized to '{}', still not a canonical DataFieldType) -- falling back to " +
+        "'{}' rather than 500ing on read. Valid types: {}",
+      name, raw, DataFieldType.canonicalizeLegacy(raw), DataFieldType.asString(DataFieldType.StringType),
+      DataFieldType.CanonicalWireValues.mkString(", ")
+    )
+
   implicit val schemaFieldJsonFormat: RootJsonFormat[SchemaField] = new RootJsonFormat[SchemaField] {
     override def write(f: SchemaField): JsValue = {
       val base: Map[String, JsValue] = Map("name" -> JsString(f.name), "type" -> JsString(f.`type`))
@@ -93,13 +105,7 @@ object PipelineAnalyzeService {
       val resolvedType = DataFieldType.fromString(canonicalized) match {
         case Some(_) => canonicalized
         case None =>
-          log.warn(
-            "schemaFieldJsonFormat.read: field '{}' carries unrecognized persisted type '{}' " +
-              "(canonicalized to '{}', still not a canonical DataFieldType) -- falling back to " +
-              "'{}' rather than 500ing on read. Valid types: {}",
-            name, raw, canonicalized, DataFieldType.asString(DataFieldType.StringType),
-            DataFieldType.CanonicalWireValues.mkString(", ")
-          )
+          warnUnrecognizedType(name, raw)
           DataFieldType.asString(DataFieldType.StringType)
       }
       val nullable = obj.fields.get("nullable") match {
