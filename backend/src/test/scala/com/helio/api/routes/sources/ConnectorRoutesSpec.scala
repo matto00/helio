@@ -5,6 +5,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import com.helio.api.{ConnectorMetadataResponse, JsonProtocols}
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.FeatureFlagTestSupport
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -19,7 +20,8 @@ import java.util.UUID
 class ConnectorRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with JsonProtocols {
 
   private val user  = AuthenticatedUser(UserId(UUID.randomUUID().toString))
-  private val routes = new ConnectorRoutes(user).routes
+  // HEL-2216 D2b: Sheets is off by default, and the fixture lists every brand, so this spec passes an explicit Sheets-on gate as set-up.
+  private val routes = new ConnectorRoutes(user, FeatureFlagTestSupport.sheetsOnGate).routes
 
   "GET /connector-brands" should {
 

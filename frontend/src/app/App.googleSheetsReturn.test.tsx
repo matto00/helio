@@ -4,7 +4,10 @@
 
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 
+import brandsOn from "../../../shared-test-fixtures/connector-brands/brands.json";
+import type { ConnectorBrand } from "../features/connectors/connectorBrands";
 import type { Connector } from "../features/connectors/types/connector";
+import { listConnectorBrands } from "../features/sources/services/connectorService";
 import { fetchConnectors } from "../features/connectors/services/connectorEntityService";
 import { createRestSource, fetchSources } from "../features/sources/services/dataSourceService";
 import * as grantService from "../features/sources/googleSheets/googleSheetsGrantService";
@@ -99,6 +102,8 @@ beforeEach(() => {
   jest.clearAllMocks();
   window.sessionStorage.clear();
   window.localStorage.clear();
+  // HEL-2216 D2b set-up: Google Sheets is off by default, so the brand list the server returns for a user it is ON for is stated here.
+  jest.mocked(listConnectorBrands).mockResolvedValue(brandsOn as ConnectorBrand[]);
   jest.mocked(fetchSources).mockResolvedValue([]);
   jest.mocked(fetchConnectors).mockResolvedValue([sheetsConnector]);
   jest.mocked(grantService.getGoogleSheetsGrantStatus).mockResolvedValue({ connected: true });

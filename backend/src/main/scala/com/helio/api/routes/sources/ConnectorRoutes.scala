@@ -1,18 +1,17 @@
 package com.helio.api.routes.sources
 
 import com.helio.domain.connectors.{ConnectorBrandRegistry, ConnectorRegistry}
+import com.helio.services.features.FeatureGate
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.domain.model._
 
 /** Thin HTTP shell for `GET /api/connector-types` (HEL-484; HEL-825 moved this from
- *  `/api/connectors`) and `GET /api/connector-brands` (HEL-2181). No repository or service dependency — it wraps the
- *  static `ConnectorRegistry.all` / `ConnectorBrandRegistry.all` in their wire response types. `user` is unused but kept for signature
- *  parity with every other route class in the authenticated tree (`ApiRoutes.scala` mounts this
- *  alongside `DataSourceRoutes`/`SourceRoutes`, all of which take the authenticated caller even
- *  where per-user filtering doesn't apply). */
-final class ConnectorRoutes(user: AuthenticatedUser) extends Directives with JsonProtocols {
+ *  `/api/connectors`) and `GET /api/connector-brands` (HEL-2181). No repository or service dependency beyond the feature gate — it wraps the
+ *  static `ConnectorRegistry.all` / `ConnectorBrandRegistry` in their wire response types. The brand list is filtered for the caller's feature
+ *  flags in one place, `ConnectorBrandRegistry.visible` (HEL-2216 D8); `connector-types` never lists a flagged brand and is unchanged. */
+final class ConnectorRoutes(user: AuthenticatedUser, featureGate: FeatureGate) extends Directives with JsonProtocols {
 
   val routes: Route =
     concat(
@@ -27,7 +26,9 @@ final class ConnectorRoutes(user: AuthenticatedUser) extends Directives with Jso
       pathPrefix("connector-brands") {
         pathEndOrSingleSlash {
           get {
-            complete(ConnectorBrandRegistry.all.map(ConnectorBrandResponse.fromDomain))
+            onSuccess(featureGate.evaluatorFor(user.id)) { isOn =>
+              complete(ConnectorBrandRegistry.visible(isOn).map(ConnectorBrandResponse.fromDomain))
+            }
           }
         }
       }

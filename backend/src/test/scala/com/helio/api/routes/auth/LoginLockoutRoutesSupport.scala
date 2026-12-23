@@ -3,6 +3,7 @@ package com.helio.api.routes.auth
 import com.helio.api._
 import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.util.Clock
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
@@ -52,7 +53,7 @@ trait LoginLockoutRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { 
   protected val csrfHeader = RawHeader(AuthDirectives.CsrfHeaderName, AuthDirectives.CsrfHeaderValue)
 
   /** One independently constructed `ApiRoutes` (its own throttle and repository) over the shared database. */
-  protected def buildRoutes(cfg: LoginThrottleConfig = LoginThrottleConfig.Defaults): Route = {
+  protected def buildRoutes(cfg: LoginThrottleConfig = LoginThrottleConfig.Defaults, flags: FeatureFlagResolver = FeatureFlagResolver.default): Route = {
     val ctx = new DbContext(db, db)
     val dataSourceRepo = new DataSourceRepository(ctx)
     val pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)
@@ -69,7 +70,7 @@ trait LoginLockoutRoutesSupport extends HelioRouteTest with BeforeAndAfterAll { 
       new SlickUserSessionRepository(db), new UserPreferenceRepository(db), pipelineRepo, new PipelineStepRepository(ctx),
       new PipelineRunCache(), new SparkJobSubmitter("local", dataSourceRepo, pipelineRepo),
       mfaRepo = new MfaRepository(db), auditEventRepo = new AuditEventRepository(ctx), dbContext = ctx,
-      loginThrottleConfig = cfg, loginThrottleClock = testClock
+      loginThrottleConfig = cfg, loginThrottleClock = testClock, featureFlags = flags
     ).routes
   }
 

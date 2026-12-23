@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { registerAndLogin } from "./support/auth";
 import { THEMES, setTheme } from "./support/hel2034-spacing";
+import { registerSheetsOwner } from "./support/hel514Sheets";
 
 // HEL-2181: the Add source modal picks a connector brand from accessible tiles (radio semantics, arrow keys move and
 // select), loaded from GET /api/connector-brands. Real layout and focus, so jsdom is not enough.
+// HEL-2216 set-up: both tests expect all 9 tiles, Google Sheets included, and Sheets is on for the owner tier only on the e2e backend, so
+// the users are owners (a lane needs its lane DATABASE_URL/DB_USER exported; see hel2216-feature-flag-sheets-tile.spec.ts).
 const AUTH = { prefix: "hel2181", displayName: "HEL-2181", domain: "example.test" } as const;
 
 async function openAddSource(page: Page): Promise<void> {
@@ -30,7 +32,7 @@ test.describe("HEL-2181 add-source brand tiles", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "arrows" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "arrows" });
     const urls: string[] = [];
     page.on("request", (req) => {
       if (req.url().includes("/api/connector")) urls.push(new URL(req.url()).pathname);
@@ -61,7 +63,7 @@ test.describe("HEL-2181 add-source brand tiles", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "phone" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "phone" });
     await page.setViewportSize({ width: 390, height: 844 });
     for (const theme of THEMES) {
       await page.goto("/sources");

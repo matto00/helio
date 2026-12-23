@@ -6,6 +6,7 @@ import { StrictMode } from "react";
 import { Provider } from "react-redux";
 import { MemoryRouter, useLocation } from "react-router-dom";
 
+import { SHEETS_ON } from "../../../test/sheetsOn";
 import { authReducer, setAuth } from "../../auth/state/authSlice";
 import { sourcesReducer } from "../state/sourcesSlice";
 import { toastsReducer } from "../../toasts/state/toastsSlice";
@@ -31,6 +32,8 @@ const user = (id: string) => ({
   avatarUrl: null,
   createdAt: "2026-01-01T00:00:00Z",
   tier: "free" as const,
+  // HEL-2216 set-up: the client ignores the return from Google while the Sheets flag is off, so these specs state a user it is on for.
+  features: { ...SHEETS_ON },
 });
 
 function Harness() {

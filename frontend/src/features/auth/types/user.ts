@@ -70,6 +70,8 @@ export interface User {
   tier: UserTier;
   /** Absent from an older backend: the client then shows nothing. */
   emailVerification?: EmailVerificationState;
+  /** HEL-2216: every feature flag as the backend's on/off answer for this user's tier. Absent from an older backend; a missing key is off. */
+  features?: Record<string, boolean>;
 }
 
 // HEL-287 CodeQL #8: the session token is delivered via an HttpOnly

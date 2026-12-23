@@ -1,6 +1,7 @@
 package com.helio.services.auth
 
 import com.helio.api.protocols.auth.{UserPreferences, UserResponse}
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.model.User
 import com.helio.infrastructure.persistence.auth.UserPreferenceRepository
 
@@ -20,7 +21,12 @@ object EmailVerificationStates {
  *  login, register, OAuth, MFA verify, beta redeem), so each carries `preferences` and the shell has its saved
  *  layout before it first renders. `None` repo (fixtures that predate the shell keys) keeps the old preference-less
  *  shape. HEL-1715: the same single place fills `emailVerification`. */
-final class UserResponseAssembler(preferenceRepo: Option[UserPreferenceRepository], verification: EmailVerificationStates)(implicit ec: ExecutionContext) {
+final class UserResponseAssembler(
+    preferenceRepo: Option[UserPreferenceRepository],
+    verification: EmailVerificationStates,
+    // HEL-2216: required, no default, so no auth response can answer different `features` than `/me`.
+    featureFlags: FeatureFlagResolver
+)(implicit ec: ExecutionContext) {
 
   def preferencesOf(user: User): Future[Option[UserPreferences]] =
     preferenceRepo match {
@@ -35,5 +41,5 @@ final class UserResponseAssembler(preferenceRepo: Option[UserPreferenceRepositor
     for {
       prefs <- preferencesOf(user)
       state <- verification.stateOf(user)
-    } yield UserResponse.fromDomain(user, prefs).copy(emailVerification = state)
+    } yield UserResponse.fromDomain(user, prefs).copy(emailVerification = state, features = featureFlags.forTier(user.tier))
 }

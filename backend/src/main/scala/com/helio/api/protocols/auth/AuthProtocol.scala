@@ -41,7 +41,11 @@ final case class UserResponse(
     tier: String = "free",
     // HEL-1715: `verified` | `link_pending` | `no_link` | `unavailable`; absent when the server does not track it (the client
     // then shows nothing). Contract: `schemas/auth/user-email-verification.schema.json`.
-    emailVerification: Option[String] = None
+    emailVerification: Option[String] = None,
+    // HEL-2216: every declared feature flag, as the plain on/off answer for THIS user's tier, filled by `UserResponseAssembler` from the
+    // one `FeatureFlagResolver`. Always present on a real response (a non-optional map); the app treats a missing key as off.
+    // Contract: `schemas/auth/user-features.schema.json`.
+    features: Map[String, Boolean] = Map.empty
 )
 /** HEL-1715: `200` body of `POST /api/auth/email-verification/confirm`. Contract: `schemas/auth/email-verification-confirm-response.schema.json`. */
 final case class EmailVerificationConfirmResponse(status: String)
@@ -100,7 +104,7 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val dashboardTabPrefFormat: RootJsonFormat[DashboardTabPref]   = jsonFormat3(DashboardTabPref.apply)
   implicit val dashboardTabsPrefFormat: RootJsonFormat[DashboardTabsPref] = jsonFormat2(DashboardTabsPref.apply)
   implicit val userPreferencesFormat: RootJsonFormat[UserPreferences]     = jsonFormat10(UserPreferences.apply)
-  implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat8(UserResponse.apply)
+  implicit val userResponseFormat: RootJsonFormat[UserResponse]       = jsonFormat9(UserResponse.apply)
   implicit val emailVerificationConfirmResponseFormat: RootJsonFormat[EmailVerificationConfirmResponse] = jsonFormat1(EmailVerificationConfirmResponse.apply)
   implicit val emailVerificationConfirmRequestFormat: RootJsonFormat[EmailVerificationConfirmRequest]   = jsonFormat1(EmailVerificationConfirmRequest.apply)
   implicit val passwordResetRequestFormat: RootJsonFormat[PasswordResetRequest]                       = jsonFormat1(PasswordResetRequest.apply)

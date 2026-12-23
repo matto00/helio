@@ -10,6 +10,7 @@ import com.helio.services.assistant.ProposalApplyHooks
 import com.helio.api.routes.pipelines._
 import scala.concurrent.duration.FiniteDuration
 import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.sources.ContentSourceSupport
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
@@ -206,6 +207,9 @@ final class ApiRoutes(
     clientIpTopologyLog: Option[TopologyLog] = None,
     // HEL-492: Main passes only `GOOGLE_SHEETS_REDIRECT_URI`; a spec passes its own token client, key backend and clock.
     googleSheets: GoogleSheetsSettings = GoogleSheetsSettings(),
+    // HEL-2216: the process's ONE feature-flag resolver (`Main` builds it from the environment via `FeatureFlagWiring`). The default is the
+    // config object as written with every flag ready, so a spec gets Google Sheets off, exactly as production ships.
+    featureFlags: FeatureFlagResolver = FeatureFlagResolver.default,
     // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
     schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
@@ -221,7 +225,7 @@ final class ApiRoutes(
     pipelineRepo, pipelineStepRepo, apiTokenRepo, dbContext, mfaRepo, auditEventRepo, pipelineRunGuardConfig,
     autoRunDebounceRepo, pipelineRunNotifyBus, productTelemetryConfig, claudeTransportFactory, outputHistoryRepo,
     nodePayloadHistoryRepo, rateLimitConfig, draftPreviewConfig, loginThrottleConfig, loginThrottleClock, testHooksConfig,
-    emailProvider.getOrElse(EmailProvider.fromEnv()), emailSendDeadlineMillis, clientIpEnv, clientIpClock, clientIpTopologyLog, log
+    emailProvider.getOrElse(EmailProvider.fromEnv()), emailSendDeadlineMillis, clientIpEnv, clientIpClock, clientIpTopologyLog, featureFlags, log
   )
   private val pipelines = new ApiRoutesPipelineWiring(
     core, dashboardRepo, panelRepo, dataSourceRepo, fileSystem, connector, userRepo, pipelineRepo, pipelineStepRepo,

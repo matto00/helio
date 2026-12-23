@@ -1,6 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.connectors.{LargeReadGate, SqlTls}
+import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{BigQuerySource, DataSource, RestApiConfig, RestSource, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
 
@@ -118,7 +119,7 @@ object SourceReadLimits {
    *  message is matched by its fixed prefix, with or without the `Page n: ` prefix a later page's error carries (D4d). */
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
-    e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
+    e == FeatureFlags.GoogleSheetsOffMessage || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
     e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)

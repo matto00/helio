@@ -1,0 +1,280 @@
+  console.error
+    An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      49 |     getGoogleSheetsGrantStatus().then(
+      50 |       (grant) => {
+    > 51 |         if (!cancelled) setStatus(grant.connected ? "connected" : "disconnected");
+         |                         ^
+      52 |       },
+      53 |       () => {
+      54 |         if (!cancelled) setStatus("error");
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/googleSheets/useGoogleSheetsGrant.ts:51:25
+
+  console.error
+    An update to ConnectorSelectField inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to ConnectorSelectField inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  console.error
+    An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+FAIL src/features/featureFlags/sheetsClientGate.test.tsx (5.258 s)
+  ● the Add source picker › shows no Google Sheets tile when the brand list carries it but the flag is false for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-sheet" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg></span><span class="ui-tile__label">Google Sheets</span></button> instead
+
+      70 |       await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
+      71 |       await screen.findByRole("radio", { name: "Google BigQuery" });
+    > 72 |       expect(screen.queryByRole("radio", { name: "Google Sheets" })).not.toBeInTheDocument();
+         |                                                                          ^
+      73 |     },
+      74 |   );
+      75 |
+
+      at src/features/featureFlags/sheetsClientGate.test.tsx:72:74
+
+  ● the Add source picker › shows no Google Sheets tile when the brand list carries it but the flag is missing for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-sheet" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg></span><span class="ui-tile__label">Google Sheets</span></button> instead
+
+      70 |       await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
+      71 |       await screen.findByRole("radio", { name: "Google BigQuery" });
+    > 72 |       expect(screen.queryByRole("radio", { name: "Google Sheets" })).not.toBeInTheDocument();
+         |                                                                          ^
+      73 |     },
+      74 |   );
+      75 |
+
+      at src/features/featureFlags/sheetsClientGate.test.tsx:72:74
+
+  ● the Add source picker › shows no Google Sheets tile when the brand list carries it but the flag is no features object for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-sheet" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3" /><line x1="3" x2="21" y1="9" y2="9" /><line x1="3" x2="21" y1="15" y2="15" /><line x1="9" x2="9" y1="9" y2="21" /><line x1="15" x2="15" y1="9" y2="21" /></svg></span><span class="ui-tile__label">Google Sheets</span></button> instead
+
+      70 |       await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
+      71 |       await screen.findByRole("radio", { name: "Google BigQuery" });
+    > 72 |       expect(screen.queryByRole("radio", { name: "Google Sheets" })).not.toBeInTheDocument();
+         |                                                                          ^
+      73 |     },
+      74 |   );
+      75 |
+
+      at src/features/featureFlags/sheetsClientGate.test.tsx:72:74
+
+  ● the Sheets form's grant panel › is not rendered when the flag is off for the user
+
+    expect(received).toBeNull()
+
+    Received: <div aria-live="polite" class="google-sheets-grant" tabindex="-1"><p class="google-sheets-grant__text">Checking your Google connection…</p></div>
+
+      87 |   it("is not rendered when the flag is off for the user", async () => {
+      88 |     renderForm({}, { googleSheets: false });
+    > 89 |     expect(document.querySelector(".google-sheets-grant")).toBeNull();
+         |                                                            ^
+      90 |   });
+      91 |
+      92 |   it("is rendered when the flag is on (the control)", async () => {
+
+      at Object.<anonymous> (src/features/featureFlags/sheetsClientGate.test.tsx:89:60)
+
+  ● the return from Google (/home?googleSheets=<status>) › with the flag off, ignores a stale landing: clears the parameter, says nothing, sets no reopen
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "/home?x=1"
+    Received: "/sources?tab=2"
+
+    Ignored nodes: comments, script, style
+    [36m<html[39m
+      [33mdata-canvas[39m=[32m"plain"[39m
+      [33mdata-density[39m=[32m"comfortable"[39m
+      [33mdata-theme[39m=[32m"dark"[39m
+      [33mdata-type-style[39m=[32m"sans"[39m
+      [33mstyle[39m=[32m"color-scheme: dark; --app-accent: #f97316; --app-accent-ink: #181511; --app-accent-strong: #fa9249; --app-focus-ring-color: #db6513; --app-accent-text: #fa8737; --app-selection-bg: #552c10;"[39m
+    [36m>[39m
+      [36m<head />[39m
+      [36m<body>[39m
+        [36m<div>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"at"[39m
+          [36m>[39m
+            [0m/sources?tab=2[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</body>[39m
+    [36m</html>[39m
+
+      140 |     saveValuesRecord("user-1", "/sources?tab=2", "google_sheets", values);
+      141 |     const store = mount(withFeatures({ googleSheets: false }));
+    > 142 |     await waitFor(() => expect(screen.getByTestId("at").textContent).toBe("/home?x=1"));
+          |                                                                      ^
+      143 |     expect(store.getState().toasts.items).toHaveLength(0);
+      144 |     expect(store.getState().sources.addSourceReopen ?? null).toBeNull();
+      145 |   });
+
+      at src/features/featureFlags/sheetsClientGate.test.tsx:142:70
+      at runWithExpensiveErrorDiagnosticsDisabled (node_modules/@testing-library/dom/dist/config.js:47:12)
+      at checkCallback (node_modules/@testing-library/dom/dist/wait-for.js:124:77)
+      at checkRealTimersCallback (node_modules/@testing-library/dom/dist/wait-for.js:118:16)
+      at Timeout.task [as _onTimeout] (node_modules/jsdom/lib/jsdom/browser/Window.js:579:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 3 passed, 8 total
+Snapshots:   0 total
+Time:        5.761 s
+Ran all test suites matching sheetsClientGate.
+Test results written to: ../openspec/changes/feature-flags-per-tier/evidence/red-client-gate-jest.json

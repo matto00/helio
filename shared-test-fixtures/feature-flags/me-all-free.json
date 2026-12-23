@@ -1,0 +1,9 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "email": "user@example.test",
+  "createdAt": "2026-01-01T00:00:00Z",
+  "tier": "free",
+  "features": { "googleSheets": true },
+  "preferences": { "zoomLevels": {} },
+  "emailVerification": "unavailable"
+}

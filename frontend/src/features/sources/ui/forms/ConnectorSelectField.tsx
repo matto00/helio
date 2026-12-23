@@ -91,8 +91,13 @@ export function ConnectorSelectField({
   // HEL-514 D2: filter by the DERIVED brand, so a connector stored before brands existed still lists under its own brand
   // (an OAuth Sheets connector under Sheets, not under REST API).
   const brandList = brands ?? FALLBACK_CONNECTOR_BRANDS;
+  // HEL-2216 D7a: a connector that signs in through OAuth is offered only under a brand that takes OAuth. While a brand's feature is off the
+  // server's list lacks it, and such a connector would otherwise fall back to generic REST, where picking it is refused server-side.
   const brandConnectors = connectors.filter(
-    (c) => c.kind === brand.kind && brandOfConnector(c, brandList).id === brand.id,
+    (c) =>
+      c.kind === brand.kind &&
+      brandOfConnector(c, brandList).id === brand.id &&
+      (c.config.authType !== "oauth2" || brand.authTypes.includes("oauth2")),
   );
   // "REST" for the generic REST brand (its long-standing wording), the brand's own name otherwise.
   const noun = isGenericBrand(brand) && brand.kind === REST_API_KIND ? "REST" : brand.displayName;

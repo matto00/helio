@@ -1,0 +1,6 @@
+Test Suites: 1 passed, 1 total
+Tests:       3 passed, 3 total
+Snapshots:   0 total
+Time:        5.369 s
+Ran all test suites matching AddSourceModal.reopenPending.
+Test results written to: ../openspec/changes/archive/2026-12-22-feature-flags-per-tier/evidence/green-reopen-pending-jest.json

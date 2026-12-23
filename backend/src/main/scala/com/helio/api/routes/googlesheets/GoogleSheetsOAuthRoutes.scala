@@ -3,8 +3,11 @@ package com.helio.api.routes.googlesheets
 import com.helio.api.JsonProtocols
 import com.helio.api.http.{AuthDirectives, RedirectIdentity}
 import com.helio.api.protocols.auth.{AuthErrorResponse, GoogleOAuthStartResponse, GoogleSheetsGrantStatusResponse}
+import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.infrastructure.email.AppOrigin
+import com.helio.services.auth.AuthRefusal
+import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsGrantService, GoogleSheetsScopes}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
@@ -22,7 +25,7 @@ import scala.concurrent.ExecutionContextExecutor
  *
  *  No response type carries a token: start answers the consent URL, status answers `connected`, scopes and timestamps, and
  *  the callback answers a redirect carrying only a fixed status code. */
-final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin: Option[AppOrigin])(implicit system: ActorSystem[_])
+final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin: Option[AppOrigin], featureGate: FeatureGate)(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
 
@@ -31,28 +34,38 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
   private val Unavailable: Route =
     complete(StatusCodes.ServiceUnavailable, AuthErrorResponse("Google Sheets connection is not available", "GOOGLE_SHEETS_UNAVAILABLE"))
 
+  /** HEL-2216 D4: runs `inner` only when the Sheets flag is on for the caller's tier; otherwise `403 FEATURE_OFF`, before anything else. */
+  private def whenSheetsOn(user: AuthenticatedUser)(inner: => Route): Route =
+    onSuccess(featureGate.isOn(FeatureFlags.GoogleSheets, user.id)) { on =>
+      if (on) inner
+      else complete(StatusCodes.Forbidden, AuthErrorResponse(AuthRefusal.GoogleSheetsOff.message, AuthRefusal.GoogleSheetsOff.code))
+    }
+
+  // Disconnect is NOT behind the flag: a user can always remove a Google grant (D4).
   def routes(user: AuthenticatedUser): Route =
     concat(startRoute(user), statusRoute(user), disconnectRoute(user))
 
   private def startRoute(user: AuthenticatedUser): Route =
     path("google-sheets" / "oauth" / "start") {
       post {
-        // Consent needs a browser; an agent must not be able to mint a consent URL for a user.
-        if (user.tokenId.isDefined)
-          complete(StatusCodes.Forbidden, AuthErrorResponse("Connecting Google Sheets requires signing in", "SESSION_REQUIRED"))
-        else if (appOrigin.isEmpty) Unavailable
-        else
-          onSuccess(service.start(user.id)) {
-            case Right(url) => complete(StatusCodes.OK, GoogleOAuthStartResponse(url))
-            case Left(_)    => Unavailable
-          }
+        whenSheetsOn(user) {
+          // Consent needs a browser; an agent must not be able to mint a consent URL for a user.
+          if (user.tokenId.isDefined)
+            complete(StatusCodes.Forbidden, AuthErrorResponse("Connecting Google Sheets requires signing in", "SESSION_REQUIRED"))
+          else if (appOrigin.isEmpty) Unavailable
+          else
+            onSuccess(service.start(user.id)) {
+              case Right(url) => complete(StatusCodes.OK, GoogleOAuthStartResponse(url))
+              case Left(_)    => Unavailable
+            }
+        }
       }
     }
 
   private def statusRoute(user: AuthenticatedUser): Route =
     path("google-sheets" / "oauth") {
       get {
-        onSuccess(service.status(user.id)) {
+        whenSheetsOn(user)(onSuccess(service.status(user.id)) {
           case None => complete(StatusCodes.OK, GoogleSheetsGrantStatusResponse(connected = false, None, None, None))
           case Some(grant) =>
             complete(
@@ -64,7 +77,7 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
                 updatedAt = Some(grant.updatedAt.toString)
               )
             )
-        }
+        })
       }
     }
 
@@ -85,9 +98,15 @@ final class GoogleSheetsOAuthRoutes(service: GoogleSheetsGrantService, appOrigin
             directives.sessionRedirectIdentity {
               case RedirectIdentity.SignedOut    => redirectTo(origin, "signed_out")
               case RedirectIdentity.LookupFailed => redirectTo(origin, "unavailable")
+              // HEL-2216 D4.2: with the flag off for the signed-in user the browser is sent back with an existing status code, before
+              // any state is read or consumed and before Google is called.
               case RedirectIdentity.SignedIn(user) =>
-                parameters("code".?, "state".?, "error".?) { (code, state, error) =>
-                  onSuccess(service.complete(user.id, code, state, error))(status => redirectTo(origin, status))
+                onSuccess(featureGate.isOn(FeatureFlags.GoogleSheets, user.id)) {
+                  case false => redirectTo(origin, "unavailable")
+                  case true =>
+                    parameters("code".?, "state".?, "error".?) { (code, state, error) =>
+                      onSuccess(service.complete(user.id, code, state, error))(status => redirectTo(origin, status))
+                    }
                 }
             }
           case _ => Unavailable

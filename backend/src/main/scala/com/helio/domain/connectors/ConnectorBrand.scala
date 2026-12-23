@@ -1,5 +1,7 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.features.FeatureFlag
+
 import java.time.LocalDate
 
 /** A brand's tile image: a plain icon key, or a third-party logo asset key. */
@@ -33,5 +35,7 @@ final case class ConnectorBrand(
     defaultBaseUrl: Option[String],
     logoUsage: LogoUsage,
     // HEL-514 D2: the OAuth provider a connector of this brand authenticates through (`google_sheets`); `None` for every other brand.
-    oauthProvider: Option[String] = None
+    oauthProvider: Option[String] = None,
+    // HEL-2216 D8: the feature flag that hides this brand's tile while it is off for the caller; `None`: always listed. Server-side only.
+    feature: Option[FeatureFlag] = None
 )

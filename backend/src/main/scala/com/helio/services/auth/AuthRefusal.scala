@@ -7,6 +7,8 @@ sealed trait AuthRefusalKind
 object AuthRefusalKind {
   case object Unverified extends AuthRefusalKind
   case object Conflict   extends AuthRefusalKind
+  /** HEL-2216: a feature flag is off for the caller; the route layer maps it to 403. */
+  case object FeatureOff extends AuthRefusalKind
 }
 
 /** A refusal with its stable wire `code` and the user-facing `message` (pinned by the `shared-test-fixtures/auth-errors` seam). */
@@ -17,6 +19,16 @@ object AuthRefusal {
   val EmailRegisteredWithPasswordCode: String   = "EMAIL_REGISTERED_WITH_PASSWORD"
   val EmailRegisteredWithOtherGoogleCode: String = "EMAIL_REGISTERED_WITH_OTHER_GOOGLE"
   val EmailRegisteredWithGoogleCode: String     = "EMAIL_REGISTERED_WITH_GOOGLE"
+
+  val FeatureOffCode: String                    = "FEATURE_OFF"
+
+  /** HEL-2216: the refusal of a Google Sheets route or write while its flag is off for the caller. Contract: `FEATURE_OFF` in
+   *  `schemas/auth/auth-error-response.schema.json`; the body is pinned by `shared-test-fixtures/feature-flags/sheets-feature-off.json`. */
+  val GoogleSheetsOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Google Sheets is not available for your account"
+  )
 
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(
     AuthRefusalKind.Unverified,

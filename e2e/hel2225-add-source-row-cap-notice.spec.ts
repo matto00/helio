@@ -8,6 +8,7 @@ import {
   createSheetsConnector,
   fillSheetsForm,
   openSheetsForm,
+  registerSheetsOwner,
   stubGoogle,
 } from "./support/hel514Sheets";
 
@@ -134,7 +135,7 @@ test.describe("HEL-2225 Add source forms show the row cap notice", () => {
 
   test("Google Sheets: the notice is shown after the modal closes", async ({ page, request }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "sheets" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "sheets" });
     const connectorId = await createSheetsConnector(request);
     await stubGoogle(page, { on: true });
     const created = await answerWithNotice(page);

@@ -6,6 +6,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.{GoogleSheetsGrantRepository, GoogleSheetsGrantStateRepository}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
+import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsGrantService, GoogleSheetsOAuthConfig, GoogleSheetsSettings, GoogleSheetsTokenProvider, GoogleTokenClient}
 import org.apache.pekko.actor.typed.ActorSystem
 
@@ -17,7 +18,9 @@ private[api] final class GoogleSheetsWiring(
     googleClientId: String,
     googleClientSecret: String,
     appOrigin: Option[AppOrigin],
-    settings: GoogleSheetsSettings
+    settings: GoogleSheetsSettings,
+    // HEL-2216: the flag check the start, status and callback routes run first.
+    featureGate: FeatureGate
 )(implicit system: ActorSystem[_]) {
 
   private val ec = system.executionContext
@@ -55,5 +58,5 @@ private[api] final class GoogleSheetsWiring(
 
   private val service = new GoogleSheetsGrantService(config, states, grants, tokenClient, settings.clock)(ec)
 
-  val routes = new GoogleSheetsOAuthRoutes(service, appOrigin)
+  val routes = new GoogleSheetsOAuthRoutes(service, appOrigin, featureGate)
 }

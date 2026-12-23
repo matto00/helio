@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/auth/auth-error-response.schema.json",
   "title": "AuthErrorResponse",
-  "description": "A coded refusal from the auth surface: Google sign-in refused (403 unverified, 409 email held by another account), password sign-up refused (409 email held by a Google account), and (HEL-1715) email verification: POST /api/auth/email-verification/confirm (400: the three VERIFICATION_LINK_* codes), POST /api/auth/email-verification/send (403 SESSION_REQUIRED for a PAT, 409 ALREADY_VERIFIED, 429 VERIFICATION_RATE_LIMITED with Retry-After, 503 EMAIL_UNAVAILABLE, 502 EMAIL_SEND_REJECTED or EMAIL_SEND_UNKNOWN) and the beta routes (403 EMAIL_UNVERIFIED), and (HEL-1716) POST /api/auth/password-reset/confirm (400: the three RESET_LINK_* codes) and POST /api/auth/password-reset/request (503 EMAIL_UNAVAILABLE). The client picks its message by `code`.",
+  "description": "A coded refusal from the auth surface: Google sign-in refused (403 unverified, 409 email held by another account), password sign-up refused (409 email held by a Google account), and (HEL-1715) email verification: POST /api/auth/email-verification/confirm (400: the three VERIFICATION_LINK_* codes), POST /api/auth/email-verification/send (403 SESSION_REQUIRED for a PAT, 409 ALREADY_VERIFIED, 429 VERIFICATION_RATE_LIMITED with Retry-After, 503 EMAIL_UNAVAILABLE, 502 EMAIL_SEND_REJECTED or EMAIL_SEND_UNKNOWN) and the beta routes (403 EMAIL_UNVERIFIED), and (HEL-1716) POST /api/auth/password-reset/confirm (400: the three RESET_LINK_* codes) and POST /api/auth/password-reset/request (503 EMAIL_UNAVAILABLE), and (HEL-2216) 403 FEATURE_OFF: a feature flag is off for the caller's account tier (today Google Sheets: the grant start and status routes, a Sheets connector create or update, a Sheets source create; shared-test-fixtures/feature-flags/sheets-feature-off.json). The client picks its message by `code`.",
   "type": "object",
   "properties": {
     "message": { "type": "string" },
@@ -25,7 +25,8 @@
         "EMAIL_UNVERIFIED",
         "RESET_LINK_EXPIRED",
         "RESET_LINK_USED",
-        "RESET_LINK_INVALID"
+        "RESET_LINK_INVALID",
+        "FEATURE_OFF"
       ]
     }
   },

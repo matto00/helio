@@ -1,9 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { registerAndLogin, registerUser } from "./support/auth";
+import { registerUser } from "./support/auth";
 import { THEMES } from "./support/hel2034-spacing";
 import {
   AUTH,
+  registerSheetsOwner,
   CSRF,
   GOOGLE_CONSENT_URL,
   SHEET_URL,
@@ -26,7 +27,7 @@ for (const vp of VIEWPORTS) {
       request,
     }) => {
       test.setTimeout(180_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `trip-${vp.name}` });
+      await registerSheetsOwner(page, request, { ...AUTH, label: `trip-${vp.name}` });
       await page.setViewportSize(vp.size);
       await createSheetsConnector(request);
       const grant = { on: false };
@@ -104,7 +105,7 @@ test.describe("HEL-514 Google Sheets source, ownership and API", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "owner-a" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "owner-a" });
     await createSheetsConnector(request);
     await page.route("**/api/google-sheets/oauth/start", (route) =>
       route.fulfill({ json: { authorizationUrl: GOOGLE_CONSENT_URL } }),
@@ -136,7 +137,7 @@ test.describe("HEL-514 Google Sheets source, ownership and API", () => {
     request,
   }) => {
     test.setTimeout(120_000);
-    await registerAndLogin(page, request, { ...AUTH, label: "disconnect" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "disconnect" });
     await createSheetsConnector(request);
     const grant = { on: true };
     await stubGoogle(page, grant);
@@ -161,7 +162,7 @@ test.describe("HEL-514 Google Sheets source, ownership and API", () => {
     page,
     request,
   }) => {
-    await registerAndLogin(page, request, { ...AUTH, label: "api" });
+    await registerSheetsOwner(page, request, { ...AUTH, label: "api" });
     const connectorId = await createSheetsConnector(request);
     const res = await request.post("/api/sources", {
       headers: CSRF,
