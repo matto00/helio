@@ -86,14 +86,17 @@ function references(sourceId: string, pipelines: number): Record<string, SourceR
   };
 }
 
-function open(source: RestSource | SqlSource, pipelines = 0) {
+// HEL-2227: the form waits for the connector list (to tell a Sheets source from plain REST), so these tests render with it loaded;
+// the two connector-label tests below pass "idle" to exercise the load itself.
+function open(source: RestSource | SqlSource, pipelines = 0, connectorsStatus = "succeeded") {
   return renderWithStore(<EditSourceSettings source={source} onClose={jest.fn()} />, {
     sources: {
       items: [source as DataSource],
       references: references(source.id, pipelines),
       referencesStatus: "succeeded",
     },
-  });
+    connectors: { items: [], status: connectorsStatus, error: null, deleteConflict: {} },
+  } as never);
 }
 
 const type = (label: string, value: string) =>
@@ -200,8 +203,10 @@ describe("EditSourceSettings (REST)", () => {
   it("shows the connector as name (kind) once the list resolves, and the id while it loads or when it is not found", async () => {
     jest
       .mocked(fetchConnectorsRequest)
-      .mockResolvedValueOnce([{ id: "conn-1", name: "Orders host", kind: "rest_api" }] as never);
-    open(restSource);
+      .mockResolvedValueOnce([
+        { id: "conn-1", name: "Orders host", kind: "rest_api", config: { authType: "none" } },
+      ] as never);
+    open(restSource, 0, "idle");
     expect(screen.getByText("conn-1")).toBeInTheDocument();
     expect(await screen.findByText("Orders host (rest_api)")).toBeInTheDocument();
     expect(screen.queryByText("conn-1")).not.toBeInTheDocument();
@@ -210,8 +215,10 @@ describe("EditSourceSettings (REST)", () => {
   it("keeps the connector id when the connector is not in the list", async () => {
     jest
       .mocked(fetchConnectorsRequest)
-      .mockResolvedValueOnce([{ id: "other", name: "Other", kind: "rest_api" }] as never);
-    open(restSource);
+      .mockResolvedValueOnce([
+        { id: "other", name: "Other", kind: "rest_api", config: { authType: "none" } },
+      ] as never);
+    open(restSource, 0, "idle");
     await waitFor(() => expect(fetchConnectorsRequest).toHaveBeenCalled());
     expect(screen.getByText("conn-1")).toBeInTheDocument();
     expect(screen.queryByText(/Other/)).not.toBeInTheDocument();

@@ -27,7 +27,14 @@ export function useEditSourceSettings(source: RestSource | SqlSource) {
     setTouched(new Set());
   }
 
-  return { state, touched, set, rebase, build: () => buildConfigPatch(source, state, touched) };
+  return {
+    state,
+    touched,
+    set,
+    rebase,
+    /** `sheets`: the source is a Google Sheets source, so `parameters` is sent as the whole map with a parsed spreadsheet id. */
+    build: (sheets = false) => buildConfigPatch(source, state, touched, sheets),
+  };
 }
 
 export type EditSourceSettingsForm = ReturnType<typeof useEditSourceSettings>;

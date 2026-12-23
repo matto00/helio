@@ -29,7 +29,7 @@ class SourceConfigEditSpec extends AnyWordSpec with Matchers with PagingRunHarne
   private def refused(r: Either[ServiceError, _]): String = r.left.toOption.get.asInstanceOf[ServiceError.BadRequest].message
 
   private def newSql(query: String = "SELECT 1 AS one"): (SourceService, DataSourceId) = {
-    val svc = new SourceService(dataSourceRepo, driver, connectorRepo = null, sqlResolveHost = ContentSourceSupport.defaultResolveHost, sqlIsBlocked = admitLocalhost)
+    val svc = new SourceService(dataSourceRepo, driver, connectorRepo = stubConnectorRepo, sqlResolveHost = ContentSourceSupport.defaultResolveHost, sqlIsBlocked = admitLocalhost)
     val cfg = SqlSourceConfigPayload("postgresql", "localhost", embeddedPostgres.getPort, "postgres", "postgres", "postgres", query, Some(JsNumber(2500)))
     (svc, DataSourceId(await(svc.createSql(SqlCreateSourceRequest("edit-sql", DataSourceKind.Sql, cfg), dummyUser)).toOption.get.source.id))
   }

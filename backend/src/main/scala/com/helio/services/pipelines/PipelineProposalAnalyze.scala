@@ -4,7 +4,7 @@ import com.helio.services.{ServiceError, SourceReadRefusal}
 import com.helio.services.sources.{ContentSourceSupport, RestEphemeral, SourceService}
 import com.helio.api.protocols.pipelines.{CreatePipelineTransactionalOutputRequest, CreatePipelineTransactionalStepRequest, OutputAnalyzeResponse, PipelineAnalyzeProposalResponse, PipelineProposal, PipelineProposalSource, ProposalRestApiConfig, RootSourceSchemaResponse}
 import com.helio.api.protocols.sources.{RestApiConfigPayload, SqlSourceConfigPayload}
-import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, InferredSchema, OutputKind, PipelineStepKind}
+import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, DataSourceKind, InferredSchema, OutputKind, PipelineStepKind, RestApiConfig}
 import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
 import com.helio.domain.connectors.{ConnectorResolveContext, ReadOnlySqlGuard, RestApiConnectorDriver, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -321,9 +321,16 @@ private[pipelines] final class PipelineProposalAnalyze(
                         RestApiConfigPayload.toDomain(ProposalRestApiConfig.toRestApiConfigPayload(payload)) match {
                           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
                           case Right(domainConfig) =>
-                            c.inferSchema(domainConfig, ConnectorResolveContext.Owned(user), unit).map {
-                              case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
-                              case Right(schema) => Right((name, toSchemaFields(schema)))
+                            // HEL-2227 D4: derived like create, before any read; no derivation wired fails closed, never reads underived.
+                            Option(sourceService).fold(Future.successful[Either[ServiceError, RestApiConfig]](Left(ServiceError.InternalError("REST source derivation not configured")))) { svc =>
+                              svc.sheetsDerivation.derive(domainConfig, user)
+                            }.flatMap {
+                              case Left(err) => Future.successful(Left(err))
+                              case Right(derived) =>
+                                c.inferSchema(derived, ConnectorResolveContext.Owned(user), unit).map {
+                                  case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
+                                  case Right(schema) => Right((name, toSchemaFields(schema)))
+                                }
                             }
                         }
                       case (None, Some(url)) =>

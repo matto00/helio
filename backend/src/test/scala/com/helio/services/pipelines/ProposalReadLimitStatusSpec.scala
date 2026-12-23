@@ -44,7 +44,7 @@ class ProposalReadLimitStatusSpec extends AnyWordSpec with Matchers with PagingR
     (host, addr) => if (host == "localhost") false else ContentSourceSupport.isBlockedAddress(addr)
 
   private lazy val ctx = new DbContext(db, db)
-  private lazy val sqlSourceService = new SourceService(dataSourceRepo, driver, connectorRepo = null, sqlResolveHost = ContentSourceSupport.defaultResolveHost, sqlIsBlocked = admitLocalhost)
+  private lazy val sqlSourceService = new SourceService(dataSourceRepo, driver, connectorRepo = stubConnectorRepo, sqlResolveHost = ContentSourceSupport.defaultResolveHost, sqlIsBlocked = admitLocalhost)
   private lazy val pipelineRepo = new PipelineRepository(ctx, dataSourceRepo)
   private lazy val pipelineService = new PipelineService(
     pipelineRepo, new PipelineStepRepository(ctx), dataSourceRepo, connector = driver, outputRepo = new OutputRepository(ctx),

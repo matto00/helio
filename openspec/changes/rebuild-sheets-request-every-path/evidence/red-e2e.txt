@@ -1,0 +1,44 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2227-range-1798011971240-50011@example.test
+  ✘  1 [dev] › e2e/hel2227-sheets-edit-range.spec.ts:24:7 › HEL-2227 Sheets source Edit settings, live › editing the Range stores the endpoint derived for the new range (11.2s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2227-sheets-edit-range.spec.ts:24:7 › HEL-2227 Sheets source Edit settings, live › editing the Range stores the endpoint derived for the new range 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('textbox', { name: 'Range' })
+    Expected string: [32m"A1:D10"[39m
+    Received: <element(s) not found>
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('textbox', { name: 'Range' })[22m
+
+
+      49 |       await page.goto(`/sources/${sourceId}`);
+      50 |       await page.getByRole("button", { name: "Edit settings" }).click();
+    > 51 |       await expect(page.getByRole("textbox", { name: "Range" })).toHaveValue("A1:D10");
+         |                                                                  ^
+      52 |       await expect(page.getByRole("textbox", { name: "Endpoint path" })).toHaveCount(0);
+      53 |       await page.getByRole("textbox", { name: "Range" }).fill("B2:E20");
+      54 |       await page.getByRole("button", { name: "Save settings" }).click();
+        at /home/matt/Development/helio/.claude/worktrees/bug/rebuild-sheets-request-everywhere/hel-2227/e2e/hel2227-sheets-edit-range.spec.ts:51:66
+
+    Error Context: test-results/hel2227-sheets-edit-range--74ad9-t-derived-for-the-new-range-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2227-sheets-edit-range--74ad9-t-derived-for-the-new-range-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2227-sheets-edit-range--74ad9-t-derived-for-the-new-range-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel2227-sheets-edit-range.spec.ts:24:7 › HEL-2227 Sheets source Edit settings, live › editing the Range stores the endpoint derived for the new range 

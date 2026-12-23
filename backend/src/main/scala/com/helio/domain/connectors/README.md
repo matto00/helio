@@ -197,7 +197,15 @@ because Google's product icons need an approval form). Its tile opens `GoogleShe
    `config {authType: "oauth2", oauthProvider: "google_sheets"}`, no credential. `GoogleSheetsConnectorRules` validates it.
 2. Source: `parameters {spreadsheetId, tab, range}` on a source of that connector; `GoogleSheetsSourceConfig.normalize`
    derives the endpoint `/spreadsheets/{id}/values/'{tab}'!{range}`, the query, `rootSelector` `values` and `rowShape`
-   `header_row` at create, so a client never chooses the request.
+   `header_row`, so a client never chooses the request. HEL-2227: `SheetsRequestDerivation` is the ONE caller of `normalize`
+   (owner-scoped connector lookup, the `googleSheets` flag, then `normalize`) and every path goes through it: source create
+   (and the inline-root create, dry run and proposal apply that call it), the config edit (`PATCH /api/data-sources/:id`),
+   `POST /api/sources/infer` and `/test` with a `connectorId`, and analyze-proposal's inline `connectorId` root. A config edit of a
+   Sheets source answers `403 FEATURE_OFF` while the flag is off (after the request checks, before any parameter check), refuses an
+   edit of a derived key (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`, `rootSelector`, `rowShape`, `pagination`,
+   `rateLimit`) with a `400` unless it equals the derived value, and rebuilds the request when `parameters` is sent (so a row whose
+   stored request disagrees is repaired by its next `parameters` edit; a tuning-only edit leaves it untouched). With no connector
+   repository wired, a `connectorId` edit, infer or test fails closed with `400`.
 3. Read-only guard: `GoogleSheetsRequestGuard` (GET, no body, no pagination, pinned base URL, `google_sheets` provider) runs
    before the token is read and again in `RestRequestComposer.composeRequest`.
 4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its

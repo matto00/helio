@@ -36,9 +36,14 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
         RestApiConfigPayload.toDomain(payload) match {
           case Left(err) => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(restConfig) =>
-            connector.inferSchema(restConfig, ConnectorResolveContext.Owned(user), unit).map {
-              case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
-              case Right(schema) => Right(toInferredSchema(schema))
+            // HEL-2227 D4: a Sheets connector's request is derived from its parameters first; a refusal (flag off, bad parameter) reads nothing.
+            sheetsDerivation.derive(restConfig, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(derived) =>
+                connector.inferSchema(derived, ConnectorResolveContext.Owned(user), unit).map {
+                  case Left(err)     => Left(SourceReadRefusal.connectorFailure(err))
+                  case Right(schema) => Right(toInferredSchema(schema))
+                }
             }
         }
       case (None, Some(_)) =>
@@ -71,7 +76,11 @@ private[sources] trait SourceInferTestOps { self: SourceService =>
         RestApiConfigPayload.toDomain(payload) match {
           case Left(err)         => Future.successful(Left(ServiceError.BadRequest(err)))
           case Right(restConfig) =>
-            ConnectionTest.run(connector, restConfig, ConnectorResolveContext.Owned(user)).map(r => Right(r.copy(error = r.error.map(ConnectionTest.restUserFacing))))
+            sheetsDerivation.derive(restConfig, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(derived) =>
+                ConnectionTest.run(connector, derived, ConnectorResolveContext.Owned(user)).map(r => Right(r.copy(error = r.error.map(ConnectionTest.restUserFacing))))
+            }
         }
       case (None, Some(_)) =>
         RestEphemeral.from(payload) match {

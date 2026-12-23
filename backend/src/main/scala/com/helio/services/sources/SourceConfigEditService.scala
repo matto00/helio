@@ -28,7 +28,9 @@ final class SourceConfigEditService(
     auditService:   AuditService,
     sqlResolveHost: String => Try[Array[InetAddress]],
     sqlIsBlocked:   (String, InetAddress) => Boolean,
-    sqlRowsClaim:   SqlRowsClaim
+    sqlRowsClaim:   SqlRowsClaim,
+    // HEL-2227 D1: the one Sheets derivation (never null: a wiring with no connector repository fails a connector-backed REST edit closed).
+    derivation:     SheetsRequestDerivation
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
 
@@ -45,7 +47,7 @@ final class SourceConfigEditService(
             dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
               case Some(source) =>
-                plan(source, req.name.map(_.trim).getOrElse(source.name), cfg) match {
+                plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
                   case Left(err)   => Future.successful(Left(err))
                   case Right(plan) => apply(plan, user, unit)
                 }
@@ -53,25 +55,63 @@ final class SourceConfigEditService(
         }
     }
 
-  private def plan(source: DataSource, newName: String, patch: JsObject): Either[ServiceError, Plan] = {
+  private def plan(source: DataSource, newName: String, patch: JsObject, user: AuthenticatedUser): Future[Either[ServiceError, Plan]] = {
     val now = Instant.now()
     source match {
       case r: RestSource =>
+        // Step 1 (request checks): key allowlist, overlay on the stored config, decode, the create rules. Then the Sheets rules (D2).
         edit[RestApiConfigPayload](patch, RestEditable, RestApiConfigPayload.fromDomain(r.config)).flatMap { case (payload, changed) =>
-          SourceConfigValidation.rest(payload).left.map(ServiceError.BadRequest(_)).map { config =>
-            Plan(r.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(RestShaping), changed.exists(WarningKeys))
-          }
+          SourceConfigValidation.rest(payload).left.map(ServiceError.BadRequest(_)).map(config => config -> changed)
+        } match {
+          case Left(err)                => Future.successful(Left(err))
+          case Right((config, changed)) => planRest(r, newName, patch, config, changed, user, now)
         }
       case s: SqlSource =>
-        edit[SqlSourceConfigPayload](patch, SqlEditable, SqlSourceConfigPayload.fromDomain(s.config)).flatMap { case (payload, changed) =>
+        Future.successful(edit[SqlSourceConfigPayload](patch, SqlEditable, SqlSourceConfigPayload.fromDomain(s.config)).flatMap { case (payload, changed) =>
           SourceConfigValidation.sql(payload, sqlResolveHost, sqlIsBlocked).map { config =>
             Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false)
           }
-        }
-      case _: BigQuerySource => Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
-      case _ => Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources"))
+        })
+      case _: BigQuerySource => Future.successful(Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source")))
+      case _ => Future.successful(Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources")))
     }
   }
+
+  private def restPlan(r: RestSource, newName: String, config: RestApiConfig, changed: Vector[String], now: Instant): Plan =
+    Plan(r.copy(name = newName, config = config, updatedAt = now), changed, changed.exists(RestShaping), changed.exists(WarningKeys))
+
+  /** HEL-2227 D2: a plain REST source is planned as before; a Sheets source is refused while the flag is off (on EVERY edit that passed step 1,
+   *  before any parameter validation or derivation), and derived when the patch names `parameters` or a derived key. */
+  private def planRest(r: RestSource, newName: String, patch: JsObject, config: RestApiConfig, changed: Vector[String], user: AuthenticatedUser, now: Instant): Future[Either[ServiceError, Plan]] =
+    derivation.lookup(config, user).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(Some(c)) if GoogleSheetsSourceConfig.isSheetsConnector(c) =>
+        derivation.requireFlag(user).map {
+          case Left(refusal) => Left(refusal)
+          case Right(())     => planSheets(r, newName, patch, config, changed, c, now)
+        }
+      case Right(_) => Future.successful(Right(restPlan(r, newName, config, changed, now)))
+    }
+
+  private def planSheets(r: RestSource, newName: String, patch: JsObject, config: RestApiConfig, changed: Vector[String], connector: Connector, now: Instant): Either[ServiceError, Plan] =
+    if (!patch.fields.keys.exists(k => k == "parameters" || DerivedKeys(k)))
+      Right(restPlan(r, newName, config, changed, now)) // tuning-only: the stored request is kept byte for byte
+    else
+      derivation.deriveFor(config, connector).flatMap { derived =>
+        val merged  = payloadJson(config)
+        val wanted  = payloadJson(derived)
+        val stored  = payloadJson(r.config)
+        patch.fields.keys.toVector.sorted.find(k => DerivedKeys(k) && merged.fields.get(k) != wanted.fields.get(k)) match {
+          case Some(k) =>
+            Left(ServiceError.BadRequest(s"$k is derived from parameters on a Google Sheets source; change spreadsheetId, tab or range instead"))
+          case None =>
+            // D3: the keys whose derived value differs from the stored one count as changed too, so a repair re-infers and is audited.
+            val all = (changed ++ RestEditable.filter(k => wanted.fields.get(k) != stored.fields.get(k))).distinct.sorted
+            Right(restPlan(r, newName, derived, all, now))
+        }
+      }
+
+  private def payloadJson(config: RestApiConfig): JsObject = RestApiConfigPayload.fromDomain(config).toJson.asJsObject
 
   /** Steps 2-5 of D2: key allowlist, overlay on the stored payload, decode (a type error names the offending key, never a 500). Returns
    *  the merged payload and the names of the keys whose value actually differs from the stored one. */
@@ -140,6 +180,9 @@ object SourceConfigEditService {
   private val NotNullable: Set[String]  = Set("endpoint", "method", "query")
   private val RestShaping: Set[String]  = Set("endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters", "rowShape")
   private val WarningKeys: Set[String]  = Set("pagination", "rowCap")
+  /** HEL-2227 D2: the keys `GoogleSheetsSourceConfig.normalize` derives; a Sheets source's edit may not set them to anything else. */
+  private val DerivedKeys: Set[String]  =
+    Set("endpoint", "method", "queryParams", "body", "bodyContentType", "rootSelector", "rowShape", "pagination", "rateLimit")
 
   /** The very formats create decodes its body with, so an edit can never read a config differently than create does. */
   private object Formats extends DataSourceProtocol
