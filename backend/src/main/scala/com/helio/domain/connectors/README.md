@@ -203,7 +203,8 @@ because Google's product icons need an approval form). Its tile opens `GoogleShe
 4. Token wiring: `GoogleSheetsTokenWiring.build` makes the ONE provider of the process (`Main`); the driver gets its
    `ConnectorTokenSource` adapter and `ApiRoutes`/`GoogleSheetsWiring` the same provider.
 5. Row shape: `RowShape.HeaderRow` (`header_row`) in `RestRowShape`: the first array names the columns, later arrays are
-   rows, short rows pad with null, a missing last selector segment is zero rows. Not combinable with pagination.
+   rows, short rows pad with null, a `""` row cell (Google's blank cell inside a row) reads as null in inference, preview and
+   run reads alike, a missing last selector segment is zero rows. Not combinable with pagination.
    The row seam is `RestRootSelector.bounded(json, selector, shape, maxRows)`, returning a `RowsRead`: the rows built (at most
    `maxRows`) and the reply's own row count; `RestRootSelector.read(json, config)` picks the limit for a config's own reads
    (inference, preview): the source's `rowCap` (default 1,000; a stored value out of range is a read-limit error, never clamped),

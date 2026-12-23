@@ -12,8 +12,9 @@ import scala.collection.immutable.VectorMap
  *  `HeaderRow`: the value is an array of arrays; the first array names the columns and each later array is one row object keyed by them. A
  *  header cell that is a string is used trimmed; a number or boolean is used as its plain text (`2024` is `"2024"`, `1E+3` is `"1000"`);
  *  `null`, an object or an array is invalid; every name must be non-empty and unique. A missing trailing cell in a row is `null`; a cell past
- *  the last column is ignored. An empty array, or a header row with no cells, is zero rows. Cells keep their JSON type, so the schema
- *  inference types each column. The messages name the problem only, never a cell value.
+ *  the last column is ignored. HEL-518: a cell that is exactly `""` (how Google sends a blank cell inside a row) is `null` too, so a column with
+ *  a blank is nullable and keeps the type of its other cells; whitespace-only text is kept. An empty array, or a header row with no cells, is
+ *  zero rows. Other cells keep their JSON type, so the schema inference types each column. The messages name the problem only, never a cell value.
  *
  *  HEL-2203: nothing is built before it is bounded (see [[SourceReadLimits]]'s header-row limits, checked in the order of [[headerRow]]), and
  *  only the first `maxRows` rows are built; the reply's row count is still reported. */
@@ -78,7 +79,14 @@ private[connectors] object RestRowShape {
   /** A `VectorMap` keeps the sheet's column order and hashes its keys, so a row of many columns is not built or looked up in quadratic time. */
   private def shaped(columns: Vector[String], row: JsValue): JsValue = {
     val cells = row.asInstanceOf[JsArray].elements
-    JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> cells.lift(i).getOrElse(JsNull) }))
+    JsObject(VectorMap.from(columns.iterator.zipWithIndex.map { case (name, i) => name -> blankAsNull(cells.lift(i).getOrElse(JsNull)) }))
+  }
+
+  /** HEL-518: Google sends a blank cell inside a row as `""` (and omits trailing blanks), so the exact empty string is a table cell with nothing
+   *  in it and reads as `null`. Whitespace is a value someone typed and is kept. It replaces one value with the shared `JsNull`: nothing is built. */
+  private def blankAsNull(cell: JsValue): JsValue = cell match {
+    case JsString("") => JsNull
+    case other        => other
   }
 
   private def names(cells: Vector[JsValue]): Either[String, Vector[String]] =
