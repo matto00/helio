@@ -14,7 +14,10 @@ source the editable keys SHALL be `pagination`, `rateLimit`, `rowCap`, `maxRespo
 `rowCap`, `query` and `tlsMode` (HEL-1864: the one editable connection field). A key absent from `config` SHALL keep its
 stored value. An explicit `null` on an optional key SHALL clear it, so a cleared `rowCap`, `maxResponseBytes`,
 `pagination` or `rateLimit` falls back to its default and a cleared `tlsMode` falls back to `verify`. The next run of any
-pipeline reading the source SHALL use the new config.
+pipeline reading the source SHALL use the new config. A source on a Google Sheets connector is the exception (see
+`google-sheets-source`): its request fields (`endpoint`, `method`, `queryParams`, `body`, `bodyContentType`,
+`rootSelector`, `rowShape`, `pagination`, `rateLimit`) are derived from its `parameters`, so a patch naming `parameters`
+stores the request the merged parameters derive, and a patch setting a derived field to another value is a `400`.
 
 #### Scenario: Adding pagination to an existing REST source
 
@@ -50,6 +53,10 @@ guard. A failure SHALL be a `400` whose message names the field, SHALL write not
 A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
 `password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
 than `rest_api` or `sql` SHALL be a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
+For a source on a Google Sheets connector the merged `parameters` SHALL also be validated as create validates them
+(only when the patch names `parameters` or a derived field), and the googleSheets flag SHALL be checked after the rules above and before that parameter validation: while it
+is off for the caller every config edit of such a source that passes the rules above is a `403 FEATURE_OFF` that writes
+nothing and derives nothing.
 
 #### Scenario: Out-of-range row cap is refused
 
@@ -95,7 +102,9 @@ schema with the new config. On success the stored inferred schema SHALL be repla
 stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit that changes
 only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source. A response to
 a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`; a
-PATCH without `config` SHALL return the data source as before.
+PATCH without `config` SHALL return the data source as before. For a source on a Google Sheets connector the edit SHALL
+also count as data-shaping (re-infer, and name the changed request fields in the audit) whenever the derived request it
+stores differs from the stored request, even when the patch's own values equal the stored ones.
 
 #### Scenario: Endpoint change re-infers
 
@@ -122,6 +131,12 @@ PATCH without `config` SHALL return the data source as before.
 
 - **WHEN** the owner patches only a SQL source's `tlsMode`
 - **THEN** no connection is made to the database and the response has neither `inferredSchema` nor `fetchError`
+
+#### Scenario: Repairing a Sheets source whose request disagrees
+
+- **WHEN** a Sheets source's stored endpoint disagrees with its stored `parameters`, and the owner patches
+  `parameters` with the same stored value
+- **THEN** the stored endpoint becomes the derived one, the schema is re-inferred, and the audit names `endpoint`
 
 ### Requirement: A paging or row-cap edit clears a stale paging warning
 
@@ -172,7 +187,13 @@ warning while `tlsMode` is `insecure`. On save the client SHALL send exactly the
 with a cleared optional field sent as `null`; saving an untouched form SHALL send no request. Before saving any
 data-shaping change, the UI SHALL ask for confirmation that says the source is re-read and its column types re-detected,
 and, when pipelines read the source, how many. A returned `fetchError` SHALL be shown, and a `400` message SHALL be shown
-on the form.
+on the form. For a `rest_api` source on a Google Sheets connector (connector config `authType: "oauth2"` with
+`oauthProvider: "google_sheets"`) the REST form SHALL instead offer Spreadsheet (an ID or a Sheets URL), Tab and Range,
+prefilled from the stored `parameters`, plus `rowCap` and `maxResponseBytes`, and SHALL NOT offer the derived request
+fields or headers; a changed Spreadsheet, Tab or Range SHALL be sent as the whole stored `parameters` map with those keys
+replaced and is data-shaping. While the connector list is still loading the form SHALL show a loading state and no
+editable request controls. A Spreadsheet value that is neither an ID nor a Sheets URL SHALL be shown as a field error
+and nothing sent.
 
 #### Scenario: Save sends only changed keys
 
@@ -206,3 +227,9 @@ on the form.
 - **WHEN** the owner opens Edit settings on an `insecure` SQL source, which shows the warning, turns verification on and
   saves
 - **THEN** the PATCH body is `{config: {tlsMode: "verify"}}`, no re-read confirmation is shown, and the warning is gone
+
+#### Scenario: Editing a Sheets source's range
+
+- **WHEN** the owner opens Edit settings on a Sheets source, changes Range to `A1:D20`, and confirms the re-read
+- **THEN** the PATCH body is `{config: {parameters: {<stored parameters with range "A1:D20">}}}`, no endpoint, query or
+  root selector control is shown, and the stored endpoint afterwards is the one derived for `A1:D20`
