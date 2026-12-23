@@ -39,7 +39,8 @@ the old specs on a busier machine; with the D4 warm-up it measured 0.23 to 0.24 
 Design D6 asked for a second forked sbt JVM running a CPU-heavy spec. Two sbt servers cannot run in one build directory at
 once (the second connects to the first), and a second tree would have meant a full recompile of its own, so the load was four
 busy-loop shell processes at `nice -n 19` (exact PIDs 3645435, 3645436, 3645437, 3645438, all stopped by PID after the run;
-none left). Because the load runs at the lowest priority it takes only idle CPU, so this is a weak load test; the figures are
+none left). sbt also ran at `nice -n 19`, so the loops competed with it equally, but four loops on a 12-thread machine leave
+most cores free, so this is a weak load test; the figures are
 reported as measured and the CI attempts (task 2.13) are the real check. Five specs in one sbt run: 30 tests passed, ratios in
 the table above, maximum 0.24.
 
@@ -77,5 +78,26 @@ there with the new helper and does not use it; no shared cause seen.
 
 ## CI attempts (task 2.13)
 
-To be filled after the PR exists: the `MEASURED ... ratio` lines of at least two attempts and the backend legs' wall time
-before and after. Every ratio above 0.6 is an escalation before merge.
+The `MEASURED ... ratio` lines of each attempt are extracted from the four backend job logs by `grep -o` (no other log
+line kept) into `ci-attempt<N>-ratios.txt`. Rule: every ratio at most 0.6, else an escalation before merge.
+
+Attempt 1 (PR #1568, run 51355724800, head of the archive commit, all checks green): all 12 probes 0.04 to 0.13, worst
+draft save and preview frame row at 0.13. The CI baseline (one `HashMap` of 16,000 names) measured 1170 to 1710 ms, two to
+three times the local 530 to 600 ms, while the ratios fell: the runner's inflation hits both sides, as intended.
+
+The final-gate skeptic's contended local run (sbt pinned to 2 cores, busy loops pinned to their SMT siblings; raw output in
+the run's evidence, `skeptic-final/pinned-contended.txt`) showed the same: baseline 930 to 1110 ms, worst ratio 0.18.
+
+Backend legs, job wall time (start to completion, including setup):
+
+| Leg | main at 4f50199c2 (run 51332245750) | PR attempt 1 |
+| -- | -- | -- |
+| backend (0) | 11m23s | 8m55s |
+| backend (1) | 12m34s | 12m12s |
+| backend (2) | 11m44s | 10m24s |
+| backend (3) | 11m26s | 10m39s |
+
+No increase measurable against the run-to-run spread; ci-sbt's deadline is per sbt invocation, and no leg came near it.
+
+Attempt 2 is the CI run of the commit that adds this record. Committing its figures would start a third run, so they are
+checked against the same rule before merge and posted as a comment on PR #1568.

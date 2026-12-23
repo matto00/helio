@@ -20,4 +20,4 @@
 - [x] 2.10 Loaded run (D6): the five specs beside a second forked JVM, both nice -n 19; commit raw output. Done with four nice -n 19 busy-loop processes instead of a second sbt JVM (see measurements.md)
 - [x] 2.11 Write measurements.md (green, loaded, pre-fix ratios per probe) and mutations.md (one row per probe)
 - [x] 2.12 Run the `com.helio.api.routes.pipelines` and `com.helio.api.routes.sources` packages in shards; report HEL-2249 overlap if seen. Seen: `DataSourceRoutesRowsAppendSpec` fails in the sources package run (HEL-2249); no shared cause with this change
-- [ ] 2.13 After the PR exists: copy the CI ratios and backend leg wall times of two attempts into measurements.md; check D2's green rule
+- [x] 2.13 After the PR exists: copy the CI ratios and backend leg wall times of two attempts into measurements.md; check D2's green rule
