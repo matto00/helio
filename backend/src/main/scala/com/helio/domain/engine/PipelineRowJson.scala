@@ -20,7 +20,8 @@ object PipelineRowJson {
    *  serialization (run service result publication, expression-evaluator
    *  inputs). */
   def rowToJsMap(row: Row): Map[String, JsValue] =
-    row.map { case (k, v) => k -> anyToJsValue(v) }
+    // HEL-2234: `transform` rewrites the values in place (one pass, same field order `map` gave); `row.map` rebuilds a hashed map, quadratic for names with one hash code.
+    row.transform((_, v) => anyToJsValue(v))
 
   /** Convert an engine row's typed value (anything that lands in the
    *  `Map[String, Any]`) to a JsValue. */
@@ -45,7 +46,7 @@ object PipelineRowJson {
     // Must come before the catch-all; recurses so any nested value gets the
     // same treatment. Behaviour for every existing scalar case above is
     // unchanged.
-    case m: Map[String, Any] @unchecked => JsObject(m.map { case (k, v) => k -> anyToJsValue(v) })
+    case m: Map[String, Any] @unchecked => JsObject(m.transform((_, v) => anyToJsValue(v)))
     case _                        => JsString(v.toString)
   }
 

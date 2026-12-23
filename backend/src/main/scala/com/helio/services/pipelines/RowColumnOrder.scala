@@ -1,15 +1,14 @@
 package com.helio.services.pipelines
 
-import com.helio.domain.engine.{ColumnPositions, DistinctNames}
+import com.helio.domain.engine.{ColumnPositions, DistinctNames, LinkedNameMap}
 import spray.json.{JsObject, JsValue}
 
 import java.util.{HashSet => JHashSet}
-import scala.collection.immutable.VectorMap
 import scala.jdk.CollectionConverters._
 
 /** HEL-1705 H: the one rule that orders a stored row's keys on every rows read path. `node_snapshots.data` and
  *  `node_payload_history.rows` are JSONB and spray-json parses an object into a `TreeMap`, so a parsed row's keys are
- *  alphabetical, never the Output's order. A row is rewritten as a `VectorMap`-backed `JsObject` (which `compactPrint`
+ *  alphabetical, never the Output's order. A row is rewritten as an insertion-ordered (`LinkedNameMap`-backed) `JsObject` (which `compactPrint`
  *  iterates in insertion order): the Output's schema names the row has, then every other key in ascending code-point order.
  *  `columns` follows the same rule over a whole page.
  *
@@ -23,7 +22,7 @@ object RowColumnOrder {
   def orderRow(schemaNames: Vector[String], row: JsObject): JsObject = orderWith(new ColumnPositions(schemaNames), row)
 
   private def orderWith(positions: ColumnPositions, row: JsObject): JsObject =
-    JsObject(VectorMap[String, JsValue](positions.order(row.fields): _*))
+    JsObject(LinkedNameMap.from[String, JsValue](positions.order(row.fields))) // HEL-2234: same insertion order as the `VectorMap` it replaces, built in one pass for same-hash names
 
   /** The schema names present in at least one row (every schema name when there are no rows), then the other keys seen. */
   def columns(schemaNames: Vector[String], rows: Iterable[JsObject]): Vector[String] =

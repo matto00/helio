@@ -1,0 +1,238 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WideRowConsumersSameHashSpec:
+[info] PivotStep (P1)
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 1): 520 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 1): 730 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 2): 570 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns (run 3): 450 ms CPU
+MEASURED P1 pivot row build, 16,000 same-hash value columns: ratio 1.00 (request 450 ms, hashed map 450 ms, allowance 0.25)
+[info] - should build one row of 16,000 same-hash value columns in a fraction of a hashed map of those names *** FAILED ***
+[info]   P1 pivot row build, 16,000 same-hash value columns: the request cost 450 ms of CPU, ratio 1.00 of one hashed map of its names (450 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 1): 510 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 1): 70 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 2): 530 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 2): 60 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values, hashed map of the names (run 3): 470 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values (run 3): 20 ms CPU
+MEASURED P1 control, pivot over 16,000 ordinary values: ratio 0.04 (request 20 ms, hashed map 470 ms, allowance 0.80)
+[info] - should control: the same pivot over 16,000 ordinary values stays far below the same baseline
+[info] JsonTextLength.ofRow (P2)
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 1): 630 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 2): 480 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 2): 590 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns, hashed map of the names (run 3): 470 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns (run 3): 610 ms CPU
+MEASURED P2 ofRow, 16,000 same-hash columns: ratio 1.28 (request 590 ms, hashed map 460 ms, allowance 0.25)
+[info] - should measure a 16,000-column same-hash row in a fraction of a hashed map of its names *** FAILED ***
+[info]   P2 ofRow, 16,000 same-hash columns: the request cost 590 ms of CPU, ratio 1.28 of one hashed map of its names (460 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 1): 470 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 1): 20 ms CPU
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 2): 450 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 2): 10 ms CPU
+MEASURED P2 control, 16,000 ordinary columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P2 control, 16,000 ordinary columns (run 3): 10 ms CPU
+MEASURED P2 control, 16,000 ordinary columns: ratio 0.02 (request 10 ms, hashed map 450 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] PipelineRowJson.rowToJsMap (P3)
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 1): 470 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 1): 610 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 2): 590 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns (run 3): 590 ms CPU
+MEASURED P3 rowToJsMap, 16,000 same-hash columns: ratio 1.31 (request 590 ms, hashed map 450 ms, allowance 0.25)
+[info] - should convert a 16,000-column same-hash row in a fraction of a hashed map of its names *** FAILED ***
+[info]   P3 rowToJsMap, 16,000 same-hash columns: the request cost 590 ms of CPU, ratio 1.31 of one hashed map of its names (450 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 1): 0 ms CPU
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 2): 460 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 2): 0 ms CPU
+MEASURED P3 control, 16,000 ordinary columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P3 control, 16,000 ordinary columns (run 3): 10 ms CPU
+MEASURED P3 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 450 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] OutputSummaryReducer.groupAndAggregate (P5)
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 1): 480 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 1): 2100 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 2): 490 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 2): 2000 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts, hashed map of the names (run 3): 500 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts (run 3): 1990 ms CPU
+MEASURED P5 groupAndAggregate, 16,000 same-hash cell texts: ratio 4.15 (request 1990 ms, hashed map 480 ms, allowance 0.25)
+[info] - should group 16,000 rows whose cell texts share one hash code in a fraction of a hashed map of those texts *** FAILED ***
+[info]   P5 groupAndAggregate, 16,000 same-hash cell texts: the request cost 1990 ms of CPU, ratio 4.15 of one hashed map of its names (480 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 1): 510 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 1): 30 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 2): 530 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 2): 20 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts, hashed map of the names (run 3): 540 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts (run 3): 20 ms CPU
+MEASURED P5 control, 16,000 ordinary cell texts: ratio 0.04 (request 20 ms, hashed map 510 ms, allowance 0.80)
+[info] - should control: ordinary cell texts
+[info] InsightContextBuilder.pack (P6)
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 1): 550 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 1): 950 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 2): 600 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 2): 700 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns, hashed map of the names (run 3): 490 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns (run 3): 740 ms CPU
+MEASURED P6 insight head row, 16,000 same-hash columns: ratio 1.43 (request 700 ms, hashed map 490 ms, allowance 0.25)
+[info] - should build a head row of 16,000 same-hash columns in a fraction of a hashed map of those names *** FAILED ***
+[info]   P6 insight head row, 16,000 same-hash columns: the request cost 700 ms of CPU, ratio 1.43 of one hashed map of its names (490 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 1): 500 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 1): 40 ms CPU
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 2): 500 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 2): 30 ms CPU
+MEASURED P6 control, 16,000 ordinary columns, hashed map of the names (run 3): 490 ms CPU
+MEASURED P6 control, 16,000 ordinary columns (run 3): 30 ms CPU
+MEASURED P6 control, 16,000 ordinary columns: ratio 0.06 (request 30 ms, hashed map 490 ms, allowance 0.80)
+[info] - should control: ordinary column names
+[info] SampleRowJson.encode (P7)
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 1): 510 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 1): 610 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 2): 480 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 2): 600 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns, hashed map of the names (run 3): 500 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns (run 3): 600 ms CPU
+MEASURED P7 SampleRowJson.encode, 16,000 same-hash columns: ratio 1.25 (request 600 ms, hashed map 480 ms, allowance 0.25)
+[info] - should encode a 16,000-column same-hash row in a fraction of a hashed map of its names *** FAILED ***
+[info]   P7 SampleRowJson.encode, 16,000 same-hash columns: the request cost 600 ms of CPU, ratio 1.25 of one hashed map of its names (480 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 1): 490 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 1): 10 ms CPU
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 2): 490 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 2): 0 ms CPU
+MEASURED P7 control, 16,000 ordinary columns, hashed map of the names (run 3): 490 ms CPU
+MEASURED P7 control, 16,000 ordinary columns (run 3): 0 ms CPU
+MEASURED P7 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 490 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] RowConversionSitesGuardSpec:
+[info] the engine-row to JSON conversions
+[info] - should in services/pipelines/RunExecutorSuccessOps.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/pipelines/RunSucceededWritesChain.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/pipelines/PipelineRunPreview.scala make 2 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/pipelines/PipelineRunQueries.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/pipelines/PipelineRunBackfill.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/alerts/HistoryBaseline.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in infrastructure/persistence/sources/DataSourceWriteBackOps.scala make 1 conversion(s) with `PipelineRowJson.rowToJsMap(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in services/sources/SampleRowJson.scala make 1 conversion(s) with `row.transform(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> encodeValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should in domain/engine/PipelineRowJson.scala make 2 conversion(s) with `.transform(` and rebuild no map *** FAILED ***
+[info]   Some(".map { case (k, v) => k -> anyToJsValue(v)") was not empty (RowConversionSitesGuardSpec.scala:40)
+[info] - should keep JsonTextLength.ofRow free of any row rebuild *** FAILED ***
+[info]   "package com.helio.domain.engine
+[info]   
+[info]   import com.helio.domain.engine.PipelineRowJson.Row
+[info]   import spray.json._
+[info]   
+[info]   /** HEL-1679 (design.md D1): the exact size of a value's `compactPrint` text, computed WITHOUT building that text. The snapshot write uses it to close
+[info]    *  a batch by rendered size and the run path to refuse a row that would render past the per-run share, so neither has to render first to find out.
+[info]    *  It mirrors spray-json's printer; `JsonTextLengthSpec` asserts equality with `compactPrint` over adversarial values, so a printer change fails CI. */
+[info]   object JsonTextLength {
+[info]   
+[info]     /** `chars` is `compactPrint.length` (UTF-16 code units); `utf8Bytes` is `compactPrint.getBytes(UTF_8).length`. */
+[info]     final case class Size(chars: Long, utf8Bytes: Long) {
+[info]       def +(other: Size): Size = Size(chars + other.chars, utf8Bytes + other.utf8Bytes)
+[info]     }
+[info]   
+[info]     private val Zero = Size(0L, 0L)
+[info]   
+[info]     /** Both sizes of `v`'s `compactPrint`. */
+[info]     def of(v: JsValue): Size = v match {
+[info]       case JsNull       => ascii(4)
+[info]       case JsTrue       => ascii(4)
+[info]       case JsFalse      => ascii(5)
+[info]       case JsNumber(n)  => ascii(n.toString.length)
+[info]       case JsString(s)  => string(s)
+[info]       case JsArray(els) =>
+[info]         // `[` + elements + (n - 1) commas + `]`
+[info]         els.foldLeft(ascii(2 + math.max(0, els.size - 1)))((acc, e) => acc + of(e))
+[info]       case JsObject(fields) =>
+[info]         // `{` + `key:value` pairs + (n - 1) commas + `}`; a pair adds the colon
+[info]         fields.foldLeft(ascii(2 + math.max(0, fields.size - 1))) { case (acc, (k, e)) => acc + string(k) + ascii(1) + of(e) }
+[info]     }
+[info]   
+[info]     /** `compactPrint.length` of `v`. */
+[info]     def chars(v: JsValue): Long = of(v).chars
+[info]   
+[info]     /** `compactPrint.getBytes(UTF_8).length` of `v`. */
+[info]     def utf8Bytes(v: JsValue): Long = of(v).utf8Bytes
+[info]   
+[info]     /** `compactPrint.length` of an engine row converted through [[PipelineRowJson.anyToJsValue]] (the conversion the writes use). One row's JSON structure
+[info]      *  is alive at a time; its strings are shared, and no text is built. */
+[info]     def ofRow(row: Row): Long = chars(JsObject(row.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) }))
+[info]   
+[info]     private def ascii(n: Int): Size = Size(n.toLong, n.toLong)
+[info]   
+[info]     /** A JSON string: quotes, the escapes spray's printer writes (`"`, `\`, `\b \f \n \r \t`, `\u00XX` for other controls below 0x20), and the
+[info]      *  UTF-8 width of every other character (a surrogate pair is 4 bytes, a lone surrogate encodes as `?`, 1 byte). */
+[info]     private def string(s: String): Size = {
+[info]       var chars = 2L
+[info]       var bytes = 2L
+[info]       var i     = 0
+[info]       val n     = s.length
+[info]       while (i < n) {
+[info]         val c = s.charAt(i)
+[info]         if (c == '"' || c == '\\' || c == '\b' || c == '\f' || c == '\n' || c == '\r' || c == '\t') { chars += 2; bytes += 2 }
+[info]         else if (c < 0x20) { chars += 6; bytes += 6 }
+[info]         else if (c < 0x80) { chars += 1; bytes += 1 }
+[info]         else if (c < 0x800) { chars += 1; bytes += 2 }
+[info]         else if (Character.isHighSurrogate(c) && i + 1 < n && Character.isLowSurrogate(s.charAt(i + 1))) { chars += 2; bytes += 4; i += 1 }
+[info]         else if (Character.isSurrogate(c)) { chars += 1; bytes += 1 }
+[info]         else { chars += 1; bytes += 3 }
+[info]         i += 1
+[info]       }
+[info]       Size(chars, bytes)
+[info]     }
+[info]   }
+[info]   " included substring "row.map" (RowConversionSitesGuardSpec.scala:46)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RowColumnOrderSameHashSpec:
+[info] RowColumnOrder.orderRow (P4)
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 1): 530 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 1): 1790 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 2): 470 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 2): 1650 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 3): 450 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 3): 1680 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns: ratio 3.67 (request 1650 ms, hashed map 450 ms, allowance 0.25)
+[info] - should order a 16,000-column same-hash row in a fraction of a hashed map of its names *** FAILED ***
+[info]   P4 orderRow, 16,000 same-hash columns: the request cost 1650 ms of CPU, ratio 3.67 of one hashed map of its names (450 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 1): 460 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 1): 20 ms CPU
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 2): 470 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 2): 10 ms CPU
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 3): 480 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 3): 0 ms CPU
+MEASURED P4 control, 16,000 ordinary columns: ratio 0.00 (request 0 ms, hashed map 460 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] [hel1468-guard] ScalaTest summary: failed=17 aborted=0 unreadable=0
+[info] Run completed in 42 seconds, 804 milliseconds.
+[info] Total number of tests run: 24
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 7, failed 17, canceled 0, ignored 0, pending 0
+[info] *** 17 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.RowConversionSitesGuardSpec
+[error] 	com.helio.domain.engine.WideRowConsumersSameHashSpec
+[error] 	com.helio.services.pipelines.RowColumnOrderSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 44 s, cache 93%, 27 disk cache hits, 2 onsite tasks

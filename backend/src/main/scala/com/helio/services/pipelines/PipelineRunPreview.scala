@@ -199,7 +199,7 @@ private[pipelines] final class PipelineRunPreview(
                     retain = Set(RootKey(selectedRoot._1)), ownerUserId = Some(pipeline.ownerId.value))
                   .map { outcome =>
                     val allJsRows = outcome.rows.map { rowMap =>
-                      JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+                      JsObject(PipelineRowJson.rowToJsMap(rowMap))
                     }.toVector
                     val (previewRows, totalCount, rowsTruncated) = RunResultResponse.preview(allJsRows)
                     val (truncated, availableRowCount, notice, truncatedReads) =
@@ -286,7 +286,7 @@ private[pipelines] final class PipelineRunPreview(
                           // target step IS the trunk's own terminal step.
                           val targetRows = outcome.nodeOutcomes.get(StepKey(target.id.value)).map(_.rows).getOrElse(outcome.rows)
                           val allJsRows = targetRows.map { rowMap =>
-                            JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+                            JsObject(PipelineRowJson.rowToJsMap(rowMap))
                           }.toVector
                           val (previewRows, totalCount, rowsTruncated) = RunResultResponse.preview(allJsRows)
                           val (truncated, availableRowCount, notice, truncatedReads) =

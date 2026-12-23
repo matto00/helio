@@ -30,5 +30,5 @@ object SampleRowJson {
     case other => throw new UnsupportedValue(other.getClass.getName)
   }
 
-  def encode(row: Row): JsObject = JsObject(row.map { case (k, v) => k -> encodeValue(v) })
+  def encode(row: Row): JsObject = JsObject(row.transform((_, v) => encodeValue(v))) // HEL-2234: in place, linear for same-hash names
 }

@@ -88,7 +88,7 @@ private[pipelines] trait RunSucceededWritesChain { this: PipelineRunSucceededWri
                 val nodeJsRows =
                   if (outcome.rows eq resultRows) jsRows
                   else outcome.rows.map { rowMap =>
-                    JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+                    JsObject(PipelineRowJson.rowToJsMap(rowMap))
                   }.toVector
                 val (nodeStepIdOpt, explicitRootIdOpt) = nodeKey match {
                   case StepKey(sid) => (Some(sid), None)

@@ -4,7 +4,9 @@ import com.helio.domain.model.{DataFieldType, InferredField, InferredSchema}
 import spray.json._
 
 import java.nio.charset.StandardCharsets
+import java.util.{HashMap => JHashMap}
 import scala.collection.mutable
+import scala.jdk.CollectionConverters._
 
 object SchemaInferenceEngine {
 
@@ -196,9 +198,12 @@ object SchemaInferenceEngine {
   // dotted keys the stored rows do not have. HEL-1424: nullability is computed here as
   // `presentNonNullCount < objects.size` (JsNull or absent counts as null), mirroring `inferFromObjects`.
   def inferShallowFromJsObjects(objects: Vector[JsObject]): Seq[InferredField] = {
-    val accByKey = objects.foldLeft(Map.empty[String, PathAcc]) { (acc, obj) =>
-      obj.fields.foldLeft(acc) { case (m, (key, value)) =>
-        val prior = m.getOrElse(key, PathAcc(None, presentNonNullCount = 0))
+    // HEL-2234: the accumulators sit in a `java.util` map (a crowded bin becomes a tree), not a Scala immutable one, which is quadratic for a pivot's 16,000 same-hash names;
+    // the result is sorted by key below, so the order the map holds them in never shows.
+    val accByKey = new JHashMap[String, PathAcc]
+    objects.foreach { obj =>
+      obj.fields.foreach { case (key, value) =>
+        val prior = Option(accByKey.get(key)).getOrElse(PathAcc(None, presentNonNullCount = 0))
         value match {
           case JsNull =>
             // design D8: an explicit JsNull MUST be branched on FIRST and contributes NOTHING
@@ -206,19 +211,19 @@ object SchemaInferenceEngine {
             // through widenJson against a numeric accumulator would hit the catch-all and
             // widen the WHOLE column to string -- one null cell anywhere would poison it.
             // Leave the accumulator exactly as it was.
-            m.updated(key, prior)
+            accByKey.put(key, prior)
           case other =>
             val (valueType, _) = inferJsonType(other)
             val widened = prior.dataType match {
               case None       => valueType
               case Some(seen) => widenJson(seen, valueType)
             }
-            m.updated(key, PathAcc(Some(widened), prior.presentNonNullCount + 1))
+            accByKey.put(key, PathAcc(Some(widened), prior.presentNonNullCount + 1))
         }
       }
     }
     // Sort the merged key set globally for order-independence, matching inferFromObjects.
-    accByKey.toSeq.sortBy(_._1).map { case (key, PathAcc(dataTypeOpt, presentNonNullCount)) =>
+    accByKey.asScala.toSeq.sortBy(_._1).map { case (key, PathAcc(dataTypeOpt, presentNonNullCount)) =>
       // design D6: every key in the union MUST appear, including one that was JsNull (or absent
       // from every object it appeared with a non-null value) -- falls back to StringType,
       // matching inferJsonType(JsNull) and today's inferFieldType(null) => "string".

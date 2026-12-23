@@ -1,7 +1,7 @@
 package com.helio.domain.steps
 
 import com.helio.domain.model.{PipelineExecutionContext, PipelineId, PipelineStep, PipelineStepId, StepGroup}
-import com.helio.domain.engine.PipelineRowJson
+import com.helio.domain.engine.{LinkedNameMap, PipelineRowJson, SourceReadLimits}
 import spray.json._
 import spray.json.DefaultJsonProtocol._
 
@@ -122,7 +122,7 @@ object PivotStep {
       // that keeps insertion order, and the column order, the JSON field order, would change) and the empty `Map` when there is none. A later step that adds a
       // column builds in insertion order from `Map1`..`Map4` and the empty `Map`, and in hash order from a `HashMap`.
       val pivotGroups = byPivotValue.inGroupByOrder
-      val valueColumnsMap: PipelineRowJson.Row = if (pivotGroups.isEmpty) Map.empty else HashMap.from(pivotGroups.map { pivotGroup =>
+      val valueColumns: List[(String, Any)] = pivotGroups.map { pivotGroup =>
         val pivotValue = pivotGroup.key
         val valueRows  = pivotGroup.rows
         val colName = s"${values}_$pivotValue"
@@ -145,11 +145,17 @@ object PivotStep {
             valueRows.head.getOrElse(values, null)
         }
         colName -> value
-      })
+      }
 
       // design.md decision 2: later-computed value columns win on collision
       // with index fields or each other (indexMap ++ valueColumnsMap).
-      indexMap ++ valueColumnsMap
+      // HEL-2234: names crowded onto one hash code (more than 8 with one code, which only a pivot can generate) go into one insertion-ordered map built in a single pass; a
+      // `HashMap` of them, and the `++` that rebuilds it, are quadratic. Every other pivot keeps the `HashMap`, so its column order is exactly what it was.
+      if (SourceReadLimits.tooManySameHash(valueColumns.iterator.map(_._1).toSeq)) LinkedNameMap.from(indexMap.iterator ++ valueColumns.iterator)
+      else {
+        val valueColumnsMap: PipelineRowJson.Row = if (pivotGroups.isEmpty) Map.empty else HashMap.from(valueColumns)
+        indexMap ++ valueColumnsMap
+      }
     }.toSeq
   }
 

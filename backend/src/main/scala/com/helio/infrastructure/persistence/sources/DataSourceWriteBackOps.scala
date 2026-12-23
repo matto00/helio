@@ -137,7 +137,7 @@ private[sources] trait DataSourceWriteBackOps { self: DataSourceRepository =>
   ): DBIO[DataSourceId] = {
     // HEL-2212: first appearance, through `DistinctNames` (a Scala mutable set is quadratic for names that share a bucket).
     val columnOrder: Vector[String] = DistinctNames.of(rows.iterator.flatMap(_.keys))
-    val jsObjects       = rows.map(r => JsObject(r.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })).toVector
+    val jsObjects       = rows.map(r => JsObject(PipelineRowJson.rowToJsMap(r))).toVector
     val inferredByName  = SchemaInferenceEngine.inferShallowFromJsObjects(jsObjects).map(f => f.name -> f.dataType).toMap
     val declaredColumns = columnOrder.map(n => DatasetFieldDeclaration(n, inferredByName.getOrElse(n, DataFieldType.StringType), required = false, default = None))
     val mappedRows      = rows.map(r => columnOrder.map(n => PipelineRowJson.anyToJsValue(r.getOrElse(n, null)))).toVector

@@ -1,0 +1,33 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/)
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WideRowByteIdentitySpec:
+[info] an ordinary row
+[info] - should print the same text through rowToJsMap, SampleRowJson.encode and ofRow as the code they replaced *** FAILED ***
+[info]   "{"col[4":null,"col3":"text \"3\"\n","col2":0.5,"col1":3]}" was not equal to "{"col[1":3,"col2":0.5,"col3":"text \"3\"\n","col4":null]}" (WideRowByteIdentitySpec.scala:41)
+[info] - should be ordered by RowColumnOrder exactly as the VectorMap it replaced
+[info] - should keep its fields in the order the previous insight pack printed them
+[info] an ordinary summary
+[info] - should group exactly as groupBy did: category order, and rows in input order within a group (a float sum is order-sensitive)
+[info] an ordinary pivot
+[info] - should build the same rows, field order included, as the code it replaced (empty index: the value-column map's own order shows) *** FAILED ***
+[info]   List(List(("v_p4", 27.0), ("v_p3", 21.0), ("v_p2", 15.0), ("v_p1", 9.0))) was not equal to List(List(("v_p3", 21.0), ("v_p1", 9.0), ("v_p4", 27.0), ("v_p2", 15.0))) (WideRowByteIdentitySpec.scala:110)
+[info] a pivot with crowded same-hash names
+[info] - should build a row equal to the one the previous code builds, a value column winning over an index field of its name
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 517 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.steps.WideRowByteIdentitySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

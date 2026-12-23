@@ -38,7 +38,9 @@ object JsonTextLength {
 
   /** `compactPrint.length` of an engine row converted through [[PipelineRowJson.anyToJsValue]] (the conversion the writes use). One row's JSON structure
    *  is alive at a time; its strings are shared, and no text is built. */
-  def ofRow(row: Row): Long = chars(JsObject(row.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) }))
+  def ofRow(row: Row): Long =
+    // HEL-2234: nothing is built (no `JsObject`, no hashed map of the converted row, which is quadratic for names with one hash code); `{`, `}`, n - 1 commas, then `key:value` a pair.
+    row.foldLeft(2L + math.max(0, row.size - 1)) { case (acc, (k, v)) => acc + string(k).chars + 1L + chars(PipelineRowJson.anyToJsValue(v)) }
 
   private def ascii(n: Int): Size = Size(n.toLong, n.toLong)
 

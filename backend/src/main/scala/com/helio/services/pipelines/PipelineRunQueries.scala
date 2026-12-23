@@ -72,7 +72,7 @@ private[pipelines] final class PipelineRunQueries(
             // HEL-1696: the cached run holds every row; the response carries a preview (render only those rows).
             val rowsJson: Option[JsValue] = entry.rows.map { rows =>
               JsArray(rows.take(RunResultResponse.PreviewRows).map { rowMap =>
-                JsObject(rowMap.map { case (k, v) => k -> PipelineRowJson.anyToJsValue(v) })
+                JsObject(PipelineRowJson.rowToJsMap(rowMap))
               }.toVector)
             }
             val total = entry.rows.map(_.size)

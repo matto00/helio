@@ -1,0 +1,39 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/same-hash-wide-row-consumers/hel-2234/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] RowColumnOrderSameHashSpec:
+[info] RowColumnOrder.orderRow (P4)
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 1): 540 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 1): 1700 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 2): 470 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 2): 1680 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns, hashed map of the names (run 3): 470 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns (run 3): 1660 ms CPU
+MEASURED P4 orderRow, 16,000 same-hash columns: ratio 3.53 (request 1660 ms, hashed map 470 ms, allowance 0.25)
+[info] - should order a 16,000-column same-hash row in a fraction of a hashed map of its names *** FAILED ***
+[info]   P4 orderRow, 16,000 same-hash columns: the request cost 1660 ms of CPU, ratio 3.53 of one hashed map of its names (470 ms); allowed 0.25 (RequestCpu.scala:61)
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 1): 470 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 1): 20 ms CPU
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 2): 480 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 2): 10 ms CPU
+MEASURED P4 control, 16,000 ordinary columns, hashed map of the names (run 3): 490 ms CPU
+MEASURED P4 control, 16,000 ordinary columns (run 3): 10 ms CPU
+MEASURED P4 control, 16,000 ordinary columns: ratio 0.02 (request 10 ms, hashed map 470 ms, allowance 0.80)
+[info] - should control: an ordinary row
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 8 seconds, 350 milliseconds.
+[info] Total number of tests run: 2
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.RowColumnOrderSameHashSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 10 s, cache 93%, 27 disk cache hits, 2 onsite tasks
