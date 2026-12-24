@@ -18,6 +18,12 @@ The policy SHALL refuse: any scheme other than `http` or `https`; a URL with no 
 and a host resolving to a loopback, link-local (including the `169.254.0.0/16` cloud-metadata range), RFC1918 private,
 IPv6 site-local, IPv6 unique-local, any-local, or multicast address.
 
+The policy SHALL also refuse a host resolving to any address in these special-use ranges, each as a whole prefix:
+
+- IPv4: `0.0.0.0/8`, `100.64.0.0/10`, `192.0.0.0/24`, `198.18.0.0/15`, `240.0.0.0/4`
+- IPv6 forms that embed an IPv4 address: `::/96`, `::ffff:0:0:0/96`, `64:ff9b::/96`, `64:ff9b:1::/48`, `2001::/32`,
+  `2002::/16`
+
 Refusal SHALL happen before any network connection to the destination is opened.
 
 #### Scenario: A second address check is not introduced
@@ -30,6 +36,15 @@ Refusal SHALL happen before any network connection to the destination is opened.
   IPv6 site-local, IPv6 unique-local, any-local, or multicast address
 - **THEN** the fetch is refused for each of those classes independently
 - **AND** the error states that the host resolves to a disallowed address
+
+#### Scenario: A special-use range is refused up to both of its edges
+- **WHEN** a host resolves to the first or the last address of one of the listed special-use ranges
+- **THEN** it is refused with the same error as any other disallowed address
+- **AND** the nearest address outside the range is not refused on account of that range
+
+#### Scenario: An IPv6 address that embeds a refused IPv4 address is refused
+- **WHEN** a host resolves to `64:ff9b::a9fe:a9fe` or `2002:a9fe:a9fe::1`, which embed `169.254.169.254`
+- **THEN** it is refused before any connection is opened, for an HTTP and for a JDBC destination
 
 #### Scenario: A disallowed scheme is refused before any connection
 - **WHEN** a caller-influenced outbound fetch targets a `file://`, `ftp://`, or `gopher://` URL
