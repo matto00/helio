@@ -1,0 +1,29 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+index 0af581310..2de62416d 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+@@ -52,19 +52,21 @@ final class PinnedLane private[sources] (val address: InetAddress, base: Connect
+     new ClientTransport {
+       override def connectTo(host: String, port: Int, connectionSettings: ClientConnectionSettings)(implicit
+           classic: ClassicSystem
+-      ): Flow[ByteString, ByteString, Future[Http.OutgoingConnection]] =
++      ): Flow[ByteString, ByteString, Future[Http.OutgoingConnection]] = {
++        val droppedAtCall = isDropped
+         Flow
+           .fromMaterializer { (_, _) =>
+-            if (!opening()) refused
++            if (droppedAtCall) refused
+             else
+               try
+-                inner.connectTo(host, port, connectionSettings).watchTermination() { (connected, done) =>
++                { lock.synchronized(open += 1); inner }.connectTo(host, port, connectionSettings).watchTermination() { (connected, done) =>
+                   done.onComplete(_ => connectionEnded())(ExecutionContext.parasitic)
+                   connected
+                 }
+               catch { case NonFatal(e) => connectionEnded(); throw e }
+           }
+           .mapMaterializedValue(_.flatten)
++      }
+     }
+   }
+ 

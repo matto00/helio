@@ -1,17 +1,17 @@
 package com.helio.domain.connectors
 
-import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
-import com.helio.domain.model.{Connector, EphemeralRestConfig, InferredSchema, RestApiConfig, RowShape, UserId}
+import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.model.{Connector, InferredSchema, RestApiConfig, RowShape, UserId}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
-import com.helio.services.sources.ContentSourceSupport
+import com.helio.services.sources.{ContentSourceSupport, PinnedExchange}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.stream.Materializer
 import spray.json._
 
 import scala.concurrent.duration._
-import scala.concurrent.{ExecutionContext, Future}
+import scala.concurrent.{ExecutionContext, Future, Promise}
 import java.net.InetAddress
 import scala.util.Try
 import scala.util.control.NonFatal
@@ -41,7 +41,7 @@ class RestApiConnectorDriver(
     // Kept as the FIRST positional param (task 8.3) — matches the pre-HEL-822 single-param
     // constructor shape so every existing `new RestApiConnectorDriver(Some(fn))`
     // fetchOverride-based test construction keeps compiling unchanged.
-    fetchOverride: Option[RestApiConfig => Future[Either[String, JsValue]]] = None,
+    private[connectors] val fetchOverride: Option[RestApiConfig => Future[Either[String, JsValue]]] = None,
     connectorRepoOpt: Option[ConnectorRepository] = None,
     credentialRepoOpt: Option[ConnectorCredentialRepository] = None,
     // HEL-879 design.md Decision 2/5: appended LAST so every existing
@@ -56,41 +56,65 @@ class RestApiConnectorDriver(
     // HEL-597: the retry/throttle clock, sleep and jitter; tests inject a fake one, production uses the real clock.
     retryTiming: Option[RestRetryTiming] = None,
     // HEL-1012 D5: the per-instance large-read permit pool; a test injects one with a short wait or a recording wrapper.
-    largeReadGate: LargeReadGate = LargeReadGate.shared,
+    private[connectors] val largeReadGate: LargeReadGate = LargeReadGate.shared,
     // HEL-1961: the per-instance slots and body/parse pools of default-limit reads; a test injects its own.
     defaultReadPools: DefaultReadPools = DefaultReadPools.shared,
     // HEL-1025: a test may shorten the connection-test deadline; production keeps `ConnectionTestFailure.TestDeadline`.
-    connectionTestDeadline: FiniteDuration = ConnectionTestFailure.TestDeadline,
+    private[connectors] val connectionTestDeadline: FiniteDuration = ConnectionTestFailure.TestDeadline,
     // HEL-504 D5: where an `oauth2` Connector gets its bearer token; `None` fails such a read with a curated message.
     tokenSource: Option[ConnectorTokenSource] = None,
     // HEL-504 D7: the one base URL a Sheets Connector may point at; a spec points it at a local stub.
-    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl
+    sheetsBaseUrl: String = GoogleSheetsApi.BaseUrl,
+    // The deadline of one request (lookup, connect, headers and body); a test shortens it.
+    requestTimeout: FiniteDuration = PinnedExchange.RequestTimeout
 )(implicit system: ActorSystem[_])
-    extends ConnectorDriver[RestApiConfig] {
+    extends ConnectorDriver[RestApiConfig]
+    with RestEphemeralReads {
 
   override val metadata: ConnectorMetadata = RestApiConnectorDriver.metadata
 
-  private implicit val ec: ExecutionContext = system.executionContext
-  private implicit val mat: Materializer    = Materializer(system)
+  private[connectors] implicit val ec: ExecutionContext = system.executionContext
+  private implicit val mat: Materializer                = Materializer(system)
 
-  private val issuer = new RestRequestIssuer(resolveHost, isBlocked)
-  private val timing = retryTiming.getOrElse(RestRetryTiming.live(system))
+  private[connectors] val issuer = new RestRequestIssuer(resolveHost, isBlocked, requestTimeout)
+  private val timing             = retryTiming.getOrElse(RestRetryTiming.live(system))
 
   /** HEL-597 D3: the engine read's issuer, retrying a rate-limited response and pacing requests per `config.rateLimit`. */
   private def retrier(config: RestApiConfig, limit: Long, reads: ReadReservations): RestRetrier =
     new RestRetrier(issuer.issueOutcome(limit, reads), timing, config.rateLimit)
 
-  /** HEL-1012 D5/D6: runs one whole read of `config` under its effective 2xx body limit and, for an opt-in limit, under one large-read
-   *  permit that is held until the bounded result the read returns exists. A stored limit out of range fails the read. */
+  /** HEL-1012 D5/D6: runs one whole read of `config` under its effective 2xx body limit. A stored limit out of range fails the read. */
   private def limited[A](config: RestApiConfig)(read: (Long, ReadReservations) => Future[Either[String, A]]): Future[Either[String, A]] =
-    limitOf(config).fold(err => Future.successful(Left(err)), limit => largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit)(read(limit, _))))
+    limitOf(config).fold(err => Future.successful(Left(err)), limit => gated(limit)(read(limit, _)))
+
+  /** [[withReads]] and, for an opt-in limit, under one large-read permit, held until the bounded result the read returns exists AND no request
+   *  of the read can still be receiving bytes. The caller is answered without waiting for the second: in the ordinary case both are over
+   *  together, and the permit is free before the answer. */
+  private[connectors] def gated[A](limit: Long)(read: ReadReservations => Future[Either[String, A]]): Future[Either[String, A]] = {
+    val reads  = readsFor(limit)
+    val answer = Promise[Either[String, A]]()
+    largeReadGate
+      .withPermit(limit, issuer.defaultLimit) {
+        run(reads)(read).transformWith { result =>
+          val idle = reads.idle
+          if (!idle.isCompleted) answer.tryComplete(result)
+          idle.transform(_ => result)
+        }
+      }
+      .onComplete(answer.tryComplete)
+    answer.future
+  }
 
   /** HEL-1961 D4b: a default-limit read gets one [[ReadReservations]] for its whole outermost scope, closed when the read's future completes;
    *  an opt-in read reserves nothing here (it holds the large-read permit instead). */
-  private def withReads[A](limit: Long)(read: ReadReservations => Future[Either[String, A]]): Future[Either[String, A]] = {
-    val reads = if (limit > issuer.defaultLimit) ReadReservations.Off else ReadReservations(defaultReadPools)
+  private def readsFor(limit: Long): ReadReservations =
+    if (limit > issuer.defaultLimit) ReadReservations.unreserved() else ReadReservations(defaultReadPools)
+
+  private[connectors] def withReads[A](limit: Long)(read: ReadReservations => Future[Either[String, A]]): Future[Either[String, A]] =
+    run(readsFor(limit))(read)
+
+  private def run[A](reads: ReadReservations)(read: ReadReservations => Future[Either[String, A]]): Future[Either[String, A]] =
     (try read(reads) catch { case NonFatal(e) => Future.failed(e) }).transform { r => reads.finish(); r }
-  }
 
   private def limitOf(config: RestApiConfig): Either[String, Long] = SourceReadLimits.bodyLimit(config, issuer.defaultLimit)
 
@@ -281,12 +305,21 @@ class RestApiConnectorDriver(
       }
     }
 
-  /** The unpaged ENGINE read (HEL-597 D2): [[fetch]]'s request, retried and throttled; `fetchOverride` replaces it as there. */
+  /** The unpaged ENGINE read (HEL-597 D2): [[fetch]]'s request, retried and throttled; `fetchOverride` replaces it as there. Each attempt takes
+   *  at most `requestTimeout`, and the whole read (retries and their waits included) `requestTimeout` plus the source's retry wait allowance. */
   private def fetchWithRetry(config: RestApiConfig, resolveContext: ConnectorResolveContext, limit: Long, reads: ReadReservations): Future[Either[String, JsValue]] =
     fetchOverride.fold(
       buildResolvedRequest(config, resolveContext, reads).flatMap {
-        case Left(err)      => Future.successful(Left(err))
-        case Right(request) => retrier(config, limit, reads).issue(request, _ => Right(()), () => Some(30.seconds), () => None).map(_.map(_.json))
+        case Left(err) => Future.successful(Left(err))
+        case Right(request) =>
+          val allowance = config.rateLimit.getOrElse(RestRateLimit.Defaults).effectiveMaxWaitSeconds.seconds
+          val time      = new ReadTimeLimit(requestTimeout + allowance, timing.nowMillis)
+          val left      = () => Some(time.left)
+          val attempt   = () => Some(time.left.min(requestTimeout)).filter(_ > Duration.Zero)
+          val overLimit = "Read time limit exceeded"
+          new RestRetrier(issuer.issueOutcome(limit, reads, time.requestSent, overLimit), timing, config.rateLimit, "read time limit", overLimit)
+            .issue(request, _ => Right(()), attempt, left)
+            .map(_.map(_.json))
       }
     )(fn => fn(config))
 
@@ -326,66 +359,6 @@ class RestApiConnectorDriver(
                   else FetchOutcome(paged.rows, truncated = false, availableRowCount = Some(paged.rows.size.toLong), pagingCheck = Some(paged.check))
                 })
             }
-        }
-    }
-
-  /** `fetchOverride` (test-only hook) is reused for the ephemeral path too — adapted through a
-   *  synthetic `RestApiConfig` carrying the ephemeral request's `url`/`method`/`headers` in its
-   *  `endpoint`/`method`/`headers` fields — so a single test fixture stubs both the
-   *  Connector-resolving and ephemeral paths uniformly, rather than needing a second override
-   *  hook. Never persisted/decoded; `connectorId` here is a fixed sentinel-shaped placeholder
-   *  with no meaning beyond "this call came from the ephemeral path in a test fixture". */
-  def fetchEphemeral(config: EphemeralRestConfig, caller: Option[UserId] = None): Future[Either[String, JsValue]] =
-    fetchOverride match {
-      case Some(fn) =>
-        RestApiConfig.rejectBodyOnSafeMethod(config.method, config.body) match {
-          case Left(err) => Future.successful(Left(err))
-          case Right(()) =>
-            fn(
-              RestApiConfig(
-                connectorId     = "__ephemeral__",
-                endpoint        = config.url,
-                method          = config.method,
-                headers         = config.headers,
-                body            = config.body,
-                bodyContentType = config.bodyContentType
-              )
-            )
-        }
-      case None =>
-        RestRequestComposer.buildEphemeralRequest(config) match {
-          case Left(err)      => Future.successful(Left(err))
-          case Right(request) =>
-            withReads(issuer.defaultLimit) { reads => caller.foreach(u => reads.principal = u.value); issuer.issueAndParse(request, reads = reads) }
-        }
-    }
-
-  def testConnectionEphemeral(config: EphemeralRestConfig): Future[Either[String, Unit]] =
-    RestRequestComposer.buildEphemeralRequest(config) match {
-      case Left(err)      => Future.successful(Left(err))
-      case Right(request) => issuer.issueTest(request, config.maxResponseBytes.getOrElse(issuer.defaultLimit), deadline = connectionTestDeadline)
-    }
-
-  /** `caller` is the principal whose slots a default-limit read takes (HEL-1961 D4a): the user who asked for the bare-URL infer. */
-  def inferSchemaEphemeral(config: EphemeralRestConfig, unit: SchemaUnit, caller: Option[UserId] = None): Future[Either[String, InferredSchema]] = {
-    val limit = config.maxResponseBytes.getOrElse(issuer.defaultLimit)
-    RestSchemaInference.opened(unit)(largeReadGate.withPermit(limit, issuer.defaultLimit)(withReads(limit) { reads =>
-      caller.foreach(u => reads.principal = u.value)
-      fetchEphemeralPage(config, limit, reads).map(_.flatMap(page =>
-        toRowsEither(page.json, config.rootSelector)
-          .flatMap(SchemaInferenceEngine.inferSchemaFromRows(_, unit.schemaCharge()))
-          .map(_.copy(looksPaged = RestPagination.looksPaged(page.headers, page.json)))))
-    }))
-  }
-
-  /** [[fetchEphemeral]] with the response headers (the paging notice reads a `Link` header). */
-  private def fetchEphemeralPage(config: EphemeralRestConfig, limit: Long, reads: ReadReservations): Future[Either[String, PageResponse]] =
-    fetchOverride match {
-      case Some(_) => fetchEphemeral(config, None).map(_.map(PageResponse(_, Nil)))
-      case None =>
-        RestRequestComposer.buildEphemeralRequest(config) match {
-          case Left(err)      => Future.successful(Left(err))
-          case Right(request) => issuer.issuePage(request, limit = limit, reads = reads)
         }
     }
 }

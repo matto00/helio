@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+index 3aa725309..1da3758ee 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -121,7 +121,7 @@ object PinnedExchange {
+         val result =
+           try read(response.withEntity(watched(response.entity, consumed)))
+           catch { case NonFatal(e) => Future.failed(e) }
+-        result.onComplete(outcome => end(outcome, reusable = outcome.isSuccess && consumed.get))
++        result.onComplete(outcome => end(outcome, reusable = outcome.isSuccess))
+       } else {
+         // It turned up after the deadline: the lane is already aborted, so only the entity is let go.
+         response.entity.dataBytes.runWith(Sink.cancelled)

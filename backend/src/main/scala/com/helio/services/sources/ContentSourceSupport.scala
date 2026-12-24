@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.{ClientTransport, Http}
+import org.apache.pekko.http.scaladsl.ClientTransport
 import org.apache.pekko.http.scaladsl.model.HttpRequest
 import org.apache.pekko.http.scaladsl.settings.ConnectionPoolSettings
 import org.apache.pekko.stream.Materializer
@@ -149,31 +149,23 @@ object ContentSourceSupport extends ContentSourceEgressOps {
       Future.successful(new InetSocketAddress(pinnedAddress, port))
     }
 
-  /** Pinned-connection accessor for a caller (e.g. `RestApiConnectorDriver`) that builds its own
-   *  request/method/headers/body/auth and cannot reuse [[fetchUrl]] wholesale. Takes the validated
-   *  [[InetAddress]] from [[validateAndResolve]] and returns `ConnectionPoolSettings` carrying
-   *  [[pinnedTransport]], so the caller's own `singleRequest` connects to exactly the validated
-   *  address.
-   *
-   *  HEL-1254: the same settings instance is returned for the same address (see
-   *  [[PinnedPoolSettingsCache]]) so Pekko reuses one pool and its connections instead of building
-   *  a pool per request. Only the address-keyed lookup is cached; callers must still run
-   *  [[validateAndResolve]] on every request. */
+  /** The pinned settings of a validated [[InetAddress]] (from [[validateAndResolve]]), for a caller that opens its own
+   *  connection (`GuardedObjectFetch`). A REST or URL request is sent by [[PinnedExchange]] instead, over a
+   *  [[PinnedLane]] built from the same settings. Callers must still run [[validateAndResolve]] on every request. */
   def pinnedPoolSettings(pinnedAddress: InetAddress)(implicit system: ActorSystem[_]): ConnectionPoolSettings =
     PinnedPoolSettingsCache(system.classicSystem).settingsFor(pinnedAddress)
 
-  /** Raw-bytes HTTP GET for URL-based content ingestion. Mirrors
-   *  `RestApiConnectorDriver.doFetch`'s pooled-connection settings pattern, but
-   *  returns the response body as bytes (not parsed JSON) and has no auth
-   *  support — out of scope for this ticket. HEL-214/HEL-216 reuse this
-   *  instead of writing their own HTTP client code for URL ingestion.
+  /** Raw-bytes HTTP GET for URL-based content ingestion, sent by [[PinnedExchange]]
+   *  as a REST request is; it returns the response body as bytes (not parsed JSON)
+   *  and has no auth support. HEL-214/HEL-216 reuse this instead of writing their
+   *  own HTTP client code for URL ingestion.
    *
    *  SSRF guard (HEL-215 cycle-2 fix, DNS-rebinding TOCTOU closed in cycle 3):
    *  [[resolveValidated]] runs before any request is issued, rejecting
    *  disallowed schemes/hosts/addresses (see `design.md`'s "Reusable seam #2"
    *  for the full rationale) — and its resolved [[InetAddress]] is threaded
    *  into [[pinnedTransport]] so the *actual* TCP connection is forced to
-   *  that exact address (via an address-keyed, reused pool — HEL-1254) rather than letting Pekko HTTP re-resolve the
+   *  that exact address (via an address-keyed, reused connection — HEL-1254) rather than letting Pekko HTTP re-resolve the
    *  hostname independently when it opens the connection (the DNS-rebinding
    *  bypass a cold-skeptic final-gate review found in cycle 2 — see
    *  `pinnedTransport`'s doc comment for the full mechanism). Redirects are
@@ -184,19 +176,21 @@ object ContentSourceSupport extends ContentSourceEgressOps {
   def fetchUrl(
       url: String,
       resolveHost: String => Try[Array[InetAddress]] = defaultResolveHost,
-      isBlocked: (String, InetAddress) => Boolean = (_, addr) => isBlockedAddress(addr)
+      isBlocked: (String, InetAddress) => Boolean = (_, addr) => isBlockedAddress(addr),
+      // One deadline for the lookup, connect, headers and body; a test shortens it.
+      timeout: FiniteDuration = PinnedExchange.RequestTimeout
   )(implicit system: ActorSystem[_]): Future[Either[String, Array[Byte]]] = {
     implicit val ec: ExecutionContext = system.executionContext
     implicit val mat: Materializer    = Materializer(system)
 
-    validateAndResolve(url, resolveHost, isBlocked) match {
-      case Left(err) => Future.successful(Left(err))
-      case Right(pinnedAddress) =>
-        val poolSettings: ConnectionPoolSettings = pinnedPoolSettings(pinnedAddress)
-
-        Http(system.classicSystem)
-          .singleRequest(HttpRequest(uri = url), settings = poolSettings)
-          .flatMap { response =>
+    val started = System.nanoTime()
+    PinnedExchange
+      .resolve(url, resolveHost, isBlocked, timeout)
+      .flatMap {
+        case Left(err) => Future.successful(Left(err))
+        case Right(pinnedAddress) =>
+          val left = (timeout - (System.nanoTime() - started).nanos).max(1.millis)
+          PinnedExchange[Either[String, Array[Byte]]](HttpRequest(uri = url), pinnedAddress, left) { response =>
             // HEL-1877: the non-2xx message carries no body, so stop reading it (cancelling the entity releases the
             // connection) instead of reading up to 100 MiB to discard it.
             // Root cause (probe-confirmed): Pekko HTTP's `StatusCode.isSuccess`
@@ -211,19 +205,19 @@ object ContentSourceSupport extends ContentSourceEgressOps {
             // actually fixes this (not a cosmetic rename of `isSuccess`).
             val code = response.status.intValue()
             if (code >= 200 && code < 300)
-              response.entity.toStrict(30.seconds, fetchSizeLimitBytes).map(entity => Right(entity.data.toArray))
+              response.entity.toStrict(timeout, fetchSizeLimitBytes).map(entity => Right(entity.data.toArray))
             else {
               response.entity.dataBytes.runWith(Sink.cancelled)
               Future.successful(Left(s"Upstream returned HTTP $code"))
             }
-          }
-          .recover { case e =>
-            // HEL-311: keep the "Request failed" category prefix, drop the
-            // raw exception tail; log the cause.
-            log.error("Content source URL fetch failed", e)
-            Left("Request failed")
-          }
-    }
+          }.answer
+      }
+      .recover { case e =>
+        // HEL-311: keep the "Request failed" category prefix, drop the
+        // raw exception tail; log the cause.
+        log.error("Content source URL fetch failed", e)
+        Left("Request failed")
+      }
   }
 
   /** [[fetchUrl]] plus a caller-supplied `maxBytes` business-rule size check
