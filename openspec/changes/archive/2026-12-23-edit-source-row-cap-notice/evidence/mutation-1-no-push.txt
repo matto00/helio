@@ -1,0 +1,88 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettings.rowCapNotice
+
+FAIL src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx
+  ● EditSourceSettings row cap notice › shows the notice of a REST endpoint edit as one sticky warning toast and closes
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 7
+    + Received  + 1
+
+    - Array [
+    -   ObjectContaining {
+    -     "duration": 0,
+    -     "message": "This source held 1500 rows when its schema was inferred, more than the 1000-row run cap. Pipeline runs over this source will be truncated to 1000 rows.",
+    -     "variant": "warning",
+    -   },
+    - ]
+    + Array []
+
+      113 |       saveShapingEdit(label, value);
+      114 |       await waitFor(() => expect(onClose).toHaveBeenCalled());
+    > 115 |       expect(toasts()).toEqual([expect.objectContaining(stickyWarning)]);
+          |                        ^
+      116 |     },
+      117 |   );
+      118 |
+
+      at src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx:115:24
+
+  ● EditSourceSettings row cap notice › shows the notice of a Sheets range edit as one sticky warning toast and closes
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 7
+    + Received  + 1
+
+    - Array [
+    -   ObjectContaining {
+    -     "duration": 0,
+    -     "message": "This source held 1500 rows when its schema was inferred, more than the 1000-row run cap. Pipeline runs over this source will be truncated to 1000 rows.",
+    -     "variant": "warning",
+    -   },
+    - ]
+    + Array []
+
+      113 |       saveShapingEdit(label, value);
+      114 |       await waitFor(() => expect(onClose).toHaveBeenCalled());
+    > 115 |       expect(toasts()).toEqual([expect.objectContaining(stickyWarning)]);
+          |                        ^
+      116 |     },
+      117 |   );
+      118 |
+
+      at src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx:115:24
+
+  ● EditSourceSettings row cap notice › shows the notice when the form was left while the save was in flight
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 7
+    + Received  + 1
+
+    - Array [
+    -   ObjectContaining {
+    -     "duration": 0,
+    -     "message": "This source held 1500 rows when its schema was inferred, more than the 1000-row run cap. Pipeline runs over this source will be truncated to 1000 rows.",
+    -     "variant": "warning",
+    -   },
+    - ]
+    + Array []
+
+      126 |     await act(async () => answer({ source: restSource as DataSource, rowCapNotice: NOTICE }));
+      127 |     expect(onClose).toHaveBeenCalled();
+    > 128 |     expect(toasts()).toEqual([expect.objectContaining(stickyWarning)]);
+          |                      ^
+      129 |   });
+      130 |
+      131 |   it("GUARD: an answer without a notice pushes no toast", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx:128:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       3 failed, 2 passed, 5 total
+Snapshots:   0 total
+Time:        4.257 s
+Ran all test suites matching EditSourceSettings.rowCapNotice.

@@ -77,6 +77,19 @@ class SourceConfigEditReinferSpec extends AnyWordSpec with Matchers with PagingR
     }
   }
 
+  "the row-cap advisory" should {
+    // HEL-2235 GUARD (green on base): the Edit settings form shows this field, so a re-read's answer must carry it.
+    "be carried by an edit whose re-read found more rows than the cap, and not by a failed re-read" in {
+      val (_, ds) = seedWith("/rows10", None, None, "")
+      val over    = patch(ds, """{"endpoint":"/rows1500"}""")
+      over.fetchError shouldBe None
+      over.rowCapNotice.getOrElse(fail("no rowCapNotice")) should (include("held 1500 rows") and include("1000-row run cap"))
+      val failed = patch(ds, """{"endpoint":"/fail"}""")
+      failed.fetchError.isDefined shouldBe true
+      failed.rowCapNotice shouldBe None
+    }
+  }
+
   "a tuning-only edit" should {
     "make no request to the source and carry neither inferredSchema nor fetchError" in {
       val (_, ds) = seedWith("/rows10", None, None, "")
