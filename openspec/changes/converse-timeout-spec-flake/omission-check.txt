@@ -1,0 +1,87 @@
+== raw log families in scratch (count)
+  p-: 1
+  h1-: 12
+  h2-: 12
+  prime-: 6
+  stats-: 1
+  dump-: 1
+  red-: 5
+  green-cpu0: 5
+  margin-: 8
+  recv-: 8
+  mut-setup: 5
+  pilot-: 1
+  split-cpu0: 16
+  green4s: 5
+  mut4s: 5
+  mutation: 2
+  final-spec: 2
+  testfull: 4
+== probe-timings.txt rows vs h1/h2/prime logs
+  rows=30 logs=30 missing=[]
+== design timing table recomputed from probe-timings.txt (first create / overhead / to raise, later creates)
+  h1-cpu03 n=3 first=743-860 over=315-379 raise=81-90 later=67-138
+  h1-cpu01 n=3 first=961-1013 over=390-421 raise=96-112 later=84-220
+  h1-cpu06 n=3 first=899-1001 over=348-365 raise=90-108 later=76-195
+  h1-cpu0- n=3 first=987-1190 over=392-471 raise=126-139 later=88-256
+  h2-cpu03 n=3 first=864-969 over=322-429 raise=81-124 later=66-143
+  h2-cpu01 n=3 first=1320-1476 over=574-762 raise=154-279 later=88-243
+  h2-cpu06 n=3 first=1545-1902 over=532-880 raise=175-208 later=100-303
+  h2-cpu0- n=3 first=2304-3381 over=1540-1866 raise=425-664 later=230-787
+== request-timeout lines and test totals in every red / green / mutation log
+  red-cpu0-1: timeouts=['assistant-conversations', 'dashboards/46027845-adb1-4136-9408-8b6a6'] ['Tests: succeeded 153, failed 1'] aborted=0
+  red-cpu0-2: timeouts=['assistant-conversations', 'dashboards/b72b437e-01b5-43f3-a5e6-d0f9b'] ['Tests: succeeded 153, failed 1'] aborted=0
+  red-cpu0-3: timeouts=['assistant-conversations', 'dashboards/a38b8547-0c03-434a-8fbc-61aeb'] ['Tests: succeeded 153, failed 1'] aborted=0
+  red-cpu0-4: timeouts=['assistant-conversations', 'dashboards/a292d215-3fb4-46fc-97da-f3ce4'] ['Tests: succeeded 153, failed 1'] aborted=0
+  red-cpu0-5: timeouts=['assistant-conversations', 'dashboards/8a396527-4865-49ed-a77b-2aff7'] ['Tests: succeeded 153, failed 1'] aborted=0
+  green-cpu0-1: timeouts=['dashboards/de2d99f6-934d-4715-a536-1d19e'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green-cpu0-2: timeouts=['dashboards/76fb8b20-885f-4142-ab9a-5186a'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green-cpu0-3: timeouts=['dashboards/29fc3fd2-aa63-4633-a9e8-d2397'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green-cpu0-4: timeouts=['dashboards/72480872-9c32-4ca3-8f2a-04a67'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green-cpu0-5: timeouts=['dashboards/9beb2e2b-e217-4314-8212-e52af'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut-setup-cpu0-1: timeouts=['assistant-conversations'] ['Tests: succeeded 150, failed 0'] aborted=1
+  mut-setup-cpu0-2: timeouts=['assistant-conversations'] ['Tests: succeeded 150, failed 0'] aborted=1
+  mut-setup-cpu0-3: timeouts=['assistant-conversations'] ['Tests: succeeded 150, failed 0'] aborted=1
+  mut-setup-cpu0-4: timeouts=['assistant-conversations'] ['Tests: succeeded 150, failed 0'] aborted=1
+  mut-setup-cpu0-5: timeouts=['assistant-conversations'] ['Tests: succeeded 150, failed 0'] aborted=1
+  green4s-cpu0-1: timeouts=['dashboards/fe2274e0-9b1c-4137-87f1-0c85c'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green4s-cpu0-2: timeouts=['dashboards/ef849dad-b47c-47d5-80fd-d632b'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green4s-cpu0-3: timeouts=['dashboards/9ec998cd-d9cd-4e93-8a3e-7918d'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green4s-cpu0-4: timeouts=['dashboards/9f46a5f7-f872-4b8d-b02a-4f2a7'] ['Tests: succeeded 154, failed 0'] aborted=0
+  green4s-cpu0-5: timeouts=['dashboards/32f934b1-62b9-4fee-b50a-16a36'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut4s-setup-cpu0-1: timeouts=['dashboards/53d22229-57ce-4a20-af6f-80180'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut4s-setup-cpu0-2: timeouts=['dashboards/88721f58-eecd-4df4-a428-01855'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut4s-setup-cpu0-3: timeouts=['dashboards/10501d10-f953-4eef-9cd3-0fcf6'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut4s-setup-cpu0-4: timeouts=['dashboards/a8c0ba8b-f653-4714-ab0b-e91b0'] ['Tests: succeeded 154, failed 0'] aborted=0
+  mut4s-setup-cpu0-5: timeouts=['dashboards/48d3d9d3-7dd1-4736-9612-dde01'] ['Tests: succeeded 154, failed 0'] aborted=0
+== byte comparison of committed or evidence copies with their raw logs
+  red-cpu0-run1.txt == red-cpu0-1.log: True
+  mutation-raise-removed.txt == mutation-raise-removed.log: True
+  mutation4s-raise-removed.txt == mutation4s-raise-removed.log: True
+  green-cpu0-run1.txt == green-cpu0-1.log: True
+  mutation-setup-2s-run1.txt == mut-setup-cpu0-1.log: True
+  green4s-cpu0-run1.txt == green4s-cpu0-1.log: True
+  mutation4s-setup-cpu0-run1.txt == mut4s-setup-cpu0-1.log: True
+== cold create (first setup POST) in the 16 first-round margin runs, ms
+  margin-cpu0-1: 2994
+  margin-cpu0-2: 2616
+  margin-cpu0-3: 2960
+  margin-cpu0-4: 3045
+  margin-cpu0-5: 2725
+  margin-cpu0-6: 2549
+  margin-cpu0-7: 3360
+  margin-cpu0-8: 2962
+  recv-cpu0-1: 2728
+  recv-cpu0-2: 2950
+  recv-cpu0-3: 3103
+  recv-cpu0-4: 2454
+  recv-cpu0-5: 3282
+  recv-cpu0-6: 2996
+  recv-cpu0-7: 2506
+  recv-cpu0-8: 2891
+  n=16 min=2454 max=3360
+== 4 s scale, rows split.py left out: priming converse and setup GETs over split-cpu0-01..16
+  priming converse n=16 status=[200] elapsedMs max=2272
+  setup GET n=37 elapsedMs max=571
+  GC pauses n=1503 max=293.855 ms, full GCs=0
+  lines in split-cpu0-rescaled.txt with a negative postgres delta: 59

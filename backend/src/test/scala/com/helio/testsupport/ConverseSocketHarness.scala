@@ -5,7 +5,7 @@ import com.helio.infrastructure.storage.{FileSystem, LocalFileSystem}
 import com.helio.testkit.TempDirectorySupport
 import com.typesafe.config.{Config, ConfigFactory}
 import org.apache.pekko.http.scaladsl.server.Route
-import org.scalatest.Suite
+import org.scalatest.{Assertions, Suite}
 import org.apache.pekko.NotUsed
 import org.apache.pekko.actor.{ActorSystem => ClassicActorSystem}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -13,6 +13,7 @@ import org.apache.pekko.actor.typed.scaladsl.Behaviors
 import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.model.headers.{Cookie, RawHeader}
+import org.apache.pekko.http.scaladsl.settings.ServerSettings
 import org.apache.pekko.pattern.after
 import org.apache.pekko.stream.scaladsl.Source
 import com.helio.api.http.{AuthDirectives, SessionCookies}
@@ -61,9 +62,17 @@ trait ConverseSocketHarness extends AskApiHarness with TempDirectorySupport {
   /** The `Origin` the tree's default `corsAllowedOrigins` admits. */
   protected val allowedOrigin = "http://localhost:5173"
 
-  protected def bindApi(route: Route): Http.ServerBinding = {
+  /** Production's `pekko.http.server.request-timeout`, for a binding that serves only a spec's setup calls (HEL-2251). */
+  protected val setupRequestTimeout: FiniteDuration = 20.seconds
+
+  /** How long a client waits for a setup call: longer than [[setupRequestTimeout]], so the server answers first. */
+  protected val setupAwait: FiniteDuration = 30.seconds
+
+  /** `requestTimeout` replaces the system's `pekko.http.server.request-timeout` for this one binding. */
+  protected def bindApi(route: Route, requestTimeout: Option[FiniteDuration] = None): Http.ServerBinding = {
     implicit val classic: ClassicActorSystem = socketSystem.classicSystem
-    Await.result(Http().newServerAt("127.0.0.1", 0).bind(route), 20.seconds)
+    val settings = requestTimeout.foldLeft(ServerSettings(classic))((s, t) => s.mapTimeouts(_.withRequestTimeout(t)))
+    Await.result(Http().newServerAt("127.0.0.1", 0).withSettings(settings).bind(route), 20.seconds)
   }
 
   /** What the client received: status, every header (name -> value), body text and the wall time in ms. */
@@ -92,9 +101,14 @@ trait ConverseSocketHarness extends AskApiHarness with TempDirectorySupport {
     }
   }
 
+  /** The reply's JSON object; fails with the status and body otherwise, so a server timeout's text reads as one. */
+  protected def jsonOf(wire: Wire, status: Int): JsObject =
+    if (wire.status == status) wire.json.asJsObject else Assertions.fail(s"expected $status, got ${wire.status}: ${wire.body}")
+
+  /** A setup call: give it a binding under [[setupRequestTimeout]], never one a spec measures a short timeout on. */
   protected def newConversation(binding: Http.ServerBinding, userId: String): String =
-    Await.result(callApi(binding, HttpMethods.POST, "/api/assistant-conversations", userId, Some("{}")), 20.seconds)
-      .json.asJsObject.fields("id").convertTo[String]
+    jsonOf(Await.result(callApi(binding, HttpMethods.POST, "/api/assistant-conversations", userId, Some("{}")), setupAwait), 201)
+      .fields("id").convertTo[String]
 
   protected def converse(
       binding: Http.ServerBinding, userId: String, conversationId: String, message: String, key: String,
