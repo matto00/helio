@@ -1,0 +1,15 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala b/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+index 0f1b6615d..d49e08e4d 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+@@ -314,8 +314,8 @@ class RestApiConnectorDriver(
+         case Right(request) =>
+           val allowance = config.rateLimit.getOrElse(RestRateLimit.Defaults).effectiveMaxWaitSeconds.seconds
+           val time      = new ReadTimeLimit(requestTimeout + allowance, timing.nowMillis)
+-          val left      = () => Some(time.left)
+-          val attempt   = () => Some(time.left.min(requestTimeout)).filter(_ > Duration.Zero)
++          val left      = () => None
++          val attempt   = () => Some(requestTimeout)
+           new RestRetrier(issuer.issueOutcome(limit, reads, time.requestSent), timing, config.rateLimit, "read time limit", "Read time limit exceeded")
+             .issue(request, _ => Right(()), attempt, left)
+             .map(_.map(_.json))

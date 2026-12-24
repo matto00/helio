@@ -1,0 +1,53 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] TmpSqlSilentServerProbeSpec:
+[info] probe: connect to a server that accepts TCP and never sends a byte
+22:40:13,490 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:40:13,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79b12095 - No custom configurators were discovered as a service.
+22:40:13,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79b12095 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:40:13,490 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79b12095 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:40:13,492 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:40:13,493 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:40:13,521 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:40:13,523 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7d1fceb0 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:40:13,523 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:40:13,528 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:40:13,528 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7d1fceb0 - value "plain" substituted for "${LOG_APPENDER}"
+22:40:13,529 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:40:13,529 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:40:13,529 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:40:13,531 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:40:13,546 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:40:13,546 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:40:13,546 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:40:13,546 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7d1fceb0 - value "INFO" substituted for "${LOG_LEVEL}"
+22:40:13,547 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:40:13,547 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7d1fceb0 - value "plain" substituted for "${LOG_APPENDER}"
+22:40:13,547 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:40:13,547 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3d3961d7 - End of configuration.
+22:40:13,547 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@57241a71 - Registering current configuration as safe fallback point
+22:40:13,549 |-INFO in ch.qos.logback.classic.util.ContextInitializer@79b12095 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 57 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should report how long postgresql with Verify takes
+[info]   + PROBE postgresql Verify: ended after 5135 ms: org.postgresql.util.PSQLException; connections accepted=1 
+[info] - should report how long postgresql with Insecure takes
+[info]   + PROBE postgresql Insecure: still pending after 25000 ms; connections accepted=2 
+[info] - should report how long mysql with Verify takes
+[info]   + PROBE mysql Verify: still pending after 25000 ms; connections accepted=1 
+[info] - should report how long mysql with Insecure takes
+[info]   + PROBE mysql Insecure: still pending after 25000 ms; connections accepted=1 
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 1 minute, 20 seconds.
+[info] Total number of tests run: 4
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 82 s (0:01:22.0), cache 90%, 27 disk cache hits, 3 onsite tasks

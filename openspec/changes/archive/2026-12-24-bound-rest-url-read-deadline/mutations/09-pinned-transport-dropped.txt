@@ -1,0 +1,350 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:10:35,744 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:10:35,745 |-INFO in ch.qos.logback.classic.util.ContextInitializer@495ced8f - No custom configurators were discovered as a service.
+22:10:35,745 |-INFO in ch.qos.logback.classic.util.ContextInitializer@495ced8f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:10:35,745 |-INFO in ch.qos.logback.classic.util.ContextInitializer@495ced8f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:10:35,746 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:10:35,748 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:10:35,778 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:10:35,780 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@27e7216d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:10:35,780 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:10:35,783 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:10:35,783 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@27e7216d - value "plain" substituted for "${LOG_APPENDER}"
+22:10:35,784 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:10:35,784 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:10:35,784 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:10:35,787 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:10:35,802 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:10:35,802 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:10:35,802 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:10:35,802 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@27e7216d - value "INFO" substituted for "${LOG_LEVEL}"
+22:10:35,802 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:10:35,802 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@27e7216d - value "plain" substituted for "${LOG_APPENDER}"
+22:10:35,803 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:10:35,803 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@10ac022 - End of configuration.
+22:10:35,803 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@69035107 - Registering current configuration as safe fallback point
+22:10:35,805 |-INFO in ch.qos.logback.classic.util.ContextInitializer@495ced8f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:10:35.807 INFO  [com-helio-services-sources-ContentSourceSupportSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] ContentSourceSupportSpec:
+[info] ContentSourceSupport.metadataFields
+[info] - should build the {content, filename, sizeBytes} triple with StringBodyType for the text connector
+[info] - should vary only the content field's type when parameterized with BinaryRefType (future PDF/image seam)
+[info] ContentSourceSupport.validateExtension
+[info] - should accept a filename with an allowed extension (case-insensitive)
+[info] - should reject a filename with an unsupported extension
+[info] - should reject a filename with no extension
+[info] ContentSourceSupport.filenameFromUrl
+[info] - should extract the last path segment
+[info] - should ignore query string and fragment
+[info] - should fall back to 'downloaded' when the URL has no path segments
+[info] ContentSourceSupport.isBlockedAddress
+[info] - should block loopback addresses (IPv4 and IPv6)
+[info] - should block the GCP/AWS cloud metadata address and the wider link-local range
+[info] - should block RFC1918 private IPv4 ranges
+[info] - should block unique-local IPv6 (fc00::/7)
+[info] - should block any-local and multicast addresses
+[info] - should not block a normal public-style address
+[info] ContentSourceSupport.checkEgressHost
+[info] - should reject 'evil.test/@internal' as Invalid without ever resolving it
+[info] - should reject 'evil.test#@internal' as Invalid without ever resolving it
+[info] - should reject 'evil.test?x@internal' as Invalid without ever resolving it
+[info] - should reject 'a:b@internal' as Invalid without ever resolving it
+[info] - should reject 'host,other' as Invalid without ever resolving it
+[info] - should reject 'evil test' as Invalid without ever resolving it
+[info] - should validate the EXACT string that will be interpolated into the destination — not a re-parsed form
+[info] - should return Allowed for a host resolving to a public address
+22:10:36.206 WARN  [pool-1-thread-1-ScalaTest-running-ContentSourceSupportSpec] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'nonexistent.test'
+java.net.UnknownHostException: nope
+	at com.helio.services.sources.ContentSourceSupportSpec.$anonfun$new$41(ContentSourceSupportSpec.scala:210)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgressHost(ContentSourceEgressOps.scala:140)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgressHost$(ContentSourceEgressOps.scala:124)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgressHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceSupportSpec.$anonfun$new$40(ContentSourceSupportSpec.scala:211)
+	at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+	at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+	at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+	at org.scalatest.Transformer.apply(Transformer.scala:22)
+	at org.scalatest.Transformer.apply(Transformer.scala:20)
+	at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+	at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+	at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+	at org.scalatest.wordspec.AnyWordSpec.withFixture(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.invokeWithFixture$1(AnyWordSpecLike.scala:1238)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTest$1(AnyWordSpecLike.scala:1250)
+	at org.scalatest.SuperEngine.runTestImpl(Engine.scala:306)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest(AnyWordSpecLike.scala:1250)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest$(AnyWordSpecLike.scala:1232)
+	at org.scalatest.wordspec.AnyWordSpec.runTest(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTests$1(AnyWordSpecLike.scala:1309)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:413)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:390)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:427)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:396)
+	at org.scalatest.SuperEngine.runTestsImpl(Engine.scala:475)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests(AnyWordSpecLike.scala:1309)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests$(AnyWordSpecLike.scala:1308)
+	at org.scalatest.wordspec.AnyWordSpec.runTests(AnyWordSpec.scala:1880)
+	at org.scalatest.Suite.run(Suite.scala:1114)
+	at org.scalatest.Suite.run$(Suite.scala:1096)
+	at org.scalatest.wordspec.AnyWordSpec.org$scalatest$wordspec$AnyWordSpecLike$$super$run(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$run$1(AnyWordSpecLike.scala:1354)
+	at org.scalatest.SuperEngine.runImpl(Engine.scala:535)
+	at org.scalatest.wordspec.AnyWordSpecLike.run(AnyWordSpecLike.scala:1354)
+	at org.scalatest.wordspec.AnyWordSpecLike.run$(AnyWordSpecLike.scala:1352)
+	at com.helio.services.sources.ContentSourceSupportSpec.org$scalatest$BeforeAndAfterAll$$super$run(ContentSourceSupportSpec.scala:26)
+	at org.scalatest.BeforeAndAfterAll.liftedTree1$1(BeforeAndAfterAll.scala:213)
+	at org.scalatest.BeforeAndAfterAll.run(BeforeAndAfterAll.scala:210)
+	at org.scalatest.BeforeAndAfterAll.run$(BeforeAndAfterAll.scala:208)
+	at com.helio.services.sources.ContentSourceSupportSpec.run(ContentSourceSupportSpec.scala:26)
+	at org.scalatest.tools.Framework.org$scalatest$tools$Framework$$runSuite(Framework.scala:321)
+	at org.scalatest.tools.Framework$ScalaTestTask.execute(Framework.scala:517)
+	at sbt.internal.worker1.ForkTestMain$Run.lambda$runTest$1(ForkTestMain.java:436)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should return Unresolvable for a non-resolving host
+[info] - should round-trip an IPv6 loopback in bracket form rather than refusing it as a mismatch
+[info] ContentSourceSupport.validateUrl
+[info] - should reject non-http(s) schemes before ever attempting to resolve a host
+[info] - should reject a URL with no host
+22:10:36.210 WARN  [pool-1-thread-1-ScalaTest-running-ContentSourceSupportSpec] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'this-host-does-not-resolve.example'
+java.net.UnknownHostException: simulated resolution failure
+	at com.helio.services.sources.ContentSourceSupportSpec.$anonfun$new$49(ContentSourceSupportSpec.scala:240)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.validateAndResolve(ContentSourceEgressOps.scala:43)
+	at com.helio.services.sources.ContentSourceEgressOps.validateAndResolve$(ContentSourceEgressOps.scala:38)
+	at com.helio.services.sources.ContentSourceSupport$.validateAndResolve(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.validateUrl(ContentSourceEgressOps.scala:25)
+	at com.helio.services.sources.ContentSourceEgressOps.validateUrl$(ContentSourceEgressOps.scala:20)
+	at com.helio.services.sources.ContentSourceSupport$.validateUrl(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceSupportSpec.$anonfun$new$48(ContentSourceSupportSpec.scala:241)
+	at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+	at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+	at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+	at org.scalatest.Transformer.apply(Transformer.scala:22)
+	at org.scalatest.Transformer.apply(Transformer.scala:20)
+	at org.scalatest.wordspec.AnyWordSpecLike$$anon$3.apply(AnyWordSpecLike.scala:1240)
+	at org.scalatest.TestSuite.withFixture(TestSuite.scala:196)
+	at org.scalatest.TestSuite.withFixture$(TestSuite.scala:195)
+	at org.scalatest.wordspec.AnyWordSpec.withFixture(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.invokeWithFixture$1(AnyWordSpecLike.scala:1238)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTest$1(AnyWordSpecLike.scala:1250)
+	at org.scalatest.SuperEngine.runTestImpl(Engine.scala:306)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest(AnyWordSpecLike.scala:1250)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTest$(AnyWordSpecLike.scala:1232)
+	at org.scalatest.wordspec.AnyWordSpec.runTest(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$runTests$1(AnyWordSpecLike.scala:1309)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:413)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:390)
+	at org.scalatest.SuperEngine.$anonfun$runTestsInBranch$1(Engine.scala:427)
+	at scala.collection.immutable.List.foreach(List.scala:334)
+	at org.scalatest.SuperEngine.traverseSubNodes$1(Engine.scala:401)
+	at org.scalatest.SuperEngine.runTestsInBranch(Engine.scala:396)
+	at org.scalatest.SuperEngine.runTestsImpl(Engine.scala:475)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests(AnyWordSpecLike.scala:1309)
+	at org.scalatest.wordspec.AnyWordSpecLike.runTests$(AnyWordSpecLike.scala:1308)
+	at org.scalatest.wordspec.AnyWordSpec.runTests(AnyWordSpec.scala:1880)
+	at org.scalatest.Suite.run(Suite.scala:1114)
+	at org.scalatest.Suite.run$(Suite.scala:1096)
+	at org.scalatest.wordspec.AnyWordSpec.org$scalatest$wordspec$AnyWordSpecLike$$super$run(AnyWordSpec.scala:1880)
+	at org.scalatest.wordspec.AnyWordSpecLike.$anonfun$run$1(AnyWordSpecLike.scala:1354)
+	at org.scalatest.SuperEngine.runImpl(Engine.scala:535)
+	at org.scalatest.wordspec.AnyWordSpecLike.run(AnyWordSpecLike.scala:1354)
+	at org.scalatest.wordspec.AnyWordSpecLike.run$(AnyWordSpecLike.scala:1352)
+	at com.helio.services.sources.ContentSourceSupportSpec.org$scalatest$BeforeAndAfterAll$$super$run(ContentSourceSupportSpec.scala:26)
+	at org.scalatest.BeforeAndAfterAll.liftedTree1$1(BeforeAndAfterAll.scala:213)
+	at org.scalatest.BeforeAndAfterAll.run(BeforeAndAfterAll.scala:210)
+	at org.scalatest.BeforeAndAfterAll.run$(BeforeAndAfterAll.scala:208)
+	at com.helio.services.sources.ContentSourceSupportSpec.run(ContentSourceSupportSpec.scala:26)
+	at org.scalatest.tools.Framework.org$scalatest$tools$Framework$$runSuite(Framework.scala:321)
+	at org.scalatest.tools.Framework$ScalaTestTask.execute(Framework.scala:517)
+	at sbt.internal.worker1.ForkTestMain$Run.lambda$runTest$1(ForkTestMain.java:436)
+[info] - should reject when DNS resolution fails
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+[info] - should reject a host that resolves to a blocked address
+[info] - should accept a host that resolves to a permitted address
+[info] ContentSourceSupport.fetchUrl
+[info] - should reject a loopback URL before issuing any request (default resolver)
+[info] - should succeed against a permitted (test-admitted) host, exercising the real HTTP path
+[info] - should not follow a redirect to an internal address, and not echo the upstream body on error
+[info] - should return a generic error message on a non-success response, without echoing the response body
+22:10:41.857 ERROR [com-helio-services-sources-ContentSourceSupportSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(rebind-test.invalid/<unresolved>:44607,None,List(),Some(10 seconds),true)] failed because of java.net.UnknownHostException: rebind-test.invalid
+Caused by: java.net.UnknownHostException: rebind-test.invalid
+	at org.apache.pekko.io.dns.DnsProtocol$Resolved.address(DnsProtocol.scala:116)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:81)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should pin the real TCP connection to the resolved address, closing the DNS-rebinding TOCTOU *** FAILED ***
+[info]   Left("Request failed") was not equal to Right("hello") (ContentSourceSupportSpec.scala:340)
+22:10:41.874 INFO  [com-helio-services-sources-ContentSourceSupportSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:10:42,396 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:10:42,397 |-INFO in ch.qos.logback.classic.util.ContextInitializer@47cb910e - No custom configurators were discovered as a service.
+22:10:42,397 |-INFO in ch.qos.logback.classic.util.ContextInitializer@47cb910e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:10:42,397 |-INFO in ch.qos.logback.classic.util.ContextInitializer@47cb910e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:10:42,399 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:10:42,400 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:10:42,435 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:10:42,437 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b0f427c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:10:42,437 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:10:42,439 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:10:42,440 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b0f427c - value "plain" substituted for "${LOG_APPENDER}"
+22:10:42,440 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:10:42,440 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:10:42,440 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:10:42,444 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:10:42,461 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:10:42,461 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:10:42,461 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:10:42,461 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b0f427c - value "INFO" substituted for "${LOG_LEVEL}"
+22:10:42,461 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:10:42,461 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2b0f427c - value "plain" substituted for "${LOG_APPENDER}"
+22:10:42,461 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:10:42,462 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@604d3cbd - End of configuration.
+22:10:42,462 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@44f0b907 - Registering current configuration as safe fallback point
+22:10:42,464 |-INFO in ch.qos.logback.classic.util.ContextInitializer@47cb910e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:10:42.466 INFO  [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] PinnedPoolReuseSpec:
+[info] fetchUrl
+[info] - should reuse connections across 10 sequential requests to one address
+[info] - should complete 40 parallel requests to one host through the shared pool
+22:10:47.382 ERROR [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-36] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(rebind-test.invalid/<unresolved>:34525,None,List(),Some(10 seconds),true)] failed because of java.net.UnknownHostException: rebind-test.invalid
+Caused by: java.net.UnknownHostException: rebind-test.invalid
+	at org.apache.pekko.io.dns.DnsProtocol$Resolved.address(DnsProtocol.scala:116)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:81)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should route A, B, A, B to the server each request was validated against *** FAILED ***
+[info]   fetchUrl failed: Request failed (PinnedPoolReuseSpec.scala:64)
+22:10:52.600 ERROR [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-34] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(rebind-test.invalid/<unresolved>:37619,None,List(),Some(10 seconds),true)] failed because of java.net.UnknownHostException: rebind-test.invalid
+Caused by: java.net.UnknownHostException: rebind-test.invalid
+	at org.apache.pekko.io.dns.DnsProtocol$Resolved.address(DnsProtocol.scala:116)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:81)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should keep one connection per validated address while the resolver alternates *** FAILED ***
+[info]   fetchUrl failed: Request failed (PinnedPoolReuseSpec.scala:64)
+22:10:56.950 ERROR [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(rebind-test.invalid/<unresolved>:37535,None,List(),Some(10 seconds),true)] failed because of java.net.UnknownHostException: rebind-test.invalid
+Caused by: java.net.UnknownHostException: rebind-test.invalid
+	at org.apache.pekko.io.dns.DnsProtocol$Resolved.address(DnsProtocol.scala:116)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:81)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should refuse a host now resolving to a blocked address before connecting, even with a warm pool *** FAILED ***
+[info]   fetchUrl failed: Request failed (PinnedPoolReuseSpec.scala:64)
+[info] RestApiConnectorDriver
+[info] - should reuse connections across 10 sequential requests to one address
+22:11:01.720 ERROR [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-9] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(rebind-test.invalid/<unresolved>:46319,None,List(),Some(10 seconds),true)] failed because of java.net.UnknownHostException: rebind-test.invalid
+Caused by: java.net.UnknownHostException: rebind-test.invalid
+	at org.apache.pekko.io.dns.DnsProtocol$Resolved.address(DnsProtocol.scala:116)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:81)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should route A, B, A, B to the server each request was validated against *** FAILED ***
+[info]   fetchEphemeral failed: Request failed (PinnedPoolReuseSpec.scala:58)
+22:11:01.731 INFO  [com-helio-services-sources-PinnedPoolReuseSpec-pekko.actor.default-dispatcher-36] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=5 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 524 milliseconds.
+[info] Total number of tests run: 41
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 36, failed 5, canceled 0, ignored 0, pending 0
+[info] *** 5 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.ContentSourceSupportSpec
+[error] 	com.helio.services.sources.PinnedPoolReuseSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 93%, 27 disk cache hits, 2 onsite tasks

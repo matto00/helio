@@ -32,6 +32,9 @@ final class StallingServer(
 
   def requests: List[Request] = seen.asScala.toList
 
+  /** TCP connections accepted so far, a connection that never sent a whole request head included. */
+  def accepted: Int = sockets.size
+
   /** Everything every client sent, as ISO-8859-1 text (a TLS ClientHello carries its server name in clear). */
   def receivedText: String = bytes.synchronized(bytes.toString(StandardCharsets.ISO_8859_1.name()))
 

@@ -1,0 +1,1268 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:03:07,848 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:03:07,849 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5db41d8 - No custom configurators were discovered as a service.
+22:03:07,849 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5db41d8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:03:07,849 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5db41d8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:03:07,850 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:03:07,852 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:03:07,898 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:03:07,900 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6ae34890 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:03:07,900 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:03:07,903 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:03:07,904 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6ae34890 - value "plain" substituted for "${LOG_APPENDER}"
+22:03:07,904 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:03:07,904 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:03:07,904 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:03:07,907 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:03:07,920 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:03:07,920 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:03:07,920 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:03:07,921 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6ae34890 - value "INFO" substituted for "${LOG_LEVEL}"
+22:03:07,921 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:03:07,921 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6ae34890 - value "plain" substituted for "${LOG_APPENDER}"
+22:03:07,921 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:03:07,921 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@ecc6900 - End of configuration.
+22:03:07,922 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@6d62872c - Registering current configuration as safe fallback point
+22:03:07,924 |-INFO in ch.qos.logback.classic.util.ContextInitializer@5db41d8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 73 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:03:07.927 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestReadDeadlineSpec:
+[info] a server that never sends a byte
+22:03:10.146 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.dispatchOrAddCallbacks(Promise.scala:312)
+	at scala.concurrent.impl.Promise$DefaultPromise.onComplete(Promise.scala:216)
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:03:10.152 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.DeadLetterActorRef - Message [org.apache.pekko.io.Tcp$Connected] from Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/1#-584599603] to Actor[pekko://rest-read-deadline-spec/deadLetters] was not delivered. [1] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/deadLetters] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation
+22:03:10.327 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/3#477625320] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/3#477625320] was not delivered. [2] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/3#477625320] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:10.607 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/4#-1471198040] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/4#-1471198040] was not delivered. [3] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/4#-1471198040] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:11.077 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/5#-257614662] was not delivered. [4] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/5#-257614662] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:12.174 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection
+22:03:12.477 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/7#-589227159] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/7#-589227159] was not delivered. [5] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/7#-589227159] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:14.214 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit
+22:03:14.217 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/8#-1495378701] was not delivered. [6] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/8#-1495378701] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:14.356 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/10#851618519] was not delivered. [7] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/10#851618519] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:14.596 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/11#-1127642374] was not delivered. [8] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/11#-1127642374] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:15.346 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/12#1002140206] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/12#1002140206] was not delivered. [9] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/12#1002140206] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:16.244 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:03:16.248 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/13#1511957029] was not delivered. [10] dead letters encountered, no more dead letters will be logged in next [5.000 min]. If this is not an expected behavior then Actor[pekko://rest-read-deadline-spec/system/IO-TCP/selectors/$a/13#1511957029] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:03:18.264 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection
+22:03:20.283 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-11] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a server that trickles the headers
+22:03:22.304 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation
+22:03:24.324 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection
+22:03:26.434 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit
+22:03:28.454 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:03:30.473 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection
+22:03:32.494 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-19] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a server that trickles a body of declared length
+22:03:34.514 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation
+22:03:36.624 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection
+22:03:38.734 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit
+22:03:40.833 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:03:42.943 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection
+22:03:45.053 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-13] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a server that trickles a body with no length
+22:03:47.154 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation
+22:03:49.264 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection
+22:03:51.374 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit
+22:03:53.483 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:03:55.583 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection
+22:03:57.694 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a GET past its deadline
+22:03:59.804 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should open no further connection, the pool's retries included, when the server never sends a byte *** FAILED ***
+[info]   2 was not equal to 1 (RestReadDeadlineSpec.scala:167)
+22:04:06.834 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should open no further connection, the pool's retries included, when the server trickles the headers *** FAILED ***
+[info]   3 was not equal to 1 (RestReadDeadlineSpec.scala:167)
+[info] a server that accepts TCP and never answers the TLS handshake
+22:04:13.854 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline and close the connection
+22:04:15.873 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+22:04:15.880 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-18] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:04:16,323 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:04:16,324 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7935e2ab - No custom configurators were discovered as a service.
+22:04:16,324 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7935e2ab - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:04:16,324 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7935e2ab - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:04:16,325 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:04:16,327 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:04:16,364 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:04:16,366 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ebcb4d7 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:04:16,366 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:04:16,369 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:04:16,369 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ebcb4d7 - value "plain" substituted for "${LOG_APPENDER}"
+22:04:16,370 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:04:16,370 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:04:16,370 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:04:16,374 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:04:16,388 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:04:16,388 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:04:16,388 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:04:16,388 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ebcb4d7 - value "INFO" substituted for "${LOG_LEVEL}"
+22:04:16,388 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:04:16,388 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ebcb4d7 - value "plain" substituted for "${LOG_APPENDER}"
+22:04:16,388 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:04:16,389 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@171c62f5 - End of configuration.
+22:04:16,389 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@65b88b18 - Registering current configuration as safe fallback point
+22:04:16,392 |-INFO in ch.qos.logback.classic.util.ContextInitializer@7935e2ab - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 65 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:04:16.395 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestReadLaneSpec:
+[info] the lane registry
+[info] - should give a lane to one request at a time, hand a returned one out again and never a dropped one
+[info] sequential requests to one address
+[info] - should reuse one connection
+[info] a read that passes its deadline
+22:04:19.756 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:04:19.763 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/3#779530249] was not delivered. [1] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/3#779530249] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:19.889 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/4#-962094302] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/4#-962094302] was not delivered. [2] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/4#-962094302] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:20.238 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/5#1918741643] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/5#1918741643] was not delivered. [3] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/5#1918741643] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:20.748 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelConnectable$] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/6#517736772] was not delivered. [4] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/6#517736772] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+[info] - should leave another read to the same destination, still receiving its body, to complete
+[info] sixty parallel requests to one address
+[info] - should all succeed, none waiting for another's connection
+[info] a connect that is never answered
+22:04:21.687 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/68#1868250026] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/68#1868250026] was not delivered. [5] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/68#1868250026] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:22.355 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should be answered at the deadline with the capacity free
+[info] a POST right after an answer whose body was not read
+22:04:22.383 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.396 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.411 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.424 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.437 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.448 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.461 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.472 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.484 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.494 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.506 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.516 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.527 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.535 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/110#-1106339585] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/110#-1106339585] was not delivered. [6] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/110#-1106339585] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:22.537 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.547 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.558 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.569 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.580 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.595 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.608 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.619 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.628 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.637 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.646 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.655 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.665 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.674 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.683 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.693 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.701 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.712 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.722 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.730 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.737 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.744 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.752 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.758 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.766 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.776 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:04:22.785 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+[info] - should not be sent on the closing connection: a cancelled 429, error body and over-limit body
+[info] a lane reused for a second host whose port refuses
+22:04:22.797 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:39607,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.$anonfun$applyOrElse$4(TcpOutgoingConnection.scala:121)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should answer promptly and close the connection it kept to the first
+[info] a lane's dropped connections
+22:04:23.356 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/195#1355198829] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/195#1355198829] was not delivered. [7] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/195#1355198829] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:23.516 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.525 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.545 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.555 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.565 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.585 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.595 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.605 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.615 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.625 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.634 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.644 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.655 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.675 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.675 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.685 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.705 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.715 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.725 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.745 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.745 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.755 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.764 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.785 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.795 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.795 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.805 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.815 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.815 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:63)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:63)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:04:23.816 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/196#947435951] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/196#947435951] was not delivered. [8] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/196#947435951] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:23.825 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.835 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.845 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.855 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.865 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.875 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.875 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.885 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.895 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.904 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.914 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:23.925 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:04:24.037 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/197#-525124138] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/197#-525124138] was not delivered. [9] dead letters encountered. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/197#-525124138] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+22:04:24.227 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.apache.pekko.actor.LocalActorRef - Message [org.apache.pekko.io.SelectionHandler$ChannelRegistryImpl$$anon$3$$anon$4] from Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/198#1787333842] to Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/198#1787333842] was not delivered. [10] dead letters encountered, no more dead letters will be logged in next [5.000 min]. If this is not an expected behavior then Actor[pekko://rest-read-lane-spec/system/IO-TCP/selectors/$a/198#1787333842] may have terminated unexpectedly. This logging can be turned off or adjusted with configuration settings 'pekko.log-dead-letters' and 'pekko.log-dead-letters-during-shutdown'.
+[info] - should stay dropped: no connection is opened for it again
+22:04:28.822 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 1 minute, 21 seconds.
+[info] Total number of tests run: 36
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 34, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestReadDeadlineSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 83 s (0:01:23.0), cache 90%, 27 disk cache hits, 3 onsite tasks

@@ -1,0 +1,124 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:14:35,812 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:14:35,812 |-INFO in ch.qos.logback.classic.util.ContextInitializer@656f457c - No custom configurators were discovered as a service.
+22:14:35,812 |-INFO in ch.qos.logback.classic.util.ContextInitializer@656f457c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:14:35,813 |-INFO in ch.qos.logback.classic.util.ContextInitializer@656f457c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:14:35,814 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:14:35,815 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:14:35,846 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:14:35,848 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7bd40491 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:14:35,848 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:14:35,850 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:14:35,851 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7bd40491 - value "plain" substituted for "${LOG_APPENDER}"
+22:14:35,851 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:14:35,851 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:14:35,851 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:14:35,855 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:14:35,870 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:14:35,870 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:14:35,870 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:14:35,871 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7bd40491 - value "INFO" substituted for "${LOG_LEVEL}"
+22:14:35,871 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:14:35,871 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@7bd40491 - value "plain" substituted for "${LOG_APPENDER}"
+22:14:35,871 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:14:35,871 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5aa78b72 - End of configuration.
+22:14:35,871 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4d9b4072 - Registering current configuration as safe fallback point
+22:14:35,874 |-INFO in ch.qos.logback.classic.util.ContextInitializer@656f457c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 58 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:14:35.876 INFO  [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] RestReadCapacitySpec:
+[info] a paged opt-in read answered while a page is still arriving
+[info] - should keep the large-read permit until that request has ended
+[info] a request that does not end after its abort
+22:14:38.785 ERROR [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] c.h.services.sources.PinnedExchange$ - A request did not end after its deadline; its capacity stays held until it does
+[info] - should answer the caller anyway and keep the slot and body reservation until it ends *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [5 seconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.DefaultReadStub.await(DefaultReadStub.scala:106)
+[info]   at com.helio.domain.connectors.DefaultReadStub.await$(DefaultReadStub.scala:106)
+[info]   at com.helio.domain.connectors.RestReadCapacitySpec.await(RestReadCapacitySpec.scala:23)
+[info]   at com.helio.domain.connectors.RestReadCapacitySpec.$anonfun$new$6(RestReadCapacitySpec.scala:66)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+[info] a host lookup that has not answered by the deadline
+22:14:43.796 ERROR [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.$anonfun$resolve$1(PinnedExchange.scala:54)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:14:44.816 ERROR [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.$anonfun$resolve$1(PinnedExchange.scala:54)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:14:45.836 WARN  [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=slow.test connector=- status=deadline contentType="" excerpt=""
+22:14:46.856 ERROR [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-5] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.$anonfun$resolve$1(PinnedExchange.scala:54)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should answer the caller then, hold nothing and open no connection when it answers later
+[info] an unpaged run read whose attempts are answered slowly with 429
+22:14:47.876 WARN  [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source answered HTTP 429; retry 1 of 10 after 1000 ms (the API asked to wait)
+22:14:47.878 WARN  [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source answered HTTP 429; retry 2 of 10 after 1000 ms (the API asked to wait)
+[info] - should stop at its read time limit instead of using a full request time per retry
+22:14:47.889 INFO  [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-20] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+22:14:47.893 ERROR [com-helio-domain-connectors-RestReadCapacitySpec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5(PinnedExchange.scala:124)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$5$adapted(PinnedExchange.scala:124)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 12 seconds, 666 milliseconds.
+[info] Total number of tests run: 4
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestReadCapacitySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 15 s, cache 93%, 27 disk cache hits, 2 onsite tasks

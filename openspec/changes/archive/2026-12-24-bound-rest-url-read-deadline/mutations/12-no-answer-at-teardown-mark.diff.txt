@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+index 3aa725309..2f3235559 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -84,7 +84,7 @@ object PinnedExchange {
+     // Lazy so `end` can cancel them; both are started below, before the request is sent.
+     lazy val deadline = system.classicSystem.scheduler.scheduleOnce(timeout)(abort())
+     lazy val lastResort = system.classicSystem.scheduler.scheduleOnce(timeout + teardownBound) {
+-      if (answer.tryFailure(new DeadlinePassed)) log.error("A request did not end after its deadline; its capacity stays held until it does")
++      log.error("A request did not end after its deadline; its capacity stays held until it does")
+     }
+ 
+     def abort(): Unit = {

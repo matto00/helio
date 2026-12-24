@@ -1,0 +1,24 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedPoolSettingsCache.scala b/backend/src/main/scala/com/helio/services/sources/PinnedPoolSettingsCache.scala
+index 606f05047..c6f02062d 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedPoolSettingsCache.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedPoolSettingsCache.scala
+@@ -39,14 +39,13 @@ final class PinnedPoolSettingsCache(system: ClassicSystem) extends Extension {
+ 
+   /** The most recently used idle lane to `address`, or a new one. The caller owns it until [[giveBack]] or [[PinnedLane.drop]]. */
+   def checkOut(address: InetAddress): PinnedLane = {
+-    val reused = synchronized {
+-      idle.get(address).map { lanes =>
+-        idleCount -= 1
+-        if (lanes.tail.isEmpty) idle.remove(address) else idle.update(address, lanes.tail)
+-        lanes.head
++    synchronized {
++      idle.get(address).flatMap(_.find(!_.isDropped)).getOrElse {
++        val lane = new PinnedLane(address, settingsFor(address))
++        idle.update(address, List(lane))
++        lane
+       }
+     }
+-    reused.getOrElse(new PinnedLane(address, settingsFor(address)))
+   }
+ 
+   def giveBack(lane: PinnedLane): Unit = synchronized {

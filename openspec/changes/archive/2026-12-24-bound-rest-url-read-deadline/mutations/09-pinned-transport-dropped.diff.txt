@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+index 0af581310..c048d46a4 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+@@ -48,7 +48,7 @@ final class PinnedLane private[sources] (val address: InetAddress, base: Connect
+   }
+ 
+   private def transport: ClientTransport = {
+-    val inner = AbortableTransport(ContentSourceSupport.pinnedTransport(address), kill)
++    val inner = AbortableTransport(ClientTransport.TCP, kill)
+     new ClientTransport {
+       override def connectTo(host: String, port: Int, connectionSettings: ClientConnectionSettings)(implicit
+           classic: ClassicSystem

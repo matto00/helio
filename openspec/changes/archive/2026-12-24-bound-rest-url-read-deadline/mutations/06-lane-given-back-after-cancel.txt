@@ -1,0 +1,323 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:05:51,385 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:05:51,385 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f02e942 - No custom configurators were discovered as a service.
+22:05:51,385 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f02e942 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:05:51,386 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f02e942 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:05:51,387 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:05:51,389 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:05:51,431 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:05:51,433 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6f02c09a - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:05:51,433 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:05:51,435 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:05:51,436 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6f02c09a - value "plain" substituted for "${LOG_APPENDER}"
+22:05:51,437 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:05:51,437 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:05:51,437 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:05:51,440 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:05:51,452 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:05:51,452 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:05:51,452 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:05:51,452 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6f02c09a - value "INFO" substituted for "${LOG_LEVEL}"
+22:05:51,452 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:05:51,452 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@6f02c09a - value "plain" substituted for "${LOG_APPENDER}"
+22:05:51,452 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:05:51,453 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@c6d6800 - End of configuration.
+22:05:51,453 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@772507d6 - Registering current configuration as safe fallback point
+22:05:51,455 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1f02e942 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:05:51.458 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestReadLaneSpec:
+[info] the lane registry
+[info] - should give a lane to one request at a time, hand a returned one out again and never a dropped one
+[info] sequential requests to one address
+[info] - should reuse one connection
+[info] a read that passes its deadline
+22:05:54.849 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:62)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:62)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should leave another read to the same destination, still receiving its body, to complete
+[info] sixty parallel requests to one address
+[info] - should all succeed, none waiting for another's connection
+[info] a connect that is never answered
+22:05:57.438 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:62)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:62)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should be answered at the deadline with the capacity free
+[info] a POST right after an answer whose body was not read
+22:05:57.447 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.SubscriptionWithCancelException$NoMoreElementsNeeded$
+22:05:57.457 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.469 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.480 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.493 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.506 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.518 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.528 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.538 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.549 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.558 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.569 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.579 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.589 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.599 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.609 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.620 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.629 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.639 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.648 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.656 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.664 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.674 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.681 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.688 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.695 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.703 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.711 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.719 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.731 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.739 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.747 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.755 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.763 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.770 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.777 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.784 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.791 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.798 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.804 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+22:05:57.811 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-22] c.h.d.c.RestApiConnectorDriver - REST source body over its 1000-byte limit
+[info] - should not be sent on the closing connection: a cancelled 429, error body and over-limit body *** FAILED ***
+[info]   Vector("Request failed") was not empty (RestReadLaneSpec.scala:127)
+[info] a lane reused for a second host whose port refuses
+22:05:57.830 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:35561,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.SocketChannelImpl.finishConnect(SocketChannelImpl.java:973)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.$anonfun$applyOrElse$4(TcpOutgoingConnection.scala:121)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$connecting$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should answer promptly and close the connection it kept to the first
+[info] a lane's dropped connections
+22:05:58.589 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.597 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.617 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.627 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.637 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.648 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.658 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.678 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.688 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.688 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.697 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.707 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.717 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.727 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.747 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.747 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.757 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.778 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.778 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.788 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.798 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.808 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.817 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.827 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.827 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.837 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.847 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.847 ERROR [rest-read-lane-spec-pekko.actor.default-dispatcher-17] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.end$1(PinnedExchange.scala:107)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3(PinnedExchange.scala:95)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$3$adapted(PinnedExchange.scala:95)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.trySuccess(Promise.scala:99)
+	at scala.concurrent.Promise.trySuccess$(Promise.scala:99)
+	at scala.concurrent.impl.Promise$DefaultPromise.trySuccess(Promise.scala:104)
+	at com.helio.services.sources.PinnedLane.com$helio$services$sources$PinnedLane$$connectionEnded(PinnedLane.scala:47)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3(PinnedLane.scala:62)
+	at com.helio.services.sources.PinnedLane$$anon$1.$anonfun$connectTo$3$adapted(PinnedLane.scala:62)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:484)
+	at scala.concurrent.ExecutionContext$parasitic$.execute(ExecutionContext.scala:222)
+	at scala.concurrent.impl.Promise$Transformation.submitWithValue(Promise.scala:429)
+	at scala.concurrent.impl.Promise$DefaultPromise.submitWithValue(Promise.scala:338)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete0(Promise.scala:285)
+	at scala.concurrent.impl.Promise$DefaultPromise.tryComplete(Promise.scala:278)
+	at scala.concurrent.Promise.complete(Promise.scala:57)
+	at scala.concurrent.Promise.complete$(Promise.scala:56)
+	at scala.concurrent.impl.Promise$DefaultPromise.complete(Promise.scala:104)
+	at scala.concurrent.Promise.failure(Promise.scala:109)
+	at scala.concurrent.Promise.failure$(Promise.scala:109)
+	at scala.concurrent.impl.Promise$DefaultPromise.failure(Promise.scala:104)
+	at org.apache.pekko.stream.impl.fusing.GraphStages$TerminationWatcher$$anon$3.onUpstreamFailure(GraphStages.scala:147)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processEvent(GraphInterpreter.scala:538)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:401)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:831)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:05:58.857 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.867 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.877 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.888 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.888 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.898 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.908 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.908 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.918 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.928 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.938 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.938 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-18] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+22:05:58.948 WARN  [rest-read-lane-spec-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. POST /big Empty -> 200 OK Default(100000 bytes)
+[info] - should stay dropped: no connection is opened for it again
+22:06:03.855 INFO  [rest-read-lane-spec-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 12 seconds, 973 milliseconds.
+[info] Total number of tests run: 8
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.RestReadLaneSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 15 s, cache 93%, 27 disk cache hits, 2 onsite tasks

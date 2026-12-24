@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala b/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
+index 9b3c1f661..75d18d6ce 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestRequestIssuer.scala
+@@ -119,7 +119,7 @@ private[connectors] final class RestRequestIssuer(
+             val running =
+               try send(hold)
+               catch { case NonFatal(e) => PinnedExchange.Running(Future.failed[PageOutcome](e), Future.unit) }
+-            running.answer.transform { r => running.ended.onComplete(_ => hold.releaseAll())(ExecutionContext.parasitic); r }
++            running.answer.transform { r => hold.releaseAll(); r }
+           }
+       }
+ 

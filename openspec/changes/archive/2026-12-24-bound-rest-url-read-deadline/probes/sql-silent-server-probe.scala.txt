@@ -1,0 +1,35 @@
+package com.helio.domain.connectors
+
+import com.helio.domain.model.{SqlSourceConfig, SqlTlsMode}
+import org.scalatest.matchers.should.Matchers
+import org.scalatest.wordspec.AnyWordSpec
+
+import java.net.InetAddress
+import java.util.concurrent.{CompletableFuture, TimeUnit}
+import scala.util.{Success, Try}
+
+/** Throwaway probe for outbound-clients.md; never committed. */
+class TmpSqlSilentServerProbeSpec extends AnyWordSpec with Matchers {
+
+  "probe: connect to a server that accepts TCP and never sends a byte" should {
+    for (dialect <- Seq("postgresql", "mysql"); tls <- Seq(SqlTlsMode.Verify, SqlTlsMode.Insecure)) {
+      s"report how long $dialect with $tls takes" in {
+        val server = new StallingServer((_, _) => ())
+        try {
+          val config = SqlSourceConfig(dialect, "127.0.0.1", server.port, "db", "u", "p", "SELECT 1", tlsMode = tls)
+          val done   = new CompletableFuture[String]()
+          val t = new Thread(() => {
+            val started = System.nanoTime()
+            val outcome = Try(SqlConnectorDriver.connect(config, _ => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false))
+            done.complete(s"ended after ${(System.nanoTime() - started) / 1000000} ms: ${outcome.fold(_.getClass.getName, _ => "connected")}")
+            ()
+          })
+          t.setDaemon(true)
+          t.start()
+          val report = Try(done.get(25, TimeUnit.SECONDS)).getOrElse("still pending after 25000 ms")
+          info(s"PROBE $dialect $tls: $report; connections accepted=${server.accepted}")
+        } finally server.close()
+      }
+    }
+  }
+}

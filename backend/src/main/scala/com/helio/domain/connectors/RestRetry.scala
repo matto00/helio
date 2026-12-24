@@ -85,12 +85,15 @@ object RestRetry {
 
 /** The retrying and throttling wrapper around one single-attempt issuer, built per read (so the throttle state is per
  *  read, HEL-597 D7). Every attempt goes back through `issueOnce`, so the egress guard, same-origin check and address
- *  pinning run before each one (D3). `timeLeft` is the paging budget left (`None`: no deadline); it is re-read after
- *  every wait and before every attempt so no request starts after the deadline (D6). */
+ *  pinning run before each one (D3). `timeLeft` is what is left of the read's time (`None`: no deadline), named `budgetName`
+ *  in a refusal: a paged read's time budget, or an unpaged read's [[ReadTimeLimit]]. It is re-read after every wait and before
+ *  every attempt so no request starts after the deadline (D6). */
 private[connectors] final class RestRetrier(
     issueOnce: (HttpRequest, HttpRequest => Either[String, Unit], () => Option[FiniteDuration], Int => Boolean) => Future[PageOutcome],
     timing: RestRetryTiming,
-    rateLimit: Option[RestRateLimit]
+    rateLimit: Option[RestRateLimit],
+    budgetName: String = "paging time budget",
+    budgetPassed: String = "Pagination total time budget exceeded"
 )(implicit ec: ExecutionContext) {
   import RestRetry.secondsText
 
@@ -102,7 +105,6 @@ private[connectors] final class RestRetrier(
   private val retryable: Int => Boolean =
     code => maxRetries > 0 && (code == 429 || (code == 503 && limit.effectiveRetryOn503))
   @volatile private var lastStart = -1L
-  private val BudgetPassed = "Pagination total time budget exceeded"
 
   def issue(
       request: HttpRequest,
@@ -115,13 +117,13 @@ private[connectors] final class RestRetrier(
       val throttle = if (interval > 0 && lastStart >= 0) math.max(0L, lastStart + interval - timing.nowMillis()) else 0L
       val wait     = math.max(retryDelay, throttle)
       timeLeft() match {
-        case Some(left) if left <= Duration.Zero => Future.successful(Left(BudgetPassed))
+        case Some(left) if left <= Duration.Zero => Future.successful(Left(budgetPassed))
         case Some(left) if throttle > retryDelay && throttle >= left.toMillis =>
-          Future.successful(Left(s"Request throttle: waiting ${secondsText(throttle)} between requests is more than the ${secondsText(left.toMillis)} left in the paging time budget"))
+          Future.successful(Left(s"Request throttle: waiting ${secondsText(throttle)} between requests is more than the ${secondsText(left.toMillis)} left in the $budgetName"))
         case _ =>
           val waiting = if (wait > 0) timing.sleep(wait.millis) else Future.unit
           waiting.flatMap { _ =>
-            if (timeLeft().exists(_ <= Duration.Zero)) Future.successful(Left(BudgetPassed))
+            if (timeLeft().exists(_ <= Duration.Zero)) Future.successful(Left(budgetPassed))
             else {
               lastStart = timing.nowMillis()
               issueOnce(request, afterGuard, bodyTimeout, retryable).flatMap {
@@ -156,7 +158,7 @@ private[connectors] final class RestRetrier(
         if (throttle > allowance)
           Future.successful(Left(s"HTTP $code: the ${secondsText(throttle)} throttle wait before retrying is more than the ${secondsText(math.max(0L, allowance))} retry wait allows"))
         else if (base > allowance) Future.successful(text(s"${secondsText(math.max(0L, allowance))} retry wait allows"))
-        else if (budgetLeft.exists(base >= _)) Future.successful(text(s"${secondsText(budgetLeft.get)} left in the paging time budget"))
+        else if (budgetLeft.exists(base >= _)) Future.successful(text(s"${secondsText(budgetLeft.get)} left in the $budgetName"))
         else {
           val room   = math.min(allowance - base, budgetLeft.fold(Long.MaxValue)(_ - base - 1))
           val jitter = math.min(math.max(0L, room), if (parsed.isDefined) timing.jitterMillis(RestRetry.retryAfterJitterBound) else timing.jitterMillis(c / 2))

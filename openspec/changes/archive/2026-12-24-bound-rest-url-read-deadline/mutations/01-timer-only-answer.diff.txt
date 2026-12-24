@@ -1,0 +1,15 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+index 3aa725309..70e54a091 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -91,8 +91,8 @@ object PinnedExchange {
+       val (abortNow, inRead) = lock.synchronized { if (done) (false, reading) else { expired = true; (true, reading) } }
+       if (abortNow) {
+         val cause = new DeadlinePassed
+-        lane.drop(cause)
+-        if (!inRead) lane.closed.onComplete(_ => end(Failure(cause), reusable = false))(ExecutionContext.parasitic)
++        answer.tryFailure(cause)
++        ()
+       }
+     }
+ 
