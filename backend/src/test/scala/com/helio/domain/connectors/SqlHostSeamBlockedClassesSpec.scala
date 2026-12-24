@@ -28,7 +28,18 @@ class SqlHostSeamBlockedClassesSpec extends AnyWordSpec with Matchers {
     "any-local v4"           -> "0.0.0.0",
     "any-local v6"           -> "::",
     "multicast v4"           -> "224.0.0.1",
-    "multicast v6"           -> "ff02::1"
+    "multicast v6"           -> "ff02::1",
+    "0/8"                    -> "0.0.0.1",
+    "100.64/10"              -> "100.64.0.1",
+    "192.0.0/24"             -> "192.0.0.1",
+    "198.18/15"              -> "198.18.0.1",
+    "240/4"                  -> "240.0.0.1",
+    "v4-compatible metadata" -> "::169.254.169.254",
+    "v4-translated metadata" -> "::ffff:0:a9fe:a9fe",
+    "nat64 metadata"         -> "64:ff9b::a9fe:a9fe",
+    "local-use nat64"        -> "64:ff9b:1::1",
+    "teredo"                 -> "2001::1",
+    "6to4 metadata"          -> "2002:a9fe:a9fe::1"
   )
 
   private def cfg(dialect: String, host: String, port: Int): SqlSourceConfig =

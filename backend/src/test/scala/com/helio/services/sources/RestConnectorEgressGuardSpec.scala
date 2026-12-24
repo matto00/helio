@@ -119,7 +119,18 @@ class RestConnectorEgressGuardSpec extends AnyWordSpec with Matchers with HelioR
     ("IPv6 site-local", "sitelocal.egress-guard.test", "fec0::1"),
     ("IPv6 unique-local", "uniquelocal.egress-guard.test", "fd00::1"),
     ("any-local", "anylocal.egress-guard.test", "0.0.0.0"),
-    ("multicast", "multicast.egress-guard.test", "224.0.0.1")
+    ("multicast", "multicast.egress-guard.test", "224.0.0.1"),
+    ("0.0.0.0/8", "zeronet.egress-guard.test", "0.0.0.1"),
+    ("carrier-grade NAT", "cgnat.egress-guard.test", "100.64.0.1"),
+    ("IETF protocol assignments", "ietf.egress-guard.test", "192.0.0.1"),
+    ("benchmarking", "benchmarking.egress-guard.test", "198.18.0.1"),
+    ("reserved IPv4", "reserved.egress-guard.test", "240.0.0.1"),
+    ("IPv4-compatible IPv6", "compatible.egress-guard.test", "::169.254.169.254"),
+    ("IPv4-translated IPv6", "translated.egress-guard.test", "::ffff:0:a9fe:a9fe"),
+    ("NAT64", "nat64.egress-guard.test", "64:ff9b::a9fe:a9fe"),
+    ("local-use NAT64", "nat64local.egress-guard.test", "64:ff9b:1::1"),
+    ("Teredo", "teredo.egress-guard.test", "2001::1"),
+    ("6to4", "sixtofour.egress-guard.test", "2002:a9fe:a9fe::1")
   )
 
   private def connectorEntityService(resolveHost: String => Try[Array[InetAddress]]): ConnectorEntityService =
@@ -207,6 +218,17 @@ class RestConnectorEgressGuardSpec extends AnyWordSpec with Matchers with HelioR
       result match {
         case Left(msg) => msg should include("disallowed address")
         case Right(_)  => fail("expected the loopback destination to be refused")
+      }
+    }
+
+    Seq("64:ff9b::a9fe:a9fe", "2002:a9fe:a9fe::1").foreach { addr =>
+      s"reject a read of a destination resolving to $addr, which embeds the cloud-metadata address" in {
+        val driver = new RestApiConnectorDriver(resolveHost = resolverFor("embedded-ephemeral.test", addr))
+        val result = await(driver.fetchEphemeral(EphemeralRestConfig(url = "http://embedded-ephemeral.test/x", method = "GET")))
+        result match {
+          case Left(msg) => msg should include("disallowed address")
+          case Right(_)  => fail("expected the embedded-address destination to be refused")
+        }
       }
     }
 

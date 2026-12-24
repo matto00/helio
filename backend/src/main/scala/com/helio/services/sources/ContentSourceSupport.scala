@@ -86,18 +86,48 @@ object ContentSourceSupport extends ContentSourceEgressOps {
   def defaultResolveHost(host: String): Try[Array[InetAddress]] =
     Try(InetAddress.getAllByName(host))
 
+  /** Special-use ranges no public source host uses and no `InetAddress` predicate covers, as (network, prefix length).
+   *  An IPv4-mapped IPv6 address needs no row: the JDK hands it over as an `Inet4Address`. The networks are address
+   *  literals, so building the table does no lookup.
+   *
+   *  Each prefix is refused whole, not only where it embeds a private IPv4 address. The known cost: a network that
+   *  reaches IPv4 hosts through DNS64 answers public names with `64:ff9b::/96` addresses, so those hosts are refused
+   *  there. */
+  private val specialUseRanges: Seq[(Array[Byte], Int)] = Seq(
+    "0.0.0.0"      -> 8,  // "this network"
+    "100.64.0.0"   -> 10, // carrier-grade NAT
+    "192.0.0.0"    -> 24, // IETF protocol assignments
+    "198.18.0.0"   -> 15, // benchmarking
+    "240.0.0.0"    -> 4,  // reserved, broadcast included
+    "::"           -> 96, // IPv4-compatible
+    "::ffff:0:0:0" -> 96, // IPv4-translated
+    "64:ff9b::"    -> 96, // NAT64
+    "64:ff9b:1::"  -> 48, // local-use NAT64
+    "2001::"       -> 32, // Teredo
+    "2002::"       -> 16  // 6to4
+  ).map { case (network, bits) => InetAddress.getByName(network).getAddress -> bits }
+
   /** `true` for any address a caller-supplied URL must never be allowed to
    *  reach: loopback, link-local (including the `169.254.0.0/16` cloud
    *  metadata range), RFC1918 private (IPv4) / deprecated site-local (IPv6),
    *  unique-local IPv6 (`fc00::/7` — not covered by `isSiteLocalAddress`),
-   *  any-local (`0.0.0.0`/`::`), and multicast. */
+   *  any-local (`0.0.0.0`/`::`), multicast, and [[specialUseRanges]]. */
   def isBlockedAddress(addr: InetAddress): Boolean =
     addr.isLoopbackAddress ||
       addr.isLinkLocalAddress ||
       addr.isSiteLocalAddress ||
       addr.isAnyLocalAddress ||
       addr.isMulticastAddress ||
-      isUniqueLocalIPv6(addr)
+      isUniqueLocalIPv6(addr) ||
+      isSpecialUse(addr)
+
+  private def isSpecialUse(addr: InetAddress): Boolean = {
+    val bytes = addr.getAddress
+    specialUseRanges.exists { case (network, bits) =>
+      bytes.length == network.length &&
+      (0 until bits).forall(i => ((bytes(i / 8) ^ network(i / 8)) & (0x80 >> (i % 8))) == 0)
+    }
+  }
 
   /** `fc00::/7` (RFC 4193 unique local addresses) — `InetAddress.isSiteLocalAddress`
    *  only recognizes the deprecated IPv6 site-local prefix (`fec0::/10`), not

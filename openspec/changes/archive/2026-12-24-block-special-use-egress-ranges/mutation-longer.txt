@@ -1,0 +1,85 @@
+Mutation A: every prefix one bit longer
++    "0.0.0.0"      -> 9,
++    "100.64.0.0"   -> 11,
++    "192.0.0.0"    -> 25,
++    "198.18.0.0"   -> 16,
++    "240.0.0.0"    -> 5,
++    "::"           -> 97,
++    "::ffff:0:0:0" -> 97,
++    "64:ff9b::"    -> 97,
++    "64:ff9b:1::"  -> 49,
++    "2001::"       -> 33,
++    "2002::"       -> 17
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ContentSourceSupportBlockedRangesSpec:
+[info] ContentSourceSupport.isBlockedAddress
+02:21:27,756 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+02:21:27,757 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - No custom configurators were discovered as a service.
+02:21:27,757 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:21:27,757 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:21:27,760 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:21:27,762 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+02:21:27,804 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+02:21:27,806 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+02:21:27,807 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+02:21:27,813 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+02:21:27,814 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "plain" substituted for "${LOG_APPENDER}"
+02:21:27,814 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+02:21:27,814 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+02:21:27,814 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:21:27,818 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:21:27,834 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+02:21:27,834 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+02:21:27,834 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+02:21:27,835 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "INFO" substituted for "${LOG_LEVEL}"
+02:21:27,835 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:21:27,835 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "plain" substituted for "${LOG_APPENDER}"
+02:21:27,835 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+02:21:27,835 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@48f408ea - End of configuration.
+02:21:27,835 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@364ebaa0 - Registering current configuration as safe fallback point
+02:21:27,838 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 78 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should refuse all of 0.0.0.0/8 (no address below it) *** FAILED ***
+[info]   isBlockedAddress(0.255.255.255): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 100.64.0.0/10 *** FAILED ***
+[info]   isBlockedAddress(100.127.255.255): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 192.0.0.0/24 *** FAILED ***
+[info]   isBlockedAddress(192.0.0.255): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 198.18.0.0/15 *** FAILED ***
+[info]   isBlockedAddress(198.19.255.255): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 240.0.0.0/4, broadcast included (no allowed address on either side) *** FAILED ***
+[info]   isBlockedAddress(255.255.255.255): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of ::/96, IPv4-compatible (no address below it) *** FAILED ***
+[info]   isBlockedAddress(::169.254.169.254): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of ::ffff:0:0:0/96, IPv4-translated *** FAILED ***
+[info]   isBlockedAddress(::ffff:0:a9fe:a9fe): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 64:ff9b::/96, NAT64 *** FAILED ***
+[info]   isBlockedAddress(64:ff9b::a9fe:a9fe): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 64:ff9b:1::/48, local-use NAT64 *** FAILED ***
+[info]   isBlockedAddress(64:ff9b:1:ffff:ffff:ffff:ffff:ffff): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 2001::/32, Teredo *** FAILED ***
+[info]   isBlockedAddress(2001:0:ffff:ffff:ffff:ffff:ffff:ffff): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 2002::/16, 6to4 *** FAILED ***
+[info]   isBlockedAddress(2002:a9fe:a9fe::1): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should judge an IPv4-mapped IPv6 address by the IPv4 ranges
+[info] - should keep allowing the documentation ranges
+[info] [hel1468-guard] ScalaTest summary: failed=11 aborted=0 unreadable=0
+[info] Run completed in 685 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 2, failed 11, canceled 0, ignored 0, pending 0
+[info] *** 11 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.ContentSourceSupportBlockedRangesSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks
+sbt exit 1

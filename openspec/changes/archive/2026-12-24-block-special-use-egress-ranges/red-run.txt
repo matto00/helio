@@ -1,0 +1,1195 @@
+interfaces inside the namespace:
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT group default qlen 1000\    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlHostSeamBlockedClassesSpec:
+[info] postgresql with a fake host mapped to loopback v4 (127.0.0.1)
+01:59:01,566 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+01:59:01,566 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1c656939 - No custom configurators were discovered as a service.
+01:59:01,566 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1c656939 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:59:01,566 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1c656939 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:59:01,569 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+01:59:01,570 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+01:59:01,603 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+01:59:01,605 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1a7b5772 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+01:59:01,606 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+01:59:01,611 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+01:59:01,612 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1a7b5772 - value "plain" substituted for "${LOG_APPENDER}"
+01:59:01,613 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+01:59:01,613 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+01:59:01,613 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+01:59:01,616 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:59:01,635 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+01:59:01,635 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+01:59:01,635 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+01:59:01,635 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1a7b5772 - value "INFO" substituted for "${LOG_LEVEL}"
+01:59:01,636 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+01:59:01,636 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@1a7b5772 - value "plain" substituted for "${LOG_APPENDER}"
+01:59:01,636 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+01:59:01,636 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@725d7723 - End of configuration.
+01:59:01,636 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4f6612ea - Registering current configuration as safe fallback point
+01:59:01,638 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1c656939 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 70 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to loopback v6 (::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to 10/8 (10.1.2.3)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to 172.16/12 (172.16.5.4)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to 192.168/16 (192.168.1.9)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to link-local (169.254.1.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to cloud metadata (169.254.169.254)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to unique-local fd00::/8 (fd00::1234)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to any-local v4 (0.0.0.0)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to any-local v6 (::)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to multicast v4 (224.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to multicast v6 (ff02::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] postgresql with a fake host mapped to 0/8 (0.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to 100.64/10 (100.64.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to 192.0.0/24 (192.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to 198.18/15 (198.18.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to 240/4 (240.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to v4-compatible metadata (::169.254.169.254)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to v4-translated metadata (::ffff:0:a9fe:a9fe)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to nat64 metadata (64:ff9b::a9fe:a9fe)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to local-use nat64 (64:ff9b:1::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to teredo (2001::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] postgresql with a fake host mapped to 6to4 metadata (2002:a9fe:a9fe::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   org.postgresql.util.PSQLException: The connection attempt failed. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of org.postgresql.util.PSQLException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to loopback v4 (127.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to loopback v6 (::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to 10/8 (10.1.2.3)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to 172.16/12 (172.16.5.4)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to 192.168/16 (192.168.1.9)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to link-local (169.254.1.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to cloud metadata (169.254.169.254)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to unique-local fd00::/8 (fd00::1234)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to any-local v4 (0.0.0.0)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to any-local v6 (::)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to multicast v4 (224.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to multicast v6 (ff02::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver
+[info] mysql with a fake host mapped to 0/8 (0.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to 100.64/10 (100.64.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to 192.0.0/24 (192.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to 198.18/15 (198.18.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to 240/4 (240.0.0.1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to v4-compatible metadata (::169.254.169.254)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to v4-translated metadata (::ffff:0:a9fe:a9fe)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to nat64 metadata (64:ff9b::a9fe:a9fe)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to local-use nat64 (64:ff9b:1::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to teredo (2001::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+[info] mysql with a fake host mapped to 6to4 metadata (2002:a9fe:a9fe::1)
+[info] - should be refused with the disallowed-address message under the production predicate, asking only the fake resolver *** FAILED ***
+[info]   com.mysql.cj.jdbc.exceptions.CommunicationsException: Communications link failure
+[info]   
+[info]   The last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server. was not an instance of com.helio.domain.connectors.SqlEgressRefusedException, but an instance of com.mysql.cj.jdbc.exceptions.CommunicationsException (SqlHostSeamBlockedClassesSpec.scala:62)
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ContentSourceSupportBlockedRangesSpec:
+[info] ContentSourceSupport.isBlockedAddress
+01:59:02,199 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+01:59:02,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - No custom configurators were discovered as a service.
+01:59:02,199 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:59:02,200 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+01:59:02,201 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+01:59:02,203 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/ssrf-blocked-range-gaps/HEL-1873/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+01:59:02,236 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+01:59:02,238 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+01:59:02,239 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+01:59:02,245 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+01:59:02,246 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "plain" substituted for "${LOG_APPENDER}"
+01:59:02,247 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+01:59:02,247 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+01:59:02,247 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+01:59:02,250 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+01:59:02,269 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+01:59:02,269 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+01:59:02,269 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+01:59:02,270 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "INFO" substituted for "${LOG_LEVEL}"
+01:59:02,270 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+01:59:02,270 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65eecdc7 - value "plain" substituted for "${LOG_APPENDER}"
+01:59:02,270 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+01:59:02,270 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@48f408ea - End of configuration.
+01:59:02,271 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@364ebaa0 - Registering current configuration as safe fallback point
+01:59:02,273 |-INFO in ch.qos.logback.classic.util.ContextInitializer@27037b4c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 71 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should refuse all of 0.0.0.0/8 (no address below it) *** FAILED ***
+[info]   isBlockedAddress(0.0.0.1): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 100.64.0.0/10 *** FAILED ***
+[info]   isBlockedAddress(100.64.0.0): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 192.0.0.0/24 *** FAILED ***
+[info]   isBlockedAddress(192.0.0.0): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 198.18.0.0/15 *** FAILED ***
+[info]   isBlockedAddress(198.18.0.0): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 240.0.0.0/4, broadcast included (no allowed address on either side) *** FAILED ***
+[info]   isBlockedAddress(240.0.0.0): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of ::/96, IPv4-compatible (no address below it) *** FAILED ***
+[info]   isBlockedAddress(::169.254.169.254): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of ::ffff:0:0:0/96, IPv4-translated *** FAILED ***
+[info]   isBlockedAddress(::ffff:0:0:0): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 64:ff9b::/96, NAT64 *** FAILED ***
+[info]   isBlockedAddress(64:ff9b::): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 64:ff9b:1::/48, local-use NAT64 *** FAILED ***
+[info]   isBlockedAddress(64:ff9b:1::): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 2001::/32, Teredo *** FAILED ***
+[info]   isBlockedAddress(2001::): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should refuse all of 2002::/16, 6to4 *** FAILED ***
+[info]   isBlockedAddress(2002::): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should judge an IPv4-mapped IPv6 address by the IPv4 ranges *** FAILED ***
+[info]   isBlockedAddress(::ffff:100.64.0.1): false was not equal to true (ContentSourceSupportBlockedRangesSpec.scala:14)
+[info] - should keep allowing the documentation ranges
+01:59:02.493 INFO  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] RestConnectorEgressGuardSpec:
+01:59:02.671 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+01:59:02.683 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+01:59:02.684 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+01:59:02.712 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg6622011110557291406 ... ok
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+01:59:02.720 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+01:59:02.727 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+01:59:02.738 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+01:59:02.745 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+01:59:02.746 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+01:59:02.811 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+01:59:03.017 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+01:59:03.023 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+01:59:03.023 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:03.024 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+01:59:03.024 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:03.024 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg6622011110557291406 -l logfile start
+01:59:03.024 INFO  [initdb:pid(3445982)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+01:59:03.024 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 10762089-9b21-42d1-8843-08cc220bd97a initdb completed in 00:00:00.310
+01:59:03.027 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 10762089-9b21-42d1-8843-08cc220bd97a postmaster started as Process[pid=3445995, exitValue="not exited"] on port 33853.  Waiting up to PT10S for server startup to finish.
+01:59:03.045 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-24 01:59:03.044 PST [3445998] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+01:59:03.045 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 01:59:03.045 PST [3445998] LOG:  listening on IPv6 address "::1", port 33853
+01:59:03.045 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 01:59:03.045 PST [3445998] LOG:  listening on IPv4 address "127.0.0.1", port 33853
+01:59:03.045 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 01:59:03.045 PST [3445998] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33853"
+01:59:03.046 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 01:59:03.046 PST [3445999] LOG:  database system was shut down at 2026-12-24 01:59:03 PST
+01:59:03.048 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 01:59:03.048 PST [3445998] LOG:  database system is ready to accept connections
+01:59:03.132 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+01:59:03.133 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+01:59:03.181 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 10762089-9b21-42d1-8843-08cc220bd97a postmaster startup finished in 00:00:00.155
+01:59:03.337 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33853/postgres?user=postgres (PostgreSQL 14.10)
+01:59:03.382 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+01:59:03.385 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 161 migrations (execution time 00:00.032s)
+01:59:03.392 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+01:59:03.417 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+01:59:03.422 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+01:59:03.432 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+01:59:03.437 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+01:59:03.441 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+01:59:03.447 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+01:59:03.451 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+01:59:03.456 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+01:59:03.461 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+01:59:03.464 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+01:59:03.469 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+01:59:03.476 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+01:59:03.481 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+01:59:03.484 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+01:59:03.487 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+01:59:03.490 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+01:59:03.494 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+01:59:03.498 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+01:59:03.501 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+01:59:03.505 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+01:59:03.507 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+01:59:03.509 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+01:59:03.512 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+01:59:03.515 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+01:59:03.519 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+01:59:03.522 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+01:59:03.524 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+01:59:03.526 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+01:59:03.529 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+01:59:03.531 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+01:59:03.535 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+01:59:03.537 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+01:59:03.540 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+01:59:03.543 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+01:59:03.552 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+01:59:03.556 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+01:59:03.563 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+01:59:03.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+01:59:03.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+01:59:03.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+01:59:03.578 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+01:59:03.583 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+01:59:03.585 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+01:59:03.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+01:59:03.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+01:59:03.595 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+01:59:03.597 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+01:59:03.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+01:59:03.602 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+01:59:03.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+01:59:03.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+01:59:03.607 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+01:59:03.609 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+01:59:03.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+01:59:03.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+01:59:03.615 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+01:59:03.618 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+01:59:03.621 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+01:59:03.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+01:59:03.625 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+01:59:03.627 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+01:59:03.629 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+01:59:03.634 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+01:59:03.638 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+01:59:03.641 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+01:59:03.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+01:59:03.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+01:59:03.648 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+01:59:03.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+01:59:03.651 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+01:59:03.653 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+01:59:03.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+01:59:03.656 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+01:59:03.658 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+01:59:03.660 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+01:59:03.663 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+01:59:03.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+01:59:03.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+01:59:03.671 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+01:59:03.675 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+01:59:03.677 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+01:59:03.680 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+01:59:03.683 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+01:59:03.685 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+01:59:03.688 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+01:59:03.690 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+01:59:03.693 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+01:59:03.694 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+01:59:03.696 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+01:59:03.697 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+01:59:03.700 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+01:59:03.706 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+01:59:03.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+01:59:03.714 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+01:59:03.716 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+01:59:03.727 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+01:59:03.752 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+01:59:03.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+01:59:03.756 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+01:59:03.759 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+01:59:03.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+01:59:03.771 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+01:59:03.774 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+01:59:03.777 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+01:59:03.778 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+01:59:03.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+01:59:03.783 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+01:59:03.786 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+01:59:03.790 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+01:59:03.792 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+01:59:03.795 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+01:59:03.797 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+01:59:03.800 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+01:59:03.802 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+01:59:03.804 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+01:59:03.810 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+01:59:03.812 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+01:59:03.815 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+01:59:03.820 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+01:59:03.822 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+01:59:03.824 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+01:59:03.826 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+01:59:03.829 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+01:59:03.831 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+01:59:03.831 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+01:59:03.834 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+01:59:03.836 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+01:59:03.837 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+01:59:03.840 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+01:59:03.842 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+01:59:03.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+01:59:03.845 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+01:59:03.846 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+01:59:03.847 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+01:59:03.850 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+01:59:03.853 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+01:59:03.856 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+01:59:03.858 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+01:59:03.861 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+01:59:03.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+01:59:03.868 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+01:59:03.872 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+01:59:03.874 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+01:59:03.876 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+01:59:03.878 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+01:59:03.880 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+01:59:03.881 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+01:59:03.883 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+01:59:03.886 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+01:59:03.888 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+01:59:03.891 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+01:59:03.894 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+01:59:03.897 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+01:59:03.899 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+01:59:03.901 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+01:59:03.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+01:59:03.904 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+01:59:03.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+01:59:03.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+01:59:03.910 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+01:59:03.912 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+01:59:03.919 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+01:59:03.922 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+01:59:03.924 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+01:59:03.927 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+01:59:03.932 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+01:59:03.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+01:59:03.936 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+01:59:03.939 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 161 migrations to schema "public", now at version v169 (execution time 00:00.169s)
+[info] ConnectorEntityService.create
+[info] - should reject a baseUrl resolving to loopback, persisting nothing
+[info] - should reject a baseUrl resolving to link-local incl. cloud metadata (169.254.169.254), persisting nothing
+[info] - should reject a baseUrl resolving to RFC1918 private, persisting nothing
+[info] - should reject a baseUrl resolving to IPv6 site-local, persisting nothing
+[info] - should reject a baseUrl resolving to IPv6 unique-local, persisting nothing
+[info] - should reject a baseUrl resolving to any-local, persisting nothing
+[info] - should reject a baseUrl resolving to multicast, persisting nothing
+[info] - should reject a baseUrl resolving to 0.0.0.0/8, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to carrier-grade NAT, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to IETF protocol assignments, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to benchmarking, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to reserved IPv4, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to IPv4-compatible IPv6, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to IPv4-translated IPv6, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to NAT64, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to local-use NAT64, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to Teredo, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should reject a baseUrl resolving to 6to4, persisting nothing *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:154)
+[info] - should still create a Connector for a permitted baseUrl
+01:59:04.576 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.ContentSourceSupport$ - Could not resolve host 'not-yet-provisioned.internal.egress-guard.test'
+java.net.UnknownHostException: not-yet-provisioned.internal.egress-guard.test
+	at com.helio.services.sources.RestConnectorEgressGuardSpec.$anonfun$new$6(RestConnectorEgressGuardSpec.scala:180)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost(ContentSourceEgressOps.scala:101)
+	at com.helio.services.sources.ContentSourceEgressOps.checkResolvedHost$(ContentSourceEgressOps.scala:95)
+	at com.helio.services.sources.ContentSourceSupport$.checkResolvedHost(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress(ContentSourceEgressOps.scala:82)
+	at com.helio.services.sources.ContentSourceEgressOps.checkEgress$(ContentSourceEgressOps.scala:70)
+	at com.helio.services.sources.ContentSourceSupport$.checkEgress(ContentSourceSupport.scala:24)
+	at com.helio.services.sources.ConnectorEntityService.checkCreateTimeEgress(ConnectorEntityService.scala:260)
+	at com.helio.services.sources.ConnectorEntityService.createChecked(ConnectorEntityService.scala:103)
+	at com.helio.services.sources.ConnectorEntityService.$anonfun$create$4(ConnectorEntityService.scala:68)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:470)
+	at org.apache.pekko.dispatch.BatchingExecutor$AbstractBatch.processBatch(BatchingExecutor.scala:73)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.$anonfun$run$1(BatchingExecutor.scala:110)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at scala.concurrent.BlockContext$.withBlockContext(BlockContext.scala:94)
+	at org.apache.pekko.dispatch.BatchingExecutor$BlockableBatch.run(BatchingExecutor.scala:110)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should create a Connector whose baseUrl is well-formed but currently unresolvable (not a disallowed-address refusal)
+[info] ConnectorEntityService.update
+[info] - should reject a baseUrl resolving to loopback, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to link-local incl. cloud metadata (169.254.169.254), leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to RFC1918 private, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to IPv6 site-local, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to IPv6 unique-local, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to any-local, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to multicast, leaving the stored row unchanged
+[info] - should reject a baseUrl resolving to 0.0.0.0/8, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to carrier-grade NAT, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to IETF protocol assignments, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to benchmarking, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to reserved IPv4, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to IPv4-compatible IPv6, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to IPv4-translated IPv6, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to NAT64, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to local-use NAT64, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to Teredo, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] - should reject a baseUrl resolving to 6to4, leaving the stored row unchanged *** FAILED ***
+[info]   false was not equal to true (RestConnectorEgressGuardSpec.scala:194)
+[info] RestApiConnectorDriver egress guard (fetchOverride = None)
+[info] - should reject an ephemeral fetch to a loopback-resolving destination before issuing any request
+[info] - should reject an ephemeral test-connection to a loopback-resolving destination
+01:59:09.913 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[64:ff9b:0:0:0:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should reject a read of a destination resolving to 64:ff9b::a9fe:a9fe, which embeds the cloud-metadata address *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:229)
+01:59:15.041 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[2002:a9fe:a9fe:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should reject a read of a destination resolving to 2002:a9fe:a9fe::1, which embeds the cloud-metadata address *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:229)
+[info] - should pin the real TCP connection to the resolved address, closing the DNS-rebinding TOCTOU (task 4.5)
+[info] - should treat a 302 response as an error and never parse its body (task 4.6)
+[info] - should succeed against an allowed external destination, carrying method/headers/body through the real guarded issuer (task 4.7)
+[info] SourceService.inferRest / testRest (bare-url, ephemeral path)
+[info] - should inferRest: refuse a bare url resolving to loopback with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to loopback, issuing no request
+[info] - should inferRest: refuse a bare url resolving to link-local incl. cloud metadata (169.254.169.254) with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to link-local incl. cloud metadata (169.254.169.254), issuing no request
+[info] - should inferRest: refuse a bare url resolving to RFC1918 private with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to RFC1918 private, issuing no request
+[info] - should inferRest: refuse a bare url resolving to IPv6 site-local with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to IPv6 site-local, issuing no request
+[info] - should inferRest: refuse a bare url resolving to IPv6 unique-local with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to IPv6 unique-local, issuing no request
+[info] - should inferRest: refuse a bare url resolving to any-local with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to any-local, issuing no request
+[info] - should inferRest: refuse a bare url resolving to multicast with a 502-class error naming it
+[info] - should testRest: report ok=false with the reason for a bare url resolving to multicast, issuing no request
+01:59:20.111 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/0.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to 0.0.0.0/8 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+01:59:24.601 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=zeronet.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/0.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to 0.0.0.0/8, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+01:59:28.861 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/100.64.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to carrier-grade NAT with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+01:59:33.170 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=cgnat.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/100.64.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to carrier-grade NAT, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+01:59:37.920 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-18] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/192.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to IETF protocol assignments with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+01:59:43.150 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=ietf.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/192.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to IETF protocol assignments, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+01:59:46.901 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/198.18.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to benchmarking with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+01:59:52.141 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=benchmarking.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/198.18.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to benchmarking, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+01:59:56.450 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/240.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to reserved IPv4 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:01.010 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=reserved.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/240.0.0.1:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to reserved IPv4, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:05.370 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[0:0:0:0:0:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to IPv4-compatible IPv6 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:10.930 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-4] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=compatible.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[0:0:0:0:0:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to IPv4-compatible IPv6, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:15.690 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[0:0:0:0:ffff:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to IPv4-translated IPv6 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:20.090 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-19] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=translated.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[0:0:0:0:ffff:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to IPv4-translated IPv6, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:25.470 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[64:ff9b:0:0:0:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to NAT64 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:29.801 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-13] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=nat64.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[64:ff9b:0:0:0:0:a9fe:a9fe]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to NAT64, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:34.170 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[64:ff9b:1:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to local-use NAT64 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:39.450 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=nat64local.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[64:ff9b:1:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to local-use NAT64, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:44.800 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[2001:0:0:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to Teredo with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:48.830 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=teredo.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[2001:0:0:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to Teredo, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+02:00:53.830 ERROR [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[2002:a9fe:a9fe:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should inferRest: refuse a bare url resolving to 6to4 with a 502-class error naming it *** FAILED ***
+[info]   "Request failed" did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:293)
+02:00:58.970 WARN  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-11] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=sixtofour.egress-guard.test connector=- exception=org.apache.pekko.stream.StreamTcpException
+org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/[2002:a9fe:a9fe:0:0:0:0:1]:80,None,List(),Some(10 seconds),true)] failed because of java.net.SocketException: Network is unreachable
+Caused by: java.net.SocketException: Network is unreachable
+	at java.base/sun.nio.ch.Net.connect0(Native Method)
+	at java.base/sun.nio.ch.Net.connect(Net.java:601)
+	at java.base/sun.nio.ch.Net.connect(Net.java:608)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:880)
+	at org.apache.pekko.io.TcpOutgoingConnection.$anonfun$register$1(TcpOutgoingConnection.scala:108)
+	at org.apache.pekko.io.TcpOutgoingConnection.register(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.$anonfun$applyOrElse$1(TcpOutgoingConnection.scala:84)
+	at org.apache.pekko.io.TcpOutgoingConnection$$anonfun$receive$1.applyOrElse(TcpOutgoingConnection.scala:63)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.io.TcpConnection.aroundReceive(TcpConnection.scala:43)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should testRest: report ok=false with the reason for a bare url resolving to 6to4, issuing no request *** FAILED ***
+[info]   "Could not connect to the server." did not include substring "disallowed address" (RestConnectorEgressGuardSpec.scala:302)
+[info] RestApiConnectorDriver.fetch (Connector-resolved path, an entry point other than infer/test)
+[info] - should refuse a stored Connector whose baseUrl resolves to a disallowed address, at fetch time, with a 502-class error
+02:00:59.006 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 02:00:59.006 PST [3445998] LOG:  received fast shutdown request
+02:00:59.006 INFO  [postgres:pid(3445995)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 02:00:59.006 PST [3445998] LOG:  aborting any active transactions
+02:00:59.106 INFO  [pg_ctl:pid(3457567)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+02:00:59.106 INFO  [pg_ctl:pid(3457567)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+02:00:59.107 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 10762089-9b21-42d1-8843-08cc220bd97a shut down postmaster in 00:00:00.102
+02:00:59.153 INFO  [com-helio-services-sources-RestConnectorEgressGuardSpec-pekko.actor.default-dispatcher-18] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=80 aborted=0 unreadable=0
+[info] Run completed in 1 minute, 58 seconds.
+[info] Total number of tests run: 141
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 61, failed 80, canceled 0, ignored 0, pending 0
+[info] *** 80 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.ContentSourceSupportBlockedRangesSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 120 s (0:02:00.0), cache 93%, 27 disk cache hits, 2 onsite tasks
