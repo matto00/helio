@@ -37,6 +37,17 @@ object FeatureFlags {
   /** The curated text of a `gcs` read refused because the source owner's tier has [[GcsSource]] off (a limit-style refusal, see `SourceReadLimits.isLimitError`). */
   val GcsSourceOffMessage: String = "Google Cloud Storage is turned off for this account. The source and its data are kept."
 
+  /** HEL-568: Amazon S3 (and S3-compatible) sources, read with the user's own access key. Off for every tier (owner ruling 2026-12-23). Like
+   *  [[GcsSource]] it needs connector-secret encryption to store a key, so `FeatureFlagWiring` resolves it off while `CONNECTOR_MASTER_KEY`/`_ID` are unset. */
+  val S3Source: FeatureFlag = FeatureFlag(
+    "s3Source",
+    "Amazon S3 sources: the Add source tile, create, config edit and every read.",
+    onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
+  )
+
+  /** The curated text of an `s3` read refused because the source owner's tier has [[S3Source]] off (a limit-style refusal, see `SourceReadLimits.isLimitError`). */
+  val S3SourceOffMessage: String = "Amazon S3 is turned off for this account. The source and its data are kept."
+
   /** Every declared flag, in the order `/me` lists them. A spec fails when a flag declared above is missing here. */
-  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource)
+  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, S3Source)
 }

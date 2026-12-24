@@ -37,14 +37,26 @@ credentials (`GcsNoAmbientCredentialsSpec`). The flag `gcsSource` (off for every
 every read. Operational notes: a read takes the instance's one large-read permit (`LargeReadPermits = 1`), so concurrent large reads queue
 behind it (and a queued read that waits out the deadline ends in the timeout message with no media request made); one 15 s total deadline
 covers the wait, the token exchange and the read; a Parquet file is read whole before parsing, so its worst case is the whole size cap
-held at once, plus the decoded rows.
+held at once, plus the decoded rows. Each object request (`GuardedObjectFetch`, GCS and S3 alike) has its own connection and what is left of
+that deadline for connect, TLS, headers and body together: when it passes, the connection is aborted and the permit comes back once the
+aborted request has ended. Only work that cannot be aborted (a parse) keeps the permit past the deadline, until it returns.
+
+The S3 provider (HEL-568) is the second client on that seam: `S3ConnectorDriver` and `S3ObjectStoreClient` over the shared
+`ObjectStorageDriverCore` (the owner gate, the 15 s deadline, the permit and the rows pool, extracted from `GcsConnectorDriver`). There is no
+AWS SDK: `AwsSigV4` signs each request (service `s3`, empty-payload hash, signed headers `host;x-amz-content-sha256;x-amz-date`) and
+`GuardedObjectFetch` sends the exact signed request target through Pekko's `Raw-Request-URI` header, because Pekko's own URI would collapse
+dot segments and re-render `%2B`. The stat is a signed `HEAD` (size and ETag); the read is a signed `GET` with `If-Match: <etag>`, so a
+changed object is refused (`412`), never half-read. A dotless bucket on Amazon is addressed virtual-hosted, a dotted one path-style; an
+`endpoint` (https only) is always path-style (MinIO, R2). The access key id and secret are one `connector_credentials` row `s3:<sourceId>`;
+only that key is ever used (`S3NoAmbientCredentialsSpec` proves it with the environment, the credentials file and a metadata endpoint all
+present). The flag is `s3Source` (off for every tier).
 
 | Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, and the SSRF guard in `services/sources/ContentSourceSupport` |
 | `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`                                                                                                                        |
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                            |
-| `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `services/sources/SourceGcsOps`                                                                                                                                                                          |
+| `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                               |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                            |
 | `manual`          | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                        |
 

@@ -1,0 +1,263 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[info] compiling 35 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 119 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/main/scala/com/helio/api/ApiRoutesCoreWiring.scala:87:24: Implicit definition should have explicit type (inferred scala.concurrent.ExecutionContextExecutor) [quickfixable]
+[warn]   private implicit val ec = system.executionContext
+[warn]                        ^
+[warn] 1 deprecation (since 1.0.0); re-run with -deprecation for details
+[warn] two warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 503 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/pipelines/DraftPreviewHeapSpec.scala:178:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, deltasMb: Seq[Double], steps: Int, errors: Int, bytes: Int, messages: Vector[String]) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootClaimSpec.scala:83:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Case(label: String, request: (String, Vector[String]) => HttpRequest, granted: StatusCodes.Success)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/pipelines/StoredRootReadCountsSpec.scala:31:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Counts(full: Long, projected: Long)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/telemetry/ProductEventRoutesSpec.scala:46:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Repos(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/SyncMarkerRunPathSpec.scala:34:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(method: String, uri: String, headers: Vector[(String, String)], body: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:25:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ThrowingStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/engine/FatalErrorHandlingSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class ReturningStep(id: PipelineStepId, error: Throwable) extends PipelineStep {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/panels/FormSubmitEditorRlsSpec.scala:147:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dashboardId: String, sourceId: String, panelId: PanelId, pipelineId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewOutputContextSpec.scala:144:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:174:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Graph(owner: AuthenticatedUser, pid: String, srcId: String, s1: String, s2: String, s3: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(user: AuthenticatedUser, edit: Edit, direct: () => Future[Either[ServiceError, Any]], snapshot: () => String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetPreviewWriteParitySupport.scala:198:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Entry(family: String, name: String, accept: Boolean)(val build: () => Scenario)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/FireTimeRunConfigGateSupport.scala:121:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Scenario(owner: UserId, dsId: DataSourceId, pid: PipelineId) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/Hel1661GranteeAnalyzeVerdictSpec.scala:101:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/Hel1799GranteeConciseAnalyzeSpec.scala:91:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, owner: AuthenticatedUser, editor: AuthenticatedUser, viewer: AuthenticatedUser, stranger: AuthenticatedUser) {
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/LiveRunReaperSpec.scala:104:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(owner: AuthenticatedUser, pid: PipelineId, targetId: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:196:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class RunRow(status: String, rowCount: Option[Int], errorLog: Option[String])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/PipelineRunEditorPersistenceSupport.scala:197:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class LastRun(status: Option[String], at: Option[String], rowCount: Option[Long], truncated: Option[Boolean])
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceOutputHistorySpec.scala:80:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, rootOutput: String, stepOutput: String, assertStepId: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:68:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Harness(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/PipelineRunServiceTerminalOrderingHarnessSupport.scala:119:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: AuthenticatedUser, pid: PipelineId, sourceId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:195:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(accepted: Boolean, message: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/proposals/ProposalDryRunParitySpec.scala:200:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Entry(family: String, name: String, accept: Boolean, fragment: String = "", rewordedFetch: Boolean = false)(
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/sources/DatasetWriteSubmitLatencySpec.scala:170:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fixture(write: () => Vector[EvaluatedPipeline.Denied], aiPipelineIds: Vector[PipelineId])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/sources/GoogleSheetsSourceFlowSpec.scala:54:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seen(path: String, query: String, authorization: Option[String])
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/workspace/WorkspaceContextServiceSupport.scala:214:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String, outputId: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/workspace/WorkspaceSearchServiceSupport.scala:134:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/workspace/WorkspaceTeardownServiceSupport.scala:172:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class SeededPipeline(id: String)
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/AssistantStandingsFixture.scala:189:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Standings(
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/DraftPreviewApiFixture.scala:48:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Preview(status: StatusCode, contentType: String, body: String) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/InsightRenderFixture.scala:92:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Fx(pid: PipelineId, owner: String, insight: OutputId, metric: OutputId, dsId: String, stepId: PipelineStepId)
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/ProvenanceFixtures.scala:29:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Built(pipelineId: PipelineId, sources: Vector[DataSource], roots: Vector[PipelineRoot])
+[warn]                    ^
+[warn] 99 deprecations (since 1.1.0)
+[warn] 1 deprecation (since 2.13.7)
+[warn] 12 deprecations (since Akka HTTP 10.1.11)
+[warn] 112 deprecations in total; re-run with -deprecation for details
+[warn] 42 warnings found
+[info] done compiling
+[info] compiling 290 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/ApiRoutesAlertHistoryWiringSpec.scala:129:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Fx(pid: PipelineId, dsId: String, output: OutputId, thresholdRule: AlertRuleId, baselineRule: AlertRuleId)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala:113:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Probe(label: String, method: HttpMethod, uri: () => String, auth: Auth, wrong: Option[String => String], trunc: Option[String => String], expect: Int = 400)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/protocols/InsightSeamSpec.scala:72:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Leg(name: String, method: String, path: String, request: Option[JsValue], status: Int, response: JsValue)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/auth/PasswordResetRoutesSupport.scala:19:20: The outer reference in this type test cannot be checked at run time.
+[warn]   final case class Answer(status: Int, body: String, headers: Seq[(String, String)])
+[warn]                    ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/dashboards/PanelListCardinalityKeysSpec.scala:41:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(dash: String, pipeLive1: String, pipeLive2: String, outRemoved: String, pipeRemoved: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/dashboards/PublicRouteOwnerIdLeakApiSpec.scala:156:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Seeded(rowsPanel: String, insightPanel: String, formPanel: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/api/routes/sources/HeaderRowLimitRoutesSpec.scala:37:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Wide(route: Route, config: String, sourceId: String, createStatus: StatusCode, createBody: JsObject)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/patchsets/PatchSetUndoCombinedConnectorWiringSpec.scala:17:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Created(applicationId: String, source: RestSource, connector: Connector)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/LateFinisherSpecBase.scala:213:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Fx(owner: String, p: PayloadFx) { def pid: PipelineId = p.pid }
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/services/pipelines/RunPathHeapSpec.scala:117:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Measured(name: String, mode: String, deltaMb: Double, outcome: String)
+[warn]                            ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/ConverseSocketHarness.scala:70:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class Wire(status: Int, headers: Vector[(String, String)], body: String, elapsedMs: Long) {
+[warn]                              ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/testsupport/NodePayloadFixtures.scala:20:30: The outer reference in this type test cannot be checked at run time.
+[warn]   protected final case class PayloadFx(pid: PipelineId, stepId: PipelineStepId, optedOutput: String, plainOutput: String)
+[warn]                              ^
+[warn] 2 deprecations
+[warn] 78 deprecations (since 1.1.0)
+[warn] 80 deprecations in total; re-run with -deprecation for details
+[warn] 15 warnings found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ZzDeadlineProbeSpec:
+[info] probe
+14:04:37,978 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+14:04:37,979 |-INFO in ch.qos.logback.classic.util.ContextInitializer@fd25a7b - No custom configurators were discovered as a service.
+14:04:37,979 |-INFO in ch.qos.logback.classic.util.ContextInitializer@fd25a7b - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:04:37,979 |-INFO in ch.qos.logback.classic.util.ContextInitializer@fd25a7b - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:04:37,981 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:04:37,983 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+14:04:38,027 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+14:04:38,029 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b816827 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+14:04:38,029 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+14:04:38,032 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+14:04:38,033 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b816827 - value "plain" substituted for "${LOG_APPENDER}"
+14:04:38,033 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+14:04:38,033 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+14:04:38,033 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:04:38,038 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:04:38,052 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+14:04:38,052 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+14:04:38,052 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+14:04:38,053 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b816827 - value "INFO" substituted for "${LOG_LEVEL}"
+14:04:38,053 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:04:38,053 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b816827 - value "plain" substituted for "${LOG_APPENDER}"
+14:04:38,053 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+14:04:38,053 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@2cbe6af4 - End of configuration.
+14:04:38,053 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@e3b5669 - Registering current configuration as safe fallback point
+14:04:38,056 |-INFO in ch.qos.logback.classic.util.ContextInitializer@fd25a7b - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 74 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+14:04:38.060 INFO  [probe-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+PROBE connecting-timeout=10 seconds client.idle-timeout=30 seconds
+PROBE pool.idle-timeout=30 seconds max-retries=5 keep-alive=4 seconds response-entity-subscription=1 second max-connection-lifetime=Duration.Inf
+PROBE driver answered at 3.1s: Left(Amazon S3 read did not finish within 3 s)
+14:04:41.434 WARN  [probe-pekko.actor.default-dispatcher-16] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+PROBE get/trickle-body completed at 3.3s: Success(Left(Unreachable)) requests-on-server=1
+PROBE get/trickle-body server-saw-close=true at 4.3s
+PROBE permit still held at 5.1s
+PROBE permit still held at 22.1s
+PROBE get/silent server-saw-close=true at 30.8s
+PROBE rest.issuePage POST/silent server-saw-close=true at 30.8s
+PROBE head/silent server-saw-close=true at 30.8s
+PROBE rest.issuePage GET/silent server-saw-close=true at 30.8s
+PROBE fetchUrl/silent server-saw-close=true at 30.8s
+14:05:08.974 ERROR [probe-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException: TCP idle-timeout encountered on connection to [/127.0.0.1:35225], no bytes passed in the last 30 seconds
+PROBE rest.issuePage POST/silent completed at 30.8s: Success(Left(Request failed)) requests-on-server=1
+PROBE permit still held at 39.1s
+PROBE permit still held at 56.1s
+PROBE permit still held at 73.1s
+PROBE permit still held at 90.1s
+PROBE permit still held at 107.1s
+PROBE permit still held at 124.1s
+PROBE permit still held at 141.1s
+PROBE permit still held at 158.1s
+PROBE permit still held at 175.1s
+14:07:41.974 WARN  [probe-pekko.actor.default-dispatcher-15] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException
+14:07:41.974 ERROR [probe-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source request failed
+org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException: TCP idle-timeout encountered on connection to [/127.0.0.1:43751], no bytes passed in the last 30 seconds
+14:07:41.974 ERROR [probe-pekko.actor.default-dispatcher-7] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException: TCP idle-timeout encountered on connection to [/127.0.0.1:37785], no bytes passed in the last 30 seconds
+PROBE fetchUrl/silent completed at 183.8s: Success(Left(Request failed)) requests-on-server=6
+PROBE rest.issuePage GET/silent completed at 183.8s: Success(Left(Request failed)) requests-on-server=6
+14:07:41.974 WARN  [probe-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException
+PROBE get/silent completed at 183.8s: Success(Left(Unreachable)) requests-on-server=6
+14:07:41.973 WARN  [probe-pekko.actor.default-dispatcher-8] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.stream.scaladsl.TcpIdleTimeoutException
+PROBE head/silent completed at 183.8s: Success(Left(Unreachable)) requests-on-server=6
+PROBE permit free at 190.1s
+PROBE head/trickle-headers completed at 198.3s: Success(Right(HeadResult(Some(100000),Some("etag-1")))) requests-on-server=1
+PROBE head/trickle-headers server-saw-close=false at 200.1s
+PROBE rest.issuePage GET/trickle-headers server-saw-close=false at 200.1s
+PROBE end at 220.1s; pending: List(6)
+14:08:18.265 INFO  [probe-pekko.actor.default-dispatcher-16] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] - should measure
+[WARN] [12/23/2026 14:08:18.270] [probe-pekko.actor.default-dispatcher-13] [probe/Pool(shared->http://127.0.0.1:45413)] [0 (WaitingForResponse)]Ongoing request [GET /x Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 3 minutes, 40 seconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 223 s (0:03:43.0), cache 90%, 27 disk cache hits, 3 onsite tasks

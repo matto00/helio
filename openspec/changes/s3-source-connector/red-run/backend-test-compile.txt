@@ -1,0 +1,407 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.0.3)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:244:8 [0m[0m
+[33m244 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:245:8 [0m[0m
+[33m245 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:246:8 [0m[0m
+[33m246 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:247:8 [0m[0m
+[33m247 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:248:8 [0m[0m
+[33m248 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:249:8 [0m[0m
+[33m249 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:251:8 [0m[0m
+[33m251 |[0m        exclude([32m"org.apache.pekko"[0m, [32m"*"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:252:8 [0m[0m
+[33m252 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-actor_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:253:8 [0m[0m
+[33m253 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-stream_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:254:8 [0m[0m
+[33m254 |[0m        exclude([32m"com.typesafe.akka"[0m, [32m"akka-slf4j_2.13"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:255:8 [0m[0m
+[33m255 |[0m        exclude([32m"org.slf4j"[0m, [32m"slf4j-log4j12"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:256:8 [0m[0m
+[33m256 |[0m        exclude([32m"org.apache.logging.log4j"[0m, [32m"log4j-slf4j2-impl"[0m),
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[33m[33m-- Warning: /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/build.sbt:263:8 [0m[0m
+[33m263 |[0m        exclude([32m"commons-pool"[0m, [32m"commons-pool"[0m)
+[33m[33m    |[0m        ^^^^^^^[0m
+[33m    |[0mAlphanumeric method exclude is not declared [33minfix[0m; it should not be used as infix operator.
+[33m    |[0mInstead, use method syntax .exclude(...) or backticked identifier `exclude`.
+[33m    |[0mThe latter can be rewritten automatically under -rewrite -source 3.4-migration.
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1593 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:15:15: not found: value S3AccessKey
+[error]     val key = S3AccessKey.validated("AKIDEXAMPLE", "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY").toOption.get
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:16:18: not found: value AwsSigV4
+[error]     val signed = AwsSigV4.sign(
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:17:7: not found: value method
+[error]       method = "GET",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:18:7: not found: value canonicalUri
+[error]       canonicalUri = "/",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:19:7: not found: value canonicalQuery
+[error]       canonicalQuery = "",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:20:7: not found: value headers
+[error]       headers = Vector("host" -> "example.amazonaws.com", "x-amz-date" -> "20150830T123600Z"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:21:7: not found: value signedHeaders
+[error]       signedHeaders = Vector("host", "x-amz-date"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:22:7: not found: value payloadHash
+[error]       payloadHash = emptyHash,
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:23:7: not found: value region
+[error]       region = "us-east-1",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:24:7: not found: value service
+[error]       service = "service",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:25:7: not found: value time
+[error]       time = Instant.parse("2015-08-30T12:36:00Z"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:39:15: not found: value S3AccessKey
+[error]     val key = S3AccessKey.validated("AKIAIOSFODNN7EXAMPLE", "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY").toOption.get
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:40:18: not found: value AwsSigV4
+[error]     val signed = AwsSigV4.sign(
+[error]                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:41:7: not found: value method
+[error]       method = "GET",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:42:7: not found: value canonicalUri
+[error]       canonicalUri = "/test.txt",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:43:7: not found: value canonicalQuery
+[error]       canonicalQuery = "",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:44:7: not found: value headers
+[error]       headers = Vector(
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:50:7: not found: value signedHeaders
+[error]       signedHeaders = Vector("host", "range", "x-amz-content-sha256", "x-amz-date"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:51:7: not found: value payloadHash
+[error]       payloadHash = emptyHash,
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:52:7: not found: value region
+[error]       region = "us-east-1",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:53:7: not found: value service
+[error]       service = "s3",
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:54:7: not found: value time
+[error]       time = Instant.parse("2013-05-24T00:00:00Z"),
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:84:41: not found: value AwsSigV4
+[error]       cases.foreach { case (in, out) => AwsSigV4.encodePath(in) shouldBe out }
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:90:15: not found: value S3AccessKey
+[error]       val k = S3AccessKey.validated("minioadmin", "minioadmin").toOption.get
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:92:7: not found: value S3AccessKey
+[error]       S3AccessKey.validated("AKIAIOSFODNN7EXAMPLE", "s3cret/with+chars=").isRight shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:97:28: not found: value S3AccessKey
+[error]       bad._1.foreach(id => S3AccessKey.validated(id, "ok-secret").left.toOption.get should not include id)
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:98:27: not found: value S3AccessKey
+[error]       bad._2.foreach(s => S3AccessKey.validated("AKIAOK", s).left.toOption.get should not include "has space")
+[error]                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:99:7: not found: value S3AccessKey
+[error]       S3AccessKey.validated("AKIAOK", "x" * 257).isLeft shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:103:15: not found: value S3AccessKey
+[error]       val k = S3AccessKey.validated("AKIAOK", "sec").toOption.get
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:104:7: not found: value S3AccessKey
+[error]       S3AccessKey.parse(k.toJson).isRight shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:106:9: not found: value S3AccessKey
+[error]         S3AccessKey.parse(raw) shouldBe Left(S3AccessKey.Malformed)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4Spec.scala:106:46: not found: value S3AccessKey
+[error]         S3AccessKey.parse(raw) shouldBe Left(S3AccessKey.Malformed)
+[error]                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:5:8: object S3SourceConfig is not a member of package com.helio.domain.model
+[error] did you mean SqlSourceConfig? or perhaps CsvSourceConfig, GcsSourceConfig, or PdfSourceConfig?
+[error] import com.helio.domain.model.{S3SourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:33:13: not found: type S3ConnectorDriver
+[error]   ) extends S3ConnectorDriver(
+[error]             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:34:9: no arguments allowed for nullary constructor Object: (): Object
+[error]         null,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:46:100: not found: type S3AccessKey
+[error]     override protected def loadKey(config: S3SourceConfig, ownerId: UserId): Future[Either[String, S3AccessKey]] = {
+[error]                                                                                                    ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:46:44: not found: type S3SourceConfig
+[error]     override protected def loadKey(config: S3SourceConfig, ownerId: UserId): Future[Either[String, S3AccessKey]] = {
+[error]                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:48:41: not found: value S3AccessKey
+[error]       Future.successful(keyText.flatMap(S3AccessKey.parse))
+[error]                                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:52:24: not found: type S3ConnectorDriver
+[error]   private def fetch(d: S3ConnectorDriver, config: S3SourceConfig, maxRows: Int = 100): Either[String, FetchOutcome] =
+[error]                        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:52:51: not found: type S3SourceConfig
+[error]   private def fetch(d: S3ConnectorDriver, config: S3SourceConfig, maxRows: Int = 100): Either[String, FetchOutcome] =
+[error]                                                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:133:76: overloaded method apply with alternatives:
+[error]   (contentType: org.apache.pekko.http.scaladsl.model.ContentType,data: org.apache.pekko.stream.scaladsl.Source[org.apache.pekko.util.ByteString,Any])org.apache.pekko.http.scaladsl.model.HttpEntity.Chunked <and>
+[error]   (contentType: org.apache.pekko.http.scaladsl.model.ContentType,data: org.apache.pekko.util.ByteString)org.apache.pekko.http.scaladsl.model.HttpEntity.Strict <and>
+[error]   (contentType: org.apache.pekko.http.scaladsl.model.ContentType,bytes: Array[Byte])org.apache.pekko.http.scaladsl.model.HttpEntity.Strict <and>
+[error]   (contentType: org.apache.pekko.http.scaladsl.model.ContentType.WithFixedCharset,string: String)org.apache.pekko.http.scaladsl.model.HttpEntity.Strict <and>
+[error]   (contentType: org.apache.pekko.http.scaladsl.model.ContentType.NonBinary,string: String)org.apache.pekko.http.scaladsl.model.HttpEntity.Strict
+[error]  cannot be applied to (org.apache.pekko.http.scaladsl.model.ContentType.Binary, String)
+[error]         if (s.method == "HEAD") HttpResponse(headers = List(tag), entity = HttpEntity(ContentTypes.`application/octet-stream`, "x" * 10))
+[error]                                                                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:159:28: not found: value S3ObjectStoreClient
+[error]       msgFor(403) shouldBe S3ObjectStoreClient.ForbiddenMessage
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:160:28: not found: value S3ObjectStoreClient
+[error]       msgFor(401) shouldBe S3ObjectStoreClient.ForbiddenMessage
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:161:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.ForbiddenMessage.toLowerCase should include("permission")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:175:19: not found: type S3ConnectorDriver
+[error]       val d = new S3ConnectorDriver(null, _ => Future.successful(Some(true)))(s3System) {
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:177:93: not found: type S3AccessKey
+[error]         override protected def loadKey(c: S3SourceConfig, o: UserId): Future[Either[String, S3AccessKey]] = Future.successful(S3AccessKey.parse(keyJson))
+[error]                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:177:43: not found: type S3SourceConfig
+[error]         override protected def loadKey(c: S3SourceConfig, o: UserId): Future[Either[String, S3AccessKey]] = Future.successful(S3AccessKey.parse(keyJson))
+[error]                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:177:127: not found: value S3AccessKey
+[error]         override protected def loadKey(c: S3SourceConfig, o: UserId): Future[Either[String, S3AccessKey]] = Future.successful(S3AccessKey.parse(keyJson))
+[error]                                                                                                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:202:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.TotalTimeout should be < 20.seconds
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3Stub.scala:3:8: object S3SourceConfig is not a member of package com.helio.domain.model
+[error] did you mean SqlSourceConfig? or perhaps CsvSourceConfig, GcsSourceConfig, or PdfSourceConfig?
+[error] import com.helio.domain.model.{AuthenticatedUser, ConnectorCredentialId, S3SourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3Stub.scala:140:6: not found: type S3SourceConfig
+[error]   ): S3SourceConfig = S3SourceConfig(bucket, objectKey, region, None, format, rowCap, ConnectorCredentialId("cred-1"))
+[error]      ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:211:50: value S3SourceOffMessage is not a member of object com.helio.domain.features.FeatureFlags
+[error] did you mean GcsSourceOffMessage?
+[error]       SourceReadLimits.isLimitError(FeatureFlags.S3SourceOffMessage) shouldBe true
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:221:25: not found: type S3ConnectorDriver
+[error]       val ungated = new S3ConnectorDriver(null, resolveHost = (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), isBlocked = (_, _) => false)(s3System) {
+[error]                         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:238:37: value testWithKey is not a member of S3ConnectorDriverSpec.this.TestDriver
+[error]       Await.result(new TestDriver().testWithKey(cfg(), () => Future.successful(S3AccessKey.parse(keyJson)), caller.id), 30.seconds) shouldBe Right(())
+[error]                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:238:80: not found: value S3AccessKey
+[error]       Await.result(new TestDriver().testWithKey(cfg(), () => Future.successful(S3AccessKey.parse(keyJson)), caller.id), 30.seconds) shouldBe Right(())
+[error]                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:244:45: value inferSchemaFor is not a member of S3ConnectorDriverSpec.this.TestDriver
+[error]       val s = Await.result(new TestDriver().inferSchemaFor(cfg(), caller.id), 30.seconds).toOption.get
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:251:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validBucket("my-bucket") shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:252:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validBucket("a.b-c.9") shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:253:110: not found: value S3ConnectorDriver
+[error]       for (b <- Seq("ab", "UPPER", "-lead", "trail-", "a..b", "192.168.0.1", "a_b_c", "x" * 64)) withClue(b)(S3ConnectorDriver.validBucket(b) shouldBe false)
+[error]                                                                                                              ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:254:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validRegion("us-east-1") shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:255:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validRegion("auto") shouldBe true
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:256:58: not found: value S3ConnectorDriver
+[error]       for (r <- Seq("", "US-EAST", "a" * 33, "us east")) S3ConnectorDriver.validRegion(r) shouldBe false
+[error]                                                          ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:257:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateConfig(cfg(bucket = "BAD-SECRET")).left.toOption.get should not include "SECRET"
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:258:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateConfig(cfg(objectKey = "")) shouldBe a[Left[_, _]]
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:259:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateConfig(cfg(objectKey = "k" * 1100)) shouldBe a[Left[_, _]]
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ConnectorDriverSpec.scala:260:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateConfig(cfg()) shouldBe Right(())
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:3:8: object S3SourceConfig is not a member of package com.helio.domain.model
+[error] did you mean SqlSourceConfig? or perhaps CsvSourceConfig, GcsSourceConfig, or PdfSourceConfig?
+[error] import com.helio.domain.model.{ConnectorCredentialId, S3SourceConfig, UserId}
+[error]        ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:92:15: not found: type S3ConnectorDriver
+[error]       extends S3ConnectorDriver(
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:93:9: no arguments allowed for nullary constructor Object: (): Object
+[error]         creds,
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:104:85: not found: type S3SourceConfig
+[error]   private def storedConfig(repo: ConnectorCredentialRepository, plaintext: String): S3SourceConfig = {
+[error]                                                                                     ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:109:29: not found: type S3SourceConfig
+[error]   private def fetch(config: S3SourceConfig): Either[String, FetchOutcome] = await(new Driver().fetchInUnit(config, 10, owner, null))
+[error]                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3NoAmbientCredentialsSpec.scala:109:96: value fetchInUnit is not a member of S3NoAmbientCredentialsSpec.this.Driver
+[error]   private def fetch(config: S3SourceConfig): Either[String, FetchOutcome] = await(new Driver().fetchInUnit(config, 10, owner, null))
+[error]                                                                                                ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:22:91: not found: type S3AccessKey
+[error]   private def client(base: Option[String] = Some(stubOrigin), keys: Future[Either[String, S3AccessKey]] = Future.successful(S3AccessKey.parse(keyJson))) =
+[error]                                                                                           ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:23:9: not found: type S3ObjectStoreClient
+[error]     new S3ObjectStoreClient(base, "us-east-1", fetcher, () => keys, () => 10.seconds, () => fixedNow)
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:22:125: not found: value S3AccessKey
+[error]   private def client(base: Option[String] = Some(stubOrigin), keys: Future[Either[String, S3AccessKey]] = Future.successful(S3AccessKey.parse(keyJson))) =
+[error]                                                                                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:25:23: not found: type S3ObjectStoreClient
+[error]   private def stat(c: S3ObjectStoreClient, key: String): Either[String, ObjectStat] =
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:31:23: not found: type S3ObjectStoreClient
+[error]   private def read(c: S3ObjectStoreClient, key: String): Either[String, Array[Byte]] =
+[error]                       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:80:29: not found: type S3ObjectStoreClient
+[error]       val wrongRegion = new S3ObjectStoreClient(Some(stubOrigin), "eu-west-1", fetcher, () => Future.successful(S3AccessKey.parse(keyJson)), () => 10.seconds, () => fixedNow)
+[error]                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:80:113: not found: value S3AccessKey
+[error]       val wrongRegion = new S3ObjectStoreClient(Some(stubOrigin), "eu-west-1", fetcher, () => Future.successful(S3AccessKey.parse(keyJson)), () => 10.seconds, () => fixedNow)
+[error]                                                                                                                 ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:85:61: not found: value S3ObjectStoreClient
+[error]       read(wrongSecret, "k.csv").left.toOption.get shouldBe S3ObjectStoreClient.ForbiddenMessage
+[error]                                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:92:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("my-bucket", "a b.csv", "eu-west-1", None) shouldBe
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:93:15: not found: value S3Target
+[error]         Right(S3Target("https://my-bucket.s3.eu-west-1.amazonaws.com/a%20b.csv", "/a%20b.csv", "my-bucket.s3.eu-west-1.amazonaws.com"))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:97:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("my.bucket", "k.csv", "eu-west-1", None) shouldBe
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:98:15: not found: value S3Target
+[error]         Right(S3Target("https://s3.eu-west-1.amazonaws.com/my.bucket/k.csv", "/my.bucket/k.csv", "s3.eu-west-1.amazonaws.com"))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:102:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("b", "k.csv", "auto", Some("https://minio.example.com:9443")) shouldBe
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:103:15: not found: value S3Target
+[error]         Right(S3Target("https://minio.example.com:9443/b/k.csv", "/b/k.csv", "minio.example.com:9443"))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:104:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("b", "k.csv", "auto", Some("https://r2.example.com")) shouldBe
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:105:15: not found: value S3Target
+[error]         Right(S3Target("https://r2.example.com/b/k.csv", "/b/k.csv", "r2.example.com"))
+[error]               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:109:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("b", "k.csv", "auto", Some("https://MINIO.Example.com")).toOption.get.host shouldBe "minio.example.com"
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:110:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("b", "k.csv", "auto", Some("https://r2.example.com:443")).toOption.get.host shouldBe "r2.example.com"
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:111:7: not found: value S3ObjectStoreClient
+[error]       S3ObjectStoreClient.target("b", "k.csv", "auto", Some("https://minio.example.com:9443")).toOption.get.host shouldBe "minio.example.com:9443"
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:116:9: not found: value S3ObjectStoreClient
+[error]         S3ObjectStoreClient.target("b", "k.csv", "auto", Some(bad)).isLeft shouldBe true
+[error]         ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:122:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateEndpoint("https://MINIO.Example.com") shouldBe Right("https://minio.example.com")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:123:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateEndpoint("https://r2.example.com:443/") shouldBe Right("https://r2.example.com")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:124:7: not found: value S3ConnectorDriver
+[error]       S3ConnectorDriver.validateEndpoint("https://minio.example.com:9443") shouldBe Right("https://minio.example.com:9443")
+[error]       ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:129:19: not found: value S3ConnectorDriver
+[error]         val msg = S3ConnectorDriver.validateEndpoint(bad).left.toOption.get
+[error]                   ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:149:47: not found: value S3ObjectStoreClient
+[error]         stat(client(), "k.csv") shouldBe Left(S3ObjectStoreClient.EmptyOrUnsizedMessage)
+[error]                                               ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:156:45: not found: value S3ObjectStoreClient
+[error]       read(client(), "k.csv") shouldBe Left(S3ObjectStoreClient.ChangedMessage)
+[error]                                             ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:175:50: value head is not a member of com.helio.domain.connectors.GuardedObjectFetch
+[error]     def head(url: String) = Await.result(fetcher.head(url, None, Nil), 10.seconds)
+[error]                                                  ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/domain/connectors/S3ObjectStoreClientSpec.scala:193:55: value head is not a member of com.helio.domain.connectors.GuardedObjectFetch
+[error]       Await.result(new GuardedObjectFetch()(s3System).head(s"$stubOrigin/x", None, Nil), 10.seconds) shouldBe Left(Failure.Blocked)
+[error]                                                       ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/infrastructure/persistence/V114BackfillSignupEventsSpec.scala:103:9: A try without a catch or finally is equivalent to putting its body in a block; no exceptions are handled.
+[warn]         try {
+[warn]         ^
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/src/test/scala/com/helio/infrastructure/persistence/dashboards/DashboardLayoutRepairRlsSpec.scala:165:17: reference to ctx is ambiguous;
+[warn] it is both defined in the enclosing class DashboardLayoutRepairRlsSpec and inherited in the enclosing anonymous class as value ctx (defined in class DashboardRepository)
+[warn] In Scala 2, symbols inherited from a superclass shadow symbols defined in an outer scope.
+[warn] Such references are ambiguous in Scala 3. To continue using the inherited symbol, write `this.ctx`.
+[warn] Or use `-Wconf:msg=legacy-binding:s` to silence this warning. [quickfixable]
+[warn]           await(ctx.withSystemContext(sqlu"""UPDATE dashboards SET layout = $concurrent WHERE id = ${i.value}"""))
+[warn]                 ^
+[warn] two warnings found
+[error] 100 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] elapsed time: 36 s, cache 94%, 16 disk cache hits, 1 onsite task

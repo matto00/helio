@@ -137,6 +137,19 @@ final case class GcsSourceResponse(
   def `type`: String = DataSourceKind.Gcs
 }
 
+/** HEL-568: `config` is the redacted projection: `hasAccessKey`, never the access key id, the secret or their credential id. */
+final case class S3SourceResponse(
+    id: String,
+    name: String,
+    createdAt: String,
+    updatedAt: String,
+    config: S3SourceConfigPayload,
+    tag: Option[String] = None,
+    inferredSchema: Vector[InferredFieldResponse] = Vector.empty
+) extends DataSourceResponse {
+  def `type`: String = DataSourceKind.S3
+}
+
 final case class StaticSourceResponse(
     id: String,
     name: String,
@@ -246,6 +259,16 @@ object DataSourceResponse {
         config    = SecretRedaction.redact(GcsSourceConfigPayload.fromDomain(g.config)),
         tag       = g.tag,
         inferredSchema = InferredFieldResponse.fromDomain(g.inferredSchema, legacyNullable = false)
+      )
+    case x: S3Source =>
+      S3SourceResponse(
+        id        = x.id.value,
+        name      = x.name,
+        createdAt = x.createdAt.toString,
+        updatedAt = x.updatedAt.toString,
+        config    = SecretRedaction.redact(S3SourceConfigPayload.fromDomain(x.config)),
+        tag       = x.tag,
+        inferredSchema = InferredFieldResponse.fromDomain(x.inferredSchema, legacyNullable = false)
       )
     case s: DatasetSource =>
       StaticSourceResponse(

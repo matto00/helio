@@ -202,8 +202,8 @@ export function BigQueryForm({ name, isSaving, onSave }: BigQueryFormProps) {
         />
       </div>
 
-      <div className="add-source-modal__actions add-source-modal__actions--between">
-        <div className="bigquery-form__actions-group">
+      <div className="add-source-modal__actions add-source-modal__actions--between add-source-modal__wrap">
+        <div className="bigquery-form__actions-group add-source-modal__wrap">
           <button
             type="button"
             className="add-source-modal__btn add-source-modal__btn--secondary"

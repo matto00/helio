@@ -1,0 +1,195 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:36:29,281 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+14:36:29,281 |-INFO in ch.qos.logback.classic.util.ContextInitializer@78777e6 - No custom configurators were discovered as a service.
+14:36:29,281 |-INFO in ch.qos.logback.classic.util.ContextInitializer@78777e6 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:36:29,281 |-INFO in ch.qos.logback.classic.util.ContextInitializer@78777e6 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:36:29,283 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:36:29,284 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+14:36:29,323 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+14:36:29,325 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@46b363a3 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+14:36:29,325 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+14:36:29,328 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+14:36:29,329 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@46b363a3 - value "plain" substituted for "${LOG_APPENDER}"
+14:36:29,330 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+14:36:29,330 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+14:36:29,330 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:36:29,333 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:36:29,346 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+14:36:29,346 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+14:36:29,346 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+14:36:29,346 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@46b363a3 - value "INFO" substituted for "${LOG_LEVEL}"
+14:36:29,346 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:36:29,346 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@46b363a3 - value "plain" substituted for "${LOG_APPENDER}"
+14:36:29,346 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+14:36:29,347 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@42814f75 - End of configuration.
+14:36:29,347 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3b959389 - Registering current configuration as safe fallback point
+14:36:29,349 |-INFO in ch.qos.logback.classic.util.ContextInitializer@78777e6 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+14:36:29.352 INFO  [deadline-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GuardedObjectFetchDeadlineSpec:
+[info] a GET past its deadline
+14:36:32.466 WARN  [deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:36:35.477 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$UnexpectedConnectionClosureException
+[info] - should end at the deadline and close the connection when the server never sends a byte *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:70)
+14:36:38.495 WARN  [deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:36:40.917 WARN  [deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+[info] - should end at the ONE deadline, not headers plus timeout, when the body trickles
+14:36:44.016 WARN  [deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:36:44.026 WARN  [deadline-spec-pekko.actor.default-dispatcher-10] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+[info] - should fail, never return what it has, when the deadline passes part-way through a body of declared length
+14:36:47.045 WARN  [deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:36:47.046 WARN  [deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+[info] - should fail, never return what it has, when the deadline passes part-way through a close-delimited body
+14:36:50.066 WARN  [deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+[info] - should cover the TLS handshake, having sent the URL's host name as the server name *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:95)
+14:36:53.069 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$UnexpectedConnectionClosureException
+[info] a HEAD past its deadline
+14:36:56.086 WARN  [deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object head passed its deadline
+14:36:59.088 WARN  [deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$UnexpectedConnectionClosureException
+[info] - should end at the deadline and close the connection when the server never sends a byte *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:103)
+14:37:02.106 WARN  [deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.connectors.GuardedObjectFetch - object head passed its deadline
+[info] - should end at the deadline and close the connection when the headers trickle *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:109)
+[info] the large-read permit
+14:37:05.109 WARN  [deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.http.scaladsl.model.IllegalResponseException
+14:37:05.110 ERROR [deadline-spec-pekko.actor.default-dispatcher-3] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+14:37:08.126 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:37:11.127 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$UnexpectedConnectionClosureException
+[info] - should be free again after a GET that is never answered *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:119)
+14:37:14.145 WARN  [deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+14:37:14.155 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+[info] - should be free again after a GET whose body trickles
+[info] a read that ran out of time
+14:37:17.265 WARN  [deadline-spec-pekko.actor.default-dispatcher-9] c.h.d.connectors.GuardedObjectFetch - object head passed its deadline
+14:37:20.267 WARN  [deadline-spec-pekko.actor.default-dispatcher-9] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$UnexpectedConnectionClosureException
+[info] - should report the driver's timeout message from an s3 read of a silent server, with the permit free *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:142)
+[info] - should turn a failure that arrives after the deadline into the timeout message, and nothing else
+[info] a connection the fetch is finished with
+[info] - should be closed after a success
+[info] - should be closed, not drained, after a non-2xx with an endless body
+[info] - should be closed after a body over the cap
+[info] the request on the wire
+[info] - should carry an IPv6 literal Host with its brackets and port
+14:37:22.732 INFO  [deadline-spec-tls-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+14:37:22.869 WARN  [deadline-spec-tls-pekko.actor.default-dispatcher-4] c.h.d.connectors.GuardedObjectFetch - object fetch failed: javax.net.ssl.SSLHandshakeException
+[info] - should verify the server certificate against the URL's host name, through the default client TLS context
+14:37:22.876 INFO  [deadline-spec-tls-pekko.actor.default-dispatcher-10] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+14:37:22.878 INFO  [deadline-spec-pekko.actor.default-dispatcher-17] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:37:23,319 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+14:37:23,319 |-INFO in ch.qos.logback.classic.util.ContextInitializer@69e90b1f - No custom configurators were discovered as a service.
+14:37:23,319 |-INFO in ch.qos.logback.classic.util.ContextInitializer@69e90b1f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:37:23,319 |-INFO in ch.qos.logback.classic.util.ContextInitializer@69e90b1f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:37:23,321 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:37:23,322 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+14:37:23,361 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+14:37:23,363 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@799cb26c - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+14:37:23,363 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+14:37:23,366 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+14:37:23,367 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@799cb26c - value "plain" substituted for "${LOG_APPENDER}"
+14:37:23,367 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+14:37:23,367 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+14:37:23,367 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:37:23,371 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:37:23,384 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+14:37:23,384 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+14:37:23,384 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+14:37:23,385 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@799cb26c - value "INFO" substituted for "${LOG_LEVEL}"
+14:37:23,385 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:37:23,385 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@799cb26c - value "plain" substituted for "${LOG_APPENDER}"
+14:37:23,385 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+14:37:23,385 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@8d72ada - End of configuration.
+14:37:23,386 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@7fe0708f - Registering current configuration as safe fallback point
+14:37:23,388 |-INFO in ch.qos.logback.classic.util.ContextInitializer@69e90b1f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 67 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+14:37:23.391 INFO  [gcs-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GcsConnectorDriverSpec:
+[info] a CSV object
+[info] - should be read by metadata then media, pinned to the generation the size check saw, with GET requests only
+[info] - should send a nested key's slash as %2F and its space as %20 in the raw request path
+[info] - should cut the rows to the cap and report the truncation
+[info] the other formats
+[info] - should read a JSON array, NDJSON and an explicit format over the key's extension
+[info] - should read a Parquet object end to end (metadata, generation-pinned media, the Parquet child), with GET requests only
+[info] - should refuse an unknown format before any request
+[info] size
+[info] - should refuse an object whose metadata is over the cap, with no media request, as a read limit
+[info] - should refuse a missing or non-numeric size and read nothing
+[info] - should stop a declared body longer than the cap, and a streamed one
+[info] upstream failures
+[info] - should name a missing object, a permission problem and any other status with a curated message
+[info] - should refuse a redirect and never follow it
+[info] - should map a failed token exchange to a curated key message with no request to storage
+[info] - should map a parse failure to the parse layer's curated text
+14:37:24.945 WARN  [gcs-stub-pekko.actor.default-dispatcher-6] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+[info] - should end at the deadline with the timeout message
+[info] the large-read permit and the deadline
+14:37:25.375 WARN  [gcs-stub-pekko.actor.default-dispatcher-10] c.h.d.connectors.GuardedObjectFetch - object fetch passed its deadline
+[info] - should abort a stalled media request at the deadline and give the permit back (D6 a, D3a)
+[info] - should make no media request when the permit arrives after the deadline (D6 b)
+[info] - should return the rows to the pool when a read ends
+[info] the owner gate and the key
+[info] - should refuse every read while the flag is off for the owner, before any key or request
+[info] - should fail closed when the owner's tier cannot be read
+[info] - should refuse a driver built without a gate
+[info] - should refuse a missing or malformed stored key with no request
+[info] - should test a connection with metadata only
+[info] - should infer a schema from the object
+14:37:27.613 INFO  [gcs-stub-pekko.actor.default-dispatcher-18] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=6 aborted=0 unreadable=0
+[info] Run completed in 58 seconds, 881 milliseconds.
+[info] Total number of tests run: 39
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 33, failed 6, canceled 0, ignored 0, pending 0
+[info] *** 6 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 61 s (0:01:01.0), cache 90%, 27 disk cache hits, 3 onsite tasks

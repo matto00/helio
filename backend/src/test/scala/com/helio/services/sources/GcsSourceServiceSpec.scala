@@ -264,7 +264,7 @@ class GcsSourceServiceSpec extends AnyWordSpec with Matchers with GcsStub with D
       ok.isSuccess shouldBe true
       val bad = Try(await(db.run(
         sqlu"""INSERT INTO data_sources (id, name, owner_id, source_type, config, created_at, updated_at)
-               VALUES (${UUID.randomUUID().toString}, 'v168bad', ${owner.value}::uuid, 's3', '{}', now(), now())""")))
+               VALUES (${UUID.randomUUID().toString}, 'v168bad', ${owner.value}::uuid, 'not_a_kind', '{}', now(), now())""")))
       bad.isFailure shouldBe true
     }
   }

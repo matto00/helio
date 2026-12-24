@@ -1,0 +1,1070 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+16:28:54,211 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+16:28:54,211 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46405be7 - No custom configurators were discovered as a service.
+16:28:54,211 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46405be7 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:28:54,212 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46405be7 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+16:28:54,214 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+16:28:54,216 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+16:28:54,259 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+16:28:54,260 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@391a67a8 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+16:28:54,260 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+16:28:54,264 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+16:28:54,265 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@391a67a8 - value "plain" substituted for "${LOG_APPENDER}"
+16:28:54,266 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+16:28:54,266 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+16:28:54,266 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+16:28:54,270 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+16:28:54,295 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+16:28:54,295 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+16:28:54,295 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+16:28:54,296 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@391a67a8 - value "INFO" substituted for "${LOG_LEVEL}"
+16:28:54,296 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+16:28:54,296 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@391a67a8 - value "plain" substituted for "${LOG_APPENDER}"
+16:28:54,296 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+16:28:54,296 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@20d8ce7e - End of configuration.
+16:28:54,297 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@2a1afb59 - Registering current configuration as safe fallback point
+16:28:54,303 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46405be7 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 85 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+16:28:54.307 INFO  [com-helio-api-routes-sources-SourceSameHashRequestRoutesSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] SourceSameHashRequestRoutesSpec:
+16:28:55.127 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+16:28:55.139 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+16:28:55.141 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+16:28:55.171 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+16:28:55.181 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.182 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+16:28:55.182 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.182 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg14716012869200160476 ... ok
+16:28:55.182 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+16:28:55.182 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+16:28:55.188 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+16:28:55.199 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+16:28:55.205 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+16:28:55.206 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+16:28:55.283 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+16:28:55.545 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg14716012869200160476 -l logfile start
+16:28:55.551 INFO  [initdb:pid(3586974)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:28:55.551 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 2740a74d-d0d8-4d23-8697-7f4c27d10777 initdb completed in 00:00:00.379
+16:28:55.556 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 2740a74d-d0d8-4d23-8697-7f4c27d10777 postmaster started as Process[pid=3587066, exitValue="not exited"] on port 39951.  Waiting up to PT10S for server startup to finish.
+16:28:55.576 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-23 16:28:55.576 PST [3587070] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+16:28:55.576 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:28:55.576 PST [3587070] LOG:  listening on IPv6 address "::1", port 39951
+16:28:55.576 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:28:55.576 PST [3587070] LOG:  listening on IPv4 address "127.0.0.1", port 39951
+16:28:55.576 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:28:55.576 PST [3587070] LOG:  listening on Unix socket "/tmp/.s.PGSQL.39951"
+16:28:55.577 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:28:55.577 PST [3587074] LOG:  database system was shut down at 2026-12-23 16:28:55 PST
+16:28:55.579 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:28:55.579 PST [3587070] LOG:  database system is ready to accept connections
+16:28:55.663 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+16:28:55.663 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+16:28:55.717 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 2740a74d-d0d8-4d23-8697-7f4c27d10777 postmaster startup finished in 00:00:00.163
+16:28:55.839 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:39951/postgres?user=postgres (PostgreSQL 14.10)
+16:28:55.888 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+16:28:55.892 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 161 migrations (execution time 00:00.036s)
+16:28:55.901 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+16:28:55.928 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+16:28:55.934 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+16:28:55.945 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+16:28:55.949 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+16:28:55.955 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+16:28:55.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+16:28:55.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+16:28:55.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+16:28:55.973 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+16:28:55.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+16:28:55.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+16:28:55.990 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+16:28:55.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+16:28:55.999 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+16:28:56.003 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+16:28:56.010 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+16:28:56.016 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+16:28:56.023 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+16:28:56.028 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+16:28:56.032 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+16:28:56.035 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+16:28:56.037 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+16:28:56.040 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+16:28:56.043 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+16:28:56.047 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+16:28:56.051 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+16:28:56.054 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+16:28:56.057 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+16:28:56.059 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+16:28:56.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+16:28:56.068 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+16:28:56.072 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+16:28:56.081 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+16:28:56.090 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+16:28:56.104 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+16:28:56.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+16:28:56.119 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+16:28:56.126 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+16:28:56.130 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+16:28:56.134 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+16:28:56.137 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+16:28:56.142 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+16:28:56.147 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+16:28:56.156 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+16:28:56.163 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+16:28:56.167 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+16:28:56.173 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+16:28:56.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+16:28:56.179 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+16:28:56.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+16:28:56.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+16:28:56.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+16:28:56.188 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+16:28:56.194 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+16:28:56.197 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+16:28:56.199 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+16:28:56.203 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+16:28:56.206 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+16:28:56.208 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+16:28:56.211 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+16:28:56.212 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+16:28:56.215 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+16:28:56.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+16:28:56.224 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+16:28:56.228 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+16:28:56.231 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+16:28:56.235 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+16:28:56.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+16:28:56.248 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+16:28:56.252 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+16:28:56.257 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+16:28:56.261 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+16:28:56.263 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+16:28:56.266 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+16:28:56.269 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+16:28:56.274 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+16:28:56.277 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+16:28:56.282 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+16:28:56.286 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+16:28:56.291 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+16:28:56.294 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+16:28:56.299 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+16:28:56.305 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+16:28:56.310 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+16:28:56.315 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+16:28:56.319 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+16:28:56.325 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+16:28:56.329 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+16:28:56.333 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+16:28:56.336 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+16:28:56.341 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+16:28:56.347 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+16:28:56.352 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+16:28:56.357 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+16:28:56.360 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+16:28:56.370 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+16:28:56.402 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+16:28:56.406 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+16:28:56.410 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+16:28:56.418 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+16:28:56.433 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+16:28:56.437 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+16:28:56.440 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+16:28:56.445 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+16:28:56.447 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+16:28:56.459 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+16:28:56.462 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+16:28:56.466 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+16:28:56.476 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+16:28:56.485 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+16:28:56.491 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+16:28:56.495 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+16:28:56.499 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+16:28:56.501 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+16:28:56.504 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+16:28:56.511 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+16:28:56.514 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+16:28:56.517 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+16:28:56.522 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+16:28:56.524 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+16:28:56.527 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+16:28:56.530 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+16:28:56.533 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+16:28:56.536 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+16:28:56.536 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+16:28:56.540 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+16:28:56.542 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+16:28:56.546 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+16:28:56.550 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+16:28:56.553 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+16:28:56.555 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+16:28:56.561 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+16:28:56.563 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+16:28:56.566 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+16:28:56.571 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+16:28:56.578 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+16:28:56.585 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+16:28:56.588 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+16:28:56.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+16:28:56.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+16:28:56.602 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+16:28:56.609 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+16:28:56.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+16:28:56.613 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+16:28:56.618 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+16:28:56.621 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+16:28:56.623 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+16:28:56.627 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+16:28:56.632 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+16:28:56.635 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+16:28:56.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+16:28:56.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+16:28:56.649 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+16:28:56.656 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+16:28:56.660 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+16:28:56.664 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+16:28:56.665 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+16:28:56.667 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+16:28:56.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+16:28:56.671 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+16:28:56.673 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+16:28:56.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+16:28:56.686 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+16:28:56.688 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+16:28:56.692 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+16:28:56.697 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+16:28:56.699 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+16:28:56.701 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+16:28:56.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 161 migrations to schema "public", now at version v169 (execution time 00:00.305s)
+[info] POST /api/sources
+16:28:57.341 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:57.342 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:57.477 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:57.484 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:57.541 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:57.542 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:57.542 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:57.543 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.540 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:58.541 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:58.548 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.548 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.549 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.549 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.549 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.549 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.652 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:58.652 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:58.657 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.657 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.658 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.658 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.658 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.658 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.855 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:58.855 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:58.864 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.864 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.865 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.865 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.865 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:58.865 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should refuse nine same-hash header names and parameter names, and accept eight
+16:28:59.042 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:59.042 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:59.049 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.049 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.050 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.051 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.051 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.051 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should refuse nine same-hash field override names
+16:28:59.253 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:59.253 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:59.263 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.263 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.264 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.264 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.264 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.264 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.497 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:28:59.497 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:28:59.503 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.503 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.504 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.504 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.504 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:28:59.504 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash headers, hashed map of the names (run 1): 750 ms CPU
+16:29:00.401 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:00.402 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:00.408 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:00.408 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:00.409 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:00.409 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:00.409 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:00.409 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash headers (run 1): 210 ms CPU
+MEASURED source create, 16,000 same-hash headers, hashed map of the names (run 2): 670 ms CPU
+16:29:01.198 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:01.198 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:01.208 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.208 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.209 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.209 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.209 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.209 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash headers (run 2): 280 ms CPU
+MEASURED source create, 16,000 same-hash headers, hashed map of the names (run 3): 660 ms CPU
+16:29:01.947 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:01.947 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:01.952 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.952 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.952 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.953 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.953 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:01.953 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash headers (run 3): 130 ms CPU
+MEASURED source create, 16,000 same-hash headers: ratio 0.20 (request 130 ms, hashed map 660 ms, allowance 0.80)
+MEASURED source create, 16,000 same-hash parameters, hashed map of the names (run 1): 670 ms CPU
+16:29:02.697 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:02.697 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:02.702 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:02.703 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:02.703 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:02.703 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:02.703 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:02.703 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash parameters (run 1): 130 ms CPU
+MEASURED source create, 16,000 same-hash parameters, hashed map of the names (run 2): 640 ms CPU
+16:29:03.438 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:03.439 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:03.461 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:03.461 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:03.462 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:03.462 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:03.462 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:03.462 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash parameters (run 2): 300 ms CPU
+MEASURED source create, 16,000 same-hash parameters, hashed map of the names (run 3): 700 ms CPU
+16:29:04.241 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:04.241 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:04.250 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.250 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.251 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.251 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.251 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.251 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED source create, 16,000 same-hash parameters (run 3): 140 ms CPU
+MEASURED source create, 16,000 same-hash parameters: ratio 0.20 (request 130 ms, hashed map 640 ms, allowance 0.80)
+[info] - should refuse 16,000 same-hash headers and parameters in a fraction of the CPU a hashed map costs
+[info] POST /api/data-sources (static)
+16:29:04.344 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:04.345 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:04.353 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.353 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.422 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:04.422 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:04.426 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.427 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.427 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.427 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.427 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.427 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.576 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:04.576 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:04.589 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.590 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.591 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.591 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.591 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:04.591 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED static dataset create, 16,000 same-hash columns, hashed map of the names (run 1): 710 ms CPU
+16:29:05.539 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:05.539 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:05.544 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:05.544 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:05.545 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:05.545 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:05.545 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:05.545 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED static dataset create, 16,000 same-hash columns (run 1): 130 ms CPU
+MEASURED static dataset create, 16,000 same-hash columns, hashed map of the names (run 2): 700 ms CPU
+16:29:06.347 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:06.347 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:06.352 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:06.353 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:06.353 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:06.353 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:06.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:06.354 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED static dataset create, 16,000 same-hash columns (run 2): 90 ms CPU
+MEASURED static dataset create, 16,000 same-hash columns, hashed map of the names (run 3): 670 ms CPU
+16:29:07.091 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.091 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.096 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.096 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.097 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.097 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.097 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.097 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED static dataset create, 16,000 same-hash columns (run 3): 130 ms CPU
+MEASURED static dataset create, 16,000 same-hash columns: ratio 0.13 (request 90 ms, hashed map 670 ms, allowance 0.80)
+[info] - should refuse nine same-hash column names, accept eight, and refuse 16,000 quickly
+[info] POST /api/data-sources (CSV, multipart)
+16:29:07.217 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.217 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.222 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.327 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.327 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.332 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.332 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.333 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.333 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.333 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.333 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should refuse nine same-hash field override names with 400 and accept eight for their hash codes
+[info] POST /api/sources/infer and /api/sources/test (a bare url, no connector)
+16:29:07.451 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.451 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.456 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.456 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.457 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.457 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.457 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.457 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.527 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.527 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.534 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.534 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.535 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.535 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.535 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.535 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.606 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.606 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.612 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.612 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.612 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.612 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.613 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.613 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.676 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.676 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.687 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.687 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.688 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.688 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.688 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.688 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should refuse nine same-hash header names and parameter names with 400, never reaching the network
+[info] PATCH /api/data-sources/:id/schema
+16:29:07.789 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.789 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.799 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.799 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.800 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.800 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.800 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.800 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.891 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:07.891 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:07.896 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.896 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.897 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.897 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.897 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:07.897 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.010 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:08.010 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:08.017 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.017 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.018 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.018 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.018 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.018 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.159 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:08.159 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:08.172 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.172 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.174 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.174 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.175 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:08.175 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED dataset schema edit, 16,000 same-hash fields, hashed map of the names (run 1): 730 ms CPU
+16:29:09.137 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:09.137 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:09.143 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.143 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.144 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.144 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.144 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.144 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED dataset schema edit, 16,000 same-hash fields (run 1): 170 ms CPU
+MEASURED dataset schema edit, 16,000 same-hash fields, hashed map of the names (run 2): 680 ms CPU
+16:29:09.916 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:09.916 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:09.924 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.924 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.925 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.925 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.925 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:09.925 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED dataset schema edit, 16,000 same-hash fields (run 2): 280 ms CPU
+MEASURED dataset schema edit, 16,000 same-hash fields, hashed map of the names (run 3): 710 ms CPU
+16:29:10.743 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:10.743 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:10.751 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:10.751 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:10.752 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:10.752 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:10.752 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:10.752 WARN  [pool-1-thread-1-ScalaTest-running-SourceSameHashRequestRoutesSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+MEASURED dataset schema edit, 16,000 same-hash fields (run 3): 130 ms CPU
+MEASURED dataset schema edit, 16,000 same-hash fields: ratio 0.19 (request 130 ms, hashed map 680 ms, allowance 0.80)
+[info] - should refuse nine same-hash field names, accept eight, and refuse 16,000 quickly
+16:29:10.839 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:10.836 PST [3587070] LOG:  received fast shutdown request
+16:29:10.839 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:10.836 PST [3587070] LOG:  aborting any active transactions
+16:29:10.840 INFO  [postgres:pid(3587066)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:10.839 PST [3587070] LOG:  background worker "logical replication launcher" (PID 3587081) exited with exit code 1
+16:29:10.934 INFO  [pg_ctl:pid(3588437)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+16:29:10.935 INFO  [pg_ctl:pid(3588437)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+16:29:10.935 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 2740a74d-d0d8-4d23-8697-7f4c27d10777 shut down postmaster in 00:00:00.103
+16:29:10.986 INFO  [com-helio-api-routes-sources-SourceSameHashRequestRoutesSpec-pekko.actor.default-dispatcher-8] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+16:29:11.003 INFO  [com-helio-api-routes-sources-DataSourceRoutesRowsAppendSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] DataSourceRoutesRowsAppendSpec:
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg17965333356642548457 ... ok
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+16:29:11.035 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+16:29:11.046 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+16:29:11.060 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+16:29:11.065 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+16:29:11.066 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+16:29:11.143 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+16:29:11.386 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg17965333356642548457 -l logfile start
+16:29:11.391 INFO  [initdb:pid(3588463)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+16:29:11.391 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5da84f45-cb2e-421a-a62b-e79625789ce1 initdb completed in 00:00:00.369
+16:29:11.393 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5da84f45-cb2e-421a-a62b-e79625789ce1 postmaster started as Process[pid=3588478, exitValue="not exited"] on port 37199.  Waiting up to PT10S for server startup to finish.
+16:29:11.409 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-23 16:29:11.409 PST [3588481] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+16:29:11.409 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:11.409 PST [3588481] LOG:  listening on IPv6 address "::1", port 37199
+16:29:11.409 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:11.409 PST [3588481] LOG:  listening on IPv4 address "127.0.0.1", port 37199
+16:29:11.410 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:11.410 PST [3588481] LOG:  listening on Unix socket "/tmp/.s.PGSQL.37199"
+16:29:11.410 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:11.410 PST [3588482] LOG:  database system was shut down at 2026-12-23 16:29:11 PST
+16:29:11.412 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:11.412 PST [3588481] LOG:  database system is ready to accept connections
+16:29:11.497 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+16:29:11.497 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+16:29:11.498 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5da84f45-cb2e-421a-a62b-e79625789ce1 postmaster startup finished in 00:00:00.106
+16:29:11.524 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:37199/postgres?user=postgres (PostgreSQL 14.10)
+16:29:11.543 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+16:29:11.544 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 161 migrations (execution time 00:00.012s)
+16:29:11.548 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+16:29:11.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+16:29:11.559 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+16:29:11.564 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+16:29:11.567 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+16:29:11.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+16:29:11.576 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+16:29:11.579 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+16:29:11.582 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+16:29:11.585 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+16:29:11.588 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+16:29:11.591 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+16:29:11.594 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+16:29:11.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+16:29:11.601 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+16:29:11.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+16:29:11.605 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+16:29:11.607 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+16:29:11.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+16:29:11.614 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+16:29:11.617 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+16:29:11.619 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+16:29:11.620 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+16:29:11.622 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+16:29:11.626 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+16:29:11.629 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+16:29:11.632 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+16:29:11.634 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+16:29:11.636 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+16:29:11.639 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+16:29:11.644 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+16:29:11.648 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+16:29:11.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+16:29:11.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+16:29:11.660 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+16:29:11.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+16:29:11.674 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+16:29:11.681 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+16:29:11.689 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+16:29:11.692 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+16:29:11.697 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+16:29:11.698 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+16:29:11.703 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+16:29:11.706 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+16:29:11.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+16:29:11.713 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+16:29:11.715 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+16:29:11.717 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+16:29:11.719 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+16:29:11.723 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+16:29:11.724 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+16:29:11.726 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+16:29:11.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+16:29:11.729 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+16:29:11.732 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+16:29:11.734 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+16:29:11.736 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+16:29:11.739 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+16:29:11.742 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+16:29:11.744 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+16:29:11.751 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+16:29:11.760 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+16:29:11.764 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+16:29:11.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+16:29:11.775 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+16:29:11.782 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+16:29:11.784 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+16:29:11.786 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+16:29:11.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+16:29:11.790 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+16:29:11.792 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+16:29:11.794 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+16:29:11.796 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+16:29:11.797 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+16:29:11.799 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+16:29:11.802 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+16:29:11.805 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+16:29:11.807 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+16:29:11.811 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+16:29:11.814 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+16:29:11.818 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+16:29:11.820 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+16:29:11.823 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+16:29:11.827 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+16:29:11.830 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+16:29:11.833 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+16:29:11.835 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+16:29:11.839 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+16:29:11.840 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+16:29:11.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+16:29:11.845 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+16:29:11.848 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+16:29:11.854 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+16:29:11.858 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+16:29:11.863 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+16:29:11.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+16:29:11.881 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+16:29:11.917 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+16:29:11.921 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+16:29:11.926 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+16:29:11.933 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+16:29:11.944 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+16:29:11.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+16:29:11.949 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+16:29:11.953 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+16:29:11.955 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+16:29:11.959 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+16:29:11.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+16:29:11.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+16:29:11.969 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+16:29:11.971 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+16:29:11.974 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+16:29:11.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+16:29:11.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+16:29:11.983 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+16:29:11.986 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+16:29:11.994 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+16:29:11.997 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+16:29:12.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+16:29:12.007 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+16:29:12.010 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+16:29:12.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+16:29:12.018 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+16:29:12.021 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+16:29:12.024 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+16:29:12.024 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+16:29:12.028 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+16:29:12.032 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+16:29:12.034 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+16:29:12.041 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+16:29:12.043 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+16:29:12.045 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+16:29:12.049 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+16:29:12.050 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+16:29:12.053 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+16:29:12.055 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+16:29:12.060 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+16:29:12.063 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+16:29:12.066 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+16:29:12.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+16:29:12.077 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+16:29:12.080 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+16:29:12.086 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+16:29:12.088 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+16:29:12.092 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+16:29:12.094 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+16:29:12.096 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+16:29:12.097 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+16:29:12.100 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+16:29:12.103 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+16:29:12.104 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+16:29:12.107 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+16:29:12.109 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+16:29:12.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+16:29:12.113 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+16:29:12.114 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+16:29:12.116 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+16:29:12.117 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+16:29:12.119 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+16:29:12.120 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+16:29:12.122 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+16:29:12.125 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+16:29:12.133 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+16:29:12.138 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+16:29:12.140 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+16:29:12.145 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+16:29:12.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+16:29:12.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+16:29:12.160 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+16:29:12.162 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 161 migrations to schema "public", now at version v169 (execution time 00:00.232s)
+[info] POST /api/sources with fieldOverrides
+16:29:12.197 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.197 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.201 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.201 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.202 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.202 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.202 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.202 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should apply display name overrides to the committed DataType *** FAILED ***
+[info]   None was not equal to Some("Identifier") (DataSourceRoutesRowsAppendSpec.scala:79)
+[info] POST /api/sources (bare-url retirement at the wire boundary, HEL-828)
+16:29:12.329 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.329 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.334 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should reject a bare-url rest_api create with 400 naming connectorId
+[info] GET /api/data-sources/references (HEL-1258)
+16:29:12.422 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.422 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.429 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.429 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.430 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.430 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.430 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.430 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.552 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.552 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.560 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.560 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.561 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.561 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.561 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.561 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.670 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.670 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.678 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.678 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.679 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.679 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.679 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.679 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.787 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.787 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.794 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.794 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.795 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.795 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.795 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.795 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.886 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:12.886 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:12.890 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.890 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.890 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.890 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.891 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:12.891 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.013 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.013 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.018 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should report every reference kind, omit unreferenced and foreign sources, and not be shadowed by the id segment
+16:29:13.128 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.129 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.134 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.134 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.135 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.135 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.135 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.135 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should return an empty items array when nothing is referenced
+[info] POST /api/data-sources/:id/rows
+16:29:13.222 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.222 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.226 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.226 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.226 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.227 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.227 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.227 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.316 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.316 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.321 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.437 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.437 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.445 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.445 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.446 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.446 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.446 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.446 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should append rows, preserving existing rows, with 0-based increasing seq
+16:29:13.565 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.565 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.571 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.650 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.650 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.657 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.658 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.659 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.659 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.659 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.659 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.747 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.747 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.777 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.778 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.779 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.779 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.779 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.779 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should reject an empty rows array with 400 and no mutation
+16:29:13.887 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.887 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.893 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.893 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.894 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.894 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.894 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.894 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.970 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:13.970 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:13.977 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.052 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.052 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.059 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.059 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.060 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.060 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.060 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.060 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should reject a wrong-typed value via the shared DatasetRowValidator, with no partial insert
+16:29:14.163 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.164 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.169 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.169 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.170 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.170 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.170 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.170 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.249 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.249 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.254 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.254 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should reject a request exceeding the row-count limit with 400
+16:29:14.380 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.380 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.386 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.386 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.387 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.387 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.387 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.387 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.462 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.462 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.467 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.467 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.468 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.468 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.468 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.468 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should reject a non-dataset (csv) source with a 4xx client error, unchanged source
+16:29:14.572 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.572 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.578 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.578 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.579 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.579 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.579 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.579 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should return 404 for a source owned by another user, identical in shape to the DELETE 404
+16:29:14.664 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.664 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.667 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.667 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.668 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.668 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.668 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.668 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should return 404 for a nonexistent source id
+16:29:14.748 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.749 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.753 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.753 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.754 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.754 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.754 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.754 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.831 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.831 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.835 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.835 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.836 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.836 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.836 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.836 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should recompute inferred_schema after an append that changes a column's observed runtime type
+16:29:14.965 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:14.965 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:14.970 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.970 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.971 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.971 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.971 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:14.971 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.049 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.049 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.062 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.062 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.063 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.063 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.063 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.063 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should the response row's updatedAt matches the value actually stored in dataset_rows, and the source-level updatedAt
+[info] GET /api/data-sources/:id/rows
+16:29:15.173 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.173 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.178 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.179 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.179 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.179 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.179 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.179 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.252 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.252 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.255 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.256 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.256 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.256 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.256 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should return a page of rows ordered by seq, with id/seq/data/updatedAt and the total count
+16:29:15.356 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.356 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.365 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.365 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.367 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.367 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.367 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.367 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.438 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.439 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.451 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.451 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.452 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.452 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.452 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.452 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.581 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+16:29:15.581 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+16:29:15.587 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.587 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.588 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.588 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.588 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+16:29:15.588 WARN  [pool-1-thread-1-ScalaTest-running-DataSourceRoutesRowsAppendSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should never returns more than the page-size cap, regardless of dataset size or requested limit
+16:29:15.690 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:15.690 PST [3588481] LOG:  received fast shutdown request
+16:29:15.690 INFO  [postgres:pid(3588478)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-23 16:29:15.690 PST [3588481] LOG:  aborting any active transactions
+16:29:15.790 INFO  [pg_ctl:pid(3588969)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+16:29:15.790 INFO  [pg_ctl:pid(3588969)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+16:29:15.791 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5da84f45-cb2e-421a-a62b-e79625789ce1 shut down postmaster in 00:00:00.102
+16:29:15.832 INFO  [com-helio-api-routes-sources-DataSourceRoutesRowsAppendSpec-pekko.actor.default-dispatcher-8] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 22 seconds, 579 milliseconds.
+[info] Total number of tests run: 22
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 21, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.DataSourceRoutesRowsAppendSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 24 s, cache 100%, 30 disk cache hits

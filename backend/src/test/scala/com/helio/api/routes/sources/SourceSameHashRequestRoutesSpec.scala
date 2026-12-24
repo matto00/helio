@@ -30,7 +30,8 @@ class SourceSameHashRequestRoutesSpec
     JsObject("name" -> JsString("S"), "type" -> JsString("rest_api"), "config" -> JsObject(Map("connectorId" -> JsString(cid)) ++ extra)).compactPrint
 
   private def postSource(body: String)(assertion: => Any): Unit =
-    Post("/api/sources", HttpEntity(ContentTypes.`application/json`, body)) ~> routes() ~> check { assertion }
+    // The body is consumed: REST create holds its schema unit (a per-user slot in a JVM-wide pool) until the streamed body is written.
+    Post("/api/sources", HttpEntity(ContentTypes.`application/json`, body)) ~> routes() ~> check { responseAs[String]; assertion }
 
   private def refused(): Unit = {
     status shouldBe StatusCodes.BadRequest

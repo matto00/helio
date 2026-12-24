@@ -11,7 +11,7 @@ import scala.concurrent.Future
 object FeatureFlagTestSupport {
 
   private def sheets(tiers: String): FeatureFlagResolver =
-    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers"), log = FeatureFlagLog.Silent)
+    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers;s3Source=$tiers"), log = FeatureFlagLog.Silent)
 
   /** HEL-564: only `gcsSource` on for `tiers`; every other flag follows its shipped default. */
   private def gcs(tiers: String): FeatureFlagResolver =

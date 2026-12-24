@@ -94,6 +94,7 @@ object ConnectorRegistry {
     pdfMetadata,
     imageMetadata,
     BigQueryConnectorDriver.metadata,
-    GcsConnectorDriver.metadata
+    GcsConnectorDriver.metadata,
+    S3ConnectorDriver.metadata
   )
 }

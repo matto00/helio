@@ -27,5 +27,7 @@ export function labelForKind(kind: DataSourceKind): string {
       return "BigQuery";
     case "gcs":
       return "Cloud Storage";
+    case "s3":
+      return "Amazon S3";
   }
 }

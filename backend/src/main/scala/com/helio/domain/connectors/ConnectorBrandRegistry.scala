@@ -44,6 +44,19 @@ object ConnectorBrandRegistry {
       logoUsage   = LogoUsage.NoThirdPartyMark,
       feature     = Some(FeatureFlags.GcsSource)
     ),
+    // HEL-568: an Amazon S3 tile, behind the s3Source flag. No AWS logo or product icon: AWS's trademark guidelines need its written permission for
+    // both (brand-check.md in the change), so a generic icon and the plain-text name (fair use).
+    ConnectorBrand(
+      id          = "s3",
+      displayName = "Amazon S3",
+      kind        = "s3",
+      transport   = ConnectorTransport.ObjectStorage,
+      authTypes   = Vector(Auth.AccessKey),
+      icon        = BrandIcon.Generic("hard-drive"),
+      defaultBaseUrl = None,
+      logoUsage   = LogoUsage.NoThirdPartyMark,
+      feature     = Some(FeatureFlags.S3Source)
+    ),
     // HEL-514: after every generic brand. A Sheets source is a rest_api source on an oauth2 connector, not a new kind. No Google logo
     // ships: Google's brand rules (Partner Marketing Hub, read 2026-12-20) need an approval form Helio has not filed, so a generic icon.
     ConnectorBrand(

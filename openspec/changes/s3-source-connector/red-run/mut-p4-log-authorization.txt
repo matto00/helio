@@ -1,0 +1,660 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+11:48:48,165 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:48:48,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46f954da - No custom configurators were discovered as a service.
+11:48:48,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46f954da - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:48:48,166 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46f954da - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:48:48,168 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:48:48,170 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:48:48,211 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:48:48,213 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@39bad9d - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:48:48,213 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:48:48,217 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:48:48,218 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@39bad9d - value "plain" substituted for "${LOG_APPENDER}"
+11:48:48,218 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:48:48,218 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:48:48,218 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:48:48,223 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:48:48,236 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:48:48,236 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:48:48,236 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:48:48,236 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@39bad9d - value "INFO" substituted for "${LOG_LEVEL}"
+11:48:48,236 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:48:48,236 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@39bad9d - value "plain" substituted for "${LOG_APPENDER}"
+11:48:48,236 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:48:48,237 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5dfbfa24 - End of configuration.
+11:48:48,237 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4c0b61b7 - Registering current configuration as safe fallback point
+11:48:48,240 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46f954da - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 71 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:48:48.243 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+11:48:48.259 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3SecretLeakSpec:
+[info] every secret-bearing value
+11:48:48.541 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.553 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Creating pool.
+11:48:48.572 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.573 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.575 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Before event [onNewRequest] In state [Unconnected] for [6 ms]
+11:48:48.576 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Establishing connection
+11:48:48.581 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewRequest] State change [Unconnected] -> [Connecting]
+11:48:48.590 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:39067]
+11:48:48.590 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.pekko.io.TcpOutgoingConnection - Connection established to [/127.0.0.1:39067]
+11:48:48.592 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Connection attempt succeeded
+11:48:48.592 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onConnectionAttemptSucceeded] In state [Connecting] for [11 ms]
+11:48:48.592 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Slot connection was established
+11:48:48.592 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onConnectionAttemptSucceeded] State change [Connecting] -> [PushingRequestToConnection]
+11:48:48.593 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.593 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.626 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [33 ms]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.627 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.628 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.628 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.632 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4d759a105b9d407c93498716107a21cc0cdc233c4431b33351a522101fc9aea3
+11:48:48.632 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [GET /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.633 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [GET /my-bucket/data/a%20b.csv Empty]
+11:48:48.633 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [5 ms]
+11:48:48.633 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.633 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.633 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [5 ms]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.638 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.650 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [12 ms]
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.651 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [3 ms]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.655 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [2 ms]
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.657 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.660 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.661 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [2 ms]
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.662 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.664 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [2 ms]
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.666 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.668 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.669 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [1 ms]
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.670 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.672 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.673 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [1 ms]
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.674 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.675 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.676 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=4d759a105b9d407c93498716107a21cc0cdc233c4431b33351a522101fc9aea3
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Dispatching request [GET /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [GET /my-bucket/data/a%20b.csv Empty]
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [1 ms]
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.677 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:48.678 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:48.679 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:48.679 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:48.679 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:48.679 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:48.679 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [1 ms]
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:48.680 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:49.092 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3d60ee53be63e17b16d9b8e3bfc7533d7ff0ebb4d65a9a10f72864ff5981b896
+11:48:49.092 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:49.093 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Unconnected)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.093 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Unconnected)]Before event [onNewRequest] In state [Unconnected] for [524 ms]
+11:48:49.093 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Unconnected)]Establishing connection
+11:48:49.093 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Connecting)]After event [onNewRequest] State change [Unconnected] -> [Connecting]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:39067]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.pekko.io.TcpOutgoingConnection - Connection established to [/127.0.0.1:39067]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (Connecting)]Connection attempt succeeded
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (Connecting)]Before event [onConnectionAttemptSucceeded] In state [Connecting] for [1 ms]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (Connecting)]Slot connection was established
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (PushingRequestToConnection)]After event [onConnectionAttemptSucceeded] State change [Connecting] -> [PushingRequestToConnection]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:49.095 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]Received response
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:49.098 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]Slot became idle... Trying to pull
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-3] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3d60ee53be63e17b16d9b8e3bfc7533d7ff0ebb4d65a9a10f72864ff5981b896
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]Before event [onNewRequest] In state [Idle] for [1 ms]
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:49.099 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:49.100 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]Received response
+11:48:49.100 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:49.100 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:49.100 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:49.101 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Idle)]Slot became idle... Trying to pull
+11:48:49.102 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=3d60ee53be63e17b16d9b8e3bfc7533d7ff0ebb4d65a9a10f72864ff5981b896
+11:48:49.103 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=23f858ae26ffb7eedad2366728896ae25fbfdbf95578fec5968463ff51da10a0
+11:48:49.103 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Creating pool.
+11:48:49.105 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:49.105 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.105 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Before event [onNewRequest] In state [Unconnected] for [0 ms]
+11:48:49.106 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Establishing connection
+11:48:49.106 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewRequest] State change [Unconnected] -> [Connecting]
+11:48:49.107 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:49.107 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:49.110 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 100 milliseconds.
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [4 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [5 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [2 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [3 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [4 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [5 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [6 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [7 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [8 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [9 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [10 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [11 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [12 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [13 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [14 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [15 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [6 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - Request [HEAD /my-bucket/data/a%20b.csv Empty] has 5 retries left, retrying...
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Failed)]After event [onConnectionAttemptFailed] State change [Connecting] -> [Failed]
+11:48:49.111 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Failed)]State change from [Connecting] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:49.112 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:49.112 DEBUG [s3-stub-pekko.actor.default-dispatcher-6] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Slot timeout after 103 milliseconds
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Before event [onTimeout] In state [Embargoed] for [130 ms]
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (OutOfEmbargo)]After event [onTimeout] State change [Embargoed] -> [OutOfEmbargo]
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (OutOfEmbargo)]Slot became idle... Trying to pull
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request from retryBuffer
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (OutOfEmbargo)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (OutOfEmbargo)]Before event [onNewRequest] In state [OutOfEmbargo] for [0 ms]
+11:48:49.241 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (OutOfEmbargo)]Establishing connection
+11:48:49.242 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]After event [onNewRequest] State change [OutOfEmbargo] -> [Connecting]
+11:48:49.243 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 200 milliseconds.
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [132 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [2 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.244 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [133 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Request [HEAD /my-bucket/data/a%20b.csv Empty] has 4 retries left, retrying...
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Failed)]After event [onConnectionAttemptFailed] State change [Connecting] -> [Failed]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Failed)]State change from [Connecting] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:49.245 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Slot timeout after 205 milliseconds
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Before event [onTimeout] In state [Embargoed] for [226 ms]
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (OutOfEmbargo)]After event [onTimeout] State change [Embargoed] -> [OutOfEmbargo]
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (OutOfEmbargo)]Slot became idle... Trying to pull
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - Dispatching request from retryBuffer
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (OutOfEmbargo)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (OutOfEmbargo)]Before event [onNewRequest] In state [OutOfEmbargo] for [0 ms]
+11:48:49.471 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (OutOfEmbargo)]Establishing connection
+11:48:49.472 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]After event [onNewRequest] State change [OutOfEmbargo] -> [Connecting]
+11:48:49.473 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:49.473 DEBUG [s3-stub-pekko.actor.default-dispatcher-10] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 400 milliseconds.
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [2 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [229 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - Request [HEAD /my-bucket/data/a%20b.csv Empty] has 3 retries left, retrying...
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Failed)]After event [onConnectionAttemptFailed] State change [Connecting] -> [Failed]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Failed)]State change from [Connecting] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:49.474 DEBUG [s3-stub-pekko.actor.default-dispatcher-17] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Slot timeout after 407 milliseconds
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Before event [onTimeout] In state [Embargoed] for [426 ms]
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (OutOfEmbargo)]After event [onTimeout] State change [Embargoed] -> [OutOfEmbargo]
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (OutOfEmbargo)]Slot became idle... Trying to pull
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - Dispatching request from retryBuffer
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (OutOfEmbargo)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (OutOfEmbargo)]Before event [onNewRequest] In state [OutOfEmbargo] for [0 ms]
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (OutOfEmbargo)]Establishing connection
+11:48:49.901 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]After event [onNewRequest] State change [OutOfEmbargo] -> [Connecting]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-9] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 800 milliseconds.
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [2 ms]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.903 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [429 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - Request [HEAD /my-bucket/data/a%20b.csv Empty] has 2 retries left, retrying...
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Failed)]After event [onConnectionAttemptFailed] State change [Connecting] -> [Failed]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Failed)]State change from [Connecting] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:49.904 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1502 ms]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:50.182 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Slot timeout after 847 milliseconds
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Before event [onTimeout] In state [Embargoed] for [867 ms]
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (OutOfEmbargo)]After event [onTimeout] State change [Embargoed] -> [OutOfEmbargo]
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (OutOfEmbargo)]Slot became idle... Trying to pull
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - Dispatching request from retryBuffer
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (OutOfEmbargo)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (OutOfEmbargo)]Before event [onNewRequest] In state [OutOfEmbargo] for [0 ms]
+11:48:50.771 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (OutOfEmbargo)]Establishing connection
+11:48:50.772 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]After event [onNewRequest] State change [OutOfEmbargo] -> [Connecting]
+11:48:50.773 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-12] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 1600 milliseconds.
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [2 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.774 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [870 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - Request [HEAD /my-bucket/data/a%20b.csv Empty] has 1 retries left, retrying...
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Failed)]After event [onConnectionAttemptFailed] State change [Connecting] -> [Failed]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Failed)]State change from [Connecting] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:50.775 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:52.400 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Slot timeout after 1606 milliseconds
+11:48:52.400 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]Before event [onTimeout] In state [Embargoed] for [1625 ms]
+11:48:52.400 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (OutOfEmbargo)]After event [onTimeout] State change [Embargoed] -> [OutOfEmbargo]
+11:48:52.400 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (OutOfEmbargo)]Slot became idle... Trying to pull
+11:48:52.401 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - Dispatching request from retryBuffer
+11:48:52.401 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (OutOfEmbargo)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:52.401 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (OutOfEmbargo)]Before event [onNewRequest] In state [OutOfEmbargo] for [0 ms]
+11:48:52.401 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (OutOfEmbargo)]Establishing connection
+11:48:52.401 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewRequest] State change [OutOfEmbargo] -> [Connecting]
+11:48:52.402 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.pekko.io.TcpOutgoingConnection - Attempting connection to [/127.0.0.1:1]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] o.a.pekko.io.TcpOutgoingConnection - Could not establish connection to [/127.0.0.1:1] due to java.net.ConnectException: Connection refused (connect failed)
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.apache.pekko.actor.ActorSystemImpl - Outgoing request stream error org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Connection attempt failed with Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - Connection attempt failed. Backing off new connection attempts for at least 3200 milliseconds.
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onNewConnectionEmbargo] In state [Connecting] for [2 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]After event [onNewConnectionEmbargo] State change [Connecting] -> [Connecting]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [1 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [2 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [3 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [4 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [5 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [6 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [7 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [8 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.403 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [9 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [10 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [11 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [12 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [13 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [14 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]Before event [onNewConnectionEmbargo] In state [Embargoed] for [1628 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [15 (Embargoed)]After event [onNewConnectionEmbargo] State change [Embargoed] -> [Embargoed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Before event [onConnectionAttemptFailed] In state [Connecting] for [0 ms]
+11:48:52.404 WARN  [s3-stub-pekko.actor.default-dispatcher-7] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.stream.StreamTcpException
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Connecting)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] is failed because of [connection attempt failed]: [Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed)]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onConnectionAttemptFailed] State change [Connecting] -> [WaitingForResponseDispatch]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Failed)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [Failed]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Failed)]State change from [WaitingForResponseDispatch] to [Failed(org.apache.pekko.stream.StreamTcpException: Tcp command [Connect(/127.0.0.1:1,None,List(),Some(10 seconds),true)] failed because of java.net.ConnectException: Connection refused (connect failed))]. Closing the existing connection.
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Unconnected)]Before event [onNewConnectionEmbargo] In state [Unconnected] for [0 ms]
+11:48:52.404 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Embargoed)]After event [onNewConnectionEmbargo] State change [Unconnected] -> [Embargoed]
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=d6d8e9e5ca40dec22f48e15f565b693e015c5375f4daec41524408a98467cd68
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty] to pool
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/data/a%20b.csv Empty]
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [2222 ms]
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:52.405 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [2 ms]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:52.407 DEBUG [s3-stub-pekko.actor.default-dispatcher-15] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-16] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=c5e6d42c6fbf354154940faf0aba94d32b77076d1548ca880fb706266a4015ff
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - Dispatching request [GET /my-bucket/data/a%20b.csv Empty] to pool
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [GET /my-bucket/data/a%20b.csv Empty]
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [0 ms]
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:52.408 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:52.410 DEBUG [s3-stub-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+11:48:52.416 DEBUG [pool-1-thread-1-ScalaTest-running-S3SecretLeakSpec] c.h.d.c.S3ObjectStoreClient$Session - Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=008b474677bfce094c34e44526987d518d24e50743c63d0e36c8ec779104f197
+11:48:52.416 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - Dispatching request [HEAD /my-bucket/k.csv Empty] to pool
+11:48:52.417 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Dispatching request [HEAD /my-bucket/k.csv Empty]
+11:48:52.417 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Before event [onNewRequest] In state [Idle] for [6 ms]
+11:48:52.417 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]After event [onNewRequest] State change [Idle] -> [PushingRequestToConnection]
+11:48:52.417 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (PushingRequestToConnection)]Before event [onRequestDispatched] In state [PushingRequestToConnection] for [0 ms]
+11:48:52.417 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]After event [onRequestDispatched] State change [PushingRequestToConnection] -> [WaitingForResponse]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Received response
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]Before event [onResponseReceived] In state [WaitingForResponse] for [1 ms]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponse)]onResponseReceived in WaitingForResponse with false
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]After event [onResponseReceived] State change [WaitingForResponse] -> [WaitingForResponseDispatch]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseDispatch)]Before event [onResponseDispatchable] In state [WaitingForResponseDispatch] for [0 ms]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]After event [onResponseDispatchable] State change [WaitingForResponseDispatch] -> [WaitingForResponseEntitySubscription]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Before event [onResponseEntitySubscribed] In state [WaitingForResponseEntitySubscription] for [0 ms]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]After event [onResponseEntitySubscribed] State change [WaitingForResponseEntitySubscription] -> [WaitingForEndOfResponseEntity]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForEndOfResponseEntity)]Before event [onResponseEntityCompleted] In state [WaitingForEndOfResponseEntity] for [0 ms]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]After event [onResponseEntityCompleted] State change [WaitingForEndOfResponseEntity] -> [Idle]
+11:48:52.418 DEBUG [s3-stub-pekko.actor.default-dispatcher-11] o.a.p.http.impl.engine.client.PoolId - [0 (Idle)]Slot became idle... Trying to pull
+[info] - should stay out of every log line at DEBUG, every Left message and every toString *** FAILED ***
+[info]   'com.helio.domain.connectors.S3ObjectStoreClient$Session Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54' leaks 'Signature=...': "com.helio.domain.connectors.S3ObjectStoreClient$Session Authorization: AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20261223/us-east-1/s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=43849e03c6c5691dbc7b988437b4a6ef53072cc9318baff4c016db29a0724a54" included substring "Signature=" (S3SecretLeakSpec.scala:106)
+11:48:52.439 INFO  [s3-stub-pekko.actor.default-dispatcher-11] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 4 seconds, 829 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.S3SecretLeakSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 7 s, cache 93%, 27 disk cache hits, 2 onsite tasks

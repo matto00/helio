@@ -1,7 +1,7 @@
 package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
-import com.helio.domain.model.{BigQuerySource, GcsSource, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.sources.CsvLimits
 import PipelineRowJson.{Row, parseStaticRows}
@@ -71,6 +71,8 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
     case (b: BigQuerySource, _) => SourceReadLimits.rowCap(b).fold(_ => 0L, cap => SourceReadLimits.bigQueryClaimBytes(cap + 1))
     // HEL-564: a `gcs` read keeps up to cap + 1 rows, claimed at the same rate (the driver's `objectClaimBytes`).
     case (g: GcsSource, _) => SourceReadLimits.rowCap(g).fold(_ => 0L, cap => SourceReadLimits.objectClaimBytes(cap + 1))
+    // HEL-568: an `s3` read claims exactly as a `gcs` one does.
+    case (x: S3Source, _)  => SourceReadLimits.rowCap(x).fold(_ => 0L, cap => SourceReadLimits.objectClaimBytes(cap + 1))
     case _ => 0L
   }
 

@@ -11,17 +11,22 @@ import { InlineError } from "../../../shared/chrome/InlineError";
 import { connectionTestErrorText } from "../services/connectionTestErrorText";
 import { testConnection } from "../services/dataSourceService";
 import type { RestApiConfigBody, SqlSourceConfig } from "../services/dataSourceService";
-import type { BigQuerySourceConfigBody, GcsSourceConfigBody } from "../types/dataSource";
+import type {
+  BigQuerySourceConfigBody,
+  GcsSourceConfigBody,
+  S3SourceConfigBody,
+} from "../types/dataSource";
 
 type ConnectionTestState = "idle" | "pending" | "success" | "error";
 
 interface TestConnectionAffordanceProps {
-  type: "sql" | "rest_api" | "bigquery" | "gcs";
+  type: "sql" | "rest_api" | "bigquery" | "gcs" | "s3";
   buildConfig: () =>
     | SqlSourceConfig
     | RestApiConfigBody
     | BigQuerySourceConfigBody
-    | GcsSourceConfigBody;
+    | GcsSourceConfigBody
+    | S3SourceConfigBody;
   disabled?: boolean;
   /** HEL-824 skeptic design-round-2 non-blocking note 5: `AddSourceModal`'s own chrome class
    *  by default, so existing callers are unaffected — pass a page-local class when reusing this

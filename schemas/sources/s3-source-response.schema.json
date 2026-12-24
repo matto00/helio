@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/s3-source-response.schema.json",
+  "title": "S3SourceResponse",
+  "description": "HEL-568: an Amazon S3 (or S3-compatible) source: one object read through the user's own access key. The access key id and secret are never returned: config carries hasAccessKey instead. One branch of the DataSourceResponse union (data-source.schema.json).",
+  "type": "object",
+  "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "type": { "const": "s3" },
+    "config": {
+      "type": "object",
+      "required": ["bucket", "objectKey", "region", "hasAccessKey"],
+      "properties": {
+        "bucket": { "type": "string" },
+        "objectKey": { "type": "string" },
+        "region": { "type": "string" },
+        "endpoint": { "type": "string" },
+        "format": { "enum": ["csv", "json", "ndjson", "parquet"] },
+        "rowCap": { "type": "integer", "minimum": 1, "maximum": 25000 },
+        "hasAccessKey": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "tag": { "type": "string" },
+    "inferredSchema": { "type": "array" }
+  },
+  "additionalProperties": false
+}

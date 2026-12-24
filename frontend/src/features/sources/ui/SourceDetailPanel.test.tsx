@@ -78,7 +78,41 @@ const gcsSource: DataSource = {
   inferredSchema: [],
 };
 
+// HEL-568: a stored s3 source arrives redacted: `hasAccessKey`, never the key id or the secret.
+const s3Source: DataSource = {
+  id: "src-4",
+  name: "Orders S3",
+  type: "s3",
+  createdAt: "2026-05-01T00:00:00Z",
+  updatedAt: "2026-05-01T00:00:00Z",
+  config: {
+    bucket: "my-bucket",
+    objectKey: "data/orders.csv",
+    region: "eu-west-1",
+    hasAccessKey: true,
+  },
+  inferredSchema: [],
+};
+
 describe("SourceDetailPanel", () => {
+  it("renders a redacted s3 source with its location and region, and no key material", () => {
+    const { container } = renderWithStore(<SourceDetailPanel source={s3Source} />);
+    expect(screen.getByText("Amazon S3")).toBeInTheDocument();
+    expect(screen.getByText("s3://my-bucket/data/orders.csv · eu-west-1")).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/secretAccessKey|accessKeyId|AKIA/i);
+  });
+
+  it("shows an s3 source's custom endpoint", () => {
+    const source = {
+      ...s3Source,
+      config: { ...s3Source.config, endpoint: "https://minio.example.com" },
+    } as DataSource;
+    renderWithStore(<SourceDetailPanel source={source} />);
+    expect(
+      screen.getByText("s3://my-bucket/data/orders.csv · eu-west-1 · https://minio.example.com"),
+    ).toBeInTheDocument();
+  });
+
   it("renders a redacted gcs source with its location and the key's email, and no key material", () => {
     const { container } = renderWithStore(<SourceDetailPanel source={gcsSource} />);
     expect(screen.getByText("Cloud Storage")).toBeInTheDocument();

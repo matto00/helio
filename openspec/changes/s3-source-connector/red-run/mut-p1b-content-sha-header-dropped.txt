@@ -1,0 +1,99 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] AwsSigV4Spec:
+[info] the signer on the AWS get-vanilla vector
+[info] - should build the canonical request, hash it and sign it byte for byte
+[info] the signer on the AWS S3 GetObject example
+[info] - should match the documented canonical-request hash and signature *** FAILED ***
+[info]   "[5695f306ac3e3355bec8cde8f55baa8a99b4d8e42007a6faec402ea8a366a390]" was not equal to "[7344ae5b7ee6c3e7e6b0fe0640412a37625d1fbfff95c48bbb2dc43964946972]" (AwsSigV4Spec.scala:59)
+[info] - should keep the signature, the string to sign and the authorization out of toString
+[info] the canonical path
+[info] - should percent-encode each key byte once, keep the unreserved set and the separators, and never normalise
+[info] S3AccessKey
+[info] - should accept the documented shapes and keep the secret out of toString
+[info] - should refuse a short, long or badly shaped id, and an empty or over-long or spaced secret, quoting none of it
+[info] - should round-trip through the stored JSON and refuse a malformed blob with one fixed message
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+11:45:45,991 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:45:45,992 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bb81372 - No custom configurators were discovered as a service.
+11:45:45,992 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bb81372 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:45,992 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bb81372 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:45:45,993 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:45:45,995 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:45:46,031 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:45:46,032 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@563a6e33 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:45:46,032 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:45:46,035 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:45:46,035 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@563a6e33 - value "plain" substituted for "${LOG_APPENDER}"
+11:45:46,036 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:45:46,036 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:45:46,036 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:45:46,039 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:45:46,051 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:45:46,051 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:45:46,051 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:45:46,052 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@563a6e33 - value "INFO" substituted for "${LOG_LEVEL}"
+11:45:46,052 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:45:46,052 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@563a6e33 - value "plain" substituted for "${LOG_APPENDER}"
+11:45:46,052 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:45:46,052 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@5a6b4aa8 - End of configuration.
+11:45:46,052 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4225a7f2 - Registering current configuration as safe fallback point
+11:45:46,054 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1bb81372 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 60 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:45:46.057 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (3) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+11:45:46.087 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3ObjectStoreClientSpec:
+[info] the request target on the wire
+[info] - should equal the signed canonical URI for every awkward key, on HEAD and on GET (the stub verified each signature) *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not an instance of scala.util.Right, but an instance of scala.util.Left (S3ObjectStoreClientSpec.scala:56)
+[info] - should sign the Host the stub received, with the stub's non-default port *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not an instance of scala.util.Right, but an instance of scala.util.Left (S3ObjectStoreClientSpec.scala:65)
+[info] - should carry only the stored key's id in every Credential, send If-Match on the GET and nothing on the HEAD *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not an instance of scala.util.Right, but an instance of scala.util.Left (S3ObjectStoreClientSpec.scala:72)
+[info] - should be refused at the stub when signed for another region (the verifier is not a rubber stamp) *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not an instance of scala.util.Right, but an instance of scala.util.Left (S3ObjectStoreClientSpec.scala:83)
+[info] the URL builder
+[info] - should use a virtual-hosted URL for a dotless bucket on AWS
+[info] - should use path-style for a dotted bucket on AWS (a wildcard certificate does not cover dotted names)
+[info] - should always use path-style on an endpoint override, keeping a non-default port in the signed host
+[info] - should sign the host Pekko will send: lowercased, with a default :443 dropped, never the raw input string
+[info] - should refuse an endpoint that is not an https URL with a host and nothing else
+[info] the stored endpoint
+[info] - should be canonical: the host lowercased, a default :443 and a trailing slash dropped
+[info] - should be refused with a message that quotes none of the input
+[info] a read
+[info] - should stat with a signed HEAD for the size and the ETag, and no GET *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not equal to Right(ObjectStat(4, ""etag-1"")) (S3ObjectStoreClientSpec.scala:139)
+[info] - should refuse an empty, zero-length or unsized HEAD and a missing ETag, never reading on *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not equal to Left("The object is empty or its size could not be read") (S3ObjectStoreClientSpec.scala:149)
+[info] - should refuse a 412 on the GET with the changed-object text *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not equal to Left("The object changed while it was read; try again") (S3ObjectStoreClientSpec.scala:156)
+[info] - should stop a body that streams past the cap *** FAILED ***
+[info]   Left("S3 refused access to this object: check the access key's permission to read it, and the secret and the region") was not equal to Left(" over-cap") (S3ObjectStoreClientSpec.scala:163)
+[info] - should refuse an unusable key before any request
+[info] GuardedObjectFetch.head
+[info] - should report the declared size only for a sized entity and the ETag verbatim
+[info] - should answer None for an empty entity and a Failure for a non-2xx, a 3xx and a blocked host
+11:45:46.501 INFO  [s3-stub-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=9 aborted=0 unreadable=0
+[info] Run completed in 1 second, 416 milliseconds.
+[info] Total number of tests run: 25
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 16, failed 9, canceled 0, ignored 0, pending 0
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.AwsSigV4Spec
+[error] 	com.helio.domain.connectors.S3ObjectStoreClientSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

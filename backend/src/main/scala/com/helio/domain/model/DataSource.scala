@@ -112,6 +112,20 @@ final case class BigQuerySource(
   override val kind: String = "bigquery"
 }
 
+/** HEL-568: one object in a user's own S3 or S3-compatible bucket, read with a stored access key. See [[S3SourceConfig]]. */
+final case class S3Source(
+    id: DataSourceId,
+    name: String,
+    ownerId: UserId,
+    createdAt: Instant,
+    updatedAt: Instant,
+    config: S3SourceConfig,
+    tag: Option[String] = None,
+    inferredSchema: Vector[SchemaField] = Vector.empty
+) extends DataSource {
+  override val kind: String = "s3"
+}
+
 /** HEL-564: one object in a user's own Google Cloud Storage bucket, read with a stored service-account key. See [[GcsSourceConfig]]. */
 final case class GcsSource(
     id: DataSourceId,
@@ -294,6 +308,7 @@ object DataSourceKind {
   val Image: String   = "image"
   val BigQuery: String = "bigquery"
   val Gcs: String      = "gcs"
+  val S3: String       = "s3"
 
   /** HEL-1073: the retired `"static"` wire literal. Kept as a named public
    *  constant solely for [[canonicalize]] and the `DataSourceProtocol.scala`

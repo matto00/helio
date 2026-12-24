@@ -5,6 +5,7 @@ import {
   FileSpreadsheet,
   FileText,
   Globe,
+  HardDrive,
   ImageIcon,
   Plug,
   Sheet,
@@ -29,6 +30,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   warehouse: Warehouse,
   sheet: Sheet,
   cloud: Cloud,
+  "hard-drive": HardDrive,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {

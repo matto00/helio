@@ -57,6 +57,11 @@ final class SourceConfigEditService(
                   case Left(refusal) => Left(refusal)
                   case Right(())     => Left(ServiceError.BadRequest("A Google Cloud Storage source's config cannot be edited; create a new source"))
                 }
+              case Some(_: S3Source) =>
+                featureGate.require(FeatureFlags.S3Source, user.id, AuthRefusal.S3SourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("An Amazon S3 source's config cannot be edited; create a new source"))
+                }
               case Some(source) =>
                 plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
                   case Left(err)   => Future.successful(Left(err))

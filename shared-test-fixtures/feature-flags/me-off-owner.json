@@ -3,7 +3,7 @@
   "email": "user@example.test",
   "createdAt": "2026-01-01T00:00:00Z",
   "tier": "owner",
-  "features": { "googleSheets": false, "gcsSource": false },
+  "features": { "googleSheets": false, "gcsSource": false, "s3Source": false },
   "preferences": { "zoomLevels": {} },
   "emailVerification": "unavailable"
 }

@@ -24,7 +24,8 @@ object FeatureFlagWiring {
 
     val readiness = Map(
       FeatureFlags.GoogleSheets.name -> readinessOf(SheetsSetting),
-      FeatureFlags.GcsSource.name    -> readinessOf(GcsSetting)
+      FeatureFlags.GcsSource.name    -> readinessOf(GcsSetting),
+      FeatureFlags.S3Source.name     -> readinessOf(GcsSetting) // HEL-568: an `s3` source's keys are stored the same way, so the same two settings
     )
     val resolver  = FeatureFlagResolver.build(FeatureFlags.all, env.get("HELIO_FEATURE_FLAGS"), readiness, log)
 
