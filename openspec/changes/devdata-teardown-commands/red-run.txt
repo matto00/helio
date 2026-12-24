@@ -1,0 +1,1726 @@
+TAP version 13
+# Subtest: dev data teardown commands
+    # Subtest: delete removes exactly one recorded item
+        # Subtest: user: the row and what only it owns go, an identical neighbour stays
+        not ok 1 - user: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 739.156212
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:78:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:84:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+          ...
+        # Subtest: dashboard: the row and what only it owns go, an identical neighbour stays
+        not ok 2 - dashboard: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 193.094525
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:78:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:84:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: pipeline: the row and what only it owns go, an identical neighbour stays
+        not ok 3 - pipeline: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 350.221842
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:78:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:84:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: data-source: the row and what only it owns go, an identical neighbour stays
+        not ok 4 - data-source: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 160.046384
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:78:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:84:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+        not ok 5 - user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+          ---
+          duration_ms: 1197.017614
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:113:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:123:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a missing row is a failure, not a success
+        not ok 6 - a missing row is a failure, not a success
+          ---
+          duration_ms: 30.507846
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:133:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            Expected values to be strictly equal:
+            
+            127 !== 1
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 1
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:135:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..6
+    not ok 1 - delete removes exactly one recorded item
+      ---
+      duration_ms: 2670.604622
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:64:3'
+      failureType: 'subtestsFailed'
+      error: '6 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      stack: |-
+        async Promise.all (index 0)
+      ...
+    # Subtest: a delete that would reach someone else's rows changes nothing
+        # Subtest: another user's panel on this user's dashboard (user and dashboard kinds)
+        not ok 1 - another user's panel on this user's dashboard (user and dashboard kinds)
+          ---
+          duration_ms: 87.904131
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:149:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:152:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a panel with no owner
+        not ok 2 - a panel with no owner
+          ---
+          duration_ms: 97.254757
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:157:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:161:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a dashboard with no owner
+        not ok 3 - a dashboard with no owner
+          ---
+          duration_ms: 90.217602
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:165:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:167:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: another user's panel bound to this user's output
+        not ok 4 - another user's panel bound to this user's output
+          ---
+          duration_ms: 122.54821
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:170:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:173:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: another user's pipeline reading this user's source, one root or two
+        not ok 5 - another user's pipeline reading this user's source, one root or two
+          ---
+          duration_ms: 93.587571
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:176:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:179:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: another user's alert rule on this pipeline's output
+        not ok 6 - another user's alert rule on this pipeline's output
+          ---
+          duration_ms: 116.799748
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:185:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:188:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a pipeline whose output still feeds a panel
+        not ok 7 - a pipeline whose output still feeds a panel
+          ---
+          duration_ms: 116.022583
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:191:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:194:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a data source that still feeds a pipeline, with another root or without
+        not ok 8 - a data source that still feeds a pipeline, with another root or without
+          ---
+          duration_ms: 102.842097
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:197:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:200:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..8
+    not ok 2 - a delete that would reach someone else's rows changes nothing
+      ---
+      duration_ms: 827.67828
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:140:3'
+      failureType: 'subtestsFailed'
+      error: '8 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: linked rows come away in passes
+        # Subtest: a dataset source, its pipeline and a dashboard with a form panel and an output panel
+        not ok 1 - a dataset source, its pipeline and a dashboard with a form panel and an output panel
+          ---
+          duration_ms: 132.533855
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:210:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async teardown (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:55:14)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:220:20)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: two users interlocked one way both go, A recorded first
+        not ok 2 - two users interlocked one way both go, A recorded first
+          ---
+          duration_ms: 60.553546
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:239:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async teardown (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:55:14)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:248:26)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: two users interlocked one way both go, B recorded first
+        not ok 3 - two users interlocked one way both go, B recorded first
+          ---
+          duration_ms: 61.844714
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:239:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async teardown (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:55:14)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:248:26)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a mutual interlock is refused for both and nothing changes
+        not ok 4 - a mutual interlock is refused for both and nothing changes
+          ---
+          duration_ms: 114.645004
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:252:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async teardown (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:55:14)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:260:11)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a pipeline with an alert rule and event goes
+        not ok 5 - a pipeline with an alert rule and event goes
+          ---
+          duration_ms: 82.574423
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:270:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:274:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..5
+    not ok 3 - linked rows come away in passes
+      ---
+      duration_ms: 452.413623
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:207:3'
+      failureType: 'subtestsFailed'
+      error: '5 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: protected users
+        # Subtest: the system user, even under a throwaway address
+        not ok 1 - the system user, even under a throwaway address
+          ---
+          duration_ms: 66.492975
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:284:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:286:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: the owner account
+        not ok 2 - the owner account
+          ---
+          duration_ms: 66.137631
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:289:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:290:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an address outside the throwaway domains: person@gmail.com
+        not ok 3 - an address outside the throwaway domains: person@gmail.com
+          ---
+          duration_ms: 66.772459
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:299:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:300:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an address outside the throwaway domains: a@example.test.evil.org
+        not ok 4 - an address outside the throwaway domains: a@example.test.evil.org
+          ---
+          duration_ms: 67.767592
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:299:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:300:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an address outside the throwaway domains: a@b@example.com
+        not ok 5 - an address outside the throwaway domains: a@b@example.com
+          ---
+          duration_ms: 65.712645
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:299:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:300:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an address outside the throwaway domains: example.com
+        not ok 6 - an address outside the throwaway domains: example.com
+          ---
+          duration_ms: 66.336352
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:299:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            refused (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:41:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:300:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: example.com is a throwaway domain
+        not ok 7 - example.com is a throwaway domain
+          ---
+          duration_ms: 37.706322
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:304:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            127 !== 0
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 0
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            answer (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:26:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async deleted (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:31:18)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:305:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..7
+    not ok 4 - protected users
+      ---
+      duration_ms: 437.249132
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-delete.mjs:280:3'
+      failureType: 'subtestsFailed'
+      error: '7 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: refusals and errors
+        # Subtest: a setting with empty is refused before psql starts
+        not ok 1 - a setting with empty is refused before psql starts
+          ---
+          duration_ms: 0.752989
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Promise.all (index 0)
+            async Suite.run (node:internal/test_runner/test:1442:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with not a URL is refused before psql starts
+        not ok 2 - a setting with not a URL is refused before psql starts
+          ---
+          duration_ms: 0.135163
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with another scheme is refused before psql starts
+        not ok 3 - a setting with another scheme is refused before psql starts
+          ---
+          duration_ms: 0.117149
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a remote host is refused before psql starts
+        not ok 4 - a setting with a remote host is refused before psql starts
+          ---
+          duration_ms: 0.104887
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with localhost.example.com is refused before psql starts
+        not ok 5 - a setting with localhost.example.com is refused before psql starts
+          ---
+          duration_ms: 0.132638
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with 127.0.0.1.example.com is refused before psql starts
+        not ok 6 - a setting with 127.0.0.1.example.com is refused before psql starts
+          ---
+          duration_ms: 0.139501
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with 127.1 is refused before psql starts
+        not ok 7 - a setting with 127.1 is refused before psql starts
+          ---
+          duration_ms: 0.144431
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with 0.0.0.0 is refused before psql starts
+        not ok 8 - a setting with 0.0.0.0 is refused before psql starts
+          ---
+          duration_ms: 0.137958
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with several hosts is refused before psql starts
+        not ok 9 - a setting with several hosts is refused before psql starts
+          ---
+          duration_ms: 0.186328
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with no host is refused before psql starts
+        not ok 10 - a setting with no host is refused before psql starts
+          ---
+          duration_ms: 0.135324
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with host= is refused before psql starts
+        not ok 11 - a setting with host= is refused before psql starts
+          ---
+          duration_ms: 0.102111
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with hostaddr= is refused before psql starts
+        not ok 12 - a setting with hostaddr= is refused before psql starts
+          ---
+          duration_ms: 0.13901
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with service= is refused before psql starts
+        not ok 13 - a setting with service= is refused before psql starts
+          ---
+          duration_ms: 0.177743
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with options= is refused before psql starts
+        not ok 14 - a setting with options= is refused before psql starts
+          ---
+          duration_ms: 0.23514
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with password= is refused before psql starts
+        not ok 15 - a setting with password= is refused before psql starts
+          ---
+          duration_ms: 0.08558
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a socket path is refused before psql starts
+        not ok 16 - a setting with a socket path is refused before psql starts
+          ---
+          duration_ms: 0.107862
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a socket path as host is refused before psql starts
+        not ok 17 - a setting with a socket path as host is refused before psql starts
+          ---
+          duration_ms: 0.081432
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a user part is refused before psql starts
+        not ok 18 - a setting with a user part is refused before psql starts
+          ---
+          duration_ms: 0.607117
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with another port is refused before psql starts
+        not ok 19 - a setting with another port is refused before psql starts
+          ---
+          duration_ms: 0.103523
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with another database is refused before psql starts
+        not ok 20 - a setting with another database is refused before psql starts
+          ---
+          duration_ms: 0.10133
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a look-alike database is refused before psql starts
+        not ok 21 - a setting with a look-alike database is refused before psql starts
+          ---
+          duration_ms: 0.081472
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with percent-encoding is refused before psql starts
+        not ok 22 - a setting with percent-encoding is refused before psql starts
+          ---
+          duration_ms: 0.19231
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a trailing newline is refused before psql starts
+        not ok 23 - a setting with a trailing newline is refused before psql starts
+          ---
+          duration_ms: 0.124303
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:101:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:104:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an unset setting, with no backend/.env, is refused before psql starts
+        not ok 24 - an unset setting, with no backend/.env, is refused before psql starts
+          ---
+          duration_ms: 0.183814
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:109:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:112:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: the psql shim does record a start (control)
+        not ok 25 - the psql shim does record a start (control)
+          ---
+          duration_ms: 0.126036
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:116:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 1
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 1
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:118:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: the accepted forms reach the server
+        not ok 26 - the accepted forms reach the server
+          ---
+          duration_ms: 0.206957
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:124:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:43:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:129:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: backend/.env supplies the setting, and the process environment wins even when empty
+        not ok 27 - backend/.env supplies the setting, and the process environment wins even when empty
+          ---
+          duration_ms: 0.190747
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:138:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:43:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:145:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: the script as a process refuses with status 2 and an empty stdout
+        not ok 28 - the script as a process refuses with status 2 and an empty stdout
+          ---
+          duration_ms: 16.159243
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:149:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            Expected values to be strictly deep-equal:
+            + actual - expected
+            
+              [
+            +   1,
+            -   2,
+                ''
+              ]
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+            0: 2
+            1: ''
+          actual:
+            0: 1
+            1: ''
+          operator: 'deepStrictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:156:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a server that does not prove it is a local dev server
+            # Subtest: a session that is not a superuser
+            not ok 1 - a session that is not a superuser
+              ---
+              duration_ms: 38.460374
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:170:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 2
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 2
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async unchanged (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:166:9)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:173:9)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Promise.all (index 0)
+                async Suite.run (node:internal/test_runner/test:1442:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: a cloudsqladmin database
+            not ok 2 - a cloudsqladmin database
+              ---
+              duration_ms: 75.786845
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:176:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 2
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 2
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async unchanged (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:166:9)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:179:11)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: a cloudsqlsuperuser role
+            not ok 3 - a cloudsqlsuperuser role
+              ---
+              duration_ms: 45.382032
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:185:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 2
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 2
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async unchanged (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:166:9)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:188:11)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: a loopback port forwarded to another address
+            not ok 4 - a loopback port forwarded to another address
+              ---
+              duration_ms: 29.664897
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:194:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 2
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 2
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async unchanged (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:166:9)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:197:11)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            1..4
+        not ok 29 - a server that does not prove it is a local dev server
+          ---
+          duration_ms: 189.486129
+          type: 'suite'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:163:5'
+          failureType: 'subtestsFailed'
+          error: '4 subtests failed'
+          code: 'ERR_TEST_FAILURE'
+          ...
+        # Subtest: exists
+            # Subtest: says absent for a row that is not there
+            not ok 1 - says absent for a row that is not there
+              ---
+              duration_ms: 0.361277
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:207:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                Expected values to be strictly deep-equal:
+                + actual - expected
+                
+                  [
+                +   127,
+                +   ''
+                -   0,
+                -   'absent\n'
+                  ]
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected:
+                0: 0
+                1: |-
+                  absent
+                  
+              actual:
+                0: 127
+                1: ''
+              operator: 'deepStrictEqual'
+              stack: |-
+                TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:209:16)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Promise.all (index 0)
+                async Suite.run (node:internal/test_runner/test:1442:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: says absent when this ticket's lane database is gone, and delete then fails
+            not ok 2 - says absent when this ticket's lane database is gone, and delete then fails
+              ---
+              duration_ms: 12.967758
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:212:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                Expected values to be strictly deep-equal:
+                + actual - expected
+                
+                  [
+                +   127,
+                +   ''
+                -   0,
+                -   'absent\n'
+                  ]
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected:
+                0: 0
+                1: |-
+                  absent
+                  
+              actual:
+                0: 127
+                1: ''
+              operator: 'deepStrictEqual'
+              stack: |-
+                TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:216:18)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: fails when the helio database is missing
+            not ok 3 - fails when the helio database is missing
+              ---
+              duration_ms: 12.825671
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:223:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 1
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 1
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:226:11)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: fails when the table is missing
+            not ok 4 - fails when the table is missing
+              ---
+              duration_ms: 27.133379
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:235:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 1
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 1
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:238:11)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            # Subtest: fails when the server is unreachable or rejects the login
+            not ok 5 - fails when the server is unreachable or rejects the login
+              ---
+              duration_ms: 0.481812
+              type: 'test'
+              location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:244:7'
+              failureType: 'testCodeFailure'
+              error: |-
+                exists: no implementation
+                
+                127 !== 1
+                
+              code: 'ERR_ASSERTION'
+              name: 'AssertionError'
+              expected: 1
+              actual: 127
+              operator: 'strictEqual'
+              stack: |-
+                errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+                process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:251:9)
+                async Test.run (node:internal/test_runner/test:1054:7)
+                async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+              ...
+            1..5
+        not ok 30 - exists
+          ---
+          duration_ms: 53.939965
+          type: 'suite'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:204:5'
+          failureType: 'subtestsFailed'
+          error: '5 subtests failed'
+          code: 'ERR_TEST_FAILURE'
+          ...
+        # Subtest: a bad kind, id or database is refused and never answers absent
+        not ok 31 - a bad kind, id or database is refused and never answers absent
+          ---
+          duration_ms: 0.180197
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:257:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: no implementation
+            
+            127 !== 2
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 2
+          actual: 127
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:35:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:279:48)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: inherited PG variables and ~/.psqlrc have no effect
+        not ok 32 - inherited PG variables and ~/.psqlrc have no effect
+          ---
+          duration_ms: 0.286266
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:283:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            no implementation
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:43:12)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:299:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        1..32
+    not ok 5 - refusals and errors
+      ---
+      duration_ms: 337.321392
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-refusals.mjs:47:3'
+      failureType: 'subtestsFailed'
+      error: '32 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..5
+not ok 1 - dev data teardown commands
+  ---
+  duration_ms: 6526.37498
+  type: 'suite'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data.selftest.mjs:9:1'
+  failureType: 'subtestsFailed'
+  error: '5 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 65
+# suites 8
+# pass 0
+# fail 65
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6532.000932

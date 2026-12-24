@@ -114,6 +114,11 @@
     "skepticFinalRounds": 2,
     "debugAttempts": 2
   },
+  "devData": {
+    "delete": "node scripts/dev-data.cjs delete",
+    "exists": "node scripts/dev-data.cjs exists",
+    "timeoutSec": 120
+  },
   "cleanup": {
     "skipSync": true
   },

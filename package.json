@@ -63,6 +63,7 @@
     "check:e2e-guard-boot-wait:selftest": "node scripts/check-e2e-guard-boot-wait.selftest.mjs",
     "check:e2e-db-guard:selftest": "node e2e/support/dbGuard.selftest.mjs && node e2e/support/dbGuardProbe.selftest.mjs",
     "check:prune-orphan-conversations:selftest": "node scripts/prune-orphan-conversation-folders.selftest.mjs",
+    "selftest:dev-data": "node scripts/dev-data.selftest.mjs",
     "check:migration-versions": "node scripts/check-migration-versions.mjs",
     "check:migration-versions:selftest": "node scripts/check-migration-versions.selftest.mjs && node scripts/check-migration-versions.forms.selftest.mjs",
     "check:node-root-encoding": "node scripts/check-node-root-encoding.mjs",

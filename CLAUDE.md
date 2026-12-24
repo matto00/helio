@@ -60,6 +60,10 @@ An invalid override value throws, naming the variable. Details and measurements:
 
 Stop a run's servers with `scripts/concertino/stop-servers.sh <WORKTREE_PATH> <DEV_PORT> <BACKEND_PORT>`. Never write a kill loop that also kills a server's parent or grandparent (anything found via `ps -o ppid=`): a detached server's parent is the `systemd --user` manager, and SIGTERM to it logs the whole desktop session out. That happened twice on 2026-10-12.
 
+### Dev database rows a run creates
+
+Record each one as `<database>/<uuid>` (kinds `user`, `dashboard`, `pipeline`, `data-source`) so teardown can delete it: [`docs/dev-data-teardown.md`](docs/dev-data-teardown.md).
+
 ## Architecture
 
 Helio is a dashboard builder with a React/Redux frontend and a Scala/Pekko backend.
