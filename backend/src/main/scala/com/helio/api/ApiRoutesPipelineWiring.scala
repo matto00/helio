@@ -95,7 +95,10 @@ private[api] final class ApiRoutesPipelineWiring(
   private[api] val connectorRepo: ConnectorRepository = new ConnectorRepository(dbContext, connectorCredentialRepo)
   // HEL-527: the one BigQuery driver, over the credential repository the key is stored and read through. Declared before every service that
   // takes it (a `val` read before its initializer has run is `null`, which would silently disable the BigQuery reads).
-  private[api] val bigQuery: BigQueryConnectorDriver = new BigQueryConnectorDriver(connectorCredentialRepo, sqlUrlResolveHost, sqlUrlIsBlocked)
+  // HEL-2252: its owner gate is the process's feature gate (`bigquerySource`, fail closed), so every read of a `bigquery` source is refused while the
+  // flag is off for the source's owner.
+  private[api] val bigQuery: BigQueryConnectorDriver =
+    new BigQueryConnectorDriver(connectorCredentialRepo, sqlUrlResolveHost, sqlUrlIsBlocked, ownerGate = id => core.featureGate.decide(FeatureFlags.BigQuerySource, id))
   // HEL-564: the one Cloud Storage driver. Its owner gate is the process's feature gate (`gcsSource`, fail closed), so every read of a `gcs`
   // source, whichever route or run reaches it, is refused while the flag is off for the source's owner. Declared before every service that takes it.
   private[api] val gcs: GcsConnectorDriver =

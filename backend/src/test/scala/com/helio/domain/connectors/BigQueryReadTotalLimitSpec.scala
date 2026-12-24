@@ -18,7 +18,7 @@ import scala.util.Success
  *  compile and run on the code as it was before the fix. */
 class BigQueryReadTotalLimitSpec extends AnyWordSpec with Matchers with BigQueryStub {
 
-  private class TestDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(bqSystem) {
+  private class TestDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, ownerGate = flagOn)(bqSystem) {
     override protected def apiBase: String = apiBaseUrl
     override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] =
       Future.successful(ServiceAccountKey.parse(validKeyJson))

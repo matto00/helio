@@ -24,7 +24,7 @@ class BigQueryConnectorDriverSpec extends AnyWordSpec with Matchers with BigQuer
       token: Future[Either[String, String]] = Future.successful(Right("test-token")),
       total: FiniteDuration = 30.seconds,
       keyText: => String = validKeyJson
-  ) extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, total)(bqSystem) {
+  ) extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, total, ownerGate = flagOn)(bqSystem) {
     override protected def apiBase: String = apiBaseUrl
     override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] =
       Future.successful(ServiceAccountKey.parse(keyText))
@@ -240,7 +240,7 @@ class BigQueryConnectorDriverSpec extends AnyWordSpec with Matchers with BigQuer
           override def execute(): MockLowLevelHttpResponse =
             new MockLowLevelHttpResponse().setStatusCode(400).setContentType("application/json").setContent("""{"error":"invalid_grant","error_description":"Invalid JWT Signature."}""")
         }).build()
-      val d = new BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds)(bqSystem) {
+      val d = new BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds, ownerGate = flagOn)(bqSystem) {
         override protected def apiBase: String = apiBaseUrl
         override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId) = Future.successful(ServiceAccountKey.parse(validKeyJson))
         override protected def tokenTransport: Option[HttpTransportFactory] = Some(transport)

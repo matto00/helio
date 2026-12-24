@@ -96,7 +96,7 @@ trait BigQueryPagedStub extends BigQueryStub { this: Suite =>
   }
 
   /** A driver on the real limits and shared pools, with a long deadline so a slow machine never turns a read into a timeout. */
-  private class WideDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 120.seconds)(bqSystem) {
+  private class WideDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 120.seconds, ownerGate = flagOn)(bqSystem) {
     override protected def apiBase: String = apiBaseUrl
     override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] =
       Future.successful(ServiceAccountKey.parse(validKeyJson))

@@ -12,7 +12,11 @@ describe("connector brands (HEL-2181)", () => {
 
   it("keeps the full fixture as the all-off list plus the brands a flag hides", () => {
     expect(fixture.slice(0, brandsOff.length)).toEqual(brandsOff);
-    expect(fixture.slice(brandsOff.length).map((b) => b.id)).toEqual(["gcs", "google_sheets"]);
+    expect(fixture.slice(brandsOff.length).map((b) => b.id)).toEqual([
+      "bigquery",
+      "gcs",
+      "google_sheets",
+    ]);
   });
 
   it("resolves every fixture icon key to a known icon, so no shipped tile uses the fallback", () => {

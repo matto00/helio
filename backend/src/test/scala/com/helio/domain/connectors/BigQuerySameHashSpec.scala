@@ -16,7 +16,7 @@ import scala.util.Success
  *  before any row is built (hashed maps of such names are quadratic, and the query's author picks the names). The column count is not bounded. */
 class BigQuerySameHashSpec extends AnyWordSpec with Matchers with BigQueryStub {
 
-  private class TestDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds)(bqSystem) {
+  private class TestDriver extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds, ownerGate = flagOn)(bqSystem) {
     override protected def apiBase: String = apiBaseUrl
     override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] =
       Future.successful(ServiceAccountKey.parse(validKeyJson))

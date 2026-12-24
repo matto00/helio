@@ -54,16 +54,16 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
 
   "GET /api/auth/me features" should {
     "carry googleSheets false for everyone when Sheets is off" in {
-      featuresOf(offRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
-      featuresOf(offRoutes, sessionB) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
+      featuresOf(offRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false)
+      featuresOf(offRoutes, sessionB) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false)
     }
     "carry googleSheets true for everyone when Sheets is on for all" in {
-      featuresOf(allRoutes, sessionA) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
-      featuresOf(allRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
+      featuresOf(allRoutes, sessionA) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true)
+      featuresOf(allRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true)
     }
     "carry googleSheets true for the owner tier only when Sheets is on for owner only" in {
-      featuresOf(ownerOnlyRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false)
-      featuresOf(ownerOnlyRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true)
+      featuresOf(ownerOnlyRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false)
+      featuresOf(ownerOnlyRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true)
     }
   }
 
@@ -71,7 +71,8 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
     "leave the Sheets brand out when it is off for the caller, and keep every other brand" in {
       val off = brandIds(offRoutes, sessionA)
       off should not contain "google_sheets"
-      off should contain allOf ("rest_api", "csv", "bigquery")
+      off should contain allOf ("rest_api", "csv", "image")
+      off should not contain "bigquery"
       brandIds(offRoutes, sessionB) shouldBe off
       brandIds(ownerOnlyRoutes, sessionA) shouldBe off
     }

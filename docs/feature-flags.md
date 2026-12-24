@@ -96,9 +96,19 @@ missing the flag resolves off whatever `HELIO_FEATURE_FLAGS` says, with one star
 FEATURE_OFF`; a stored source whose owner loses the flag keeps its data and refuses its reads. Turning it on for production is the owner's
 call: `gcsSource=owner` first. The e2e backend runs with `gcsSource=owner` next to `googleSheets=owner`.
 
+## Google BigQuery (`bigquerySource`, HEL-2252)
+
+`bigquerySource` gates the BigQuery tile, create/infer/test, a config edit and every read of a `bigquery` source (preview, refresh, sample,
+and manual, scheduled and automatic runs). It is off for every tier and has the same readiness settings as `gcsSource`
+(`CONNECTOR_MASTER_KEY` and `CONNECTOR_MASTER_KEY_ID`). Create, infer, test and a config edit answer `403 FEATURE_OFF` by the CALLER's tier;
+a read is decided by the SOURCE OWNER's tier and is refused with "Google BigQuery is turned off for this account. The source and its data are
+kept." before the key is decrypted or anything is sent to Google. Sources created before the flag keep their data and Outputs, and renaming
+and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
+`bigquerySource=owner`.
+
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner"` and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner"` and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

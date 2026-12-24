@@ -37,6 +37,13 @@ object AuthRefusal {
     "Google Cloud Storage is not available for your account"
   )
 
+  /** HEL-2252: the refusal of a `bigquery` source create, infer, test or config edit while `bigquerySource` is off for the caller. */
+  val BigQuerySourceOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Google BigQuery is not available for your account"
+  )
+
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(
     AuthRefusalKind.Unverified,
     GoogleEmailUnverifiedCode,

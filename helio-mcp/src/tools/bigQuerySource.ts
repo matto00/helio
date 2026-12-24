@@ -41,7 +41,9 @@ export function registerBigQuerySourceTools(server: McpServer, api: HelioApi): v
         "that is not a SELECT is refused, and a query whose dry run estimates more than 1 GiB billed is refused " +
         "(the cap is fixed). The backend reads once at creation: on success the response includes the typed " +
         "`inferredSchema`; on failure it returns `inferredSchema: null` and a fetchError message. Build a pipeline over " +
-        "the returned source id (create_pipeline, with an `outputs[]` entry) to produce a panel-bindable Output.",
+        "the returned source id (create_pipeline, with an `outputs[]` entry) to produce a panel-bindable Output. " +
+        "BigQuery sources may be turned off for this account: the backend then refuses with 403 `FEATURE_OFF` and this " +
+        "tool reports that refusal as an error; tell the user, do not retry.",
       inputSchema: {
         name: z.string().min(1),
         projectId: z.string().min(1),

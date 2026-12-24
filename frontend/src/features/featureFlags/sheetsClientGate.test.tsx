@@ -46,6 +46,15 @@ const withFeatures = (features?: Record<string, boolean>): User => {
   return user;
 };
 
+const LOADED_MARKER: ConnectorBrand = {
+  id: "loaded_marker",
+  displayName: "Loaded marker",
+  kind: "csv",
+  transport: "file",
+  authTypes: ["none"],
+  icon: { type: "generic", key: "file" },
+};
+
 beforeEach(() => {
   HTMLDialogElement.prototype.showModal = jest.fn(function (this: HTMLDialogElement) {
     this.setAttribute("open", "");
@@ -64,11 +73,14 @@ describe("the Add source picker", () => {
   ])(
     "shows no Google Sheets tile when the brand list carries it but the flag is %s for the user",
     async (_label, features) => {
+      // HEL-2252: a brand only the server's list carries and no flag hides, so its tile proves that list was applied.
+      jest
+        .mocked(listConnectorBrands)
+        .mockResolvedValue([...(brandsOn as ConnectorBrand[]), LOADED_MARKER]);
       renderWithStore(<AddSourceModal onClose={jest.fn()} />, {
         auth: { status: "authenticated", currentUser: withFeatures(features) },
       });
-      await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
-      await screen.findByRole("radio", { name: "Google BigQuery" });
+      await screen.findByRole("radio", { name: "Loaded marker" });
       expect(screen.queryByRole("radio", { name: "Google Sheets" })).not.toBeInTheDocument();
     },
   );

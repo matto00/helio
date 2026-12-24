@@ -1,8 +1,10 @@
 // HEL-2225: a create response's `rowCapNotice` (schemas/sources/create-source-response.schema.json) reaches the creator from the
 // REST and BigQuery Add source forms as a warning toast that stays until dismissed. The ordinary "created" toast still appears.
 
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 
+import { setAuth } from "../../auth/state/authSlice";
+import { sheetsOnUser } from "../../../test/sheetsOn";
 import {
   createBigQuerySource as createBigQuerySourceRequest,
   createRestSource as createRestSourceRequest,
@@ -76,6 +78,10 @@ async function createBigQuery() {
   const onClose = jest.fn();
   const { store } = renderWithStore(<AddSourceModal onClose={onClose} />, undefined, "/", {
     withToastListeners: true,
+  });
+  // HEL-2252 set-up: a user the BigQuery flag is on for.
+  act(() => {
+    store.dispatch(setAuth({ user: sheetsOnUser({ features: { bigquerySource: true } }) }));
   });
   fireEvent.click(await screen.findByRole("radio", { name: "Google BigQuery" }));
   fireEvent.change(screen.getByLabelText("Source name"), { target: { value: "Events" } });
