@@ -19,7 +19,7 @@ import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenWir
 import com.helio.services.pipelines.PipelineRunService
 import com.helio.spark.PipelineRunCache
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.FeatureFlagTestSupport
+import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -162,7 +162,7 @@ class FeatureFlagSheetsRunSpec extends AnyWordSpec with Matchers with BeforeAndA
                         VALUES ('pipeline', $pipelineId, ${grantee.value}::uuid, 'editor', now())"""))
   }
 
-  private def storedSchema(id: String) = await(dataSourceRepo.findByIdInternal(DataSourceId(id))).get.inferredSchema
+  private def storedSchema(id: String) = await(StoredColumns.of(dataSourceRepo, DataSourceId(id)))
 
   private val OffText = FeatureFlags.GoogleSheetsOffMessage
 

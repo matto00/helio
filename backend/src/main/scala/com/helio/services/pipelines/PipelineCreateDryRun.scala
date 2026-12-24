@@ -30,20 +30,18 @@ private[services] final class PipelineCreateDryRun(dataSourceRepo: DataSourceRep
         PipelineStepOwnership.validateCrossOwnerRefs(dataSourceRepo, req.steps, user).map(_.map(_ => Some(indices)))
     }
 
-  /** Each Output's `fieldMapping` slot and column-at-node check over the resolved root schemas. */
+  /** Each Output's `fieldMapping` slot and column-at-node check over the resolved root and secondary schemas (HEL-2239: the caller reads both under one claim,
+   *  `PipelineRootDryRun.withStoredLists`). */
   def checkOutputs(
       req: CreatePipelineRequest,
       indices: PipelineCreatePreflight.RootIndices,
       rootSchemas: Vector[Vector[SchemaField]],
-      fetchErrors: Map[Int, String],
-      user: AuthenticatedUser
-  ): Future[Either[ServiceError, Unit]] =
-    // HEL-2238: only an Output consumes the node schemas, so a request with none projects none (and reads no secondary source's list for it).
-    if (req.outputs.isEmpty) Future.successful(Right(()))
-    else PipelineStepOwnership.resolveSecondarySourceSchemas(req.steps.map(s => s.`type` -> s.config.compactPrint), dataSourceRepo.findByIdOwned(_, user)).map { secondary =>
-      val schemas = PipelineOutputSchemas.outputNodeSchemas(req.steps, indices.steps, rootSchemas, secondary)
-      firstOutputProblem(req, indices, fetchErrors, schemas)
-    }
+      secondary: Map[String, Vector[SchemaField]],
+      fetchErrors: Map[Int, String]
+  ): Either[ServiceError, Unit] =
+    // HEL-2238: only an Output consumes the node schemas, so a request with none projects none.
+    if (req.outputs.isEmpty) Right(())
+    else firstOutputProblem(req, indices, fetchErrors, PipelineOutputSchemas.outputNodeSchemas(req.steps, indices.steps, rootSchemas, secondary))
 
   private def firstOutputProblem(
       req: CreatePipelineRequest,

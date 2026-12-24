@@ -8,7 +8,8 @@ import org.apache.pekko.stream.Materializer
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.sources.{FieldOverridePayload, StaticDataSourceRequest, UpdateDataSourceRequest}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
+import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, SchemaScope}
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.infrastructure.persistence.sources.DataSourceReferenceRepository.SourceReferences
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.services.pipelines.{AutoRunTriggerService, EvaluatedPipeline}
@@ -152,6 +153,30 @@ final class DataSourceService(
   def findAll(user: AuthenticatedUser, page: Page, tag: Option[String] = None): Future[PagedResult[DataSource]] =
     dataSourceRepo.findAll(user.id, page, tag)
 
+  /** [[findAll]] with each source's column list, for the sources list route (HEL-2239: [[findAll]] itself reads none). See [[SourceListReads]]. */
+  def listWithColumns(user: AuthenticatedUser, page: Page, tag: Option[String], unit: SchemaUnit): Future[Either[ServiceError, SourceListing]] =
+    listReads.page(user, page, tag, unit)
+
+  /** [[update]] answering with the source and its column list, as [[listWithColumns]] would. What the answer needs from the pool is claimed BEFORE the name
+   *  is saved, so a refusal saves nothing. */
+  def renameWithColumns(sourceId: DataSourceId, req: UpdateDataSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, SourceListing]] =
+    DataSourceService.validateUpdate(req) match {
+      case Left(err) => Future.successful(Left(err))
+      case Right(()) =>
+        listReads.claimOne(user, sourceId, unit).flatMap {
+          case Left(err) => Future.successful(Left(err))
+          case Right(claimed) =>
+            update(sourceId, req, user).flatMap {
+              case Left(err) => Future.successful(Left(err))
+              case Right(_)  => listReads.one(user, sourceId, unit, claimed)
+            }
+        }
+    }
+
+  private lazy val listReads = new SourceListReads(dataSourceRepo)
+
+  private[sources] lazy val storedLists = new StoredSchemaLists(dataSourceRepo)
+
   /** HEL-1258: the reference summary of EVERY data source the caller owns that has at least one reference --
    *  the same finder, kinds and visibility as the delete guard (`delete`), in a constant number of queries
    *  (one owned-id read + the finder's three), never one per source. A source the caller does not own is never
@@ -219,6 +244,7 @@ final class DataSourceService(
               case p: PdfSource    => p.copy(name = newName, updatedAt = now)
               case i: ImageSource  => i.copy(name = newName, updatedAt = now)
             }
+            // HEL-2239: no column list; each consumer that puts one on the wire says where it comes from.
             dataSourceRepo.update(updated, user).map {
               case None     => Left(ServiceError.NotFound("Data source not found"))
               case Some(ds) =>

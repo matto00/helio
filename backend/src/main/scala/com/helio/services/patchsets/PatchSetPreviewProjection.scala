@@ -111,7 +111,7 @@ private[services] object PatchSetPreviewProjection {
 
       case ResolvedAction.DataSourceUpdate(id, request, prior) =>
         unlessRemoved(overlay, "dataSource", id.value, "Data source") {
-          val (json, updated) = PatchSetPreviewSourceProjection.dataSourceUpdateAfter(request, overlay.dataSource(prior))
+          val (json, updated) = PatchSetPreviewSourceProjection.dataSourceUpdateAfter(request, overlay.dataSource(prior), edit.priorStateJson)
           Right((Some(json), overlay.withDataSource(updated)))
         }
       case ResolvedAction.DataSourceDelete(id, _) =>

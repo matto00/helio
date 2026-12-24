@@ -1,0 +1,6 @@
+== START AFTER-stage3 context3: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 context3: 3 concurrent context-analyzes, 5 pipelines of 2 column-keeping steps over one source
+  request 1: status=200 bytes=591040691 ms=11666
+  request 2: status=200 bytes=591040691 ms=18467
+  request 3: status=200 bytes=591040691 ms=11445
+  peak live above baseline 166.2 MiB (baseline 613.3 MiB); highest used heap seen 1417 MiB of 1536 (other live data 256 MiB)

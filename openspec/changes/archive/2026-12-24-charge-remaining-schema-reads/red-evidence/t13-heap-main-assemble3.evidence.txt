@@ -1,0 +1,12 @@
+== START BEFORE assemble3: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+UNCAUGHT in AsyncExecutor.default-12: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-7: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-18: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-19: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-17: java.lang.OutOfMemoryError: Java heap space
+RESULT BEFORE assemble3: 3 concurrent workspace-context assemblies, 5 column-keeping pipelines and 1 selecting 5 columns
+  request 1: NO ANSWER within 6 minutes
+  request 2: NO ANSWER within 6 minutes
+  request 3: NO ANSWER within 6 minutes
+  wait ended with java.util.concurrent.TimeoutException
+  peak live above baseline 921.5 MiB (baseline 613.2 MiB); highest used heap seen 1535 MiB of 1536 (other live data 256 MiB)

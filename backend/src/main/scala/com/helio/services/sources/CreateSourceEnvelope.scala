@@ -56,9 +56,10 @@ object CreateSourceEnvelope {
       dataSourceRepo: DataSourceRepository,
       user:           AuthenticatedUser,
       unit:           SchemaUnit,
-      overrides:      Map[String, FieldOverridePayload] = Map.empty
+      overrides:      Map[String, FieldOverridePayload] = Map.empty,
+      previous:       Option[() => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
-    buildRestWritten(connector, config, source, now, dataSourceRepo, user, unit, overrides).map(_.response)
+    buildRestWritten(connector, config, source, now, dataSourceRepo, user, unit, overrides, previous).map(_.response)
 
   /** HEL-2238 D3: [[buildRest]] that also hands back the column list it wrote (beside the response, which is unchanged). */
   def buildRestWritten(
@@ -69,9 +70,10 @@ object CreateSourceEnvelope {
       dataSourceRepo: DataSourceRepository,
       user:           AuthenticatedUser,
       unit:           SchemaUnit,
-      overrides:      Map[String, FieldOverridePayload] = Map.empty
+      overrides:      Map[String, FieldOverridePayload] = Map.empty,
+      previous:       Option[() => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[Created] =
-    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), unit), source, now, dataSourceRepo, user, overrides, Some(unit))
+    envelope(connector.inferSchema(config, ConnectorResolveContext.Owned(user), unit), source, now, dataSourceRepo, user, overrides, Some(unit), previous)
 
   /** HEL-2000 D2: [[build]] for a SQL source, whose schema read takes its own rows-pool claim from `claim` (no `ConnectorDriver` trait change). */
   def buildSql(
@@ -82,9 +84,10 @@ object CreateSourceEnvelope {
       user:           AuthenticatedUser,
       resolveHost:    String => Try[Array[InetAddress]],
       isBlocked:      (String, InetAddress) => Boolean,
-      claim:          SqlRowsClaim
+      claim:          SqlRowsClaim,
+      previous:       Option[() => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[CreateSourceResponse] =
-    buildSqlWritten(config, source, now, dataSourceRepo, user, resolveHost, isBlocked, claim).map(_.response)
+    buildSqlWritten(config, source, now, dataSourceRepo, user, resolveHost, isBlocked, claim, previous).map(_.response)
 
   /** HEL-2238 D3: [[buildSql]] that also hands back the column list it wrote. */
   def buildSqlWritten(
@@ -95,9 +98,10 @@ object CreateSourceEnvelope {
       user:           AuthenticatedUser,
       resolveHost:    String => Try[Array[InetAddress]],
       isBlocked:      (String, InetAddress) => Boolean,
-      claim:          SqlRowsClaim
+      claim:          SqlRowsClaim,
+      previous:       Option[() => Future[DataSource]] = None
   )(implicit ec: ExecutionContext): Future[Created] =
-    envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty)
+    envelope(SqlConnectorDriver.inferSchema(config, ConnectorResolveContext.Owned(user), resolveHost, isBlocked, claim), source, now, dataSourceRepo, user, Map.empty, previous = previous)
 
   /** HEL-2238 D3: a created source's response and, beside it (never a field of it: the JSON and `CreateSourceResponse`'s equality stay as they are), the column
    *  list the save wrote to `inferred_schema`; `None` when nothing was written (a fetch error, a busy save). A request that creates a root and then a pipeline over it
@@ -111,25 +115,24 @@ object CreateSourceEnvelope {
       dataSourceRepo: DataSourceRepository,
       user:           AuthenticatedUser,
       overrides:      Map[String, FieldOverridePayload],
-      saveUnit:       Option[SchemaUnit] = None
-  )(implicit ec: ExecutionContext): Future[Created] =
+      saveUnit:       Option[SchemaUnit] = None,
+      // HEL-2239 D6: a config edit's answer on a path that saved no new list carries the list the source already had, read only here. A create has none.
+      previous:       Option[() => Future[DataSource]] = None
+  )(implicit ec: ExecutionContext): Future[Created] = {
+    def unchanged(fetchError: String): Future[Created] =
+      previous.fold(Future.successful(source))(_()).map { kept =>
+        Created(CreateSourceResponse(source = DataSourceResponse.fromDomain(kept, kept.inferredSchema), inferredSchema = None, fetchError = Some(fetchError)), None)
+      }
     inference.flatMap {
-      case Left(err) =>
-        Future.successful(Created(CreateSourceResponse(
-          source         = DataSourceResponse.fromDomain(source),
-          inferredSchema = None,
-          fetchError     = Some(err)
-        ), None))
+      case Left(err) => unchanged(err)
       case Right(schema) =>
         val fields = SchemaInferenceFacade.toSchemaFields(schema, overrides)
         // HEL-2215 D7: a REST save takes the save stage's sub-charge on the request's unit around the write; a refusal is the busy `fetchError`, nothing is written.
         val write = () => dataSourceRepo.upsertInferredSchema(source.id, fields, now, user)
-        val saved = saveUnit.fold(write().map(Right(_): Either[String, Option[DataSource]]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
-        saved.map {
-          case Left(busy) => Created(CreateSourceResponse(source = DataSourceResponse.fromDomain(source), inferredSchema = None, fetchError = Some(busy)), None)
-          case Right(updated) =>
+        val written = saveUnit.fold(write().map(Right(_): Either[String, Option[DataSource]]))(_.saving(fields.size, fields.iterator.map(_.name.length.toLong).sum)(write()))
+        def answer(saved: DataSource, updated: Option[DataSource]): Created =
           Created(CreateSourceResponse(
-            source         = DataSourceResponse.fromDomain(updated.getOrElse(source)),
+            source         = DataSourceResponse.fromDomain(saved, saved.inferredSchema),
             inferredSchema = Some(InferredSchemaResponse(schema.fields.map(f => {
               val ov = overrides.get(f.name)
               InferredFieldResponse(
@@ -142,8 +145,16 @@ object CreateSourceEnvelope {
             fetchError   = None,
             rowCapNotice = rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap))
           ), updated.map(_ => fields))
+
+        // The refused save drops the inferred list (nothing below holds `schema` or `fields`) before the previous one is read.
+        written.map(_.map(updated => (updated, updated.map(answer(_, updated))))).flatMap {
+          case Left(busy)                => unchanged(busy)
+          case Right((_, Some(created))) => Future.successful(created)
+          // The source was gone by the time of the save: a config edit reads the list again (and finds it gone); a create answers as before.
+          case Right((_, None))          => previous.fold(Future.successful(answer(source, None)))(_().map(answer(_, None)))
         }
     }
+  }
 
   /** HEL-1013 D9: non-blocking; the driver sets `looksPaged` only for an unconfigured response. */
   private def pagingNotice(schema: InferredSchema): Option[String] =

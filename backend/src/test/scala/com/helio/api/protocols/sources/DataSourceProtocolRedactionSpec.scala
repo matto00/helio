@@ -26,7 +26,7 @@ class DataSourceProtocolRedactionSpec extends AnyWordSpec with Matchers with Jso
     "carry no auth/credential field on a REST source response" in {
       val src = RestSource(id, "rest", owner, now, now,
         RestApiConfig(connectorId = "conn-1", endpoint = "/data", method = "GET"))
-      val resp = DataSourceResponse.fromDomain(src).asInstanceOf[RestSourceResponse]
+      val resp = DataSourceResponse.fromDomain(src, src.inferredSchema).asInstanceOf[RestSourceResponse]
       resp.config.auth shouldBe None
       resp.config.connectorId shouldBe Some("conn-1")
     }
@@ -34,7 +34,7 @@ class DataSourceProtocolRedactionSpec extends AnyWordSpec with Matchers with Jso
     "redact SQL passwords (non-empty)" in {
       val src = SqlSource(id, "sql", owner, now, now,
         SqlSourceConfig("postgresql", "host", 5432, "db", "user", "real-password", "SELECT 1"))
-      val resp = DataSourceResponse.fromDomain(src).asInstanceOf[SqlSourceResponse]
+      val resp = DataSourceResponse.fromDomain(src, src.inferredSchema).asInstanceOf[SqlSourceResponse]
       resp.config.password shouldBe "***"
       // Other fields are preserved.
       resp.config.user     shouldBe "user"
@@ -44,7 +44,7 @@ class DataSourceProtocolRedactionSpec extends AnyWordSpec with Matchers with Jso
     "leave empty SQL passwords untouched (no spurious redaction)" in {
       val src = SqlSource(id, "sql", owner, now, now,
         SqlSourceConfig("postgresql", "host", 5432, "db", "user", "", "SELECT 1"))
-      val resp = DataSourceResponse.fromDomain(src).asInstanceOf[SqlSourceResponse]
+      val resp = DataSourceResponse.fromDomain(src, src.inferredSchema).asInstanceOf[SqlSourceResponse]
       resp.config.password shouldBe ""
     }
   }
@@ -67,7 +67,7 @@ class DataSourceProtocolRedactionSpec extends AnyWordSpec with Matchers with Jso
     "never contain an auth/token/value key in a REST source's serialized JSON" in {
       val src = RestSource(id, "rest", owner, now, now,
         RestApiConfig(connectorId = "conn-1", endpoint = "/data", method = "GET"))
-      val text = DataSourceResponse.fromDomain(src).toJson.compactPrint
+      val text = DataSourceResponse.fromDomain(src, src.inferredSchema).toJson.compactPrint
       text should not include "token"
       text should not include "\"auth\""
     }
@@ -76,7 +76,7 @@ class DataSourceProtocolRedactionSpec extends AnyWordSpec with Matchers with Jso
       val rawPassword = "super-secret-db-password-xyz"
       val src = SqlSource(id, "sql", owner, now, now,
         SqlSourceConfig("postgresql", "host", 5432, "db", "user", rawPassword, "SELECT 1"))
-      val text = DataSourceResponse.fromDomain(src).toJson.compactPrint
+      val text = DataSourceResponse.fromDomain(src, src.inferredSchema).toJson.compactPrint
       text should not include rawPassword
       text should include(""""password":"***"""")
     }

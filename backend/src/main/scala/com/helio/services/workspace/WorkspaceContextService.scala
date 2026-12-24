@@ -2,7 +2,8 @@ package com.helio.services.workspace
 
 import com.helio.services.agents.{AgentMemoryService, AgentPreferencesService}
 import com.helio.services.dashboards.DashboardService
-import com.helio.services.pipelines.PipelineService
+import com.helio.services.pipelines.{PipelineGraphs, PipelineService}
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.agents.{AgentMemoryEntryResponse, AgentPreferencesResponse}
 import com.helio.api.protocols.sources.ConnectorSummary
@@ -76,7 +77,9 @@ final class WorkspaceContextService(
     // and feed them into `PipelineService.laneTreeGiven`, instead of `laneTree` re-deriving them
     // via a second, redundant `pipelineStepRepo.listByPipelineInternal` round trip. `None` (a
     // fixture predating this fix) degrades `laneTree` to `[]`.
-    private[workspace] val pipelineStepRepoOpt: Option[PipelineStepRepository] = None
+    private[workspace] val pipelineStepRepoOpt: Option[PipelineStepRepository] = None,
+    // HEL-2239 D4: where the batched pipeline read gets its schema unit (production: the shared rows pool); a spec injects its own.
+    private[workspace] val schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit private[workspace] val ec: ExecutionContext)
     extends WorkspaceContextComputations with WorkspaceContextPipelineOps with WorkspaceContextEntryOps {
 
@@ -151,13 +154,18 @@ final class WorkspaceContextService(
       // `pipelineStepRepo.listByPipelineInternal` ONE PIPELINE AT A TIME, on top of the two root
       // lookups already batched above. Fetched ONCE here for every id in `summaries` (same
       // owner-scoped basis as `rootDataSources`/`rootIdOfStepAll` above), sliced per-pipeline in
-      // `buildPipeline`. Deliberately NOT shared with `analyze`'s own separate, unbatched steps
-      // fetch -- `analyze` is a distinct, security-adjacent read path this fix does not touch.
+      // `buildPipeline`.
       stepsByPipeline <- pipelineStepRepoOpt match {
         case None    => Future.successful(Map.empty[PipelineId, Vector[PipelineStep]])
         case Some(_) => pipelineService.listByPipelineInternalBatch(pipelineIds)
       }
-      pipelines      <- Future.traverse(summaries)(buildPipeline(_, user, rootDataSources, rootIdOfStepAll, stepsByPipeline))
+      // HEL-2239: every pipeline's steps from ONE batched read, each source's column list read once; the claim ends here, before the response is built.
+      // Without a step repo there are no batched maps to hand on, and the read makes its own.
+      graphs          = pipelineStepRepoOpt.map(_ => PipelineGraphs(stepsByPipeline, rootIdOfStepAll, rootDataSources))
+      analyses       <- contextSteps(user, summaries.map(s => PipelineId(s.id)), graphs)
+      pipelines      <- Future.traverse(summaries)(s =>
+        buildPipeline(s, user, rootDataSources, rootIdOfStepAll, stepsByPipeline, analyses.get(PipelineId(s.id)))
+      )
       dataTypes      <- Future.traverse(typesPage.items)(toDataTypeEntry(_, user))
       dashboards     <- Future.traverse(dashboardsPage.items) { case (d, role) => toDashboardEntry(d, user, role) }
       agentContext   <- agentContextF

@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.domain.model._
+import com.helio.testsupport.StoredColumns
 import spray.json.DefaultJsonProtocol._
 import spray.json._
 import org.scalatest.matchers.should.Matchers
@@ -94,10 +95,10 @@ class DataSourceRepositoryRowsSpec extends AnyWordSpec with Matchers with DataSo
       // .staticColumnRuntimeType's `Seq()` branch); appending a real numeric value flips the
       // inferred runtime type to "float" (every `JsNumber` cell maps to "float", the same
       // convention `createStatic`/`applyStaticRefresh` already use).
-      val beforeSchema = await(repo.findByIdInternal(id)).get.inferredSchema
+      val beforeSchema = await(StoredColumns.of(repo, id))
       beforeSchema.find(_.name == "n").map(_.`type`) shouldBe Some("integer")
       await(repo.appendRows(id, Vector(Vector(JsNumber(42))), 500, Instant.now(), user1))
-      val afterSchema = await(repo.findByIdInternal(id)).get.inferredSchema
+      val afterSchema = await(StoredColumns.of(repo, id))
 
       afterSchema.find(_.name == "n").map(_.`type`) should not be beforeSchema.find(_.name == "n").map(_.`type`)
       afterSchema.find(_.name == "n").map(_.`type`) shouldBe Some("float")

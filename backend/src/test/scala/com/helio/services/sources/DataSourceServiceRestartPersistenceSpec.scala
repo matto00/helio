@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{StoredColumns, UserSeeding}
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
 
@@ -100,7 +100,7 @@ class DataSourceServiceRestartPersistenceSpec
 
       // "Restart": rebuild repositories + service against the same DB.
       val (_, dataSourceRepo2) = buildServices(uploadsDir)
-      val sourceAfter = await(dataSourceRepo2.findByIdInternal(srcId))
+      val sourceAfter = await(StoredColumns.attach(dataSourceRepo2, await(dataSourceRepo2.findByIdInternal(srcId)))(system.dispatcher))
       sourceAfter should not be empty
       sourceAfter.get.inferredSchema.map(_.name) should contain allOf ("id", "name")
     }
@@ -121,7 +121,7 @@ class DataSourceServiceRestartPersistenceSpec
       }
 
       val (_, dataSourceRepo2) = buildServices(uploadsDir)
-      val sourceAfter = await(dataSourceRepo2.findByIdInternal(srcId))
+      val sourceAfter = await(StoredColumns.attach(dataSourceRepo2, await(dataSourceRepo2.findByIdInternal(srcId)))(system.dispatcher))
       sourceAfter should not be empty
       sourceAfter.get.inferredSchema.map(_.name) should contain allOf ("id", "label")
     }
@@ -160,7 +160,7 @@ class DataSourceServiceRestartPersistenceSpec
       // "Restart": fresh repo against the same DB.
       val ctx2            = new DbContext(db, db)
       val dataSourceRepo2 = new DataSourceRepository(ctx2)
-      val sourceAfter = await(dataSourceRepo2.findByIdInternal(srcId))
+      val sourceAfter = await(StoredColumns.attach(dataSourceRepo2, await(dataSourceRepo2.findByIdInternal(srcId)))(system.dispatcher))
       sourceAfter should not be empty
       sourceAfter.get.inferredSchema.map(_.name) should contain allOf ("x", "y")
     }

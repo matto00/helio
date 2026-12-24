@@ -40,6 +40,8 @@ final class DataSourceRoutes(
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
   private implicit val mat: Materializer                         = SystemMaterializer(system).materializer
 
+  private val listRoute = new SourceListRoute(dataSourceService, user, schemaUnits)
+
   // HEL-862 design.md Decision 7: read the same value CsvUrlFetch.fetch enforces on every
   // URL path, so the multipart route check and the URL paths cannot silently diverge.
   private val csvMaxBytes: Long = CsvLimits.maxBytes
@@ -134,22 +136,7 @@ final class DataSourceRoutes(
         },
         pathEndOrSingleSlash {
           concat(
-            get {
-              parameters(
-                "offset".as[Int].withDefault(Page.Default.offset),
-                "limit".as[Int].withDefault(Page.Default.limit),
-                "tag".optional
-              ) { (offsetRaw, limitRaw, tag) =>
-                if (offsetRaw < 0)
-                  complete(StatusCodes.BadRequest, ErrorResponse("offset must not be negative"))
-                else {
-                  val page = Page(offset = offsetRaw, limit = math.min(limitRaw, Page.MaxLimit))
-                  onSuccess(dataSourceService.findAll(user, page, tag)) { result =>
-                    complete(PagedResult(result.items.map(DataSourceResponse.fromDomain), result.total, result.offset, result.limit))
-                  }
-                }
-              }
-            },
+            get { listRoute.route },
             post {
               concat(createStaticRoute, createMultipartUploadRoute)
             }
@@ -261,7 +248,7 @@ final class DataSourceRoutes(
         Try(json.convertTo[CsvSourceUrlRequest]) match {
           case Success(request) =>
             ServiceResponse.run(dataSourceService.createCsvUrl(request.name, request.config.url, user, request.tag)) { ds =>
-              StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+              StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
             }
           case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
@@ -269,7 +256,7 @@ final class DataSourceRoutes(
         Try(json.convertTo[TextSourceUrlRequest]) match {
           case Success(request) =>
             ServiceResponse.run(dataSourceService.createTextUrl(request.name, request.config.url, user, request.tag)) { ds =>
-              StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+              StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
             }
           case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
@@ -277,7 +264,7 @@ final class DataSourceRoutes(
         Try(json.convertTo[PdfSourceUrlRequest]) match {
           case Success(request) =>
             ServiceResponse.run(dataSourceService.createPdfUrl(request.name, request.config.url, user, request.tag)) { ds =>
-              StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+              StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
             }
           case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
@@ -285,7 +272,7 @@ final class DataSourceRoutes(
         Try(json.convertTo[ImageSourceUrlRequest]) match {
           case Success(request) =>
             ServiceResponse.run(dataSourceService.createImageUrl(request.name, request.config.url, user, request.tag)) { ds =>
-              StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+              StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
             }
           case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
@@ -293,7 +280,7 @@ final class DataSourceRoutes(
         Try(json.convertTo[StaticDataSourceRequest]) match {
           case Success(req) =>
             ServiceResponse.run(dataSourceService.createStatic(req, user)) { ds =>
-              StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+              StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
             }
           case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
         }
@@ -347,7 +334,7 @@ final class DataSourceRoutes(
               )
             else
               ServiceResponse.run(dataSourceService.createTextUpload(name, bytes, filename, user, tag)) { ds =>
-                StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+                StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
               }
           case (Some(name), Some(bytes)) if typeStr == DataSourceKind.Pdf =>
             // PDF uploads determine the extension from the file part's own
@@ -360,7 +347,7 @@ final class DataSourceRoutes(
               )
             else
               ServiceResponse.run(dataSourceService.createPdfUpload(name, bytes, filename, user, tag)) { ds =>
-                StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+                StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
               }
           case (Some(name), Some(bytes)) if typeStr == DataSourceKind.Image =>
             // Image uploads determine the extension from the file part's own
@@ -373,7 +360,7 @@ final class DataSourceRoutes(
               )
             else
               ServiceResponse.run(dataSourceService.createImageUpload(name, bytes, filename, user, tag)) { ds =>
-                StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+                StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
               }
           case (Some(name), Some(bytes)) =>
             if (bytes.length.toLong > csvMaxBytes)
@@ -386,7 +373,7 @@ final class DataSourceRoutes(
                 .map(data => DataSourceService.parseFieldOverrides(data.utf8String))
                 .getOrElse(Vector.empty)
               ServiceResponse.run(dataSourceService.createCsv(name, bytes, overrides, user, tag)) { ds =>
-                StatusCodes.Created -> DataSourceResponse.fromDomain(ds)
+                StatusCodes.Created -> DataSourceResponse.fromDomain(ds, ds.inferredSchema)
               }
             }
         }

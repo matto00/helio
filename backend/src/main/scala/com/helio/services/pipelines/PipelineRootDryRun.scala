@@ -3,11 +3,11 @@ package com.helio.services.pipelines
 import com.helio.domain.connectors.{RemoteErrorText, SchemaUnit}
 import com.helio.services.ServiceError
 import com.helio.services.ratelimit.SourceFetchBudget
-import com.helio.services.sources.{DataSourceService, SourceService}
+import com.helio.services.sources.{DataSourceService, HeldColumns, SourceService, StoredSchemaLists, StoredSchemaRef}
 import com.helio.api.protocols.sources.{CreateSourceRequest, RestApiConfigPayload, SqlCreateSourceRequest, SqlSourceConfigPayload, StaticDataPayload, StaticDataSourceRequest}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -33,7 +33,7 @@ private[services] final class PipelineRootDryRun(
     spec match {
       case Spec.Existing(id) =>
         // HEL-2238 D1: ownership only; the stored list, when an Output needs it, comes from [[withStoredLists]] under one claim.
-        dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(id), user).map {
+        dataSourceRepo.findByIdOwned(DataSourceId(id), user).map {
           case None     => Left(ServiceError.NotFound(notFound))
           case Some(_)  => Right(Root(Vector.empty))
         }
@@ -53,27 +53,31 @@ private[services] final class PipelineRootDryRun(
     }
   }
 
-  private val storedRootSchemas = new StoredRootSchemas(dataSourceRepo)
+  private val storedLists = new StoredSchemaLists(dataSourceRepo)
 
   /** HEL-2238 D2: `roots` are [[rootSchema]]'s answers for `specs` (an existing root's schema is empty there). When `needLists` (the request has Outputs),
-   *  every existing root's stored column list is read once under one claim ([[StoredRootSchemas]]) and filled in, `f` runs with the filled roots, and the
-   *  claim is released when `f` ends: a dry run's before anything is written. Without Outputs `f` runs at once on the roots as they are, no list read and
-   *  no claim. `notFound` words the answer for a root that vanished since its ownership check. */
-  def withStoredLists[A](specs: Vector[Spec], roots: Vector[Root], needLists: Boolean, user: AuthenticatedUser, unit: SchemaUnit, notFound: Int => ServiceError)(
-      f: Vector[Root] => Future[Either[ServiceError, A]]
-  ): Future[Either[ServiceError, A]] = {
-    val existing = if (needLists) specs.zipWithIndex.collect { case (Spec.Existing(id), i) => DataSourceId(id) -> i } else Vector.empty
-    if (existing.isEmpty) f(roots)
+   *  every existing root's stored column list, and every `secondary` source's (HEL-2239: in the same claim, a second one would be hold-and-wait), is read
+   *  once ([[StoredSchemaLists]]), `f` runs with the filled roots and the secondary schemas, and the claim is released when `f` ends: a dry run's before
+   *  anything is written. Without Outputs `f` runs at once on the roots as they are, no list read and no claim. `notFound` words the answer for a root that
+   *  vanished since its ownership check. */
+  def withStoredLists[A](specs: Vector[Spec], roots: Vector[Root], secondary: Vector[DataSourceId], needLists: Boolean, user: AuthenticatedUser, unit: SchemaUnit, notFound: Int => ServiceError,
+      held: HeldColumns = HeldColumns.Empty)(
+      f: (Vector[Root], Map[String, Vector[SchemaField]]) => Future[Either[ServiceError, A]]
+  ): Future[Either[ServiceError, A]] =
+    if (!needLists) f(roots, Map.empty)
     else {
-      val indexOf = existing.map { case (id, i) => id -> i }.toMap // the last root naming an id: only used to word a miss
-      storedRootSchemas.withLists(existing.map(_._1), user, unit, id => notFound(indexOf(id))) { lists =>
-        f(roots.zip(specs).map {
-          case (root, Spec.Existing(id)) => lists.get(DataSourceId(id)).fold(root)(schema => root.copy(schema = schema))
+      val scope    = SchemaScope.Owned(user)
+      val existing = specs.zipWithIndex.collect { case (Spec.Existing(id), i) => DataSourceId(id) -> i }
+      val indexOf  = existing.toMap // the last root naming an id: only used to word a miss
+      val refs     = existing.map { case (id, _) => StoredSchemaRef(id, scope, Some(notFound(indexOf(id)))) } ++ secondary.map(StoredSchemaRef(_, scope))
+      storedLists.withLists(refs, unit, held) { lists =>
+        val filled = roots.zip(specs).map {
+          case (root, Spec.Existing(id)) => lists.get(DataSourceId(id), scope).fold(root)(schema => root.copy(schema = schema))
           case (root, _)                 => root
-        })
+        }
+        f(filled, secondary.flatMap(id => lists.get(id, scope).filter(_.nonEmpty).map(id.value -> _)).toMap)
       }
     }
-  }
 }
 
 private[services] object PipelineRootDryRun {

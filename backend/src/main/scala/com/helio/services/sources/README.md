@@ -2,7 +2,8 @@
 
 Data-source ingestion: CSV/image/PDF/connection-test support, schema inference facade, source CRUD.
 
-Holds: `ConnectionTest`, `ContentSourceSupport`, `CreateSourceEnvelope`, `DataSourceCsvSupport`, `DataSourceService`, `ImageSourceSupport`, `ImageUploadService`, `PdfTextSupport`, `SchemaInferenceFacade`, `SourceConfigParsing`, `SourceService`, `StoredObjectCleanup`, `StoredObjectDeletionService`.
+Holds: `ConnectionTest`, `ContentSourceSupport`, `CreateSourceEnvelope`, `DataSourceCsvSupport`, `DataSourceService`, `ImageSourceSupport`, `ImageUploadService`, `PdfTextSupport`, `SchemaInferenceFacade`, `SourceConfigParsing`, `SourceService`, `StoredObjectCleanup`, `StoredObjectDeletionService`, `StoredSchemaLists` (the one place a step reads
+stored column lists, under one rows-pool claim above the ordinary size).
 
 `DataSourceService`, `SourceService` and `ContentSourceSupport` keep their constructor, state and companion in their own
 file and mix in package-private `*Ops` traits (`DataSource*Ops`, `Source*Ops`, `ContentSourceEgressOps`) that hold the

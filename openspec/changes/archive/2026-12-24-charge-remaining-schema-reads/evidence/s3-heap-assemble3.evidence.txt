@@ -1,0 +1,6 @@
+== START AFTER-stage3 assemble3: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 assemble3: 3 concurrent workspace-context assemblies, 5 column-keeping pipelines and 1 selecting 5 columns
+  request 1: status=200 bytes=4266 ms=9969
+  request 2: status=200 bytes=4266 ms=6841
+  request 3: status=200 bytes=4266 ms=6841
+  peak live above baseline 169.4 MiB (baseline 613.3 MiB); highest used heap seen 901 MiB of 1536 (other live data 256 MiB)

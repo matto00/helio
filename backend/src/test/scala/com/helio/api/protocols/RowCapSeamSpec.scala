@@ -2,7 +2,7 @@ package com.helio.api.protocols
 
 import com.helio.api.protocols.sources.{DataSourceResponse, DataSourcesResponse}
 import com.helio.domain.model.{DataSourceId, PipelineId}
-import com.helio.testsupport.{JsonSchemaValidation, PagingRunHarness}
+import com.helio.testsupport.{JsonSchemaValidation, PagingRunHarness, StoredColumns}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -53,7 +53,7 @@ class RowCapSeamSpec extends AnyWordSpec with Matchers with PagingRunHarness {
   }
 
   private def list(ds: DataSourceId): JsValue =
-    DataSourcesResponse(Vector(await(dataSourceRepo.findByIdInternal(ds)).map(DataSourceResponse.fromDomain(_)).get)).toJson
+    DataSourcesResponse(Vector(await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(ds)))).map(d => DataSourceResponse.fromDomain(d, d.inferredSchema)).get)).toJson
 
   "the row-cap wire (server half)" should {
     "write the run-history record of a run truncated at an overridden cap, equal to the committed fixture" in {

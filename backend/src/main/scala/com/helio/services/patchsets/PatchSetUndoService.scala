@@ -6,6 +6,7 @@ import com.helio.services.panels.PanelService
 import com.helio.services.pipelines.{OutputService, PipelineService}
 import com.helio.services.pipelines.draft.{DraftRestore, DraftSaveJournal}
 import com.helio.services.sources.DataSourceService
+import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.api.protocols.patchsets.{EditUndoOutcome, PatchSetUndoResponse}
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataSourceId, OutputId, PanelId, PatchSetApplicationId, PipelineId, PipelineStepId}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -16,6 +17,7 @@ import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationReposit
 import PatchSetApplicationRepository.JournaledEdit
 import PatchSetUndoRestorers.restoreFailed
 import org.slf4j.LoggerFactory
+import spray.json.JsValue
 
 import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
@@ -68,6 +70,10 @@ final class PatchSetUndoService(
   private val restorers = new PatchSetUndoRestorers(panelService, dashboardService, dataSourceService, pipelineService, context, outputService)
 
   def undo(applicationId: PatchSetApplicationId, user: AuthenticatedUser): Future[Either[ServiceError, PatchSetUndoResponse]] =
+    SchemaUnits.production.scoped(user.id.value)(undo(applicationId, user, _))
+
+  /** `unit` is the request's: what a data-source restore holds of a source's column list is charged to it (HEL-2239 D7). */
+  def undo(applicationId: PatchSetApplicationId, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PatchSetUndoResponse]] =
     applicationRepo.findById(applicationId, user).flatMap {
       case None => Future.successful(Left(ServiceError.NotFound("Patch-set application not found")))
       // HEL-1629: a draft save is one `pipelineDefinition` edit, restored atomically through the save's own transaction
@@ -81,12 +87,16 @@ final class PatchSetUndoService(
           if (blockers.nonEmpty)
             Future.successful(Left(ServiceError.Conflict(blockers.mkString("; "))))
           else
-            restoreAll(record.edits, user, record.appliedAt).map(outcomes => Right(PatchSetUndoResponse(outcomes)))
+            // HEL-2239 D7: every column list the restores need is held before the first one, so a refusal undoes nothing.
+            restorers.liveStates(record.edits, user, unit).flatMap {
+              case Left(err)   => Future.successful(Left(err))
+              case Right(live) => restoreAll(record.edits, user, record.appliedAt, live).map(outcomes => Right(PatchSetUndoResponse(outcomes)))
+            }
         }
     }
 
 
-  private def restoreAll(edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant): Future[Vector[EditUndoOutcome]] = {
+  private def restoreAll(edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant, live: Map[DataSourceId, JsValue]): Future[Vector[EditUndoOutcome]] = {
     def loop(
         remaining: Vector[JournaledEdit],
         acc: Vector[EditUndoOutcome],
@@ -98,7 +108,7 @@ final class PatchSetUndoService(
           if (failedOnwards)
             loop(remaining.tail, acc :+ EditUndoOutcome(edit.index, "notAttempted", None, None), failedOnwards = true)
           else
-            safeRestoreOne(edit, edits, user, appliedAt).flatMap {
+            safeRestoreOne(edit, edits, user, appliedAt, live).flatMap {
               case Right(outcome) => loop(remaining.tail, acc :+ outcome, failedOnwards = false)
               case Left(reason) =>
                 log.error(s"undo restore failed for edit ${edit.index} (kind=${edit.targetKind}, op=${edit.op}): $reason")
@@ -108,10 +118,10 @@ final class PatchSetUndoService(
     loop(edits.reverse, Vector.empty, failedOnwards = false).map(_.sortBy(_.index))
   }
 
-  private def safeRestoreOne(edit: JournaledEdit, edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant): Future[Either[String, EditUndoOutcome]] =
-    restoreOne(edit, edits, user, appliedAt).recover { case NonFatal(ex) => Left(s"edit ${edit.index}: ${ex.getMessage}") }
+  private def safeRestoreOne(edit: JournaledEdit, edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant, live: Map[DataSourceId, JsValue]): Future[Either[String, EditUndoOutcome]] =
+    restoreOne(edit, edits, user, appliedAt, live).recover { case NonFatal(ex) => Left(s"edit ${edit.index}: ${ex.getMessage}") }
 
-  private def restoreOne(edit: JournaledEdit, edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant): Future[Either[String, EditUndoOutcome]] =
+  private def restoreOne(edit: JournaledEdit, edits: Vector[JournaledEdit], user: AuthenticatedUser, appliedAt: Instant, live: Map[DataSourceId, JsValue]): Future[Either[String, EditUndoOutcome]] =
     // The supported (kind, op) pairs below are mirrored in frontend/src/features/patchSets/undoSupport.ts: change both together.
     (edit.targetKind, edit.op) match {
       case ("panel", "update")        => restorers.restorePanelUpdate(edit, user)
@@ -119,7 +129,7 @@ final class PatchSetUndoService(
       case ("panel", "delete")        => restorers.restorePanelDelete(edit, user)
       case ("dashboard", "update")    => restorers.restoreDashboardUpdate(edit, user)
       case ("dashboard", "create")    => ifStillUnbound(edit, edits, user, appliedAt)(restoreCreateUndo(edit, id => dashboardService.delete(DashboardId(id), user)))
-      case ("dataSource", "update")   => restorers.restoreDataSourceUpdate(edit, user)
+      case ("dataSource", "update")   => restorers.restoreDataSourceUpdate(edit, user, live)
       // HEL-987: `DataSourceService.delete` returns `Either[DataSourceDeleteError, Unit]` now
       // (the 409-conflict wrapper) -- `.err` is `restoreCreateUndo`'s `ServiceError` shape,
       // unaffected by whether the failure carried a structured conflict.

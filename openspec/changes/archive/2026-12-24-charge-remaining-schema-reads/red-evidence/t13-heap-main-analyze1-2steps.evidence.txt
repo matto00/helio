@@ -1,0 +1,2 @@
+== START BEFORE analyze1-2steps: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT BEFORE analyze1-2steps: THE JVM EXITED BEFORE THE SCENARIO FINISHED (a fatal error); highest used heap seen 1499 MiB

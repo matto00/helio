@@ -1,6 +1,7 @@
 package com.helio.api.routes.pipelines
 
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{AnalysisShells, SchemaResponse, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
@@ -55,7 +56,10 @@ class PipelineRoutes(
         path("analyze-proposal") {
           post {
             entity(as[PipelineProposal]) { proposal =>
-              ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => pipelineService.analyzeProposal(proposal, user, unit)))(identity)
+              // HEL-2239 D4: the column lists stay claimed until the body is written.
+              schemaHold(schemaUnits, user.id.value) { unit =>
+                ServiceResponse.run(pipelineService.analyzeProposal(proposal, user, unit))(a => SchemaResponse(StatusCodes.OK, AnalysisShells.proposal(a)))
+              }
             }
           }
         },
@@ -70,7 +74,10 @@ class PipelineRoutes(
           get {
             parameter("concise".as[Boolean].?) {
               case Some(true) => ServiceResponse.run(pipelineService.analyzeConcise(pipelineId, user))(identity)
-              case _          => ServiceResponse.run(pipelineService.analyze(pipelineId, user))(identity)
+              case _ =>
+                schemaHold(schemaUnits, user.id.value) { unit =>
+                  ServiceResponse.run(pipelineService.analyze(pipelineId, user, unit))(a => SchemaResponse(StatusCodes.OK, AnalysisShells.full(a)))
+                }
             }
           }
         },
@@ -79,7 +86,11 @@ class PipelineRoutes(
         path(PipelineIdSegment / "capabilities") { pipelineId =>
           get {
             parameter("stepId".optional) { stepId =>
-              ServiceResponse.run(pipelineService.capabilitiesAtNode(pipelineId, stepId.map(PipelineStepId(_)), user))(identity)
+              schemaHold(schemaUnits, user.id.value) { unit =>
+                ServiceResponse.run(pipelineService.capabilitiesAtNode(pipelineId, stepId.map(PipelineStepId(_)), user, unit))(node =>
+                  SchemaResponse(StatusCodes.OK, AnalysisShells.capabilities(node))
+                )
+              }
             }
           }
         },

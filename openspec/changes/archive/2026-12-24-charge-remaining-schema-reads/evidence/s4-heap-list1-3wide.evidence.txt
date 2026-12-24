@@ -1,0 +1,4 @@
+== START AFTER list1-3wide: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER list1-3wide: 1 concurrent sources lists, 3 Sleeper-sized sources
+  request 1: status=200 bytes=195043652 ms=8325
+  peak live above baseline 7.1 MiB (baseline 612.6 MiB); highest used heap seen 730 MiB of 1536 (other live data 256 MiB)

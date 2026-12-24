@@ -29,8 +29,33 @@ object SchemaReadLimits {
   def buildBytes(columns: Int, columnNameChars: Long): Long = 286L * columns + 8L * columnNameChars + ConstantBytes
   def saveBytes(columns: Int, columnNameChars: Long): Long  = 158L * columns + 7L * columnNameChars + ConstantBytes
 
+  /** HEL-2239 D7: the JSON copy of a column list that a patch-set edit keeps in its states once the parsed list is dropped, names included: at least 1.10 x
+   *  what it was measured to retain (at most about 320 bytes a column plus the name, measured with the parsed list still alive; 2 bytes a character for a
+   *  name outside Latin-1). [[stateBothBytes]] is the charge while the parsed list is alive too. */
+  def stateCopyBytes(columns: Int, columnNameChars: Long): Long = 360L * columns + 2L * columnNameChars + ConstantBytes
+
+  /** HEL-2239 D7: what a patch-set edit charges while the parsed list and its JSON copy both live: at least 1.10 x what they were measured to retain
+   *  together, at any name length. For short names [[stateCopyBytes]] is the larger of the two and is what keeps it so. */
+  def stateBothBytes(columns: Int, columnNameChars: Long): Long =
+    math.max(heldBytes(columns, columnNameChars) + saveBytes(columns, columnNameChars), stateCopyBytes(columns, columnNameChars))
+
   /** D3: the unit's small up-front claim, the only acquisition in a request that waits: [[heldBytes]] at 1,000 columns of 64 characters. */
   val SchemaClaimBytes: Long = heldBytes(1000, 1000L * 64L)
+
+  /** HEL-2239 D3: the stored column lists one step may read without a claim: together at most this many columns AND this many name characters
+   *  ([[heldBytes]] of both is 8.1 MiB; 200 sources of 100 columns of 32 characters). These reads run on every page load and editor change, so a full
+   *  pool must not refuse a workspace with no wide source. */
+  object OrdinaryLists {
+    val MaxColumns: Long   = 20000L
+    val MaxNameChars: Long = 640000L
+
+    def covers(columns: Long, nameChars: Long): Boolean = columns <= MaxColumns && nameChars <= MaxNameChars
+  }
+
+  /** HEL-2239 D5: the most one batch of a streamed sources list holds: this many columns, cut earlier at this many name characters. Fixed by measurement:
+   *  25,000 to 100,000 columns change a list's time by under 5%, 10,000 is about 11% slower. */
+  val ListBatchColumns: Int    = 50000
+  val ListBatchNameChars: Long = 4000000L
 
   def isLimitError(e: String): Boolean = e == TooManyColumnsMessage || e == TooWideMessage
 }

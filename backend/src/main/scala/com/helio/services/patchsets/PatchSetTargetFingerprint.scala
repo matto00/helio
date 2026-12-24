@@ -55,8 +55,8 @@ private[services] object PatchSetTargetFingerprint {
       case ResolvedAction.PanelDelete(_, prior)     => ready("panel", panelState(prior))
       case ResolvedAction.DashboardUpdate(_, _, prior) => ready("dashboard", dashboardState(prior))
       case ResolvedAction.DashboardDelete(_, prior)    => ready("dashboard", dashboardState(prior))
-      case ResolvedAction.DataSourceUpdate(_, _, prior) => dataSourceFingerprint(prior, user, ctx)
-      case ResolvedAction.DataSourceDelete(_, prior)    => dataSourceFingerprint(prior, user, ctx)
+      case ResolvedAction.DataSourceUpdate(_, _, prior) => dataSourceFingerprint(prior, edit.priorStateJson, user, ctx)
+      case ResolvedAction.DataSourceDelete(_, prior)    => dataSourceFingerprint(prior, edit.priorStateJson, user, ctx)
       case ResolvedAction.PipelineUpdate(_, _, prior)   => pipelineFingerprint(prior, ctx)
       case ResolvedAction.PipelineDelete(_, prior)      => pipelineFingerprint(prior, ctx)
       case ResolvedAction.PipelineStepUpdate(_, _, prior) => ready("pipelineStep", stepState(prior))
@@ -85,10 +85,11 @@ private[services] object PatchSetTargetFingerprint {
    *  A dataset is hashed on its DECLARED schema (`dataset_schema`: name, type, required, default), read after the owned
    *  resolution. Its `inferredSchema` is dropped: it is recomputed from the row contents on every row write, including
    *  pipeline write-backs, so it would both miss declaration edits and go stale on data writes. */
-  private def dataSourceFingerprint(prior: DataSource, user: AuthenticatedUser, ctx: PatchSetApplyContext)(implicit
+  private def dataSourceFingerprint(prior: DataSource, priorState: Option[JsValue], user: AuthenticatedUser, ctx: PatchSetApplyContext)(implicit
       ec: ExecutionContext
   ): Future[Option[String]] = {
-    val response = dataSourceResponseFormat.write(DataSourceResponse.fromDomain(prior)).asJsObject
+    // HEL-2239 D7: the resolved state already IS this response; a second one would be a second copy of the column list.
+    val response = priorState.fold(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(prior, prior.inferredSchema)))(identity).asJsObject
     prior match {
       case dataset: DatasetSource =>
         ctx.dataSourceRepo.getDeclaredSchema(dataset.id, user).map { declared =>
@@ -121,19 +122,37 @@ private[services] object PatchSetTargetFingerprint {
   /** The fingerprint of `state` as seen through `kind`'s allowlist. */
   private[services] def of(kind: String, state: JsObject): String = {
     val projected = JsObject(Allowlist(kind).flatMap(key => state.fields.get(key).map(key -> _)).toMap)
-    val digest    = MessageDigest.getInstance("SHA-256").digest(canonical(projected).getBytes(StandardCharsets.UTF_8))
-    Version + digest.map(b => f"${b & 0xff}%02x").mkString
+    val digest    = MessageDigest.getInstance("SHA-256")
+    // Fed piece by piece: a wide column list is never held as one string and then again as its bytes.
+    writeCanonical(projected, piece => digest.update(piece.getBytes(StandardCharsets.UTF_8)))
+    Version + digest.digest().map(b => f"${b & 0xff}%02x").mkString
   }
 
   private def ready(kind: String, state: JsObject): Future[Option[String]] =
     Future.successful(Some(of(kind, state)))
 
   /** Object keys sorted recursively: spray's `JsObject.fields` is an unordered `Map`. */
-  private[services] def canonical(value: JsValue): String = value match {
-    case JsObject(fields) =>
-      fields.toVector.sortBy(_._1).map { case (k, v) => JsString(k).compactPrint + ":" + canonical(v) }.mkString("{", ",", "}")
-    case JsArray(items) => items.map(canonical).mkString("[", ",", "]")
-    case other          => other.compactPrint
+  private[services] def canonical(value: JsValue): String = {
+    val text = new StringBuilder
+    writeCanonical(value, piece => { text.append(piece); () })
+    text.toString
+  }
+
+  /** [[canonical]], handed out in whole tokens (never splitting a surrogate pair). */
+  private def writeCanonical(value: JsValue, out: String => Unit): Unit = {
+    def separated[A](items: Iterable[A])(one: A => Unit): Unit =
+      items.iterator.zipWithIndex.foreach { case (item, i) => if (i > 0) out(","); one(item) }
+    value match {
+      case JsObject(fields) =>
+        out("{")
+        separated(fields.toVector.sortBy(_._1)) { case (k, v) => out(JsString(k).compactPrint + ":"); writeCanonical(v, out) }
+        out("}")
+      case JsArray(items) =>
+        out("[")
+        separated(items)(writeCanonical(_, out))
+        out("]")
+      case other => out(other.compactPrint)
+    }
   }
 
   /** `metricDeprecated` is server-materialized and never patch-decodable, so it is stripped (as the undo conflict

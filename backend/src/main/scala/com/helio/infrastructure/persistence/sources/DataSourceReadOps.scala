@@ -83,9 +83,13 @@ private[sources] trait DataSourceReadOps { self: DataSourceRepository =>
         // the unknown-type WARN the column's parse would have logged (D8): only the offending elements' name and raw type come back
         StoredSchemaTypeWarnings.offenders(id.value, None).flatMap { found =>
           StoredSchemaTypeWarnings.log(found)
-          withoutSchema(table.filter(_.id === id.value)).result.headOption.map(_.map(domainWithSchema(_, Vector.empty)))
+          table.filter(_.id === id.value).result.headOption.map(_.map(rowToDomain))
         }
-      case Some(false) => table.filter(_.id === id.value).result.headOption.map(_.map(rowToDomain))
+      // HEL-2239 D1: a list that does not map is still selected, explicitly, so the run fails in the column mapper as before.
+      case Some(false) =>
+        table.filter(_.id === id.value).map(_.inferredSchema).result.headOption.flatMap { columns =>
+          table.filter(_.id === id.value).result.headOption.map(_.map(r => DataSourceColumns.attach(rowToDomain(r), columns.getOrElse(Vector.empty))))
+        }
     })
   }
 

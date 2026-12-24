@@ -35,8 +35,10 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
    *  keeps the pre-HEL-1433 failure mode: the caller gets a FAILED Future and no row is written. */
   private[sources] def insertRowAction(source: DataSource, inferredSchema: Option[Vector[SchemaField]] = None): DBIO[Int] =
     DBIO.successful(()).flatMap { _ =>
-      val row = domainToRow(source)
-      table += inferredSchema.fold(row)(schema => row.copy(inferredSchema = schema))
+      val r = domainToRow(source)
+      // HEL-2239 D1: `*` carries no column list, so the insert names the column itself.
+      table.map(t => (t.id, t.name, t.sourceType, t.config, t.createdAt, t.updatedAt, t.ownerId, t.tag, t.pagingWarning, t.pagingObservedAt, t.inferredSchema)) +=
+        ((r.id, r.name, r.sourceType, r.config, r.createdAt, r.updatedAt, r.ownerId, r.tag, r.pagingWarning, r.pagingObservedAt, inferredSchema.getOrElse(source.inferredSchema)))
     }
 
   /** Update name + config + updatedAt in user context.
@@ -159,8 +161,8 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       .filter(_.id === id.value)
       .map(r => (r.inferredSchema, r.updatedAt))
       .update((schema, updatedAt))
-      .andThen(withoutSchema(table.filter(_.id === id.value)).result.headOption)
-      .map(_.map(domainWithSchema(_, schema)))
+      .andThen(table.filter(_.id === id.value).result.headOption)
+      .map(_.map(r => DataSourceColumns.attach(rowToDomain(r), schema)))
     ctx.withUserContext(user.id.value)(action)
   }
 }

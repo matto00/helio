@@ -1,7 +1,7 @@
 package com.helio.services.pipelines
 
 import com.helio.api.protocols.pipelines.PipelineStepConfigCodec
-import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, SchemaField}
+import com.helio.domain.engine.{AnalyzeSchemaWarnings, PipelineAnalyzeService, ProjectionMeter, SchemaField}
 import com.helio.domain.model.{DataSource, DataSourceId, PipelineRootId, PipelineStep, PipelineStepId}
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -76,7 +76,8 @@ private[pipelines] object PipelineAnalyzeProjection {
       allSteps:     Vector[PipelineStep],
       rootIdOfStep: Map[PipelineStepId, PipelineRootId],
       fetched:      Fetched,
-      ownerSchemas: Option[Map[String, Vector[SchemaField]]]
+      ownerSchemas: Option[Map[String, Vector[SchemaField]]],
+      meter:        DerivedColumnCharges
   ): Projected = {
     val rootSchemas = fetched.rootDsOpts.map { case (rid, dsOpt) =>
       (rid, dsOpt.map(_.name).getOrElse(""), dsOpt.map(_.inferredSchema).getOrElse(Vector.empty[SchemaField]))
@@ -84,13 +85,16 @@ private[pipelines] object PipelineAnalyzeProjection {
     val schemasByRoot = rootSchemas.map { case (rid, _, schema) => rid -> schema }.toMap
     val nodeInputs    = nodeInputsOf(allSteps, rootIdOfStep)
     val projections   = UpsertTargetAnalysis.overlay(
-      PipelineAnalyzeService.analyzeNodes(nodeInputs, schemasByRoot, fetched.secondarySchemas), fetched.upsertProblems
+      PipelineAnalyzeService.analyzeNodes(nodeInputs, schemasByRoot, fetched.secondarySchemas, meter), fetched.upsertProblems
     )
     val warnings = AnalyzeSchemaWarnings.compute(nodeInputs, projections, fetched.secondarySchemas)
     // Reassemble in the SAME order the enabled steps list them; a node that never resolved (unknown parentStepId,
     // dangling lane reference) is simply absent. HEL-1661 D2 / HEL-1799 D1: a non-owner's step validity is judged
     // against the owner's root schemas; schemas, warnings and everything else stay caller-view.
-    val validated = nonOwnerValidity(projections, nodeInputs, ownerSchemas, fetched.secondarySchemas, fetched.upsertProblems)
+    // The owner-view walk's lists are dropped once the errors are read off them, so their charge is given back.
+    val ownerWalk = meter.sibling()
+    val validated = try nonOwnerValidity(projections, nodeInputs, ownerSchemas, fetched.secondarySchemas, fetched.upsertProblems, ownerWalk)
+                    finally ownerWalk.release()
     val analyzed  = allSteps.filter(_.enabled).flatMap(s => validated.get(s.id.value))
     Projected(rootSchemas, projections, warnings, analyzed, nodeInputs)
   }
@@ -103,11 +107,12 @@ private[pipelines] object PipelineAnalyzeProjection {
       nodeInputs:       Vector[PipelineAnalyzeService.NodeStepInput],
       ownerSchemas:     Option[Map[String, Vector[SchemaField]]],
       secondarySchemas: Map[String, Vector[SchemaField]],
-      upsertProblems:   Map[String, String]
+      upsertProblems:   Map[String, String],
+      meter:            ProjectionMeter = ProjectionMeter.Unmetered
   ): Map[String, PipelineAnalyzeService.AnalyzedStep] = ownerSchemas match {
     case None => callerView
     case Some(byRoot) =>
-      val ownerView = UpsertTargetAnalysis.overlay(PipelineAnalyzeService.analyzeNodes(nodeInputs, byRoot, secondarySchemas), upsertProblems)
+      val ownerView = UpsertTargetAnalysis.overlay(PipelineAnalyzeService.analyzeNodes(nodeInputs, byRoot, secondarySchemas, meter), upsertProblems)
       callerView.map { case (id, s) => id -> s.copy(validationError = nonOwnerValidationError(s, ownerView.get(id).flatMap(_.validationError))) }
   }
 

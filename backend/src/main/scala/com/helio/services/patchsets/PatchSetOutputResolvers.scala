@@ -3,6 +3,8 @@ package com.helio.services.patchsets
 import com.helio.services.ServiceError
 import com.helio.api.protocols.patchsets.Edit
 import com.helio.api.protocols.pipelines.CreateOutputRequest
+import com.helio.domain.connectors.SchemaUnit
+import com.helio.services.sources.HeldColumns
 import com.helio.domain.outputs.{InsightConfig, InsightReadsCheck}
 import com.helio.domain.model.{AuthenticatedUser, Output, OutputId, OutputKind, PipelineId, PipelineStepId}
 import com.helio.services.pipelines.{OutputConfigValidation, OutputFieldMappingCheck, OutputService, PipelineNodeSchemas}
@@ -120,7 +122,9 @@ private[patchsets] object PatchSetOutputResolvers {
       edit: Edit,
       index: Int,
       user: AuthenticatedUser,
-      ctx: PatchSetApplyContext
+      ctx: PatchSetApplyContext,
+      unit: SchemaUnit,
+      held: HeldColumns
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     edit.target.parentId.map(_.trim).filter(_.nonEmpty) match {
       case None =>
@@ -140,8 +144,9 @@ private[patchsets] object PatchSetOutputResolvers {
                       case None => Future.successful(Left(ServiceError.NotFound(s"edit $index: pipeline not found")))
                       case Some(pipeline) =>
                         val nodeStepId = PipelineStepId(request.nodeStepId.getOrElse(""))
-                        PipelineNodeSchemas.schemaAtNode(pipelineId, pipeline.ownerId, nodeStepId, ctx.pipelineRepo, ctx.pipelineStepRepo, ctx.dataSourceRepo).flatMap {
-                          case Left(msg) => Future.successful(Left(ServiceError.BadRequest(s"edit $index: $msg")))
+                        PipelineNodeSchemas.schemaAtNode(pipelineId, pipeline.ownerId, nodeStepId, ctx.pipelineRepo, ctx.pipelineStepRepo, ctx.dataSourceRepo, unit, held).flatMap {
+                          case Left(ServiceError.BadRequest(msg)) => Future.successful(Left(ServiceError.BadRequest(s"edit $index: $msg")))
+                          case Left(refused) => Future.successful(Left(refused))
                           case Right(schema) =>
                             val kind = OutputKind.fromString(request.kind).getOrElse(OutputKind.Table)
                             val config = request.config.getOrElse(JsObject.empty)
@@ -185,7 +190,7 @@ private[patchsets] object PatchSetOutputResolvers {
       resolved: Vector[ResolvedEdit],
       ctx: PatchSetApplyContext
   )(implicit ec: ExecutionContext): Future[Option[ServiceError]] = {
-    val creates = resolved.collect { case e @ ResolvedEdit(_, _, _, _, ResolvedAction.OutputCreate(pipelineId, request), _, _) => (e, pipelineId, request) }
+    val creates = resolved.collect { case e @ ResolvedEdit(_, _, _, _, ResolvedAction.OutputCreate(pipelineId, request), _, _, _) => (e, pipelineId, request) }
     if (creates.isEmpty) Future.successful(None)
     else
       // ACL: `listByPipelineInternal` bypasses RLS, but each create here was already resolved by `resolveOutputCreate`, which
@@ -217,7 +222,7 @@ private[patchsets] object PatchSetOutputResolvers {
    *  would delete it first or last depending on edit order, and the stored-id check at apply sees only the rows then stored.
    *  Judged on the set, like [[rejectEditedOutputNodes]]; the per-edit checks already judged ids against stored state. */
   private[patchsets] def rejectReadsOfDeletedOutputs(resolved: Vector[ResolvedEdit]): Option[ServiceError] = {
-    val deleted = resolved.collect { case ResolvedEdit(_, _, _, _, ResolvedAction.OutputDelete(id, _), _, _) => id.value }.toSet
+    val deleted = resolved.collect { case ResolvedEdit(_, _, _, _, ResolvedAction.OutputDelete(id, _), _, _, _) => id.value }.toSet
     def readIds(config: JsObject): Vector[String] =
       InsightConfig.parse(config, OutputConfigValidation.isSelectableModel).toOption.flatMap(_.reads.outputs).getOrElse(Vector.empty).map(_.value)
     if (deleted.isEmpty) None

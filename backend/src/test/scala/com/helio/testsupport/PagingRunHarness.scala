@@ -232,7 +232,7 @@ trait PagingRunHarness extends BeforeAndAfterAll with JsonProtocols { this: Suit
     truncationJson(pid).fields.get("pagingStops").map(_.asInstanceOf[JsArray].elements)
 
   protected def sourceJson(id: DataSourceId): JsObject =
-    await(dataSourceRepo.findByIdInternal(id)).map(ds => (DataSourceResponse.fromDomain(ds): DataSourceResponse).toJson.asJsObject).get
+    await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(id)))).map(ds => (DataSourceResponse.fromDomain(ds, ds.inferredSchema): DataSourceResponse).toJson.asJsObject).get
 
   /** The source JSON once `until` holds (the warning is written after the run settles, so the read polls). */
   protected def sourceJsonWhen(id: DataSourceId)(until: JsObject => Boolean): JsObject = {

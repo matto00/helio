@@ -2,6 +2,7 @@ package com.helio.services.patchsets
 
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
+import com.helio.testsupport.StoredColumns
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.dashboards.UpdateDashboardRequest
@@ -220,7 +221,7 @@ class PatchSetApplyServiceReferencesAndStateSpec extends AnyWordSpec with Matche
     // identical note; `dataType` is no longer a valid target.kind.
     "still populate priorState for an unrecoverable dataSource-delete edit (7.10c)" in {
       val standaloneSourceId = seedDatasetSource(userA, "StandaloneForPriorState")
-      val standaloneSource        = await(dataSourceRepo.findByIdInternal(standaloneSourceId)).getOrElse(fail("source missing"))
+      val standaloneSource        = await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(standaloneSourceId)))(executor)).getOrElse(fail("source missing"))
       val dashboard               = seedDashboard(userA)
       val edits = Vector(
         Edit(EditTarget("dataSource", Some(standaloneSourceId.value)), "delete", None, None, None, None, None, None),
@@ -232,7 +233,7 @@ class PatchSetApplyServiceReferencesAndStateSpec extends AnyWordSpec with Matche
           val dsOutcome = response.edits.find(_.index == 0).getOrElse(fail("missing outcome"))
           dsOutcome.status shouldBe "unrecoverable"
           val priorJson = dsOutcome.priorState.getOrElse(fail("expected priorState"))
-          priorJson shouldBe dataSourceResponseFormat.write(DataSourceResponse.fromDomain(standaloneSource))
+          priorJson shouldBe dataSourceResponseFormat.write(DataSourceResponse.fromDomain(standaloneSource, standaloneSource.inferredSchema))
         case Left(err) => fail(s"expected Right, got Left($err)")
       }
     }

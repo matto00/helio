@@ -1,0 +1,4 @@
+== START AFTER-stage3 analyze1-drift: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 analyze1-drift: 1 full analyze, two deriving steps, drifted baseline (1,000 added, 1,000 removed, 1,000 retyped)
+  request 1: status=200 bytes=147926521 ms=7310
+  peak live above baseline 117.6 MiB (baseline 613.1 MiB); highest used heap seen 1251 MiB of 1536 (other live data 256 MiB)

@@ -1,5 +1,6 @@
 package com.helio.api.protocols.sources
 
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.services.auth.SecretRedaction
 import spray.json._
@@ -207,8 +208,11 @@ object DataSourceResponse {
    *  CS2c-2 wire-shape evolution preserves that invariant by zeroing the
    *  sensitive fields here. Existing pre-CS2c-2 behaviour was to omit
    *  `config` entirely — now we surface a non-credential subset (URL, method,
-   *  query, dialect, etc.) which the UI needs for previews and editing. */
-  def fromDomain(ds: DataSource): DataSourceResponse = ds match {
+   *  query, dialect, etc.) which the UI needs for previews and editing.
+   *
+   *  HEL-2239 D1: `columns` is the source's column list, REQUIRED so every response site says where it comes from: a source read from storage carries none,
+   *  one that this request wrote carries the written list. */
+  def fromDomain(ds: DataSource, columns: Vector[SchemaField]): DataSourceResponse = ds match {
     case c: CsvSource =>
       CsvSourceResponse(
         id        = c.id.value,
@@ -217,7 +221,7 @@ object DataSourceResponse {
         updatedAt = c.updatedAt.toString,
         config    = CsvSourceConfigPayload(c.config.path, c.config.sourceUrl),
         tag       = c.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(c.inferredSchema, legacyNullable = true)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = true)
       )
     case r: RestSource =>
       RestSourceResponse(
@@ -227,7 +231,7 @@ object DataSourceResponse {
         updatedAt = r.updatedAt.toString,
         config    = SecretRedaction.redact(RestApiConfigPayload.fromDomain(r.config)),
         tag       = r.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(r.inferredSchema, legacyNullable = false),
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false),
         pagingWarning  = r.pagingWarning.map(w => PagingWarningResponse(w.stop.reason, w.stop.message, w.observedAt.toString))
       )
     case s: SqlSource =>
@@ -238,7 +242,7 @@ object DataSourceResponse {
         updatedAt = s.updatedAt.toString,
         config    = SecretRedaction.redact(SqlSourceConfigPayload.fromDomain(s.config)),
         tag       = s.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(s.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case b: BigQuerySource =>
       BigQuerySourceResponse(
@@ -248,7 +252,7 @@ object DataSourceResponse {
         updatedAt = b.updatedAt.toString,
         config    = SecretRedaction.redact(BigQuerySourceConfigPayload.fromDomain(b.config)),
         tag       = b.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(b.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case g: GcsSource =>
       GcsSourceResponse(
@@ -258,7 +262,7 @@ object DataSourceResponse {
         updatedAt = g.updatedAt.toString,
         config    = SecretRedaction.redact(GcsSourceConfigPayload.fromDomain(g.config)),
         tag       = g.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(g.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case x: S3Source =>
       S3SourceResponse(
@@ -268,7 +272,7 @@ object DataSourceResponse {
         updatedAt = x.updatedAt.toString,
         config    = SecretRedaction.redact(S3SourceConfigPayload.fromDomain(x.config)),
         tag       = x.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(x.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case s: DatasetSource =>
       StaticSourceResponse(
@@ -277,7 +281,7 @@ object DataSourceResponse {
         createdAt = s.createdAt.toString,
         updatedAt = s.updatedAt.toString,
         tag       = s.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(s.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case t: TextSource =>
       TextSourceResponse(
@@ -287,7 +291,7 @@ object DataSourceResponse {
         updatedAt = t.updatedAt.toString,
         config    = TextSourceConfigPayload(t.config.path, t.config.sourceUrl),
         tag       = t.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(t.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case p: PdfSource =>
       PdfSourceResponse(
@@ -297,7 +301,7 @@ object DataSourceResponse {
         updatedAt = p.updatedAt.toString,
         config    = PdfSourceConfigPayload(p.config.path, p.config.sourceUrl),
         tag       = p.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(p.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case i: ImageSource =>
       ImageSourceResponse(
@@ -307,7 +311,7 @@ object DataSourceResponse {
         updatedAt = i.updatedAt.toString,
         config    = ImageSourceConfigPayload(i.config.path, i.config.sourceUrl),
         tag       = i.tag,
-        inferredSchema = InferredFieldResponse.fromDomain(i.inferredSchema, legacyNullable = false)
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
   }
 }

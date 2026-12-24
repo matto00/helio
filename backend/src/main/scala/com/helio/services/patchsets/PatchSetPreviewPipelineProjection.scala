@@ -87,7 +87,7 @@ private[patchsets] object PatchSetPreviewPipelineProjection {
               Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
             case Some(sid) =>
               // HEL-2238 D1: id and name only, no stored column list.
-              ctx.dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).flatMap {
+              ctx.dataSourceRepo.findByIdOwned(DataSourceId(sid), user).flatMap {
                 case None     => Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
                 case Some(ds) => loop(rest, acc :+ ((ds.id.value, ds.name)))
               }

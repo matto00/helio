@@ -1,0 +1,6 @@
+== START AFTER patch-preview3: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER patch-preview3: 3 concurrent POST /api/patch-sets/preview renaming one Sleeper-sized source
+  request 1: status=200 bytes=130029113 ms=4054
+  request 2: status=200 bytes=130029113 ms=7324
+  request 3: status=200 bytes=130029113 ms=5689
+  peak live above baseline 427.1 MiB (baseline 612.8 MiB); highest used heap seen 1207 MiB of 1536 (other live data 256 MiB)

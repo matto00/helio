@@ -1,0 +1,2 @@
+== START BEFORE list1-3wide: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT BEFORE list1-3wide: THE JVM EXITED BEFORE THE SCENARIO FINISHED (a fatal error); highest used heap seen 1472 MiB

@@ -72,7 +72,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
                            .map(r => (r.datasetSchema, r.inferredSchema, r.updatedAt))
                            .update((Some(effectiveDeclaration.toJson.compactPrint), inferredSchema, updatedAt))
                 dsOpt <- table.filter(_.id === id.value).result.headOption
-              } yield Some(Right((dsOpt.map(rowToDomain).get, newRows)))
+              } yield Some(Right((DataSourceColumns.attach(rowToDomain(dsOpt.get), inferredSchema), newRows)))
           }
       }
     } yield result
@@ -192,7 +192,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
       }
       _     <- table.filter(_.id === sourceId.value).map(r => (r.inferredSchema, r.updatedAt)).update((inferredSchema, newUpdatedAt))
       dsOpt <- table.filter(_.id === sourceId.value).result.headOption
-    } yield dsOpt.map(rowToDomain).get
+    } yield DataSourceColumns.attach(rowToDomain(dsOpt.get), inferredSchema)
   }
 
   /** HEL-1121 design.md D1/D2/D7: paged, RLS-scoped read of a dataset source's rows -- entirely

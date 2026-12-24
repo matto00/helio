@@ -1,10 +1,10 @@
 package com.helio.api.routes
 
-import com.helio.api.protocols.sources.InferredFieldResponse
 import org.apache.pekko.util.ByteString
 import spray.json.CompactPrinter
 
 import java.nio.charset.StandardCharsets.UTF_8
+import java.util.IdentityHashMap
 
 /** HEL-2215 D4: the body of a response that carries column lists, written as ~64 KiB [[ByteString]] chunks straight from the lists, byte-identical to
  *  spray's `compactPrint` of the same value. The shell (everything but the lists) is printed once and split at the lists' markers; each list is then
@@ -18,7 +18,7 @@ final class SchemaJsonStream(shell: SchemaShell, chunkSize: Int = 65536) {
   private val CloseList = "]".getBytes(UTF_8)
 
   /** The shell's bytes between the markers (one more than there are lists), and the lists in the order their markers appear. */
-  private val (parts, lists): (Vector[Array[Byte]], Vector[Vector[InferredFieldResponse]]) = {
+  private val (parts, lists): (Vector[Array[Byte]], Vector[SchemaList]) = {
     val text = CompactPrinter(shell.json)
     val located = shell.arrays.map { case (marker, list) =>
       val quoted = "\"" + marker + "\""
@@ -43,11 +43,8 @@ final class SchemaJsonStream(shell: SchemaShell, chunkSize: Int = 65536) {
       else part ++ Iterator.single(OpenList) ++ elements(lists(i)) ++ Iterator.single(CloseList)
     }
 
-  private def elements(list: Vector[InferredFieldResponse]): Iterator[Array[Byte]] =
-    list.iterator.zipWithIndex.map { case (e, k) =>
-      val json = SchemaShells.elementJson(e)
-      (if (k == 0) json else "," + json).getBytes(UTF_8)
-    }
+  private def elements(list: SchemaList): Iterator[Array[Byte]] =
+    list.elements.zipWithIndex.map { case (json, k) => (if (k == 0) json else "," + json).getBytes(UTF_8) }
 
   /** The body as chunks of at least `chunkSize` bytes (the last one smaller), each built when it is pulled. */
   def chunks: Iterator[ByteString] = new Iterator[ByteString] {
@@ -61,6 +58,17 @@ final class SchemaJsonStream(shell: SchemaShell, chunkSize: Int = 65536) {
     }
   }
 
-  /** `Content-Length`: the counting pass of the same writer. */
-  def contentLength: Long = pieces.map(_.length.toLong).sum
+  /** `Content-Length`: a counting pass of the same writer, each distinct list measured once (a step that keeps its columns writes its parent's list). */
+  def contentLength: Long = {
+    val measured = new IdentityHashMap[AnyRef, Map[String, Long]]()
+    def lengthOf(list: SchemaList): Long = {
+      val known = Option(measured.get(list.source)).getOrElse(Map.empty[String, Long])
+      known.getOrElse(list.kind, {
+        val bytes = elements(list).map(_.length.toLong).sum
+        measured.put(list.source, known.updated(list.kind, bytes))
+        bytes
+      })
+    }
+    parts.map(_.length.toLong).sum + lists.map(l => OpenList.length + CloseList.length + lengthOf(l)).sum
+  }
 }

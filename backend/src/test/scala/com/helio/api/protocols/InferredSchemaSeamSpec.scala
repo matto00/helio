@@ -53,7 +53,7 @@ class InferredSchemaSeamSpec extends AnyWordSpec with Matchers with JsonProtocol
   /** The route's body: the paged format, never a bare `{items}` wrapper. */
   private def produced: JsValue = {
     val page: PagedResult[DataSourceResponse] =
-      PagedResult(sources.map(DataSourceResponse.fromDomain), sources.size, 0, 50)
+      PagedResult(sources.map(ds => DataSourceResponse.fromDomain(ds, ds.inferredSchema)), sources.size, 0, 50)
     val raw = page.toJson.compactPrint
     ids.foldLeft(raw) { case (acc, (id, placeholder)) => acc.replace(id, placeholder) }.parseJson
   }

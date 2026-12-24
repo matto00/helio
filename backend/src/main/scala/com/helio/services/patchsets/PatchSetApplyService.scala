@@ -9,6 +9,7 @@ import com.helio.services.pipelines.{OutputService, PipelineService}
 import com.helio.services.sources.DataSourceService
 import com.helio.api.protocols.patchsets.{EditOutcome, PatchSet, PatchSetApplyResponse}
 import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.SchemaField
 import com.helio.domain.panels.PanelConfigCodec
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, OutputId, PatchSetApplicationId, PipelineId}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
@@ -86,14 +87,22 @@ final class PatchSetApplyService(
     // D3b: `resolveChecked` discards its schemas; its charges return to the pool when it ends, before the forward create's own.
     unit.releasingPhase(resolveChecked(patchSet, user, unit)).flatMap {
       case Left(err)       => Future.successful(Left(err))
-      case Right(resolved) => PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user)(applyResolved(resolved, user, unit))
+      case Right(resolved) =>
+        PatchSetApplyOnce.run(applicationRepo, patchSet.proposalId, user) {
+          // HEL-2239: every list a later edit needs is held before the first write, so a refusal writes nothing.
+          PatchSetForwardLists.hold(resolved, user, context, unit).flatMap {
+            case Left(err)    => Future.successful(Left(err))
+            case Right(lists) => applyResolved(resolved, lists, user, unit)
+          }
+        }
     }
 
   /** HEL-2043: the checks `apply` runs before its first write, in its order (the proposalId UUID guard, resolve, then the stale
    *  check), read-only and uncharged. A `Left` is exactly what `apply` would answer; the assistant's apply route calls this
    *  before it records anything, so a stale patch set is refused without leaving an outcome behind. */
   def checkStale(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Unit]] =
-    unit.releasingPhase(resolveChecked(patchSet, user, unit)).map(_.map(_ => ())) // D3b: the check phase's schemas are discarded
+    // D3b: the check phase's schemas are discarded, and (HEL-2239 D7) so are the lists its resolved states hold.
+    unit.discardingStates(unit.releasingPhase(resolveChecked(patchSet, user, unit))).map(_.map(_ => ()))
 
   private def resolveChecked(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
     patchSet.proposalId.filterNot(isUuid) match {
@@ -142,6 +151,7 @@ final class PatchSetApplyService(
    *  the application (design.md D2); the failure path never touches it. */
   private def applyResolved(
       resolved: Vector[ResolvedEdit],
+      lists: Map[DataSourceId, Vector[SchemaField]],
       user: AuthenticatedUser,
       unit: SchemaUnit
   ): Future[Either[ServiceError, PatchSetApplyResponse]] = {
@@ -164,7 +174,7 @@ final class PatchSetApplyService(
           PatchSetRefs.substitute(declared, createdByRef) match {
             case Left(err) => Future.successful(Left((err, applied)))
             case Right(edit) =>
-              PatchSetApplyForward.applyOne(edit, user, services, unit).flatMap {
+              PatchSetApplyForward.applyOne(edit, user, services, unit, lists).flatMap {
                 case Left(err) => Future.successful(Left((err, applied)))
                 case Right(outcome) =>
                   for {

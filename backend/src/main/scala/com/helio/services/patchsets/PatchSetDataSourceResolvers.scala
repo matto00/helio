@@ -1,8 +1,9 @@
 package com.helio.services.patchsets
 
 import com.helio.services.ServiceError
-import com.helio.api.protocols.sources.{DataSourceResponse, StaticDataSourceRequest}
+import com.helio.api.protocols.sources.StaticDataSourceRequest
 import com.helio.api.protocols.patchsets.Edit
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind}
 import com.helio.services.sources.DataSourceService
 import PatchSetApplyServiceJson._
@@ -20,7 +21,10 @@ private[patchsets] object PatchSetDataSourceResolvers {
       edit: Edit,
       index: Int,
       user: AuthenticatedUser,
-      ctx: PatchSetApplyContext
+      ctx: PatchSetApplyContext,
+      unit: SchemaUnit,
+      earlier: Vector[ResolvedEdit],
+      readers: Set[DataSourceId]
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     requireTargetId(edit, index) match {
       case Left(err) => Future.successful(Left(err))
@@ -32,14 +36,13 @@ private[patchsets] object PatchSetDataSourceResolvers {
             DataSourceService.validateUpdate(request) match {
               case Left(err) => Future.successful(Left(prefixedWithEdit(index, err)))
               case Right(()) =>
-                ctx.dataSourceRepo.findByIdOwned(sourceId, user).map {
-                  case None => Left(ServiceError.NotFound(s"edit $index: Data source not found"))
-                  case Some(existing) =>
-                    Right(ResolvedEdit(
-                      index, "dataSource", "update",
-                      Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(existing))),
-                      ResolvedAction.DataSourceUpdate(sourceId, request, existing)
-                    ))
+                // HEL-2239: the prior state and its fingerprint carry the column list.
+                ctx.dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
+                  case None => Future.successful(Left(ServiceError.NotFound(s"edit $index: Data source not found")))
+                  case Some(found) =>
+                    PatchSetSourceStates.prior(found, user, ctx.dataSourceRepo, unit, earlier, readers).map(_.map { case (existing, state) =>
+                      ResolvedEdit(index, "dataSource", "update", Some(state), ResolvedAction.DataSourceUpdate(sourceId, request, existing))
+                    })
                 }
             }
         }
@@ -49,20 +52,21 @@ private[patchsets] object PatchSetDataSourceResolvers {
       edit: Edit,
       index: Int,
       user: AuthenticatedUser,
-      ctx: PatchSetApplyContext
+      ctx: PatchSetApplyContext,
+      unit: SchemaUnit,
+      earlier: Vector[ResolvedEdit],
+      readers: Set[DataSourceId]
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     requireTargetId(edit, index) match {
       case Left(err) => Future.successful(Left(err))
       case Right(idStr) =>
         val sourceId = DataSourceId(idStr)
-        ctx.dataSourceRepo.findByIdOwned(sourceId, user).map {
-          case None => Left(ServiceError.NotFound(s"edit $index: data source not found"))
-          case Some(existing) =>
-            Right(ResolvedEdit(
-              index, "dataSource", "delete",
-              Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(existing))),
-              ResolvedAction.DataSourceDelete(sourceId, existing)
-            ))
+        ctx.dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
+          case None => Future.successful(Left(ServiceError.NotFound(s"edit $index: data source not found")))
+          case Some(found) =>
+            PatchSetSourceStates.prior(found, user, ctx.dataSourceRepo, unit, earlier, readers).map(_.map { case (existing, state) =>
+              ResolvedEdit(index, "dataSource", "delete", Some(state), ResolvedAction.DataSourceDelete(sourceId, existing))
+            })
         }
     }
 

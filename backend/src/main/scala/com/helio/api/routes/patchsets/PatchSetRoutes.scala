@@ -1,6 +1,7 @@
 package com.helio.api.routes.patchsets
 
 import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -42,8 +43,11 @@ final class PatchSetRoutes(
       path("apply") {
         post {
           entity(as[PatchSet]) { patchSet =>
-            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => patchSetApplyService.apply(patchSet, user, unit))) { response =>
-              StatusCodes.OK -> response
+            // HEL-2239 D7: the unit is held until the response, which carries the column lists, is marshalled.
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              ServiceResponse.run(patchSetApplyService.apply(patchSet, user, unit)) { response =>
+                StatusCodes.OK -> response
+              }
             }
           }
         }
@@ -51,8 +55,10 @@ final class PatchSetRoutes(
       path("preview") {
         post {
           entity(as[PatchSet]) { patchSet =>
-            ServiceResponse.run(schemaUnits.scoped(user.id.value)(unit => patchSetPreviewService.preview(patchSet, user, unit))) { response =>
-              StatusCodes.OK -> response
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              ServiceResponse.run(patchSetPreviewService.preview(patchSet, user, unit)) { response =>
+                StatusCodes.OK -> response
+              }
             }
           }
         }

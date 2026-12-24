@@ -13,7 +13,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenWiring}
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.FeatureFlagTestSupport
+import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -105,7 +105,7 @@ class GoogleSheetsRefreshSpec extends AnyWordSpec with Matchers with BeforeAndAf
     await(sourceService.createRest(CreateSourceRequest(s"Sheet $id", DataSourceKind.RestApi, RestApiConfigPayload(connectorId = Some(connector.id.value), parameters = Some(params + ("spreadsheetId" -> id))), None), owner))
 
   private def stored(created: CreateSourceResponse): Vector[(String, String)] =
-    await(dataSourceRepo.findByIdInternal(DataSourceId(created.source.id))).get.inferredSchema.map(f => f.name -> f.`type`)
+    await(StoredColumns.of(dataSourceRepo, DataSourceId(created.source.id))).map(f => f.name -> f.`type`)
 
   private def sourceCount(): Int = {
     import PostgresProfile.api._

@@ -16,7 +16,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.api.protocols.sources.{DatasetSchemaResponse, DatasetSchemaUpdateResponse, RowResponse, RowWriteResponse, SchemaUpdateConflictResponse}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import scala.concurrent.Future
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
@@ -302,7 +302,7 @@ class DataSourceRoutesSchemaPatchSpec
       // identical assertion in the sibling append test above ("recompute inferred_schema after
       // an append that changes a column's observed runtime type").
       val after = await(dataSourceRepo.findByIdOwned(DataSourceId(sourceId), testUser)).get
-      after.inferredSchema.find(_.name == "n").map(_.`type`) shouldBe Some("float")
+      await(StoredColumns.of(dataSourceRepo, after.id)(system.dispatcher)).find(_.name == "n").map(_.`type`) shouldBe Some("float")
     }
 
     "reject a stale precondition with 409, row unchanged" in {

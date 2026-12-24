@@ -7,7 +7,7 @@ import com.helio.services.panels.LayoutWritePolicy
 import com.helio.services.pipelines.StepConfigWritePolicy
 import com.helio.services.sources.InlineSourceCleanup
 import com.helio.api.protocols.dashboards.{DashboardAppearancePayload, DashboardLayoutItemPayload, DashboardLayoutPatchPayload, DashboardResponse, UpdateDashboardRequest}
-import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
+import com.helio.api.protocols.sources.UpdateDataSourceRequest
 import com.helio.api.protocols.patchsets.EditOutcome
 import com.helio.domain.model._
 import com.helio.domain.panels._
@@ -126,7 +126,7 @@ private[services] object PatchSetApplyRollback {
         }
       case ResolvedAction.DataSourceUpdate(id, _, prior) =>
         services.dataSourceService.update(id, UpdateDataSourceRequest(name = Some(prior.name)), user).map {
-          case Right(ds) => edit.toOutcome("rolledBack", resultingState = Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(ds))))
+          case Right(ds) => edit.toOutcome("rolledBack", resultingState = Some(PatchSetSourceStates.state(ds, edit.priorStateJson)))
           case Left(err) => logFailure(edit, err.message); edit.toOutcome("unrecoverable")
         }
       case ResolvedAction.DataSourceDelete(_, _) =>

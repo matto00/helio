@@ -123,7 +123,7 @@ private[pipelines] trait PipelineLastRunOps { self: PipelineRepository =>
     * editor's admitted run writes privileged, as [[updateLastSourceSchemaInternal]] does. No stored column is read into the backend. */
   def copyLastSourceSchemaBaseline(id: PipelineId, sourceId: DataSourceId, sourceOwner: UserId, ownerRun: Option[AuthenticatedUser]): Future[Unit] = {
     val ownerText = sourceOwner.value
-    val canonical = DataFieldType.CanonicalWireValues.map(v => s"'$v'").mkString(",")
+    val canonical = PipelineDriftOps.canonicalTypeSql("(e.v->>'type')")
     val anyOwner   = ownerRun.isEmpty
     val writerText = ownerRun.map(_.id.value).getOrElse(ownerText)
     val update =
@@ -132,12 +132,10 @@ private[pipelines] trait PipelineLastRunOps { self: PipelineRepository =>
               SELECT 1 FROM jsonb_array_elements(s) e(v) WHERE jsonb_typeof(v) <> 'object'
                 OR jsonb_typeof(v->'name') IS DISTINCT FROM 'string' OR jsonb_typeof(v->'type') IS DISTINCT FROM 'string')),
             norm AS (SELECT COALESCE((SELECT jsonb_agg(
-                jsonb_build_object('name', e.v->'name', 'type', CASE WHEN x.c IN (#$canonical) THEN x.c ELSE 'string' END)
+                jsonb_build_object('name', e.v->'name', 'type', #$canonical)
                 || CASE WHEN jsonb_typeof(e.v->'nullable') = 'boolean' THEN jsonb_build_object('nullable', e.v->'nullable') ELSE '{}'::jsonb END
                 ORDER BY e.ord)
-              FROM jsonb_array_elements((SELECT s FROM ok)) WITH ORDINALITY e(v, ord),
-              LATERAL (SELECT CASE e.v->>'type' WHEN 'number' THEN 'float' WHEN 'double' THEN 'float' WHEN 'long' THEN 'integer'
-                              WHEN 'date' THEN 'timestamp' ELSE e.v->>'type' END AS c) x), '[]'::jsonb) AS s)
+              FROM jsonb_array_elements((SELECT s FROM ok)) WITH ORDINALITY e(v, ord)), '[]'::jsonb) AS s)
             UPDATE pipelines p SET last_source_schema = CASE WHEN EXISTS (SELECT 1 FROM src) THEN (SELECT s FROM norm) ELSE '[]'::jsonb END
             WHERE p.id = ${id.value} AND (${anyOwner} OR p.owner_id = ${writerText}::uuid) AND (NOT EXISTS (SELECT 1 FROM src) OR EXISTS (SELECT 1 FROM ok)) """
     // the unknown-type WARN the parse of the stored column used to log (D8), from the elements the database reports (name and raw type only)

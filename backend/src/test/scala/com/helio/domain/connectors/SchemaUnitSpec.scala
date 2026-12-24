@@ -141,13 +141,14 @@ class SchemaUnitSpec extends AnyWordSpec with Matchers with ScalaFutures with Ei
       u.close()
     }
 
-    "refuse a second Sleeper-sized build while one Sleeper schema is held (the two-wide-roots busy cost), without building" in {
+    // HEL-2239 (own charges): the unit's own first schema is what leaves no room, so a retry could not help: too wide, where it used to say busy.
+    "refuse a second Sleeper-sized build while one Sleeper schema is held (two wide roots in one request) as too wide, without building" in {
       val p = pool(352)
       val u = unit(p)
       u.open().futureValue
       u.schemaCharge().around(cols, chars)(()).isRight shouldBe true
       var built = false
-      u.schemaCharge().around(cols, chars) { built = true }.left.value shouldBe SourceReadLimits.SourceRowsBusyMessage
+      u.schemaCharge().around(cols, chars) { built = true }.left.value shouldBe SchemaReadLimits.TooWideMessage
       built shouldBe false
       u.close()
     }

@@ -4,7 +4,7 @@ import com.helio.services.ServiceError
 import com.helio.services.dashboards.DashboardService
 import com.helio.services.pipelines.PipelineService
 import com.helio.services.sources.DataSourceService
-import com.helio.api.protocols.pipelines.{PipelineStepConfigCodec, PipelineSummaryResponse}
+import com.helio.api.protocols.pipelines.{PipelineStepConfigCodec, PipelineSummaryResponse, SchemaFieldResponse}
 import com.helio.api.protocols.workspace.{ResourceNode, ResourceOutputRef, WorkspaceResourceDetail, WorkspaceResourceSummary}
 import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, DataSource, DataSourceId, Output, OutputId, OutputKind, Page, PipelineId, WorkspaceResourceType}
 import com.helio.infrastructure.persistence.pipelines.OutputRepository
@@ -259,15 +259,17 @@ final class WorkspaceSearchService(
       rootDs       <- pipelineService.listRootDataSourceIdsInternalBatch(ids)
       rootIdOfStep <- pipelineService.rootIdsOfBatch(ids)
       steps        <- pipelineService.listByPipelineInternalBatch(ids)
-      entry        <- workspaceContextService.buildPipeline(summary, user, rootDs, rootIdOfStep, steps)
-      analyzed     <- pipelineService.analyze(pid, user).map(_.toOption).recover { case _ => None }
+      // HEL-2239: one read of the steps, shared by the entry and the nodes.
+      analyzed     <- workspaceContextService.contextSteps(user, Vector(pid)).map(_(pid))
+      entry        <- workspaceContextService.buildPipeline(summary, user, rootDs, rootIdOfStep, steps, Some(analyzed))
       outputs      <- outputRepo.listByPipelineInternal(pid)
       configs      <- outputRepo.findConfigsByIdsInternal(outputs.map(_.id.value))
     } yield {
       val ownSteps  = steps.getOrElse(pid, Vector.empty)
-      val schemaOf  = analyzed.map(_.steps.map(a => a.id -> a).toMap).getOrElse(Map.empty)
+      val schemaOf  = analyzed.steps.map(a => a.id -> a).toMap
       val rootOf    = rootIdOfStep.getOrElse(pid, Map.empty)
-      val ordered   = analyzed.map(_.steps.map(_.id)).getOrElse(ownSteps.map(_.id.value))
+      // Nothing could be read at all: the nodes are still listed, from the saved steps.
+      val ordered   = if (analyzed.stepsError.isDefined && analyzed.steps.isEmpty) ownSteps.map(_.id.value) else analyzed.steps.map(_.id)
       val byId      = ownSteps.map(st => st.id.value -> st).toMap
       val nodes = ordered.flatMap(byId.get).map { st =>
         val a = schemaOf.get(st.id.value)
@@ -278,7 +280,7 @@ final class WorkspaceSearchService(
           `type` = st.kind,
           config = SecretRedaction.redact(PipelineStepConfigCodec.encode(st).parseJson),
           disabled = !st.enabled,
-          outputSchema = a.map(_.outputSchema).getOrElse(Vector.empty),
+          outputSchema = a.map(_.outputColumns.map(f => SchemaFieldResponse(f.name, f.`type`))).getOrElse(Vector.empty),
           validationError = a.flatMap(_.validationError)
         )
       }

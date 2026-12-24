@@ -149,7 +149,7 @@ class SchemaJsonStreamSpec extends AnyWordSpec with Matchers with JsonProtocols 
     }
 
     "refuse a response whose marker is missing from the printed shell" in {
-      val broken = SchemaShell(JsObject("fields" -> JsArray.empty), Vector("helio-schema-absent" -> wide(2)))
+      val broken = SchemaShell(JsObject("fields" -> JsArray.empty), Vector("helio-schema-absent" -> SchemaShells.inferredList(wide(2))))
       an[IllegalStateException] should be thrownBy new SchemaJsonStream(broken).chunks.toVector
     }
   }

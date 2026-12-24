@@ -267,7 +267,7 @@ private[api] final class ApiRoutesTree(
                   // run before the inner route's own match/reject is known. Found via this
                   // ticket's own route-level test (`ApiRoutesPipelineRunGuardSpec`): an external
                   // wrap here made `analyze` -- never intentionally wrapped -- start 429ing too.
-                  new DataSourcePreviewRoutes(dataSourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, Some(csvUploadGate), sourceSampleService).routes,
+                  new DataSourcePreviewRoutes(dataSourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, Some(csvUploadGate), sourceSampleService, schemaUnits).routes,
                   new SourceRoutes(sourceService, authenticatedUser, schemaUnits).routes,
                   new SourcePreviewRoutes(sourceService, authenticatedUser, sourceFetchRateLimitDirective, pipelineRunGuardConfig.sourceFetchRateLimitPerWindow, schemaUnits).routes,
                   new ConnectorRoutes(authenticatedUser, featureGate).routes,
@@ -292,7 +292,7 @@ private[api] final class ApiRoutesTree(
                   // otherwise swallow the literal "context-details" segment as a pipeline id.
                   new PipelineContextDetailsRoutes(pipelineService, pipelineRunService, authenticatedUser).routes,
                   // HEL-1625: same shadowing reason as `context-details` above.
-                  new PipelineContextAnalyzeRoutes(pipelineService, authenticatedUser).routes,
+                  new PipelineContextAnalyzeRoutes(pipelineService, authenticatedUser, schemaUnits).routes,
                   // HEL-1630: `POST /api/pipelines/:id/draft-preview`; MUST precede PipelineRoutes for the same shadowing
                   // reason as above.
                   new DraftPreviewRoutes(draftPreviewService, authenticatedUser, draftPreviewRateLimitDirective, draftPreviewGate, draftPreviewConfig).routes,
@@ -315,7 +315,7 @@ private[api] final class ApiRoutesTree(
                   // HEL-413: brand-new `patch-sets/:id/undo` path (id = applicationId) — own
                   // route file since it's a path-segment id, unlike apply/preview's bare
                   // PatchSet-in-body shape; mount order relative to PatchSetRoutes is irrelevant.
-                  new PatchSetUndoRoutes(patchSetUndoService, authenticatedUser).routes,
+                  new PatchSetUndoRoutes(patchSetUndoService, authenticatedUser, schemaUnits).routes,
                   new PipelineRunSubmitRoutes(pipelineRunService, authenticatedUser).routes,
                   // HEL-1174: mounted BEFORE PipelineRunStatusRoutes so the literal "latest"
                   // path segment (runs/latest) is never shadowed by PipelineRunStatusRoutes'

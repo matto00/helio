@@ -1,13 +1,13 @@
 package com.helio.services.pipelines
 
 import com.helio.services.ServiceError
-import com.helio.services.sources.InlineSourceCleanup
+import com.helio.services.sources.{InlineSourceCleanup, StoredSchemaLists, StoredSchemaRef}
 import com.helio.api.http.RequestValidation
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineSummaryResponse}
 import com.helio.domain.connectors.SchemaUnit
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model.{AuthenticatedUser, DataSource, DataSourceId}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository
 import scala.collection.mutable.ArrayBuffer
 import scala.concurrent.{ExecutionContext, Future}
@@ -103,7 +103,7 @@ private[pipelines] final class PipelineCreateWrites(
               root.sourceId.map(_.trim) match {
                 case Some(sid) =>
                   // HEL-2238 D1: ownership only, no stored column list.
-                  dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).map {
+                  dataSourceRepo.findByIdOwned(DataSourceId(sid), user).map {
                     case None    => Left(ServiceError.NotFound(s"Data source not found: $sid"))
                     case Some(_) => Right(())
                   }
@@ -147,26 +147,35 @@ private[pipelines] final class PipelineCreateWrites(
               lookupOwnedRoots(dsIds, user).flatMap {
                 case Left(err) => Future.successful(Left(err))
                 case Right(dataSources) =>
-                  withRootSchemas(req, dataSources.map(_._1), written, user, unit)(rootSchemas => createTransactional(req, dataSources, rootSchemas, rootIndices, user, tag))
+                  withSchemas(req, dataSources.map(_._1), written, user, unit)((roots, secondary) => createTransactional(req, dataSources, roots, secondary, rootIndices, user, tag))
               }
           }
       }
     }
   }
 
-  /** HEL-2238 D2/D3: each root's column list, one per root in request order, for the Outputs' column check, which is all that consumes them: none for a
-   *  create without Outputs (steps or not). A root this request wrote uses its written list; every other root's stored list is read once under one claim
-   *  ([[StoredRootSchemas]]), held until `f`'s create completes. */
-  private def withRootSchemas[A](req: CreatePipelineRequest, dsIds: Vector[DataSourceId], written: Map[DataSourceId, Vector[SchemaField]], user: AuthenticatedUser, unit: SchemaUnit)(
-      f: Vector[Vector[SchemaField]] => Future[Either[ServiceError, A]]
+  /** HEL-2238 D2/D3: the column lists the Outputs' column check consumes (and nothing else does): each root's, one per root in request order, and each
+   *  join, union or lookup step's secondary source's. None for a create without Outputs (steps or not). A source this request wrote uses its written list;
+   *  every other list is read once, all under one claim ([[StoredSchemaLists]], HEL-2239: a second claim would be hold-and-wait), held until `f`'s create
+   *  completes. A secondary that is not there is absent, as in analyze. */
+  private def withSchemas[A](req: CreatePipelineRequest, dsIds: Vector[DataSourceId], written: Map[DataSourceId, Vector[SchemaField]], user: AuthenticatedUser, unit: SchemaUnit)(
+      f: (Vector[Vector[SchemaField]], Map[String, Vector[SchemaField]]) => Future[Either[ServiceError, A]]
   ): Future[Either[ServiceError, A]] =
-    if (req.outputs.isEmpty) f(dsIds.map(_ => Vector.empty))
-    else
-      storedRootSchemas.withLists(dsIds.filterNot(written.contains), user, unit, id => ServiceError.NotFound(s"Data source not found: ${id.value}")) { lists =>
-        f(dsIds.map(id => written.getOrElse(id, lists(id))))
+    if (req.outputs.isEmpty) f(dsIds.map(_ => Vector.empty), Map.empty)
+    else {
+      val owned = SchemaScope.Owned(user)
+      // HEL-1236: cross-referenced sources already passed `validateStepCrossOwnerRefs` (run by `checkedCreate`), so they are read by id alone.
+      val secondary = PipelineStepOwnership.secondarySourceIds(req.steps.map(s => s.`type` -> s.config.compactPrint))
+      val refs =
+        dsIds.filterNot(written.contains).map(id => StoredSchemaRef(id, owned, Some(ServiceError.NotFound(s"Data source not found: ${id.value}")))) ++
+          secondary.filterNot(written.contains).map(StoredSchemaRef(_, SchemaScope.Internal))
+      storedLists.withLists(refs, unit) { lists =>
+        val secondaryLists = secondary.flatMap(id => written.get(id).orElse(lists.get(id, SchemaScope.Internal)).filter(_.nonEmpty).map(id.value -> _))
+        f(dsIds.map(id => written.getOrElse(id, lists.get(id, owned).getOrElse(Vector.empty))), secondaryLists.toMap)
       }
+    }
 
-  private val storedRootSchemas = new StoredRootSchemas(dataSourceRepo)
+  private val storedLists = new StoredSchemaLists(dataSourceRepo)
 
   /** Root pass (b): resolves each root in request order via [[PipelineRootWrites.resolveOneRootSourceId]], recording the id of
    *  every inline source it creates in `created` (sequential, so no synchronization is needed). */
@@ -192,7 +201,7 @@ private[pipelines] final class PipelineCreateWrites(
       accF.flatMap {
         case Left(err) => Future.successful(Left(err))
         case Right(acc) =>
-          dataSourceRepo.findByIdOwnedWithoutSchema(dsId, user).map {
+          dataSourceRepo.findByIdOwned(dsId, user).map {
             case None     => Left(ServiceError.NotFound(s"Data source not found: ${dsId.value}"))
             case Some(ds) => Right(acc :+ ((dsId, ds)))
           }

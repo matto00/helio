@@ -38,7 +38,14 @@ class PipelineContextAnalyzeQueryCountSpec extends ContextAnalyzeApiFixture {
     "priv:select pipeline_roots(pipeline_id,id,data_source_id)", // PipelineLookupOps.listRootDataSourceIdsInternalBatch: each pipeline's roots
     "app:set_config",                                       // DataSourceReadOps.findByIdsOwned: ctx.withUserContext sets app.current_user_id
     "app:select data_sources(row)",                         // DataSourceReadOps.findByIdsOwned: the caller-owned root / upsert-target sources
-    "priv:select data_sources(row)"                         // DataSourceReadOps.findByIdsInternal: the join secondary sources (system context)
+    "priv:select data_sources(row)",                        // DataSourceReadOps.findByIdsInternal: the join secondary sources (system context)
+    // HEL-2239: those rows carry no column list; one set-based precount and one projected read per scope, whatever the number of sources.
+    "app:set_config",                                       // DataSourceStoredSchemaOps.storedSchemaSizes (the caller's scope)
+    "app:select data_sources(row)",                         // storedSchemaSizes: counts per source
+    "app:set_config",                                       // DataSourceStoredSchemaOps.readStoredSchemas (the caller's scope)
+    "app:select data_sources(row)",                         // readStoredSchemas: the projected entries
+    "priv:select data_sources(row)",                        // storedSchemaSizes (the secondaries, system context)
+    "priv:select data_sources(row)"                         // readStoredSchemas (the secondaries, system context)
   )
   private val ContextAnalyzeBound = ContextAnalyzeStatements.size
 

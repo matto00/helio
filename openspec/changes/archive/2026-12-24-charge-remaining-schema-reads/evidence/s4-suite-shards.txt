@@ -1,0 +1,8 @@
+shard-0.txt:[info] Tests: succeeded 1219, failed 0, canceled 4, ignored 0, pending 0
+shard-1.txt:[info] Tests: succeeded 1877, failed 0, canceled 2, ignored 0, pending 0
+shard-2.txt:[info] Tests: succeeded 1890, failed 0, canceled 4, ignored 0, pending 0
+shard-3.txt:[info] Tests: succeeded 1813, failed 0, canceled 3, ignored 0, pending 0
+shard-4.txt:[info] Tests: succeeded 2102, failed 0, canceled 2, ignored 0, pending 0
+shard-5.txt:[info] Tests: succeeded 2058, failed 0, canceled 2, ignored 0, pending 0
+shard-6.txt:[info] Tests: succeeded 2490, failed 0, canceled 4, ignored 0, pending 0
+shard-7.txt:[info] Tests: succeeded 1588, failed 0, canceled 4, ignored 0, pending 0

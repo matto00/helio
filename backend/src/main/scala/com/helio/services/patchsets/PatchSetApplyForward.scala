@@ -7,7 +7,8 @@ import com.helio.api.protocols.sources.DataSourceResponse
 import com.helio.api.protocols.patchsets.EditOutcome
 import com.helio.api.protocols.panels.PanelResponse
 import com.helio.domain.connectors.SchemaUnit
-import com.helio.domain.model.AuthenticatedUser
+import com.helio.domain.engine.SchemaField
+import com.helio.domain.model.{AuthenticatedUser, DataSourceId}
 import PatchSetApplyServiceJson._
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -27,7 +28,9 @@ private[services] object PatchSetApplyForward {
       edit: ResolvedEdit,
       user: AuthenticatedUser,
       services: PatchSetApplyServices,
-      unit: SchemaUnit
+      unit: SchemaUnit,
+      // HEL-2239: every list the set already holds, by source; a pipeline create takes them as written.
+      lists: Map[DataSourceId, Vector[SchemaField]]
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, EditOutcome]] =
     edit.action match {
 
@@ -61,7 +64,7 @@ private[services] object PatchSetApplyForward {
 
       case ResolvedAction.DataSourceUpdate(id, request, _) =>
         services.dataSourceService.update(id, request, user).map(_.map { ds =>
-          edit.toOutcome("applied", resultingState = Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(ds))))
+          edit.toOutcome("applied", resultingState = Some(PatchSetSourceStates.state(ds, edit.priorStateJson)))
         })
       case ResolvedAction.DataSourceDelete(id, _) =>
         // HEL-987: `.delete` now returns `Either[DataSourceDeleteError, Unit]` (the 409-conflict
@@ -71,7 +74,7 @@ private[services] object PatchSetApplyForward {
         services.dataSourceService.delete(id, user).map(_.left.map(_.err)).map(_.map(_ => edit.toOutcome("applied")))
       case ResolvedAction.DataSourceCreate(request) =>
         services.dataSourceService.createStatic(request, user).map(_.map { ds =>
-          edit.toOutcome("applied", newId = Some(ds.id.value), resultingState = Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(ds))))
+          edit.toOutcome("applied", newId = Some(ds.id.value), resultingState = Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(ds, ds.inferredSchema))))
         })
 
       // HEL-904 task 3.3: the `dataType` ResolvedAction cases (update/delete)
@@ -86,7 +89,8 @@ private[services] object PatchSetApplyForward {
       case ResolvedAction.PipelineDelete(id, _) =>
         services.pipelineService.delete(id, user).map(_.map(_ => edit.toOutcome("applied")))
       case ResolvedAction.PipelineCreate(request) =>
-        services.pipelineService.create(request, user, unit).map(_.map { summary =>
+        // HEL-2239: its roots' and secondaries' lists were held before the first write ([[PatchSetForwardLists]]): nothing is read or claimed here.
+        services.pipelineService.create(request, user, unit, lists).map(_.map { summary =>
           edit.toOutcome("applied", newId = Some(summary.id), resultingState = Some(pipelineSummaryResponseFormat.write(summary)))
         })
 

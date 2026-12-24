@@ -3,8 +3,9 @@ package com.helio.services.sources
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, DataSourceResponse, PatchDataSourceRequest, RestApiConfigPayload, SqlSourceConfigPayload, UpdateDataSourceRequest}
 import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnit, SqlRowsClaim}
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import com.helio.services.ServiceError
+import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.features.FeatureFlags
 import com.helio.services.audit.AuditService
 import com.helio.services.auth.AuthRefusal
@@ -41,6 +42,8 @@ final class SourceConfigEditService(
   import SourceConfigEditService._
 
   private val log = LoggerFactory.getLogger(classOf[SourceConfigEditService])
+
+  private val storedLists = new StoredSchemaLists(dataSourceRepo)
 
   def patch(id: DataSourceId, req: PatchDataSourceRequest, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
     req.config match {
@@ -152,14 +155,33 @@ final class SourceConfigEditService(
   }
 
   private def apply(plan: Plan, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] =
-    dataSourceRepo.update(plan.updated, user).flatMap {
-      case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
-      case Some(saved) =>
-        recordAudit(saved, plan.changed, user)
-        clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user, unit) else Future.successful(plain(saved))).map(Right(_))
+    // HEL-2239 D6: an edit that cannot change the list answers with it, so it is claimed before anything is saved (a refusal saves nothing). One that
+    // re-reads the source takes no claim here: the previous list is read only if the re-read saves no new one.
+    (if (plan.shaping) Future.successful(Right(None))
+     else storedLists.held(plan.updated, SchemaScope.Owned(user), unit).map(_.map(Some(_)))).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(held) =>
+        dataSourceRepo.update(plan.updated, user).flatMap {
+          case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+          case Some(updated) =>
+            val saved = held.fold(updated)(h => DataSourceColumns.attach(updated, h.inferredSchema))
+            recordAudit(saved, plan.changed, user)
+            clearWarning(saved, plan).flatMap(_ => if (plan.shaping) reinfer(saved, plan.updated.updatedAt, user, unit) else Future.successful(Right(plain(saved))))
+        }
     }
 
-  private def plain(saved: DataSource): CreateSourceResponse = CreateSourceResponse(DataSourceResponse.fromDomain(saved), None, None)
+  /** The saved source with the list it had before the edit, for an answer whose re-read saved no new one. The inference's charge is given back first
+   *  (its list is gone). Within the ordinary size this never fails; a wider list the pool has no room for says that the edit was saved. */
+  private def previousList(saved: DataSource, user: AuthenticatedUser, unit: SchemaUnit): Future[DataSource] = {
+    unit.releaseSchemaCharges()
+    storedLists.held(saved, SchemaScope.Owned(user), unit).map {
+      case Right(withColumns)                 => withColumns
+      case Left(gone: ServiceError.NotFound)  => throw new PreviousListRefused(gone)
+      case Left(_) => throw new PreviousListRefused(ServiceError.ServiceUnavailable(SavedButListUnavailableMessage, SourceReadLimits.BusyRetryAfterSeconds))
+    }
+  }
+
+  private def plain(saved: DataSource): CreateSourceResponse = CreateSourceResponse(DataSourceResponse.fromDomain(saved, saved.inferredSchema), None, None)
 
   /** D5: a changed `pagination` or `rowCap` clears the stored paging warning and stamps the edit instant, so a read that finished BEFORE
    *  the edit cannot restore it even when written after. Two writes, not one transaction: a failure here only leaves a stale warning
@@ -172,18 +194,22 @@ final class SourceConfigEditService(
       }
 
   /** D3: the create path's own envelope, no overrides. A `Left` is already `fetchError`; an exception becomes one too. */
-  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit): Future[CreateSourceResponse] =
+  private def reinfer(saved: DataSource, now: Instant, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, CreateSourceResponse]] = {
+    val previous = Some(() => previousList(saved, user, unit))
     Future.unit.flatMap { _ =>
       saved match {
-        case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit)
-        case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim))
+        case r: RestSource => CreateSourceEnvelope.buildRest(connector, r.config, r, now, dataSourceRepo, user, unit, previous = previous)
+        case s: SqlSource  => CreateSourceEnvelope.buildSql(s.config, s, now, dataSourceRepo, user, sqlResolveHost, sqlIsBlocked, unit.sqlRowsClaimOr(sqlRowsClaim), previous)
         case other         => Future.successful(plain(other))
       }
-    }.recover {
-      case NonFatal(e) =>
+    }.recoverWith {
+      case NonFatal(e) if !e.isInstanceOf[PreviousListRefused] =>
         log.warn(s"re-inference after a config edit failed for source ${saved.id.value}: ${e.getClass.getSimpleName}")
-        CreateSourceResponse(DataSourceResponse.fromDomain(saved), None, Some("The source could not be read after the edit; the previous schema was kept"))
-    }
+        previousList(saved, user, unit).map { kept =>
+          CreateSourceResponse(DataSourceResponse.fromDomain(kept, kept.inferredSchema), None, Some("The source could not be read after the edit; the previous schema was kept"))
+        }
+    }.map(Right(_): Either[ServiceError, CreateSourceResponse]).recover { case refused: PreviousListRefused => Left(refused.error) }
+  }
 
   /** Key NAMES only, never values (design.md D6). */
   private def recordAudit(saved: DataSource, changed: Vector[String], user: AuthenticatedUser): Unit =
@@ -193,6 +219,12 @@ final class SourceConfigEditService(
 
 object SourceConfigEditService {
   private final case class Plan(updated: DataSource, changed: Vector[String], shaping: Boolean, clearsWarning: Boolean)
+
+  /** HEL-2239 D6: the answer to a saved edit whose column list cannot be held right now. */
+  val SavedButListUnavailableMessage: String =
+    "Your edit was saved, but the server is too busy to load this source's column list. Reload the source to see it."
+
+  private final class PreviousListRefused(val error: ServiceError) extends RuntimeException(error.message)
 
   private val RestEditable: Set[String] =
     Set("pagination", "rateLimit", "rowCap", "maxResponseBytes", "endpoint", "method", "queryParams", "headers", "body", "bodyContentType", "rootSelector", "parameters", "rowShape")

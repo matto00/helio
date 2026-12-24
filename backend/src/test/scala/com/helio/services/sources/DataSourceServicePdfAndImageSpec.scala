@@ -8,7 +8,7 @@ import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.server.Directives._
 import com.helio.api.protocols.sources.UpdateDataSourceRequest
 import com.helio.domain.model._
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import org.scalatest.BeforeAndAfterAll
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
@@ -34,7 +34,7 @@ class DataSourceServicePdfAndImageSpec
       result.isRight shouldBe true
       val src = result.toOption.get
       src.kind shouldBe "pdf"
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "pageNumber", "pageCount", "characterCount")
       schema.find(_.name == "content").map(_.`type`) shouldBe Some("string-body")
@@ -91,7 +91,7 @@ class DataSourceServicePdfAndImageSpec
         case p: PdfSource => p.config.sourceUrl shouldBe Some(url)
         case other        => fail(s"expected PdfSource, got: $other")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(result.toOption.get.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, result.toOption.get.id)(system.dispatcher))
       schema.map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "pageNumber", "pageCount", "characterCount")
     }
@@ -133,7 +133,7 @@ class DataSourceServicePdfAndImageSpec
 
       val result = await(service.refresh(src.id, None, user))
       result.isRight shouldBe true
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
     }
 
     "re-fetch the URL for a URL-created pdf source and overwrite the stored file" in {
@@ -186,7 +186,7 @@ class DataSourceServicePdfAndImageSpec
       result.isRight shouldBe true
       val src = result.toOption.get
       src.kind shouldBe "image"
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.map(_.name) should contain allOf ("content", "filename", "sizeBytes", "width", "height", "mimeType")
       schema.find(_.name == "content").map(_.`type`) shouldBe Some("binary-ref")
       schema.find(_.name == "width").map(_.`type`)   shouldBe Some("integer")
@@ -254,7 +254,7 @@ class DataSourceServicePdfAndImageSpec
         case i: ImageSource => i.config.sourceUrl shouldBe Some(url)
         case other          => fail(s"expected ImageSource, got: $other")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(result.toOption.get.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, result.toOption.get.id)(system.dispatcher))
       schema.map(_.name) should contain allOf ("content", "filename", "sizeBytes", "width", "height", "mimeType")
     }
 
@@ -316,7 +316,7 @@ class DataSourceServicePdfAndImageSpec
 
       val result = await(service.refresh(src.id, None, user))
       result.isRight shouldBe true
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
     }
 
     "re-fetch the URL for a URL-created image source and overwrite the stored file" in {

@@ -15,7 +15,7 @@ import com.helio.services.auth.{AuthRefusalKind, EncryptedSecretBackend, EnvMast
 import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenWiring}
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.FeatureFlagTestSupport
+import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -220,14 +220,14 @@ class FeatureFlagSheetsReadSpec extends AnyWordSpec with Matchers with BeforeAnd
       val created = createSource(on, c, ownerTier, "Existing").toOption.get
       created.fetchError shouldBe None
       val id     = DataSourceId(created.source.id)
-      val before = await(dataSourceRepo.findByIdInternal(id)).get.inferredSchema
+      val before = await(StoredColumns.of(dataSourceRepo, id))
       before should not be empty
 
       googleCalls.clear(); stub.reset()
       val refreshed = await(off.sourceService.refresh(id, ownerTier))
       refreshed.left.toOption.get.message should include("Google Sheets is turned off for this account. The source and its data are kept.")
       noGoogleContact()
-      await(dataSourceRepo.findByIdInternal(id)).get.inferredSchema shouldBe before
+      await(StoredColumns.of(dataSourceRepo, id)) shouldBe before
     }
 
     "refuse a preview the same way" in {

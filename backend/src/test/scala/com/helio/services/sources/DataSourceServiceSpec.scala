@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
+import com.helio.testsupport.StoredColumns
 import com.helio.services.ServiceError
 import com.helio.services.sources.DataSourceService
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -35,7 +36,7 @@ class DataSourceServiceSpec
       val result = await(service.refresh(src.id, None, user))
 
       result.isRight shouldBe true
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.map(_.name) should contain allOf ("a", "b")
     }
 
@@ -43,7 +44,7 @@ class DataSourceServiceSpec
     "persist the refreshed nullability (a column that gained a blank becomes nullable)" in {
       cleanDb()
       val src = createCsvSource("id,score\n1,5\n2,6\n")
-      await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema.map(f => f.name -> f.nullable) shouldBe
+      await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher)).map(f => f.name -> f.nullable) shouldBe
         Vector("id" -> Some(false), "score" -> Some(false))
       src match {
         case c: CsvSource => await(fileSystem.write(c.config.path, "id,score\n1,5\n2,\n".getBytes(StandardCharsets.UTF_8)))
@@ -52,7 +53,7 @@ class DataSourceServiceSpec
 
       await(service.refresh(src.id, None, user)).isRight shouldBe true
 
-      await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema.map(f => f.name -> f.nullable) shouldBe
+      await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher)).map(f => f.name -> f.nullable) shouldBe
         Vector("id" -> Some(false), "score" -> Some(true))
     }
 
@@ -62,12 +63,12 @@ class DataSourceServiceSpec
       cleanDb()
       val src = createCsvSource("col1,col2\n1,2")
       await(dataSourceRepo.upsertInferredSchema(src.id, Vector.empty, Instant.now(), user))
-      await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema shouldBe empty
+      await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher)) shouldBe empty
 
       val result = await(service.refresh(src.id, None, user))
 
       result.isRight shouldBe true
-      val recreated = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val recreated = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       recreated.map(_.name) should contain allOf ("col1", "col2")
     }
 
@@ -121,7 +122,7 @@ class DataSourceServiceSpec
         case Right(s) => s
         case Left(e)  => fail(s"createCsv failed: $e")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.find(_.name == "count").map(_.`type`) shouldBe Some("string")
     }
 
@@ -137,7 +138,7 @@ class DataSourceServiceSpec
       // displayName isn't projected onto SchemaField (design.md: SchemaInferenceFacade.
       // toSchemaFields drops it) -- this asserts the override still applies without erroring,
       // which is the behavior this test protects.
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.find(_.name == "count").map(_.`type`) shouldBe Some("string")
     }
   }
@@ -165,7 +166,7 @@ class DataSourceServiceSpec
         case Right(s) => s
         case Left(e)  => fail(s"createStatic failed: $e")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.find(_.name == "amount").map(_.`type`) shouldBe Some("float")
       schema.find(_.name == "count").map(_.`type`) shouldBe Some("float")
       schema.find(_.name == "createdAt").map(_.`type`) shouldBe Some("string")
@@ -189,7 +190,7 @@ class DataSourceServiceSpec
         case Right(s) => s
         case Left(e)  => fail(s"createStatic failed: $e")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.find(_.name == "amount").map(_.`type`) shouldBe Some("float")
       schema.find(_.name == "count").map(_.`type`) shouldBe Some("integer")
       schema.find(_.name == "createdAt").map(_.`type`) shouldBe Some("timestamp")

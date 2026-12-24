@@ -13,6 +13,7 @@ import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.StoredColumns
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
@@ -88,9 +89,15 @@ class RunRootReadAndBaselineSpec extends AnyWordSpec with Matchers with BeforeAn
     await(db.run(sqlu"""UPDATE pipelines SET last_source_schema = '[{"name":"old","type":"string"}]'::jsonb WHERE id = $pid"""))
   }
 
+  // HEL-2239 D1: the row reads carry no list, so the old path's whole read is the row read plus the column through the same mapper.
+  private def fullRead(sid: String): Future[Option[DataSource]] =
+    dsRepo.findByIdInternal(DataSourceId(sid)).flatMap(StoredColumns.attach(dsRepo, _))
+  private def fullOwnerRead(sid: String): Future[Option[DataSource]] =
+    dsRepo.findByIdOwnedByInternal(DataSourceId(sid), ownerId).flatMap(StoredColumns.attach(dsRepo, _))
+
   /** The path the SQL statement replaces (RunSucceededWritesChain.baselineUpsert before HEL-2215). */
   private def baselineToday(pid: String, sid: String, ownerRun: Boolean): Unit = {
-    val write = dsRepo.findByIdOwnedByInternal(DataSourceId(sid), ownerId)
+    val write = fullOwnerRead(sid)
       .map(_.map(_.inferredSchema).getOrElse(Vector.empty))
       .flatMap { schema =>
         val json = schema.toJson.compactPrint
@@ -194,8 +201,8 @@ class RunRootReadAndBaselineSpec extends AnyWordSpec with Matchers with BeforeAn
         val pid = seedPipeline()
         // before: today's two parses of the stored column (the root read, then the baseline's owner-visible read)
         val today = captured {
-          await(dsRepo.findByIdInternal(DataSourceId(sid)))
-          await(dsRepo.findByIdOwnedByInternal(DataSourceId(sid), ownerId))
+          await(fullRead(sid))
+          await(fullOwnerRead(sid))
         }
         // after: the projection read and the SQL copy, which return only the offending elements' name and raw type
         val after = captured {
@@ -211,8 +218,8 @@ class RunRootReadAndBaselineSpec extends AnyWordSpec with Matchers with BeforeAn
   "the run's root read" should {
     "carry no stored column list and every other field as a full read gives it" in {
       val sid  = seedSource("""[{"name":"a","type":"string"},{"name":"b","type":"integer"}]""")
-      val full = await(dsRepo.findByIdInternal(DataSourceId(sid))).get
-      val run  = await(dsRepo.findByIdForRunInternal(DataSourceId(sid))).get
+      val full = await(fullRead(sid)).get
+      val run = await(dsRepo.findByIdForRunInternal(DataSourceId(sid))).get
       run.inferredSchema shouldBe empty
       full.inferredSchema should not be empty
       (run match { case r: RestSource => r.copy(inferredSchema = Vector.empty); case other => other }) shouldBe
@@ -231,7 +238,7 @@ class RunRootReadAndBaselineSpec extends AnyWordSpec with Matchers with BeforeAn
     ).foreach { bad =>
       s"still fail as today for a stored column that does not parse: $bad" in {
         val sid      = seedSource(bad)
-        val todayErr = Try(await(dsRepo.findByIdInternal(DataSourceId(sid)))).failed.get
+        val todayErr = Try(await(fullRead(sid))).failed.get
         val runErr   = Try(await(dsRepo.findByIdForRunInternal(DataSourceId(sid)))).failed.get
         runErr.getClass shouldBe todayErr.getClass
         runErr.getMessage shouldBe todayErr.getMessage

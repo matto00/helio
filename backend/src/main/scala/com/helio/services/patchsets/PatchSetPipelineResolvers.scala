@@ -3,8 +3,10 @@ package com.helio.services.patchsets
 import com.helio.services.ServiceError
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, PipelineRootSummaryResponse, PipelineSummaryResponse}
 import com.helio.api.protocols.patchsets.Edit
-import com.helio.services.pipelines.{PipelineCreateDryRun, PipelineRootDryRun, PipelineRootWrites}
-import com.helio.domain.connectors.SchemaUnit
+import com.helio.services.pipelines.{PipelineCreateDryRun, PipelineRootDryRun, PipelineRootWrites, PipelineStepOwnership}
+import com.helio.domain.connectors.{SchemaUnit, SqlConnectorDriver}
+import com.helio.domain.engine.SchemaReadLimits
+import com.helio.services.sources.HeldColumns
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, DataSourceKind, PipelineId}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository.PipelineSummary
 import PatchSetApplyServiceJson._
@@ -93,7 +95,8 @@ private[patchsets] object PatchSetPipelineResolvers {
       index: Int,
       user: AuthenticatedUser,
       ctx: PatchSetApplyContext,
-      unit: SchemaUnit
+      unit: SchemaUnit,
+      held: HeldColumns
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     decodeCreatePatch[CreatePipelineRequest](edit, index) match {
       case Left(err) => Future.successful(Left(err))
@@ -122,7 +125,7 @@ private[patchsets] object PatchSetPipelineResolvers {
                   root.sourceId.map(_.trim) match {
                     case Some(sid) =>
                       // HEL-2238 D1: ownership only, no stored column list.
-                      ctx.dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sid), user).flatMap {
+                      ctx.dataSourceRepo.findByIdOwned(DataSourceId(sid), user).flatMap {
                         case None    => Future.successful(Left(ServiceError.NotFound(s"data source not found: $sid")))
                         case Some(_) => rootsLoop(rest)
                       }
@@ -143,8 +146,13 @@ private[patchsets] object PatchSetPipelineResolvers {
                 }
             }
           }
+          // HEL-2239: an inline SQL root's read claims rows of its own, beside whatever the set holds by then. Known from the request alone.
+          def sqlClaim: Long = request.roots.map(rootSpec).collect { case PipelineRootDryRun.Spec.Sql(_, config) =>
+            math.min(SqlConnectorDriver.schemaReadClaimBytes(config.dialect), unit.capacity)
+          }.maxOption.getOrElse(0L)
           def rootSchemas(): Future[Either[ServiceError, Vector[PipelineRootDryRun.Root]]] =
-            request.roots.zipWithIndex.foldLeft(Future.successful[Either[ServiceError, Vector[PipelineRootDryRun.Root]]](Right(Vector.empty))) {
+            if (unit.heldBytes + sqlClaim > unit.capacity) Future.successful(Left(PatchSetForwardLists.tooWide))
+            else request.roots.zipWithIndex.foldLeft(Future.successful[Either[ServiceError, Vector[PipelineRootDryRun.Root]]](Right(Vector.empty))) {
               case (acc, (root, i)) =>
                 acc.flatMap {
                   case Left(err) => Future.successful(Left(err))
@@ -152,7 +160,19 @@ private[patchsets] object PatchSetPipelineResolvers {
                     ctx.rootDryRun.rootSchema(rootSpec(root), s"roots[$i]", user, unit, ctx.chargeFetches, "data source not found", ServiceError.UnprocessableEntity("inline csv sources are not supported for pipeline roots")).map(_.map(done :+ _))
                 }
             }
-          val checked: Future[Either[ServiceError, Unit]] =
+          // HEL-2239: an inline REST root's create charges the build of its list, keeps the list, and holds a save beside it while writing.
+          def inlineCost(roots: Vector[PipelineRootDryRun.Root]): InlineRootCost = {
+            val rest = request.roots.map(rootSpec).zip(roots).collect { case (_: PipelineRootDryRun.Spec.Rest, root) =>
+              val chars = root.schema.iterator.map(_.name.length.toLong).sum
+              val held  = SchemaReadLimits.heldBytes(root.schema.size, chars)
+              held -> math.max(SchemaReadLimits.buildBytes(root.schema.size, chars) - held, SchemaReadLimits.saveBytes(root.schema.size, chars))
+            }
+            InlineRootCost(kept = rest.map(_._1).sum, brief = (sqlClaim +: rest.map(_._2)).max)
+          }
+          // A fetch refused for width leaves no columns to check against: the set could not hold them, which is the set's refusal, not the Output's.
+          def refusedForWidth(roots: Vector[PipelineRootDryRun.Root]): Boolean =
+            request.outputs.nonEmpty && roots.exists(_.fetchError.exists(_.contains(SchemaReadLimits.TooWideMessage)))
+          val checked: Future[Either[ServiceError, InlineRootCost]] =
             rootsLoop(request.roots.toList).flatMap {
               case Left(err) => Future.successful(Left(err))
               case Right(()) =>
@@ -163,21 +183,26 @@ private[patchsets] object PatchSetPipelineResolvers {
                   // It runs now, discarding the schemas. Apply (`chargeFetches = false`) keeps skipping it: `PipelineService.create` re-runs those
                   // checks authoritatively before it writes, and re-running them here would add a second live rest/sql fetch to every apply. A
                   // fetch failure alone does not reject (apply records an unrunnable run).
-                  case Right(None) => if (ctx.chargeFetches) rootSchemas().map(_.map(_ => ())) else Future.successful(Right(()))
+                  case Right(None) =>
+                    val cost = InlineRootCost(kept = 0L, brief = sqlClaim)
+                    if (ctx.chargeFetches) rootSchemas().map(_.map(_ => cost)) else Future.successful(Right(cost))
                   case Right(Some(indices)) =>
                     rootSchemas().flatMap {
                       case Left(err)    => Future.successful(Left(err))
+                      case Right(roots) if refusedForWidth(roots) => Future.successful(Left(PatchSetForwardLists.tooWide))
                       case Right(roots) =>
                         // HEL-2238 D2: an existing root's stored list is read (once, under one claim) only for Outputs; the claim ends with the check.
-                        ctx.rootDryRun.withStoredLists(request.roots.map(rootSpec), roots, request.outputs.nonEmpty, user, unit, _ => ServiceError.NotFound("data source not found")) { filled =>
-                          dryRun.checkOutputs(request, indices, filled.map(_.schema), filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                        ctx.rootDryRun.withStoredLists(request.roots.map(rootSpec), roots, PipelineStepOwnership.secondarySourceIds(request.steps.map(s => s.`type` -> s.config.compactPrint)),
+                          request.outputs.nonEmpty, user, unit, _ => ServiceError.NotFound("data source not found"), held) { (filled, secondary) =>
+                          Future.successful(dryRun.checkOutputs(request, indices, filled.map(_.schema), secondary, filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap)
+                            .map(_ => inlineCost(roots)))
                         }
                     }
                 }
             }
           checked.map {
             case Left(err) => Left(prefixedWithEdit(index, err))
-            case Right(()) => Right(ResolvedEdit(index, "pipeline", "create", None, ResolvedAction.PipelineCreate(request)))
+            case Right(inline) => Right(ResolvedEdit(index, "pipeline", "create", None, ResolvedAction.PipelineCreate(request), inlineCost = inline))
           }
         }
     }

@@ -4,7 +4,7 @@ import com.helio.api.protocols.sources.{CreateSourceResponse, PatchDataSourceReq
 import com.helio.domain.connectors.{ConnectorResolveContext, PagingEarlyStop, RestApiConnectorDriver}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
-import com.helio.testsupport.PagingRunHarness
+import com.helio.testsupport.{PagingRunHarness, StoredColumns}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -26,7 +26,7 @@ class SourceConfigEditReinferSpec extends AnyWordSpec with Matchers with PagingR
   private def patch(id: DataSourceId, cfg: String, svc: SourceService = sourceService): CreateSourceResponse =
     await(svc.configEdit.patch(id, PatchDataSourceRequest(None, Some(cfg.parseJson.asJsObject)), dummyUser)).toOption.get
 
-  private def stored(id: DataSourceId): RestSource = await(dataSourceRepo.findByIdInternal(id)).get.asInstanceOf[RestSource]
+  private def stored(id: DataSourceId): RestSource = await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(id)))).get.asInstanceOf[RestSource]
   private def schemaOf(id: DataSourceId): Map[String, String] = stored(id).inferredSchema.map(f => f.name -> f.`type`).toMap
   private val stop = PagingEarlyStop(PagingEarlyStop.PageSizeClamped, 2, Some(4), Some(2))
 

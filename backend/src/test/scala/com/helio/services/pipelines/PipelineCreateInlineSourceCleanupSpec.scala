@@ -6,7 +6,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository, PipelineStepRepository}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope, StoredSchemaSize}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.sources.{DataSourceService, SourceService}
@@ -44,8 +44,9 @@ class PipelineCreateInlineSourceCleanupSpec extends AnyWordSpec with Matchers wi
   private final class FaultyDataSourceRepository(ctx: DbContext) extends DataSourceRepository(ctx) {
     @volatile var failFindInternal = false
     @volatile var failDelete       = false
-    override def findByIdInternal(id: DataSourceId): Future[Option[DataSource]] =
-      if (failFindInternal) Future.failed(new IllegalStateException("boom: findByIdInternal")) else super.findByIdInternal(id)
+    // HEL-2239: the secondary's column list is read by the set-based reads in the internal scope; the precount is the first of them.
+    override def storedSchemaSizes(ids: Set[DataSourceId], scope: SchemaScope): Future[Map[DataSourceId, StoredSchemaSize]] =
+      if (failFindInternal && scope == SchemaScope.Internal) Future.failed(new IllegalStateException("boom: secondary read")) else super.storedSchemaSizes(ids, scope)
     override def delete(id: DataSourceId, user: AuthenticatedUser): Future[Boolean] =
       if (failDelete) Future.failed(new IllegalStateException("boom: delete")) else super.delete(id, user)
   }
@@ -107,7 +108,7 @@ class PipelineCreateInlineSourceCleanupSpec extends AnyWordSpec with Matchers wi
     await(dataSourceRepo.insert(source, owner)).id
   }
 
-  /** A join step with a source-kind secondary (join/union/lookup -- see `secondarySourceIdOf`; a union step now takes this path too, HEL-1520): forces `resolveSecondarySourceSchemas` to call `findByIdInternal`. */
+  /** A join step with a source-kind secondary (join/union/lookup -- see `secondarySourceIdOf`; a union step now takes this path too, HEL-1520): forces the create to read the secondary's column list. */
   private def joinStep(secondary: DataSourceId) = CreatePipelineTransactionalStepRequest(
     "j", "join",
     JsObject("secondaryInput" -> JsObject("kind" -> JsString("source"), "dataSourceId" -> JsString(secondary.value)), "joinKey" -> JsString("amount"), "joinType" -> JsString("inner"))
@@ -124,7 +125,7 @@ class PipelineCreateInlineSourceCleanupSpec extends AnyWordSpec with Matchers wi
       val outcome = Try(await(service.create(CreatePipelineRequest("p", Vector(inlineRoot()), steps = Vector(joinStep(secondary)), outputs = Vector(out)), owner)))
       dataSourceRepo.failFindInternal = false
       val thrown = outcome.failed.getOrElse(fail(s"expected a failed Future, got $outcome"))
-      thrown.getMessage shouldBe "boom: findByIdInternal"
+      thrown.getMessage shouldBe "boom: secondary read"
       ownedSourceCount() shouldBe before
     }
 

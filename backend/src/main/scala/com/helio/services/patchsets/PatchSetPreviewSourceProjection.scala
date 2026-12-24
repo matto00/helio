@@ -15,7 +15,7 @@ private[patchsets] object PatchSetPreviewSourceProjection {
    *  `DataSourceUpdate` inverse-request composition style -- `updatedAt` is
    *  deliberately left at `prior`'s value (design.md D3's timestamp
    *  exclusion). */
-  private[patchsets] def dataSourceUpdateAfter(request: UpdateDataSourceRequest, prior: DataSource): (JsValue, DataSource) = {
+  private[patchsets] def dataSourceUpdateAfter(request: UpdateDataSourceRequest, prior: DataSource, priorState: Option[JsValue]): (JsValue, DataSource) = {
     val newName = request.name.map(_.trim).getOrElse(prior.name)
     val updated = prior match {
       case c: CsvSource    => c.copy(name = newName)
@@ -29,7 +29,7 @@ private[patchsets] object PatchSetPreviewSourceProjection {
       case p: PdfSource    => p.copy(name = newName)
       case i: ImageSource  => i.copy(name = newName)
     }
-    (dataSourceResponseFormat.write(DataSourceResponse.fromDomain(updated)), updated)
+    (PatchSetSourceStates.state(updated, priorState), updated)
   }
 
   private[patchsets] def dataSourceCreateAfter(request: StaticDataSourceRequest, user: AuthenticatedUser): JsValue = {
@@ -42,6 +42,6 @@ private[patchsets] object PatchSetPreviewSourceProjection {
       updatedAt = now,
       tag       = request.tag
     )
-    dataSourceResponseFormat.write(DataSourceResponse.fromDomain(source))
+    dataSourceResponseFormat.write(DataSourceResponse.fromDomain(source, source.inferredSchema))
   }
 }

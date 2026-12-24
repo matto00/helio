@@ -307,7 +307,8 @@ object PipelineAnalyzeService {
   def analyzeNodes(
       steps:                   Vector[NodeStepInput],
       sourceSchemasByRoot:     Map[String, Vector[SchemaField]],
-      secondarySourceSchemas:  Map[String, Vector[SchemaField]] = Map.empty
+      secondarySourceSchemas:  Map[String, Vector[SchemaField]] = Map.empty,
+      meter:                   ProjectionMeter = ProjectionMeter.Unmetered
   ): Map[String, AnalyzedStep] = {
     val results = mutable.LinkedHashMap.empty[String, AnalyzedStep]
 
@@ -331,7 +332,7 @@ object PipelineAnalyzeService {
       // disabled-node handling, design.md Decision 7 / HEL-905).
       val (output, err) =
         if (!step.enabled) (inputSchema, None)
-        else checkEnabledStep(step.op, step.config, inputSchema, secondarySchema)
+        else meter.node(step.op, inputSchema)(checkEnabledStep(step.op, step.config, inputSchema, secondarySchema))
       results(step.id) = AnalyzedStep(
         id              = step.id,
         position        = step.position,

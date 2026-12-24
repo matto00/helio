@@ -1,0 +1,4 @@
+== START AFTER-stage3 analyze1-newbaseline: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 analyze1-newbaseline: 1 full analyze, narrow baseline before a Sleeper-sized list
+  request 1: status=200 bytes=177312481 ms=6254
+  peak live above baseline 110.1 MiB (baseline 613.2 MiB); highest used heap seen 1217 MiB of 1536 (other live data 256 MiB)

@@ -1,7 +1,9 @@
 package com.helio.api.routes.sources
 
 import com.helio.api.http.{CsvUploadGate, RateLimitDirective}
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{SchemaResponse, SchemaShells, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
+import com.helio.domain.connectors.SchemaUnits
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{Multipart, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.{Directive0, Directives}
@@ -32,7 +34,9 @@ final class DataSourcePreviewRoutes(
     rateLimitPerWindow: Int = 0,
     uploadGate: Option[CsvUploadGate] = None,
     // HEL-1628: null in fixtures that predate the sample endpoint; the route is then simply not mounted.
-    sampleService: SourceSampleService = null
+    sampleService: SourceSampleService = null,
+    // HEL-2239: the unit a refresh's previous list is claimed on (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -55,12 +59,16 @@ final class DataSourcePreviewRoutes(
             // Try the static unmarshaller first; on rejection fall through to
             // the bodyless CSV path. The service decides what to do based on
             // the source type and whether a body was provided.
-            concat(
-              entity(as[StaticDataPayload]) { payload =>
-                ServiceResponse.run(dataSourceService.refresh(sourceId, Some(payload), user))(DataSourceResponse.fromDomain)
-              },
-              ServiceResponse.run(dataSourceService.refresh(sourceId, None, user))(DataSourceResponse.fromDomain)
-            )
+            // HEL-2239 D6: the answer carries the list; it is streamed and the unit that holds it is kept until the bytes are written.
+            schemaHold(schemaUnits, user.id.value) { unit =>
+              def refreshed(payload: Option[StaticDataPayload]) =
+                ServiceResponse.run(dataSourceService.refresh(sourceId, payload, user, unit))(ds =>
+                  SchemaResponse(StatusCodes.OK, SchemaShells.source(DataSourceResponse.fromDomain(ds, ds.inferredSchema))))
+              concat(
+                entity(as[StaticDataPayload])(payload => refreshed(Some(payload))),
+                refreshed(None)
+              )
+            }
           }
         },
         path(DataSourceIdSegment / "preview") { sourceId =>

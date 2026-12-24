@@ -4,7 +4,7 @@ import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.engine.{SchemaReadLimits, SourceReadLimits}
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, UserId}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
-import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, StoredSchemaRead}
+import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, SchemaScope, StoredSchemaRead}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.testkit.RouteTestTimeout
@@ -79,12 +79,16 @@ class StoredRootHeapSpec extends PipelineApplyProposalSpecBase {
     val id   = seedStoredSchemaSource("heap-projected", cols.toInt, nameLength = len.toInt)
     val repo = new DataSourceRepository(systemDb)(system.dispatcher)
     val user = AuthenticatedUser(UserId(userId))
-    val size = Await.result(repo.storedSchemaSizeOwned(DataSourceId(id), user), 5.minutes).getOrElse(fail("seed missing"))
+    val scope = SchemaScope.Owned(user)
+    val size = Await.result(repo.storedSchemaSizes(Set(DataSourceId(id)), scope), 5.minutes).getOrElse(DataSourceId(id), fail("seed missing"))
     val claim = SchemaReadLimits.heldBytes(size.columns, size.nameChars)
     val other = Array.fill(256)(new Array[Byte](1 << 20))
     val before = stable()
-    val (read, high) = peak { () => Await.result(repo.readStoredSchemaProjectedOwned(DataSourceId(id), user, size.columns, size.nameChars), 10.minutes) }
-    val fields = read.collect { case StoredSchemaRead.Fields(f) => f.size }
+    val (read, high) = peak { () => Await.result(repo.readStoredSchemas(scope, Map(DataSourceId(id) -> size)), 10.minutes) }
+    val fields = read match {
+      case StoredSchemaRead.Lists(lists) => lists.get(DataSourceId(id)).map(_.size)
+      case StoredSchemaRead.Grew         => None
+    }
     append(s"RESULT $label ${scenario.get}: columns=${size.columns} nameChars=${size.nameChars} read=${fields.getOrElse(-1)} fields; peak above baseline ${mib(high - before)} MiB; " +
       f"claim (heldBytes of the counts) ${mib(claim)} MiB; ratio ${(high - before).toDouble / claim}%.2f; fits at 1.10: ${(high - before) * 1.10 <= claim}; other live data ${other.length} MiB")
     fields shouldBe Some(size.columns)

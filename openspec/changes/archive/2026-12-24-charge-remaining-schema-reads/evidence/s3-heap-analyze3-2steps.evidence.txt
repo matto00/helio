@@ -1,0 +1,6 @@
+== START AFTER-stage3 analyze3-2steps: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 analyze3-2steps: 3 concurrent full analyzes, 2 steps (limit, rename)
+  request 1: status=200 bytes=147760420 ms=5304
+  request 2: status=503 bytes=115 ms=4908
+  request 3: status=503 bytes=115 ms=3753
+  peak live above baseline 157.5 MiB (baseline 613.4 MiB); highest used heap seen 1388 MiB of 1536 (other live data 256 MiB)
