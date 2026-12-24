@@ -341,3 +341,40 @@
     transform: translateY(-50%);
   }
 }
+
+/* HEL-527, HEL-568: a footer with a connection test (and a button group in it). Its buttons never shrink or wrap their labels; the
+   test's message wraps instead. From 480 px up that keeps one row, tops aligned. */
+.add-source-modal__actions.add-source-modal__wrap,
+.add-source-modal__actions .add-source-modal__wrap {
+  align-items: flex-start;
+}
+
+.add-source-modal__wrap .add-source-modal__btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.add-source-modal__wrap .test-connection-affordance__row {
+  flex-wrap: wrap;
+}
+
+.add-source-modal__wrap .test-connection-affordance__success {
+  white-space: nowrap;
+}
+
+/* Below that the buttons (BigQuery's need 480 px) wrap whole, and the message takes a line of its own after the test button, in
+   source order: the affordance's box is dissolved so its row and message are items of the footer. */
+@media (max-width: 479px) {
+  .add-source-modal__wrap {
+    flex-wrap: wrap;
+    row-gap: var(--space-2);
+  }
+
+  .add-source-modal__wrap .test-connection-affordance {
+    display: contents;
+  }
+
+  .add-source-modal__wrap .inline-error {
+    flex-basis: 100%;
+  }
+}

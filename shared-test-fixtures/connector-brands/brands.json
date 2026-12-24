@@ -72,6 +72,14 @@
     "icon": { "type": "generic", "key": "cloud" }
   },
   {
+    "id": "s3",
+    "displayName": "Amazon S3",
+    "kind": "s3",
+    "transport": "object_storage",
+    "authTypes": ["access_key"],
+    "icon": { "type": "generic", "key": "hard-drive" }
+  },
+  {
     "id": "google_sheets",
     "displayName": "Google Sheets",
     "kind": "rest_api",

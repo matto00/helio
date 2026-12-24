@@ -96,6 +96,13 @@ missing the flag resolves off whatever `HELIO_FEATURE_FLAGS` says, with one star
 FEATURE_OFF`; a stored source whose owner loses the flag keeps its data and refuses its reads. Turning it on for production is the owner's
 call: `gcsSource=owner` first. The e2e backend runs with `gcsSource=owner` next to `googleSheets=owner`.
 
+## Amazon S3 (`s3Source`, HEL-568)
+
+`s3Source` gates the Amazon S3 tile, create/infer/test, a config edit and every read of an `s3` source. It is off for every tier and has the
+same readiness settings as `gcsSource` (`CONNECTOR_MASTER_KEY`, `CONNECTOR_MASTER_KEY_ID`: the access key is stored encrypted under them).
+The refusal is `403 FEATURE_OFF`; a stored source whose owner loses the flag keeps its data and refuses its reads. Turning it on for
+production is the owner's call: `s3Source=owner` first. The e2e backend runs with `s3Source=owner`.
+
 ## Google BigQuery (`bigquerySource`, HEL-2252)
 
 `bigquerySource` gates the BigQuery tile, create/infer/test, a config edit and every read of a `bigquery` source (preview, refresh, sample,
@@ -108,7 +115,7 @@ and deleting them stay allowed. Turning it on for production is the owner's call
 
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner"` and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner"` and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

@@ -48,6 +48,8 @@ function labelForKind(kind: DataSourceKind): string {
       return "BigQuery";
     case "gcs":
       return "Cloud Storage";
+    case "s3":
+      return "Amazon S3";
   }
 }
 
@@ -221,6 +223,12 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             </>
           )}
           <span className="source-detail-panel__type">{labelForKind(source.type)}</span>
+          {source.type === "s3" && (
+            <span className="source-detail-panel__type">
+              {`s3://${source.config.bucket}/${source.config.objectKey} · ${source.config.region}`}
+              {source.config.endpoint && ` · ${source.config.endpoint}`}
+            </span>
+          )}
           {source.type === "gcs" && (
             <span className="source-detail-panel__type">
               {`gs://${source.config.bucket}/${source.config.objectKey} · Service account: ${source.config.clientEmail}`}

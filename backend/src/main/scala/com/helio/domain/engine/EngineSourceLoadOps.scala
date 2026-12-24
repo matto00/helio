@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{BigQuerySource, GcsSource, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.{JsObject, JsValue}
@@ -161,11 +161,25 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           case Right(outcome) =>
             flattenedRows(g.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
         } }
+    case x: S3Source =>
+      if (s3 == null)
+        Future.failed(
+          new IllegalArgumentException(
+            "Amazon S3 data source '" + x.name + "' (id=" + x.id.value + ") cannot be executed: no S3ConnectorDriver was configured for this pipeline engine"
+          )
+        )
+      else
+        // As `gcs`: the rows claim, then the read inside the source's row cap, the driver checking the `s3Source` flag for the owner first.
+        withRowCap(x) { cap => s3.fetchInUnit(x.config, cap, x.ownerId, rowsHold).flatMap {
+          case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(x.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
+          case Right(outcome) =>
+            flattenedRows(x.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+        } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, and gcs are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, and s3 are supported."
         )
       )
   }

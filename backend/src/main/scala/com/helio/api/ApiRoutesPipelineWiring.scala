@@ -5,7 +5,7 @@ import org.apache.pekko.stream.{Materializer, SystemMaterializer}
 import com.helio.domain.insights.InsightModelClient
 import com.helio.infrastructure.ai.{ClaudeAiStepClient, ClaudeClient, ClaudeConfig, ClaudeInsightClient, ClaudeModelCatalog}
 import com.helio.domain.ai.AiStepClient
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, RestApiConnectorDriver, S3ConnectorDriver}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.engine.InProcessPipelineEngine
 import com.helio.services.alerts.AlertEvaluationService
@@ -103,6 +103,9 @@ private[api] final class ApiRoutesPipelineWiring(
   // source, whichever route or run reaches it, is refused while the flag is off for the source's owner. Declared before every service that takes it.
   private[api] val gcs: GcsConnectorDriver =
     new GcsConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.GcsSource, id), sqlUrlResolveHost, sqlUrlIsBlocked)
+  // HEL-568: the one S3 driver, gated the same way (`s3Source`, fail closed); declared before every service that takes it.
+  private[api] val s3: S3ConnectorDriver =
+    new S3ConnectorDriver(connectorCredentialRepo, id => core.featureGate.decide(FeatureFlags.S3Source, id), sqlUrlResolveHost, sqlUrlIsBlocked)
   // HEL-1087: constructed ahead of `panelService` (moved up from its former position below
   // `autoLayoutService`) so `panelService` can wire it in for `submitForm` — no behavior change
   // to `dataSourceService` itself, only its construction ORDER.
@@ -123,8 +126,8 @@ private[api] final class ApiRoutesPipelineWiring(
   // is invoked internally, no extra wiring needed here.
   private[api] val autoLayoutService = new AutoLayoutService(dashboardRepo, panelRepo, accessChecker, auditService)
   // HEL-1628: owns its own engine; shares the run's URL-fetch seam and host guards but never PipelineRunService.
-  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs)
-  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs)
+  private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs, s3 = s3)
+  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs, s3 = s3)
   // HEL-904 task 4.1: `DataTypeService`/`DataTypeRoutes` deleted outright —
   // DataTypes no longer exist.
   // HEL-365: builds the panel-capabilities report from Outputs/node
@@ -220,6 +223,7 @@ private[api] final class ApiRoutesPipelineWiring(
     isBlocked = sqlUrlIsBlocked,
     bigQuery = bigQuery,
     gcs = gcs,
+    s3 = s3,
     // HEL-904 (task 3.1/3.14): resolves per-Output alert evaluation +
     // node_snapshots dual-write (`outputRepo`/`nodeSnapshotRepo` above).
     executionBackend = null,

@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.features.FeatureGate
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -58,12 +58,15 @@ final class SourceService(
     private[sources] val featureGate: FeatureGate = FeatureGate.Closed,
     // HEL-564: the Cloud Storage driver (it carries the credential repository the key is stored and read through); `null` degrades every `gcs`
     // method to a curated 500, never a source created without its key.
-    private[sources] val gcs: GcsConnectorDriver = null
+    private[sources] val gcs: GcsConnectorDriver = null,
+    // HEL-568: the S3 driver, likewise: `null` degrades every `s3` method to a curated 500.
+    private[sources] val s3: S3ConnectorDriver = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
     with SourceBigQueryOps
-    with SourceGcsOps {
+    with SourceGcsOps
+    with SourceS3Ops {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)

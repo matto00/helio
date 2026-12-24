@@ -10,7 +10,6 @@ import "./GcsSourceForm.css";
 import { useAppDispatch } from "../../../../hooks/reduxHooks";
 import { InlineError } from "../../../../shared/chrome/InlineError";
 import { FormField, Select, TextField, Textarea } from "../../../../shared/ui/index";
-import type { SelectOption } from "../../../../shared/ui/index";
 import { useToast } from "../../../toasts/hooks/useToast";
 import { createGcsSource } from "../../services/dataSourceService";
 import { fetchSources, setSelectedSourceId } from "../../state/sourcesSlice";
@@ -18,18 +17,11 @@ import type { GcsSourceConfigBody } from "../../types/dataSource";
 import { rowCapNoticeToast } from "../../utils/rowCapNoticeToast";
 import type { BrandFormProps } from "../brandForms";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
+import { FORMAT_OPTIONS } from "./objectFormatOptions";
 
 // Cloud Storage bucket names: lowercase letters, digits, dashes, underscores and dots, starting and ending with a letter or digit, 3 to 222
 // characters (a name with no dot is at most 63; the server applies the exact rule, this only saves the round trip for an obvious typo).
 const BUCKET_PATTERN = /^[a-z0-9][a-z0-9._-]{1,220}[a-z0-9]$/;
-
-const FORMAT_OPTIONS: SelectOption[] = [
-  { value: "", label: "Detect from the file extension" },
-  { value: "csv", label: "CSV" },
-  { value: "json", label: "JSON" },
-  { value: "ndjson", label: "NDJSON" },
-  { value: "parquet", label: "Parquet" },
-];
 
 function failureMessage(err: unknown): string {
   if (isAxiosError(err)) {
@@ -259,7 +251,7 @@ export function GcsSourceForm({
           {error}
         </p>
       )}
-      <div className="add-source-modal__actions">
+      <div className="add-source-modal__actions add-source-modal__wrap">
         <button type="button" className="add-source-modal__btn" onClick={onClose}>
           Cancel
         </button>

@@ -1,0 +1,111 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+11:46:39,315 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+11:46:39,315 |-INFO in ch.qos.logback.classic.util.ContextInitializer@71879917 - No custom configurators were discovered as a service.
+11:46:39,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@71879917 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:46:39,316 |-INFO in ch.qos.logback.classic.util.ContextInitializer@71879917 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+11:46:39,317 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+11:46:39,319 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+11:46:39,365 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+11:46:39,367 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2c040b2f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+11:46:39,368 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+11:46:39,370 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+11:46:39,373 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2c040b2f - value "plain" substituted for "${LOG_APPENDER}"
+11:46:39,373 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+11:46:39,373 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+11:46:39,373 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+11:46:39,379 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+11:46:39,392 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+11:46:39,392 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+11:46:39,392 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+11:46:39,392 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2c040b2f - value "INFO" substituted for "${LOG_LEVEL}"
+11:46:39,392 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+11:46:39,392 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2c040b2f - value "plain" substituted for "${LOG_APPENDER}"
+11:46:39,392 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+11:46:39,393 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@20970827 - End of configuration.
+11:46:39,393 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1bb81372 - Registering current configuration as safe fallback point
+11:46:39,396 |-INFO in ch.qos.logback.classic.util.ContextInitializer@71879917 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 77 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+11:46:39.399 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+11:46:39.419 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3ObjectStoreClientSpec:
+[info] the request target on the wire
+[info] - should equal the signed canonical URI for every awkward key, on HEAD and on GET (the stub verified each signature)
+[info] - should sign the Host the stub received, with the stub's non-default port
+[info] - should carry only the stored key's id in every Credential, send If-Match on the GET and nothing on the HEAD
+[info] - should be refused at the stub when signed for another region (the verifier is not a rubber stamp)
+[info] the URL builder
+[info] - should use a virtual-hosted URL for a dotless bucket on AWS
+[info] - should use path-style for a dotted bucket on AWS (a wildcard certificate does not cover dotted names)
+[info] - should always use path-style on an endpoint override, keeping a non-default port in the signed host
+[info] - should sign the host Pekko will send: lowercased, with a default :443 dropped, never the raw input string *** FAILED ***
+[info]   "[MINIO.E]xample.com" was not equal to "[minio.e]xample.com" (S3ObjectStoreClientSpec.scala:109)
+[info] - should refuse an endpoint that is not an https URL with a host and nothing else
+[info] the stored endpoint
+[info] - should be canonical: the host lowercased, a default :443 and a trailing slash dropped *** FAILED ***
+[info]   Right("https://MINIO.Example.com") was not equal to Right("https://minio.example.com") (S3ObjectStoreClientSpec.scala:122)
+[info] - should be refused with a message that quotes none of the input
+[info] a read
+[info] - should stat with a signed HEAD for the size and the ETag, and no GET
+[info] - should refuse an empty, zero-length or unsized HEAD and a missing ETag, never reading on
+[info] - should refuse a 412 on the GET with the changed-object text
+[info] - should stop a body that streams past the cap
+[info] - should refuse an unusable key before any request
+[info] GuardedObjectFetch.head
+[info] - should report the declared size only for a sized entity and the ETag verbatim
+[info] - should answer None for an empty entity and a Failure for a non-2xx, a 3xx and a blocked host
+11:46:39.899 INFO  [s3-stub-pekko.actor.default-dispatcher-7] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+11:46:39.914 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+11:46:39.932 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3ConnectorDriverSpec:
+[info] a CSV object
+[info] - should be read by one signed HEAD then one signed GET pinned to the ETag, and nothing else
+[info] - should cut the rows to the cap and report the truncation
+[info] - should honour the endpoint override path-style: /bucket/key on the stub's host
+[info] the other formats (task 4.9, every one through the shared reader, no parse-layer code changed)
+[info] - should read a JSON array, NDJSON and an explicit format over the key's extension
+[info] - should read a Parquet object end to end, with HEAD and GET only
+[info] - should refuse an unknown format before any request
+[info] size (task 4.5)
+[info] - should refuse an object whose HEAD size is over the cap, with no GET, as a read limit
+[info] - should refuse a HEAD with no Content-Length, a zero one and a non-numeric one, with no GET and the fixed text
+[info] - should stop a body longer than its HEAD said, streamed or declared, as a read limit
+[info] - should refuse a 412 on the GET (the object changed) with the curated text
+[info] upstream failures (task 4.6)
+[info] - should name each status with its fixed curated message
+[info] - should refuse a redirect with the region hint and never follow it
+[info] - should refuse a blocked endpoint (the egress guard) without a request
+[info] - should map a parse failure to the parse layer's curated text
+[info] - should refuse a key with a dot segment at validation, with no request
+[info] - should end at the deadline with the timeout message, well inside the 20 s request timeout
+[info] the owner gate and the key
+[info] - should refuse every read while the flag is off for the owner, before any key or request
+[info] - should fail closed when the owner's tier cannot be read, and for a driver built without a gate
+[info] - should refuse a missing or malformed stored key with no request and no echo
+[info] - should test a connection with the HEAD only
+[info] - should infer a schema from the object
+[info] config validation
+[info] - should accept the documented shapes and refuse the rest, quoting none of the input
+11:46:41.067 INFO  [s3-stub-pekko.actor.default-dispatcher-17] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[WARN] [12/23/2026 11:46:41.070] [s3-stub-pekko.actor.default-dispatcher-5] [s3-stub/Pool(shared->http://127.0.0.1:45003)] [0 (WaitingForResponse)]Ongoing request [HEAD /my-bucket/data/a%20b.csv Empty] was dropped because pool is shutting down
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 293 milliseconds.
+[info] Total number of tests run: 40
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 38, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.S3ObjectStoreClientSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 90%, 27 disk cache hits, 3 onsite tasks

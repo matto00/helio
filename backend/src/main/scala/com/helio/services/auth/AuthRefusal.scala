@@ -44,6 +44,13 @@ object AuthRefusal {
     "Google BigQuery is not available for your account"
   )
 
+  /** HEL-568: the refusal of an `s3` source create, infer, test or config edit while `s3Source` is off for the caller. */
+  val S3SourceOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Amazon S3 is not available for your account"
+  )
+
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(
     AuthRefusalKind.Unverified,
     GoogleEmailUnverifiedCode,

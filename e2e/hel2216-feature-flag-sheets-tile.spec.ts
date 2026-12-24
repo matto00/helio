@@ -50,6 +50,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
       googleSheets: false,
       gcsSource: false,
       bigquerySource: false,
+      s3Source: false,
     });
 
     // Owner tier, then a reload: /me and the brand list are fetched again with the new tier.
@@ -59,7 +60,12 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
     const meOwner = (await (await request.get("/api/auth/me")).json()) as {
       features: Record<string, boolean>;
     };
-    expect(meOwner.features).toEqual({ googleSheets: true, gcsSource: true, bigquerySource: true });
+    expect(meOwner.features).toEqual({
+      googleSheets: true,
+      gcsSource: true,
+      bigquerySource: true,
+      s3Source: true,
+    });
     await page.reload();
     await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
     await page.getByRole("dialog").waitFor();

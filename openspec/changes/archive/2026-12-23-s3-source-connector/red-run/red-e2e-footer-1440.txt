@@ -1,0 +1,42 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel568-s3-free-1798074037193-3839@example.test
+  ✓  1 [dev] › e2e/hel568-s3-source.spec.ts:23:7 › HEL-568 Amazon S3 source › a free user sees no tile and /me says off (7.0s)
+[HEL-1300 e2e] throwaway user: hel568-s3-owner-1798074043894-86581@example.test
+  ✘  2 [dev] › e2e/hel568-s3-source.spec.ts:35:7 › HEL-568 Amazon S3 source › an owner-tier user sees the tile and form, and a create with no keys gets the curated 400 (7.9s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel568-s3-source.spec.ts:35:7 › HEL-568 Amazon S3 source › an owner-tier user sees the tile and form, and a create with no keys gets the curated 400 
+
+    Error: button tops 802, 842, 916
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThan[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: < [32m2[39m
+    Received:   [31m114[39m
+
+      106 |       tops.push((await dialog.getByRole("button", { name, exact: true }).boundingBox())!.y);
+      107 |     }
+    > 108 |     expect(Math.max(...tops) - Math.min(...tops), `button tops ${tops.join(", ")}`).toBeLessThan(2);
+          |                                                                                     ^
+      109 |   });
+      110 | });
+      111 |
+        at /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/e2e/hel568-s3-source.spec.ts:108:85
+
+    Error Context: test-results/hel568-s3-source-HEL-568-A-5d74e-o-keys-gets-the-curated-400-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel568-s3-source-HEL-568-A-5d74e-o-keys-gets-the-curated-400-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel568-s3-source-HEL-568-A-5d74e-o-keys-gets-the-curated-400-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel568-s3-source.spec.ts:35:7 › HEL-568 Amazon S3 source › an owner-tier user sees the tile and form, and a create with no keys gets the curated 400 
+  1 passed (15.9s)

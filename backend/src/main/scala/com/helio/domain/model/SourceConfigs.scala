@@ -51,6 +51,19 @@ final case class BigQuerySourceConfig(
     clientEmail: String
 )
 
+/** HEL-568: one object (`bucket` + `objectKey`) of a user's own S3 or S3-compatible bucket, in `region`; `endpoint` (https, stored canonical) names an
+ *  S3-compatible store (MinIO, R2) and is read path-style. The access key id and secret are one `connector_credentials` row linked by `credentialId`
+ *  (never on the wire). `format`, `rowCap`: as `GcsSourceConfig`. */
+final case class S3SourceConfig(
+    bucket: String,
+    objectKey: String,
+    region: String,
+    endpoint: Option[String] = None,
+    format: Option[String] = None,
+    rowCap: Option[Int] = None,
+    credentialId: ConnectorCredentialId
+)
+
 /** HEL-564: one object (`bucket` + `objectKey`) of a user's own Cloud Storage bucket. `format` (`csv`, `json`, `ndjson`, `parquet`) is optional: the key's
  *  extension decides without it. The service-account key is a `connector_credentials` row linked by `credentialId` (never on the wire); `clientEmail`
  *  is its non-secret identity. `rowCap`: as `SqlSourceConfig`. */

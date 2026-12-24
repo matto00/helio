@@ -1,0 +1,178 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+14:14:34,849 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+14:14:34,849 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ba5c6b5 - No custom configurators were discovered as a service.
+14:14:34,849 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ba5c6b5 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:14:34,850 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ba5c6b5 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+14:14:34,851 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+14:14:34,852 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/s3-source-connector/HEL-568/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+14:14:34,891 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+14:14:34,893 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@67218b67 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+14:14:34,893 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+14:14:34,895 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+14:14:34,896 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@67218b67 - value "plain" substituted for "${LOG_APPENDER}"
+14:14:34,897 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+14:14:34,897 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+14:14:34,897 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+14:14:34,901 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+14:14:34,915 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+14:14:34,915 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+14:14:34,915 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+14:14:34,916 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@67218b67 - value "INFO" substituted for "${LOG_LEVEL}"
+14:14:34,916 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+14:14:34,916 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@67218b67 - value "plain" substituted for "${LOG_APPENDER}"
+14:14:34,916 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+14:14:34,916 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7f96166 - End of configuration.
+14:14:34,916 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@734aa119 - Registering current configuration as safe fallback point
+14:14:34,919 |-INFO in ch.qos.logback.classic.util.ContextInitializer@3ba5c6b5 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+14:14:34.922 INFO  [deadline-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GuardedObjectFetchDeadlineSpec:
+[info] a GET past its deadline
+[info] - should end at the deadline and close the connection when the server never sends a byte *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$3(GuardedObjectFetchDeadlineSpec.scala:69)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$2(GuardedObjectFetchDeadlineSpec.scala:68)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+14:14:41.289 WARN  [deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.stream.StreamTcpException
+[info] - should end at the ONE deadline, not headers plus timeout, when the body trickles *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+14:14:44.118 WARN  [deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.http.scaladsl.model.EntityStreamException
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$5(GuardedObjectFetchDeadlineSpec.scala:75)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$4(GuardedObjectFetchDeadlineSpec.scala:74)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+[info] - should cover the TLS handshake, having sent the URL's host name as the server name *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$7(GuardedObjectFetchDeadlineSpec.scala:80)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$6(GuardedObjectFetchDeadlineSpec.scala:79)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+[info] a HEAD past its deadline
+14:14:50.248 WARN  [deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.stream.StreamTcpException
+[info] - should end at the deadline and close the connection when the server never sends a byte *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$10(GuardedObjectFetchDeadlineSpec.scala:88)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$9(GuardedObjectFetchDeadlineSpec.scala:87)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+14:14:54.787 WARN  [deadline-spec-pekko.actor.default-dispatcher-18] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.stream.StreamTcpException
+[info] - should end at the deadline and close the connection when the headers trickle *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$12(GuardedObjectFetchDeadlineSpec.scala:94)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$11(GuardedObjectFetchDeadlineSpec.scala:93)
+[info]   at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+[info]   ...
+[info] the large-read permit
+14:14:57.629 ERROR [deadline-spec-pekko.actor.default-dispatcher-11] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+14:14:59.257 WARN  [deadline-spec-pekko.actor.default-dispatcher-11] c.h.d.connectors.GuardedObjectFetch - object head failed: org.apache.pekko.stream.StreamTcpException
+[info] - should be free again after a GET that is never answered *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [4500 milliseconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.result(Promise.scala:261)
+[info]   at scala.concurrent.Await$.$anonfun$result$1(package.scala:201)
+[info]   at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+[info]   at scala.concurrent.Await$.result(package.scala:124)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.within(GuardedObjectFetchDeadlineSpec.scala:43)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$14(GuardedObjectFetchDeadlineSpec.scala:103)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.$anonfun$new$14$adapted(GuardedObjectFetchDeadlineSpec.scala:100)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.using(GuardedObjectFetchDeadlineSpec.scala:46)
+[info]   at com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec.readThenRetake$1(GuardedObjectFetchDeadlineSpec.scala:100)
+[info]   ...
+14:15:03.888 WARN  [deadline-spec-pekko.actor.default-dispatcher-10] c.h.d.connectors.GuardedObjectFetch - object fetch failed: org.apache.pekko.stream.StreamTcpException
+14:15:05.165 WARN  [deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.connectors.GuardedObjectFetch - object fetch failed: java.util.concurrent.TimeoutException
+[info] - should be free again after a GET whose body trickles
+[info] a connection the fetch is finished with
+[info] - should be closed after a success *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:120)
+[info] - should be closed, not drained, after a non-2xx with an endless body *** FAILED ***
+[info]   false was not equal to true (GuardedObjectFetchDeadlineSpec.scala:128)
+14:15:12.296 WARN  [deadline-spec-pekko.actor.default-dispatcher-7] o.a.p.http.impl.engine.client.PoolId - [0 (WaitingForResponseEntitySubscription)]Response entity was not subscribed after 1 second. Make sure to read the response `entity` body or call `entity.discardBytes()` on it -- in case you deal with `HttpResponse`, use the shortcut `response.discardEntityBytes()`. GET /x Empty -> 200 OK Default(1000000 bytes)
+[info] - should be closed after a body over the cap
+[info] the request on the wire
+[info] - should carry an IPv6 literal Host with its brackets and port
+14:15:12.875 INFO  [deadline-spec-tls-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+14:15:13.081 WARN  [deadline-spec-tls-pekko.actor.default-dispatcher-6] c.h.d.connectors.GuardedObjectFetch - object fetch failed: javax.net.ssl.SSLHandshakeException
+14:15:13.089 INFO  [deadline-spec-tls-pekko.actor.default-dispatcher-5] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] - should verify the server certificate against the URL's host name, through the default client TLS context
+14:15:13.092 INFO  [deadline-spec-pekko.actor.default-dispatcher-12] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=8 aborted=0 unreadable=0
+[info] Run completed in 38 seconds, 936 milliseconds.
+[info] Total number of tests run: 12
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 8, canceled 0, ignored 0, pending 0
+[info] *** 8 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 41 s, cache 93%, 27 disk cache hits, 2 onsite tasks

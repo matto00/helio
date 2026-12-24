@@ -12,7 +12,8 @@
     { "$ref": "#/$defs/PdfSourceResponse" },
     { "$ref": "#/$defs/ImageSourceResponse" },
     { "$ref": "bigquery-source-response.schema.json" },
-    { "$ref": "gcs-source-response.schema.json" }
+    { "$ref": "gcs-source-response.schema.json" },
+    { "$ref": "s3-source-response.schema.json" }
   ],
   "$defs": {
     "RestRateLimit": {

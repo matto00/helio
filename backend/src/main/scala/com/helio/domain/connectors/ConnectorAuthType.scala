@@ -21,5 +21,8 @@ object ConnectorAuthType {
   /** HEL-527: a Google service-account JSON key, stored encrypted as a `connector_credentials` row; only the `bigquery` kind uses it. */
   case object ServiceAccount extends ConnectorAuthType("service_account", true)
 
-  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount)
+  /** HEL-568: an access key id and secret, stored encrypted as one `connector_credentials` row; only the `s3` kind uses it. */
+  case object AccessKey extends ConnectorAuthType("access_key", true)
+
+  val all: Vector[ConnectorAuthType] = Vector(NoAuth, Bearer, ApiKey, Basic, OAuth2, ServiceAccount, AccessKey)
 }

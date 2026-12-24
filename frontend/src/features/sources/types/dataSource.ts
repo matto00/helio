@@ -13,6 +13,7 @@ import type { CostReason } from "../../pipelines/types/pipelineStep";
 import type { BigQuerySourceConfig, BigQuerySourceConfigBody } from "./bigQuerySourceConfig";
 import type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat } from "./gcsSourceConfig";
 import type { RestApiSourceConfig, SqlSourceConfig } from "./restSqlSourceConfig";
+import type { S3ObjectFormat, S3SourceConfig, S3SourceConfigBody } from "./s3SourceConfig";
 
 // HEL-1073: the API returns "dataset" on read; "static" is still accepted on
 // write for one minor release as a legacy alias (backend `DataSourceKind.canonicalize`).
@@ -25,7 +26,8 @@ export type DataSourceKind =
   | "pdf"
   | "image"
   | "bigquery"
-  | "gcs";
+  | "gcs"
+  | "s3";
 
 export interface CsvSourceConfig {
   path: string;
@@ -80,6 +82,13 @@ export type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat };
 export interface GcsSource extends DataSourceBase {
   type: "gcs";
   config: GcsSourceConfig;
+}
+
+// HEL-568: an Amazon S3 source (config in `s3SourceConfig.ts`).
+export type { S3ObjectFormat, S3SourceConfig, S3SourceConfigBody };
+export interface S3Source extends DataSourceBase {
+  type: "s3";
+  config: S3SourceConfig;
 }
 
 // HEL-527: a Google BigQuery source (config in `bigQuerySourceConfig.ts`).
@@ -140,7 +149,8 @@ export type DataSource =
   | PdfSource
   | ImageSource
   | BigQuerySource
-  | GcsSource;
+  | GcsSource
+  | S3Source;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we
 // lift them out of the call sites.

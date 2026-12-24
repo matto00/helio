@@ -1,6 +1,6 @@
 package com.helio.infrastructure.persistence.sources
 
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, GcsConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, GcsConfigCodec, S3ConfigCodec}
 import com.helio.domain.model.DataSourceKind
 
 import java.util.UUID
@@ -13,7 +13,8 @@ object SourceCredentialLinks {
 
   private val credentialIdOf: Map[String, String => String] = Map(
     DataSourceKind.BigQuery -> (raw => BigQueryConfigCodec.decode(raw).credentialId.value),
-    DataSourceKind.Gcs      -> (raw => GcsConfigCodec.decode(raw).credentialId.value)
+    DataSourceKind.Gcs      -> (raw => GcsConfigCodec.decode(raw).credentialId.value),
+    DataSourceKind.S3       -> (raw => S3ConfigCodec.decode(raw).credentialId.value)
   )
 
   /** The credential row id of a stored source of `kind` with config `rawConfig`; `None` for a kind with no key row or an unreadable link. */

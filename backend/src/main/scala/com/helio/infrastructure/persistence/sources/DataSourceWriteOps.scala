@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.panels.PanelRowLocks
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import com.helio.domain.engine.SchemaField
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -52,6 +52,7 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case s: SqlSource    => DataSourceConfigCodec.encodeSql(s.config)
       case b: BigQuerySource => BigQueryConfigCodec.encode(b.config)
       case g: GcsSource      => GcsConfigCodec.encode(g.config)
+      case x: S3Source       => S3ConfigCodec.encode(x.config)
       case _: DatasetSource => "{}"
       case t: TextSource   => DataSourceConfigCodec.encodeText(t.config)
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)

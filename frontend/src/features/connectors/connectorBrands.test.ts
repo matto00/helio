@@ -15,6 +15,7 @@ describe("connector brands (HEL-2181)", () => {
     expect(fixture.slice(brandsOff.length).map((b) => b.id)).toEqual([
       "bigquery",
       "gcs",
+      "s3",
       "google_sheets",
     ]);
   });

@@ -64,6 +64,8 @@ function locationFor(source: DataSource): string | null {
       return source.config.projectId;
     case "gcs":
       return `gs://${source.config.bucket}/${source.config.objectKey}`;
+    case "s3":
+      return `s3://${source.config.bucket}/${source.config.objectKey}`;
     case "dataset":
       return null;
   }

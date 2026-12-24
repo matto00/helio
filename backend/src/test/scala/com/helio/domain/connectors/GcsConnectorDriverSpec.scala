@@ -183,14 +183,24 @@ class GcsConnectorDriverSpec extends AnyWordSpec with Matchers with GcsStub {
   }
 
   "the large-read permit and the deadline" should {
-    "hold the permit until the read returns even after the caller stopped waiting (D6 a)" in {
-      val gate = new LargeReadGate(1, 100.millis)
-      reset(s => if (s.isMedia) { Thread.sleep(1500); mediaBytes("a\n1\n") } else metadataJson("4"))
-      val m = fetch(new TestDriver(total = 400.millis, permits = gate), cfg()).left.toOption.get
-      m should include("did not finish within")
-      Await.result(gate.withPermit(Long.MaxValue, 0L)(Future.successful(Right(1)))(gcsEc), 5.seconds) shouldBe Left(LargeReadGate.BusyMessage)
-      Thread.sleep(2500)
-      Await.result(gate.withPermit(Long.MaxValue, 0L)(Future.successful(Right(1)))(gcsEc), 5.seconds) shouldBe Right(1)
+    // HEL-568 D3a (changed by a driver ruling of 2026-12-23, not the owner's): a stalled request is aborted at the deadline, so it no longer holds
+    // the permit. Work that cannot be aborted still does (`ObjectStorageLatePermitSpec`). A real socket server, to observe the close.
+    "abort a stalled media request at the deadline and give the permit back (D6 a, D3a)" in {
+      // The retake waits long enough for a slow runner, and still ends before the 1.5 s stall does: only an aborted request frees it in time.
+      val gate     = new LargeReadGate(1, 600.millis)
+      val metadata = """{"size":"4","generation":"77"}"""
+      val stalling = new StallingServer((r, c) =>
+        if (r.requestLine.contains("alt=media")) { Thread.sleep(1500); c.send(StallingServer.head(length = 4) + "a\n1\n") }
+        else c.send(StallingServer.head(length = metadata.length) + metadata))
+      try {
+        val driver = new TestDriver(total = 400.millis, permits = gate) {
+          override protected def storageBase: String = s"http://127.0.0.1:${stalling.port}/storage/v1/"
+        }
+        val m = fetch(driver, cfg()).left.toOption.get
+        m should include("did not finish within")
+        Await.result(gate.withPermit(Long.MaxValue, 0L)(Future.successful(Right(1)))(gcsEc), 5.seconds) shouldBe Right(1)
+        stalling.clientClosedWithin(5.seconds, _.requestLine.contains("alt=media")) shouldBe true
+      } finally stalling.close()
     }
 
     "make no media request when the permit arrives after the deadline (D6 b)" in {

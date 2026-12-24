@@ -1,7 +1,6 @@
 package com.helio.domain.connectors
 
 import com.google.auth.http.HttpTransportFactory
-import com.helio.domain.engine.{SchemaInferenceEngine, SourceReadLimits}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{GcsSourceConfig, InferredSchema, UserId}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialDecryptionFailed, ConnectorCredentialRepository}
@@ -9,9 +8,7 @@ import com.helio.services.sources.ContentSourceSupport
 import com.helio.services.sources.formats.{ObjectFormat, ParquetChildProcess}
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.pattern
 import org.slf4j.LoggerFactory
-import spray.json.JsValue
 
 import java.net.InetAddress
 import java.nio.charset.StandardCharsets
@@ -73,8 +70,9 @@ object GcsConnectorDriver {
  *
  *  Every read first asks `ownerGate` whether the `gcsSource` flag is on for the source's owner (fail closed: no answer is "not available"); a driver
  *  built without a gate refuses every read. One total deadline (15 s) covers the gate, the token, stat, the permit wait, the read and the parse. The
- *  deadline wraps the permit from outside: when it passes, the caller stops waiting but the permit stays held until the read and parse return, so the
- *  shared large-read budget is never over-granted. */
+ *  deadline wraps the permit from outside: when it passes, the caller stops waiting, and the permit is held until the read and parse return, so the
+ *  shared large-read budget is never over-granted. A request still on the network is aborted at that deadline (`GuardedObjectFetch`), so it returns
+ *  then; only work that cannot be aborted (a parse) keeps the permit longer. */
 class GcsConnectorDriver(
     val credentialRepo: ConnectorCredentialRepository,
     ownerGate: UserId => Future[Option[Boolean]] = _ => Future.successful(None),
@@ -92,10 +90,12 @@ class GcsConnectorDriver(
   override val metadata: ConnectorMetadata = GcsConnectorDriver.metadata
 
   private implicit val ec: ExecutionContext = system.executionContext
-  private val log                           = LoggerFactory.getLogger(classOf[GcsConnectorDriver])
-  private val InferRows                     = 100
   private val fetcher                       = new GuardedObjectFetch(resolveHost, isBlocked)
-  private val systemDefault: Long           = RestResponseReads.maxStrictBytes(system)
+  // HEL-568 D2: the vendor-neutral half (owner gate, deadline, permit, rows pool, parse) is shared with the S3 driver.
+  private val core = new ObjectStorageDriverCore(
+    ownerGate, FeatureFlags.GcsSourceOffMessage, UnavailableMessage, FailedMessage, "Cloud Storage", totalTimeout, rowsPool, largeReadGate, caps,
+    () => parquetChild, classOf[GcsConnectorDriver]
+  )
 
   /** Root of the JSON API, ending in `/storage/v1/`. A test points it at a loopback stub. */
   protected def storageBase: String = "https://storage.googleapis.com/storage/v1/"
@@ -115,55 +115,22 @@ class GcsConnectorDriver(
 
   protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = tokens.accessToken(key, tokenTransport)
 
-  private def timeoutMessage: String = s"Cloud Storage read did not finish within ${totalTimeout.toSeconds} s"
-
-  /** The full read on one shared deadline. `body` gets the client and the deadline check. A deadline that passes first is the timeout message. */
-  private def withClient[A](config: GcsSourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], principal: UserId)(
-      body: (ObjectStoreClient, () => Boolean) => Future[Either[String, A]]
-  ): Future[Either[String, A]] =
-    validateConfig(config) match {
-      case Left(err) => Future.successful(Left(err))
-      case Right(()) =>
-        val deadline = totalTimeout.fromNow
-        val client   = new GcsObjectStoreClient(storageBase, fetcher, keySource, accessToken, () => deadline.timeLeft)
-        val run: Future[Either[String, A]] = Future.unit.flatMap(_ => ownerGate(principal)).flatMap {
-          case Some(true)  => body(client, () => deadline.isOverdue())
-          case Some(false) => Future.successful(Left(FeatureFlags.GcsSourceOffMessage))
-          case None        => Future.successful(Left(UnavailableMessage))
-        }.recover { case e =>
-          log.warn(s"Cloud Storage read failed: ${e.getClass.getName}")
-          Left(FailedMessage)
-        }
-        val expiry = pattern.after(totalTimeout)(Future.successful(Left(timeoutMessage): Either[String, A]))(system)
-        Future.firstCompletedOf(Seq(run, expiry))
-    }
-
-  private def location(config: GcsSourceConfig): ObjectLocation = ObjectLocation(config.bucket, config.objectKey)
-
-  /** Up to `want` rows, charged to `account` (the rows pool): the parse layer's rows are cut to `want` and their estimate is charged without waiting. */
-  private def readRows(
-      config: GcsSourceConfig,
-      keySource: () => Future[Either[String, ServiceAccountKey]],
-      principal: UserId,
-      account: RowsAccount,
-      want: Int
-  ): Future[Either[String, Vector[JsValue]]] =
-    withClient(config, keySource, principal) { (client, ended) =>
-      ObjectStorageRead.read(client, location(config), config.format, caps, largeReadGate, systemDefault, ended, timeoutMessage, parquetChild).map(_.flatMap { rows =>
-        val kept = rows.take(want)
-        if (account != null && !account.charge(RestRowEstimate.bytes(kept))) Left(SourceReadLimits.SourceRowsBusyMessage) else Right(rows.take(want))
-      })
-    }
+  /** What one read of `config` needs: its location and format, the config's shape check, and a client over the key `keySource` yields. */
+  private def plan(config: GcsSourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]]): ObjectReadPlan =
+    ObjectReadPlan(
+      ObjectLocation(config.bucket, config.objectKey),
+      config.format,
+      validateConfig(config),
+      timeLeft => new GcsObjectStoreClient(storageBase, fetcher, keySource, accessToken, timeLeft)
+    )
 
   /** The connection test before a source exists, the key from the create request: open and stat only (proves the key, the permission and the object). */
   def testWithKey(config: GcsSourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], caller: UserId): Future[Either[String, Unit]] =
-    withClient(config, keySource, caller)((client, _) => ObjectStorageRead.check(client, location(config)))
+    core.test(plan(config, keySource), caller)
 
   /** Schema inference before a source exists (the `/infer` route), the key from the request. */
   def inferSchemaWithKey(config: GcsSourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], caller: UserId): Future[Either[String, InferredSchema]] =
-    RowsUnit.run(null, SourceReadLimits.objectClaimBytes(InferRows), rowsPool) { account =>
-      readRows(config, keySource, caller, account, InferRows).map(_.flatMap(SchemaInferenceEngine.inferSchemaFromRows))
-    }
+    core.inferSchema(plan(config, keySource), caller)
 
   override def testConnection(
       config: GcsSourceConfig,
@@ -212,9 +179,5 @@ class GcsConnectorDriver(
   /** The run path's read (`EngineSourceLoadOps`): the rows-pool claim first, then the read. `rows` is the run's unit, or `null` for a standalone unit
    *  on the shared pool. Reads `maxRows + 1` rows so truncation is proven, never guessed. */
   def fetchInUnit(config: GcsSourceConfig, maxRows: Int, ownerId: UserId, rows: RowsHold): Future[Either[String, FetchOutcome]] =
-    RowsUnit.run(rows, SourceReadLimits.objectClaimBytes(maxRows + 1), rowsPool) { account =>
-      readRows(config, () => loadKey(config, ownerId), ownerId, account, maxRows + 1).map(_.map { r =>
-        FetchOutcome(r.take(maxRows), truncated = r.size > maxRows, availableRowCount = None)
-      })
-    }
+    core.fetchInUnit(plan(config, () => loadKey(config, ownerId)), maxRows, ownerId, rows)
 }

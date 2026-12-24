@@ -6,6 +6,7 @@
 import type { ComponentType } from "react";
 
 import { GcsSourceForm } from "./forms/GcsSourceForm";
+import { S3SourceForm } from "./forms/S3SourceForm";
 import {
   GoogleSheetsSourceForm,
   type GoogleSheetsSourceFormProps,
@@ -30,6 +31,12 @@ export const BRAND_FORMS: Readonly<Record<string, BrandFormEntry>> = {
     Form: GcsSourceForm,
     ownsFooter: true,
     feature: "gcsSource",
+    namePlaceholder: "e.g. Orders export",
+  },
+  s3: {
+    Form: S3SourceForm,
+    ownsFooter: true,
+    feature: "s3Source",
     namePlaceholder: "e.g. Orders export",
   },
 };

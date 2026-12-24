@@ -1,0 +1,18 @@
+FAIL src/features/sources/ui/forms/S3SourceForm.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/ui/forms/S3SourceForm.test.tsx[0m:[93m11[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"../../services/dataSourceService"' has no exported member named 'createS3Source'. Did you mean 'createSqlSource'?
+
+    [7m11[0m import { createS3Source, testConnection } from "../../services/dataSourceService";
+    [7m  [0m [91m         ~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/ui/forms/S3SourceForm.test.tsx[0m:[93m14[0m:[93m30[0m - [91merror[0m[90m TS2307: [0mCannot find module './S3SourceForm' or its corresponding type declarations.
+
+    [7m14[0m import { S3SourceForm } from "./S3SourceForm";
+    [7m  [0m [91m                             ~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.104 s
+Ran all test suites matching src/features/sources/ui/forms/S3SourceForm.test.tsx.
+Test results written to: ../openspec/changes/s3-source-connector/red-run/frontend-jest-json.txt
