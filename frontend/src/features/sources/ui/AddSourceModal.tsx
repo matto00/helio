@@ -90,7 +90,8 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   // until then no form is shown, never the REST form. Once settled, an absent brand falls back to REST as before (the flag is off).
   const awaitingBrand = !brandsSettled && !brands.some((b) => b.id === brandId);
   const sourceType = (selectedBrand?.kind ?? "rest_api") as SourceType;
-  const brandForm = selectedBrand ? BRAND_FORMS[selectedBrand.id] : undefined;
+  const brandEntry = selectedBrand ? BRAND_FORMS[selectedBrand.id] : undefined;
+  const BrandForm = brandEntry?.Form; // an entry with a flag only (bigquery) keeps its kind's form
   const [name, setName] = useState(reopened?.values.name ?? "");
   const restForm = useRestSourceForm();
   const [csvFile, setCsvFile] = useState<File | null>(null);
@@ -142,7 +143,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
   const configureFooter =
     step === "configure" &&
     !awaitingBrand &&
-    !brandForm?.ownsFooter &&
+    !brandEntry?.ownsFooter &&
     sourceType !== "dataset" &&
     sourceType !== "sql" &&
     sourceType !== "bigquery" &&
@@ -202,7 +203,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
       {step === "configure" ? (
         <div className="add-source-modal__stack">
           <SourceBrandPicker brands={brands} value={brandId} onChange={selectBrand} />
-          {brandForm && selectedBrand ? (
+          {BrandForm && selectedBrand ? (
             <div className="add-source-modal__stack">
               {reopened?.nested && !sourceCreated && (
                 <p className="add-source-modal__preview-hint">
@@ -222,7 +223,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
                     setError(null);
                   }}
                   form={brandFormId}
-                  placeholder={brandForm.namePlaceholder ?? "e.g. Budget sheet"}
+                  placeholder={brandEntry.namePlaceholder ?? "e.g. Budget sheet"}
                   aria-invalid={nameInvalid}
                   aria-describedby={error ? "source-name-brand-error" : undefined}
                   disabled={sourceCreated}
@@ -230,7 +231,7 @@ export function AddSourceModal({ onClose: onCloseHost, onCreated }: AddSourceMod
                 {/* Beside the field, not below the form's own footer: a phone user would not see it there. */}
                 <InlineError error={error} id="source-name-brand-error" />
               </div>
-              <brandForm.Form
+              <BrandForm
                 brand={selectedBrand}
                 brands={brands}
                 name={name}

@@ -54,13 +54,5 @@
     "transport": "file",
     "authTypes": ["none"],
     "icon": { "type": "generic", "key": "image" }
-  },
-  {
-    "id": "bigquery",
-    "displayName": "Google BigQuery",
-    "kind": "bigquery",
-    "transport": "http",
-    "authTypes": ["service_account"],
-    "icon": { "type": "generic", "key": "warehouse" }
   }
 ]

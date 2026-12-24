@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { registerAndLogin } from "./auth";
 import { AUTH, THEMES, box, log, near, setTheme, shot, type Theme } from "./hel2034-spacing";
+import { registerSheetsOwner } from "./hel514Sheets";
 
 // HEL-2034 examples 4 and 6 and the folded-in HEL-2050: the add-source modal stacks fields with one vertical rhythm
 // for every source type. FIELD_GAP is the form's `--space-4` (16px); LABEL_GAP the label-to-own-field `--space-2`
@@ -179,7 +180,8 @@ export function defineAddSourceSpacingSuite(viewport: Viewport): void {
       request,
     }) => {
       test.setTimeout(180_000);
-      await registerAndLogin(page, request, { ...AUTH, label: `rhythm${viewport.width}` });
+      // HEL-2252 set-up: TYPES includes Google BigQuery, on for the owner tier only on the e2e backend.
+      await registerSheetsOwner(page, request, { ...AUTH, label: `rhythm${viewport.width}` });
       for (const theme of THEMES) {
         // One modal per theme; each type is chosen from the chips, as a user does.
         await openModal(page, theme);

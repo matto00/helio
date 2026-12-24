@@ -1,0 +1,147 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns bigQuerySourceGate|connectorBrands.test
+
+FAIL src/features/sources/ui/bigQuerySourceGate.test.tsx (6.021 s)
+  ● Console
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● the Add source picker and the bigquerySource flag › ties the bigquery brand to the flag, with no brand form of its own
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bigquerySource"
+    Received: undefined
+
+      55 | describe("the Add source picker and the bigquerySource flag", () => {
+      56 |   it("ties the bigquery brand to the flag, with no brand form of its own", () => {
+    > 57 |     expect(BRAND_FORMS.bigquery?.feature).toBe("bigquerySource");
+         |                                           ^
+      58 |     expect(BRAND_FORMS.bigquery?.Form).toBeUndefined();
+      59 |   });
+      60 |
+
+      at Object.<anonymous> (src/features/sources/ui/bigQuerySourceGate.test.tsx:57:43)
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is false for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is missing for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is no features object for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       4 failed, 7 passed, 11 total
+Snapshots:   0 total
+Time:        6.638 s
+Ran all test suites matching bigQuerySourceGate|connectorBrands.test.

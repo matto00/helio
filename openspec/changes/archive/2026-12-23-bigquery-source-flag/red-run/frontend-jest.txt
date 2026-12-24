@@ -1,0 +1,439 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns bigQuerySourceGate|connectorBrands.test|sheetsClientGate|AddSourceModal.brands|AddSourceModal.rowCapNotice|GcsSourceForm
+
+FAIL src/features/sources/ui/AddSourceModal.brands.test.tsx (7.974 s)
+  ● Console
+
+    console.error
+      An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      49 |     getGoogleSheetsGrantStatus().then(
+      50 |       (grant) => {
+    > 51 |         if (!cancelled) setStatus(grant.connected ? "connected" : "disconnected");
+         |                         ^
+      52 |       },
+      53 |       () => {
+      54 |         if (!cancelled) setStatus("error");
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/googleSheets/useGoogleSheetsGrant.ts:51:25
+
+    console.error
+      An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      49 |     getGoogleSheetsGrantStatus().then(
+      50 |       (grant) => {
+    > 51 |         if (!cancelled) setStatus(grant.connected ? "connected" : "disconnected");
+         |                         ^
+      52 |       },
+      53 |       () => {
+      54 |         if (!cancelled) setStatus("error");
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/googleSheets/useGoogleSheetsGrant.ts:51:25
+
+    console.error
+      An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      49 |     getGoogleSheetsGrantStatus().then(
+      50 |       (grant) => {
+    > 51 |         if (!cancelled) setStatus(grant.connected ? "connected" : "disconnected");
+         |                         ^
+      52 |       },
+      53 |       () => {
+      54 |         if (!cancelled) setStatus("error");
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/googleSheets/useGoogleSheetsGrant.ts:51:25
+
+    console.error
+      An update to GoogleSheetsSourceForm inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      49 |     getGoogleSheetsGrantStatus().then(
+      50 |       (grant) => {
+    > 51 |         if (!cancelled) setStatus(grant.connected ? "connected" : "disconnected");
+         |                         ^
+      52 |       },
+      53 |       () => {
+      54 |         if (!cancelled) setStatus("error");
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/googleSheets/useGoogleSheetsGrant.ts:51:25
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● AddSourceModal brand picker (HEL-2181) › keeps the 7 fallback tiles when the brand fetch fails
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 7
+    Received length: 8
+    Received array:  [<button aria-checked="true" class="ui-tile ui-tile--selected" role="radio" tabindex="0" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-globe" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><span class="ui-tile__label">REST API</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file-spreadsheet" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg></span><span class="ui-tile__label">CSV File</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-table" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18" /><rect height="18" rx="2" width="18" x="3" y="3" /><path d="M3 9h18" /><path d="M3 15h18" /></svg></span><span class="ui-tile__label">Manual</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-database" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg></span><span class="ui-tile__label">SQL Database</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file-text" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><span class="ui-tile__label">Text/Markdown</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span><span class="ui-tile__label">PDF</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-image" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><span class="ui-tile__label">Image</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button>]
+
+      204 |     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+      205 |     await waitFor(() => expect(listConnectorBrandsMock).toHaveBeenCalled());
+    > 206 |     expect(screen.getAllByRole("radio")).toHaveLength(7);
+          |                                          ^
+      207 |   });
+      208 |
+      209 |   it("renders the 7 fallback tiles before the fetch resolves", () => {
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.brands.test.tsx:206:42)
+
+  ● AddSourceModal brand picker (HEL-2181) › renders the 7 fallback tiles before the fetch resolves
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 7
+    Received length: 8
+    Received array:  [<button aria-checked="true" class="ui-tile ui-tile--selected" role="radio" tabindex="0" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-globe" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><span class="ui-tile__label">REST API</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file-spreadsheet" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M8 13h2" /><path d="M14 13h2" /><path d="M8 17h2" /><path d="M14 17h2" /></svg></span><span class="ui-tile__label">CSV File</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-table" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18" /><rect height="18" rx="2" width="18" x="3" y="3" /><path d="M3 9h18" /><path d="M3 15h18" /></svg></span><span class="ui-tile__label">Manual</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-database" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></svg></span><span class="ui-tile__label">SQL Database</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file-text" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><span class="ui-tile__label">Text/Markdown</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-file" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></svg></span><span class="ui-tile__label">PDF</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-image" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="18" rx="2" ry="2" width="18" x="3" y="3" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></span><span class="ui-tile__label">Image</span></button>, <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button>]
+
+      210 |     listConnectorBrandsMock.mockReturnValueOnce(new Promise(() => {}));
+      211 |     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+    > 212 |     expect(screen.getAllByRole("radio")).toHaveLength(7);
+          |                                          ^
+      213 |   });
+      214 |
+      215 |   it("shows the BigQuery form, with no Preview schema footer, for the BigQuery tile", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/AddSourceModal.brands.test.tsx:212:42)
+
+FAIL src/features/connectors/connectorBrands.test.ts
+  ● connector brands (HEL-2181) › pins the production fallback list to the all-off fixture the backend route test pins
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  0
+    + Received  + 13
+
+    @@ -90,6 +90,19 @@
+          },
+          "id": "image",
+          "kind": "image",
+          "transport": "file",
+        },
+    +   Object {
+    +     "authTypes": Array [
+    +       "service_account",
+    +     ],
+    +     "displayName": "Google BigQuery",
+    +     "icon": Object {
+    +       "key": "warehouse",
+    +       "type": "generic",
+    +     },
+    +     "id": "bigquery",
+    +     "kind": "bigquery",
+    +     "transport": "http",
+    +   },
+      ]
+
+       8 |   // no brand that a feature flag can hide. The full fixture below stays "every brand" (the all-on case).
+       9 |   it("pins the production fallback list to the all-off fixture the backend route test pins", () => {
+    > 10 |     expect(FALLBACK_CONNECTOR_BRANDS).toEqual(brandsOff);
+         |                                       ^
+      11 |   });
+      12 |
+      13 |   it("keeps the full fixture as the all-off list plus the brands a flag hides", () => {
+
+      at Object.<anonymous> (src/features/connectors/connectorBrands.test.ts:10:39)
+
+FAIL src/features/sources/ui/bigQuerySourceGate.test.tsx
+  ● Console
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+    console.error
+      An update to ConnectorSelectField inside a test was not wrapped in act(...).
+      
+      When testing, code that causes React state updates should be wrapped into act(...):
+      
+      act(() => {
+        /* fire events that update state */
+      });
+      /* assert on the output */
+      
+      This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:745:13)
+
+  ● the Add source picker and the bigquerySource flag › ties the bigquery brand to the flag, with no brand form of its own
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "bigquerySource"
+    Received: undefined
+
+      55 | describe("the Add source picker and the bigquerySource flag", () => {
+      56 |   it("ties the bigquery brand to the flag, with no brand form of its own", () => {
+    > 57 |     expect(BRAND_FORMS.bigquery?.feature).toBe("bigquerySource");
+         |                                           ^
+      58 |     expect(BRAND_FORMS.bigquery?.Form).toBeUndefined();
+      59 |   });
+      60 |
+
+      at Object.<anonymous> (src/features/sources/ui/bigQuerySourceGate.test.tsx:57:43)
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is false for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is missing for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the server's list carries it but the flag is no features object for the user
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      68 |       open(features);
+      69 |       await screen.findByRole("radio", { name: "Loaded marker" });
+    > 70 |       expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                  ^
+      71 |     },
+      72 |   );
+      73 |
+
+      at src/features/sources/ui/bigQuerySourceGate.test.tsx:70:34
+
+  ● the Add source picker and the bigquerySource flag › shows no tile before the server's list loads, even with the flag on
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      76 |     open({ bigquerySource: true });
+      77 |     expect(screen.getAllByRole("radio")).not.toHaveLength(0);
+    > 78 |     expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                ^
+      79 |   });
+      80 |
+      81 |   it("shows no tile when the list fails to load", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/bigQuerySourceGate.test.tsx:78:32)
+
+  ● the Add source picker and the bigquerySource flag › shows no tile when the list fails to load
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <button aria-checked="false" class="ui-tile" role="radio" tabindex="-1" type="button"><span aria-hidden="true" class="ui-tile__icon"><svg aria-hidden="true" class="lucide lucide-warehouse" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11" /><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z" /><path d="M6 13h12" /><path d="M6 17h12" /></svg></span><span class="ui-tile__label">Google BigQuery</span></button> instead
+
+      83 |     open({ bigquerySource: true });
+      84 |     await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
+    > 85 |     expect(bigQueryTile()).not.toBeInTheDocument();
+         |                                ^
+      86 |   });
+      87 |
+      88 |   it("shows the tile, and then the BigQuery form with no Preview schema footer, when the flag is on", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/bigQuerySourceGate.test.tsx:85:32)
+
+Test Suites: 3 failed, 3 passed, 6 total
+Tests:       9 failed, 38 passed, 47 total
+Snapshots:   0 total
+Time:        9.402 s
+Ran all test suites matching bigQuerySourceGate|connectorBrands.test|sheetsClientGate|AddSourceModal.brands|AddSourceModal.rowCapNotice|GcsSourceForm.

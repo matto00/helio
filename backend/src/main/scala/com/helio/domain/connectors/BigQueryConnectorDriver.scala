@@ -3,6 +3,7 @@ package com.helio.domain.connectors
 import com.google.auth.http.HttpTransportFactory
 import com.google.auth.oauth2.ServiceAccountCredentials
 import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{AuthenticatedUser, BigQuerySourceConfig, InferredSchema, UserId}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialDecryptionFailed, ConnectorCredentialRepository}
 import com.helio.services.sources.ContentSourceSupport
@@ -46,6 +47,7 @@ object BigQueryConnectorDriver {
     f"BigQuery estimates this query would process ${bytes / 1073741824.0}%.1f GiB, over the 1 GiB limit; narrow the query"
   def refusedMessage(guard: String): String = s"BigQuery sources are read-only: $guard"
   val AuthMessage: String = "BigQuery authentication failed: Google refused the service-account key"
+  val UnavailableMessage: String = "Google BigQuery is not available for this source right now"
 
   private val ProjectPattern = "[A-Za-z0-9_:.\\-]{1,128}"
   private val DatasetPattern = "[A-Za-z0-9_]{1,1024}"
@@ -79,6 +81,9 @@ object BigQueryConnectorDriver {
  *  REST transport's SSRF-guarded issuer. Two override hooks make it testable without Google: `apiBase` (the stub's address) and
  *  `accessToken` (no token endpoint); `loadKey` replaces the credential-repository decrypt.
  *
+ *  Every read first asks `ownerGate` whether the `bigquerySource` flag is on for the source's owner, or for the caller of a draft (HEL-2252,
+ *  fail closed: no answer is "not available"); a driver built without a gate refuses every read.
+ *
  *  A key is read with its OWNER's id (`ConnectorCredentialRepository.decryptForUse`), so a shared viewer's run decrypts the owner's key.
  *  One 30 s deadline covers the token, the dry run, the query and every page. This code returns neither the key, a token, nor a google-auth
  *  exception message: every failure maps to curated text, and an upstream error body has the token scrubbed from it. It logs none of them
@@ -91,7 +96,9 @@ class BigQueryConnectorDriver(
     // HEL-2211 seams: the shared request pools and rows pool a read draws from, and its total limit. A spec injects small ones.
     defaultReadPools: DefaultReadPools = DefaultReadPools.shared,
     rowsPool: WeightedReadPool = SourceRowsPool.shared,
-    readBudgetBytes: Long = SourceReadLimits.BigQueryReadBudgetBytes
+    readBudgetBytes: Long = SourceReadLimits.BigQueryReadBudgetBytes,
+    // HEL-2252: is `bigquerySource` on for this user? The default answers nothing, so a driver built without a gate refuses every read.
+    ownerGate: UserId => Future[Option[Boolean]] = _ => Future.successful(None)
 )(implicit system: ActorSystem[_])
     extends ConnectorDriver[BigQuerySourceConfig] {
 
@@ -137,7 +144,7 @@ class BigQueryConnectorDriver(
     defaultReadPools.acquireTimeout.min(SourceReadLimits.SourceRowsRequestWaitSeconds.seconds), defaultReadPools.budgetBytes
   )
 
-  /** The full read: validate, key, token, then `body` with a reader on one shared deadline. A deadline that passes first is the timeout message.
+  /** The full read: validate, the owner's flag, key, token, then `body` with a reader on one shared deadline. A deadline that passes first is the timeout message.
    *  One `ReadReservations` (for `principal`) and one `BigQueryHeldRows` (charged to `account`, `null` for none) serve the read; both are closed in the
    *  same step that answers, so at the deadline the rows are dropped even while a request is still in flight. */
   private def withReader[A](config: BigQuerySourceConfig, keySource: () => Future[Either[String, ServiceAccountKey]], principal: UserId, account: RowsAccount, want: Int)(
@@ -153,13 +160,19 @@ class BigQueryConnectorDriver(
         val held = new BigQueryHeldRows(account, readBudgetBytes, want)
         heldCreated(held)
         val issue = (request: HttpRequest, bodyTimeout: () => Option[FiniteDuration]) => issuer.issuePage(request, bodyTimeout = bodyTimeout, reads = reads).map(_.map(p => BqReply(p.json, p.bodyBytes)))
-        val run = Future.unit.flatMap(_ => keySource()).flatMap {
+        def authorised: Future[Either[String, A]] = keySource().flatMap {
           case Left(err) => Future.successful(Left(err))
           case Right(key) =>
             accessToken(key).flatMap {
               case Left(err)    => Future.successful(Left(err))
               case Right(token) => body(new BigQueryReader(apiBase, issue, issuer.defaultLimit, reads, held, deadline, totalTimeout, token, system))
             }
+        }
+        // HEL-2252: the flag first, so a refused read decrypts no key and sends no request.
+        val run: Future[Either[String, A]] = Future.unit.flatMap(_ => ownerGate(principal)).flatMap {
+          case Some(true)  => authorised
+          case Some(false) => Future.successful(Left(FeatureFlags.BigQuerySourceOffMessage))
+          case None        => Future.successful(Left(UnavailableMessage))
         }.recover { case e =>
           log.warn(s"BigQuery read failed: ${e.getClass.getName}")
           Left("BigQuery read failed")

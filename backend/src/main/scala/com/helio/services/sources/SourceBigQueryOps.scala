@@ -4,6 +4,8 @@ import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, BigQueryInf
 import com.helio.domain.connectors.{BigQueryConnectorDriver, ConnectorResolveContext, ServiceAccountKey}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialEncryptionFailed
+import com.helio.domain.features.FeatureFlags
+import com.helio.services.auth.AuthRefusal
 import com.helio.services.{ServiceError, SourceReadRefusal}
 
 import java.time.Instant
@@ -20,6 +22,15 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
   private def unavailable[A]: Future[Either[ServiceError, A]] =
     Future.successful(Left(ServiceError.InternalError("The BigQuery connector is not configured on this server")))
 
+  /** HEL-2252: the caller's `bigquerySource` flag, before anything is parsed or stored. */
+  private def whenOn[A](user: AuthenticatedUser)(body: => Future[Either[ServiceError, A]]): Future[Either[ServiceError, A]] =
+    if (bigQuery == null) unavailable
+    else
+      featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).flatMap {
+        case Left(refusal) => Future.successful(Left(refusal))
+        case Right(())     => body
+      }
+
   /** The pre-store checks: the config shape (read mode, identifiers, the read-only guard) then the key. */
   private[services] def validateBigQueryCreate(payload: BigQuerySourceConfigPayload): Either[ServiceError, (BigQuerySourceConfig, ServiceAccountKey, String)] =
     (for {
@@ -30,8 +41,7 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
     } yield (draft, key, raw)).left.map(ServiceError.BadRequest(_))
 
   def createBigQuery(request: BigQueryCreateSourceRequest, user: AuthenticatedUser): Future[Either[ServiceError, CreateSourceResponse]] =
-    if (bigQuery == null) unavailable
-    else
+    whenOn(user) {
       validateBigQueryCreate(request.config) match {
         case Left(err) => Future.successful(Left(err))
         case Right((draft, key, raw)) =>
@@ -51,13 +61,13 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
             }
             .recover { case _: ConnectorCredentialEncryptionFailed => Left(ServiceError.InternalError("Secret storage is not configured on this server")) }
       }
+    }
 
   private def draftWithKey(request: BigQueryInferRequest): Either[ServiceError, (BigQuerySourceConfig, ServiceAccountKey)] =
     validateBigQueryCreate(request.config).map { case (draft, key, _) => (draft.copy(clientEmail = key.clientEmail), key) }
 
   def inferBigQuery(request: BigQueryInferRequest, user: AuthenticatedUser): Future[Either[ServiceError, InferredSchemaResponse]] =
-    if (bigQuery == null) unavailable
-    else
+    whenOn(user) {
       draftWithKey(request) match {
         case Left(err) => Future.successful(Left(err))
         case Right((config, key)) =>
@@ -66,10 +76,10 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
             case Right(schema) => Right(toInferredSchema(schema))
           }
       }
+    }
 
   def testBigQuery(request: BigQueryInferRequest, user: AuthenticatedUser): Future[Either[ServiceError, TestConnectionResponse]] =
-    if (bigQuery == null) unavailable
-    else
+    whenOn(user) {
       draftWithKey(request) match {
         case Left(err) => Future.successful(Left(err))
         case Right((config, key)) =>
@@ -78,6 +88,7 @@ private[sources] trait SourceBigQueryOps { self: SourceService =>
             case Left(err)  => Right(TestConnectionResponse(ok = false, error = Some(err)))
           }
       }
+    }
 
   private[sources] def refreshBigQuery(source: BigQuerySource, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
     if (bigQuery == null) unavailable
