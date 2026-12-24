@@ -6,7 +6,7 @@ import com.helio.services.dashboards.DashboardAccessMessages
 import com.helio.api.protocols.dashboards.{CreateDashboardRequest, DashboardResponse}
 import com.helio.api.protocols.patchsets.Edit
 import com.helio.domain.connectors.SchemaUnit
-import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, OutputKind, PipelineId, ResourceAccess}
+import com.helio.domain.model.{AuthenticatedUser, Dashboard, DashboardId, DataSourceId, OutputKind, PipelineId, ResourceAccess}
 import PatchSetApplyServiceJson._
 import spray.json.JsonReader
 
@@ -49,22 +49,23 @@ private[services] object PatchSetApplyResolvers {
     // HEL-1722 D7: pipelines whose step graph an EARLIER edit of this set changes. Every edit here is judged against the STORED graph
     // (apply runs this pass too, then forwards edits one at a time), so a later step edit on such a pipeline skips its graph-dependent
     // checks (lane, placement, `rejectIfReparents`) and the service judges them at forward apply against the real intermediate graph.
-    def loop(remaining: Vector[(Edit, Int)], acc: Vector[ResolvedEdit], refs: PatchSetRefs, touched: Set[String]): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
+    def loop(remaining: Vector[(Edit, Int)], acc: Vector[ResolvedEdit], refs: PatchSetRefs, touched: Set[String],
+             readers: Set[DataSourceId]): Future[Either[ServiceError, Vector[ResolvedEdit]]] =
       remaining.headOption match {
         case None => Future.successful(Right(acc))
         case Some((edit, index)) =>
           PatchSetRefs.checkDefinition(edit, index, refs) match {
             case Left(err) => Future.successful(Left(err))
             case Right(_) =>
-              resolveEdit(edit, index, user, ctx, unit, refs, touched).flatMap {
+              resolveEdit(edit, index, user, ctx, unit, refs, touched, acc, readers).flatMap {
                 case Left(err) => Future.successful(Left(err))
                 case Right(resolved) =>
                   val tagged = resolved.copy(ref = edit.target.ref)
-                  loop(remaining.tail, acc :+ tagged, PatchSetRefs.register(refs, tagged), touched ++ PatchSetResolverSupport.stepGraphPipeline(tagged))
+                  loop(remaining.tail, acc :+ tagged, PatchSetRefs.register(refs, tagged), touched ++ PatchSetResolverSupport.stepGraphPipeline(tagged), readers)
               }
           }
       }
-    loop(edits.zipWithIndex, Vector.empty, PatchSetRefs.empty, Set.empty).flatMap {
+    PatchSetListReaders.of(edits, ctx).flatMap(loop(edits.zipWithIndex, Vector.empty, PatchSetRefs.empty, Set.empty, _)).flatMap {
       case Left(err)       => Future.successful(Left(err))
       // HEL-1639 D2: preview and apply must judge an Output create against the same saved schema, so a set that also
       // edits that node's steps is refused as a whole.
@@ -79,7 +80,9 @@ private[services] object PatchSetApplyResolvers {
       ctx: PatchSetApplyContext,
       unit: SchemaUnit,
       refs: PatchSetRefs,
-      touched: Set[String]
+      touched: Set[String],
+      earlier: Vector[ResolvedEdit],
+      readers: Set[DataSourceId]
   )(implicit ec: ExecutionContext): Future[Either[ServiceError, ResolvedEdit]] =
     // HEL-914 task 5.1/D3: `target.parentId` is REJECTED, not ignored, on update/delete --
     // checked once, generically, here rather than duplicated into every update/delete resolver.
@@ -97,21 +100,21 @@ private[services] object PatchSetApplyResolvers {
       case ("dashboard", "update")    => resolveDashboardUpdate(edit, index, user, ctx)
       case ("dashboard", "delete")    => resolveDashboardDelete(edit, index, user, ctx)
       case ("dashboard", "create")    => resolveDashboardCreate(edit, index, user, ctx)
-      case ("dataSource", "update")   => resolveDataSourceUpdate(edit, index, user, ctx)
-      case ("dataSource", "delete")   => resolveDataSourceDelete(edit, index, user, ctx)
+      case ("dataSource", "update")   => resolveDataSourceUpdate(edit, index, user, ctx, unit, earlier, readers)
+      case ("dataSource", "delete")   => resolveDataSourceDelete(edit, index, user, ctx, unit, earlier, readers)
       case ("dataSource", "create")   => resolveDataSourceCreate(edit, index, user, ctx)
       // HEL-904 task 3.3: the "dataType" target kind is REMOVED outright
       // (dropped from `recognizedKinds`, so this dispatch never actually
       // reaches here) -- an unmatched fallthrough case below covers it.
       case ("pipeline", "update")     => resolvePipelineUpdate(edit, index, user, ctx)
       case ("pipeline", "delete")     => resolvePipelineDelete(edit, index, user, ctx)
-      case ("pipeline", "create")     => resolvePipelineCreate(edit, index, user, ctx, unit)
+      case ("pipeline", "create")     => resolvePipelineCreate(edit, index, user, ctx, unit, PatchSetSourceStates.held(earlier))
       case ("pipelineStep", "update") => resolvePipelineStepUpdate(edit, index, user, ctx, touched)
       case ("pipelineStep", "delete") => resolvePipelineStepDelete(edit, index, user, ctx)
       case ("pipelineStep", "create") => resolvePipelineStepCreate(edit, index, user, ctx, touched)
       case ("output", "update") => resolveOutputUpdate(edit, index, user, ctx)
       case ("output", "delete") => resolveOutputDelete(edit, index, user, ctx)
-      case ("output", "create") => resolveOutputCreate(edit, index, user, ctx)
+      case ("output", "create") => resolveOutputCreate(edit, index, user, ctx, unit, PatchSetSourceStates.held(earlier))
       case (kind, op) =>
         Future.successful(Left(ServiceError.BadRequest(s"edit $index: unsupported target.kind '$kind' for op '$op'")))
     }

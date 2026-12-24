@@ -1,6 +1,7 @@
 package com.helio.api.routes.patchsets
 
 import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.SchemaHold.schemaHold
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
@@ -8,6 +9,7 @@ import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api.JsonProtocols
 import com.helio.api.protocols.IdParsing.PatchSetApplicationIdSegment
 import com.helio.domain.model.AuthenticatedUser
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.services.patchsets.PatchSetUndoService
 
 import scala.concurrent.ExecutionContextExecutor
@@ -18,7 +20,9 @@ import scala.concurrent.ExecutionContextExecutor
  *  validation/conflict-check/restore logic lives in `PatchSetUndoService`. */
 final class PatchSetUndoRoutes(
     patchSetUndoService: PatchSetUndoService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    // HEL-2239: where this route gets the request's schema unit (production: the shared rows pool); a spec injects its own.
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -28,8 +32,11 @@ final class PatchSetUndoRoutes(
   val routes: Route =
     pathPrefix("patch-sets" / PatchSetApplicationIdSegment / "undo") { applicationId =>
       post {
-        ServiceResponse.run(patchSetUndoService.undo(applicationId, user)) { response =>
-          StatusCodes.OK -> response
+        // HEL-2239 D7: the unit is held until the response, which carries the column lists, is marshalled.
+        schemaHold(schemaUnits, user.id.value) { unit =>
+          ServiceResponse.run(patchSetUndoService.undo(applicationId, user, unit)) { response =>
+            StatusCodes.OK -> response
+          }
         }
       }
     }

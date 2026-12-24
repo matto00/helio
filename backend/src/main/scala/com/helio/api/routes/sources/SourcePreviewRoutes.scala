@@ -140,7 +140,7 @@ final class SourcePreviewRoutes(
             // column carries the re-inferred fields) — there is no companion `DataType`.
             // HEL-2215 D4: the source's column list is streamed from the response and the unit is held until its bytes are written.
             schemaHold(schemaUnits, user.id.value) { unit =>
-              ServiceResponse.run(sourceService.refresh(id, user, unit))(ds => SchemaResponse(StatusCodes.OK, SchemaShells.source(DataSourceResponse.fromDomain(ds))))
+              ServiceResponse.run(sourceService.refresh(id, user, unit))(ds => SchemaResponse(StatusCodes.OK, SchemaShells.source(DataSourceResponse.fromDomain(ds, ds.inferredSchema))))
             }
           }
         },

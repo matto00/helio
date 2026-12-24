@@ -102,7 +102,7 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       text should include("sa@my-project.iam.gserviceaccount.com")
       text should include("\"hasServiceAccountKey\":true")
       val listed = await(sources.findByIdOwned(DataSourceId(created.source.id), user)).get
-      DataSourceResponse.fromDomain(listed).toJson.compactPrint should not include "PRIVATE KEY"
+      DataSourceResponse.fromDomain(listed, listed.inferredSchema).toJson.compactPrint should not include "PRIVATE KEY"
     }
 
     "reject both or neither read modes and store nothing" in {
@@ -164,7 +164,7 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
       preview.toJson.compactPrint should not include "PRIVATE KEY"
       preview.rows should have size 2
       val refreshed = await(service.refresh(id, user)).toOption.get
-      DataSourceResponse.fromDomain(refreshed).toJson.compactPrint should not include "PRIVATE KEY"
+      DataSourceResponse.fromDomain(refreshed, refreshed.inferredSchema).toJson.compactPrint should not include "PRIVATE KEY"
     }
 
     "answer a 422 on preview and refresh, and a fetchError on create, for a result with nine column names sharing one hash code" in {

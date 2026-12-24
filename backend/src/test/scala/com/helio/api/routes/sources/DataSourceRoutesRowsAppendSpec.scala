@@ -16,7 +16,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.api.protocols.sources.{RowListResponse, RowWriteResponse}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import scala.concurrent.Future
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
@@ -234,15 +234,15 @@ class DataSourceRoutesRowsAppendSpec
     "recompute inferred_schema after an append that changes a column's observed runtime type" in {
       cleanDb()
       val sourceId = createDatasetSource("Append Inferred", """[{"name": "n", "type": "integer"}]""", """[[null]]""")
-      val before = await(dataSourceRepo.findByIdOwned(DataSourceId(sourceId), testUser)).get
-      before.inferredSchema.find(_.name == "n").map(_.`type`) shouldBe Some("integer")
+      val before = await(StoredColumns.of(dataSourceRepo, DataSourceId(sourceId))(system.dispatcher))
+      before.find(_.name == "n").map(_.`type`) shouldBe Some("integer")
 
       Post(s"/api/data-sources/$sourceId/rows", HttpEntity(ContentTypes.`application/json`, """{"rows": [[42]]}""")) ~> routes() ~> check {
         status shouldBe StatusCodes.OK
       }
 
-      val after = await(dataSourceRepo.findByIdOwned(DataSourceId(sourceId), testUser)).get
-      after.inferredSchema.find(_.name == "n").map(_.`type`) shouldBe Some("float")
+      val after = await(StoredColumns.of(dataSourceRepo, DataSourceId(sourceId))(system.dispatcher))
+      after.find(_.name == "n").map(_.`type`) shouldBe Some("float")
     }
 
     // skeptic-final-1.md CR1: the service used to hand `Instant.now()` (JDK 21 nanosecond

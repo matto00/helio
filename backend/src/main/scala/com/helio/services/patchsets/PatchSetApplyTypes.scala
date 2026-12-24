@@ -94,10 +94,20 @@ private[services] final case class ResolvedEdit(
     // HEL-1639 D2: the `target.ref` a create edit carries, which a later panel create may name as `"$ref:<ref>"`.
     ref: Option[String] = None,
     // HEL-1639 D2: set on a panel create whose `config.outputId` is `"$ref:<ref>"`; carries the referenced create's kind.
-    outputRefUse: Option[OutputRefUse] = None
+    outputRefUse: Option[OutputRefUse] = None,
+    // HEL-2239: set on a pipeline create: what its inline roots take of the source rows pool as apply creates it.
+    inlineCost: InlineRootCost = InlineRootCost.Zero
 ) {
   def toOutcome(status: String, newId: Option[String] = None, resultingState: Option[JsValue] = None): EditOutcome =
     EditOutcome(index = index, status = status, newId = newId, priorState = priorStateJson, resultingState = resultingState)
+}
+
+/** HEL-2239: what a pipeline create's inline roots take of the source rows pool: `kept` stays until the request ends (an inline REST root's column list),
+ *  `brief` is the most held for one step of one root's creation (a SQL root's rows claim, a REST list's build or save). */
+private[services] final case class InlineRootCost(kept: Long, brief: Long)
+
+private[services] object InlineRootCost {
+  val Zero: InlineRootCost = InlineRootCost(0L, 0L)
 }
 
 /** A panel create's binding to an earlier `output` create of the same set (HEL-1639 D2): `ref` names it and `kind` is

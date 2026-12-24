@@ -21,7 +21,7 @@ import com.helio.services.pipelines.PipelineRunService
 import com.helio.services.ServiceError
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.FeatureFlagTestSupport
+import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.Behaviors
@@ -177,7 +177,7 @@ class GoogleSheetsSourceFlowSpec extends AnyWordSpec with Matchers with BeforeAn
       Uri.Query(request.query).toMap shouldBe Map("majorDimension" -> "ROWS", "valueRenderOption" -> "UNFORMATTED_VALUE", "dateTimeRenderOption" -> "FORMATTED_STRING")
       request.authorization shouldBe Some(s"Bearer ${StubGoogleTokenClient.AccessToken1}")
       val stored = await(dataSourceRepo.findByIdInternal(DataSourceId(created.source.id))).get
-      stored.inferredSchema.map(_.name) shouldBe Vector("name", "paid", "qty")
+      await(StoredColumns.of(dataSourceRepo, stored.id)).map(_.name) shouldBe Vector("name", "paid", "qty")
       stored.asInstanceOf[RestSource].config.rowShape shouldBe Some(RowShape.HeaderRow)
     }
 

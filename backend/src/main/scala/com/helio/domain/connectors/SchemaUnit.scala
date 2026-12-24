@@ -112,11 +112,25 @@ final class SchemaUnit(
     }
 
   /** The unit's first call opens it (idempotent): the per-user slot without waiting, then the up-front claim. */
-  def open()(implicit ec: ExecutionContext): Future[Either[String, Unit]] = lock.synchronized {
-    opening.getOrElse { val f = start(); opening = Some(f); f }
+  def open()(implicit ec: ExecutionContext): Future[Either[String, Unit]] = openedWith(SchemaReadLimits.SchemaClaimBytes)
+
+  /** HEL-2239 D4: opens the unit AND charges `bytes` (the lists a response carries). A unit not yet open makes its one waiting acquisition
+   *  `max(bytes, SchemaClaimBytes)` instead of the small claim; an open one takes a plain [[charge]]. More than the whole pool is too wide, without opening. */
+  def openFor(bytes: Long)(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
+    if (bytes > pool.capacity) Future.successful(Left(SchemaReadLimits.TooWideMessage))
+    else openedWith(math.max(bytes, SchemaReadLimits.SchemaClaimBytes)).map(_.flatMap(_ => charge(bytes)))
+
+  private def openedWith(claimBytes: Long)(implicit ec: ExecutionContext): Future[Either[String, Unit]] = lock.synchronized {
+    opening.getOrElse { val f = start(claimBytes); opening = Some(f); f }
   }
 
-  private def start()(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
+  /** The whole pool: a caller that admits work by a share of it (HEL-2239) measures against this. */
+  def capacity: Long = pool.capacity
+
+  /** What the unit holds from the pool now (0 until opened): the request's own charges, for a claim it takes beside the unit ([[sqlRowsClaim]]). */
+  def heldBytes: Long = lock.synchronized(if (hold == null || closed) 0L else hold.heldBytes)
+
+  private def start(claimBytes: Long)(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     if (closed) Future.successful(busy)
     else {
       openedAtNanos = System.nanoTime()
@@ -131,7 +145,7 @@ final class SchemaUnit(
         val wait    = if (first) (window.timeout - 1.second - elapsed).min(waitCap).max(Duration.Zero) else Duration.Zero
         val h       = new RowsHold(pool, ClaimBudget.perClaim(wait))
         lock.synchronized { hold = h }
-        h.claim(SchemaReadLimits.SchemaClaimBytes).map { ok =>
+        h.claim(claimBytes).map { ok =>
           if (ok) Right(()) else { close(); busy }
         }
       }
@@ -140,11 +154,13 @@ final class SchemaUnit(
   /** True once opened and until closed. */
   def isOpen: Boolean = lock.synchronized(hold != null && !closed)
 
-  /** Charges `bytes` without waiting: larger than the whole pool is too wide, a pool without room (or a closed unit) is busy. */
+  /** Charges `bytes` without waiting: larger than the whole pool is too wide, and so is (HEL-2239, own charges) one that would not fit even if the request
+   *  were alone, because of what the unit already holds (a retry could not help). Otherwise a pool without room (or a closed unit) is busy. */
   def charge(bytes: Long): Either[String, Unit] = {
     val h = lock.synchronized(if (closed) null else hold)
     if (bytes > pool.capacity) Left(SchemaReadLimits.TooWideMessage)
     else if (h != null && h.grow(bytes, bytes)) Right(())
+    else if (h != null && h.heldAfter(bytes) > pool.capacity) Left(SchemaReadLimits.TooWideMessage)
     else busy
   }
 
@@ -180,7 +196,52 @@ final class SchemaUnit(
     }
   }
 
+  private var states: Vector[(SchemaPhase, Long)] = Vector.empty // each state's parsed part, and the bytes its copy keeps
+  private var statesKept                          = 0L
+  private var brief                               = 0L
+
+  /** HEL-2239 D7: [[openFor]] for a list a patch-set's resolved state is built from: `kept` bytes live as long as the state does, `parsed` bytes only until
+   *  the returned phase is released, which hands them back to the pool. [[releasingPhase]] gives neither back (the states live on into the apply); a
+   *  caller that discards the states does, with [[discardingStates]]. */
+  def openForState(kept: Long, parsed: Long)(implicit ec: ExecutionContext): Future[Either[String, SchemaPhase]] =
+    openFor(kept + parsed).map(_.map { _ =>
+      val part = new SchemaPhase(() => { lock.synchronized { statesKept -= parsed; brief = math.max(brief, parsed) }; surrender(parsed) })
+      lock.synchronized { statesKept += kept + parsed; states = states :+ (part -> kept) }
+      part
+    })
+
+  /** What the request's resolved states hold now, unreleased parsed lists included. */
+  def stateBytes: Long = lock.synchronized(statesKept)
+
+  /** HEL-2239: the largest parsed list a state charge has given back, so a set of steps can be judged whole. */
+  def largestBrief: Long = lock.synchronized(brief)
+
+  /** Runs a check whose resolved states are dropped when it ends. What they held goes back to the pool, not to the unit's claim, and [[stateBytes]] and
+   *  [[largestBrief]] are what they were: whatever the request does next is judged as if the check had not run. */
+  def discardingStates[A](f: => Future[A])(implicit ec: ExecutionContext): Future[A] = {
+    val (mark, briefBefore) = lock.synchronized(states.size -> brief)
+    val done                = (try f catch { case NonFatal(e) => Future.failed(e) })
+    done.transform { r =>
+      val mine = lock.synchronized { val (keep, drop) = states.splitAt(mark); states = keep; drop }
+      mine.foreach { case (part, kept) =>
+        part.release()
+        lock.synchronized { statesKept -= kept }
+        surrender(kept)
+      }
+      lock.synchronized { brief = briefBefore }
+      r
+    }
+  }
+
+  /** HEL-2239 D6: gives back the held part of every inference charged so far, for a caller that has dropped those lists and needs the room for another. */
+  def releaseSchemaCharges(): Unit = {
+    val mine = lock.synchronized { val all = charges; charges = Vector.empty; all }
+    mine.foreach(_.release())
+  }
+
   private[connectors] def giveBack(bytes: Long): Unit = { val h = lock.synchronized(hold); if (h != null) h.giveBack(bytes) }
+
+  private def surrender(bytes: Long): Unit = { val h = lock.synchronized(hold); if (h != null) h.surrender(bytes) }
 
   /** D3c: the claim a SQL read in this request uses. Once the unit is open it never waits; before that it is today's waiting claim. */
   def sqlRowsClaim: SqlRowsClaim = if (isOpen) SqlRowsClaim(pool, () => ClaimBudget.perClaim(Duration.Zero)) else SqlRowsClaim.default

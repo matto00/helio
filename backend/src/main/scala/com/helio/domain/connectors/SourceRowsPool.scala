@@ -184,6 +184,21 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
     if (toPool > 0) pool.release(toPool)
   }
 
+  /** HEL-2239: `bytes` charged under the unit's claim are dropped for good. They go back to the pool, not to the claim as [[giveBack]] does, so a read
+   *  the same request claims beside this unit can use them. A no-op after close. */
+  private[connectors] def surrender(bytes: Long): Unit = {
+    val toPool = lock.synchronized {
+      if (closed) 0L
+      else {
+        val r = math.min(math.max(0L, bytes), math.max(0L, held - free))
+        held -= r
+        claimW = math.max(0L, claimW - r)
+        r
+      }
+    }
+    if (toPool > 0) pool.release(toPool)
+  }
+
   /** An account ended with `surplus` bytes of allotment above what it charged: a group keeps them as free share for the roots still waiting,
    *  any other unit hands them back to the pool at once. */
   private[connectors] def accountEnded(surplus: Long): Unit = {
@@ -212,6 +227,9 @@ class RowsHold(val pool: WeightedReadPool, val budget: ClaimBudget, group: Boole
 
   /** Bytes the unit holds from the pool (granted and not released); for tests and evidence. */
   def heldBytes: Long = lock.synchronized(held)
+
+  /** HEL-2239: what the unit would hold after charging `bytes` from its free capacity first: the request's own charges, which no retry can shrink. */
+  def heldAfter(bytes: Long): Long = lock.synchronized(held + math.max(0L, bytes - free))
 }
 
 /** One load's account inside a [[RowsHold]]: a starting allotment and its growth. */

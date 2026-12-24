@@ -353,7 +353,13 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       isBlocked: (String, InetAddress) => Boolean,
       claim: SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[Either[String, InferredSchema]] =
-    execute(config, maxRows = 100, resolveHost, isBlocked, claim = claim).map(_.flatMap(rows => inferSchema(rows)))
+    execute(config, maxRows = SchemaReadRows, resolveHost, isBlocked, claim = claim).map(_.flatMap(rows => inferSchema(rows)))
+
+  private val SchemaReadRows = 100
+
+  /** HEL-2239: the rows claim a schema read ([[inferSchema]]) takes before it runs, so a caller can see beforehand whether it fits. */
+  def schemaReadClaimBytes(dialect: String): Long =
+    SourceReadLimits.sqlClaimBytes(SchemaReadRows, SqlReadCaps.default.driverReserve(dialect), SqlReadCaps.default.budgetBytes)
 
   /** HEL-861 design D3: probes with `maxRows + 1` — the JDBC cap (`execute`'s `setMaxRows`) never
    *  lets rows beyond the cap arrive, so the true total is unknowable without a second `COUNT(*)`

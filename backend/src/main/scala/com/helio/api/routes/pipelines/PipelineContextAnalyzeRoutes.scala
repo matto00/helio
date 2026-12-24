@@ -1,10 +1,12 @@
 package com.helio.api.routes.pipelines
 
 import com.helio.api.JsonProtocols
-import com.helio.api.protocols.pipelines.PipelineContextAnalyzeResponse
-import com.helio.api.routes.ServiceResponse
+import com.helio.api.routes.{AnalysisShells, SchemaResponse, ServiceResponse}
+import com.helio.api.routes.SchemaHold.schemaHold
+import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model.AuthenticatedUser
 import com.helio.services.pipelines.PipelineService
+import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives._
 import org.apache.pekko.http.scaladsl.server.Route
 
@@ -16,17 +18,20 @@ import scala.concurrent.ExecutionContext
  *
  *  MOUNT BEFORE [[PipelineRoutes]], beside [[PipelineContextDetailsRoutes]]: that class's unconstrained
  *  `PipelineIdSegment` GET would otherwise take `context-analyze` for a pipeline id. Additive only: no existing
- *  route's status, body or headers change. */
+ *  route's status, body or headers change. HEL-2239: the column lists stay claimed until the body is written. */
 final class PipelineContextAnalyzeRoutes(
     pipelineService: PipelineService,
-    user: AuthenticatedUser
+    user: AuthenticatedUser,
+    schemaUnits: SchemaUnits = SchemaUnits.production
 )(implicit ec: ExecutionContext)
     extends JsonProtocols {
 
   val routes: Route =
     path("pipelines" / "context-analyze") {
       get {
-        ServiceResponse.run(pipelineService.contextAnalyzeForOwner(user).map(_.map(PipelineContextAnalyzeResponse(_))))(identity)
+        schemaHold(schemaUnits, user.id.value) { unit =>
+          ServiceResponse.run(pipelineService.contextAnalyzeForOwner(user, unit))(items => SchemaResponse(StatusCodes.OK, AnalysisShells.context(items)))
+        }
       }
     }
 }

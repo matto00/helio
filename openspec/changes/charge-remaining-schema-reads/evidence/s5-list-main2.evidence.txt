@@ -1,0 +1,22 @@
+== synthetic rows; maxHeap=2048 MiB cpus=12 java=21.0.13.1
+LIST 200 narrow (100 columns of 32) run 1: status=200 ms=634 statements=3 bytes=2656136
+LIST 200 narrow (100 columns of 32) run 2: status=200 ms=97 statements=3 bytes=2656136
+LIST 200 narrow (100 columns of 32) run 3: status=200 ms=90 statements=3 bytes=2656136
+LIST 1 wide run 1: status=200 ms=860 statements=3 bytes=65014513
+LIST 1 wide run 2: status=200 ms=796 statements=3 bytes=65014513
+LIST 1 wide run 3: status=200 ms=769 statements=3 bytes=65014513
+LIST 3 wide run 1: status=200 ms=2205 statements=3 bytes=195043451
+LIST 3 wide run 2: status=200 ms=2056 statements=3 bytes=195043451
+LIST 3 wide run 3: status=200 ms=2224 statements=3 bytes=195043451
+BUCKETS 1 wide N=10000: precount 587 ms; 66 bucket statements; columns read 656710 of 656710; query+decode 992 ms (slowest bucket 24 ms); element JSON 184 ms (65014290 bytes); total 1763 ms
+BUCKETS 1 wide N=25000: precount 581 ms; 27 bucket statements; columns read 656710 of 656710; query+decode 796 ms (slowest bucket 32 ms); element JSON 192 ms (65014290 bytes); total 1569 ms
+BUCKETS 1 wide N=50000: precount 574 ms; 14 bucket statements; columns read 656710 of 656710; query+decode 865 ms (slowest bucket 71 ms); element JSON 203 ms (65014290 bytes); total 1642 ms
+BUCKETS 1 wide N=100000: precount 574 ms; 7 bucket statements; columns read 656710 of 656710; query+decode 787 ms (slowest bucket 120 ms); element JSON 224 ms (65014290 bytes); total 1585 ms
+BUCKETS 3 wide N=50000: precount 1873 ms; 42 bucket statements; columns read 1970130 of 1970130; query+decode 2582 ms (slowest bucket 71 ms); element JSON 625 ms (195042870 bytes); total 5080 ms
+BUCKETS 200 narrow N=50000: precount 23 ms; 1 bucket statements; columns read 20000 of 20000; query+decode 23 ms (slowest bucket 23 ms); element JSON 7 ms (2620000 bytes); total 53 ms
+PRECOUNT 1 wide run 1: regexp on every name 578 ms; ASCII-first 478 ms; same counts: true
+PRECOUNT 1 wide run 2: regexp on every name 579 ms; ASCII-first 486 ms; same counts: true
+PRECOUNT 1 wide run 3: regexp on every name 581 ms; ASCII-first 475 ms; same counts: true
+PRECOUNT 3 wide run 1: regexp on every name 1934 ms; ASCII-first 1588 ms; same counts: true
+PRECOUNT 3 wide run 2: regexp on every name 1897 ms; ASCII-first 1578 ms; same counts: true
+PRECOUNT 3 wide run 3: regexp on every name 1892 ms; ASCII-first 1560 ms; same counts: true

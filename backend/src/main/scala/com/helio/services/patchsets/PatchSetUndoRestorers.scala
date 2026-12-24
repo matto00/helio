@@ -4,12 +4,14 @@ import com.helio.services.dashboards.DashboardService
 import com.helio.services.panels.{LayoutWritePolicy, PanelService}
 import com.helio.services.pipelines.{LegacyOutputFormat, OutputService, PipelineService, StepConfigWritePolicy}
 import com.helio.services.sources.DataSourceService
+import com.helio.domain.connectors.SchemaUnit
 import com.helio.api.protocols.dashboards.DashboardResponse
 import com.helio.api.protocols.sources.{DataSourceResponse, UpdateDataSourceRequest}
 import com.helio.api.protocols.pipelines.{OutputResponse, PipelineSummaryResponse, UpdatePipelineRequest, UpdatePipelineStepRequest}
 import com.helio.api.protocols.patchsets.EditUndoOutcome
 import com.helio.api.protocols.panels.PanelResponse
 import com.helio.domain.model.{AuthenticatedUser, DashboardId, DataFieldType, DataSourceId, OutputId, OutputKind, PanelId, PipelineId, PipelineStepId}
+import com.helio.services.ServiceError
 import com.helio.domain.engine.SchemaField
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository.JournaledEdit
 import PatchSetApplyServiceJson._
@@ -86,14 +88,32 @@ private[patchsets] final class PatchSetUndoRestorers(
     }
 
 
-  def restoreDataSourceUpdate(edit: JournaledEdit, user: AuthenticatedUser): Future[Either[String, EditUndoOutcome]] =
+  /** HEL-2239 D7: the live list of every data-source `update` of the set, claimed and read (each source once) BEFORE undo restores anything, so a refusal
+   *  (busy or too wide) leaves the whole set as it is and a retry works. */
+  def liveStates(edits: Vector[JournaledEdit], user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, Map[DataSourceId, JsValue]]] = {
+    val ids = edits.filter(e => e.targetKind == "dataSource" && e.op == "update")
+      .flatMap(_.priorState.flatMap(_.asJsObject.fields.get("id")).map(id => DataSourceId(id.convertTo[String])))
+      .distinct
+    ids.foldLeft(Future.successful[Either[ServiceError, Map[DataSourceId, JsValue]]](Right(Map.empty))) { (accF, id) =>
+      accF.flatMap {
+        case Left(err) => Future.successful(Left(err))
+        case Right(read) =>
+          context.dataSourceRepo.findByIdOwned(id, user).flatMap {
+            case None        => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+            case Some(found) => PatchSetSourceStates.priorBeside(found, user, context.dataSourceRepo, unit, read.values).map(_.map(state => read + (id -> state)))
+          }
+      }
+    }
+  }
+
+  def restoreDataSourceUpdate(edit: JournaledEdit, user: AuthenticatedUser, live: Map[DataSourceId, JsValue]): Future[Either[String, EditUndoOutcome]] =
     edit.priorState match {
       case None => Future.successful(Left(missingPriorState(edit)))
       case Some(json) =>
         val prior = json.convertTo[DataSourceResponse]
-        dataSourceService.update(DataSourceId(prior.id), UpdateDataSourceRequest(name = Some(prior.name)), user).map {
-          case Right(ds) =>
-            Right(EditUndoOutcome(edit.index, "restored", None, Some(dataSourceResponseFormat.write(DataSourceResponse.fromDomain(ds)))))
+        val id    = DataSourceId(prior.id)
+        dataSourceService.update(id, UpdateDataSourceRequest(name = Some(prior.name)), user).map {
+          case Right(ds) => Right(EditUndoOutcome(edit.index, "restored", None, Some(PatchSetSourceStates.state(ds, live.get(id)))))
           case Left(err) => Left(restoreFailed(edit, err.message))
         }
     }

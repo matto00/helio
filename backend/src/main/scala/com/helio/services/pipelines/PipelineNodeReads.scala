@@ -6,9 +6,12 @@ import com.helio.api.protocols.pipelines.{ExpressionValidationResponse, NodeCapa
 import com.helio.api.protocols.pipelines.PipelineLaneTreeNode
 import com.helio.api.protocols.panels.{PanelCapabilityColumnResponse, PanelCapabilityResponse}
 import com.helio.domain.panels.OutputBindingSpec
-import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, Output, OutputKind, Pipeline, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
-import com.helio.domain.engine.{PipelineAnalyzeService, RuntimeGraphPath, SchemaField}
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.domain.model.{AuthenticatedUser, DataFieldType, DataSourceId, Output, OutputKind, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
+import com.helio.domain.connectors.SchemaUnit
+import com.helio.domain.engine.{PipelineAnalyzeService, ProjectionMeter, ProjectionRefused, RuntimeGraphPath, SchemaField}
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
+import com.helio.services.SourceReadRefusal
+import com.helio.services.sources.{StoredSchemaLists, StoredSchemaLookup, StoredSchemaRef}
 import com.helio.infrastructure.persistence.pipelines.{OutputRepository, PipelineRepository, PipelineStepRepository}
 
 import scala.concurrent.{ExecutionContext, Future}
@@ -18,11 +21,8 @@ private[pipelines] final class PipelineNodeReads(
     pipelineRepo: PipelineRepository,
     pipelineStepRepo: PipelineStepRepository,
     dataSourceRepo: DataSourceRepository,
-    outputRepo: OutputRepository,
-    support: PipelineServiceSupport
+    outputRepo: OutputRepository
 )(implicit ec: ExecutionContext) {
-
-  import support.resolveSecondarySourceSchemas
 
   /** HEL-914 task 6.6 (design.md D5/D6): the compact lane tree `WorkspaceContextService`
    *  embeds per pipeline -- id/parentId/rootId/op/boundOutputIds, no configs, no schemas, no
@@ -142,24 +142,27 @@ private[pipelines] final class PipelineNodeReads(
   def capabilitiesAtNode(
       pipelineId: PipelineId,
       stepId: Option[PipelineStepId],
-      user: AuthenticatedUser
-  ): Future[Either[ServiceError, NodeCapabilitiesResponse]] =
+      user: AuthenticatedUser,
+      unit: SchemaUnit
+  ): Future[Either[ServiceError, NodeSchema]] =
     pipelineRepo.findByIdShared(pipelineId, Some(user)).flatMap {
       case None => Future.successful(Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}")))
-      case Some(pipeline) =>
-        projectedSchemaAtNode(pipelineId, pipeline, stepId, user).map {
-          case None =>
-            Left(ServiceError.NotFound(s"Unknown stepId: ${stepId.map(_.value).getOrElse("")}"))
-          case Some(schema) =>
-            Right(buildNodeCapabilities(stepId, schema))
-        }
+      case Some(_) =>
+        // The columns go into the response, so they are claimed on the request's unit (HEL-2239 D4).
+        nodeReadPlan(pipelineId, user).flatMap { plan =>
+          storedLists.heldBy(plan.refs, unit).map(_.flatMap { lookup =>
+            val meter = new DerivedColumnCharges(unit)
+            meter.alreadyCharged(lookup.all)
+            schemaAt(plan, stepId, user, lookup, meter).map(NodeSchema(stepId, _))
+          })
+        }.recover { case refused: ProjectionRefused => Left(SourceReadRefusal.connectorFailure(refused.message)) }
     }
 
   /** `POST /api/pipelines/:id/validate-expression?stepId=` (HEL-906 cycle 7, HEL-1437): answers with
    *  the exact `validationError` analyze gives an enabled `compute` step with that expression
    *  (`PipelineAnalyzeService.computeExpressionProblem`: config check, unknown fields AND type
    *  errors), against the node's projected schema -- `valid:false` means analyze would flag it, not
-   *  that save rejects it (compute save is parse-only). Reuses `capabilitiesAtNode`'s node-resolution machinery (`projectedSchemaAtNode`)
+   *  that save rejects it (compute save is parse-only). Reuses `capabilitiesAtNode`'s node-resolution machinery (`schemaAt`)
    *  rather than a second schema-projection codepath. `stepId` absent means the pipeline's
    *  raw source schema. An unknown `stepId` is a 404, matching `capabilitiesAtNode`'s own
    *  convention. */
@@ -171,76 +174,101 @@ private[pipelines] final class PipelineNodeReads(
   ): Future[Either[ServiceError, ExpressionValidationResponse]] =
     pipelineRepo.findByIdShared(pipelineId, Some(user)).flatMap {
       case None => Future.successful(Left(ServiceError.NotFound(s"Pipeline not found: ${pipelineId.value}")))
-      case Some(pipeline) =>
-        projectedSchemaAtNode(pipelineId, pipeline, stepId, user).map {
-          case None =>
-            Left(ServiceError.NotFound(s"Unknown stepId: ${stepId.map(_.value).getOrElse("")}"))
-          case Some(schema) =>
-            PipelineAnalyzeService.computeExpressionProblem(expression, schema) match {
-              case None      => Right(ExpressionValidationResponse(valid = true, error = None))
-              case Some(msg) => Right(ExpressionValidationResponse(valid = false, error = Some(msg)))
-            }
+      case Some(_) =>
+        // The columns are only looked at, so their claim ends with the check.
+        nodeReadPlan(pipelineId, user).flatMap { plan =>
+          storedLists.withLists(plan.refs) { lookup =>
+            Future.successful(schemaAt(plan, stepId, user, lookup, ProjectionMeter.Unmetered).map { schema =>
+              PipelineAnalyzeService.computeExpressionProblem(expression, schema) match {
+                case None      => ExpressionValidationResponse(valid = true, error = None)
+                case Some(msg) => ExpressionValidationResponse(valid = false, error = Some(msg))
+              }
+            })
+          }
         }
     }
 
-  /** Shared node-schema-projection resolution for `capabilitiesAtNode`/`validateExpression` --
-   *  `None` (outer) means an unknown `stepId`; `Some(sourceSchema)` when `stepId` is absent. */
-  private def projectedSchemaAtNode(
-      pipelineId: PipelineId,
-      pipeline: Pipeline,
+  /** What `capabilitiesAtNode`/`validateExpression` read before any column list: the enabled steps, the roots and the lists to ask for. */
+  private def nodeReadPlan(pipelineId: PipelineId, user: AuthenticatedUser): Future[NodeReadPlan] =
+    for {
+      allSteps          <- pipelineStepRepo.listByPipelineInternal(pipelineId)
+      // HEL-913 task 5.9: EVERY pipeline root, each root's schema keyed by its own root id so a root-level node's projection uses THAT root's schema.
+      // `rootIdsOf` gives each parentless step's owning root (pipeline access already confirmed by the caller).
+      rootDataSourceIds <- pipelineRepo.listRootDataSourceIdsInternal(pipelineId)
+      rootIdOfStep      <- pipelineStepRepo.rootIdsOf(pipelineId)
+    } yield {
+      val steps       = allSteps.filter(_.enabled)
+      val secondaries = PipelineStepOwnership.secondarySourceIds(steps.map(s => s.kind -> PipelineStepConfigCodec.encode(s)))
+      val refs =
+        rootDataSourceIds.map { case (_, dsId) => StoredSchemaRef(dsId, SchemaScope.Owned(user)) } ++
+          secondaries.map(StoredSchemaRef(_, SchemaScope.Internal))
+      NodeReadPlan(steps, rootDataSourceIds, rootIdOfStep, secondaries, refs)
+    }
+
+  /** The schema at `stepId`, or, when it is absent, the lowest-positioned root's (the single-schema convention `stepId = None` has always had here). A
+   *  `stepId` the walk does not reach is a 404. */
+  private def schemaAt(
+      plan: NodeReadPlan,
       stepId: Option[PipelineStepId],
-      user: AuthenticatedUser
-  ): Future[Option[Vector[SchemaField]]] =
-    pipelineStepRepo.listByPipelineInternal(pipelineId).flatMap { allSteps =>
-      // HEL-913 task 5.9: `pipeline.sourceDataSourceId` no longer exists -- resolved via EVERY
-      // pipeline root (not just the lowest-positioned one), each root's schema keyed by its own
-      // root id so a root-level node's projection uses THAT root's schema, not an arbitrary
-      // "the" root. `rootIdsOf` gives each parentless step's owning root; `stepId absent` (the
-      // caller asking for "the source schema") still resolves against the lowest-positioned
-      // root, matching the pre-multi-root single-schema convention `stepId = None` has always had
-      // on this endpoint (caller's pipeline access already confirmed upstream, mirroring the
-      // privileged field-read `listRootDataSourceIdsInternal`, which replaced the single-root
-      // primary-source resolution).
-      for {
-        rootDataSourceIds <- pipelineRepo.listRootDataSourceIdsInternal(pipelineId)
-        rootIdOfStep      <- pipelineStepRepo.rootIdsOf(pipelineId)
-        schemasByRoot     <- Future.traverse(rootDataSourceIds) { case (rootId, dsId) =>
-                               dataSourceRepo.findByIdOwned(dsId, user).map(ds => rootId.value -> ds.map(_.inferredSchema).getOrElse(Vector.empty[SchemaField]))
-                             }.map(_.toMap)
-        secondarySchemas  <- resolveSecondarySourceSchemas(allSteps.filter(_.enabled).map(s => s.kind -> PipelineStepConfigCodec.encode(s)), dataSourceRepo.findByIdInternal)
-      } yield {
-        val primarySchema = rootDataSourceIds.headOption.map(_._1.value).flatMap(schemasByRoot.get).getOrElse(Vector.empty[SchemaField])
-        val steps = allSteps.filter(_.enabled)
-        val nodeInputs = steps.map(s =>
-          PipelineAnalyzeService.NodeStepInput(
-            id           = s.id.value,
-            parentStepId = s.parentStepId.map(_.value),
-            position     = s.position,
-            op           = s.kind,
-            config       = PipelineStepConfigCodec.encode(s),
-            rootId       = rootIdOfStep.get(s.id).map(_.value)
-          )
-        )
-        val projections = PipelineAnalyzeService.analyzeNodes(nodeInputs, schemasByRoot, secondarySchemas)
-        stepId match {
-          case None      => Some(primarySchema)
-          case Some(sid) => projections.get(sid.value).map(_.outputSchema)
-        }
-      }
+      user: AuthenticatedUser,
+      lookup: StoredSchemaLookup,
+      meter: ProjectionMeter
+  ): Either[ServiceError, Vector[SchemaField]] = {
+    val schemasByRoot = plan.roots.map { case (rootId, dsId) =>
+      rootId.value -> lookup.get(dsId, SchemaScope.Owned(user)).getOrElse(Vector.empty[SchemaField])
+    }.toMap
+    val secondarySchemas = plan.secondaries.flatMap(id => lookup.get(id, SchemaScope.Internal).filter(_.nonEmpty).map(id.value -> _)).toMap
+    val nodeInputs = plan.steps.map(s =>
+      PipelineAnalyzeService.NodeStepInput(
+        id           = s.id.value,
+        parentStepId = s.parentStepId.map(_.value),
+        position     = s.position,
+        op           = s.kind,
+        config       = PipelineStepConfigCodec.encode(s),
+        rootId       = plan.rootIdOfStep.get(s.id).map(_.value)
+      )
+    )
+    val projections = PipelineAnalyzeService.analyzeNodes(nodeInputs, schemasByRoot, secondarySchemas, meter)
+    stepId match {
+      case None      => Right(plan.roots.headOption.map(_._1.value).flatMap(schemasByRoot.get).getOrElse(Vector.empty[SchemaField]))
+      case Some(sid) => projections.get(sid.value).map(_.outputSchema).toRight(ServiceError.NotFound(s"Unknown stepId: ${sid.value}"))
     }
+  }
 
-  private def buildNodeCapabilities(stepId: Option[PipelineStepId], schema: Vector[SchemaField]): NodeCapabilitiesResponse =
-    PipelineNodeReads.buildNodeCapabilities(stepId, schema)
+  private val storedLists = new StoredSchemaLists(dataSourceRepo)
+
+  private case class NodeReadPlan(
+      steps: Vector[PipelineStep],
+      roots: Vector[(PipelineRootId, DataSourceId)],
+      rootIdOfStep: Map[PipelineStepId, PipelineRootId],
+      secondaries: Vector[DataSourceId],
+      refs: Vector[StoredSchemaRef]
+  )
 }
 
 object PipelineNodeReads {
 
   /** HEL-1733 D7: the pure capabilities rule (columns the typed wire knows, one bindability verdict per Output kind), moved
    *  here UNCHANGED from the instance so `NodeCapabilitiesParitySpec` can hold the frontend's port of it to the server. */
-  def buildNodeCapabilities(stepId: Option[PipelineStepId], schema: Vector[SchemaField]): NodeCapabilitiesResponse = {
-    val columns = schema.flatMap(sf => DataFieldType.fromString(sf.`type`).map(t => PanelCapabilityColumnResponse(sf.name, DataFieldType.asString(t), nullable = false)))
+  def buildNodeCapabilities(stepId: Option[PipelineStepId], schema: Vector[SchemaField]): NodeCapabilitiesResponse =
+    capabilitiesOf(stepId, schema.flatMap(columnOf), OutputBindingSpec.evaluate(_, schema))
+
+  /** The same answer with every column list empty (the verdicts are computed without building one), for the response writer that puts each list in from
+   *  the schema itself (HEL-2239 D4). */
+  def capabilitiesShape(stepId: Option[PipelineStepId], schema: Vector[SchemaField]): NodeCapabilitiesResponse =
+    capabilitiesOf(stepId, Vector.empty, OutputBindingSpec.verdict(_, schema))
+
+  /** The response entry of one column, when the typed wire knows its type. */
+  def columnOf(sf: SchemaField): Option[PanelCapabilityColumnResponse] =
+    DataFieldType.fromString(sf.`type`).map(t => PanelCapabilityColumnResponse(sf.name, DataFieldType.asString(t), nullable = false))
+
+  private def capabilitiesOf(
+      stepId: Option[PipelineStepId],
+      columns: Vector[PanelCapabilityColumnResponse],
+      evaluate: OutputBindingSpec => OutputBindingSpec.BindabilityResult
+  ): NodeCapabilitiesResponse = {
     val capabilities = OutputBindingSpec.All.map { spec =>
-      val result = OutputBindingSpec.evaluate(spec, schema)
+      val result = evaluate(spec)
       OutputKind.asString(spec.outputKind) -> PanelCapabilityResponse(
         bindable        = result.bindable,
         requiredSlots   = spec.requiredSlots,

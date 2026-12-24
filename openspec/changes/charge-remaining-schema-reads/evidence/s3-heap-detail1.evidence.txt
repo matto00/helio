@@ -1,0 +1,4 @@
+== START AFTER-stage3 detail1: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT AFTER-stage3 detail1: 1 concurrent assistant pipeline details
+  request 1: result=Right ms=3025
+  peak live above baseline 84.5 MiB (baseline 613.2 MiB); highest used heap seen 721 MiB of 1536 (other live data 256 MiB)

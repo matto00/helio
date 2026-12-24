@@ -22,7 +22,7 @@ private[pipelines] final class PipelineCreateTransaction(
     support: PipelineServiceSupport
 )(implicit ec: ExecutionContext) {
 
-  import support.{audit, resolveSecondarySourceSchemas, upsertOwnershipCheckF, toSummaryResponse}
+  import support.{audit, upsertOwnershipCheckF, toSummaryResponse}
 
   /** The single-call transactional path (`PipelineCreateWrites.create` delegates here only when `steps`/
    *  `outputs` are non-empty). `dataSources` is EVERY root's already-ACL-checked
@@ -45,6 +45,8 @@ private[pipelines] final class PipelineCreateTransaction(
       // HEL-2238: each root's column list, parallel to `dataSources` (the lists are not on the `DataSource`s, which carry none): only the Outputs' column check
       // reads them, so they are empty for a request without Outputs.
       rootSchemas: Vector[Vector[SchemaField]],
+      // HEL-2239: the secondary sources' lists, read with the roots' under the same claim; empty for a request without Outputs.
+      secondarySchemas: Map[String, Vector[SchemaField]],
       rootIndices: PipelineCreatePreflight.RootIndices,
       user: AuthenticatedUser,
       tag: Option[String]
@@ -55,35 +57,26 @@ private[pipelines] final class PipelineCreateTransaction(
     // in-memory function (no DB access), so there's no reason to pay for it inside the
     // transaction. `req.steps` (not the just-inserted rows) is the correct input: the
     // clientId keys this produces are exactly what `buildOutputsAction` already
-    // resolves `nodeStepClientId` against. `sourceSchemasByRoot` is keyed by
-    // INDEX-as-string (matching `NodeStepInput.rootId` below) since no root has a real
-    // persisted id at this point in the call.
-    val nodeInputsForAnalyze = PipelineOutputSchemas.nodeInputs(req.steps, stepRootIdxs)
-    // HEL-1236: cross-referenced sources already passed `validateStepCrossOwnerRefs` (run by `checkedCreate`).
-    // HEL-2238: only an Output consumes the node schemas (`buildStepsAction` takes none), so a request without Outputs projects none and reads no secondary list.
-    val secondaryF =
-      if (req.outputs.isEmpty) Future.successful(Map.empty[String, Vector[SchemaField]])
-      else resolveSecondarySourceSchemas(nodeInputsForAnalyze.map(n => n.op -> n.config), dataSourceRepo.findByIdInternal)
-    secondaryF.flatMap { secondarySchemas =>
-      // HEL-1638: the same projection the propose-time dry run uses (disabled steps are transparent, as in analyze).
-      val nodeSchemas =
-        if (req.outputs.isEmpty) PipelineOutputSchemas.NodeSchemas(Map.empty, Map.empty)
-        else PipelineOutputSchemas.outputNodeSchemas(req.steps, stepRootIdxs, rootSchemas, secondarySchemas)
-      val action: DBIO[PipelineSummary] = for {
-        createResult      <- pipelineRepo.createAction(req.name.trim, dataSources, user, tag)
-        (summary, rootIds) = createResult
-        stepIdMap         <- buildStepsAction(PipelineId(summary.id), req.steps, stepRootIdxs, rootIds, user.id.value)
-        _                 <- buildOutputsAction(PipelineId(summary.id), req.outputs, outputRootIdxs, rootIds, stepIdMap, user, nodeSchemas)
-      } yield summary
+    // resolves `nodeStepClientId` against.
+    // HEL-2238: only an Output consumes the node schemas (`buildStepsAction` takes none), so a request without Outputs projects none.
+    // HEL-1638: the same projection the propose-time dry run uses (disabled steps are transparent, as in analyze).
+    val nodeSchemas =
+      if (req.outputs.isEmpty) PipelineOutputSchemas.NodeSchemas(Map.empty, Map.empty)
+      else PipelineOutputSchemas.outputNodeSchemas(req.steps, stepRootIdxs, rootSchemas, secondarySchemas)
+    val action: DBIO[PipelineSummary] = for {
+      createResult      <- pipelineRepo.createAction(req.name.trim, dataSources, user, tag)
+      (summary, rootIds) = createResult
+      stepIdMap         <- buildStepsAction(PipelineId(summary.id), req.steps, stepRootIdxs, rootIds, user.id.value)
+      _                 <- buildOutputsAction(PipelineId(summary.id), req.outputs, outputRootIdxs, rootIds, stepIdMap, user, nodeSchemas)
+    } yield summary
 
-      pipelineRepo.runTransactionally(user.id.value)(action).map { summary =>
-        audit("pipeline.create", "pipeline", Some(summary.id), user)
-        Right(toSummaryResponse(summary))
-      }.recover {
-        case PipelineCreateValidationFailure(err)         => Left(err)
-        case PipelineCycleGuard.PipelineCycleRejected(msg) => Left(ServiceError.BadRequest(msg))
-        case ex                                            => Left(PipelineService.classifyDbError(ex))
-      }
+    pipelineRepo.runTransactionally(user.id.value)(action).map { summary =>
+      audit("pipeline.create", "pipeline", Some(summary.id), user)
+      Right(toSummaryResponse(summary))
+    }.recover {
+      case PipelineCreateValidationFailure(err)         => Left(err)
+      case PipelineCycleGuard.PipelineCycleRejected(msg) => Left(ServiceError.BadRequest(msg))
+      case ex                                            => Left(PipelineService.classifyDbError(ex))
     }
   }
 

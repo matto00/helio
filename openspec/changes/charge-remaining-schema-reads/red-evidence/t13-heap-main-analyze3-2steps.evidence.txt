@@ -1,0 +1,4 @@
+== START BEFORE analyze3-2steps: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+UNCAUGHT in AsyncExecutor.default-9: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-7: java.lang.OutOfMemoryError: Java heap space
+RESULT BEFORE analyze3-2steps: THE JVM EXITED BEFORE THE SCENARIO FINISHED (a fatal error); highest used heap seen 1535 MiB

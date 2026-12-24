@@ -1,24 +1,28 @@
 package com.helio.services.workspace
 
-import com.helio.api.protocols.pipelines.{AnalyzeStepResponse, PipelineSummaryResponse}
+import com.helio.api.protocols.pipelines.PipelineSummaryResponse
 import com.helio.api.protocols.workspace.{WorkspaceContextPipeline, WorkspaceContextPipelineStep}
 import com.helio.api.protocols.pipelines.PipelineLaneTreeNode
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, Output, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
+import com.helio.services.pipelines.{ContextStep, ContextSteps, PipelineGraphs}
 import scala.concurrent.Future
 
 private[workspace] trait WorkspaceContextPipelineOps { this: WorkspaceContextService =>
 
-  /** Per-pipeline `analyze` fan-out (design.md D5 — parallel via
-   *  `Future.traverse`, not batched; `analyze` is DB-cheap, no Spark job). An
-   *  individual failure — either a `Left(ServiceError)` from `analyze` or an
-   *  unexpected thrown exception — degrades ONLY this pipeline's entry to
-   *  `steps: []` + `stepsError`, mirroring `context.ts`'s per-pipeline
+  /** The steps of `ids` as the context lists them, from one batched read under one claim that is released when this answers. A pipeline that cannot be
+   *  listed carries a `stepsError`; the assembly never fails for it. */
+  private[services] def contextSteps(user: AuthenticatedUser, ids: Vector[PipelineId], graphs: Option[PipelineGraphs] = None): Future[Map[PipelineId, ContextSteps]] =
+    if (ids.isEmpty) Future.successful(Map.empty)
+    else schemaUnits.scoped(user.id.value)(unit => pipelineService.contextSteps(user, ids, unit, graphs))
+
+  /** One pipeline's context entry. A failure of its steps -- including a pipeline deleted since its summary was read, or columns too many to list --
+   *  degrades ONLY this entry to `steps: []` + `stepsError`, mirroring `context.ts`'s per-pipeline
    *  `try/catch`, never failing the whole assembly.
    *
    *  `private[services]` (not `private`) rather than fully private so
    *  `WorkspaceContextServiceSpec` can exercise the degrade path directly for
    *  a summary whose pipeline has since been deleted (tasks.md 4.5) — the
-   *  race between `listSummaries` and a per-id `analyze` that this guards
+   *  race between `listSummaries` and the steps read that this guards
    *  against isn't reproducible deterministically through `assemble` alone
    *  over a single real Postgres instance. */
   private[services] def buildPipeline(
@@ -36,7 +40,9 @@ private[workspace] trait WorkspaceContextPipelineOps { this: WorkspaceContextSer
       // fetch (`assemble`'s `stepsByPipeline`), sliced per-pipeline here -- never a second,
       // per-pipeline `listByPipelineInternal` round trip. Default-empty, same rationale as the two
       // `Map` params above.
-      stepsByPipeline: Map[PipelineId, Vector[PipelineStep]] = Map.empty
+      stepsByPipeline: Map[PipelineId, Vector[PipelineStep]] = Map.empty,
+      // HEL-2239: the caller's already-read steps of this pipeline; `None` reads them here.
+      analysis: Option[ContextSteps] = None
   ): Future[WorkspaceContextPipeline] = {
     // HEL-904 task 3.12: a pipeline no longer mints exactly one DataType (task 3.5) -- it can
     // carry zero-to-many Outputs, potentially on different nodes. `outputId`/
@@ -47,15 +53,10 @@ private[workspace] trait WorkspaceContextPipelineOps { this: WorkspaceContextSer
     // as the best-effort "representative" Output, matching the field's old one-per-pipeline
     // semantics as closely as the new many-Outputs-per-pipeline model allows. Empty strings
     // when the pipeline has no Output yet (unchanged from the prior placeholder).
-    val outputsF = outputRepo.listByPipelineInternal(PipelineId(summary.id))
-    val analyzeF = pipelineService.analyze(PipelineId(summary.id), user)
-      .map {
-        case Right(analyzed) => (analyzed.steps.map(toStepEntry), Option.empty[String])
-        case Left(err)       => (Vector.empty[WorkspaceContextPipelineStep], Some(err.message))
-      }
-      .recover { case ex =>
-        (Vector.empty[WorkspaceContextPipelineStep], Some(Option(ex.getMessage).getOrElse(ex.getClass.getName)))
-      }
+    val pid      = PipelineId(summary.id)
+    val outputsF = outputRepo.listByPipelineInternal(pid)
+    val stepsF = analysis.fold(contextSteps(user, Vector(pid)).map(_(pid)))(Future.successful)
+      .recover { case ex => ContextSteps(Vector.empty, Some(Option(ex.getMessage).getOrElse(ex.getClass.getName))) }
     // HEL-914 task 6.6 / performance fix (+ follow-up): degrades to `[]` on the SAME failure
     // basis as `steps`/`stepsError` above (never a second, independent failure mode) -- a
     // pipeline whose analyze failed reports no lane tree either, rather than a partial/stale one.
@@ -68,7 +69,6 @@ private[workspace] trait WorkspaceContextPipelineOps { this: WorkspaceContextSer
     val laneTreeF = pipelineStepRepoOpt match {
       case None => Future.successful(Vector.empty[PipelineLaneTreeNode])
       case Some(_) =>
-        val pid = PipelineId(summary.id)
         outputsF.map { outputs =>
           val steps             = stepsByPipeline.getOrElse(pid, Vector.empty)
           val rootDataSourceIds = rootDataSourcesByPipeline.getOrElse(pid, Vector.empty).map(_._1.value)
@@ -77,17 +77,18 @@ private[workspace] trait WorkspaceContextPipelineOps { this: WorkspaceContextSer
         }.recover { case _ => Vector.empty[PipelineLaneTreeNode] }
     }
     for {
-      outputs                    <- outputsF
-      (steps, stepsError)        <- analyzeF
-      laneTree                   <- laneTreeF
-    } yield toPipelineEntry(summary, steps, stepsError, outputs.headOption, laneTree)
+      outputs  <- outputsF
+      analyzed <- stepsF
+      laneTree <- laneTreeF
+      steps     = if (analyzed.stepsError.isDefined) Vector.empty else analyzed.steps.map(toStepEntry)
+    } yield toPipelineEntry(summary, steps, analyzed.stepsError, outputs.headOption, laneTree)
   }
 
-  private def toStepEntry(s: AnalyzeStepResponse): WorkspaceContextPipelineStep =
+  private def toStepEntry(s: ContextStep): WorkspaceContextPipelineStep =
     WorkspaceContextPipelineStep(
       position        = s.position,
-      `type`          = s.`type`,
-      outputColumns   = s.outputSchema.map(_.name),
+      `type`          = s.op,
+      outputColumns   = s.outputColumns.map(_.name),
       validationError = s.validationError
     )
 

@@ -12,11 +12,11 @@ import java.util.UUID
  *  column-list array replaced by a placeholder string (a random per-response marker); `arrays` pairs each marker with the list it stands for.
  *  The writers ([[SchemaJsonStream]] for the strict routes, `RunResponseMarshalling.pieces` for the chunked apply routes) put each list back,
  *  element by element, with the real element format, so no tree node, String or byte array for a column list ever exists. */
-final case class SchemaShell(json: JsValue, arrays: Vector[(String, Vector[InferredFieldResponse])]) {
+final case class SchemaShell(json: JsValue, arrays: Vector[(String, SchemaList)]) {
 
   /** The element-by-element text of every list, by marker, for the chunked writer. */
   def splices: Map[String, () => Iterator[String]] =
-    arrays.map { case (marker, list) => marker -> (() => list.iterator.map(SchemaShells.elementJson)) }.toMap
+    arrays.map { case (marker, list) => marker -> (() => list.elements) }.toMap
 
   /** Fails the response (never misplaces a list) unless every marker occurs exactly once as a string in the shell: a user string equal to the
    *  marker would otherwise be taken for the placeholder (round-6 CR3). */
@@ -46,14 +46,21 @@ class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
 
   private val none = Vector.empty[InferredFieldResponse]
 
+  /** A list of a source's own response elements. */
+  def inferredList(list: Vector[InferredFieldResponse]): SchemaList =
+    SchemaList(list, "inferred")(() => list.iterator)(elementJson)
+
+  /** A fresh marker for one list of a response. */
+  protected[routes] def token(): String = newToken()
+
   /** `o` with `key`'s value replaced by the marker string, keeping every other member and the member order. */
-  private def mark(o: JsValue, key: String, marker: String): JsObject = {
+  protected[routes] def mark(o: JsValue, key: String, marker: String): JsObject = {
     val obj = o.asJsObject
     require(obj.fields.contains(key), s"the shell has no member $key")
     JsObject(obj.fields.updated(key, JsString(marker))) // `updated` keeps the map's own kind and position (a sorted map stays sorted)
   }
 
-  private def update(o: JsValue, key: String)(f: JsValue => JsValue): JsObject = {
+  protected[routes] def update(o: JsValue, key: String)(f: JsValue => JsValue): JsObject = {
     val obj = o.asJsObject
     require(obj.fields.contains(key), s"the shell has no member $key")
     JsObject(obj.fields.updated(key, f(obj.fields(key))))
@@ -75,13 +82,13 @@ class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
   /** `POST /api/sources/infer`. */
   def inferred(r: InferredSchemaResponse): SchemaShell = {
     val t = newToken()
-    SchemaShell(mark(inferredSchemaResponseFormat.write(r.copy(fields = none)), "fields", t), Vector(t -> r.fields)).checked
+    SchemaShell(mark(inferredSchemaResponseFormat.write(r.copy(fields = none)), "fields", t), Vector(t -> inferredList(r.fields))).checked
   }
 
   /** `POST /api/sources/:id/refresh`: the source response. */
   def source(r: DataSourceResponse): SchemaShell = {
     val t = newToken()
-    SchemaShell(mark(dataSourceResponseFormat.write(withSchema(r, none)), "inferredSchema", t), Vector(t -> r.inferredSchema)).checked
+    SchemaShell(mark(dataSourceResponseFormat.write(withSchema(r, none)), "inferredSchema", t), Vector(t -> inferredList(r.inferredSchema))).checked
   }
 
   /** `POST /api/sources` and a config edit: the schema is in `source.inferredSchema` AND in `inferredSchema.fields`. */
@@ -91,13 +98,13 @@ class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
     val inEnvelope = r.inferredSchema.map(_ => newToken())
     val json0 = update(createSourceResponseFormat.write(stripped), "source")(mark(_, "inferredSchema", inSource))
     val json  = inEnvelope.fold[JsObject](json0)(t => update(json0, "inferredSchema")(mark(_, "fields", t)))
-    val arrays = Vector(inSource -> r.source.inferredSchema) ++ inEnvelope.zip(r.inferredSchema).map { case (t, e) => t -> e.fields }
+    val arrays = Vector(inSource -> inferredList(r.source.inferredSchema)) ++ inEnvelope.zip(r.inferredSchema).map { case (t, e) => t -> inferredList(e.fields) }
     SchemaShell(json, arrays).checked
   }
 
   /** The `sources[]` of an apply body: each source's `inferredSchema` array becomes a marker; returns the arrays in order. */
-  private def applyShell(r: PipelineProposalApplyResponse): (JsObject, Vector[(String, Vector[InferredFieldResponse])]) = {
-    val markers  = r.sources.map(s => newToken() -> s.inferredSchema)
+  private def applyShell(r: PipelineProposalApplyResponse): (JsObject, Vector[(String, SchemaList)]) = {
+    val markers  = r.sources.map(s => newToken() -> inferredList(s.inferredSchema))
     val stripped = r.copy(sources = r.sources.map(withSchema(_, none)))
     val json = update(pipelineProposalApplyResponseFormat.write(stripped), "sources") {
       case JsArray(elements) => JsArray(elements.zip(markers).map { case (e, (t, _)) => mark(e, "inferredSchema", t) })

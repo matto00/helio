@@ -1,10 +1,11 @@
 package com.helio.services.sources
 
 import com.helio.services.ServiceError
+import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.engine.{DatasetRowValidator, SchemaField, SchemaInferenceEngine}
 import com.helio.api.protocols.sources.StaticDataPayload
 import com.helio.domain.model._
-import com.helio.infrastructure.persistence.sources.DataSourceRepository
+import com.helio.infrastructure.persistence.sources.{DataSourceRepository, SchemaScope}
 import SourceConfigParsing._
 import spray.json._
 
@@ -21,10 +22,16 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
    *
    *  Mismatches (CSV with a payload, Static without one, other types) all map
    *  back to the same `400 BadRequest` shape that the pre-CS2b routes emitted. */
+  def refresh(sourceId: DataSourceId, staticPayload: Option[StaticDataPayload], user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] =
+    SchemaUnits.production.scoped(user.id.value)(refresh(sourceId, staticPayload, user, _))
+
+  /** [[refresh]] for a request that carries the list into its response: its own unit holds the claim until the bytes are written. */
   def refresh(
       sourceId: DataSourceId,
       staticPayload: Option[StaticDataPayload],
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      // HEL-2239 D6: the previous list of a file refresh is claimed on the request's unit, which holds it until the answer is written.
+      unit: SchemaUnit
   ): Future[Either[ServiceError, DataSource]] =
     dataSourceRepo.findByIdOwned(sourceId, user).flatMap {
       case None =>
@@ -36,14 +43,15 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
           case Some(payload) => applyStaticRefresh(s, payload, user)
           case None          => Future.successful(Left(ServiceError.BadRequest("refresh is only supported for csv and static sources")))
         }
+      // HEL-2239 D6: a file refresh answers with the list from BEFORE it, so that list is read before anything is written.
       case Some(c: CsvSource) =>
-        refreshCsv(c, user)
+        withPreviousColumns(c, user, unit)(refreshCsv(_, user))
       case Some(t: TextSource) =>
-        refreshText(t, user)
+        withPreviousColumns(t, user, unit)(refreshText(_, user))
       case Some(p: PdfSource) =>
-        refreshPdf(p, user)
+        withPreviousColumns(p, user, unit)(refreshPdf(_, user))
       case Some(i: ImageSource) =>
-        refreshImage(i, user)
+        withPreviousColumns(i, user, unit)(refreshImage(_, user))
       case Some(_) =>
         Future.successful(Left(ServiceError.BadRequest("refresh is only supported for csv, static, text, pdf, and image sources")))
     }.map {
@@ -51,6 +59,14 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
         audit("data_source.refresh", Some(ds.id.value), user)
         r
       case l => l
+    }
+
+  private def withPreviousColumns[S <: DataSource](source: S, user: AuthenticatedUser, unit: SchemaUnit)(
+      refresh: S => Future[Either[ServiceError, DataSource]]
+  ): Future[Either[ServiceError, DataSource]] =
+    storedLists.held(source, SchemaScope.Owned(user), unit).flatMap {
+      case Left(err)          => Future.successful(Left(err))
+      case Right(withColumns) => refresh(withColumns.asInstanceOf[S]) // the source it was given with its list attached, so the kind is unchanged
     }
 
   private def applyStaticRefresh(source: DatasetSource, payload: StaticDataPayload, user: AuthenticatedUser): Future[Either[ServiceError, DataSource]] = {

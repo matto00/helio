@@ -16,7 +16,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.api.protocols.sources.{CsvSourceResponse, ImageSourceResponse}
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import scala.concurrent.Future
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
@@ -60,7 +60,7 @@ class DataSourceRoutesSpec
       }
       // HEL-904: the schema now lives on the source's own inferredSchema column.
       val ds = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      ds.inferredSchema.map(_.name) should contain allOf ("id", "name", "score")
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) should contain allOf ("id", "name", "score")
     }
 
     "return 400 when name field is missing" in {
@@ -142,7 +142,7 @@ class DataSourceRoutesSpec
         body.id should not be empty
       }
       val ds = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      ds.inferredSchema.map(_.name) should contain allOf ("content", "filename", "sizeBytes")
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) should contain allOf ("content", "filename", "sizeBytes")
     }
 
     "return 201 for a valid .md upload" in {
@@ -191,7 +191,7 @@ class DataSourceRoutesSpec
         ds.config.sourceUrl shouldBe Some(url)
       }
       val stored = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      stored.inferredSchema.map(_.name) should contain allOf ("content", "filename", "sizeBytes")
+      await(StoredColumns.of(dataSourceRepo, stored.id)(system.dispatcher)).map(_.name) should contain allOf ("content", "filename", "sizeBytes")
     }
 
     "return 502 when the URL cannot be fetched" in {
@@ -250,7 +250,7 @@ class DataSourceRoutesSpec
         body.id should not be empty
       }
       val ds = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      ds.inferredSchema.map(_.name) should contain allOf
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "pageNumber", "pageCount", "characterCount")
     }
 

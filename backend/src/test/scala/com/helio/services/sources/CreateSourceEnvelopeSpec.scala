@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{StoredColumns, UserSeeding}
 import com.helio.services.sources.CreateSourceEnvelope
 import com.helio.api.protocols.sources.DataSourceProtocol
 import com.helio.domain.connectors.{ConnectorDriver, ConnectorMetadata, ConnectorResolveContext, ConnectorTransport, FetchOutcome, SyncMarker}
@@ -157,7 +157,7 @@ class CreateSourceEnvelopeSpec extends AnyWordSpec with Matchers with BeforeAndA
       fields.find(_.name == "qty").get.dataType shouldBe "integer"
 
       val persisted = await(dataSourceRepo.findByIdOwned(inserted.id, user))
-      persisted.map(_.inferredSchema.map(_.name)) shouldBe Some(Vector("sku", "qty"))
+      persisted.map(ds => await(StoredColumns.of(dataSourceRepo, ds.id)).map(_.name)) shouldBe Some(Vector("sku", "qty"))
     }
 
     // HEL-1013 D9: one wire field covers create and infer; None is omitted so every existing body is byte-identical.

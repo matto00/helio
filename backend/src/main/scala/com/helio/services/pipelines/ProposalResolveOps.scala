@@ -63,7 +63,7 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
 
   private def resolveExistingSource(sourceId: String, clientId: Option[String], address: String, user: AuthenticatedUser): Future[Either[ServiceError, ResolvedSource]] =
     // HEL-2238 D1: only the id and kind are used, so the stored column list is not read.
-    dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sourceId), user).map {
+    dataSourceRepo.findByIdOwned(DataSourceId(sourceId), user).map {
       case None => Left(ServiceError.NotFound(s"$address: data source not found"))
       case Some(ds) =>
         Right(ResolvedSource(ds.id, responseForClient = None, createdByThisCall = false, kind = ds.kind, clientId = clientId))
@@ -108,7 +108,7 @@ private[pipelines] trait ProposalResolveOps { this: PipelineProposalService =>
               // lives on the source row itself, deleted automatically alongside it.
               Future.successful(Right(ResolvedSource(
                 ds.id,
-                responseForClient = Some(DataSourceResponse.fromDomain(ds)),
+                responseForClient = Some(DataSourceResponse.fromDomain(ds, ds.inferredSchema)),
                 createdByThisCall = true,
                 kind              = DataSourceKind.Dataset,
                 clientId          = source.clientId,

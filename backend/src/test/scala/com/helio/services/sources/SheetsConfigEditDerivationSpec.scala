@@ -6,7 +6,7 @@ import com.helio.infrastructure.persistence.audit.AuditEventRepository
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.auth.AuthRefusal
-import com.helio.testsupport.FeatureFlagTestSupport
+import com.helio.testsupport.{FeatureFlagTestSupport, StoredColumns}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -82,7 +82,8 @@ class SheetsConfigEditDerivationSpec extends AnyWordSpec with Matchers with Shee
       patch(off, id, paramsJson("C1:D9")) shouldBe Left(ServiceError.AuthRefused(AuthRefusal.GoogleSheetsOff))
       patch(off, id, """{"rowCap":2000}""") shouldBe Left(ServiceError.AuthRefused(AuthRefusal.GoogleSheetsOff))
       val after = await(dataSourceRepo.findByIdInternal(DataSourceId(id))).get
-      (after.asInstanceOf[RestSource].config, after.inferredSchema, after.updatedAt) shouldBe ((before.asInstanceOf[RestSource].config, before.inferredSchema, before.updatedAt))
+      (after.asInstanceOf[RestSource].config, after.updatedAt) shouldBe ((before.asInstanceOf[RestSource].config, before.updatedAt))
+      await(StoredColumns.of(dataSourceRepo, after.id)) should not be empty // the list the refused edit left in place
       seenPaths shouldBe empty
     }
 

@@ -4,6 +4,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.testkit.VerifiedEmbeddedPostgres
+import com.helio.testsupport.StoredColumns
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.BeforeAndAfterAll
@@ -60,7 +61,8 @@ class DataSourceUpsertInferredSchemaSpec extends AnyWordSpec with Matchers with 
       val ds      = seed()
       val at      = Instant.now()
       val updated = await(repo.upsertInferredSchema(ds.id, schema, at, user)).get
-      updated shouldBe await(repo.findByIdInternal(ds.id)).get
+      // HEL-2239 D1: the row read carries no list, so the full read is the row plus the column.
+      updated shouldBe await(StoredColumns.attach(repo, await(repo.findByIdInternal(ds.id)))).get
       updated.updatedAt.toEpochMilli shouldBe at.toEpochMilli
       updated.name shouldBe "S"
       updated.tag shouldBe Some("t")

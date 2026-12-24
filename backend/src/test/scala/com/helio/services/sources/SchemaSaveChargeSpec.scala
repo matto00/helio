@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.domain.connectors.{PrincipalSlots, RestApiConnectorDriver, SchemaSiblings, SchemaUnit, WeightedReadPool}
+import com.helio.domain.connectors.{ClaimBudget, PrincipalSlots, RestApiConnectorDriver, RowsHold, SchemaSiblings, SchemaUnit, WeightedReadPool}
 import com.helio.domain.engine.{SchemaField, SchemaReadLimits, SourceReadLimits}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
@@ -14,6 +14,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
 import java.time.Instant
+import scala.concurrent.duration.Duration
 import scala.concurrent.{ExecutionContext, Future, Promise}
 
 /** HEL-2215 D7 (save sub-charge): the save stage's extra (`saveBytes`: the column's AST, String and UTF-8 send buffer) is a PHASE sub-charge on the
@@ -70,18 +71,39 @@ class SchemaSaveChargeSpec extends AnyWordSpec with Matchers with ScalaFutures w
     }
 
     "refuse the save as busy, write nothing and report it in fetchError, when the pool has no room for the sub-charge" in {
-      val held     = SchemaReadLimits.heldBytes(Columns, NameChars)
-      val capacity = held + save - 1 // one byte short of the held schema plus the save sub-charge (the up-front claim is part of what the unit holds)
-      capacity should be >= SchemaReadLimits.buildBytes(Columns, NameChars) // the inference itself fits
-      val pool = new WeightedReadPool(capacity)
-      val unit = openUnit(pool)
+      val (pool, unit, other) = squeezed()
       val repo = new GatedRepo(pool, Future.successful(()))
       val resp = CreateSourceEnvelope.buildRest(driver, config, source, now, repo, user, unit).futureValue
       resp.fetchError shouldBe Some(SourceReadLimits.SourceRowsBusyMessage)
       repo.writes shouldBe 0
+      unit.close(); other.close()
+      pool.inUse shouldBe 0L
+    }
+
+    // HEL-2239 (own charges): when what the request itself holds is what leaves no room, a retry cannot help.
+    "refuse the save as too wide when the held schema plus the sub-charge exceed the whole pool" in {
+      val pool = new WeightedReadPool(wholePool)
+      val unit = openUnit(pool)
+      val repo = new GatedRepo(pool, Future.successful(()))
+      val resp = CreateSourceEnvelope.buildRest(driver, config, source, now, repo, user, unit).futureValue
+      resp.fetchError shouldBe Some(SchemaReadLimits.TooWideMessage)
+      repo.writes shouldBe 0
       unit.close()
       pool.inUse shouldBe 0L
     }
+  }
+
+  /** One byte short of the held schema plus the save sub-charge (the up-front claim is part of what the unit holds); the inference itself fits. */
+  private def wholePool: Long = SchemaReadLimits.heldBytes(Columns, NameChars) + save - 1
+
+  /** A pool a lone request would fit, in which another holder leaves this one only [[wholePool]]. */
+  private def squeezed(): (WeightedReadPool, SchemaUnit, RowsHold) = {
+    wholePool should be >= SchemaReadLimits.buildBytes(Columns, NameChars)
+    val pool  = new WeightedReadPool(SourceReadLimits.SourceRowsPoolBytes)
+    val unit  = openUnit(pool)
+    val other = new RowsHold(pool, ClaimBudget.perClaim(Duration.Zero))
+    other.claim(SourceReadLimits.SourceRowsPoolBytes - wholePool).futureValue shouldBe true
+    (pool, unit, other)
   }
 
   "the refresh save" should {
@@ -102,15 +124,13 @@ class SchemaSaveChargeSpec extends AnyWordSpec with Matchers with ScalaFutures w
     }
 
     "answer busy and write nothing when the pool has no room for the sub-charge" in {
-      val held     = SchemaReadLimits.heldBytes(Columns, NameChars)
-      val pool     = new WeightedReadPool(held + save - 1)
-      val unit     = openUnit(pool)
+      val (pool, unit, other) = squeezed()
       val repo     = new GatedRepo(pool, Future.successful(()))
       val result   = new SourceService(repo, driver).refresh(source.id, user, unit).futureValue
       result.isLeft shouldBe true
       result.left.toOption.get.message shouldBe SourceReadLimits.SourceRowsBusyMessage
       repo.writes shouldBe 0
-      unit.close()
+      unit.close(); other.close()
       pool.inUse shouldBe 0L
     }
   }

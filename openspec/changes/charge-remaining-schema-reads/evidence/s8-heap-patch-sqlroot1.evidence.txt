@@ -1,0 +1,4 @@
+== START S8 patch-sqlroot1: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT S8 patch-sqlroot1: 1 apply renaming one Sleeper-sized source beside a pipeline create over an inline SQL root
+  request 1: status=200 bytes=130029501 ms=5842
+  peak live above baseline 426.7 MiB (baseline 612.6 MiB); highest used heap seen 1169 MiB of 1536 (other live data 256 MiB)

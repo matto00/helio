@@ -14,6 +14,7 @@ import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.crypto.TokenHashing
 import com.helio.testkit.HelioRouteTest
+import com.helio.testsupport.StoredColumns
 import spray.json._
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import com.helio.testkit.VerifiedEmbeddedPostgres
@@ -280,7 +281,7 @@ class ApiRoutesDataSourcesSpec
         val response = responseAs[DataSourceResponse]
         response.id shouldBe source.id.value
       }
-      await(dataSourceRepo.findByIdOwned(source.id, testUser)).get.inferredSchema.map(_.name) shouldBe Vector("new_col")
+      await(StoredColumns.of(dataSourceRepo, source.id)(system.dispatcher)).map(_.name) shouldBe Vector("new_col")
     }
 
     "POST /api/sources/:id/refresh returns 404 for unknown source" in {

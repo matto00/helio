@@ -14,7 +14,7 @@ import com.helio.services.ServiceError
 import com.helio.services.auth.{AuthRefusal, EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{StoredColumns, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -113,8 +113,9 @@ class S3SourceServiceSpec extends AnyWordSpec with Matchers with S3Stub with Dat
       val text    = created.toJson.compactPrint
       text should include("\"hasAccessKey\":true")
       val stored  = await(sources.findByIdOwned(DataSourceId(created.source.id), user)).get
-      val listed  = await(sources.findAll(owner, Page(0, 100), None)).items.map(DataSourceResponse.fromDomain(_).toJson.compactPrint).mkString
-      val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[S3Source].copy(name = "renamed")).toJson.compactPrint
+      val listed  = await(sources.findAll(owner, Page(0, 100), None)).items
+        .map(ds => DataSourceResponse.fromDomain(ds, await(StoredColumns.of(sources, ds.id))).toJson.compactPrint).mkString
+      val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[S3Source].copy(name = "renamed"), await(StoredColumns.of(sources, stored.id))).toJson.compactPrint
       for (t <- Seq(text, listed, renamed)) {
         t should not include testKeyId
         t should not include testSecret

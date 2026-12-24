@@ -1,0 +1,1 @@
+shard-4.txt:[info] Tests: succeeded 1886, failed 0, canceled 4, ignored 0, pending 0

@@ -1,0 +1,1 @@
+maxHeap=1536 MiB; 256 arrays of 1 MiB take 511 MiB of heap (256 arrays)

@@ -134,7 +134,18 @@ object OutputBindingSpec {
    *  `table`/`markdown` (no required slots) are vacuously bindable. */
   def evaluate(spec: OutputBindingSpec, columns: Vector[SchemaField]): BindabilityResult = {
     val eligible = spec.allSlots.map(slot => slot -> eligibleColumnNames(spec, slot, columns)).toMap
-    val requiredSatisfied = spec.requiredSlots.forall(slot => eligible.getOrElse(slot, Vector.empty).nonEmpty)
+    resultOf(spec, eligible, spec.requiredSlots.forall(slot => eligible.getOrElse(slot, Vector.empty).nonEmpty))
+  }
+
+  /** [[evaluate]]'s verdict with every slot's column list empty, decided without building one (HEL-2239: a writer puts the lists in from the schema). */
+  def verdict(spec: OutputBindingSpec, columns: Vector[SchemaField]): BindabilityResult =
+    resultOf(
+      spec,
+      spec.allSlots.map(slot => slot -> Vector.empty[String]).toMap,
+      spec.requiredSlots.forall(slot => columns.exists(accepted(spec.eligibilityOf(slot), _)))
+    )
+
+  private def resultOf(spec: OutputBindingSpec, eligible: Map[String, Vector[String]], requiredSatisfied: Boolean): BindabilityResult =
     if (requiredSatisfied)
       BindabilityResult(bindable = true, eligibleColumns = eligible, reason = None, message = None)
     else
@@ -144,11 +155,13 @@ object OutputBindingSpec {
         reason          = Some(MissingColumnsReason),
         message         = Some(s"No column satisfies a required slot for '${OutputKind.asString(spec.outputKind)}'")
       )
-  }
+
+  private def accepted(eligibility: SlotEligibility, column: SchemaField): Boolean =
+    DataFieldType.fromString(column.`type`).exists(SlotEligibility.accepts(eligibility, _))
 
   private def eligibleColumnNames(spec: OutputBindingSpec, slotKey: String, columns: Vector[SchemaField]): Vector[String] = {
     val eligibility = spec.eligibilityOf(slotKey)
-    columns.filter(c => DataFieldType.fromString(c.`type`).exists(t => SlotEligibility.accepts(eligibility, t))).map(_.name)
+    columns.filter(accepted(eligibility, _)).map(_.name)
   }
 
   /** HEL-906 (task 3.6, absorbed bug HEL-892) — validates the SLOT NAMES of a

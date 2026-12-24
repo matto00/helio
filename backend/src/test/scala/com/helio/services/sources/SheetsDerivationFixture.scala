@@ -10,6 +10,7 @@ import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository
 import com.helio.infrastructure.persistence.pipelines.{NodeSnapshotRepository, OutputRepository, PipelineRepository, PipelineRootRepository, PipelineRunRepository, PipelineStepRepository}
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
+import com.helio.testsupport.StoredColumns
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.googlesheets.{GoogleSheetsScopes, GoogleSheetsTokenWiring}
@@ -142,7 +143,7 @@ trait SheetsDerivationFixture extends BeforeAndAfterAll { this: Suite =>
     created
   }
 
-  protected def storedRest(id: String): RestSource = await(dataSourceRepo.findByIdInternal(DataSourceId(id))).get.asInstanceOf[RestSource]
+  protected def storedRest(id: String): RestSource = await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(DataSourceId(id))))).get.asInstanceOf[RestSource]
 
   /** The endpoint the derivation produces for `range` (tab "Tab", the default id). */
   protected def derivedEndpoint(range: String): String = s"/spreadsheets/$ValidId/values/'Tab'!$range"

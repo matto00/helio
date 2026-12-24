@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{StoredColumns, UserSeeding}
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
 
@@ -169,7 +169,7 @@ class DataSourceServiceCsvUrlSpec extends AnyWordSpec with Matchers with HelioRo
       src.config.sourceUrl shouldBe Some(url)
 
       val ds = await(dataSourceRepo.findByIdOwned(src.id, user)).get
-      ds.inferredSchema.map(_.name) shouldBe Vector("name", "age")
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) shouldBe Vector("name", "age")
     }
 
     "a failing fetch (404) leaves NO data source row and NO stored file" in {
@@ -218,13 +218,14 @@ class DataSourceServiceCsvUrlSpec extends AnyWordSpec with Matchers with HelioRo
     "re-fetches the URL and reflects CHANGED upstream content" in {
       refreshableBody = csvV1
       val src = await(service.createCsvUrl("Refreshable CSV", urlFor("refreshable.csv"), user)).toOption.get
-      val schemaBefore = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schemaBefore = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
+      schemaBefore should not be empty
 
       refreshableBody = csvV2
       val refreshed = await(service.refresh(src.id, None, user))
       refreshed shouldBe a[Right[_, _]]
 
-      val schemaAfter = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schemaAfter = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schemaAfter.map(_.name) shouldBe schemaBefore.map(_.name)
 
       val stored = fileSystem.read(src.asInstanceOf[CsvSource].config.path)

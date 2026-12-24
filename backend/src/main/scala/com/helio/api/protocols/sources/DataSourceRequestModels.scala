@@ -67,7 +67,11 @@ object InferredFieldResponse {
    *  without one reads `legacyNullable`, which is per source kind (CSV `true`, every other kind
    *  `false`, i.e. exactly what those kinds reported before). */
   def fromDomain(fields: Vector[SchemaField], legacyNullable: Boolean): Vector[InferredFieldResponse] =
-    fields.map(f => InferredFieldResponse(f.name, f.name, f.`type`, nullable = f.nullable.getOrElse(legacyNullable)))
+    fields.map(of(_, legacyNullable))
+
+  /** One entry of [[fromDomain]], for a writer that emits a list element by element. */
+  def of(f: SchemaField, legacyNullable: Boolean): InferredFieldResponse =
+    InferredFieldResponse(f.name, f.name, f.`type`, nullable = f.nullable.getOrElse(legacyNullable))
 }
 /** `pagingNotice` (HEL-1013): set when an unconfigured REST response looks paged; omitted when `None`. */
 final case class InferredSchemaResponse(fields: Vector[InferredFieldResponse], pagingNotice: Option[String] = None)

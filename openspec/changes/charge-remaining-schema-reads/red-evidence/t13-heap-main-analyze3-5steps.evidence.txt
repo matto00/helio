@@ -1,0 +1,12 @@
+== START BEFORE analyze3-5steps: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+UNCAUGHT in AsyncExecutor.default-9: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-6: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-8: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-14: java.lang.OutOfMemoryError: Java heap space
+UNCAUGHT in AsyncExecutor.default-7: java.lang.OutOfMemoryError: Java heap space
+RESULT BEFORE analyze3-5steps: 3 concurrent full analyzes, 5 steps (limit, rename, limit x3)
+  request 1: NO ANSWER within 6 minutes
+  request 2: NO ANSWER within 6 minutes
+  request 3: NO ANSWER within 6 minutes
+  wait ended with java.util.concurrent.TimeoutException
+  peak live above baseline 922.2 MiB (baseline 613.0 MiB); highest used heap seen 1535 MiB of 1536 (other live data 256 MiB)

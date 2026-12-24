@@ -4,6 +4,7 @@ import com.helio.api.protocols.patchsets.{Edit, EditTarget, PatchSet}
 import com.helio.api.protocols.pipelines.{CreatePipelineRequest, CreatePipelineRootRequest, CreatePipelineTransactionalOutputRequest, PipelineProposal, PipelineProposalSource}
 import com.helio.domain.model.{DataSourceId, DataSourceKind}
 import com.helio.services.ServiceError
+import com.helio.testsupport.StoredColumns
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -100,7 +101,7 @@ class SqlDirectClaimResidualsSpec extends AnyWordSpec with Matchers with SqlDire
       val summary = withFullPool(1)(_.pipelineService.create(request, user)).getOrElse(fail("expected a created pipeline"))
       summary.toString should not include BusyMessage
       val source = await(dataSourceRepo.findByIdOwned(DataSourceId(summary.roots.head.dataSourceId), user)).getOrElse(fail("the source was not saved"))
-      source.inferredSchema shouldBe empty
+      await(StoredColumns.of(dataSourceRepo, source.id)) shouldBe empty
     }
   }
 }

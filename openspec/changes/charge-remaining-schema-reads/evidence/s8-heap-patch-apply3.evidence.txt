@@ -1,0 +1,6 @@
+== START S8 patch-apply3: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT S8 patch-apply3: 3 concurrent POST /api/patch-sets/apply renaming one Sleeper-sized source
+  request 1: status=200 bytes=130029070 ms=9486
+  request 2: status=200 bytes=130029070 ms=5777
+  request 3: status=200 bytes=130029070 ms=13628
+  peak live above baseline 428.1 MiB (baseline 612.6 MiB); highest used heap seen 1175 MiB of 1536 (other live data 256 MiB)

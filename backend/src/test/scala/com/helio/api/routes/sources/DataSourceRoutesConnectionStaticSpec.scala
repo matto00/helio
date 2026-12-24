@@ -15,7 +15,7 @@ import org.apache.pekko.util.ByteString
 import com.helio.domain.engine.SchemaField
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import scala.concurrent.Future
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
@@ -211,7 +211,7 @@ class DataSourceRoutesConnectionStaticSpec
         sourceId = body.id
       }
       val ds = await(dataSourceRepo.findByIdOwned(DataSourceId(sourceId), testUser)).get
-      ds.inferredSchema.find(_.name == "id").map(_.`type`) shouldBe Some("string")
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).find(_.name == "id").map(_.`type`) shouldBe Some("string")
     }
   }
 
@@ -238,7 +238,7 @@ class DataSourceRoutesConnectionStaticSpec
       }
       val stored = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
       stored.name shouldBe "Lookup Table"
-      stored.inferredSchema.map(_.name) should contain allOf ("id", "label")
+      await(StoredColumns.of(dataSourceRepo, stored.id)(system.dispatcher)).map(_.name) should contain allOf ("id", "label")
     }
 
     "return 400 when name is missing" in {
@@ -313,7 +313,7 @@ class DataSourceRoutesConnectionStaticSpec
       }
 
       val ds = await(dataSourceRepo.findByIdOwned(DataSourceId(sourceId), testUser)).get
-      ds.inferredSchema.map(_.name) should contain allOf ("col1", "col2")
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) should contain allOf ("col1", "col2")
     }
 
     "return 400 when row count exceeds 500 on refresh" in {

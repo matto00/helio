@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{StoredColumns, UserSeeding}
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
 
@@ -96,7 +96,7 @@ class SchemaInferenceRegressionSpec
         case Left(e)  => fail(s"createCsv failed: $e")
       }
 
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
 
       // Exactly 2 fields — no fabricated extras
       schema should have size 2
@@ -121,7 +121,7 @@ class SchemaInferenceRegressionSpec
         case Left(e)  => fail(s"createCsv failed: $e")
       }
 
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
 
       schema should have size 2
       val byName = schema.map(f => f.name -> f.`type`).toMap
@@ -154,7 +154,7 @@ class SchemaInferenceRegressionSpec
         case Left(e)  => fail(s"createStatic failed: $e")
       }
 
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
 
       // Exactly 2 fields — matching the column spec
       schema should have size 2
@@ -197,7 +197,7 @@ class SchemaInferenceRegressionSpec
         case Left(e)  => fail(s"createStatic failed: $e")
       }
 
-      val byName = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema.map(f => f.name -> f.`type`).toMap
+      val byName = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher)).map(f => f.name -> f.`type`).toMap
       byName("flag") shouldBe "boolean"
       byName("ts")   shouldBe "string"
     }

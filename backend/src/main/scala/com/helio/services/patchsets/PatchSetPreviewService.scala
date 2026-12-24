@@ -47,9 +47,14 @@ final class PatchSetPreviewService(
     PatchSetApplyContext.build(panelRepo, dashboardRepo, dataSourceRepo, pipelineRepo, pipelineStepRepo, accessChecker, outputRepo, sourceService, sourceFetchBudget, chargeFetches = true)
 
   def preview(patchSet: PatchSet, user: AuthenticatedUser, unit: SchemaUnit): Future[Either[ServiceError, PatchSetPreviewResponse]] =
-    PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context, unit).flatMap {
-      case Left(err)       => Future.successful(Left(err))
-      case Right(resolved) => previewResolved(resolved, user)
+    // HEL-2239: as apply, the resolve pass's schemas are dropped, then what apply would hold before its first write is checked against what is left.
+    unit.releasingPhase(PatchSetApplyResolvers.resolveAll(patchSet.edits, user, context, unit)).flatMap {
+      case Left(err) => Future.successful(Left(err))
+      case Right(resolved) =>
+        PatchSetForwardLists.check(resolved, user, context, unit).flatMap {
+          case Left(err) => Future.successful(Left(err))
+          case Right(_)  => previewResolved(resolved, user)
+        }
     }
 
   /** Projects every resolved edit in order against the state the earlier edits leave

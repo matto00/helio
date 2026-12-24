@@ -1,0 +1,24 @@
+shard-0.txt:[info] Tests: succeeded 1652, failed 0, canceled 2, ignored 0, pending 0
+shard-0.txt:[success] elapsed time: 274 s (0:04:34.0), cache 40%, 77 disk cache hits, 112 onsite tasks
+shard-1.txt:[info] Tests: succeeded 1615, failed 0, canceled 6, ignored 0, pending 0
+shard-1.txt:[success] elapsed time: 266 s (0:04:26.0), cache 42%, 88 disk cache hits, 118 onsite tasks
+shard-2.txt:[info] Tests: succeeded 1741, failed 0, canceled 1, ignored 0, pending 0
+shard-2.txt:[success] elapsed time: 343 s (0:05:43.0), cache 42%, 87 disk cache hits, 119 onsite tasks
+shard-3.txt:[info] Tests: succeeded 1801, failed 0, canceled 8, ignored 0, pending 0
+shard-3.txt:[success] elapsed time: 313 s (0:05:13.0), cache 41%, 86 disk cache hits, 121 onsite tasks
+shard-4.txt:[info] Tests: succeeded 2078, failed 0, canceled 0, ignored 0, pending 0
+shard-4.txt:[success] elapsed time: 336 s (0:05:36.0), cache 40%, 84 disk cache hits, 123 onsite tasks
+shard-5.txt:[info] Tests: succeeded 1883, failed 0, canceled 2, ignored 0, pending 0
+shard-5.txt:[success] elapsed time: 375 s (0:06:15.0), cache 38%, 79 disk cache hits, 127 onsite tasks
+shard-6.txt:[info] Tests: succeeded 2684, failed 0, canceled 4, ignored 0, pending 0
+shard-6.txt:[success] elapsed time: 347 s (0:05:47.0), cache 34%, 72 disk cache hits, 134 onsite tasks
+shard-7.txt:[info] Tests: succeeded 1742, failed 0, canceled 2, ignored 0, pending 0
+shard-7.txt:[success] elapsed time: 321 s (0:05:21.0), cache 43%, 90 disk cache hits, 117 onsite tasks
+0 0 [info] Tests: succeeded 1652, failed 0, canceled 2, ignored 0, pending 0 
+1 0 [info] Tests: succeeded 1615, failed 0, canceled 6, ignored 0, pending 0 
+2 0 [info] Tests: succeeded 1741, failed 0, canceled 1, ignored 0, pending 0 
+3 0 [info] Tests: succeeded 1801, failed 0, canceled 8, ignored 0, pending 0 
+4 0 [info] Tests: succeeded 2078, failed 0, canceled 0, ignored 0, pending 0 
+5 0 [info] Tests: succeeded 1883, failed 0, canceled 2, ignored 0, pending 0 
+6 0 
+7 0 [info] Tests: succeeded 1742, failed 0, canceled 2, ignored 0, pending 0 

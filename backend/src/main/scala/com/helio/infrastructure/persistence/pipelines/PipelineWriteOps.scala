@@ -59,7 +59,7 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
             Future.successful(Left("sourceId is required and must not be blank"))
           else
             // HEL-2238 D1: only the root's id and name are used below, so its stored column list is not read (a Sleeper-sized one parses to ~390 MiB).
-            dataSourceRepo.findByIdOwnedWithoutSchema(id, user).flatMap {
+            dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None     => Future.successful(Left(s"Data source not found: ${id.value}"))
               case Some(ds) => resolveInOrder(rest, acc :+ ((id, ds)))
             }

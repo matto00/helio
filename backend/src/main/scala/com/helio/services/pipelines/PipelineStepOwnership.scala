@@ -14,7 +14,7 @@ import scala.util.{Failure, Success}
 /** HEL-1638: the read-only step ownership checks `createTransactional`'s caller runs before writing, factored over the one
  *  collaborator they need (a [[DataSourceRepository]]) so the propose-time dry run calls the SAME functions without
  *  constructing the write services around nulls. [[PipelineServiceSupport]] and [[PipelineCreateTransaction]] delegate here. */
-private[pipelines] object PipelineStepOwnership {
+private[services] object PipelineStepOwnership {
 
   /** HEL-907: closes a real gap found while retargeting `PipelineProposalService` onto this
    *  single-call transactional path -- `addStep` (the pre-existing per-step write path) has
@@ -84,13 +84,15 @@ private[pipelines] object PipelineStepOwnership {
       case _ => Future.successful(Right(()))
     }
 
+  /** The distinct secondary sources named by join/union/lookup steps (`(op, config)` pairs). */
+  private[services] def secondarySourceIds(steps: Iterable[(String, String)]): Vector[DataSourceId] =
+    steps.flatMap { case (op, config) => PipelineAnalyzeService.secondarySourceIdOf(op, config) }.toVector.distinct.map(DataSourceId(_))
+
   /** Secondary-source schemas for join/union/lookup steps, resolved through `resolve`. */
   private[pipelines] def resolveSecondarySourceSchemas(
       steps:   Iterable[(String, String)],
       resolve: DataSourceId => Future[Option[DataSource]]
-  )(implicit ec: ExecutionContext): Future[Map[String, Vector[SchemaField]]] = {
-    val ids = steps.flatMap { case (op, config) => PipelineAnalyzeService.secondarySourceIdOf(op, config) }.toVector.distinct
-    Future.traverse(ids)(id => resolve(DataSourceId(id)).map(id -> _.map(_.inferredSchema).filter(_.nonEmpty)))
+  )(implicit ec: ExecutionContext): Future[Map[String, Vector[SchemaField]]] =
+    Future.traverse(secondarySourceIds(steps))(id => resolve(id).map(id.value -> _.map(_.inferredSchema).filter(_.nonEmpty)))
       .map(_.collect { case (id, Some(schema)) => id -> schema }.toMap)
-  }
 }

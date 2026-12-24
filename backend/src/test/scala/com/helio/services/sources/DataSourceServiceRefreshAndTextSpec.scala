@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.testkit.HelioRouteTest
 import com.helio.testkit.TempDirectorySupport
+import com.helio.testsupport.StoredColumns
 import com.helio.services.ServiceError
 import com.helio.services.sources.{ContentSourceSupport, DataSourceService}
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -47,7 +48,7 @@ class DataSourceServiceRefreshAndTextSpec
       val result = await(service.refresh(src.id, Some(refreshPayload), user))
 
       result.isRight shouldBe true
-      val recreated = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val recreated = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       recreated.map(_.name) should contain allOf ("id", "label")
     }
 
@@ -68,7 +69,7 @@ class DataSourceServiceRefreshAndTextSpec
       )
       val result = await(service.refresh(src.id, Some(refreshPayload), user))
       result.isRight shouldBe true
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.find(_.name == "score").map(_.`type`) shouldBe Some("float")
     }
 
@@ -95,7 +96,7 @@ class DataSourceServiceRefreshAndTextSpec
         case other => fail(s"Expected BadRequest, got: $other")
       }
       // The pre-refresh schema is untouched.
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.map(_.name) shouldBe Vector("id")
     }
 
@@ -137,7 +138,7 @@ class DataSourceServiceRefreshAndTextSpec
       result.isRight shouldBe true
       val src = result.toOption.get
       src.kind shouldBe "text"
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
       schema.map(_.name) should contain allOf ("content", "filename", "sizeBytes")
       schema.find(_.name == "content").map(_.`type`) shouldBe Some("string-body")
     }
@@ -192,7 +193,7 @@ class DataSourceServiceRefreshAndTextSpec
         case t: TextSource => t.config.sourceUrl shouldBe Some(url)
         case other         => fail(s"expected TextSource, got: $other")
       }
-      val schema = await(dataSourceRepo.findByIdOwned(result.toOption.get.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, result.toOption.get.id)(system.dispatcher))
       schema.map(_.name) should contain allOf ("content", "filename", "sizeBytes")
     }
 
@@ -258,7 +259,7 @@ class DataSourceServiceRefreshAndTextSpec
 
       val result = await(service.refresh(src.id, None, user))
       result.isRight shouldBe true
-      val schema = await(dataSourceRepo.findByIdOwned(src.id, user)).get.inferredSchema
+      val schema = await(StoredColumns.of(dataSourceRepo, src.id)(system.dispatcher))
     }
 
     "re-fetch the URL for a URL-created text source and overwrite the stored file" in {

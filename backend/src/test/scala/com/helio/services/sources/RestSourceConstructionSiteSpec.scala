@@ -96,7 +96,7 @@ class RestSourceConstructionSiteSpec extends AnyWordSpec with Matchers {
    *  create-time site anywhere else in the persistence package -- including this same file -- is
    *  still caught. */
   private val excludedRehydrationFile = "backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRepository.scala"
-  private val excludedRehydrationText = "RestSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)"
+  private val excludedRehydrationText = "RestSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)"
 
   private def isExcludedRehydrationSite(s: Site): Boolean =
     s.file == excludedRehydrationFile && s.text == excludedRehydrationText

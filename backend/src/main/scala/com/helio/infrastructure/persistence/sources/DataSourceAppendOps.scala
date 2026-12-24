@@ -100,7 +100,7 @@ private[sources] trait DataSourceAppendOps { self: DataSourceRepository =>
       _      <- rowsTable ++= inserted
       _      <- table.filter(_.id === id.value).map(r => (r.inferredSchema, r.updatedAt)).update((inferredSchema, updatedAt))
       dsOpt  <- table.filter(_.id === id.value).result.headOption
-    } yield (dsOpt.map(rowToDomain).get, inserted)
+    } yield (DataSourceColumns.attach(rowToDomain(dsOpt.get), inferredSchema), inserted)
   }
 
   /** HEL-1087 design.md D3/tasks.md 1.3: the form-submit write seam. Runs `build` on the

@@ -27,6 +27,7 @@ class DataSourceRepository(
 )(implicit private[sources] val ec: ExecutionContext)
     extends DataSourceReadOps
     with DataSourceStoredSchemaOps
+    with DataSourceListPageOps
     with DataSourceWriteOps
     with DataSourceWriteBackOps
     with DataSourceAppendOps
@@ -40,16 +41,6 @@ class DataSourceRepository(
   private[sources] val table = TableQuery[DataSourceTable]
 
   private[sources] val referenceRepo = new DataSourceReferenceRepository(ctx)
-
-  /** HEL-2215: a row's columns EXCEPT `inferred_schema` (a Sleeper-sized column parses to ~375 MiB), and the `DataSource` built from them with the
-   *  caller's vector in the column's place. */
-  private[sources] def withoutSchema(q: Query[DataSourceTable, DataSourceRow, Seq]) =
-    q.map(r => (r.id, r.name, r.sourceType, r.config, r.createdAt, r.updatedAt, r.ownerId, r.tag, r.pagingWarning, r.pagingObservedAt))
-
-  private[sources] def domainWithSchema(
-      t: (String, String, String, String, Instant, Instant, UUID, Option[String], Option[String], Option[Instant]),
-      schema: Vector[SchemaField]
-  ): DataSource = rowToDomain(DataSourceRow(t._1, t._2, t._3, t._4, t._5, t._6, t._7, t._8, schema, t._9, t._10))
 
   // HEL-822 design.md Decision 6 revised (CR5): once-per-process `warn` logging for a
   // sentinel-decoded row, keyed by source id, to avoid log-spamming every list call.
@@ -71,7 +62,7 @@ class DataSourceRepository(
     row.sourceType match {
       case DataSourceKind.Csv =>
         val cfg = DataSourceConfigCodec.decodeCsv(row.config)
-        CsvSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        CsvSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
       case DataSourceKind.RestApi =>
         val cfg = DataSourceConfigCodec.decodeRest(row.config) match {
           case Right(c) => c
@@ -86,31 +77,31 @@ class DataSourceRepository(
             RestApiConfig(connectorId = sentinel)
         }
         // HEL-1901: the construction line below is the one `RestSourceConstructionSiteSpec` names, so the stored warning is added by `copy` on the next line.
-        RestSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        RestSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
           .copy(pagingWarning = pagingWarningOf(row))
       case DataSourceKind.Sql =>
         val cfg = DataSourceConfigCodec.decodeSql(row.config)
-        SqlSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        SqlSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
       case DataSourceKind.BigQuery =>
-        BigQuerySource(id, row.name, ownerId, row.createdAt, row.updatedAt, BigQueryConfigCodec.decode(row.config), row.tag, row.inferredSchema)
+        BigQuerySource(id, row.name, ownerId, row.createdAt, row.updatedAt, BigQueryConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Gcs =>
-        GcsSource(id, row.name, ownerId, row.createdAt, row.updatedAt, GcsConfigCodec.decode(row.config), row.tag, row.inferredSchema)
+        GcsSource(id, row.name, ownerId, row.createdAt, row.updatedAt, GcsConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.S3 =>
-        S3Source(id, row.name, ownerId, row.createdAt, row.updatedAt, S3ConfigCodec.decode(row.config), row.tag, row.inferredSchema)
+        S3Source(id, row.name, ownerId, row.createdAt, row.updatedAt, S3ConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Static | DataSourceKind.Dataset =>
         // HEL-1074 migrated every stored `source_type` value from "static" to "dataset"; the
         // `DataSourceKind.Static` arm here is defensive only (no row is ever stored as "static"
         // post-migration/HEL-1073's rename) and is retained until that literal is fully retired.
-        DatasetSource(id, row.name, ownerId, row.createdAt, row.updatedAt, row.tag, row.inferredSchema)
+        DatasetSource(id, row.name, ownerId, row.createdAt, row.updatedAt, row.tag)
       case DataSourceKind.Text =>
         val cfg = DataSourceConfigCodec.decodeText(row.config)
-        TextSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        TextSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
       case DataSourceKind.Pdf =>
         val cfg = DataSourceConfigCodec.decodePdf(row.config)
-        PdfSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        PdfSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
       case DataSourceKind.Image =>
         val cfg = DataSourceConfigCodec.decodeImage(row.config)
-        ImageSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag, row.inferredSchema)
+        ImageSource(id, row.name, ownerId, row.createdAt, row.updatedAt, cfg, row.tag)
       case other =>
         throw new IllegalStateException(s"Unknown data source type in DB: '$other'")
     }
@@ -171,8 +162,7 @@ class DataSourceRepository(
       createdAt      = ds.createdAt,
       updatedAt      = ds.updatedAt,
       ownerId        = UUID.fromString(ds.ownerId.value),
-      tag            = ds.tag,
-      inferredSchema = ds.inferredSchema
+      tag            = ds.tag
     )
   }
 
@@ -190,7 +180,7 @@ class DataSourceRepository(
 object DataSourceRepository {
 
   /** HEL-2238 D4: where a spec watches stored `inferred_schema` reads. `fullParseHook` is called with the stored text each time the column mapper below parses a
-   *  whole list; `projectedReadHook` with the source id and its owner's id each time [[DataSourceStoredSchemaOps.readStoredSchemaProjectedOwned]] reads
+   *  whole list; `projectedReadHook` with the source id and its owner's id each time [[DataSourceStoredSchemaOps.readStoredSchemas]] reads
    *  one. Both are no-ops in production; a spec sets them to count only the lists it seeded (suites of one JVM run side by side, so a bare counter would count
    *  other suites' reads). */
   private[helio] object SchemaParseCounters {
@@ -278,7 +268,6 @@ object DataSourceRepository {
       updatedAt: Instant,
       ownerId: UUID,
       tag: Option[String] = None,
-      inferredSchema: Vector[SchemaField] = Vector.empty,
       // HEL-1901 (V151): the facts of a paged read's early stop and when that read was observed; `pagingObservedAt` is
       // set for clean reads too (the guard against an older observation overwriting a newer one).
       pagingWarning: Option[String] = None,
@@ -307,7 +296,9 @@ object DataSourceRepository {
     def pagingWarning    = column[Option[String]]("paging_warning")
     def pagingObservedAt = column[Option[Instant]]("paging_observed_at")
 
-    def * = (id, name, sourceType, config, createdAt, updatedAt, ownerId, tag, inferredSchema, pagingWarning, pagingObservedAt).mapTo[DataSourceRow]
+    // HEL-2239 D1: `inferredSchema` is NOT in `*`: a whole-row read must never parse the stored column list (a Sleeper-sized one is ~390 MiB). The column
+    // is selected explicitly where it is written, and by the projected reads of `DataSourceStoredSchemaOps`.
+    def * = (id, name, sourceType, config, createdAt, updatedAt, ownerId, tag, pagingWarning, pagingObservedAt).mapTo[DataSourceRow]
   }
 
   /** HEL-1074: a single row of `dataset_rows` (a "dataset"-kind source's row payload, one JSONB

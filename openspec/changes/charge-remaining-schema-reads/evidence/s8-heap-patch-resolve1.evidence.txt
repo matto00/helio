@@ -1,0 +1,4 @@
+== START S8 patch-resolve1: synthetic Sleeper-shaped columns=656710 maxHeap=1536 MiB cpus=12 java=21.0.13.1
+RESULT S8 patch-resolve1: 1 preview refused after resolving one Sleeper-sized source
+  request 1: status=404 bytes=43 ms=2663
+  peak live above baseline 204.1 MiB (baseline 612.7 MiB); highest used heap seen 1017 MiB of 1536 (other live data 256 MiB)

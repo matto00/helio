@@ -1,0 +1,8 @@
+0 0 [info] Tests: succeeded 1657, failed 0, canceled 1, ignored 0, pending 0 
+1 0 [info] Tests: succeeded 1642, failed 0, canceled 4, ignored 0, pending 0 
+2 0 [info] Tests: succeeded 1767, failed 0, canceled 0, ignored 0, pending 0 
+3 0 [info] Tests: succeeded 1737, failed 0, canceled 9, ignored 0, pending 0 
+4 0 [info] Tests: succeeded 2044, failed 0, canceled 2, ignored 0, pending 0 
+5 0 [info] Tests: succeeded 1851, failed 0, canceled 1, ignored 0, pending 0 
+6 0 
+7 0 [info] Tests: succeeded 1642, failed 0, canceled 3, ignored 0, pending 0 

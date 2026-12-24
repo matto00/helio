@@ -47,9 +47,10 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
               case None => Future.successful(Right(()))
               case Some(idxs) =>
                 // HEL-2238 D2: an existing root's stored list is read (once, under one claim) only for Outputs, and the claim ends with the check.
-                rootDryRun.withStoredLists(proposal.roots.zipWithIndex.map { case (s, i) => dryRunRootSpec(s, i) }, roots, req.outputs.nonEmpty, user, unit,
-                  i => ServiceError.NotFound(s"${PipelineService.rootAddress(i)}: data source not found")) { filled =>
-                  createDryRun.checkOutputs(req, idxs, filled.map(_.schema), filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap, user)
+                rootDryRun.withStoredLists(proposal.roots.zipWithIndex.map { case (s, i) => dryRunRootSpec(s, i) }, roots,
+                  PipelineStepOwnership.secondarySourceIds(req.steps.map(s => s.`type` -> s.config.compactPrint)), req.outputs.nonEmpty, user, unit,
+                  i => ServiceError.NotFound(s"${PipelineService.rootAddress(i)}: data source not found")) { (filled, secondary) =>
+                  Future.successful(createDryRun.checkOutputs(req, idxs, filled.map(_.schema), secondary, filled.zipWithIndex.collect { case (r, i) if r.fetchError.isDefined => i -> r.fetchError.get }.toMap))
                 }
             }
         }
@@ -97,7 +98,7 @@ private[pipelines] trait ProposalDryRunOps { this: PipelineProposalService =>
       case None => Future.successful(Right(()))
       case Some(sourceId) =>
         // HEL-2238 D1: ownership only, no stored column list.
-        dataSourceRepo.findByIdOwnedWithoutSchema(DataSourceId(sourceId), user).flatMap {
+        dataSourceRepo.findByIdOwned(DataSourceId(sourceId), user).flatMap {
           case Some(_) => Future.successful(Right(()))
           case None =>
             // HEL-1639 D4: the commonest mistake is an Output id in `sourceId`. Name it, and name the pipeline to extend, but

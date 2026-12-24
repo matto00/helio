@@ -2,7 +2,7 @@ package com.helio.api.protocols
 
 import com.helio.api.protocols.sources.{DataSourceResponse, DataSourcesResponse}
 import com.helio.domain.model.{DataSourceId, PipelineId}
-import com.helio.testsupport.{JsonSchemaValidation, PagingRunHarness}
+import com.helio.testsupport.{JsonSchemaValidation, PagingRunHarness, StoredColumns}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
@@ -58,7 +58,7 @@ class PagingSeamSpec extends AnyWordSpec with Matchers with PagingRunHarness {
   private def runIds(pid: PipelineId): Seq[(String, String)] =
     Seq(pid.value -> "{{PIPELINE_1}}", historyJson(pid).fields("id").asInstanceOf[JsString].value -> "{{RUN_1}}")
   private def list(ds: DataSourceId): JsValue =
-    DataSourcesResponse(Vector(await(dataSourceRepo.findByIdInternal(ds)).map(DataSourceResponse.fromDomain(_)).get)).toJson
+    DataSourcesResponse(Vector(await(StoredColumns.attach(dataSourceRepo, await(dataSourceRepo.findByIdInternal(ds)))).map(d => DataSourceResponse.fromDomain(d, d.inferredSchema)).get)).toJson
 
   private val runSchema = "pipelines/pipeline-run-record.schema.json"
   private val srcSchema = "sources/data-source.schema.json"

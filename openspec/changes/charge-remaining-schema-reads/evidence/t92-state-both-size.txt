@@ -1,0 +1,51 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/charge-wide-schema-reads/HEL-2239/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/charge-wide-schema-reads/HEL-2239/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/charge-wide-schema-reads/HEL-2239/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] TmpStateBothSizeProbeSpec:
+[info] a list and its state's JSON copy
+10:12:56,876 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:12:56,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1a98281e - No custom configurators were discovered as a service.
+10:12:56,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1a98281e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:12:56,877 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1a98281e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:12:56,878 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:12:56,880 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/charge-wide-schema-reads/HEL-2239/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:12:56,909 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:12:56,911 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@477b7b09 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:12:56,911 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:12:56,919 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:12:56,919 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@477b7b09 - value "plain" substituted for "${LOG_APPENDER}"
+10:12:56,921 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:12:56,921 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:12:56,921 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:12:56,924 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:12:56,936 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:12:56,936 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:12:56,936 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:12:56,936 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@477b7b09 - value "INFO" substituted for "${LOG_LEVEL}"
+10:12:56,936 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:12:56,936 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@477b7b09 - value "plain" substituted for "${LOG_APPENDER}"
+10:12:56,936 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:12:56,936 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4df95b30 - End of configuration.
+10:12:56,937 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@51af2689 - Registering current configuration as safe fallback point
+10:12:56,939 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1a98281e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 60 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should be measured while both live
+[info]   + 656710 columns, names of 4: the list alone keeps 61404416 bytes, list and copy 206956128 (315.1408201489242 per column), the copy alone 177678960 (270.55924228350415) 
+[info]   + 656710 columns, names of 8: the list alone keeps 60843168 bytes, list and copy 205793608 (313.3706019399735 per column), the copy alone 176591576 (268.90343682904177) 
+[info]   + 656710 columns, names of 16: the list alone keeps 66098616 bytes, list and copy 211031136 (321.346006608701 per column), the copy alone 181746272 (276.7527097196632) 
+[info]   + 100000 columns, names of 4: the list alone keeps 9264600 bytes, list and copy 31329832 (313.29832 per column), the copy alone 26906408 (269.06408) 
+[info]   + 100000 columns, names of 8: the list alone keeps 9264600 bytes, list and copy 31329832 (313.29832 per column), the copy alone 26906328 (269.06328) 
+[info] [hel1468-guard] ScalaTest summary: failed=0 aborted=0 unreadable=0
+[info] Run completed in 22 seconds, 656 milliseconds.
+[info] Total number of tests run: 1
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 0, canceled 0, ignored 0, pending 0
+[info] All tests passed.
+[success] elapsed time: 24 s, cache 90%, 27 disk cache hits, 3 onsite tasks

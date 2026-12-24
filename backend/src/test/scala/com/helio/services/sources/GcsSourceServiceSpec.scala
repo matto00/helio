@@ -106,8 +106,8 @@ class GcsSourceServiceSpec extends AnyWordSpec with Matchers with GcsStub with D
       text should include("sa@my-project.iam.gserviceaccount.com")
       text should include("\"hasServiceAccountKey\":true")
       val stored = await(sources.findByIdOwned(DataSourceId(created.source.id), user)).get
-      val listed = await(sources.findAll(owner, Page(0, 100), None)).items.map(DataSourceResponse.fromDomain(_).toJson.compactPrint).mkString
-      val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[GcsSource].copy(name = "renamed")).toJson.compactPrint
+      val listed = await(sources.findAll(owner, Page(0, 100), None)).items.map(ds => DataSourceResponse.fromDomain(ds, ds.inferredSchema).toJson.compactPrint).mkString
+      val renamed = DataSourceResponse.fromDomain(stored.asInstanceOf[GcsSource].copy(name = "renamed"), stored.inferredSchema).toJson.compactPrint
       for (t <- Seq(text, listed, renamed)) {
         t should not include "PRIVATE KEY"
         t should not include "private_key"

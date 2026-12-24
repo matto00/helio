@@ -3,7 +3,7 @@ package com.helio.api.routes.pipelines
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, UserId}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
-import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository}
+import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, SchemaScope}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository.SchemaParseCounters
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
@@ -63,8 +63,9 @@ class StoredRootReadCountsSpec extends PipelineApplyProposalSpecBase {
   private val LimitStep = """{"clientId":"s1","type":"limit","config":{"count":10}}"""
 
   "the parse counters" should {
-    "move on a direct findByIdOwned of a stored list (the instrument works)" in {
-      val c = counted(Await.result(repo.findByIdOwned(DataSourceId(storedRoot), AuthenticatedUser(UserId(userId))), 10.seconds) shouldBe defined)
+    // HEL-2239 D1: no row read parses the column any more; the explicit whole-column read still does, so it proves the instrument.
+    "move on a direct whole read of a stored list (the instrument works)" in {
+      val c = counted(Await.result(repo.readStoredSchemaColumn(DataSourceId(storedRoot), SchemaScope.Owned(AuthenticatedUser(UserId(userId)))), 10.seconds) shouldBe defined)
       c shouldBe Counts(1, 0)
     }
   }

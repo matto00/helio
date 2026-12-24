@@ -32,6 +32,43 @@ class SchemaChargeEstimateSpec extends AnyWordSpec with Matchers {
       }
     }
 
+    "cover 1.10 x what a patch-set state's JSON copy of a list retains, names included (HEL-2239)" in {
+      // (columns, columnNameChars, retained bytes), from `measurements.md`: taken with the parsed list still referenced, so more than the copy alone keeps.
+      // The last two have names outside Latin-1.
+      val copies = Seq(
+        (100000, 800000L, 32437680L),
+        (656710, 10507360L, 211134392L),
+        (400000, 25600000L, 147739944L),
+        (1000, 4000000L, 4305952L),
+        (100000, 1600000L, 33773080L),
+        (3000, 2400000L, 5716576L)
+      )
+      copies.foreach { case (cols, chars, retained) =>
+        withClue(s"$cols columns, $chars name characters: ") { SchemaReadLimits.stateCopyBytes(cols, chars).toDouble should be >= (retained * 1.10) }
+      }
+      // A Sleeper-sized rename's kept copy leaves room for an inline SQL root's claim, and two such lists are still too wide.
+      val (cols, chars) = (656710, 10507360L)
+      val both          = SchemaReadLimits.heldBytes(cols, chars) + SchemaReadLimits.saveBytes(cols, chars)
+      SchemaReadLimits.stateCopyBytes(cols, chars) + 33L * MiB should be < (352L * MiB)
+      SchemaReadLimits.stateCopyBytes(cols, chars) + both should be > (352L * MiB)
+    }
+
+    "cover 1.10 x what a list and its state's JSON copy retain together, short names included (HEL-2239)" in {
+      // (columns, characters a name, retained bytes), from `evidence/t92-state-both-size.txt`.
+      val both = Seq(
+        (656710, 4, 206956128L),
+        (656710, 8, 205793608L),
+        (656710, 16, 211031136L),
+        (100000, 4, 31329832L),
+        (100000, 8, 31329832L)
+      )
+      both.foreach { case (cols, len, retained) =>
+        withClue(s"$cols columns of $len characters: ") {
+          SchemaReadLimits.stateBothBytes(cols, cols.toLong * len).toDouble should be >= (retained * 1.10)
+        }
+      }
+    }
+
     "keep a Sleeper apply under the 352 MiB pool at every stage (C4)" in {
       val (cols, chars) = (656710, 10721855L)
       val pool          = 352L * MiB

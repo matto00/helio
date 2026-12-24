@@ -16,7 +16,7 @@ import com.helio.domain.engine.SchemaField
 import com.helio.api.protocols.sources.ImageSourceResponse
 import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.testsupport.PdfFixtures
+import com.helio.testsupport.{PdfFixtures, StoredColumns}
 import scala.concurrent.Future
 import com.helio.testsupport.JsonSchemaValidation
 import spray.json._
@@ -59,7 +59,7 @@ class DataSourceRoutesImageRefreshDeleteSpec
         body.id should not be empty
       }
       val ds = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      ds.inferredSchema.map(_.name) should contain allOf
+      await(StoredColumns.of(dataSourceRepo, ds.id)(system.dispatcher)).map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "width", "height", "mimeType")
     }
 
@@ -127,7 +127,7 @@ class DataSourceRoutesImageRefreshDeleteSpec
         ds.config.sourceUrl shouldBe Some(url)
       }
       val stored = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      stored.inferredSchema.map(_.name) should contain allOf
+      await(StoredColumns.of(dataSourceRepo, stored.id)(system.dispatcher)).map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "pageNumber", "pageCount", "characterCount")
     }
 
@@ -163,7 +163,7 @@ class DataSourceRoutesImageRefreshDeleteSpec
         ds.config.sourceUrl shouldBe Some(url)
       }
       val stored = await(dataSourceRepo.findAll(testUser.id, Page(0, 10))).items.head
-      stored.inferredSchema.map(_.name) should contain allOf
+      await(StoredColumns.of(dataSourceRepo, stored.id)(system.dispatcher)).map(_.name) should contain allOf
         ("content", "filename", "sizeBytes", "width", "height", "mimeType")
     }
 

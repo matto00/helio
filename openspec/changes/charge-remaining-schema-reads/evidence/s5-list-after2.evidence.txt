@@ -1,0 +1,25 @@
+== synthetic rows; maxHeap=2048 MiB cpus=12 java=21.0.13.1
+LIST 200 narrow (100 columns of 32) run 1: status=200 ms=743 statements=6 bytes=2656136
+LIST 200 narrow (100 columns of 32) run 2: status=200 ms=153 statements=6 bytes=2656136
+LIST 200 narrow (100 columns of 32) run 3: status=200 ms=133 statements=6 bytes=2656136
+LIST 1 wide run 1: status=200 ms=1389 statements=32 bytes=65014513
+LIST 1 wide run 2: status=200 ms=1307 statements=32 bytes=65014513
+LIST 1 wide run 3: status=200 ms=1298 statements=32 bytes=65014513
+LIST 3 wide run 1: status=200 ms=3812 statements=88 bytes=195043451
+LIST 3 wide run 2: status=200 ms=3756 statements=88 bytes=195043451
+LIST 3 wide run 3: status=200 ms=3744 statements=88 bytes=195043451
+SIZE 1 wide run 1: earlier statement 744 ms; current 398 ms; same counts: true
+SIZE 1 wide run 2: earlier statement 724 ms; current 385 ms; same counts: true
+SIZE 1 wide run 3: earlier statement 723 ms; current 387 ms; same counts: true
+BUCKETS 1 wide N=10000: precount 585 ms; 66 bucket statements; columns read 656710 of 656710; query+decode 972 ms (slowest bucket 19 ms); element JSON 174 ms (65014290 bytes); total 1731 ms
+BUCKETS 1 wide N=25000: precount 569 ms; 27 bucket statements; columns read 656710 of 656710; query+decode 787 ms (slowest bucket 31 ms); element JSON 170 ms (65014290 bytes); total 1526 ms
+BUCKETS 1 wide N=50000: precount 579 ms; 14 bucket statements; columns read 656710 of 656710; query+decode 854 ms (slowest bucket 68 ms); element JSON 179 ms (65014290 bytes); total 1612 ms
+BUCKETS 1 wide N=100000: precount 571 ms; 7 bucket statements; columns read 656710 of 656710; query+decode 772 ms (slowest bucket 120 ms); element JSON 190 ms (65014290 bytes); total 1533 ms
+BUCKETS 3 wide N=50000: precount 1877 ms; 42 bucket statements; columns read 1970130 of 1970130; query+decode 2587 ms (slowest bucket 69 ms); element JSON 541 ms (195042870 bytes); total 5005 ms
+BUCKETS 200 narrow N=50000: precount 20 ms; 1 bucket statements; columns read 20000 of 20000; query+decode 24 ms (slowest bucket 24 ms); element JSON 6 ms (2620000 bytes); total 50 ms
+PRECOUNT 1 wide run 1: regexp on every name 582 ms; ASCII-first 475 ms; same counts: true
+PRECOUNT 1 wide run 2: regexp on every name 578 ms; ASCII-first 476 ms; same counts: true
+PRECOUNT 1 wide run 3: regexp on every name 579 ms; ASCII-first 483 ms; same counts: true
+PRECOUNT 3 wide run 1: regexp on every name 1900 ms; ASCII-first 1566 ms; same counts: true
+PRECOUNT 3 wide run 2: regexp on every name 1856 ms; ASCII-first 1567 ms; same counts: true
+PRECOUNT 3 wide run 3: regexp on every name 1882 ms; ASCII-first 1564 ms; same counts: true
