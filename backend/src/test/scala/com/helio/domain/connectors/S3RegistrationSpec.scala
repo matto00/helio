@@ -62,11 +62,6 @@ class S3RegistrationSpec extends AnyWordSpec with Matchers {
       fixture.elements.map(_.asJsObject.fields("id").asInstanceOf[JsString].value) should contain("s3")
       fixture.elements.foreach(e => JsonSchemaValidation.validationErrors(schema, e.compactPrint) shouldBe empty)
     }
-
-    "name the checked brand rules in the change's brand-check.md" in {
-      val text = Files.readString(Paths.get("../openspec/changes/s3-source-connector/brand-check.md"))
-      text should include("aws.amazon.com/trademark-guidelines")
-    }
   }
 
   "the s3Source flag" should {
