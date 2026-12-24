@@ -1,0 +1,1240 @@
+TAP version 13
+# Subtest: dev data teardown commands
+    # Subtest: delete removes exactly one recorded item
+        # Subtest: user: the row and what only it owns go, an identical neighbour stays
+        ok 1 - user: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 1101.865264
+          type: 'test'
+          ...
+        # Subtest: dashboard: the row and what only it owns go, an identical neighbour stays
+        ok 2 - dashboard: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 412.826069
+          type: 'test'
+          ...
+        # Subtest: pipeline: the row and what only it owns go, an identical neighbour stays
+        ok 3 - pipeline: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 606.649712
+          type: 'test'
+          ...
+        # Subtest: data-source: the row and what only it owns go, an identical neighbour stays
+        ok 4 - data-source: the row and what only it owns go, an identical neighbour stays
+          ---
+          duration_ms: 384.994832
+          type: 'test'
+          ...
+        # Subtest: user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+        ok 5 - user: a row in every owned table, a two-root pipeline and a credentialed connector all go
+          ---
+          duration_ms: 2125.61883
+          type: 'test'
+          ...
+        # Subtest: user: a new table that constrains the order needs a second pass, and no list edit
+        ok 6 - user: a new table that constrains the order needs a second pass, and no list edit
+          ---
+          duration_ms: 151.354943
+          type: 'test'
+          ...
+        # Subtest: user: rows that no order can delete fail loudly and change nothing
+        ok 7 - user: rows that no order can delete fail loudly and change nothing
+          ---
+          duration_ms: 172.716521
+          type: 'test'
+          ...
+        # Subtest: a missing row is a failure, not a success
+        ok 8 - a missing row is a failure, not a success
+          ---
+          duration_ms: 48.534583
+          type: 'test'
+          ...
+        1..8
+    ok 1 - delete removes exactly one recorded item
+      ---
+      duration_ms: 5005.588026
+      type: 'suite'
+      ...
+    # Subtest: a delete that would reach someone else's rows changes nothing
+        # Subtest: another user's panel on this user's dashboard (user and dashboard kinds)
+        ok 1 - another user's panel on this user's dashboard (user and dashboard kinds)
+          ---
+          duration_ms: 250.895043
+          type: 'test'
+          ...
+        # Subtest: a panel with no owner
+        ok 2 - a panel with no owner
+          ---
+          duration_ms: 289.338741
+          type: 'test'
+          ...
+        # Subtest: a dashboard with no owner
+        ok 3 - a dashboard with no owner
+          ---
+          duration_ms: 162.80427
+          type: 'test'
+          ...
+        # Subtest: another user's panel bound to this user's output
+        ok 4 - another user's panel bound to this user's output
+          ---
+          duration_ms: 221.741953
+          type: 'test'
+          ...
+        # Subtest: another user's panel committed while the delete runs: it fails and the panel stays
+        ok 5 - another user's panel committed while the delete runs: it fails and the panel stays
+          ---
+          duration_ms: 217.608176
+          type: 'test'
+          ...
+        # Subtest: another user's pipeline reading this user's source, one root or two
+        ok 6 - another user's pipeline reading this user's source, one root or two
+          ---
+          duration_ms: 304.869337
+          type: 'test'
+          ...
+        # Subtest: another user's alert rule on this pipeline's output
+        ok 7 - another user's alert rule on this pipeline's output
+          ---
+          duration_ms: 227.952605
+          type: 'test'
+          ...
+        # Subtest: a pipeline whose output still feeds a panel
+        ok 8 - a pipeline whose output still feeds a panel
+          ---
+          duration_ms: 182.421033
+          type: 'test'
+          ...
+        # Subtest: a data source that still feeds a pipeline, with another root or without
+        ok 9 - a data source that still feeds a pipeline, with another root or without
+          ---
+          duration_ms: 266.013367
+          type: 'test'
+          ...
+        1..9
+    ok 2 - a delete that would reach someone else's rows changes nothing
+      ---
+      duration_ms: 2124.460653
+      type: 'suite'
+      ...
+    # Subtest: linked rows come away in passes
+        # Subtest: a dataset source, its pipeline and a dashboard with a form panel and an output panel
+        ok 1 - a dataset source, its pipeline and a dashboard with a form panel and an output panel
+          ---
+          duration_ms: 358.868366
+          type: 'test'
+          ...
+        # Subtest: two users interlocked one way both go, A recorded first
+        ok 2 - two users interlocked one way both go, A recorded first
+          ---
+          duration_ms: 192.15477
+          type: 'test'
+          ...
+        # Subtest: two users interlocked one way both go, B recorded first
+        ok 3 - two users interlocked one way both go, B recorded first
+          ---
+          duration_ms: 215.515409
+          type: 'test'
+          ...
+        # Subtest: a mutual interlock is refused for both and nothing changes
+        ok 4 - a mutual interlock is refused for both and nothing changes
+          ---
+          duration_ms: 249.132414
+          type: 'test'
+          ...
+        # Subtest: a pipeline with an alert rule and event goes
+        ok 5 - a pipeline with an alert rule and event goes
+          ---
+          duration_ms: 162.623091
+          type: 'test'
+          ...
+        1..5
+    ok 3 - linked rows come away in passes
+      ---
+      duration_ms: 1178.660316
+      type: 'suite'
+      ...
+    # Subtest: protected users
+        # Subtest: the system user, even under a throwaway address
+        ok 1 - the system user, even under a throwaway address
+          ---
+          duration_ms: 121.998071
+          type: 'test'
+          ...
+        # Subtest: the owner account
+        ok 2 - the owner account
+          ---
+          duration_ms: 115.026593
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: person@gmail.com
+        ok 3 - an address outside the throwaway domains: person@gmail.com
+          ---
+          duration_ms: 108.731332
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: a@example.test.evil.org
+        ok 4 - an address outside the throwaway domains: a@example.test.evil.org
+          ---
+          duration_ms: 131.528477
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: a@b@example.com
+        ok 5 - an address outside the throwaway domains: a@b@example.com
+          ---
+          duration_ms: 114.663304
+          type: 'test'
+          ...
+        # Subtest: an address outside the throwaway domains: example.com
+        ok 6 - an address outside the throwaway domains: example.com
+          ---
+          duration_ms: 107.903011
+          type: 'test'
+          ...
+        # Subtest: example.com is a throwaway domain
+        ok 7 - example.com is a throwaway domain
+          ---
+          duration_ms: 92.012572
+          type: 'test'
+          ...
+        1..7
+    ok 4 - protected users
+      ---
+      duration_ms: 792.46088
+      type: 'suite'
+      ...
+    # Subtest: the database setting
+        # Subtest: a setting with empty is refused before psql starts
+        ok 1 - a setting with empty is refused before psql starts
+          ---
+          duration_ms: 0.88173
+          type: 'test'
+          ...
+        # Subtest: a setting with not a URL is refused before psql starts
+        ok 2 - a setting with not a URL is refused before psql starts
+          ---
+          duration_ms: 0.20858
+          type: 'test'
+          ...
+        # Subtest: a setting with another scheme is refused before psql starts
+        ok 3 - a setting with another scheme is refused before psql starts
+          ---
+          duration_ms: 0.129542
+          type: 'test'
+          ...
+        # Subtest: a setting with a remote host is refused before psql starts
+        ok 4 - a setting with a remote host is refused before psql starts
+          ---
+          duration_ms: 0.20798
+          type: 'test'
+          ...
+        # Subtest: a setting with localhost.example.com is refused before psql starts
+        ok 5 - a setting with localhost.example.com is refused before psql starts
+          ---
+          duration_ms: 0.19223
+          type: 'test'
+          ...
+        # Subtest: a setting with 127.0.0.1.example.com is refused before psql starts
+        ok 6 - a setting with 127.0.0.1.example.com is refused before psql starts
+          ---
+          duration_ms: 0.155491
+          type: 'test'
+          ...
+        # Subtest: a setting with 127.1 is refused before psql starts
+        ok 7 - a setting with 127.1 is refused before psql starts
+          ---
+          duration_ms: 0.117089
+          type: 'test'
+          ...
+        # Subtest: a setting with 0.0.0.0 is refused before psql starts
+        ok 8 - a setting with 0.0.0.0 is refused before psql starts
+          ---
+          duration_ms: 0.102993
+          type: 'test'
+          ...
+        # Subtest: a setting with several hosts is refused before psql starts
+        ok 9 - a setting with several hosts is refused before psql starts
+          ---
+          duration_ms: 0.140193
+          type: 'test'
+          ...
+        # Subtest: a setting with no host is refused before psql starts
+        ok 10 - a setting with no host is refused before psql starts
+          ---
+          duration_ms: 0.110888
+          type: 'test'
+          ...
+        # Subtest: a setting with a socket path as host is refused before psql starts
+        ok 11 - a setting with a socket path as host is refused before psql starts
+          ---
+          duration_ms: 0.093014
+          type: 'test'
+          ...
+        # Subtest: a setting with a user part is refused before psql starts
+        ok 12 - a setting with a user part is refused before psql starts
+          ---
+          duration_ms: 0.08589
+          type: 'test'
+          ...
+        # Subtest: a setting with another port is refused before psql starts
+        ok 13 - a setting with another port is refused before psql starts
+          ---
+          duration_ms: 0.086421
+          type: 'test'
+          ...
+        # Subtest: a setting with another database is refused before psql starts
+        ok 14 - a setting with another database is refused before psql starts
+          ---
+          duration_ms: 0.127799
+          type: 'test'
+          ...
+        # Subtest: a setting with a look-alike database is refused before psql starts
+        ok 15 - a setting with a look-alike database is refused before psql starts
+          ---
+          duration_ms: 0.09108
+          type: 'test'
+          ...
+        # Subtest: a setting with a trailing newline is refused before psql starts
+        ok 16 - a setting with a trailing newline is refused before psql starts
+          ---
+          duration_ms: 0.089808
+          type: 'test'
+          ...
+        # Subtest: a setting with host= is refused before psql starts
+        not ok 17 - a setting with host= is refused before psql starts
+          ---
+          duration_ms: 0.831456
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with hostaddr= is refused before psql starts
+        not ok 18 - a setting with hostaddr= is refused before psql starts
+          ---
+          duration_ms: 0.161802
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with service= is refused before psql starts
+        not ok 19 - a setting with service= is refused before psql starts
+          ---
+          duration_ms: 0.114154
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with options= is refused before psql starts
+        not ok 20 - a setting with options= is refused before psql starts
+          ---
+          duration_ms: 0.113723
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with socketFactory= is refused before psql starts
+        not ok 21 - a setting with socketFactory= is refused before psql starts
+          ---
+          duration_ms: 0.111378
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with PGHOST= is refused before psql starts
+        not ok 22 - a setting with PGHOST= is refused before psql starts
+          ---
+          duration_ms: 0.106259
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with PGPORT= is refused before psql starts
+        not ok 23 - a setting with PGPORT= is refused before psql starts
+          ---
+          duration_ms: 0.102983
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with PGDBNAME= is refused before psql starts
+        not ok 24 - a setting with PGDBNAME= is refused before psql starts
+          ---
+          duration_ms: 0.105898
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a socket path is refused before psql starts
+        not ok 25 - a setting with a socket path is refused before psql starts
+          ---
+          duration_ms: 0.163336
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an unlisted name is refused before psql starts
+        not ok 26 - a setting with an unlisted name is refused before psql starts
+          ---
+          duration_ms: 0.120205
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a name in another case is refused before psql starts
+        not ok 27 - a setting with a name in another case is refused before psql starts
+          ---
+          duration_ms: 0.107782
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an empty parameter is refused before psql starts
+        not ok 28 - a setting with an empty parameter is refused before psql starts
+          ---
+          duration_ms: 0.110056
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a trailing & is refused before psql starts
+        not ok 29 - a setting with a trailing & is refused before psql starts
+          ---
+          duration_ms: 0.104416
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a password holding a raw & is refused before psql starts
+        not ok 30 - a setting with a password holding a raw & is refused before psql starts
+          ---
+          duration_ms: 0.103324
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a name without = is refused before psql starts
+        not ok 31 - a setting with a name without = is refused before psql starts
+          ---
+          duration_ms: 0.104847
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with user twice is refused before psql starts
+        not ok 32 - a setting with user twice is refused before psql starts
+          ---
+          duration_ms: 0.097112
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with password twice is refused before psql starts
+        not ok 33 - a setting with password twice is refused before psql starts
+          ---
+          duration_ms: 0.129392
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with sslmode twice is refused before psql starts
+        not ok 34 - a setting with sslmode twice is refused before psql starts
+          ---
+          duration_ms: 0.108292
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an empty user is refused before psql starts
+        not ok 35 - a setting with an empty user is refused before psql starts
+          ---
+          duration_ms: 0.099436
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a user that is not a plain word is refused before psql starts
+        not ok 36 - a setting with a user that is not a plain word is refused before psql starts
+          ---
+          duration_ms: 0.099285
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an empty sslmode is refused before psql starts
+        not ok 37 - a setting with an empty sslmode is refused before psql starts
+          ---
+          duration_ms: 0.102612
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an encoded host is refused before psql starts
+        not ok 38 - a setting with an encoded host is refused before psql starts
+          ---
+          duration_ms: 0.099015
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an encoded user is refused before psql starts
+        not ok 39 - a setting with an encoded user is refused before psql starts
+          ---
+          duration_ms: 0.094106
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an encoded sslmode is refused before psql starts
+        not ok 40 - a setting with an encoded sslmode is refused before psql starts
+          ---
+          duration_ms: 0.095649
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with an encoded name is refused before psql starts
+        not ok 41 - a setting with an encoded name is refused before psql starts
+          ---
+          duration_ms: 0.094517
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a broken escape in the password is refused before psql starts
+        not ok 42 - a setting with a broken escape in the password is refused before psql starts
+          ---
+          duration_ms: 0.096411
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a cut escape in the password is refused before psql starts
+        not ok 43 - a setting with a cut escape in the password is refused before psql starts
+          ---
+          duration_ms: 0.09592
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a setting with a raw \# in the password is refused before psql starts
+        not ok 44 - a setting with a raw \# in the password is refused before psql starts
+          ---
+          duration_ms: 0.095358
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:100:7'
+          failureType: 'testCodeFailure'
+          error: 'exists'
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected:
+          actual: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+          operator: 'match'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:237:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:103:31)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an unset setting, with no backend/.env, is refused before psql starts
+        ok 45 - an unset setting, with no backend/.env, is refused before psql starts
+          ---
+          duration_ms: 0.167243
+          type: 'test'
+          ...
+        # Subtest: the psql shim does record a start (control)
+        ok 46 - the psql shim does record a start (control)
+          ---
+          duration_ms: 7.625482
+          type: 'test'
+          ...
+        # Subtest: the accepted forms reach the server
+        not ok 47 - the accepted forms reach the server
+          ---
+          duration_ms: 35.954349
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:125:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:244:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:132:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: user, password, sslmode with an encoded password log in, for both verbs
+        not ok 48 - user, password, sslmode with an encoded password log in, for both verbs
+          ---
+          duration_ms: 16.892805
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:152:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:159:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: sslmode, password, user with an encoded password log in, for both verbs
+        not ok 49 - sslmode, password, user with an encoded password log in, for both verbs
+          ---
+          duration_ms: 16.550374
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:152:7'
+          failureType: 'testCodeFailure'
+          error: |-
+            dev-data: refusing: DATABASE_URL is percent-encoded
+            
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:159:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a URL user wins over DB_USER, and the password still comes from DB_PASSWORD
+        not ok 50 - a URL user wins over DB_USER, and the password still comes from DB_PASSWORD
+          ---
+          duration_ms: 7.879627
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:168:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            dev-data: psql could not connect
+            
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:244:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:169:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a URL password wins over DB_PASSWORD, and the user still comes from DB_USER
+        not ok 51 - a URL password wins over DB_PASSWORD, and the user still comes from DB_USER
+          ---
+          duration_ms: 0.378118
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:172:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+            
+            '' !== 'present\n'
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: |-
+            present
+            
+          actual: ''
+          operator: 'strictEqual'
+          stack: |-
+            present (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:244:14)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:174:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: an empty password= does not fall back to ~/.pgpass either
+        not ok 52 - an empty password= does not fall back to ~/.pgpass either
+          ---
+          duration_ms: 0.348001
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:181:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: dev-data: refusing: DATABASE_URL has a parameter other than user
+            
+            
+            2 !== 1
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 1
+          actual: 2
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:235:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:186:9)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: a password that decodes to a NUL byte fails with fixed text
+        not ok 53 - a password that decodes to a NUL byte fails with fixed text
+          ---
+          duration_ms: 0.185166
+          type: 'test'
+          location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:192:5'
+          failureType: 'testCodeFailure'
+          error: |-
+            exists: dev-data: refusing: DATABASE_URL is percent-encoded
+            
+            
+            2 !== 1
+            
+          code: 'ERR_ASSERTION'
+          name: 'AssertionError'
+          expected: 1
+          actual: 2
+          operator: 'strictEqual'
+          stack: |-
+            errors (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/harness.mjs:235:16)
+            process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+            async TestContext.<anonymous> (file:///home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:193:7)
+            async Test.run (node:internal/test_runner/test:1054:7)
+            async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+          ...
+        # Subtest: backend/.env supplies the setting, and the process environment wins even when empty
+        ok 54 - backend/.env supplies the setting, and the process environment wins even when empty
+          ---
+          duration_ms: 18.474195
+          type: 'test'
+          ...
+        1..54
+    not ok 5 - the database setting
+      ---
+      duration_ms: 167.574989
+      type: 'suite'
+      location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data/selftest/cases-setting.mjs:26:3'
+      failureType: 'subtestsFailed'
+      error: '35 subtests failed'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: refusals and errors
+        # Subtest: the script as a process refuses with status 2 and an empty stdout
+        ok 1 - the script as a process refuses with status 2 and an empty stdout
+          ---
+          duration_ms: 37.342416
+          type: 'test'
+          ...
+        # Subtest: a server that does not prove it is a local dev server
+            # Subtest: a session that is not a superuser
+            ok 1 - a session that is not a superuser
+              ---
+              duration_ms: 87.519514
+              type: 'test'
+              ...
+            # Subtest: a cloudsqladmin database
+            ok 2 - a cloudsqladmin database
+              ---
+              duration_ms: 128.946645
+              type: 'test'
+              ...
+            # Subtest: a cloudsqlsuperuser role
+            ok 3 - a cloudsqlsuperuser role
+              ---
+              duration_ms: 105.10765
+              type: 'test'
+              ...
+            # Subtest: a loopback port forwarded to another address
+            ok 4 - a loopback port forwarded to another address
+              ---
+              duration_ms: 169.529036
+              type: 'test'
+              ...
+            1..4
+        ok 2 - a server that does not prove it is a local dev server
+          ---
+          duration_ms: 491.477536
+          type: 'suite'
+          ...
+        # Subtest: exists
+            # Subtest: says absent for a row that is not there
+            ok 1 - says absent for a row that is not there
+              ---
+              duration_ms: 18.155418
+              type: 'test'
+              ...
+            # Subtest: says absent when this ticket's lane database is gone, and delete then fails
+            ok 2 - says absent when this ticket's lane database is gone, and delete then fails
+              ---
+              duration_ms: 28.828222
+              type: 'test'
+              ...
+            # Subtest: fails when the helio database is missing
+            ok 3 - fails when the helio database is missing
+              ---
+              duration_ms: 22.815459
+              type: 'test'
+              ...
+            # Subtest: fails when the table is missing
+            ok 4 - fails when the table is missing
+              ---
+              duration_ms: 46.855781
+              type: 'test'
+              ...
+            # Subtest: fails when the server is unreachable or rejects the login
+            ok 5 - fails when the server is unreachable or rejects the login
+              ---
+              duration_ms: 23.189149
+              type: 'test'
+              ...
+            1..5
+        ok 3 - exists
+          ---
+          duration_ms: 140.204614
+          type: 'suite'
+          ...
+        # Subtest: a bad kind, id or database is refused and never answers absent
+        ok 4 - a bad kind, id or database is refused and never answers absent
+          ---
+          duration_ms: 0.740436
+          type: 'test'
+          ...
+        # Subtest: inherited PG variables and ~/.psqlrc have no effect
+        ok 5 - inherited PG variables and ~/.psqlrc have no effect
+          ---
+          duration_ms: 32.720547
+          type: 'test'
+          ...
+        1..5
+    ok 6 - refusals and errors
+      ---
+      duration_ms: 783.644059
+      type: 'suite'
+      ...
+    1..6
+not ok 1 - dev data teardown commands
+  ---
+  duration_ms: 12168.116571
+  type: 'suite'
+  location: '/home/matt/Development/helio/.claude/worktrees/task/devdata-teardown-commands/HEL-2254/scripts/dev-data.selftest.mjs:10:1'
+  failureType: 'subtestsFailed'
+  error: '1 subtest failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 95
+# suites 9
+# pass 60
+# fail 35
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102023.453531
