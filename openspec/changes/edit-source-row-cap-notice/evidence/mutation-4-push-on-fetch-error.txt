@@ -1,0 +1,37 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=EditSourceSettings.rowCapNotice
+
+FAIL src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx
+  ● EditSourceSettings row cap notice › GUARD: a failed re-read keeps the form open and pushes no toast
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 8
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "duration": 0,
+    +     "id": "4",
+    +     "message": "Some rows are not read.",
+    +     "variant": "warning",
+    +   },
+    + ]
+
+      143 |     expect(await screen.findByText(/HTTP 500/)).toBeInTheDocument();
+      144 |     expect(onClose).not.toHaveBeenCalled();
+    > 145 |     expect(toasts()).toEqual([]);
+          |                      ^
+      146 |   });
+      147 | });
+      148 |
+
+      at Object.<anonymous> (src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx:145:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 4 passed, 5 total
+Snapshots:   0 total
+Time:        4.592 s, estimated 5 s
+Ran all test suites matching EditSourceSettings.rowCapNotice.

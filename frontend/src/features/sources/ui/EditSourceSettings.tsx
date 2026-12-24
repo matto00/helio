@@ -1,7 +1,8 @@
 // HEL-1907 D8: the "Edit settings" form of a REST or SQL source. It sends exactly the keys whose controls the user touched (a cleared
 // optional control as null); an untouched save sends nothing. Before any data-shaping change it asks for confirmation, naming how many
 // pipelines read the source, because the server then re-reads the source and re-detects its column types. A `fetchError` (edit saved,
-// previous schema kept) and a `400` are shown on the form.
+// previous schema kept) and a `400` are shown on the form. A re-read's `rowCapNotice` becomes a sticky warning toast (HEL-2235), because
+// the form closes on success.
 
 import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
@@ -9,6 +10,7 @@ import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../../hooks/reduxHooks";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { ConfirmInline } from "../../../shared/ui/ConfirmInline";
+import { useToast } from "../../toasts/hooks/useToast";
 import { isShapingPatch } from "../editSettings/editSourceSettings";
 import { useEditSourceSettings } from "../editSettings/useEditSourceSettings";
 import { useRestSourceKind } from "../editSettings/useRestSourceKind";
@@ -16,6 +18,7 @@ import { patchSourceConfig } from "../services/sourceConfigEditService";
 import { fetchSourceReferences, fetchSources } from "../state/sourcesSlice";
 import type { RestSource, SqlSource } from "../types/dataSource";
 import type { SourceConfigPatch } from "../types/sourceConfigEdit";
+import { rowCapNoticeToast } from "../utils/rowCapNoticeToast";
 import { EditSourceSettingsRest } from "./EditSourceSettingsRest";
 import { EditSourceSettingsSql } from "./EditSourceSettingsSql";
 import "./EditSourceSettings.css";
@@ -36,6 +39,7 @@ function messageOf(err: unknown): string {
 
 export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps) {
   const dispatch = useAppDispatch();
+  const { push: pushToast } = useToast();
   const form = useEditSourceSettings(source);
   // HEL-2227 D8: Save waits (REST only) until the connector list says whether this is a Sheets source.
   const kind = useRestSourceKind(source);
@@ -73,7 +77,11 @@ export function EditSourceSettings({ source, onClose }: EditSourceSettingsProps)
         setFetchError(result.fetchError);
         if (result.source.type === "rest_api" || result.source.type === "sql")
           form.rebase(result.source);
-      } else onClose();
+      } else {
+        const toast = rowCapNoticeToast(result.rowCapNotice);
+        if (toast) pushToast(toast);
+        onClose();
+      }
     } catch (err) {
       setSaveError(messageOf(err));
     } finally {

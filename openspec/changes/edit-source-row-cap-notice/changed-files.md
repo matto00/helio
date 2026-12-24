@@ -1,0 +1,5 @@
+- `frontend/src/features/sources/ui/EditSourceSettings.tsx` — push `rowCapNoticeToast(result.rowCapNotice)` on the no-`fetchError` branch before `onClose()`; header comment
+- `frontend/src/features/sources/utils/rowCapNoticeToast.ts` — doc comment covers the edit answer; no behaviour change
+- `frontend/src/features/sources/ui/EditSourceSettings.rowCapNotice.test.tsx` — new jest tests (3 red-first, 2 guards)
+- `e2e/hel2235-edit-source-row-cap-notice.spec.ts` — new e2e spec: REST, Sheets, two themes at two viewports
+- `backend/src/test/scala/com/helio/services/sources/SourceConfigEditReinferSpec.scala` — one guard: a config edit's answer carries `rowCapNotice` (mutation-checked)
