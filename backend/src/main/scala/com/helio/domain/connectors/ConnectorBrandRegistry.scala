@@ -4,8 +4,8 @@ import com.helio.domain.connectors.{ConnectorAuthType => Auth}
 import com.helio.domain.features.{FeatureFlag, FeatureFlags}
 
 /** The static, ordered brand list the picker renders (HEL-2181). Order is picker order. The eight shipped kind brands
- *  are generic, one per source kind, with plain icons; a flagged kind brand (Google Cloud Storage, HEL-564) and brands built on a kind
- *  (Google Sheets, HEL-514) follow them. No
+ *  are generic, one per source kind, with plain icons (Google BigQuery, the eighth, behind a flag since HEL-2252); a flagged kind brand
+ *  (Google Cloud Storage, HEL-564) and brands built on a kind (Google Sheets, HEL-514) follow them. No
  *  third-party logo ships until its usage rules have been checked and allow it.
  *
  *  Reads `ConnectorRegistry` only through [[violations]] (a lazy call), so it adds no initialisation cycle with
@@ -29,8 +29,9 @@ object ConnectorBrandRegistry {
     generic("text", "Text/Markdown", ConnectorTransport.File, Vector(Auth.NoAuth), "file-text"),
     generic("pdf", "PDF", ConnectorTransport.File, Vector(Auth.NoAuth), "file"),
     generic("image", "Image", ConnectorTransport.File, Vector(Auth.NoAuth), "image"),
-    // HEL-527: no Google logo ships (Google Cloud's brand rules were not checked for this use), so a generic icon.
-    generic("bigquery", "Google BigQuery", ConnectorTransport.Http, Vector(Auth.ServiceAccount), "warehouse"),
+    // HEL-527: no Google logo ships (Google Cloud's brand rules were not checked for this use), so a generic icon. HEL-2252: behind the
+    // bigquerySource flag.
+    generic("bigquery", "Google BigQuery", ConnectorTransport.Http, Vector(Auth.ServiceAccount), "warehouse").copy(feature = Some(FeatureFlags.BigQuerySource)),
     // HEL-564: a Cloud Storage tile on the object_storage transport, behind the gcsSource flag. No Google logo: the Cloud Storage product icon needs
     // Google's approval form (brand-check.md in the change), which Helio has not filed, so a generic icon.
     ConnectorBrand(

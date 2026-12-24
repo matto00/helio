@@ -49,6 +49,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
     expect(meFree.features).toEqual({
       googleSheets: false,
       gcsSource: false,
+      bigquerySource: false,
       s3Source: false,
     });
 
@@ -62,6 +63,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
     expect(meOwner.features).toEqual({
       googleSheets: true,
       gcsSource: true,
+      bigquerySource: true,
       s3Source: true,
     });
     await page.reload();

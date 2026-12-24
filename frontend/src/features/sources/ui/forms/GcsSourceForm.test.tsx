@@ -163,11 +163,22 @@ describe("the Add source picker and the gcsSource flag", () => {
   ])(
     "shows no tile when the brand list carries it but the flag is %s for the user",
     async (_l, features) => {
+      // HEL-2252: a brand only the server's list carries and no flag hides, so its tile proves that list was applied.
+      jest.mocked(listConnectorBrands).mockResolvedValue([
+        ...(brandsOn as ConnectorBrand[]),
+        {
+          id: "loaded_marker",
+          displayName: "Loaded marker",
+          kind: "csv",
+          transport: "file",
+          authTypes: ["none"],
+          icon: { type: "generic", key: "file" },
+        },
+      ]);
       renderWithStore(<AddSourceModal onClose={jest.fn()} />, {
         auth: { status: "authenticated", currentUser: sheetsOnUser({ features }) },
       });
-      await waitFor(() => expect(listConnectorBrands).toHaveBeenCalled());
-      await screen.findByRole("radio", { name: "Google BigQuery" });
+      await screen.findByRole("radio", { name: "Loaded marker" });
       expect(screen.queryByRole("radio", { name: "Google Cloud Storage" })).not.toBeInTheDocument();
     },
   );

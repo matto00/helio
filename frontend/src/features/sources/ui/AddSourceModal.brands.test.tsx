@@ -3,7 +3,7 @@ import { fireEvent, screen, waitFor } from "@testing-library/react";
 import brandsOn from "../../../../../shared-test-fixtures/connector-brands/brands.json";
 import { FALLBACK_CONNECTOR_BRANDS, type ConnectorBrand } from "../../connectors/connectorBrands";
 // HEL-2216 set-up: the client shows the Sheets tile only for a user the flag is on for, so these specs render as one.
-import { renderWithSheetsOn as renderWithStore } from "../../../test/sheetsOn";
+import { renderWithSheetsOn as renderWithStore, sheetsOnUser } from "../../../test/sheetsOn";
 import { listConnectorBrands as listConnectorBrandsRequest } from "../services/connectorService";
 import { inferFromJson as inferFromJsonRequest } from "../services/dataSourceService";
 import * as grantService from "../googleSheets/googleSheetsGrantService";
@@ -198,22 +198,28 @@ describe("AddSourceModal brand picker (HEL-2181)", () => {
     });
   });
 
-  // HEL-2216 task 3.2: the fallback no longer carries Google Sheets, so it is 8 tiles (it was 9).
-  it("keeps the 8 fallback tiles when the brand fetch fails", async () => {
+  // The fallback carries no brand a flag can hide (Google Sheets since HEL-2216, BigQuery since HEL-2252), so it is 7 tiles.
+  it("keeps the 7 fallback tiles when the brand fetch fails", async () => {
     listConnectorBrandsMock.mockRejectedValueOnce(new Error("network error"));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
     await waitFor(() => expect(listConnectorBrandsMock).toHaveBeenCalled());
-    expect(screen.getAllByRole("radio")).toHaveLength(8);
+    expect(screen.getAllByRole("radio")).toHaveLength(7);
   });
 
-  it("renders the 8 fallback tiles before the fetch resolves", () => {
+  it("renders the 7 fallback tiles before the fetch resolves", () => {
     listConnectorBrandsMock.mockReturnValueOnce(new Promise(() => {}));
     renderWithStore(<AddSourceModal onClose={jest.fn()} />);
-    expect(screen.getAllByRole("radio")).toHaveLength(8);
+    expect(screen.getAllByRole("radio")).toHaveLength(7);
   });
 
   it("shows the BigQuery form, with no Preview schema footer, for the BigQuery tile", async () => {
-    renderWithStore(<AddSourceModal onClose={jest.fn()} />);
+    // HEL-2252 set-up: a user the BigQuery flag is on for.
+    renderWithStore(<AddSourceModal onClose={jest.fn()} />, {
+      auth: {
+        status: "authenticated",
+        currentUser: sheetsOnUser({ features: { googleSheets: true, bigquerySource: true } }),
+      },
+    });
     fireEvent.click(await screen.findByRole("radio", { name: "Google BigQuery" }));
     expect(screen.getByLabelText("Project ID")).toBeInTheDocument();
     expect(screen.getByLabelText("Service account key (JSON)")).toBeInTheDocument();

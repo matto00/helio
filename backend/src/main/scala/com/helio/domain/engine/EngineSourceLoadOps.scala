@@ -138,8 +138,9 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           )
         )
       else
-        // The rows claim, then the read (`fetchInUnit` takes the claim in the run's unit), inside the source's row cap.
-        withRowCap(b) { cap => bigQuery.fetchInUnit(b.config, cap, b.ownerId, rowsHold).flatMap {
+        // The rows claim, then the read (`fetchInUnit` takes the claim in the run's unit), inside the source's row cap. The driver checks the
+        // `bigquerySource` flag for the owner first: a refusal is a limit-style curated text, reported as is.
+        withRowCap(b){ cap => bigQuery.fetchInUnit(b.config, cap, b.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(b.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
             flattenedRows(b.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))

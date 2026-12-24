@@ -24,7 +24,9 @@ limits: it has its own `pageToken` paging, one 30 s total deadline and a fixed 1
 reply takes the default-limit REST reservations (HEL-2211): one of the owner's 4 request slots (shared with that owner's
 REST reads; `/infer` and `/test` use the caller's), a body reservation, the density check and a parse reservation, with
 a wait of at most 10 s that ends in the busy refusal. The server-side wait of one call is at most 2 s, so a slow query
-gives its slot back between polls.
+gives its slot back between polls. The flag `bigquerySource` (off for every tier, HEL-2252) gates the tile, create/infer/test,
+config edit and every read: the driver asks it for the source's owner (or a draft's caller) before the key is loaded, and a driver
+built without the gate refuses.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.

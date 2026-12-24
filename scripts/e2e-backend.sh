@@ -69,6 +69,7 @@ case "${1:-}" in
     # "unavailable" even with a Resend key in the environment); the e2e specs seed token hashes and never receive mail.
     # HEL-564: Google Cloud Storage (`gcsSource`) is the same: off for every tier in production, on for the owner tier here. Its readiness
     # settings (CONNECTOR_MASTER_KEY / CONNECTOR_MASTER_KEY_ID) come from the environment, as for every connector credential.
+    # HEL-2252: Google BigQuery (`bigquerySource`) likewise.
     # HEL-568: Amazon S3 (`s3Source`) is the same again: off for every tier in production, on for the owner tier here; same readiness settings.
     # HEL-2216: Google Sheets is OFF for every tier in production; the e2e backend turns it ON for the owner tier only (HELIO_FEATURE_FLAGS), with
     # a placeholder redirect URI so the flag's readiness check passes (GOOGLE_CLIENT_ID/SECRET are already required). A hel514 spec sets its user to
@@ -80,7 +81,7 @@ case "${1:-}" in
     # backend/.jvmopts, CI only: a local lane's directory is left alone). The leading `eval` prints the JVM's real max heap into the log
     # (`ans: Long = 2147483648`): keep it, it is the heap proof; `wait` echoes that line on success so every passing job log carries it. Override the size with E2E_SBT_XMX (e.g. 3g).
     xmx="${E2E_SBT_XMX:-2g}"
-    ( cd "$DIR" || exit 1; [ -z "${CI:-}" ] || printf '%s\n' "-Xmx$xmx" > .jvmopts; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;s3Source=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server "-J-Xmx$xmx" "eval java.lang.Runtime.getRuntime.maxMemory" run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
+    ( cd "$DIR" || exit 1; [ -z "${CI:-}" ] || printf '%s\n' "-Xmx$xmx" > .jvmopts; HELIO_APP_URL= HELIO_E2E_TEST_HOOKS=true HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner" GOOGLE_SHEETS_REDIRECT_URI="http://localhost:${BACKEND_PORT:-8080}/api/google-sheets/oauth/callback" setsid $SBT --server "-J-Xmx$xmx" "eval java.lang.Runtime.getRuntime.maxMemory" run >> "$LOG" 2>&1 < /dev/null & echo $! > "$PGIDFILE" ) > /dev/null 2>&1
     ;;
   wait)
     pgid="$(cat "$PGIDFILE" 2>/dev/null)"

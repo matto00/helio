@@ -12,7 +12,7 @@ import com.helio.infrastructure.storage.LocalFileSystem
 import com.helio.services.ServiceError
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.testkit.VerifiedEmbeddedPostgres
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{FeatureFlagTestSupport, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.flywaydb.core.Flyway
 import org.scalatest.matchers.should.Matchers
@@ -56,11 +56,11 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
     val backend = new EncryptedSecretBackend(new EnvMasterKeyProvider(Map("CONNECTOR_MASTER_KEY" -> Base64.getEncoder.encodeToString(bytes), "CONNECTOR_MASTER_KEY_ID" -> "hel527-test")))
     creds   = new ConnectorCredentialRepository(ctx, backend)
     sources = new DataSourceRepository(ctx)
-    driver = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(bqSystem) {
+    driver = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, ownerGate = flagOn)(bqSystem) {
       override protected def apiBase: String = apiBaseUrl
       override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
     }
-    service = new SourceService(sources, null, bigQuery = driver)
+    service = new SourceService(sources, null, bigQuery = driver, featureGate = FeatureFlagTestSupport.bigQueryOnGate)
   }
 
   override def afterAll(): Unit = { db.close(); pg.close(); super.afterAll() }
@@ -139,12 +139,12 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
 
     "answer with a fetchError envelope when the token exchange is refused" in {
       okScript()
-      val failing = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(bqSystem) {
+      val failing = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, ownerGate = flagOn)(bqSystem) {
         override protected def apiBase: String = apiBaseUrl
         override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] =
           Future.successful(Left("BigQuery authentication failed: Google refused the service-account key"))
       }
-      val svc = new SourceService(sources, null, bigQuery = failing)
+      val svc = new SourceService(sources, null, bigQuery = failing, featureGate = FeatureFlagTestSupport.bigQueryOnGate)
       val r = await(svc.createBigQuery(BigQueryCreateSourceRequest("auth-fail", "bigquery", payload()), user)).toOption.get
       r.fetchError.get should include("authentication")
       r.toJson.compactPrint should not include "PRIVATE KEY"
@@ -237,11 +237,11 @@ class BigQuerySourceServiceSpec extends AnyWordSpec with Matchers with BigQueryS
 
   /** A service on a driver with its own total limit and rows pool, over the same stub, repository and credentials. */
   private def serviceWith(budget: Long = SourceReadLimits.BigQueryReadBudgetBytes, rowsPool: WeightedReadPool = SourceRowsPool.shared): SourceService = {
-    val small = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds, DefaultReadPools.shared, rowsPool, budget)(bqSystem) {
+    val small = new BigQueryConnectorDriver(creds, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, 30.seconds, DefaultReadPools.shared, rowsPool, budget, flagOn)(bqSystem) {
       override protected def apiBase: String = apiBaseUrl
       override protected def accessToken(key: ServiceAccountKey): Future[Either[String, String]] = Future.successful(Right("test-token"))
     }
-    new SourceService(sources, null, bigQuery = small)
+    new SourceService(sources, null, bigQuery = small, featureGate = FeatureFlagTestSupport.bigQueryOnGate)
   }
 
   /** Four rows of 40,000 characters each: about 80 KB estimated per row. */

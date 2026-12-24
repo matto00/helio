@@ -34,7 +34,8 @@ final class SourceConfigEditService(
     sqlRowsClaim:   SqlRowsClaim,
     // HEL-2227 D1: the one Sheets derivation (never null: a wiring with no connector repository fails a connector-backed REST edit closed).
     derivation:     SheetsRequestDerivation,
-    // HEL-564: a `gcs` source's config edit is refused 403 FEATURE_OFF while `gcsSource` is off for the caller (rename stays allowed: it is not this route).
+    // HEL-564: a `gcs` source's config edit is refused 403 FEATURE_OFF while `gcsSource` is off for the caller (rename stays allowed: it is not this route);
+    // a `bigquery` source's likewise with `bigquerySource` (HEL-2252).
     featureGate:    FeatureGate = FeatureGate.Closed
 )(implicit ec: ExecutionContext) {
   import SourceConfigEditService._
@@ -51,6 +52,12 @@ final class SourceConfigEditService(
           case Right(()) =>
             dataSourceRepo.findByIdOwned(id, user).flatMap {
               case None => Future.successful(Left(ServiceError.NotFound("Data source not found")))
+              // HEL-2252: a BigQuery source the same way: its flag first, then "create a new source".
+              case Some(_: BigQuerySource) =>
+                featureGate.require(FeatureFlags.BigQuerySource, user.id, AuthRefusal.BigQuerySourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source"))
+                }
               // HEL-564: the flag first, then the same refusal BigQuery gives ("create a new source").
               case Some(_: GcsSource) =>
                 featureGate.require(FeatureFlags.GcsSource, user.id, AuthRefusal.GcsSourceOff).map {
@@ -88,7 +95,6 @@ final class SourceConfigEditService(
             Plan(s.copy(name = newName, config = config, updatedAt = now), changed, changed.contains("query"), clearsWarning = false)
           }
         })
-      case _: BigQuerySource => Future.successful(Left(ServiceError.BadRequest("A BigQuery source's config cannot be edited; create a new source")))
       case _ => Future.successful(Left(ServiceError.BadRequest("config can only be edited on rest_api and sql sources")))
     }
   }

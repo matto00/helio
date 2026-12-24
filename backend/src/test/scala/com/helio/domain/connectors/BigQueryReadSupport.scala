@@ -35,7 +35,7 @@ trait BigQueryReadSupport extends BigQueryStub { this: Suite =>
       budget: Long = SourceReadLimits.BigQueryReadBudgetBytes,
       total: FiniteDuration = 30.seconds,
       onHeld: BigQueryHeldRows => Unit = _ => ()
-  ) extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, total, pools.reads, pools.rows, budget)(bqSystem) {
+  ) extends BigQueryConnectorDriver(null, (_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false, total, pools.reads, pools.rows, budget, flagOn)(bqSystem) {
     override private[connectors] def heldCreated(held: BigQueryHeldRows): Unit = onHeld(held)
     override protected def apiBase: String = apiBaseUrl
     override protected def loadKey(config: BigQuerySourceConfig, ownerId: UserId): Future[Either[String, ServiceAccountKey]] =

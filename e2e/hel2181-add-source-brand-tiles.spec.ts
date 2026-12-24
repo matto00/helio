@@ -5,8 +5,9 @@ import { registerSheetsOwner } from "./support/hel514Sheets";
 
 // HEL-2181: the Add source modal picks a connector brand from accessible tiles (radio semantics, arrow keys move and
 // select), loaded from GET /api/connector-brands. Real layout and focus, so jsdom is not enough.
-// HEL-2216 / HEL-564 set-up: both tests expect all 11 tiles, Google Sheets, Google Cloud Storage and Amazon S3 included (HEL-568), and all three flags are on for the owner tier only on the e2e backend, so
-// the users are owners (a lane needs its lane DATABASE_URL/DB_USER exported; see hel2216-feature-flag-sheets-tile.spec.ts).
+// HEL-2216 / HEL-564 / HEL-2252 / HEL-568 set-up: both tests expect all 11 tiles, Google Sheets, Google Cloud Storage, Google BigQuery and Amazon S3
+// included, and their flags (googleSheets, gcsSource, bigquerySource, s3Source) are on for the owner tier only on the e2e backend, so the users are
+// owners (a lane needs its lane DATABASE_URL/DB_USER exported; see hel2216-feature-flag-sheets-tile.spec.ts).
 const AUTH = { prefix: "hel2181", displayName: "HEL-2181", domain: "example.test" } as const;
 
 async function openAddSource(page: Page): Promise<void> {

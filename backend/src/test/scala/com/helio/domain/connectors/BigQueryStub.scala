@@ -30,6 +30,9 @@ trait BigQueryStub extends BeforeAndAfterAll { this: Suite =>
     def isDryRun: Boolean = method == "POST" && json.fields.get("dryRun").contains(JsTrue)
   }
 
+  /** HEL-2252 set-up: the `bigquerySource` flag answered "on" for every owner; a driver built without it refuses every read. */
+  protected val flagOn: UserId => Future[Option[Boolean]] = _ => Future.successful(Some(true))
+
   protected val seen = new ConcurrentLinkedQueue[Seen]()
   @volatile protected var script: Seen => HttpResponse = _ => HttpResponse(StatusCodes.NotFound)
   private var binding: Http.ServerBinding = _

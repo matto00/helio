@@ -11,7 +11,20 @@ import scala.concurrent.Future
 object FeatureFlagTestSupport {
 
   private def sheets(tiers: String): FeatureFlagResolver =
-    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers;s3Source=$tiers"), log = FeatureFlagLog.Silent)
+    FeatureFlagResolver.build(overrideSpec = Some(s"googleSheets=$tiers;gcsSource=$tiers;bigquerySource=$tiers;s3Source=$tiers"), log = FeatureFlagLog.Silent)
+
+  /** HEL-2252: only `bigquerySource` set for `tiers`; every other flag follows its shipped default. */
+  private def bigQuery(tiers: String): FeatureFlagResolver =
+    FeatureFlagResolver.build(overrideSpec = Some(s"bigquerySource=$tiers"), log = FeatureFlagLog.Silent)
+
+  /** BigQuery on for free, beta and owner. */
+  val bigQueryOn: FeatureFlagResolver = bigQuery("free,beta,owner")
+
+  /** BigQuery off for every tier, stated explicitly. */
+  val bigQueryOff: FeatureFlagResolver = bigQuery("none")
+
+  val bigQueryOnGate: FeatureGate  = gate(bigQueryOn)
+  val bigQueryOffGate: FeatureGate = gate(bigQueryOff)
 
   /** HEL-564: only `gcsSource` on for `tiers`; every other flag follows its shipped default. */
   private def gcs(tiers: String): FeatureFlagResolver =
