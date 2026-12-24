@@ -1,0 +1,130 @@
+== client-side, 8 runs (margin-cpu0-*)
+setup POST (20 s binding): n=40 status=['201'] overheadMs min=180 max=3360
+priming converse: n=8 status=['200'] overheadMs min=1172 max=1677 toRaiseMs min=289 max=562
+ex1 converse (4 s model): n=8 status=['200'] overheadMs min=301 max=1654 toRaiseMs min=243 max=1507
+ex2 quick converse (0 s model): n=8 status=['200'] overheadMs min=311 max=837 toRaiseMs min=206 max=656
+ex2 slow converse (503 at 6 s): n=8 status=['503'] overheadMs min=24 max=47 toRaiseMs min=205 max=438
+setup GET (20 s binding): n=16 status=['200'] overheadMs min=154 max=475
+ex3 slow converse (503 at 6 s): n=8 status=['503'] overheadMs min=18 max=37 toRaiseMs min=153 max=663
+ex4 /ask (503 at 2 s): n=8 status=['503'] overheadMs min=21 max=33
+== client-side, 8 runs with server receipt and -Xlog:gc (recv-cpu0-*)
+setup POST (20 s binding): n=40 status=['201'] overheadMs min=136 max=3282
+priming converse: n=8 status=['200'] overheadMs min=1022 max=1672 toRaiseMs min=313 max=587
+ex1 converse (4 s model): n=8 status=['200'] overheadMs min=383 max=822 toRaiseMs min=254 max=704
+ex2 quick converse (0 s model): n=8 status=['200'] overheadMs min=260 max=589 toRaiseMs min=204 max=478
+ex2 slow converse (503 at 6 s): n=8 status=['503'] overheadMs min=21 max=36 toRaiseMs min=179 max=436
+setup GET (20 s binding): n=17 status=['200'] overheadMs min=132 max=318
+ex3 slow converse (503 at 6 s): n=8 status=['503'] overheadMs min=21 max=43 toRaiseMs min=139 max=527
+ex4 /ask (503 at 2 s): n=8 status=['503'] overheadMs min=19 max=41
+== server-side split, recv-cpu0-*
+recv-cpu0-1.log ex1 (4 s): send->recv=36 recv->raise=418 serverOverhead=515 | quick (0 s): send->recv=2 recv->raise=392 serverOverhead=587 | ex2 slow: send->recv=1 recv->raise=228 serverOverhead=24 | ex3 slow: send->recv=7 recv->raise=194 serverOverhead=17
+recv-cpu0-2.log ex1 (4 s): send->recv=18 recv->raise=686 serverOverhead=804 | quick (0 s): send->recv=7 recv->raise=250 serverOverhead=329 | ex2 slow: send->recv=4 recv->raise=201 serverOverhead=20 | ex3 slow: send->recv=7 recv->raise=207 serverOverhead=19
+recv-cpu0-3.log ex1 (4 s): send->recv=20 recv->raise=455 serverOverhead=557 | quick (0 s): send->recv=3 recv->raise=475 serverOverhead=554 | ex2 slow: send->recv=8 recv->raise=210 serverOverhead=28 | ex3 slow: send->recv=7 recv->raise=520 serverOverhead=21
+recv-cpu0-4.log ex1 (4 s): send->recv=13 recv->raise=241 serverOverhead=370 | quick (0 s): send->recv=2 recv->raise=433 serverOverhead=567 | ex2 slow: send->recv=1 recv->raise=205 serverOverhead=29 | ex3 slow: send->recv=4 recv->raise=150 serverOverhead=19
+recv-cpu0-5.log ex1 (4 s): send->recv=14 recv->raise=263 serverOverhead=376 | quick (0 s): send->recv=1 recv->raise=452 serverOverhead=558 | ex2 slow: send->recv=1 recv->raise=435 serverOverhead=23 | ex3 slow: send->recv=14 recv->raise=148 serverOverhead=29
+recv-cpu0-6.log ex1 (4 s): send->recv=20 recv->raise=293 serverOverhead=411 | quick (0 s): send->recv=6 recv->raise=219 serverOverhead=279 | ex2 slow: send->recv=6 recv->raise=403 serverOverhead=23 | ex3 slow: send->recv=5 recv->raise=134 serverOverhead=16
+recv-cpu0-7.log ex1 (4 s): send->recv=22 recv->raise=451 serverOverhead=567 | quick (0 s): send->recv=3 recv->raise=426 serverOverhead=501 | ex2 slow: send->recv=3 recv->raise=176 serverOverhead=20 | ex3 slow: send->recv=8 recv->raise=294 serverOverhead=23
+recv-cpu0-8.log ex1 (4 s): send->recv=16 recv->raise=425 serverOverhead=514 | quick (0 s): send->recv=2 recv->raise=202 serverOverhead=258 | ex2 slow: send->recv=0 recv->raise=233 serverOverhead=21 | ex3 slow: send->recv=13 recv->raise=241 serverOverhead=15
+WORST ex1 (4 s): send->recv=36 recv->raise=686 serverOverhead=804 (n=8)
+WORST quick (0 s): send->recv=7 recv->raise=475 serverOverhead=587 (n=8)
+WORST ex2 slow: send->recv=8 recv->raise=435 serverOverhead=29 (n=8)
+WORST ex3 slow: send->recv=14 recv->raise=520 serverOverhead=29 (n=8)
+== per run, client-side, margin-cpu0-*
+run 1
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=276 max=2994
+priming converse: n=1 status=['200'] overheadMs min=1568 max=1568 toRaiseMs min=289 max=289
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=664 max=664 toRaiseMs min=548 max=548
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=724 max=724 toRaiseMs min=631 max=631
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=33 max=33 toRaiseMs min=258 max=258
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=161 max=266
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=33 max=33 toRaiseMs min=510 max=510
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=22 max=22
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=3.84 5.33 5.15 5/1116 2156795
+run 2
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=224 max=2616
+priming converse: n=1 status=['200'] overheadMs min=1563 max=1563 toRaiseMs min=390 max=390
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=1654 max=1654 toRaiseMs min=1507 max=1507
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=395 max=395 toRaiseMs min=325 max=325
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=34 max=34 toRaiseMs min=302 max=302
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=186 max=199
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=33 max=33 toRaiseMs min=153 max=153
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=25 max=25
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=3.49 5.04 5.07 2/1082 2171253
+run 3
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=207 max=2960
+priming converse: n=1 status=['200'] overheadMs min=1275 max=1275 toRaiseMs min=562 max=562
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=469 max=469 toRaiseMs min=344 max=344
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=457 max=457 toRaiseMs min=405 max=405
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=35 max=35 toRaiseMs min=288 max=288
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=217 max=308
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=37 max=37 toRaiseMs min=200 max=200
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=28 max=28
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.18 5.25 5.14 3/1065 2191627
+run 4
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=229 max=3045
+priming converse: n=1 status=['200'] overheadMs min=1446 max=1446 toRaiseMs min=466 max=466
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=449 max=449 toRaiseMs min=385 max=385
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=348 max=348 toRaiseMs min=303 max=303
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=47 max=47 toRaiseMs min=205 max=205
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=211 max=287
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=33 max=33 toRaiseMs min=177 max=177
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=21 max=21
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=7.05 5.75 5.32 5/1067 2206302
+run 5
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=374 max=2725
+priming converse: n=1 status=['200'] overheadMs min=1348 max=1348 toRaiseMs min=381 max=381
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=685 max=685 toRaiseMs min=563 max=563
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=837 max=837 toRaiseMs min=656 max=656
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=24 max=24 toRaiseMs min=438 max=438
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=436 max=475
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=32 max=32 toRaiseMs min=663 max=663
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=33 max=33
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=7.19 6.07 5.46 1/1175 2222010
+run 6
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=230 max=2549
+priming converse: n=1 status=['200'] overheadMs min=1677 max=1677 toRaiseMs min=457 max=457
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=454 max=454 toRaiseMs min=344 max=344
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=311 max=311 toRaiseMs min=242 max=242
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=26 max=26 toRaiseMs min=263 max=263
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=154 max=196
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=23 max=23 toRaiseMs min=221 max=221
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=24 max=24
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=9.07 6.93 5.81 1/1173 2235386
+run 7
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=180 max=3360
+priming converse: n=1 status=['200'] overheadMs min=1172 max=1172 toRaiseMs min=309 max=309
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=301 max=301 toRaiseMs min=243 max=243
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=562 max=562 toRaiseMs min=458 max=458
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=42 max=42 toRaiseMs min=297 max=297
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=164 max=265
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=26 max=26 toRaiseMs min=286 max=286
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=32 max=32
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=9.91 7.68 6.15 6/1125 2249340
+run 8
+setup POST (20 s binding): n=5 status=['201'] overheadMs min=237 max=2962
+priming converse: n=1 status=['200'] overheadMs min=1564 max=1564 toRaiseMs min=387 max=387
+ex1 converse (4 s model): n=1 status=['200'] overheadMs min=678 max=678 toRaiseMs min=576 max=576
+ex2 quick converse (0 s model): n=1 status=['200'] overheadMs min=321 max=321 toRaiseMs min=206 max=206
+ex2 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=29 max=29 toRaiseMs min=238 max=238
+setup GET (20 s binding): n=2 status=['200'] overheadMs min=204 max=210
+ex3 slow converse (503 at 6 s): n=1 status=['503'] overheadMs min=18 max=18 toRaiseMs min=327 max=327
+ex4 /ask (503 at 2 s): n=1 status=['503'] overheadMs min=32 max=32
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=8.58 7.67 6.24 3/973 2259897
+== added after review: cold create (first setup POST, 20 s binding) in each of the 16 runs above; the pooled rows hide these
+  margin-cpu0-1: 2994
+  margin-cpu0-2: 2616
+  margin-cpu0-3: 2960
+  margin-cpu0-4: 3045
+  margin-cpu0-5: 2725
+  margin-cpu0-6: 2549
+  margin-cpu0-7: 3360
+  margin-cpu0-8: 2962
+  recv-cpu0-1: 2728
+  recv-cpu0-2: 2950
+  recv-cpu0-3: 3103
+  recv-cpu0-4: 2454
+  recv-cpu0-5: 3282
+  recv-cpu0-6: 2996
+  recv-cpu0-7: 2506
+  recv-cpu0-8: 2891
+  n=16 min=2454 max=3360

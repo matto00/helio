@@ -1,0 +1,43 @@
+== 2 s / 4 s / 6 s scale, commit a239364d3 (raw logs of run 1: /home/matt/Development/helio/.concertino/runs/HEL-2251/evidence/{green-cpu0-run1,mutation-setup-2s-run1}.txt)
+== fixed spec, CPU set 0, two forks
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.70 5.94 5.15 1/1157 2078439 fork 2083165: pid 2083165's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2083163: pid 2083163's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=0 loadavg-after=5.57 5.83 5.16 2/1106 2099228 
+[info] - should answer 200 with the reply
+[info] Tests: succeeded 154, failed 0, canceled 0, ignored 0, pending 0
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.57 5.83 5.16 2/1106 2099237 fork 2100776: pid 2100776's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2100775: pid 2100775's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=0 loadavg-after=5.53 5.79 5.19 2/1098 2112440 
+[info] - should answer 200 with the reply
+[info] Tests: succeeded 154, failed 0, canceled 0, ignored 0, pending 0
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.53 5.79 5.19 2/1098 2112447 fork 2113495: pid 2113495's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2113494: pid 2113494's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=0 loadavg-after=5.69 5.78 5.22 2/1135 2125789 
+[info] - should answer 200 with the reply
+[info] Tests: succeeded 154, failed 0, canceled 0, ignored 0, pending 0
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.69 5.78 5.22 2/1135 2125796 fork 2127786: pid 2127786's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2127785: pid 2127785's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=0 loadavg-after=5.54 5.78 5.26 7/1026 2140777 
+[info] - should answer 200 with the reply
+[info] Tests: succeeded 154, failed 0, canceled 0, ignored 0, pending 0
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.54 5.78 5.26 6/1025 2140784 fork 2142189: pid 2142189's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2142188: pid 2142188's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=0 loadavg-after=5.43 5.75 5.28 6/1125 2154448 
+[info] - should answer 200 with the reply
+[info] Tests: succeeded 154, failed 0, canceled 0, ignored 0, pending 0
+== setup sent back to the 2 s binding (mutation 4.3), CPU set 0, two forks
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=4.03 5.09 5.67 2/1039 2365795 fork 2366832: pid 2366832's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2366831: pid 2366831's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=1 loadavg-after=7.02 5.90 5.91 2/1201 2376658 
+14:04:43.093 INFO  [converse-timeout-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Request timeout encountered for request [POST /api/assistant-conversations Strict(2 bytes)]
+[info]   expected 201, got 503: The server was not able to produce a timely response to your request.
+[info] Tests: succeeded 150, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=7.02 5.90 5.91 3/1201 2376663 fork 2377264: pid 2377264's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2377265: pid 2377265's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=1 loadavg-after=7.85 6.33 6.06 2/1169 2387116 
+14:05:42.688 INFO  [converse-timeout-spec-pekko.actor.default-dispatcher-5] o.apache.pekko.actor.ActorSystemImpl - Request timeout encountered for request [POST /api/assistant-conversations Strict(2 bytes)]
+[info]   expected 201, got 503: The server was not able to produce a timely response to your request.
+[info] Tests: succeeded 150, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=7.85 6.33 6.06 2/1169 2387121 fork 2387911: pid 2387911's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2387910: pid 2387910's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=1 loadavg-after=6.36 6.23 6.04 3/1126 2398678 
+14:06:43.432 INFO  [converse-timeout-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Request timeout encountered for request [POST /api/assistant-conversations Strict(2 bytes)]
+[info]   expected 201, got 503: The server was not able to produce a timely response to your request.
+[info] Tests: succeeded 150, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=6.36 6.23 6.04 3/1126 2398683 fork 2399403: pid 2399403's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2399404: pid 2399404's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=1 loadavg-after=5.23 5.96 5.97 2/1109 2409141 
+14:07:41.800 INFO  [converse-timeout-spec-pekko.actor.default-dispatcher-7] o.apache.pekko.actor.ActorSystemImpl - Request timeout encountered for request [POST /api/assistant-conversations Strict(2 bytes)]
+[info]   expected 201, got 503: The server was not able to produce a timely response to your request.
+[info] Tests: succeeded 150, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
+cpus=0 specs=com.helio.api.routes.assistant.ConverseRequestTimeoutSpec com.helio.api.routes.pipelines.DraftSaveRaceSpec loadavg-before=5.23 5.96 5.97 2/1109 2409146 fork 2409795: pid 2409795's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC fork 2409796: pid 2409796's current affinity list: 0 -XX:ActiveProcessorCount=4 -XX:CICompilerCount=3 -XX:MaxHeapSize=2147483648 -XX:SoftMaxHeapSize=2147483648 -XX:+UseG1GC exit=1 loadavg-after=5.36 5.93 5.96 2/1110 2420202 
+14:08:41.346 INFO  [converse-timeout-spec-pekko.actor.default-dispatcher-6] o.apache.pekko.actor.ActorSystemImpl - Request timeout encountered for request [POST /api/assistant-conversations Strict(2 bytes)]
+[info]   expected 201, got 503: The server was not able to produce a timely response to your request.
+[info] Tests: succeeded 150, failed 0, canceled 0, ignored 0, pending 0
+[info] *** 1 SUITE ABORTED ***
