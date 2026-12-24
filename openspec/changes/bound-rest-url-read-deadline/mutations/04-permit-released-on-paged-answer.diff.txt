@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala b/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+index 0f1b6615d..4a99e7352 100644
+--- a/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
++++ b/backend/src/main/scala/com/helio/domain/connectors/RestApiConnectorDriver.scala
+@@ -98,7 +98,7 @@ class RestApiConnectorDriver(
+         run(reads)(read).transformWith { result =>
+           val idle = reads.idle
+           if (!idle.isCompleted) answer.tryComplete(result)
+-          idle.transform(_ => result)
++          Future.fromTry(result)
+         }
+       }
+       .onComplete(answer.tryComplete)

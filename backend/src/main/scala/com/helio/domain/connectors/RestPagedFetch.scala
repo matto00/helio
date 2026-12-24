@@ -1,6 +1,7 @@
 package com.helio.domain.connectors
 
 import com.helio.domain.engine.SourceReadLimits
+import com.helio.services.sources.PinnedExchange
 import org.apache.pekko.actor.Cancellable
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{HttpHeader, HttpRequest, Uri}
@@ -71,9 +72,10 @@ final class RestPagedFetch(
       else Left("The next page is on a different origin than the source, so it was refused to keep credentials from being sent there")
     val timeLeft: () => Option[FiniteDuration] = () =>
       Some(if (hit.get) Duration.Zero else math.max(0L, deadlineAt - nowMillis()).millis)
+    // What a page or probe may take: the request is aborted then. A few ms over the time left, so it ends AFTER the timer above answers.
     val bodyTimeout: () => Option[FiniteDuration] = () => {
       val left = timeLeft().get
-      if (left <= Duration.Zero) None else Some(left.min(30.seconds).max(1.millis))
+      if (left <= Duration.Zero) None else Some(left.min(PinnedExchange.RequestTimeout).max(1.millis) + 5.millis)
     }
     val maxRequests = pagination.effectiveMaxRequests
 
@@ -145,7 +147,9 @@ final class RestPagedFetch(
       }
     }
 
-    loop(first, 1, Vector.empty, Set(first.uri.toString)).onComplete { t =>
+    val paging = loop(first, 1, Vector.empty, Set(first.uri.toString))
+    reads.track(paging) // the timer can answer while the loop is still in a request
+    paging.onComplete { t =>
       timer.cancel()
       result.tryComplete(t)
     }

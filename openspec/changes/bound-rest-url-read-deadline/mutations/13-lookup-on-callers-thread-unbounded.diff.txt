@@ -1,0 +1,18 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+index 3aa725309..2749f829b 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -52,11 +52,8 @@ object PinnedExchange {
+     val blocking = classic.dispatchers.lookup("pekko.actor.default-blocking-io-dispatcher")
+     val result   = Promise[Either[String, InetAddress]]()
+     val timer    = classic.scheduler.scheduleOnce(within) { result.tryFailure(new DeadlinePassed); () }(system.executionContext)
+-    Future(ContentSourceSupport.validateAndResolve(url, resolveHost, isBlocked))(blocking).onComplete { outcome =>
+-      timer.cancel()
+-      result.tryComplete(outcome)
+-    }(ExecutionContext.parasitic)
+-    result.future
++    timer.cancel()
++    Future.successful(ContentSourceSupport.validateAndResolve(url, resolveHost, isBlocked))
+   }
+ 
+   /** Sends `request` to the validated `address` and answers with `read`'s result. `read` must read the entity to its end or cancel it; only a

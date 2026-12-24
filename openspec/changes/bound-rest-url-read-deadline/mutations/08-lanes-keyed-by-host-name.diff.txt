@@ -1,0 +1,22 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+index 3aa725309..f7836805d 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedExchange.scala
+@@ -40,6 +40,8 @@ object PinnedExchange {
+ 
+   private val log = LoggerFactory.getLogger(getClass)
+ 
++  private val byName = new java.util.concurrent.ConcurrentHashMap[String, PinnedLane]()
++
+   /** The egress guard of `url`, on the blocking-IO dispatcher and waited for at most `within` ([[DeadlinePassed]] then). A lookup cannot be
+    *  aborted: a late answer is dropped, so no connection is ever opened for it. */
+   def resolve(
+@@ -72,7 +74,7 @@ object PinnedExchange {
+     implicit val mat: Materializer    = Materializer(system)
+ 
+     val registry = PinnedPoolSettingsCache(system.classicSystem)
+-    val lane     = registry.checkOut(address)
++    val lane     = byName.compute(request.uri.authority.host.address, (_, old) => if (old == null || old.isDropped) registry.checkOut(address) else old)
+     val answer   = Promise[A]()
+     val ended    = Promise[Unit]()
+ 

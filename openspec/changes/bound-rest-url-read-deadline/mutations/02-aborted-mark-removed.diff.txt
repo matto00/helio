@@ -1,0 +1,13 @@
+diff --git a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+index 0af581310..696510827 100644
+--- a/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
++++ b/backend/src/main/scala/com/helio/services/sources/PinnedLane.scala
+@@ -40,7 +40,7 @@ final class PinnedLane private[sources] (val address: InetAddress, base: Connect
+   }
+ 
+   /** Counts a connection as open unless the lane is dropped, in one step, so [[closed]] can never complete while one is starting. */
+-  private def opening(): Boolean = lock.synchronized { if (dropped) false else { open += 1; true } }
++  private def opening(): Boolean = lock.synchronized { open += 1; true }
+ 
+   private def connectionEnded(): Unit = {
+     val last = lock.synchronized { open -= 1; dropped && open == 0 }

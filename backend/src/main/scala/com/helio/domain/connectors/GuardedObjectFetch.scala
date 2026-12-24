@@ -1,15 +1,12 @@
 package com.helio.domain.connectors
 
-import com.helio.services.sources.ContentSourceSupport
-import org.apache.pekko.actor.{ActorSystem => ClassicSystem}
+import com.helio.services.sources.{AbortableTransport, ContentSourceSupport}
 import org.apache.pekko.actor.typed.ActorSystem
-import org.apache.pekko.http.scaladsl.{ClientTransport, Http}
+import org.apache.pekko.http.scaladsl.Http
 import org.apache.pekko.http.scaladsl.model.{HttpEntity, HttpHeader, HttpMethods, HttpRequest, HttpResponse, Uri}
 import org.apache.pekko.http.scaladsl.model.headers.`Raw-Request-URI`
-import org.apache.pekko.http.scaladsl.settings.ClientConnectionSettings
 import org.apache.pekko.stream.{KillSwitches, Materializer, SharedKillSwitch}
-import org.apache.pekko.stream.scaladsl.{Flow, Keep, Sink, Source}
-import org.apache.pekko.util.ByteString
+import org.apache.pekko.stream.scaladsl.{Sink, Source}
 import org.slf4j.LoggerFactory
 
 import java.net.InetAddress
@@ -126,22 +123,13 @@ final class GuardedObjectFetch(
    *  name and certificate verification (the default client TLS context), and the request target from `request`. */
   private def send(uri: Uri, pinned: InetAddress, request: HttpRequest, kill: SharedKillSwitch): Future[HttpResponse] = {
     val settings = ContentSourceSupport.pinnedPoolSettings(pinned).connectionSettings
-      .withTransport(abortable(ContentSourceSupport.pinnedTransport(pinned), kill))
+      .withTransport(AbortableTransport(ContentSourceSupport.pinnedTransport(pinned), kill))
     val address = uri.authority.host.address
     val host    = if (uri.authority.host.isIPv6) s"[$address]" else address
     val target  = Http(system.classicSystem).connectionTo(host).toPort(uri.effectivePort).withClientConnectionSettings(settings)
     val connection = if (uri.scheme == "https") target.https() else target.http()
     Source.single(request.withUri(uri.toRelative)).via(connection).runWith(Sink.head)
   }
-
-  /** `inner` with `kill` on both directions of the byte stream, so that aborting it drops the socket whatever stage the request is in. */
-  private def abortable(inner: ClientTransport, kill: SharedKillSwitch): ClientTransport =
-    new ClientTransport {
-      override def connectTo(host: String, port: Int, settings: ClientConnectionSettings)(implicit
-          classic: ClassicSystem
-      ): Flow[ByteString, ByteString, Future[Http.OutgoingConnection]] =
-        Flow[ByteString].via(kill.flow[ByteString]).viaMat(inner.connectTo(host, port, settings))(Keep.right).via(kill.flow[ByteString])
-    }
 
   private def withRawTarget(headers: List[HttpHeader], rawTarget: Option[String]): List[HttpHeader] =
     rawTarget.fold(headers)(t => `Raw-Request-URI`(t) :: headers)

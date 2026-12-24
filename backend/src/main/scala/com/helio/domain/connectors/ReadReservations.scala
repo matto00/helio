@@ -14,8 +14,19 @@ import scala.util.{Failure, Success, Try}
  *  issues nothing; a waiter pending at close is cancelled; a grant racing close is released at once. It releases the parse reservation of
  *  a page whose extraction is over or never began (a page whose extraction has begun, see [[extracting]], keeps it until the extraction ends; once
  *  closed, a page can no longer begin extraction), and NEVER a reservation that in-flight work still holds (a body buffering, a parse building its AST):
- *  that is released by the page path itself when the work ends. `Off` (an opt-in read, or a test seam) reserves nothing. */
-final class ReadReservations private (pools: Option[DefaultReadPools]) {
+ *  that is released by the page path itself when the work ends. An opt-in read ([[ReadReservations.unreserved]]) and `Off` (a test seam)
+ *  reserve nothing.
+ *
+ *  It also carries what of the read is still in flight ([[track]], [[idle]]), so capacity held for the whole read outlives its answer when a
+ *  request has not ended yet. */
+final class ReadReservations private (pools: Option[DefaultReadPools], tracking: Boolean) {
+
+  private val work = new OpenWork
+
+  /** Notes a request (or the paging loop) of this read as open until `done` completes. `Off` is shared by every caller and notes nothing. */
+  private[connectors] def track(done: Future[Any]): Unit = if (tracking) work.track(done)
+
+  private[connectors] def idle: Future[Unit] = work.idle
 
   /** The tenant whose slots this read takes: the connector owner, or the ephemeral caller. Set before the first request. */
   @volatile var principal: String = ReadReservations.Anonymous
@@ -107,14 +118,17 @@ object ReadReservations {
   val Anonymous: String     = "anonymous"
   val ClosedMessage: String = "The read ended before this request was issued"
 
-  val Off: ReadReservations = new ReadReservations(None)
+  val Off: ReadReservations = new ReadReservations(None, tracking = false)
+
+  /** One opt-in read's holder: it reserves nothing (the read holds the large-read permit) but tracks its requests. */
+  def unreserved(): ReadReservations = new ReadReservations(None, tracking = true)
 
   /** How long a wait may last: the time left in the paging budget (plus a few ms, so a wait that ends by its bound ends AFTER the deadline,
    *  never a hair before it) capped at the pool timeout; none left is no wait. */
   def waitBound(timeLeft: () => Option[FiniteDuration], cap: FiniteDuration): FiniteDuration =
     timeLeft().fold(Duration.Zero)(left => if (left <= Duration.Zero) Duration.Zero else (left + 5.millis).min(cap))
 
-  def apply(pools: DefaultReadPools): ReadReservations = new ReadReservations(Some(pools))
+  def apply(pools: DefaultReadPools): ReadReservations = new ReadReservations(Some(pools), tracking = true)
 }
 
 /** One page's reservations: the principal slot and the body reservation (taken before the request), then the parse reservation. Every

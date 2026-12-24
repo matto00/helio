@@ -1,0 +1,570 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+21:58:56,759 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+21:58:56,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@241478f8 - No custom configurators were discovered as a service.
+21:58:56,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@241478f8 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:58:56,760 |-INFO in ch.qos.logback.classic.util.ContextInitializer@241478f8 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+21:58:56,761 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+21:58:56,763 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/bound-rest-url-read-deadline/HEL-2253/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+21:58:56,809 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+21:58:56,811 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d7c5bd9 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+21:58:56,811 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+21:58:56,814 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+21:58:56,815 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d7c5bd9 - value "plain" substituted for "${LOG_APPENDER}"
+21:58:56,815 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+21:58:56,815 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+21:58:56,815 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+21:58:56,821 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+21:58:56,837 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+21:58:56,837 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+21:58:56,837 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+21:58:56,838 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d7c5bd9 - value "INFO" substituted for "${LOG_LEVEL}"
+21:58:56,838 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+21:58:56,838 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5d7c5bd9 - value "plain" substituted for "${LOG_APPENDER}"
+21:58:56,838 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+21:58:56,838 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@56178abf - End of configuration.
+21:58:56,838 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4061a6b0 - Registering current configuration as safe fallback point
+21:58:56,841 |-INFO in ch.qos.logback.classic.util.ContextInitializer@241478f8 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 79 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+21:58:56.844 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] RestReadDeadlineSpec:
+[info] a server that never sends a byte
+21:58:59.054 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:01.084 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:03.125 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit *** FAILED ***
+[info]   Left("Server busy with other large source reads; try again shortly") was not equal to Right("taken") (RestReadDeadlineSpec.scala:98)
+21:59:06.154 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:139)
+21:59:13.165 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:145)
+21:59:20.184 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:150)
+[info] a server that trickles the headers
+21:59:27.204 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:27.207 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:59:29.224 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:59:29.225 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:31.244 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-14] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:59:32.246 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit *** FAILED ***
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info]   Left("Server busy with other large source reads; try again shortly") was not equal to Right("taken") (RestReadDeadlineSpec.scala:98)
+21:59:34.264 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:59:39.265 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-20] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+[info] - should fail a paged read at its budget and close the connection *** FAILED ***
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:139)
+21:59:41.284 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+21:59:46.284 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+[info] - should fail a connection test at its deadline and close the connection *** FAILED ***
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:145)
+21:59:48.304 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+21:59:53.305 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+[info] - should fail a URL fetch at the deadline and close the connection *** FAILED ***
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:150)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] a server that trickles a body of declared length
+21:59:55.324 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:57.344 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+21:59:59.364 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit *** FAILED ***
+[info]   Left("Server busy with other large source reads; try again shortly") was not equal to Right("taken") (RestReadDeadlineSpec.scala:98)
+22:00:02.384 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:00:04.494 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:145)
+22:00:11.514 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-21] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a server that trickles a body with no length
+22:00:14.824 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-15] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline, close the connection and free the slot and reservation *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+22:00:16.844 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST POST at the deadline and close the connection *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+22:00:18.864 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-21] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail an opt-in REST read at the deadline, close the connection and free the permit *** FAILED ***
+[info]   Left("Server busy with other large source reads; try again shortly") was not equal to Right("taken") (RestReadDeadlineSpec.scala:98)
+22:00:21.884 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-7] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a paged read at its budget and close the connection
+22:00:23.994 WARN  [rest-read-deadline-spec-pekko.actor.default-dispatcher-20] c.h.d.c.RestApiConnectorDriver - REST connection test failed: host=127.0.0.1 connector=- status=deadline contentType="" excerpt=""
+[info] - should fail a connection test at its deadline and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:145)
+22:00:31.014 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-3] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection
+[info] a GET past its deadline
+22:00:34.324 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-16] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should open no further connection, the pool's retries included, when the server never sends a byte *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:165)
+22:00:41.344 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+22:00:46.345 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-18] o.a.pekko.actor.RepointableActorRef - Error in stage [org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3]: Illegal HTTP message start
+org.apache.pekko.http.scaladsl.model.IllegalResponseException: Illegal HTTP message start
+	at org.apache.pekko.http.impl.engine.client.OutgoingConnectionBlueprint$PrepareResponse$$anon$3.onPush(OutgoingConnectionBlueprint.scala:205)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.processPush(GraphInterpreter.scala:556)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.execute(GraphInterpreter.scala:434)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.runBatch(ActorGraphInterpreter.scala:662)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell$AsyncInput.execute(ActorGraphInterpreter.scala:532)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.processEvent(ActorGraphInterpreter.scala:637)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$processEvent(ActorGraphInterpreter.scala:813)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.org$apache$pekko$stream$impl$fusing$ActorGraphInterpreter$$shortCircuitBatch(ActorGraphInterpreter.scala:800)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter$$anonfun$receive$1.applyOrElse(ActorGraphInterpreter.scala:832)
+	at org.apache.pekko.actor.Actor.aroundReceive(Actor.scala:547)
+	at org.apache.pekko.actor.Actor.aroundReceive$(Actor.scala:545)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundReceive(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.ActorCell.receiveMessage(ActorCell.scala:590)
+	at org.apache.pekko.actor.ActorCell.invoke(ActorCell.scala:557)
+	at org.apache.pekko.dispatch.Mailbox.processMailbox(Mailbox.scala:272)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:233)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should open no further connection, the pool's retries included, when the server trickles the headers *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:165)
+[info] a server that accepts TCP and never answers the TLS handshake
+22:00:48.364 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-12] c.h.d.c.RestApiConnectorDriver - REST source request failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a single REST GET at the deadline and close the connection *** FAILED ***
+[info]   1 was not equal to 0 (RestReadDeadlineSpec.scala:95)
+22:00:50.384 ERROR [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] c.h.s.sources.ContentSourceSupport$ - Content source URL fetch failed
+com.helio.services.sources.PinnedExchange$DeadlinePassed: the request passed its deadline
+	at com.helio.services.sources.PinnedExchange$.abort$1(PinnedExchange.scala:93)
+	at com.helio.services.sources.PinnedExchange$.$anonfun$apply$1(PinnedExchange.scala:85)
+	at org.apache.pekko.actor.Scheduler$$anon$7.run(Scheduler.scala:463)
+	at org.apache.pekko.dispatch.TaskInvocation.run(AbstractDispatcher.scala:59)
+	at org.apache.pekko.dispatch.ForkJoinExecutorConfigurator$PekkoForkJoinTask.exec(ForkJoinExecutorConfigurator.scala:61)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+[info] - should fail a URL fetch at the deadline and close the connection *** FAILED ***
+[info]   false was not equal to true (RestReadDeadlineSpec.scala:181)
+22:00:55.393 INFO  [rest-read-deadline-spec-pekko.actor.default-dispatcher-17] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=24 aborted=0 unreadable=0
+[info] Run completed in 1 minute, 59 seconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 4, failed 24, canceled 0, ignored 0, pending 0
+[info] *** 24 TESTS FAILED ***
+[info] No tests to run for Test / testSelected
+[error] [hel1468-guard] ScalaTest reported 24 failed test(s), but sbt considered the run passed (sbt 2 can lose forked-test result events, HEL-1468). See the failing suite's header line and its `*** FAILED ***` lines earlier in this log.
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 121 s (0:02:01.0), cache 93%, 27 disk cache hits, 2 onsite tasks
