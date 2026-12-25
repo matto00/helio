@@ -18,23 +18,62 @@ import javax.net.SocketFactory
 final class EgressConnectRefusedException(msg: String)
     extends IOException(msg, SqlEgressRefusedException(msg))
 
-/** HEL-2256: the sockets made for one `connect`, so that a failed connect of any kind closes them. Once the connect has ended the
- *  holder keeps nothing and ignores later sockets, so an open connection and a later query cancel are never touched. No egress
- *  decision reads it. */
+/** HEL-2256: the sockets made for one `connect`, so that a failed connect of any kind, and one whose deadline passes, closes them.
+ *  Once the connect has ended the holder keeps nothing and ignores later sockets and a late `expire`, so an open connection and a later
+ *  query cancel are never touched. No egress decision reads it. */
 final class ConnectSockets {
-  private var held  = List.empty[Socket]
-  private var ended = false
+  private var held    = List.empty[Socket]
+  private var ended   = false
+  private var expired = false
 
-  private[connectors] def hold(socket: Socket): Unit = synchronized { if (!ended) held ::= socket }
-
-  private[connectors] def closingOnFailure[T](connect: => T): T = {
-    var connected = false
-    try { val result = connect; connected = true; result }
-    finally {
-      val made = synchronized { ended = true; val sockets = held; held = Nil; sockets }
-      if (!connected) made.foreach(s => try s.close() catch { case _: IOException => () })
+  /** Under one lock a socket is either held before the expiry, and closed by it, or refused after it. The refusal is an `IOException`
+   *  that is not a `SocketException`: Connector/J's address loop swallows those and would try the next address. */
+  private[connectors] def hold(socket: Socket): Unit = {
+    val refused = synchronized {
+      if (!ended && !expired) held ::= socket
+      expired
+    }
+    if (refused) {
+      close(socket)
+      throw new IOException(ConnectSockets.ExpiredMessage)
     }
   }
+
+  /** The deadline of a connect that has not ended: closes every socket held, which makes the driver return. */
+  private[connectors] def expire(): Unit = {
+    val made = synchronized {
+      if (ended) Nil
+      else { expired = true; take() }
+    }
+    made.foreach(close)
+  }
+
+  /** A connection that arrives after [[expire]] is handed to `discard` and the connect fails. */
+  private[connectors] def closingOnFailure[T](connect: => T)(discard: T => Unit): T = {
+    var connected = false
+    try {
+      val result = connect
+      connected = synchronized { ended = true; !expired }
+      if (!connected) {
+        discard(result)
+        throw new IOException(ConnectSockets.ExpiredMessage)
+      }
+      result
+    } finally {
+      val made = synchronized { ended = true; take() }
+      if (!connected) made.foreach(close)
+    }
+  }
+
+  private def take(): List[Socket] = { val sockets = held; held = Nil; sockets }
+
+  private def close(socket: Socket): Unit =
+    try socket.close()
+    catch { case _: IOException => () }
+}
+
+private object ConnectSockets {
+  val ExpiredMessage = "SQL connection deadline passed"
 }
 
 /** HEL-2088: where one `SqlConnectorDriver.connect` is allowed to connect. `validated` is every address the injected resolver

@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory
 
 import java.net.InetAddress
 import java.sql.{Connection, SQLException}
+import scala.concurrent.duration.FiniteDuration
 import scala.util.{Failure, Success, Try}
 
 /** HEL-534 design D4: the borrow/return protocol for a SAVED postgresql source's pooled connection.
@@ -30,20 +31,26 @@ private[connectors] object SqlPooledAccess {
       source: SqlSource,
       resolveHost: String => Try[Array[InetAddress]],
       isBlocked: (String, InetAddress) => Boolean,
-      registry: SqlPoolRegistry
+      registry: SqlPoolRegistry,
+      limit: FiniteDuration = SqlConnectDeadline.DefaultLimit
   )(body: Connection => T): T = {
     val config = source.config
     SqlConnectorDriver.validateConfigShape(config).left.foreach { msg =>
       registry.discard(source.id, source.ownerId)
       throw SqlConfigRefusedException(msg)
     }
-    SqlConnectorDriver.checkConfigEgress(config, resolveHost, isBlocked, failOnUnresolvable = true).left.foreach { msg =>
+    // HEL-2256: one deadline for the host re-check and a new connection. A lookup that runs out of time is thrown, not returned, so the
+    // source's pool is kept.
+    val deadline = SqlConnectDeadline.current.getOrElse(SqlConnectDeadline(limit))
+    SqlConnectorDriver.checkConfigEgress(config, deadline.lookup(resolveHost), isBlocked, failOnUnresolvable = true).left.foreach { msg =>
       registry.discard(source.id, source.ownerId)
       throw SqlEgressRefusedException(msg)
     }
+    // What is left for opening; resetting an idle connection below is not part of opening one and is not counted.
+    val left = deadline.leftNanos
     val pool = registry.poolFor(source.id, source.ownerId, SqlPoolRegistry.fingerprint(config))
     val pooled = pool.takeIdle().filter(p => reset(p.conn) || { SqlConnectionPool.closeQuietly(p.conn); false })
-      .getOrElse(PooledConnection(registry.opener(config, resolveHost, isBlocked), registry.clock()))
+      .getOrElse(PooledConnection(SqlConnectDeadline.run(deadline.resumed(left))(registry.opener(config, resolveHost, isBlocked)), registry.clock()))
     var failure: Option[Throwable] = None
     try body(pooled.conn)
     catch { case e: Throwable => failure = Some(e); throw e }
