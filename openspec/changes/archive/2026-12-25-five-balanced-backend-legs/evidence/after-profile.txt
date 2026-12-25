@@ -1,0 +1,44 @@
+# HEL-2267 after-profile: this change's own PR run 51860569800 (attempt 1), head 2769a5ba2 (main) plus this change.
+# Produced by: fetch-junit.sh <scratch> <extract-fresh-junit.py> 51860569800; profile-run.sh 51860569800 1 <scratch>/junit
+# Pass line C2 (every leg's step under 720 s): PASS. Steps 542, 501, 442, 610, 601 s; slowest 610 s, 230 s under the 840 s limit.
+# Before (four legs, run 51824757211): 661, 801, 663, 548 s.
+# Reconciled with that run's reports: 1,447 suites + 5 = 1,452; 15,618 tests + 36 = 15,654. The 5 suites and 36 tests are the
+# SQL step-limit specs main gained in between; no suite of the before run is missing, and none ran on two legs.
+# One run only: runner speed varies, so the reading of five main runs is still to come.
+# run 51860569800 attempt 1
+job	conclusion	setup_s	sbt_boot_s	test_run_s	step_s	job_s	tests_succeeded	compile_lines
+backend (0)	success	29	30	514	542	642	2684	0
+backend (1)	success	20	27	475	501	585	3170	0
+backend (2)	success	20	21	421	442	506	2800	0
+backend (3)	success	27	35	577	610	695	3893	0
+backend (4)	success	16	33	569	601	710	3081	0
+backend-compile	success	17	-	-	13	68	-	0
+# suites and tests per leg (fresh JUnit reports)
+leg 0	suites=287	tests=2686
+leg 1	suites=292	tests=3177
+leg 2	suites=291	tests=2804
+leg 3	suites=291	tests=3895
+leg 4	suites=291	tests=3092
+total	suites=1452	distinct=1452	tests=15654
+# suites found on more than one leg (none expected)
+# 20 slowest suites (JUnit seconds)
+206.485	com.helio.api.routes.pipelines.DraftPreviewHeapSpec
+68.601	com.helio.domain.connectors.RestReadDeadlineSpec
+66.87	com.helio.domain.connectors.SqlConnectDeadlineStallSpec
+63.764	com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec
+45.229	com.helio.domain.engine.WideRowConsumersSameHashSpec
+40.105	com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec
+38.049	com.helio.domain.connectors.DefaultReadHeapSpec
+34.609	com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec
+33.269	com.helio.api.routes.assistant.ConverseRequestTimeoutSpec
+31.795	com.helio.api.http.ExistenceNotLeakedRoutesSpec
+31.203	com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec
+26.864	com.helio.api.routes.auth.LoginLockoutRoutesSpec
+26.786	com.helio.services.pipelines.PipelineRunLimitsServiceSpec
+26.457	com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec
+26.188	com.helio.services.pipelines.WideRowRunSameHashSpec
+26.166	com.helio.services.sources.formats.ParquetHostileFileSpec
+25.71	com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec
+25.525	com.helio.api.routes.folders.ResourceFolderRoutesSpec
+23.896	com.helio.api.routes.pipelines.DraftSaveRaceSpec
+22.621	com.helio.api.routes.pipelines.WideSchemaStepClaimSpec
