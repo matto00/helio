@@ -1,0 +1,30 @@
+# HEL-2267 task 2.1 red 1: new selftest against the unchanged ci.yml (four legs) and unchanged guard
+$ node scripts/check-ci-backend-selftest-leg.selftest.mjs
+ok   real ci.yml passes
+file:///home/matt/Development/helio/.claude/worktrees/task/five-balanced-backend-legs/HEL-2267/scripts/check-ci-backend-selftest-leg.selftest.mjs:21
+  if (!real.includes(from)) throw new Error(`selftest anchor missing in ci.yml: ${from}`);
+                                  ^
+
+Error: selftest anchor missing in ci.yml: shard: [0, 1, 2, 3, 4]
+    at swap (file:///home/matt/Development/helio/.claude/worktrees/task/five-balanced-backend-legs/HEL-2267/scripts/check-ci-backend-selftest-leg.selftest.mjs:21:35)
+    at file:///home/matt/Development/helio/.claude/worktrees/task/five-balanced-backend-legs/HEL-2267/scripts/check-ci-backend-selftest-leg.selftest.mjs:25:28
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2
+exit=1
+
+# red 2: new selftest against the five-leg ci.yml and the UNCHANGED guard (it does not read max-parallel)
+$ node scripts/check-ci-backend-selftest-leg.selftest.mjs
+ok   real ci.yml passes
+FAIL leg list extended: fails for the selftest leg and for max-parallel -- the hang-diagnostics selftest runs on leg 4 but the last backend matrix leg is 5 (shard: [0, 1, 2, 3, 4, 5])
+FAIL max-parallel differs from the leg count: fails naming both values -- 
+ok   max-parallel absent: passes
+ok   condition changed: fails naming both values
+ok   condition removed: fails
+ok   step missing: fails
+ok   matrix not a literal list: fails
+ok   no backend job: fails
+2 check(s) failed
+exit=1

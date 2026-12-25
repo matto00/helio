@@ -425,11 +425,13 @@ jobs:
     timeout-minutes: 18
     strategy:
       fail-fast: false
-      # Equal to the leg count: documents the owner's ~4-leg cap (C6) rather than throttling; a lower value would
-      # serialise legs and miss the time target.
-      max-parallel: 4
+      # Five legs: owner decision 2026-12-25 (HEL-2267); the 840 s deadline and two forks per leg are unchanged.
+      # `max-parallel` equals the leg count (check-ci-backend-selftest-leg.mjs fails otherwise): a lower value would make
+      # a leg wait for another to end. With four legs, main's slowest reached 759-801 s; planned for five, with HEL-604's
+      # and HEL-2264's suites counted, ~1000 weight-s and ~555 s per leg (~680 s on the slowest runner seen).
+      max-parallel: 5
       matrix:
-        shard: [0, 1, 2, 3]
+        shard: [0, 1, 2, 3, 4]
     env:
       HELIO_TEST_SHARD_INDEX: ${{ matrix.shard }}
       # Derived from the matrix size so the shard count can never disagree with the legs that actually run
@@ -501,11 +503,11 @@ jobs:
         run: scripts/ci-backend-compiled.sh unpack "$RUNNER_TEMP/backend-compiled"
       # HEL-1339: the diagnostics helper's own selftest needs a JDK (jcmd), so it runs here, on ONE leg only
       # (node built-ins only: this job has no setup-node). CI-only, like the other selftests (no `.husky/**` change).
-      # HEL-1926: the LAST leg (matrix.shard == 3, keep in step with `shard: [0, 1, 2, 3]`), not shard 0 (HEL-1926: shard 0
+      # HEL-1926: the LAST leg (matrix.shard == 4, keep in step with `shard: [0, 1, 2, 3, 4]`), not shard 0 (HEL-1926: shard 0
       # then also carried the main-only prune and cache saves, which moved to `backend-compile` in HEL-2210; its 45 s
       # selftest was part of what pushed it past the job bound).
       - name: Selftest sbt hang diagnostics (last leg)
-        if: matrix.shard == 3
+        if: matrix.shard == 4
         run: time npm run selftest:ci-sbt
       - name: Compile and test
         # HEL-1339: sbt runs through scripts/ci-sbt.sh: `--server` (one foreground JVM, no sbtn -> background-server
@@ -522,7 +524,7 @@ jobs:
         # was stopped by the 720 s deadline twice with every test green (2686 ok, finished ~721 s in; run 48572123238), and
         # `backend (0)` took 605 s on one attempt and was stopped at 725 s on another (same code, +120 s of runner
         # variance). Main's last 12 runs (48 legs): 316-622 s, median 476 s. 840 s leaves 119 s over the slowest PR leg
-        # that completed (721 s) and 218 s over main's worst, with no fifth shard. Job path on a deadline stop:
+        # that completed (721 s) and 218 s over main's worst, with no fifth shard (added later, HEL-2267). Job path on a deadline stop:
         # 106 pre + ~873 + 31 post = ~1010 s of 1080 s (a step-bound stop: 106 + 900 + 31 = 1037 s).
         timeout-minutes: 15
         # HEL-1018: one quoted command -- sbt 2's thin client joins unquoted args into a single
@@ -809,8 +811,8 @@ jobs:
     # table was regenerated from 5 main runs; the limit is unchanged. Even so the PR's 6-leg runs (run 44410691147, three attempts) had a slowest leg of 1433 / 1395 / 1340 s against a mean leg of about 1100-1118 s, from run-to-run variance in a few heavy specs, so the HEL-1772 owner ruling added a 7th leg. HEL-1793 (owner ruling 2026-11-20): 7-leg main runs still had a slowest leg of 1312-1371 s on older host CPUs (mostly AMD EPYC 7763 at about 1.4x; one 1371 s leg was on an AMD EPYC 9V74), so an 8th leg was added (timeout unchanged). Regenerate it again when a heavy spec is added.
     timeout-minutes: 25
     # HEL-1288 (C8) capped this at 4 legs (account-wide concurrent-job cap, shared with the backend job's legs; see
-    # profile.md). HEL-1698 owner ruling (2026-10-22) knowingly superseded that with 6 legs, the HEL-1772 owner ruling (2026-11-18) with 7 and the HEL-1793 owner ruling (2026-11-20) with 8 and the HEL-2087 owner ruling (2026-12-11) with 12 and the HEL-2093 owner ruling (2026-12-12) with 14 (backend 4 + e2e 14 = 18
-    # parallel jobs) to keep the slowest leg well under `timeout-minutes`. Per-leg speed still comes from Playwright
+    # profile.md). HEL-1698 owner ruling (2026-10-22) knowingly superseded that with 6 legs, the HEL-1772 owner ruling (2026-11-18) with 7 and the HEL-1793 owner ruling (2026-11-20) with 8 and the HEL-2087 owner ruling (2026-12-11) with 12 and the HEL-2093 owner ruling (2026-12-12) with 14 (with HEL-2267's fifth backend leg: backend 5 + e2e 14 = 19
+    # parallel jobs, account limit 20) to keep the slowest leg well under `timeout-minutes`. Per-leg speed still comes from Playwright
     # `workers` (playwright.config.ts). `scripts/e2e-shard.mjs` selftest asserts its default leg count equals this matrix.
     # Sharded across N runners (each with its OWN Postgres service, backend and Vite,
     # so shards share no mutable state). `fail-fast: false` so every shard reports; the matrix

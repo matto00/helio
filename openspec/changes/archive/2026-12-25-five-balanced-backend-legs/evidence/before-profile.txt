@@ -1,0 +1,76 @@
+# HEL-2267 before-profile. 1) plan.py <scratch> <main's old weights> over the five runs
+suites in run {'51729167983': 1406, '51739010059': 1422, '51750891981': 1425, '51791138037': 1443, '51824757211': 1447} missing weight today 173 today median 1.344 new median 1.402
+suite legs constant: 689 of 1447
+run leg step_s sum_junit speed(sum/sum mean) weight_sum weight/2 step-weight/2
+51729167983 0 519 590 0.926 1028 514 5 1.01
+51729167983 1 752 850 1.199 1106 553 199 1.359
+51729167983 2 555 683 0.855 1185 593 -38 0.937
+51729167983 3 759 930 1.14 1202 601 158 1.262
+51739010059 0 589 626 0.817 1160 580 9 1.015
+51739010059 1 602 687 0.883 1180 590 12 1.021
+51739010059 2 735 840 1.173 1106 553 182 1.329
+51739010059 3 606 709 0.993 1105 553 53 1.097
+51750891981 0 633 757 1.017 1140 570 63 1.11
+51750891981 1 628 682 0.952 1119 560 68 1.122
+51750891981 2 728 864 1.079 1190 595 133 1.223
+51750891981 3 582 674 0.945 1105 553 29 1.053
+51791138037 0 719 797 1.14 1098 549 170 1.309
+51791138037 1 664 763 0.926 1230 615 49 1.08
+51791138037 2 575 715 0.881 1206 603 -28 0.953
+51791138037 3 653 782 1.031 1155 578 75 1.131
+51824757211 0 661 771 1.104 1098 549 112 1.204
+51824757211 1 801 892 1.08 1234 617 184 1.298
+51824757211 2 663 831 1.023 1207 604 59 1.098
+51824757211 3 548 654 0.863 1156 578 -30 0.948
+unweighted total s 835
+planned weight per leg, and seconds = weight/2 x 1.11 (median step/half seen) and x 1.36 (slowest seen)
+main now old weights 4 legs [1098, 1234, 1207, 1156] median s [609, 685, 670, 642] slowest-seen s [747, 839, 821, 786]
+main now old weights 5 legs [985, 956, 940, 912, 903] median s [547, 530, 522, 506, 501] slowest-seen s [670, 650, 639, 620, 614]
+main now new 4 legs [1174, 1174, 1173, 1174] median s [652, 652, 651, 652] slowest-seen s [798, 798, 798, 798]
+main now new 5 legs [939, 940, 939, 940, 939] median s [521, 522, 521, 522, 521] slowest-seen s [638, 639, 638, 639, 638]
+main+604 old weights 4 legs [1263, 1171, 1292, 1219] median s [701, 650, 717, 676] slowest-seen s [859, 796, 878, 829]
+main+604 old weights 5 legs [1055, 992, 944, 967, 987] median s [585, 551, 524, 536, 548] slowest-seen s [717, 675, 642, 657, 671]
+main+604 new 4 legs [1236, 1236, 1236, 1236] median s [686, 686, 686, 686] slowest-seen s [841, 841, 841, 841]
+main+604 new 5 legs [989, 988, 989, 988, 989] median s [549, 548, 549, 548, 549] slowest-seen s [673, 672, 673, 672, 673]
+main+604+2264 old weights 4 legs [1292, 1179, 1238, 1290] median s [717, 654, 687, 716] slowest-seen s [879, 801, 842, 877]
+main+604+2264 old weights 5 legs [967, 958, 1023, 1089, 961] median s [537, 532, 568, 604, 534] slowest-seen s [658, 652, 696, 740, 654]
+main+604+2264 new 4 legs [1250, 1250, 1249, 1249] median s [694, 694, 693, 693] slowest-seen s [850, 850, 850, 850]
+main+604+2264 new 5 legs [1000, 999, 1000, 1000, 999] median s [555, 555, 555, 555, 555] slowest-seen s [680, 679, 680, 680, 679]
+top [('com.helio.api.routes.pipelines.DraftPreviewHeapSpec', 201.912), ('com.helio.domain.connectors.RestReadDeadlineSpec', 69.195), ('com.helio.domain.connectors.SqlConnectDeadlineStallSpec', 67.617), ('com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec', 55.022), ('com.helio.domain.engine.WideRowConsumersSameHashSpec', 53.268), ('com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec', 38.991), ('com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec', 35.334), ('com.helio.api.routes.assistant.ConverseRequestTimeoutSpec', 35.017), ('com.helio.domain.connectors.BigQueryWideReadSpec', 33.411), ('com.helio.api.http.ExistenceNotLeakedRoutesSpec', 32.078), ('com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec', 31.714), ('com.helio.api.routes.auth.LoginLockoutRoutesSpec', 29.697), ('com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec', 28.387), ('com.helio.api.routes.pipelines.DraftSaveRaceSpec', 27.752), ('com.helio.api.routes.folders.ResourceFolderRoutesSpec', 25.991), ('com.helio.domain.connectors.BigQueryReadHeapSpec', 25.99), ('com.helio.services.pipelines.PipelineRunLimitsServiceSpec', 25.607), ('com.helio.domain.connectors.DefaultReadHeapSpec', 25.478), ('com.helio.services.pipelines.WideRowRunSameHashSpec', 24.462), ('com.helio.api.routes.auth.MfaSessionOnlyRoutesSpec', 23.105)]
+
+# 2) profile-run.sh 51824757211 1 <scratch>/junit
+# run 51824757211 attempt 1
+job	conclusion	setup_s	sbt_boot_s	test_run_s	step_s	job_s	tests_succeeded	compile_lines
+backend (0)	success	30	30	631	661	785	4074	0
+backend (1)	success	26	33	769	801	894	3852	0
+backend (2)	success	22	32	634	663	745	3502	0
+backend (3)	success	21	21	527	548	665	4164	0
+backend-compile	success	22	-	-	54	137	-	3
+# suites and tests per leg (fresh JUnit reports)
+leg 0	suites=356	tests=4081
+leg 1	suites=363	tests=3857
+leg 2	suites=364	tests=3505
+leg 3	suites=364	tests=4175
+total	suites=1447	distinct=1447	tests=15618
+# suites found on more than one leg (none expected)
+# 20 slowest suites (JUnit seconds)
+236.398	com.helio.api.routes.pipelines.DraftPreviewHeapSpec
+68.143	com.helio.domain.connectors.RestReadDeadlineSpec
+66.644	com.helio.domain.connectors.SqlConnectDeadlineStallSpec
+64.476	com.helio.infrastructure.persistence.pipelines.OutputHistoryBatchedThinSpec
+49.491	com.helio.domain.engine.WideRowConsumersSameHashSpec
+38.085	com.helio.services.pipelines.AutoRunTwoInstanceDeadlineSpec
+35.445	com.helio.api.routes.auth.PasswordResetConfirmRoutesSpec
+34.026	com.helio.api.routes.assistant.ConverseRequestTimeoutSpec
+33.991	com.helio.domain.connectors.BigQueryWideReadSpec
+33.785	com.helio.domain.connectors.GuardedObjectFetchDeadlineSpec
+29.725	com.helio.api.routes.folders.ResourceFolderRoutesSpec
+28.389	com.helio.services.pipelines.WideRowRunSameHashSpec
+26.951	com.helio.services.pipelines.PipelineRunServiceTerminalOrderingSpec
+26.535	com.helio.domain.connectors.BigQueryReadHeapSpec
+25.079	com.helio.api.routes.pipelines.DraftSaveRaceSpec
+24.014	com.helio.api.routes.auth.MfaSessionOnlyRoutesSpec
+23.824	com.helio.api.routes.sources.SourceSameHashRequestRoutesSpec
+21.996	com.helio.domain.engine.SourceRowsGroupAllotmentSpec
+21.794	com.helio.api.routes.auth.LoginLockoutRoutesSpec
+21.488	com.helio.api.routes.pipelines.WideSchemaStepClaimSpec

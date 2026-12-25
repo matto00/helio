@@ -11,7 +11,7 @@ restore brings sbt's content-addressed outputs back), so every shard artifact ca
 dated from older runs (measured: 570 of 715 suite names appear in all four shards of main run 44239430764, three of the four
 copies stale). Zip entries carry the runner's UTC mtime; a report is kept only when it falls inside the leg's "Compile and
 test" step window (start/end from `gh api repos/<o>/<r>/actions/runs/<id>/jobs`, step "Compile and test"), and the count kept
-is printed so the caller can compare the four legs' sum with the suite count the build discovered.
+is printed so the caller can compare the legs' sum with the suite count the build discovered.
 """
 import sys, zipfile, os
 from datetime import datetime
