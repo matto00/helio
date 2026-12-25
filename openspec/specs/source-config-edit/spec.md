@@ -101,7 +101,9 @@ When a patch changes the value of `endpoint`, `method`, `queryParams`, `headers`
 schema with the new config. On success the stored inferred schema SHALL be replaced. On a fetch failure the edit SHALL
 stay saved, the previous inferred schema SHALL be kept, and the response SHALL carry `fetchError`. An edit that changes
 only `pagination`, `rateLimit`, `rowCap`, `maxResponseBytes` or `tlsMode` SHALL NOT fetch from the source. A response to
-a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`; a
+a PATCH with `config` SHALL have the create response shape `{source, inferredSchema?, fetchError?, rowCapNotice?}`, whose
+column list is in `inferredSchema.fields` with `source.inferredSchema` `[]` when `inferredSchema` is present, and in
+`source.inferredSchema` when it is not; a
 PATCH without `config` SHALL return the data source as before. For a source on a Google Sheets connector the edit SHALL
 also count as data-shaping (re-infer, and name the changed request fields in the audit) whenever the derived request it
 stores differs from the stored request, even when the patch's own values equal the stored ones.
@@ -109,7 +111,8 @@ stores differs from the stored request, even when the patch's own values equal t
 #### Scenario: Endpoint change re-infers
 
 - **WHEN** the owner changes a REST source's `endpoint` and the new endpoint returns rows with a new column
-- **THEN** the response carries `inferredSchema` with that column and the listed source's schema includes it
+- **THEN** the response carries `inferredSchema` with that column and `source.inferredSchema` `[]`, and the listed
+  source's schema includes it
 
 #### Scenario: Failed fetch keeps the edit and the old schema
 
@@ -125,7 +128,8 @@ stores differs from the stored request, even when the patch's own values equal t
 #### Scenario: Tuning-only edit does not fetch
 
 - **WHEN** the owner patches only `rowCap`
-- **THEN** no request is made to the source and the response has neither `inferredSchema` nor `fetchError`
+- **THEN** no request is made to the source, the response has neither `inferredSchema` nor `fetchError`, and
+  `source.inferredSchema` carries the source's current columns
 
 #### Scenario: A TLS mode edit does not fetch
 

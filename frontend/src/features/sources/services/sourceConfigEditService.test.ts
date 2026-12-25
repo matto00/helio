@@ -26,7 +26,19 @@ describe("patchSourceConfig", () => {
       patchMock.mockResolvedValueOnce({ data: response });
       const result = await patchSourceConfig("src-1", request.config);
       expect(patchMock).toHaveBeenCalledWith("/api/data-sources/src-1", request);
-      expect(result).toEqual(response);
+      // HEL-2240: the wire carries the list once, in `inferredSchema.fields`; the service puts it back on the source.
+      const { source, inferredSchema } = response as {
+        source: object;
+        inferredSchema?: { fields: unknown[] };
+      };
+      expect(result).toEqual(
+        inferredSchema
+          ? {
+              ...(response as object),
+              source: { ...source, inferredSchema: inferredSchema.fields },
+            }
+          : response,
+      );
     },
   );
 

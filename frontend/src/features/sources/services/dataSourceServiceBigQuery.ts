@@ -1,5 +1,6 @@
 import type { BigQuerySourceConfigBody, DataSource, InferredField } from "../types/dataSource";
 import { httpClient } from "../../../services/httpClient";
+import { withSourceColumns } from "./createEnvelope";
 
 // HEL-527: the BigQuery requests. The service-account key travels in `config.serviceAccountKey` on each of these
 // requests (write-only: no response ever carries it), so the form clears it after a save. The connection test is
@@ -7,6 +8,8 @@ import { httpClient } from "../../../services/httpClient";
 
 interface CreateBigQueryResponse {
   source: DataSource;
+  /** Present when the first read succeeded (HEL-2240). */
+  inferredSchema?: { fields: InferredField[] };
   fetchError: string | null;
   /** HEL-861: set when the source holds more rows than a run reads; absent otherwise (never null). */
   rowCapNotice?: string;
@@ -35,5 +38,5 @@ export async function createBigQuerySource(
     type: "bigquery",
     config,
   });
-  return response.data;
+  return withSourceColumns(response.data);
 }

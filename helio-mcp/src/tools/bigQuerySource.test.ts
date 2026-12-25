@@ -3,7 +3,9 @@
  * key is forwarded, and the refusals prove the key never comes back in a tool result.
  */
 
+import * as fs from "node:fs";
 import * as http from "node:http";
+import * as path from "node:path";
 import type { AddressInfo } from "node:net";
 import { HelioApi } from "../helioApi.js";
 import { HelioHttpClient } from "../httpClient.js";
@@ -90,6 +92,35 @@ describe("create_bigquery_data_source", () => {
       });
       expect(out.isError).toBeUndefined();
       expect(out.content[0]!.text).not.toContain("PRIVATE KEY");
+    } finally {
+      await h.close();
+    }
+  });
+
+  // GUARD (HEL-2240): the create envelope as the real routes write it carries the list only in `inferredSchema.fields`.
+  it("lists the columns of the create envelope in its result (guard)", async () => {
+    const envelope = JSON.parse(
+      fs.readFileSync(
+        path.resolve(
+          __dirname,
+          "../../../shared-test-fixtures/source-config-edit/response-change-endpoint.json",
+        ),
+        "utf8",
+      ),
+    ) as { source: { inferredSchema: unknown[] } };
+    expect(envelope.source.inferredSchema).toEqual([]);
+    const h = await harness(201, envelope);
+    try {
+      const out = await h.handlers["create_bigquery_data_source"]!({
+        name: "bq",
+        projectId: "p",
+        serviceAccountKey: KEY,
+        query: "select 1",
+      });
+      const result = JSON.parse(out.content[0]!.text) as {
+        inferredSchema: { fields: Array<{ name: string }> };
+      };
+      expect(result.inferredSchema.fields.map((f) => f.name)).toEqual(["id", "name"]);
     } finally {
       await h.close();
     }

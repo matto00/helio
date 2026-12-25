@@ -14,8 +14,8 @@ import spray.json._
 import java.nio.charset.StandardCharsets.UTF_8
 
 /** HEL-2215 D4, D4c, D7 (round-6 CR3): the streamed body of every response that carries a column list is BYTE-IDENTICAL to spray's own
- *  `compactPrint` of the same value, for the four strict shapes (infer, refresh, create/config edit with BOTH arrays) and the two chunked
- *  apply shapes (sources[] and combined apply's nested pipeline.sources[]). The splice marker is random per response and asserted once:
+ *  `compactPrint` of the same value (HEL-2240: create/config edit with the source's list emptied when `inferredSchema` is present), for the
+ *  strict shapes (infer, refresh, create/config edit) and the two chunked apply shapes (sources[] and combined apply's nested pipeline.sources[]). The splice marker is random per response and asserted once:
  *  a source name that LOOKS like the marker stays byte-identical, and a builder with a fixed marker refuses the response rather than
  *  misplace an array. `Content-Length` is the counting pass of the same writer. */
 class SchemaJsonStreamSpec extends AnyWordSpec with Matchers with JsonProtocols {
@@ -85,15 +85,38 @@ class SchemaJsonStreamSpec extends AnyWordSpec with Matchers with JsonProtocols 
     }
   }
 
-  "the create and config-edit shape (BOTH arrays)" should {
-    "be byte-identical with the schema in source.inferredSchema and in inferredSchema, with and without the optional parts" in {
+  /** HEL-2240: what the wire holds: the source's list is empty whenever `inferredSchema` carries the list. */
+  private def onWire(r: CreateSourceResponse): CreateSourceResponse = r.inferredSchema.fold(r) { _ =>
+    r.copy(source = r.source.asInstanceOf[RestSourceResponse].copy(inferredSchema = Vector.empty))
+  }
+
+  private def identicalCreate(shape: String, value: CreateSourceResponse): Unit =
+    chunkSizes.foreach { n =>
+      withClue(s"$shape chunkSize=$n: ")(bytes(SchemaShells.created(value), n) shouldBe printed(onWire(value)))
+    }
+
+  "the create and config-edit shape (one list on the wire)" should {
+    "be byte-identical to compactPrint with the list only in inferredSchema when that is present, with and without the optional parts" in {
       val cases = Seq(
         CreateSourceResponse(rest(wide(4000) ++ awkward), Some(InferredSchemaResponse(wide(4000) ++ awkward, notice)), None, Some("will be truncated")),
         CreateSourceResponse(rest(awkward), Some(InferredSchemaResponse(awkward)), None),
         CreateSourceResponse(rest(Vector.empty), None, Some("the fetch failed: busy")),
         CreateSourceResponse(rest(wide(3)), Some(InferredSchemaResponse(Vector.empty)), None)
       )
-      cases.foreach(c => identicalStrict(s"create fields=${c.source.inferredSchema.size}", c, SchemaShells.created(c)))
+      cases.foreach(c => identicalCreate(s"create fields=${c.source.inferredSchema.size}", c))
+    }
+
+    // GUARD: a tuning-only edit and a failed re-read answer with no `inferredSchema`, so the source's list is the only copy.
+    "keep the source's list when inferredSchema is absent (guard)" in {
+      val c = CreateSourceResponse(rest(wide(30) ++ awkward), None, None)
+      identicalStrict("tuning-only", c, SchemaShells.created(c))
+    }
+
+    "hold each column name once" in {
+      val body = new String(bytes(SchemaShells.created(CreateSourceResponse(rest(wide(200)), Some(InferredSchemaResponse(wide(200))), None))), UTF_8)
+      (0 until 200).foreach { i =>
+        withClue(s"col.$i: ")(body.sliding(s""""name":"col.$i"""".length).count(_ == s""""name":"col.$i"""") shouldBe 1)
+      }
     }
   }
 
@@ -132,7 +155,7 @@ class SchemaJsonStreamSpec extends AnyWordSpec with Matchers with JsonProtocols 
         val s: DataSourceResponse = rest(wide(7), n)
         identicalStrict(s"name=$n", s, SchemaShells.source(s))
         val c = CreateSourceResponse(s, Some(InferredSchemaResponse(wide(2))), None)
-        identicalStrict(s"created name=$n", c, SchemaShells.created(c))
+        identicalCreate(s"created name=$n", c)
         val a = applied(Vector[DataSourceResponse](s))
         val shell = SchemaShells.applied(a)
         RunResponseMarshalling.pieces(shell.json, 64, shell.splices).mkString shouldBe CompactPrinter(pipelineProposalApplyResponseFormat.write(a))

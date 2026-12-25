@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/create-source-response.schema.json",
   "title": "CreateSourceResponse",
-  "description": "HEL-1907: the create response envelope (`POST /api/sources`, 201) that `PATCH /api/data-sources/:id` also answers with when its body carries `config`. `inferredSchema` is present only when the source was re-read and its schema replaced (a create, or an edit that changed a data-shaping key); `fetchError` is present when that read failed, in which case the create or edit is still saved and the previous schema is kept. A tuning-only edit (`pagination`, `rateLimit`, `rowCap`, `maxResponseBytes`) never reads the source, so neither key is present. `rowCapNotice` is the forward-looking advisory when the inferred total exceeds the source's row cap. On the wire an absent `Option` is omitted, never `null`.",
+  "description": "HEL-1907: the create response envelope (`POST /api/sources`, 201) that `PATCH /api/data-sources/:id` also answers with when its body carries `config`. `inferredSchema` is present only when the source was re-read and its schema replaced (a create, or an edit that changed a data-shaping key); `fetchError` is present when that read failed, in which case the create or edit is still saved and the previous schema is kept. A tuning-only edit (`pagination`, `rateLimit`, `rowCap`, `maxResponseBytes`) never reads the source, so neither key is present. `rowCapNotice` is the forward-looking advisory when the inferred total exceeds the source's row cap. On the wire an absent `Option` is omitted, never `null`. HEL-2240: the column list is carried once. When `inferredSchema` is present the list is in `inferredSchema.fields` and `source.inferredSchema` is `[]`; when it is absent `source.inferredSchema` holds the list the source has.",
   "type": "object",
   "required": ["source"],
   "properties": {
@@ -26,5 +26,7 @@
     "fetchError": { "type": "string" },
     "rowCapNotice": { "type": "string" }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "if": { "required": ["inferredSchema"] },
+  "then": { "properties": { "source": { "properties": { "inferredSchema": { "maxItems": 0 } } } } }
 }

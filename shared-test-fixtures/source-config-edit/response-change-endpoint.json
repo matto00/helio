@@ -24,20 +24,7 @@
     },
     "createdAt": "2026-01-01T00:00:00Z",
     "id": "{{SOURCE_1}}",
-    "inferredSchema": [
-      {
-        "dataType": "integer",
-        "displayName": "id",
-        "name": "id",
-        "nullable": false
-      },
-      {
-        "dataType": "string",
-        "displayName": "name",
-        "name": "name",
-        "nullable": false
-      }
-    ],
+    "inferredSchema": [],
     "name": "rest-src",
     "type": "rest_api",
     "updatedAt": "2026-01-01T00:00:00Z"
