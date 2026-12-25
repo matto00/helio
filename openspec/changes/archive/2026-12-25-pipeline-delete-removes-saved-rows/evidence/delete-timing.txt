@@ -1,0 +1,138 @@
+PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 16.2.1 20260810, 64-bit
+role: helio_hel2265_app super=false bypassrls=false
+--- run 1: one pipeline, 100,000 rows
+saved rows before: 100000
+BEGIN
+SET
+Timing is on.
+Time: 1.682 ms
+DELETE 100000
+Time: 363.349 ms
+DELETE 1
+Time: 2.198 ms
+COMMIT
+Time: 5.994 ms
+saved rows after: 0
+--- run 1: one pipeline, 500,000 rows (5 nodes)
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 1.927 ms
+DELETE 500000
+Time: 2020.292 ms (00:02.020)
+DELETE 1
+Time: 1.981 ms
+COMMIT
+Time: 1.922 ms
+saved rows after: 0
+--- run 1: teardown of 5 pipelines, 500,000 rows together
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 2.295 ms
+DELETE 500000
+Time: 2326.642 ms (00:02.327)
+DELETE 5
+Time: 3.270 ms
+COMMIT
+Time: 3.193 ms
+saved rows after: 0
+--- run 2: one pipeline, 100,000 rows
+saved rows before: 100000
+BEGIN
+SET
+Timing is on.
+Time: 1.969 ms
+DELETE 100000
+Time: 424.667 ms
+DELETE 1
+Time: 2.102 ms
+COMMIT
+Time: 1.027 ms
+saved rows after: 0
+--- run 2: one pipeline, 500,000 rows (5 nodes)
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 1.822 ms
+DELETE 500000
+Time: 2058.388 ms (00:02.058)
+DELETE 1
+Time: 2.108 ms
+COMMIT
+Time: 7.379 ms
+saved rows after: 0
+--- run 2: teardown of 5 pipelines, 500,000 rows together
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 3.331 ms
+DELETE 500000
+Time: 2205.970 ms (00:02.206)
+DELETE 5
+Time: 2.364 ms
+COMMIT
+Time: 8.853 ms
+saved rows after: 0
+--- run 3: one pipeline, 100,000 rows
+saved rows before: 100000
+BEGIN
+SET
+Timing is on.
+Time: 1.677 ms
+DELETE 100000
+Time: 427.865 ms
+DELETE 1
+Time: 1.910 ms
+COMMIT
+Time: 7.393 ms
+saved rows after: 0
+--- run 3: one pipeline, 500,000 rows (5 nodes)
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 2.593 ms
+DELETE 500000
+Time: 2281.465 ms (00:02.281)
+DELETE 1
+Time: 1.770 ms
+COMMIT
+Time: 1.239 ms
+saved rows after: 0
+--- run 3: teardown of 5 pipelines, 500,000 rows together
+saved rows before: 500000
+BEGIN
+SET
+Timing is on.
+Time: 3.256 ms
+DELETE 500000
+Time: 2181.315 ms (00:02.181)
+DELETE 5
+Time: 3.203 ms
+COMMIT
+Time: 0.476 ms
+saved rows after: 0
+--- the policy is in the delete's plan (nothing is deleted: the seed is rolled back)
+BEGIN
+INSERT 0 1
+INSERT 0 1000
+SET
+                                                QUERY PLAN                                                
+----------------------------------------------------------------------------------------------------------
+ Delete on node_snapshots (actual time=8.290..8.290 rows=0.00 loops=1)
+   Buffers: shared hit=3441
+   ->  Seq Scan on node_snapshots (actual time=1.307..7.829 rows=1000.00 loops=1)
+         Filter: ((pipeline_id = ANY ('{measure-1}'::text[])) AND helio_can_access_pipeline(pipeline_id))
+         Buffers: shared hit=2441
+ Planning:
+   Buffers: shared hit=124
+ Planning Time: 0.162 ms
+ Execution Time: 8.310 ms
+(9 rows)
+
+ROLLBACK

@@ -62,9 +62,10 @@ private[pipelines] trait NodeSnapshotOverwriteOps { self: NodeSnapshotRepository
     out.result().iterator
   }
 
-  /** The replace as a composable `DBIO` (unchanged SQL); runs nothing by itself. HEL-1518: `guard` (the success
-   *  chain's run guard) runs as the transaction's FIRST action, so a failing guard rolls back having written nothing;
-   *  `None` (backfill, other callers) leaves the replace exactly as before. */
+  /** The replace as a composable `DBIO` (unchanged SQL); runs nothing by itself. `guard` runs as the transaction's FIRST
+   *  action, so a failing guard rolls back having written nothing. HEL-2265: a write of a pipeline that can be deleted
+   *  meanwhile needs a guard that takes the pipeline row `FOR KEY SHARE` (the success chain's `runGuardAction`, the
+   *  backfill's `requireLockedAction`), or its rows can outlive the pipeline; `None` takes no lock. */
   def overwriteRowsAction(
       pipelineId: String,
       nodeStepId: Option[String],

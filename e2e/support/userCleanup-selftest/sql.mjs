@@ -56,10 +56,28 @@ record(
   "user delete selects by id only",
   /DELETE FROM users WHERE id IN \(SELECT id FROM hel1301_doomed\);/.test(sql),
 );
+// node_snapshots has no foreign key to pipelines: its rows must be deleted by name, while the pipelines still exist.
+const lockAt = sql.search(
+  /PERFORM id FROM pipelines WHERE owner_id IN \(SELECT id FROM hel1301_doomed\) ORDER BY id FOR UPDATE;/,
+);
+const snapshotsAt = sql.indexOf(
+  "DELETE FROM node_snapshots WHERE pipeline_id IN (SELECT id FROM pipelines WHERE owner_id IN (SELECT id FROM hel1301_doomed));",
+);
+const pipelinesAt = sql.indexOf("DELETE FROM pipelines WHERE");
+record("SQL deletes the doomed users' pipelines' saved rows", snapshotsAt > -1);
+record(
+  "the pipelines are locked before their saved rows go, and those before the pipelines",
+  lockAt > -1 && lockAt < snapshotsAt && snapshotsAt < pipelinesAt,
+  `lock ${lockAt}, saved rows ${snapshotsAt}, pipelines ${pipelinesAt}`,
+);
+record(
+  "the pipeline lock comes after the dashboard delete (the app's panels, dashboards, pipelines order)",
+  lockAt > sql.indexOf("DELETE FROM dashboards WHERE"),
+);
 const everyDelete = sql.match(/DELETE FROM \w+ WHERE [^;]*;/g) ?? [];
 record(
   "every DELETE is scoped to the doomed set",
-  everyDelete.length === BLOCKING_OWNED_TABLES.length + 1 &&
+  everyDelete.length === BLOCKING_OWNED_TABLES.length + 2 &&
     everyDelete.every((d) => d.includes("IN (SELECT id FROM hel1301_doomed)")),
   everyDelete.join(" | "),
 );

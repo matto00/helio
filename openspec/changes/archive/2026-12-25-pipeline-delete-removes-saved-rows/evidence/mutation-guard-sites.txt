@@ -1,0 +1,72 @@
+=== mutation: guard-sites (diff against the fixed code) ===
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteAccess.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteAccess.scala
+index 48b9a4806..8ecf205a7 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteAccess.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteAccess.scala
+@@ -58,4 +58,6 @@ object PipelineWriteAccess {
+    *  write waits for the delete and then fails as `PipelineGone`. Compatible with the definition writers' lock (3). */
+   def requireLockedAction(pipelineId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
+     sql"SELECT 1 FROM pipelines WHERE id = $pipelineId FOR KEY SHARE".as[Int] andThen requireAction(pipelineId, actor)
++
++  def mutationRawDelete(pipelineId: String): DBIO[Int] = sqlu"DELETE FROM public.pipelines WHERE id = $pipelineId"
+ }
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteOps.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteOps.scala
+index b1cc7144e..be39ec743 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteOps.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/PipelineWriteOps.scala
+@@ -224,7 +224,7 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
+     // locks nothing.
+     val action = owned.map(_.id).result.headOption.flatMap {
+       case None      => DBIO.successful(0)
+-      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen PipelineDeletion.deleteOwnedAction(Seq(pid), ownerUuid)
++      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen owned.delete
+     }
+     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
+   }
+diff --git a/backend/src/main/scala/com/helio/infrastructure/persistence/workspace/WorkspaceTeardownRepository.scala b/backend/src/main/scala/com/helio/infrastructure/persistence/workspace/WorkspaceTeardownRepository.scala
+index e0b2b85e7..a78cb371e 100644
+--- a/backend/src/main/scala/com/helio/infrastructure/persistence/workspace/WorkspaceTeardownRepository.scala
++++ b/backend/src/main/scala/com/helio/infrastructure/persistence/workspace/WorkspaceTeardownRepository.scala
+@@ -163,7 +163,7 @@ class WorkspaceTeardownRepository(
+           val dashboardIds = taggedDashboards.map(_.id).toSet
+           // HEL-2265: locks the pipeline rows FOR UPDATE (lock (3) below does not hold a run's write off), then removes
+           // their saved rows and the pipelines.
+-          val deletePipelines  = PipelineDeletion.deleteOwnedAction(pipelineIds.toSeq, ownerUuid)
++          val deletePipelines  = pipelinesTable.filter(_.id.inSet(pipelineIds)).delete
+           // HEL-527/HEL-564: a tagged keyed source's (BigQuery, gcs) encrypted key goes in the same transaction as its row (no orphaned key).
+           val bigQueryCredentialIds = taggedSources.flatMap(s => SourceCredentialLinks.credentialUuid(s.sourceType, s.config)).toSet
+           val deleteSources    =
+=== run ===
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/pipeline-delete-saved-rows/HEL-2265/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/pipeline-delete-saved-rows/HEL-2265/backend/)
+[info] compiling 4 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/pipeline-delete-saved-rows/HEL-2265/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] PipelineDeleteSitesGuardSpec:
+[info] the pipeline delete sites in main sources
+[info] - should be the shared helper alone *** FAILED ***
+[info]   Map("WorkspaceTeardownRepository.scala" -> List("pipelinesTable...delete"), "PipelineWriteOps.scala" -> List("owned...delete"), "PipelineWriteAccess.scala" -> List("DELETE FROM public.pipelines")) was not empty (PipelineDeleteSitesGuardSpec.scala:95)
+[info] the scanner
+[info] - should hit a delete through a val
+[info] - should hit a delete on a filtered query
+[info] - should hit a delete on a differently named handle
+[info] - should hit a delete on an inline table query
+[info] - should hit a delete through two vals
+[info] - should hit raw SQL
+[info] - should hit raw SQL, other case and schema
+[info] - should ignore other tables, a repository delete and a comment
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 1 second, 323 milliseconds.
+[info] Total number of tests run: 9
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 8, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.infrastructure.persistence.pipelines.PipelineDeleteSitesGuardSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

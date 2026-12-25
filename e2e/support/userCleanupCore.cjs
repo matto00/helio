@@ -44,6 +44,16 @@ const BLOCKING_OWNED_TABLES = [
   ["invite_codes", "user_id"],
 ];
 
+/** `node_snapshots` (a pipeline's saved rows) has no foreign key, so nothing cascades to it. Runs just before the pipelines
+ *  go, after the dashboard deletes (the app locks panels, dashboards, then pipelines): lock the pipelines in id order, so a
+ *  run that is still writing has committed, then delete their rows. */
+const SAVED_ROW_DELETES = `DO $lock$
+BEGIN
+  PERFORM id FROM pipelines WHERE owner_id IN (SELECT id FROM hel1301_doomed) ORDER BY id FOR UPDATE;
+END
+$lock$;
+DELETE FROM node_snapshots WHERE pipeline_id IN (SELECT id FROM pipelines WHERE owner_id IN (SELECT id FROM hel1301_doomed));`;
+
 /** Validates and normalizes recorded `{id, email}` pairs; throws before anything is built. */
 function validateRecords(records) {
   if (!Array.isArray(records) || records.length === 0) {
@@ -87,9 +97,10 @@ function buildUserDeleteSql(records) {
   const n = rows.length;
   const values = rows.map((r) => `('${r.id}', '${r.email}')`).join(",\n  ");
   const domains = E2E_EMAIL_DOMAINS.map((d) => `'${d}'`).join(", ");
-  const childDeletes = BLOCKING_OWNED_TABLES.map(
-    ([table, col]) => `DELETE FROM ${table} WHERE ${col} IN (SELECT id FROM hel1301_doomed);`,
-  ).join("\n");
+  const childDeletes = BLOCKING_OWNED_TABLES.map(([table, col]) => {
+    const rows = `DELETE FROM ${table} WHERE ${col} IN (SELECT id FROM hel1301_doomed);`;
+    return table === "pipelines" ? `${SAVED_ROW_DELETES}\n${rows}` : rows;
+  }).join("\n");
   return `BEGIN;
 SET LOCAL lock_timeout = '10s';
 CREATE TEMP TABLE hel1301_doomed (id uuid PRIMARY KEY, email text NOT NULL) ON COMMIT DROP;

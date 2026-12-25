@@ -173,7 +173,7 @@ private[pipelines] final class PipelineRunBackfill(
       JsObject(PipelineRowJson.rowToJsMap(rowMap))
     }.toVector
     // HEL-1882 D2: the guard runs as the snapshot transaction's first action, so a refusal replaces nothing.
-    nodeSnapshotRepo.overwriteRows(pipelineId.value, nodeKey.map(_.value), nodeJsRows, explicitRootId.map(_.value), guard = Some(PipelineWriteAccess.requireAction(pipelineId.value, user))).flatMap { _ =>
+    nodeSnapshotRepo.overwriteRows(pipelineId.value, nodeKey.map(_.value), nodeJsRows, explicitRootId.map(_.value), guard = Some(PipelineWriteAccess.requireLockedAction(pipelineId.value, user))).flatMap { _ =>
       outputRepo.listByPipelineInternal(pipelineId).flatMap { outputs =>
         // HEL-913 task 5.10: a root-bound backfill (`nodeKey = None`) refreshes only the
         // Output(s) bound to THAT root when `explicitRootId` is named, not every root-bound
