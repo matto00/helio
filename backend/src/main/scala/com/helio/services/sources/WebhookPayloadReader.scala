@@ -1,7 +1,7 @@
 package com.helio.services.sources
 
 import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
-import com.helio.domain.engine.{JsonFlattener, SchemaField, SchemaInferenceEngine, SourceReadLimits}
+import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits}
 import org.apache.pekko.util.ByteString
 import spray.json._
 
@@ -51,12 +51,21 @@ object WebhookPayloadReader {
   case object NamesTooLong extends Rejection(422, "The payload's nested field names are too long to flatten")
   case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000, U+FFFF or an unpaired surrogate")
   case object Unreadable extends Rejection(422, "The payload holds a value that could not be stored and read back unchanged")
+  case object RowTooWide
+      extends Rejection(422, s"A row, flattened, would be more than ${RunLimits.MaxRowRenderChars} characters as JSON, too wide for a pipeline run. " +
+        "A nested field's name repeats its parent's name; shorten names or text, or send fewer fields in a row")
+
+  /** What this read holds of the text itself, per byte of body, beyond what a JSON read is priced at: the decoded text, the text to store and
+   *  its second parse are whole-body buffers, grown by doubling, at two bytes a character once one character is outside Latin-1. A body
+   *  that is mostly one long string is where it shows; measured in the change's `measurements.md`. */
+  private[sources] val TextBufferBytesPerByte = 6L
 
   /** The estimated heap of reading the body, from allocation-free scans of its bytes: the parsed tree as every JSON read prices it, plus
-   *  what this read makes its numbers hold ([[WebhookNumberHold]]). */
+   *  what this read makes its numbers hold ([[WebhookNumberHold]]) and its text buffers. */
   def estimate(body: ByteString): Long = {
     val n = JsonValueScan.scanWide(body, Long.MaxValue / 4)
-    SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width) + WebhookNumberHold.of(body)
+    SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width) + WebhookNumberHold.of(body) +
+      TextBufferBytesPerByte * body.length
   }
 
   /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and
@@ -149,6 +158,13 @@ object WebhookPayloadReader {
       }.flatMap { counted =>
         if (counted.columns > MaxColumns) Left(TooManyColumns)
         else
-          SchemaInferenceEngine.fromJson(JsArray(rows)).left.map(_ => NamesTooLong: Rejection).map(s => Some(SchemaInferenceFacade.toSchemaFields(s)))
+          SchemaInferenceEngine.fromJson(JsArray(rows)).left.map(_ => NamesTooLong: Rejection).flatMap { s =>
+            Either.cond(fitsARun(rows, counted.mapPaths), Some(SchemaInferenceFacade.toSchemaFields(s)), RowTooWide)
+          }
       }
+
+  /** No row may be wider than a run can write, judged by what the run itself does: the engine flattens the row and measures it. One flattened
+   *  row is alive at a time, and the first too wide ends the walk. */
+  private def fitsARun(rows: Vector[JsObject], mapPaths: Set[String]): Boolean =
+    !rows.exists(row => RunLimits.rowTooWide(JsonTextLength.ofRow(PipelineRowJson.jsRowToRow(row, mapPaths))))
 }

@@ -115,7 +115,9 @@ other than `application/json` or `application/*+json`, or any content encoding (
 declared length over 2 MiB (`413`), and no free capacity to hold the body (`503`). While reading, it SHALL refuse a body past 2 MiB
 (`413`) and one not finished within 10 seconds (`408`). It SHALL then refuse invalid JSON or UTF-8, or nesting deeper than 64
 (`400`); and more than 10,000 rows, more than 1,000 columns, more than 8 column names that share a hash code, names
-or values too dense to read safely, a U+0000, a U+FFFF or an unpaired surrogate in any name or value of a row, or a selector that does not match (`422`). Every `429` and `503` SHALL carry
+or values too dense to read safely, a U+0000, a U+FFFF or an unpaired surrogate in any name or value of a row, a row that,
+flattened as a run does it, is more than 2,000,000 characters as JSON (a nested field's name repeats its parent's name, so a small
+body can pass it), or a selector that does not match (`422`). Every `429` and `503` SHALL carry
 `Retry-After`. Every message SHALL be fixed text that quotes nothing from the payload, and none of these SHALL be a `500`.
 
 #### Scenario: Malformed and oversized payloads
@@ -126,6 +128,10 @@ or values too dense to read safely, a U+0000, a U+FFFF or an unpaired surrogate 
 #### Scenario: Characters that cannot be stored
 - **WHEN** a delivery holds `\u0000`, `\uffff` or an unpaired surrogate in a top-level name, a nested name or a value
 - **THEN** each answer is the same fixed `422`, and the rows are unchanged
+
+#### Scenario: A row too wide for a run
+- **WHEN** a delivery holds one row past the width a run can write, from one long value or from long parent names over many fields
+- **THEN** the answer is a fixed `422` naming the limit, and the earlier rows still preview and run
 
 #### Scenario: Reading stored rows is bounded too
 - **WHEN** the server has no free capacity for a source's rows and a preview is requested

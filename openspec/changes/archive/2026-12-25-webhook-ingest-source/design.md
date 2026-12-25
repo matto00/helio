@@ -141,6 +141,29 @@ from `apiOrigin`, falling back to `window.location.origin`). The token lives in 
 
 **D11. HEL-2239** is on main (`c150c80cd`): merge it before evaluation and follow its guard spec. D5 and D7 never read a list off a source row; ours is at most 1,000 columns.
 
+**D12. No accepted delivery is one that can never run.** Ingest refuses only that. A delivery that is fine by itself and passes a
+limit only together with a certain pipeline (a join, an added column, a wide pivot) is accepted, and the run shows its usual message.
+Below, every limit a run, a preview or an Output applies to stored rows; "alone" means a source with no steps and one table Output,
+nothing else running. Sizes are bounded by ingest: 2 MiB body, 10,000 rows, 1,000 columns.
+
+| Limit (where) | Reached by an accepted delivery alone? | What happens, or why it cannot |
+| --- | --- | --- |
+| Row width, `RunLimits.MaxRowRenderChars` 2,000,000 (`PipelineRunExecutor.refuseOverPostWalkBudget`, `PipelineRunBackfill`) | Yes: long parent names over many fields, one long string, one long array | Refused at ingest, `422`, by the engine's own flattening, measure and constant (`WebhookPayloadReader.fitsARun`) |
+| Rows claim larger than the whole rows pool, 352 MiB (`EnginePreReadOps.preReadClaim`, `loadPreRead`; preview and run) | No | The claim is largest for one-digit values, one in two bytes: about 255 MiB (`measurements.md`). `WebhookDensestDeliverySpec` runs that shape on the production pool |
+| Rows pool busy (`SourceRowsPool`) | Not alone | Other reads hold it: the busy `503`; a retry succeeds. Not this class |
+| Finished run's cells, `MaxPostWalkCells` 3,900,000 (`RunLimits.postWalkCells`) | No | At most about 420,000 leaves (5 bytes each at least) and 10,000 rows of 6 cells, held plus one copy: under 1,000,000. Pipeline-dependent: added columns, several large Outputs |
+| Live cells, `MaxLiveCells` 2,600,000 (`EngineTreeWalkOps.memoryViolation`) | No | Checked after a step only, and the source frame is under 600,000. Pipeline-dependent: join, explode, many branches |
+| Node rows, `MaxNodeRows` 100,000 (`RowBudget`) | No | At most 10,000. Pipeline-dependent: join, `splittext` |
+| Step text, `MaxStringChars` 1,048,576 (`StringBudget`) | No | Only text a step creates. A stored string past it runs. Pipeline-dependent: `compute`, `stringops`, `cast` over a long string |
+| Flattening: 1,000 columns, names sharing a hash code, repeated nested names (`JsonFlattener`, run by `flattenedRows`) | No | The same function refuses them at ingest; the digest check proves the stored rows are the ones it judged |
+| Snapshot write: batches of 1,048,576 characters (`NodeSnapshotOverwriteOps.batchesOf`) | No | A wider row is a batch of its own, bounded by the row width above |
+| Snapshot read: numbers of 400 characters (`NodeSnapshotRepository`) | No | A cell's number is a double, about 330 characters at most; arrays and maps are strings |
+| Output history summary: 20 columns, 200 points, 256-character x values (`OutputSummaryReducer`) | Yes | Truncates, never fails |
+| Payload history: 1,000 rows, 1 MiB (`NodePayloadHistoryRepository`, opt-in) | Yes | The payload is skipped with a warning; the run succeeds |
+| Column lists and analyze (`SchemaReadLimits`, `StoredSchemaLists`) | No | At most 1,000 columns and a few million name characters, far under the pool. Over 640,000 name characters the list is read under a claim |
+| Auto-run cost verdict, `MaxAutoRunRows` 10,000 (`PipelineCostEstimator`) | No | A delivery holds at most 10,000. Pipeline-dependent: more than 20 steps |
+| Draft preview of an unsaved pipeline: 4 MiB request, 1,800,000 cells, 20,000 rows (`DraftPreviewLimits`) | Cells and rows: no. Request: a sample of long names can pass it | Not a run: the editor shows its usual `413`; the saved pipeline previews and runs. Pipeline-dependent otherwise |
+
 ## Risks / Trade-offs
 
 - [Replace churn: at the limit one source writes 60 MiB a minute of WAL and dead rows] → 30 a minute, 2 MiB, TOAST compression,

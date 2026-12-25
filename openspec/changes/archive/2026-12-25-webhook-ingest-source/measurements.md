@@ -90,7 +90,32 @@ The dearest body per byte the size limit admits (empty names, one-digit values) 
 2 MiB body can be is under 320 MiB, against the 384 MiB per-delivery budget, so no body is now refused as too dense that was
 admitted before. `WebhookEstimateSpec` pins the estimate against these peaks.
 
-### How many deliveries are processed at once
+### Rows too wide for a run, and text buffers (2026-12-25)
+
+The width check flattens one row at a time with the engine's `jsRowToRow` and measures it with `JsonTextLength.ofRow`, which
+builds no text. Measuring the shapes it brought in showed the estimate under one that was already there: a body that is one long
+string is held several times over (decoded, stored, parsed back), at two bytes a character once one is outside Latin-1. So the
+claim now adds 6 bytes per body byte. Peak live heap including the body, MiB, worst of six samples, the worst of up to five
+runs; samples of the string shapes differ by up to 10 MiB.
+
+| body (2 MiB) | answer | peak | claim before | claim now | run's rows claim |
+| --- | --- | --- | --- | --- | --- |
+| densest, one row | `422` | 140.3 | 156.5 | 168.5 | - |
+| densest, two rows | stored | 138.2 | 156.5 | 168.5 | 254.5 |
+| 10,000 rows of text | stored | 13.1 | 13.0 | 24.9 | 21.6 |
+| many keys | stored | 59.4 | 68.8 | 80.8 | 107.9 |
+| long numbers, one row | `422` | 14.5 | 15.4 | 27.4 | - |
+| one string, one row | `422` | 8.0 | 8.5 | 20.5 | - |
+| one string of wide characters, under the width | stored | 17.9 | 8.1 | 19.6 | 11.9 |
+| the same, sent as an escape | stored | 16.9 | 8.1 | 19.6 | 11.9 |
+| wide rows: 500 nested fields under a long name | stored | 52.4 | 60.5 | 72.5 | 93.9 |
+
+The run's rows claim (`preReadClaim` of the stored text) comes from the rows pool of 352 MiB. Per body byte it is dearest for
+one-digit values, so about 255 MiB is the most an accepted delivery claims: it always fits the pool.
+
+Now: two densest deliveries are still parsed at once, and 139 ordinary ones (was 188).
+
+### How many deliveries are processed at once (before the text buffers were priced)
 
 A delivery holds a per-owner slot (4) and a body reservation (256 MiB pool; 2 MiB, shrunk to a declared length) while it is
 received, and gives both back when its reservation from the 384 MiB parse pool is granted; that one is held until the write

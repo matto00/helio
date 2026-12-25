@@ -1,5 +1,6 @@
 package com.helio.api.routes.sources
 
+import com.helio.domain.engine.RunLimits
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.pipelines.PipelineRunRepository
 import com.helio.services.pipelines.PipelineRunGuardConfig
@@ -131,10 +132,24 @@ class WebhookRoundTripSpec extends WebhookIngestFixture {
     if (rng.nextInt(60) == 0) pick(rng, Seq("x\\u0000", "y\\uffff", "z\\udc00"))
     else pick(rng, Seq("n", "n 1", "é", "\\u0041b", "q\\\"", "back\\\\", "\\ud83d\\ude00")) + column
 
-  /** At most four rows, so a preview (ten) shows them all. */
-  private def delivery(rng: Random): String =
-    Vector.fill(1 + rng.nextInt(4))(Vector.tabulate(1 + rng.nextInt(3))(c => s""""${name(rng, c)}":${value(rng)}""").mkString("{", ",", "}"))
-      .mkString("[", ",", "]")
+  /** A row near or past the widest a run takes: one long string, or many fields under one long name (which each flattened name repeats). */
+  private def wideRow(rng: Random): String = {
+    val limit = RunLimits.MaxRowRenderChars.toInt
+    if (rng.nextBoolean()) s"""{"w":"${"a" * (limit - 100 + rng.nextInt(200))}"}"""
+    else {
+      val parent = "p" * (pick(rng, Seq(1800, 2600)) + rng.nextInt(20))
+      (0 until 900).map(i => s""""f$i":1""").mkString(s"""{"$parent":{""", ",", "}}")
+    }
+  }
+
+  private def plainRow(rng: Random): String =
+    Vector.tabulate(1 + rng.nextInt(3))(c => s""""${name(rng, c)}":${value(rng)}""").mkString("{", ",", "}")
+
+  /** At most four rows, so a preview (ten) shows them all. One delivery in eight starts with a wide row. */
+  private def delivery(rng: Random): String = {
+    val wide = if (rng.nextInt(8) == 0) Vector(wideRow(rng)) else Vector.empty
+    (wide ++ Vector.fill(1 + rng.nextInt(3))(plainRow(rng))).mkString("[", ",", "]")
+  }
 
   "any delivery of awkward values" should {
     s"be refused with the old rows kept, or stored and read back as sent (seed $Seed)" in {
@@ -142,24 +157,29 @@ class WebhookRoundTripSpec extends WebhookIngestFixture {
       var t        = target()
       var accepted = 0
       var refused  = Vector.empty[Int]
+      var (wideAccepted, wideRefused) = (0, 0)
       for (n <- 0 until Deliveries) {
         // A new source every 24 deliveries keeps under the per-source limit.
         if (n % 24 == 0) t = target()
         val body   = delivery(rng)
-        val clue   = s"seed $Seed, delivery $n, body $body"
+        val clue   = s"seed $Seed, delivery $n, ${body.length} chars, body ${body.take(600)}"
         val before = (storedPayloads(t.id), storedSchema(t.id))
         val reply  = post(t.id, t.token, body)
-        if (reply.status == 200) { accepted += 1; assertReadBack(t, body, clue) }
+        val wide   = body.length > 8000
+        if (reply.status == 200) { accepted += 1; if (wide) wideAccepted += 1; assertReadBack(t, body, clue) }
         else {
           withClue(s"$clue: ${reply.body}: ")(Set(400, 422) should contain(reply.status))
-          withClue(clue + ": ")((storedPayloads(t.id), storedSchema(t.id)) shouldBe before)
+          withClue(clue + ": ")((storedPayloads(t.id) == before._1, storedSchema(t.id) == before._2) shouldBe ((true, true)))
           refused :+= reply.status
+          if (reply.body.contains("too wide")) wideRefused += 1
         }
       }
       // The generator must keep producing both outcomes, or the loop above proves little.
-      info(s"$accepted accepted, ${refused.count(_ == 400)} refused 400, ${refused.count(_ == 422)} refused 422")
+      info(s"$accepted accepted, ${refused.count(_ == 400)} refused 400, ${refused.count(_ == 422)} refused 422; wide rows: $wideAccepted accepted, $wideRefused refused")
       accepted should be >= Deliveries / 2
       refused.size should be >= 5
+      wideAccepted should be >= 2
+      wideRefused should be >= 2
     }
   }
 }

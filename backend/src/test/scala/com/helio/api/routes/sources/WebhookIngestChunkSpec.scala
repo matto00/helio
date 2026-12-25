@@ -29,10 +29,11 @@ class WebhookIngestChunkSpec extends WebhookIngestFixture {
     super.afterAll()
   }
 
-  /** A one-row JSON array of exactly `bytes` bytes. */
+  /** A two-row JSON array of exactly `bytes` bytes (one row of this size would be too wide for a run, and refused). */
   private def json(bytes: Int): Array[Byte] = {
-    val (open, close) = ("""[{"v":"""", """"}]""")
-    (open + "x" * (bytes - open.length - close.length) + close).getBytes(StandardCharsets.US_ASCII)
+    val (open, middle, close) = ("""[{"v":"""", """"},{"v":"""", """"}]""")
+    val text                  = bytes - open.length - middle.length - close.length
+    (open + "x" * (text / 2) + middle + "x" * (text - text / 2) + close).getBytes(StandardCharsets.US_ASCII)
   }
 
   /** Sends `body` with chunked transfer encoding in chunks of `chunk` bytes and answers the status line. It writes on a second thread:

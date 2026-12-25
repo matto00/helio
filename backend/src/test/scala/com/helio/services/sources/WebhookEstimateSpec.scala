@@ -26,24 +26,28 @@ class WebhookEstimateSpec extends AnyWordSpec with Matchers {
           ("densest numbers", WebhookShapes.densest, 140.7, 1.10),
           ("many keys", WebhookShapes.manyKeys, 58.8, 1.10),
           ("long numbers", WebhookShapes.longNumbers, 13.9, 1.10),
-          ("largest strings", WebhookShapes.strings, 12.6, 1.0)
-        )) withClue(f"$name: estimate ${estimate(body).toDouble / MiB}%.1f MiB against a peak of $peak: ")(
+          ("largest strings", WebhookShapes.strings, 13.1, 1.10),
+          ("one long string of wide characters", WebhookShapes.wideCharString, 17.9, 1.0),
+          ("one row of one string", WebhookShapes.oneString, 8.0, 1.10),
+          ("wide rows", WebhookShapes.wideRows, 52.4, 1.10)
+        ))withClue(f"$name: estimate ${estimate(body).toDouble / MiB}%.1f MiB against a peak of $peak: ")(
         estimate(body).toDouble should be >= peak * margin * MiB
       )
     }
 
-    "add 64 bytes per number and 2 per character of it, and nothing for digits in names or strings" in {
+    "add 6 bytes per body byte, 64 per number and 2 per character of it, and nothing for digits in names or strings" in {
+      def buffers(b: ByteString): Long = 6L * b.length
       val body = ByteString("""{"a1":[1,-2.5e+10,true,null,"3 \" 4",false],"5":{"b":123456}}""")
-      estimate(body) - shared(body) shouldBe 3 * 64 + 2 * ("1".length + "-2.5e+10".length + "123456".length)
+      estimate(body) - shared(body) - buffers(body) shouldBe 3 * 64 + 2 * ("1".length + "-2.5e+10".length + "123456".length)
       val text = ByteString("""[{"k9":"123","e":"\\"}]""")
-      estimate(text) shouldBe shared(text)
+      estimate(text) shouldBe shared(text) + buffers(text)
     }
 
     // No body at the 2 MiB limit can come near the per-delivery budget: the most numbers it can hold is one in every two bytes, the most
     // keys (each also a distinct key of the widest object) one in every four.
     "stay under the per-delivery budget for every body the size limit admits" in {
       val bytes = WebhookPayloadReader.MaxBodyBytes.toLong
-      val bound = SourceReadLimits.estimateParseBytes(bytes / 2, bytes / 4, bytes, bytes / 4) + 64 * (bytes / 2) + 2 * bytes
+      val bound = SourceReadLimits.estimateParseBytes(bytes / 2, bytes / 4, bytes, bytes / 4) + 64 * (bytes / 2) + 2 * bytes + 6 * bytes
       bound should be < SourceReadLimits.DefaultReadBudgetBytes
 
       // The dearest shape per byte: an empty name and a one-digit value in every five bytes.

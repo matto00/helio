@@ -10,9 +10,28 @@ object WebhookShapes {
 
   private val Cap = WebhookPayloadReader.MaxBodyBytes
 
-  /** One array of one-digit numbers: the most values, and numbers, per byte. */
-  val DensestNumbers: Int = (Cap - 12) / 2
+  /** One array of one-digit numbers: the most values, and numbers, per byte. As one row it is too wide for a run, so it is read in full and
+   *  then refused; [[densestRows]] is the densest body that is stored. */
+  val DensestNumbers: Int = (Cap - 24) / 2
   def densest: ByteString = ByteString("""[{"a":[""" + Array.fill(DensestNumbers)("1").mkString(",") + "]}]")
+
+  def densestRows: ByteString = {
+    val row = """{"a":[""" + Array.fill(DensestNumbers / 2)("1").mkString(",") + "]}"
+    ByteString("[" + row + "," + row + "]")
+  }
+
+  /** One row holding one string: the whole body in one cell, too wide for a run. */
+  def oneString: ByteString = ByteString("""[{"s":"""" + "a" * (Cap - 16) + """"}]""")
+
+  /** One row, just under the width a run takes, holding one string with one character outside Latin-1: every copy of the text is two bytes
+   *  a character. */
+  def wideCharString: ByteString = ByteString("""[{"s":"""" + "\u20ac" + "a" * 1999980 + """"}]""", "UTF-8")
+
+  /** Many rows that flatten wide: 500 nested fields under a long name, to the size limit (the repeated name text stays under its own limit). */
+  def wideRows: ByteString = {
+    val row = (0 until 500).map(i => s""""f$i":1""").mkString("{\"" + "p" * 40 + "\":{", ",", "}}")
+    ByteString(Vector.fill(Cap / (row.length + 1))(row).mkString("[", ",", "]"))
+  }
 
   /** 10,000 rows of long strings: almost nothing but text. */
   def strings: ByteString = {

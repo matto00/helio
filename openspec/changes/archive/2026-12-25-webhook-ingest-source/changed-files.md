@@ -185,3 +185,5 @@ One full path per bullet (the squash guard does not expand brace shorthand).
 - `backend/src/test/scala/com/helio/services/sources/WebhookEstimateSpec.scala`
 - `backend/src/test/scala/com/helio/services/sources/WebhookShapes.scala`
 - `backend/src/test/scala/com/helio/api/routes/sources/WebhookDensestDeliverySpec.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookRowWidthSpec.scala` — a row too wide for a run is refused at ingest
+- `openspec/changes/archive/2026-12-25-webhook-ingest-source/red-run/run12-row-width.txt` — the width spec failing before the check
