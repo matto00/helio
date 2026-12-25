@@ -52,10 +52,11 @@ object WebhookPayloadReader {
   case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000, U+FFFF or an unpaired surrogate")
   case object Unreadable extends Rejection(422, "The payload holds a value that could not be stored and read back unchanged")
 
-  /** The estimated heap of the parsed body, from an allocation-free scan of its bytes. */
+  /** The estimated heap of reading the body, from allocation-free scans of its bytes: the parsed tree as every JSON read prices it, plus
+   *  what this read makes its numbers hold ([[WebhookNumberHold]]). */
   def estimate(body: ByteString): Long = {
     val n = JsonValueScan.scanWide(body, Long.MaxValue / 4)
-    SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width)
+    SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width) + WebhookNumberHold.of(body)
   }
 
   /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and

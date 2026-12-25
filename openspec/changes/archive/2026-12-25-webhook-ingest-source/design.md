@@ -71,7 +71,7 @@ source exists. Everything after runs as the owner, `AuthenticatedUser(owner, sou
 `InMemoryRateLimiter` keyed by source id (`WEBHOOK_INGEST_RATE_LIMIT_PER_MINUTE`, 30). The body, then its parse, are held
 under `ReadReservations`/`PageHold` from the shared default-read pools: principal `webhook:<ownerId>`, so pushes never take
 the owner's REST slots; the slot, body and parse waits share ONE 3 s deadline. `toStrict(10 s, 2 MiB)`; `JsonValueScan.scanWide` then
-`estimateParseBytes` before the text is decoded; strict UTF-8 decode; `JsonParser` with max depth 64;
+`estimateParseBytes`, plus 64 bytes a number and 2 a character of it for the string `BigDecimal` caches when printed (`WebhookNumberHold`), before the text is decoded; strict UTF-8 decode; `JsonParser` with max depth 64;
 `RestRootSelector.bounded`; objects only; row count; then one walk of the selected rows refuses U+0000, U+FFFF (spray reads it as end of input, so the stored text could not be parsed again) or an unpaired surrogate in ANY name or
 value. Names go into `inferred_schema` (jsonb, which refuses U+0000: a `500` otherwise), values reach jsonb in a run's snapshots, and encoding turns an unpaired
 surrogate into `?`, which can merge two names. One rule for names and values keeps "stored" meaning "can be run". Then `JsonFlattener.detectColumns` (same-hash and long-name guards) and its column count at most

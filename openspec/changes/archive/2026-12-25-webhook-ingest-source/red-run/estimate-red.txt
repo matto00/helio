@@ -1,0 +1,28 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WebhookEstimateSpec:
+[info] a delivery's estimate
+[info] - should cover the measured peak of each shape, with 1.10 to spare where numbers are what it holds *** FAILED ***
+[info]   densest numbers: estimate 90.5 MiB against a peak of 140.7: 9.4896191E7 was not greater than or equal to 1.6228810752E8 (WebhookEstimateSpec.scala:31)
+[info] - should add 64 bytes per number and 2 per character of it, and nothing for digits in names or strings *** FAILED ***
+[info]   0 was not equal to 222 (WebhookEstimateSpec.scala:37)
+[info] - should stay under the per-delivery budget for every body the size limit admits
+[info]   + largest estimate 170.1 MiB, bound 319.5 MiB, budget 384 MiB 
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 604 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 1, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.WebhookEstimateSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

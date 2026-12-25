@@ -181,3 +181,7 @@ One full path per bullet (the squash guard does not expand brace shorthand).
 - `frontend/src/features/sources/hooks/useSourcePreview.ts`
 - `backend/src/main/scala/com/helio/services/sources/JsonValueDigest.scala`
 - `backend/src/test/scala/com/helio/api/routes/sources/WebhookRoundTripSpec.scala`
+- `backend/src/main/scala/com/helio/services/sources/WebhookNumberHold.scala`
+- `backend/src/test/scala/com/helio/services/sources/WebhookEstimateSpec.scala`
+- `backend/src/test/scala/com/helio/services/sources/WebhookShapes.scala`
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookDensestDeliverySpec.scala`

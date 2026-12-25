@@ -83,6 +83,20 @@ class WebhookIngestCapacitySpec extends WebhookIngestFixture {
     }
   }
 
+  "a delivery that finds the parse pool full" should {
+    "be answered 503 with Retry-After once the wait ends, with the earlier rows kept" in {
+      val (id, token) = newHook()
+      post(id, token, Good).status shouldBe 200
+      val before = storedPayloads(id)
+      Await.result(parse.acquire(parse.capacity, 1.second).future, 2.seconds) shouldBe true
+      val reply = try post(id, token, """[{"a":2}]""") finally parse.release(parse.capacity)
+      reply.status shouldBe 503
+      reply.headers.map(_._1.toLowerCase) should contain("retry-after")
+      storedPayloads(id) shouldBe before
+      nothingHeld(userA)
+    }
+  }
+
   "a preview" should {
     "be answered the busy 503 when the rows pool is full" in {
       val (id, token) = newHook()

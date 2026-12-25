@@ -67,8 +67,42 @@ taken every 40 ms during 12 reads, less the value before them (the body already 
 | densest: one array of one-digit numbers | 90 MB | 46, 53 ms | 144, 119 ms | 135, 122 MB | 135, 138 MB |
 
 The second parse does not raise the peak, because the first tree is unreachable before it starts and the two are compared by
-digest. The claim is unchanged.
+digest.
 
-**The densest body already held more than its claim before this change.** Its parsed tree is 84 MB (within the claim), and
-`compactPrint` then leaves a cached string on every number (`BigDecimal`'s own cache), bringing the tree to 132 MB while
-it is still referenced. So the claim under-counts that shape by about 1.5 times. Not changed here.
+## The claim covers what a delivery holds
+
+Before this, the densest body held far more than its claim: its parsed tree is 84 MB (within it), and `compactPrint` then
+leaves a cached string on every number (`BigDecimal`'s own cache), bringing the tree to 132 MB while it is still referenced.
+The delivery's estimate now adds, per number, 64 bytes and 2 per character (`WebhookNumberHold`): the cached `String`, its
+array and padding, the canonical form's growth, and for a long number its `BigInteger`. Text pays nothing. REST reads keep
+their own estimate, and no limit or pool size changed.
+
+Peak live heap including the body, MiB, worst of six samples (three per run); the reader's memory did not change:
+
+| shape (2 MiB) | peak | claim before | claim now | now over peak |
+| --- | --- | --- | --- | --- |
+| densest: 1,048,570 one-digit numbers | 140.7 | 90.5 | 156.5 | 1.11 |
+| many keys: 29 one-digit fields a row | 58.8 | 51.7 | 68.8 | 1.17 |
+| long numbers: 99 characters each | 13.9 (other samples 11.3 to 14.0) | 10.1 | 15.4 | 1.10 |
+| largest strings: 10,000 rows of text | 12.6 (other samples 9.6 to 10.6) | 12.3 | 13.0 | 1.03 (1.23 over the usual sample) |
+
+The dearest body per byte the size limit admits (empty names, one-digit values) is estimated at 196.5 MiB, and the most any
+2 MiB body can be is under 320 MiB, against the 384 MiB per-delivery budget, so no body is now refused as too dense that was
+admitted before. `WebhookEstimateSpec` pins the estimate against these peaks.
+
+### How many deliveries are processed at once
+
+A delivery holds a per-owner slot (4) and a body reservation (256 MiB pool; 2 MiB, shrunk to a declared length) while it is
+received, and gives both back when its reservation from the 384 MiB parse pool is granted; that one is held until the write
+ends. The pools are the instance's, shared with default-limit REST reads; the figures assume nothing else holds them.
+
+| at once | before | now | what binds |
+| --- | --- | --- | --- |
+| densest 2 MiB deliveries being parsed and stored | 4 | 2 | the parse pool; a third waits (3 s for all waits), then the busy `503` |
+| ordinary deliveries (1,000 rows, 125 KB: 1.84 to 2.04 MiB) in the parse pool | 209 | 188 | the parse pool, when each declares its length |
+| deliveries sent without a length, being received | 128 | 128 | the body pool (2 MiB each) |
+| one account's deliveries being received | 4 | 4 | the per-owner slots |
+
+So the change is felt only by dense deliveries. One densest delivery alone always fits
+(`WebhookDensestDeliverySpec`), and a full parse pool answers `503` with `Retry-After` and keeps the earlier rows
+(`WebhookIngestCapacitySpec`).
