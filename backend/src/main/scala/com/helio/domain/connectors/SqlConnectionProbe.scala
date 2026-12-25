@@ -3,7 +3,6 @@ package com.helio.domain.connectors
 import org.slf4j.LoggerFactory
 
 import java.sql.Connection
-import scala.util.Try
 
 /** HEL-547 D7: the shared SQL connection probe. Guard the configured query, connect, re-check it in the session's
  *  actual escape mode, then run `SELECT 1` and require a row; never the configured query. Generic over `() => Connection`
@@ -19,10 +18,10 @@ object SqlConnectionProbe {
 
   def test(query: String, dialect: String, openConnection: () => Connection): Either[String, Unit] =
     ReadOnlySqlGuard.check(query, dialect).flatMap { _ =>
-      Try {
+      SqlDriverCall.attempt {
         val conn = openConnection()
         try probe(conn, query, dialect)
-        finally Try(conn.close())
+        finally SqlDriverCall.close(conn)
       }.toEither.left.map {
         case SqlEgressRefusedException(msg) =>
           log.warn(s"SQL connection refused by egress guard: $msg")
@@ -51,6 +50,6 @@ object SqlConnectionProbe {
         stmt.setQueryTimeout(10)
         val rs = stmt.executeQuery()
         require(rs.next(), "probe returned no row")
-      } finally { stmt.close(); SqlReadOnlyTxn.end(conn) }
+      } finally { stmt.close(); SqlReadOnlyTxn.end(conn); () }
     }
 }

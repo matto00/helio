@@ -78,6 +78,8 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case "postgresql" =>
         props.setProperty("socketFactory", classOf[PgEgressSocketFactory].getName)
         props.setProperty("loginTimeout", "0")
+        // HEL-2256: one login method, which has never worked for a SQL source, is not started. Every other method is as before.
+        props.setProperty("requireAuth", "!sspi")
         // Bytes one fetch batch may hold (per batch, design D2). pgjdbc refuses before it allocates the oversized row.
         props.setProperty("maxResultBuffer", caps.fetchBufferBytes.toString)
       case _ =>
@@ -146,7 +148,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       connectIsBlocked: Option[InetAddress => Boolean] = None,
       caps: SqlReadCaps = SqlReadCaps.default,
       // HEL-1864 D2: test-only trust seam; production callers never pass it.
-      testTrustStore: Option[SqlTls.TestTrust] = None
+      testTrustStore: Option[SqlTls.TestTrust] = None,
+      // Test-only seam around the driver call itself; production callers never pass it.
+      getConnection: (String, Properties) => Connection = DriverManager.getConnection(_, _)
   ): Connection = {
     validateConfigShape(config).left.foreach(msg => throw SqlConfigRefusedException(msg))
     resolveConfigEgress(config, resolveHost, isBlocked) match {
@@ -154,7 +158,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case Right(validated) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
         val target    = ConnectTarget(validated, config.port, predicate, config.host)
-        try EgressConnectGuard.withTarget(target)(DriverManager.getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
+        // HEL-2256: a failed connect, of any kind, closes every socket made for it; a driver error leaves as an ordinary failure.
+        def driverConnect = getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore))
+        try target.sockets.closingOnFailure(SqlDriverCall(EgressConnectGuard.withTarget(target)(driverConnect)))
         catch {
           case e: Exception =>
             refusalInCauseChain(e).foreach(r => throw r)
@@ -193,12 +199,18 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       rows: RowsHold,
       claim: SqlRowsClaim
   )(implicit ec: ExecutionContext): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
+    readOn(config, maxRows, caps, rows, claim)(() => connect(config, resolveHost, isBlocked, caps = caps))
+
+  /** The unpooled read on the connection `open` makes; `private[connectors]` so a spec can hand it its own. */
+  private[connectors] def readOn(config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, rows: RowsHold, claim: SqlRowsClaim)(open: () => Connection)(
+      implicit ec: ExecutionContext
+  ): Future[Either[Throwable, Seq[Map[String, JsValue]]]] =
     runGuarded(config, maxRows, caps, rows, claim) { body =>
-      val conn = connect(config, resolveHost, isBlocked, caps = caps)
+      val conn = open()
       try body(conn)
       finally {
         SqlReadOnlyTxn.end(conn)
-        Try(conn.close())
+        SqlDriverCall.close(conn)
       }
     }
 
@@ -231,7 +243,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case Some(acct) =>
         Future {
           blocking {
-            Try {
+            SqlDriverCall.attempt {
               withConn(conn => queryRows(conn, config, maxRows, caps, acct))
             }.toEither
           }
