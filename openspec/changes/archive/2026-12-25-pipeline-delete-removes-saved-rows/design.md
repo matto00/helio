@@ -97,6 +97,13 @@ must run with row security bypassed (`SET ROLE helio_privileged` in a read-only 
 RLS answers 0, which looks like good news and is not. For the same reason a cleanup in a Flyway migration would delete nothing
 unless it lifted FORCE. The timing is measured on synthetic rows in the lane database.
 
+### D8. A run whose pipeline is deleted under it
+
+`pipeline-run-reaper` and `LateFinisherDeleteAfterWonSpec` recorded that node snapshots committed before a pipeline
+deletion remain. That was the leftover this ticket removes, so the requirement and the spec now expect none. The
+HEL-1564 ruling is about the run's answer (success and one `succeeded` when its own write had won) and is unchanged.
+Write-back dataset rows belong to the dataset and still remain.
+
 ## Neighbouring tables (criterion 3)
 
 Confirmed against the migrated schema (`evidence/neighbouring-tables.txt`) and the code.

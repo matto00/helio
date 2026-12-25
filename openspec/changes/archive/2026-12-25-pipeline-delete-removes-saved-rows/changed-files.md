@@ -17,6 +17,9 @@
 
 - `backend/src/test/scala/com/helio/infrastructure/persistence/panels/LockRaceSupport.scala` — shared `superExec` and `savedRows` for the three new specs that had their own.
 
+- `backend/src/test/scala/com/helio/services/pipelines/LateFinisherDeleteAfterWonSpec.scala` — a delete between two node writes now leaves no saved rows; the run's answer and event assertions are unchanged.
+- `openspec/specs/pipeline-run-reaper/spec.md` (and this change's delta) — the two deletion scenarios say the same.
+
 ## Dev tools and docs
 
 - `e2e/support/userCleanupCore.cjs`, `e2e/support/userCleanup-selftest/sql.mjs` — lock the users' pipelines, delete their saved rows.

@@ -26,6 +26,8 @@ None.
 - `node-snapshot-persistence`: saved rows are deleted with their pipeline, and a late write cannot bring them back.
 - `dev-data-teardown`: a deleted pipeline's saved rows go with it.
 - `e2e-test-user-cleanup`: a deleted throwaway user's pipelines take their saved rows with them.
+- `pipeline-run-reaper`: two scenarios said node snapshots committed before a pipeline deletion remain. They now go with
+  the pipeline; write-back dataset rows committed earlier still remain. The run's answer is unchanged.
 
 ## Impact
 
