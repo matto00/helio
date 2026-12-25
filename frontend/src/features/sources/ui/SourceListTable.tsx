@@ -8,6 +8,7 @@ import { StatusChip } from "../../../shared/ui/StatusChip";
 import { useSortedRows, type SortColumn } from "../../../shared/ui/useSortedRows";
 import { SortableTable, type SortableTableColumn } from "../../../shared/ui/SortableTable";
 import { labelForKind } from "../utils/labelForKind";
+import { objectLocationText } from "../utils/objectMatchText";
 import type { DataSource, SourceReferenceSummary } from "../types/dataSource";
 import { summarizeSourceUsage } from "../utils/sourceReferences";
 import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
@@ -63,9 +64,9 @@ function locationFor(source: DataSource): string | null {
     case "bigquery":
       return source.config.projectId;
     case "gcs":
-      return `gs://${source.config.bucket}/${source.config.objectKey}`;
+      return objectLocationText("gs", source.config);
     case "s3":
-      return `s3://${source.config.bucket}/${source.config.objectKey}`;
+      return objectLocationText("s3", source.config);
     case "dataset":
       return null;
   }

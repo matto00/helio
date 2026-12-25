@@ -1,0 +1,47 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectUnionReadSpec:
+[info] a group
+[info] - should hold at most 8 objects, and never more listed bytes than a single-object read may hold *** FAILED ***
+[info]   List(1000) was not equal to List(100, 400) (ObjectUnionReadSpec.scala:50)
+[info] - should read an object whose stored length is not its content's (a decompressed GCS object) alone, capped at the single-object cap
+[info] - should fail with the size limit when a store streams past what it listed
+[info] - should ignore a failure behind the object that filled the row cap, and request nothing past that group
+[info] - should fail with the first failure in name order before the stop, whatever finished first
+[info] - should map a pinned read that finds nothing, or a different version, to 'changed'
+[info] the up-front checks
+[info] - should refuse an oversized object behind the row-cap stop before any content is read
+[info] the permit
+[info] - should be given back only after every request of the group has ended, a failure included
+[info] - should be given back when a request's future fails outright
+[info] the deadline
+[info] - should end the read between groups, with no further request
+[info] the rows
+[info] - should be charged to the rows pool and returned with the unit
+[info] - should refuse a union over the read's own budget
+[info] the exact bounds
+[info] - should read 200 objects whole and leave the 201st out
+[info] - should read exactly 64 MiB of listed sizes, and leave out the object that passes it
+[info] - should walk at most 10 pages of names, and say so when nothing matched within them
+[info] - should say objects may be left out when the listing bound ends a read that found some
+[info] - should stop listing at the 201st match
+[info] - should report the row cap only past it, never at it
+[info] - should test a connection by listing to the first match and reading its metadata only
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 1 second, 299 milliseconds.
+[info] Total number of tests run: 19
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 18, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ObjectUnionReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 3 s, cache 93%, 27 disk cache hits, 2 onsite tasks

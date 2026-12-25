@@ -4,11 +4,13 @@ import type { SourceSample } from "../types/dataSource";
 // HEL-1628 (docs/live-draft-preview.md §4): what a source's sample is called on the pipeline page.
 //
 //   non-static (`live`), exact     "sample · 412 rows · fetched 3 minutes ago"
-//   non-static, first 1,000        "sample · first 1,000 of 12,431 rows · fetched 3 minutes ago" + caveat
+//   non-static, a prefix           "sample · first 1,000 of 12,431 rows · fetched 3 minutes ago" + caveat
 //   static, over 1,000             "first 1,000 of 12,431 rows" + caveat (no age: the data cannot have moved)
 //   static, exact                  "Static · 30 rows"
 //
-// A truncated live read can have no known total (SQL's `maxRows + 1` probe): N then reads "1,000+".
+// The head is the number of rows the sample holds: 1,000 for a full sample, fewer under a lower row cap or when a multi-object
+// source left objects out (HEL-583). A truncated live read can have no known total (SQL's `maxRows + 1` probe): N then reads
+// that number and "+".
 
 export interface SampleLabel {
   text: string;
@@ -24,8 +26,9 @@ const rowsPhrase = (n: number): string => `${formatCount(n)} ${n === 1 ? "row" :
 
 export function describeSampleLabel(sample: SourceSample, now: number = Date.now()): SampleLabel {
   if (sample.truncated) {
-    const total = sample.sourceRowCount === null ? "1,000+" : formatCount(sample.sourceRowCount);
-    const head = `first 1,000 of ${total} rows`;
+    const held = formatCount(sample.rows.length);
+    const total = sample.sourceRowCount === null ? `${held}+` : formatCount(sample.sourceRowCount);
+    const head = `first ${held} of ${total} rows`;
     return sample.live
       ? {
           text: `sample · ${head} · fetched ${formatRelativeTime(sample.capturedAt, now)}`,

@@ -201,7 +201,7 @@ describe("RunHistoryModal — HEL-873 persisted truncation signal", () => {
     render(<RunHistoryModal runs={[run]} view="fresh" onRetry={jest.fn()} onClose={jest.fn()} />);
 
     expect(
-      screen.getByRole("img", { name: /Partial: this row count was truncated/ }),
+      screen.getByRole("img", { name: /Partial: this run read only part of its source data/ }),
     ).toBeInTheDocument();
   });
 });

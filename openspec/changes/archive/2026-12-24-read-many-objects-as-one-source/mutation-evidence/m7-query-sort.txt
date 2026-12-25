@@ -1,0 +1,31 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] AwsSigV4QuerySpec:
+[info] the canonical query
+[info] - should sort by name and give the documented signature of GET Bucket (List Objects) *** FAILED ***
+[info]   "[prefix=J&max-keys=2]" was not equal to "[max-keys=2&prefix=J]" (AwsSigV4QuerySpec.scala:51)
+[info] - should write a parameter without a value with its '=' (the documented GET Bucket lifecycle example)
+[info] - should match the suite's get-vanilla-query-order-key-case *** FAILED ***
+[info]   "Param[2=value2&Param1=value1]" was not equal to "Param[1=value1&Param2=value2]" (AwsSigV4QuerySpec.scala:63)
+[info] - should match the suite's get-vanilla-query-order-encoded (names sorted as encoded) *** FAILED ***
+[info]   "[Param-3=Value3&Param=Value2&%E1%88%B4=Value1]" was not equal to "[%E1%88%B4=Value1&Param=Value2&Param-3=Value3]" (AwsSigV4QuerySpec.scala:69)
+[info] - should match the suite's get-vanilla-query-unreserved (nothing unreserved is encoded)
+[info] - should encode '/', '+', space, '=', '&' and non-ASCII bytes in a value
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 443 milliseconds.
+[info] Total number of tests run: 6
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 3, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.AwsSigV4QuerySpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

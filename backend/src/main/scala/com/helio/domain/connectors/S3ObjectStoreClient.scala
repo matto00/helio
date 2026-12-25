@@ -46,27 +46,44 @@ final class S3ObjectStoreClient(
         built.map(t => new Session(t, key): ObjectStoreSession)
     }
 
+  override def openBucket(bucket: String): Future[Either[String, ObjectBucketSession]] =
+    keySource().map {
+      case Left(err) => Left(err)
+      case Right(key) =>
+        val built = base match {
+          case Some(b) => bucketPathStyle(b, bucket)
+          case None    => Right(bucketTarget(bucket, region))
+        }
+        val objectTarget = (k: String) => base.fold(target(bucket, k, region, None))(pathStyle(_, bucket, k))
+        built.map { t =>
+          val sign = (method: String, uri: String, query: String) => signedHeaders(method, t.host, uri, query, key)
+          new S3BucketSession(t, objectTarget, sign, fetch, timeLeft): ObjectBucketSession
+        }
+    }
+
+  /** The three signed headers every request carries; `Host` is Pekko's own (the same value as `host`). */
+  private def signedHeaders(method: String, host: String, canonicalUri: String, canonicalQuery: String, key: S3AccessKey): List[HttpHeader] = {
+    val now = clock()
+    val date = AwsSigV4.amzDate(now)
+    val signed = AwsSigV4.sign(
+      method = method,
+      canonicalUri = canonicalUri,
+      canonicalQuery = canonicalQuery,
+      headers = Vector("host" -> host, "x-amz-content-sha256" -> AwsSigV4.EmptyPayloadHash, "x-amz-date" -> date),
+      signedHeaders = Vector("host", "x-amz-content-sha256", "x-amz-date"),
+      payloadHash = AwsSigV4.EmptyPayloadHash,
+      region = region,
+      service = "s3",
+      time = now,
+      key = key
+    )
+    List(RawHeader("x-amz-content-sha256", AwsSigV4.EmptyPayloadHash), RawHeader("x-amz-date", date), RawHeader("Authorization", signed.authorization))
+  }
+
   private final class Session(t: S3Target, key: S3AccessKey) extends ObjectStoreSession {
     private def bounded: FiniteDuration = timeLeft().min(30.seconds).max(1.millis)
 
-    /** The three signed headers every request carries; `Host` is Pekko's own (the same value as `t.host`). */
-    private def signedHeaders(method: String): List[HttpHeader] = {
-      val now = clock()
-      val date = AwsSigV4.amzDate(now)
-      val signed = AwsSigV4.sign(
-        method = method,
-        canonicalUri = t.rawPath,
-        canonicalQuery = "",
-        headers = Vector("host" -> t.host, "x-amz-content-sha256" -> AwsSigV4.EmptyPayloadHash, "x-amz-date" -> date),
-        signedHeaders = Vector("host", "x-amz-content-sha256", "x-amz-date"),
-        payloadHash = AwsSigV4.EmptyPayloadHash,
-        region = region,
-        service = "s3",
-        time = now,
-        key = key
-      )
-      List(RawHeader("x-amz-content-sha256", AwsSigV4.EmptyPayloadHash), RawHeader("x-amz-date", date), RawHeader("Authorization", signed.authorization))
-    }
+    private def signedHeaders(method: String): List[HttpHeader] = S3ObjectStoreClient.this.signedHeaders(method, t.host, t.rawPath, "", key)
 
     override def stat(): Future[Either[String, ObjectStat]] =
       fetch.head(t.url, Some(t.rawPath), signedHeaders("HEAD"), bounded).map {
@@ -120,6 +137,20 @@ object S3ObjectStoreClient {
         val host = s"$bucket.s3.$region.amazonaws.com"
         val path = AwsSigV4.encodePath("/" + key)
         Right(S3Target(s"https://$host$path", path, host))
+    }
+
+  /** HEL-583: the target of a bucket itself (its listing) on the AWS regional endpoint: the virtual host's root, or `/{bucket}` when dotted. */
+  private[connectors] def bucketTarget(bucket: String, region: String): S3Target = {
+    val (host, path) =
+      if (bucket.contains('.')) (s"s3.$region.amazonaws.com", AwsSigV4.encodePath(s"/$bucket")) else (s"$bucket.s3.$region.amazonaws.com", "/")
+    S3Target(s"https://$host$path", path, host)
+  }
+
+  /** [[bucketTarget]] of an endpoint, path-style. */
+  private[connectors] def bucketPathStyle(endpoint: String, bucket: String): Either[String, S3Target] =
+    authority(endpoint, requireHttps = false).map { case (scheme, host) =>
+      val path = AwsSigV4.encodePath(s"/$bucket")
+      S3Target(s"$scheme://$host$path", path, host)
     }
 
   /** The path-style target of an endpoint taken as given (a stored, already validated endpoint, or a test's loopback stub). */

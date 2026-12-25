@@ -75,7 +75,7 @@ export interface SpineStepRowProps {
   rowCount: number | null;
   /** HEL-1631: present while a draft exists; then the count, its "saved → draft" form and the status come from here. */
   draft?: SpineRowDraft;
-  /** The shown counts are partial (the run hit its row cap): added to the accessible name. */
+  /** The shown counts are partial (the run read only part of its source data): added to the accessible name. */
   partial: boolean;
   hasValidationError: boolean;
   warningCount: number;
@@ -126,7 +126,7 @@ function SpineStepRowView({
         ? draftAccessibleCount(draft)
         : rowCount === null
           ? null
-          : `${rowCount.toLocaleString()} ${rowCount === 1 ? "row" : "rows"}${partial ? ", partial (row cap reached)" : ""}`,
+          : `${rowCount.toLocaleString()} ${rowCount === 1 ? "row" : "rows"}${partial ? ", partial (source not fully read)" : ""}`,
     // Marker states live INSIDE the button, whose explicit aria-label overrides its content, so they are said here.
     isDraft ? "draft, not yet saved" : null,
     hasValidationError ? "has a validation error" : null,

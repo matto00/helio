@@ -111,7 +111,7 @@ private[sources] trait SourceS3Ops { self: SourceService =>
   private[sources] def previewS3(source: S3Source): Future[Either[ServiceError, PreviewSourceResponse]] =
     if (s3 == null) unavailable
     else
-      s3.fetchInUnit(source.config, 10, source.ownerId, null).map {
+      s3.preview(source.config, source.ownerId).map {
         case Left(err) =>
           Left(SourceReadRefusal.fromConnectorError(err).fold[ServiceError](ServiceError.UnprocessableEntity(err))(_ =>
             SourceReadRefusal.namedConnectorFailure(err, source.name)))

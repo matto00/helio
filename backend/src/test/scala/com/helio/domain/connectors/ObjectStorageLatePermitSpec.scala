@@ -30,6 +30,7 @@ class ObjectStorageLatePermitSpec extends AnyWordSpec with Matchers {
           override def stat(): Future[Either[String, ObjectStat]]                                        = Future.successful(Right(ObjectStat(4L, "v1")))
           override def read(stat: ObjectStat, maxBytes: Long): Future[Either[String, Array[Byte]]] = lateBytes.future
         }))
+        override def openBucket(bucket: String): Future[Either[String, ObjectBucketSession]] = Future.successful(Left("not used"))
       }
       val gate = new LargeReadGate(1, 100.millis)
       val core = new ObjectStorageDriverCore(

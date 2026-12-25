@@ -134,6 +134,6 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
     val fields = schema.fields.map(f =>
       InferredFieldResponse(f.name, f.displayName, DataFieldType.asString(f.dataType), f.nullable)
     ).toVector
-    InferredSchemaResponse(fields, pagingNotice = RestPagination.noticeFor(schema.looksPaged))
+    InferredSchemaResponse(fields, pagingNotice = RestPagination.noticeFor(schema.looksPaged), readNotice = schema.readNotice)
   }
 }

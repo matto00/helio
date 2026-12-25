@@ -1,0 +1,29 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:50:28: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       val query = AwsSigV4.canonicalQuery(Seq("prefix" -> "J", "max-keys" -> "2"))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:56:28: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       val query = AwsSigV4.canonicalQuery(Seq("lifecycle" -> ""))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:62:28: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       val query = AwsSigV4.canonicalQuery(Seq("Param2" -> "value2", "Param1" -> "value1"))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:68:28: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       val query = AwsSigV4.canonicalQuery(Seq("Param-3" -> "Value3", "Param" -> "Value2", "\u1234" -> "Value1"))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:75:28: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       val query = AwsSigV4.canonicalQuery(Seq(all -> all))
+[error]                            ^
+[error] /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/src/test/scala/com/helio/domain/connectors/AwsSigV4QuerySpec.scala:81:16: value canonicalQuery is not a member of object com.helio.domain.connectors.AwsSigV4
+[error]       AwsSigV4.canonicalQuery(Seq("prefix" -> "a/b c+d=e&é")) shouldBe "prefix=a%2Fb%20c%2Bd%3De%26%C3%A9"
+[error]                ^
+[error] 6 errors found
+[error] (Test / compileIncremental) Compilation failed
+[error] No tests match the patterns: com.helio.domain.connectors.AwsSigV4QuerySpec
+[error] The following patterns were specified but no tests were found in any subproject:
+[error]   - com.helio.domain.connectors.AwsSigV4QuerySpec
+[error] Available tests:

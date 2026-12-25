@@ -162,8 +162,13 @@ test.describe("HEL-1628 source sample store and label (live)", () => {
         return route.fulfill({ json: liveFixture({ sourceRowCount: 412 }) });
       }
       if (sourceId === livePrefix.sourceId) {
+        // A truncated sample's label counts the rows it holds, so this one holds the 1,000 it claims.
+        const rows = Array.from({ length: 1000 }, (_, i) => ({
+          id: { $int: i },
+          label: `row-${i}`,
+        }));
         return route.fulfill({
-          json: liveFixture({ truncated: true, sourceRowCount: 12431 }),
+          json: liveFixture({ rows, truncated: true, sourceRowCount: 12431 }),
         });
       }
       return route.fallback();

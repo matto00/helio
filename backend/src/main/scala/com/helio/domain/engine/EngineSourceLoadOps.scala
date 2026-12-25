@@ -159,7 +159,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(g) { cap => gcs.fetchInUnit(g.config, cap, g.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(g.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(g.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+            flattenedRows(g.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
         } }
     case x: S3Source =>
       if (s3 == null)
@@ -173,7 +173,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
         withRowCap(x) { cap => s3.fetchInUnit(x.config, cap, x.ownerId, rowsHold).flatMap {
           case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(x.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
           case Right(outcome) =>
-            flattenedRows(x.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+            flattenedRows(x.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
         } }
     case other =>
       Future.failed(

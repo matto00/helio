@@ -5,7 +5,7 @@ import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{GcsSourceConfig, InferredSchema, UserId}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialDecryptionFailed, ConnectorCredentialRepository}
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.services.sources.formats.{ObjectFormat, ParquetChildProcess}
+import com.helio.services.sources.formats.ParquetChildProcess
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import org.apache.pekko.actor.typed.ActorSystem
 import org.slf4j.LoggerFactory
@@ -56,7 +56,7 @@ object GcsConnectorDriver {
     if (!validBucket(config.bucket)) Left("Invalid bucket name: use lowercase letters, digits, '-', '_' and '.', starting and ending with a letter or digit (3 to 63 characters)")
     else if (config.objectKey.isEmpty) Left("The object path is required")
     else if (config.objectKey.getBytes(StandardCharsets.UTF_8).length > 1024) Left("The object path is longer than 1,024 bytes")
-    else ObjectFormat.resolve(config.format, config.objectKey).map(_ => ())
+    else ObjectMatch.validateFormat(config.objectMatch, config.format, config.objectKey)
 }
 
 /** HEL-564: reads one object of a user's own Cloud Storage bucket with the service-account key stored for the source, on the `object_storage`
@@ -121,7 +121,10 @@ class GcsConnectorDriver(
       ObjectLocation(config.bucket, config.objectKey),
       config.format,
       validateConfig(config),
-      timeLeft => new GcsObjectStoreClient(storageBase, fetcher, keySource, accessToken, timeLeft)
+      timeLeft => new GcsObjectStoreClient(storageBase, fetcher, keySource, accessToken, timeLeft),
+      objectMatch = ObjectMatch.parse(config.objectMatch).toOption.flatten,
+      rowCap = config.rowCap,
+      listRefused = MultiObjectMessages.GcsListRefused
     )
 
   /** The connection test before a source exists, the key from the create request: open and stat only (proves the key, the permission and the object). */
@@ -175,6 +178,10 @@ class GcsConnectorDriver(
     case ConnectorResolveContext.Owned(user) => Right(user.id)
     case ConnectorResolveContext.Internal    => Left("A Cloud Storage source is read with its owner's key; the owner is required")
   }
+
+  /** The rows of a source preview, the stored key read as `ownerId` ([[ObjectStorageDriverCore.preview]]). */
+  def preview(config: GcsSourceConfig, ownerId: UserId): Future[Either[String, FetchOutcome]] =
+    core.preview(plan(config, () => loadKey(config, ownerId)), ownerId)
 
   /** The run path's read (`EngineSourceLoadOps`): the rows-pool claim first, then the read. `rows` is the run's unit, or `null` for a standalone unit
    *  on the shared pool. Reads `maxRows + 1` rows so truncation is proven, never guessed. */

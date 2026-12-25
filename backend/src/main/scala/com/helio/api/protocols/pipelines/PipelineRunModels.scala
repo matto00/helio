@@ -99,7 +99,9 @@ final case class TruncatedReadResponse(
     availableRowCount: Option[Long],
     // HEL-1013: `Some(n)` only for a paged read that stopped at the cap; omitted on the wire when absent.
     pagesFetched: Option[Int],
-    rowCap: Int // HEL-1012: the cap this read was held to, always present
+    rowCap: Int, // HEL-1012: the cap this read was held to, always present
+    // HEL-583: `Some(n)` only for a multi-object read that left matching objects out; omitted on the wire when absent.
+    objectsRead: Option[Int] = None
 )
 
 /** The persisted three-state truncation signal on a `PipelineRunRecord` (HEL-873, design.md
