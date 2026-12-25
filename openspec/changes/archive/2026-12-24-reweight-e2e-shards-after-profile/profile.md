@@ -280,7 +280,54 @@ cost is revisited" is answered by this report, which goes to the owner.
 
 ## Indicative after sample
 
-To be appended after the PR opens (task 3.3).
+One PR run with the new table: 51711750686 (PR #1581), printed by `pr-sample.mjs` and `prcheck.mjs`. **Indicative
+only**: it is a single run, it is not on main, and it is not a counting run, because leg 5 failed on attempt 1 and
+passed on its one rerun. The failure was `hel2034-add-source-suite.ts:178`, a layout measurement in the add-source form
+that is a listed flake; this change does not touch that form.
+
+| leg | attempt | result | job | `Run e2e` step | CPU |
+| -- | -- | -- | -- | -- | -- |
+| 1 | 1 | success | 1418 | 1215 | AMD EPYC 9V74 |
+| 2 | 1 | success | 1388 | 1166 | AMD EPYC 7763 |
+| 3 | 1 | success | 1385 | 1154 | AMD EPYC 7763 |
+| 4 | 1 | success | 1225 | 1013 | AMD EPYC 9V74 |
+| 5 | 1 | failure | 1071 | 899 | AMD EPYC 9V74 |
+| 6 | 1 | success | 1227 | 1028 | INTEL XEON PLATINUM 8573C |
+| 7 | 1 | success | 1035 | 871 | AMD EPYC 9V45 |
+| 8 | 1 | success | 1075 | 902 | AMD EPYC 9V74 |
+| 9 | 1 | success | 1076 | 893 | AMD EPYC 9V74 |
+| 10 | 1 | success | 1260 | 1056 | AMD EPYC 7763 |
+| 11 | 1 | success | 1109 | 918 | AMD EPYC 9V74 |
+| 12 | 1 | success | 918 | 766 | AMD EPYC 9V45 |
+| 13 | 1 | success | 1120 | 932 | AMD EPYC 9V74 |
+| 14 | 1 | success | 1072 | 896 | AMD EPYC 9V74 |
+| 5 | 2 | success | 956 | 788 | Intel Xeon 6975P-C |
+
+With leg 5 from attempt 2: mean job 1162, slowest leg 1 at 1418 (AMD EPYC 9V74, 1.22x the mean), legs over 1200 s: 6, slowest step minus mean step 244.
+
+Attempt 1, load against runner:
+
+| leg | corrected load | measured test time / (load x CPU factor) |
+| -- | -- | -- |
+| 1 | 1516 | 1.19 |
+| 2 | 1521 | 1.05 |
+| 3 | 1530 | 1.03 |
+| 4 | 1558 | 1.09 |
+| 5 | 1515 | 0.85 |
+| 6 | 1519 | 1.03 |
+| 7 | 1553 | 1.09 |
+| 8 | 1540 | 0.99 |
+| 9 | 1558 | 0.95 |
+| 10 | 1548 | 0.93 |
+| 11 | 1546 | 0.99 |
+| 12 | 1513 | 0.98 |
+| 13 | 1534 | 1.00 |
+| 14 | 1549 | 0.98 |
+
+- The new weights did their part: the CPU-corrected loads of the 14 legs lie between 1513 and 1558 s, within 3%.
+- The leg times still spread, because of the runners. Leg 1 had an average load on an EPYC 9V74 whose specs all ran about
+  1.2 times slower than usual for that CPU (set B's slowest 9V74 leg was 1.25 times slower). So a slow machine of a fast
+  model can also pass 20 minutes; the projection above covers the EPYC 7763 only.
 
 ## Gaps
 

@@ -23,4 +23,4 @@
 ### Tests
 - [x] 3.1 `node scripts/e2e-shard.selftest.mjs` green (`selftest.txt`). Regenerating a second time gives a byte-identical table.
 - [x] 3.2 After each merge from main: design 8. (No merge was needed before the final gate: main was still c150c80cd.)
-- [ ] 3.3 After the PR opens: append the PR CI leg times and CPUs to `profile.md`, labelled indicative.
+- [x] 3.3 After the PR opens: append the PR CI leg times and CPUs to `profile.md`, labelled indicative.
