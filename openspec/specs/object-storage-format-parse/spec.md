@@ -68,7 +68,8 @@ schema-inference facade consumes, so that inference over the rows needs no per-f
 
 Unsupported formats, malformed content and content over the size bounds SHALL produce a curated, human-readable
 error message suitable for the connector fetch-error envelope. The message SHALL NOT contain an exception class
-name, a stack trace or raw parser internals, and parsing SHALL NOT throw.
+name, a stack trace or raw parser internals, and parsing SHALL NOT throw. A connector that reads several objects as one
+source MAY put the failing object's position in front of the message, and SHALL otherwise forward it unmodified.
 
 #### Scenario: Malformed content per format
 
@@ -79,9 +80,14 @@ name, a stack trace or raw parser internals, and parsing SHALL NOT throw.
 
 #### Scenario: The error reaches the fetch-error envelope
 
-- **WHEN** a connector forwards a parse error from this layer as its schema-inference failure
+- **WHEN** a connector that reads one object forwards a parse error from this layer as its schema-inference failure
 - **THEN** the create response carries it unmodified as `fetchError` with no inferred schema, and the request is not
   a server error
+
+#### Scenario: The error of one of several objects
+
+- **WHEN** the third matched object of a multi-object source does not parse
+- **THEN** `fetchError` is `Object 3 (in name order): ` followed by this layer's message
 
 ### Requirement: Bounded memory
 

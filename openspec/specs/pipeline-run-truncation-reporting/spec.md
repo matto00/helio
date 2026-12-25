@@ -6,7 +6,8 @@ Defines how a pipeline run detects that its source read was capped by the run ro
 ## Requirements
 
 ### Requirement: The run row cap is reported, never silently applied
-A pipeline run SHALL report whether its primary source read was truncated by that source's effective row cap. The cap
+A pipeline run SHALL report whether its primary source read was truncated by that source's effective row cap, or by the
+object bounds of a multi-object read ("Objects left out of a multi-object read are truncation"). The cap
 is a memory bound and remains in force: the default is 1000, and a source may set its own `rowCap` only within the hard
 ceiling defined by the `source-read-limits` capability. Raising a cap changes where truncation happens, never whether
 it is reported.
@@ -22,7 +23,7 @@ A run that was truncated SHALL be distinguishable from a run that was not, at ev
 - **THEN** the run result reports `sourceTruncated: true`, `sourceAvailableRowCount: 3303`, and `sourceRowCount: 1000`
 
 #### Scenario: A source smaller than the cap reports no truncation
-- **WHEN** a pipeline runs over a source containing 250 rows
+- **WHEN** a pipeline runs over a source containing 250 rows, all of which are read
 - **THEN** the run result reports `sourceTruncated: false` and omits `truncationNotice`
 
 #### Scenario: A source exactly at the cap is not reported as truncated
@@ -63,7 +64,7 @@ A connector SHALL report an available-row count only when that count was actuall
 ### Requirement: The truncation notice states the consequence, not just the fact
 When a run was truncated, the run result SHALL carry a human- and agent-readable `truncationNotice` composed server-side. The notice SHALL state how many rows were read, SHALL state the available total when one was measured, SHALL explicitly say the total is not known when none was measured, and SHALL state that results derived from the run describe only the partial population.
 
-Each read's clause SHALL name the row cap that was applied to that read, interpolated from the read's recorded cap rather than a literal, so the message cannot desynchronise from the behaviour. A read truncated at the default cap SHALL produce exactly the wording it produced before per-source caps existed.
+The clause of each read that the row cap cut SHALL name the row cap that was applied to that read, interpolated from the read's recorded cap rather than a literal, so the message cannot desynchronise from the behaviour. A read truncated at the default cap SHALL produce exactly the wording it produced before per-source caps existed. The clause of a read cut by an object bound (its entry carries `objectsRead`) SHALL name those bounds instead, as "Objects left out of a multi-object read are truncation" requires.
 
 A notice that reports truncation without saying how many rows were read does not satisfy this requirement.
 
@@ -78,6 +79,10 @@ A notice that reports truncation without saying how many rows were read does not
 #### Scenario: Notice when the total is unknown
 - **WHEN** a run read 1000 rows from a SQL source proven to have more
 - **THEN** `truncationNotice` names 1000, states that more rows exist and that the total is not known, and does not name any number as the available total
+
+#### Scenario: Notice when objects were left out
+- **WHEN** a run read 200 objects holding 1234 rows from a source that matches 250 objects, with a row cap of 5000
+- **THEN** `truncationNotice` names 200 objects and 1234 rows, says the total is not known, and does not name a row cap
 
 #### Scenario: No notice on a complete run
 - **WHEN** a run was not truncated
@@ -146,7 +151,7 @@ When a source is created and schema inference actually observed more rows than t
 create response SHALL carry a `rowCapNotice` advising that runs over this source will read only the first
 effective-cap rows. This is a forward-looking advisory about run behaviour; source creation itself applies no run row cap.
 
-The observed row count SHALL be carried out of inference on the existing inference result rather than obtained by issuing a second fetch. A connector kind whose inference cannot observe the true row count SHALL report no observed count, and SHALL therefore emit no advisory rather than a guess.
+The observed row count SHALL be carried out of inference on the existing inference result rather than obtained by issuing a second fetch. A connector kind whose inference cannot observe the true row count SHALL report no observed count, and SHALL therefore emit no advisory rather than a guess, with one exception: a `gcs` or `s3` source with `objectMatch` reads for inference exactly what a run reads, so when that read proves that rows (one past the cap) or objects were left out, the create response SHALL carry a `rowCapNotice` that says so and states no total.
 
 #### Scenario: REST creation over a large source advises
 - **WHEN** a REST source with no `rowCap` is created and inference observes 3303 rows
@@ -163,6 +168,10 @@ The observed row count SHALL be carried out of inference on the existing inferen
 #### Scenario: SQL creation emits no advisory
 - **WHEN** a SQL source is created
 - **THEN** the create response carries no `rowCapNotice` — SQL inference samples at most 100 rows and cannot observe the true total
+
+#### Scenario: A multi-object source that leaves something out advises
+- **WHEN** an `s3` source with `objectMatch: prefix` is created over 250 objects, or over objects holding more rows than its cap
+- **THEN** the create response carries a `rowCapNotice` naming the cut that applies and no invented total
 
 ### Requirement: Truncation survives the session that produced it
 A run's truncation facts SHALL be persisted with the run record, not held only in client session state. After the
@@ -256,7 +265,7 @@ on colour alone.
 A run under the cap SHALL show no truncation indication — including for historical rows, which render without a
 truncation warning and equally without any completeness claim.
 
-**Layout scope (HEL-1579).** The paragraphs above and the scenarios below describe the phone layout (at or below 768px, the river view), which is unchanged. On desktop this applies to the header's rows written (with the Partial badge) and to the spine's per-step counts: when the shown counts come from the persisted run and `lastRunTruncated` is true, or from the in-session run and its result is source-truncated, the Steps heading carries the Partial badge and each count's accessible name ends ", partial (row cap reached)".
+**Layout scope (HEL-1579).** The paragraphs above and the scenarios below describe the phone layout (at or below 768px, the river view), which is unchanged. On desktop this applies to the header's rows written (with the Partial badge) and to the spine's per-step counts: when the shown counts come from the persisted run and `lastRunTruncated` is true, or from the in-session run and its result is source-truncated, the Steps heading carries the Partial badge and each count's accessible name ends ", partial (source not fully read)".
 
 #### Scenario: The detail footer marks a partial count after a reload
 - **WHEN** the pipeline detail page is loaded fresh for a pipeline whose last run was truncated
@@ -322,3 +331,21 @@ show nothing beyond what it shows today. The stored source SHALL NOT carry the a
 #### Scenario: A create under the cap shows no advisory
 - **WHEN** a Google Sheets, REST or BigQuery source is created and the create response carries no `rowCapNotice`
 - **THEN** no advisory is shown, and only the existing created confirmation appears
+
+### Requirement: Objects left out of a multi-object read are truncation
+A read of a `gcs` or `s3` source that left matching objects out because of the object-count, total-size or listing bound
+SHALL be reported as a truncated read on every surface that reports the row cap: `sourceTruncated: true`, a
+`truncatedReads` entry carrying `objectsRead` (how many objects were read), and a `truncationNotice` clause that names the
+source, says how many objects and how many rows were read, states the bounds, says that matching objects may have been left
+out and that the total is not known. The clause SHALL NOT blame the row cap. When the row cap also cut the read, the row-cap clause SHALL
+be used and `objectsRead` omitted. The signal SHALL survive in the stored run record; records written before it SHALL still
+decode. A marker driven only by the truncated flag SHALL NOT name the row cap as the cause.
+
+#### Scenario: Objects left out, rows under the cap
+- **WHEN** a run reads a source that matches 250 one-row objects
+- **THEN** the run reports `sourceTruncated: true` with `objectsRead: 200` and a notice about objects, not rows, and the
+  run record read back later reports the same
+
+#### Scenario: Every object read
+- **WHEN** a run reads a source that matches 3 objects under the row cap
+- **THEN** the run reports `sourceTruncated: false`

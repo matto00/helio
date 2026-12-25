@@ -2,7 +2,7 @@
 
 ## Purpose
 Hold one page load's source samples in client memory for the pipeline editor, refreshed only by an explicit action,
-and tell the user plainly what those rows are: an exact static source, an aged live sample, or a 1,000-row prefix.
+and tell the user plainly what those rows are: an exact static source, an aged live sample, or the first rows of a larger source.
 
 ## Requirements
 
@@ -44,11 +44,12 @@ The store SHALL expose each sample as evaluator frames: decoded rows of the eval
 
 Each sampleable root source shown on the pipeline page, in both the desktop spine layout and the phone layout, SHALL
 carry a label and a refresh control with these rules (a root source that is not sampleable for the caller SHALL carry
-neither): a non-static source (`rest_api`, `sql`,
-or a URL-backed file source) SHALL always show "sample · N rows · fetched <age>" when exact or "sample · first 1,000 of
-N rows · fetched <age>" when truncated; any source with more than 1,000 rows, static included, SHALL show "first 1,000
-of N rows" plus the caveat that counts and aggregates describe the sample; only a static source with an exact sample
-SHALL show "Static · N rows". When a truncated live read has no known total, N SHALL read "1,000+".
+neither): a non-static source (any source read from outside on each sample, such as `rest_api`, `sql`, `gcs`, `s3`,
+or a URL-backed file source) SHALL always show "sample · N rows · fetched <age>" when exact or "sample · first R of
+N rows · fetched <age>" when truncated, where R is the number of rows the sample holds (1,000 for a full sample); any
+source with more than 1,000 rows, static included, SHALL show "first 1,000 of N rows" plus the caveat that counts and
+aggregates describe the sample; only a static source with an exact sample SHALL show "Static · N rows". When a truncated
+live read has no known total, N SHALL read R followed by "+" ("1,000+" for a full sample).
 
 #### Scenario: Non-static exact sample
 - **WHEN** a REST source's sample has 412 rows and is not truncated
@@ -57,6 +58,14 @@ SHALL show "Static · N rows". When a truncated live read has no known total, N 
 #### Scenario: Non-static prefix sample
 - **WHEN** a SQL source's sample is truncated with a known total of 12,431
 - **THEN** the label reads "sample · first 1,000 of 12,431 rows · fetched <age>" with the caveat
+
+#### Scenario: A truncated sample holding fewer than 1,000 rows
+- **WHEN** an `s3` prefix source left objects out and its sample holds 200 rows with no known total
+- **THEN** the label reads "sample · first 200 of 200+ rows · fetched <age>" with the caveat
+
+#### Scenario: A row cap below the sample size
+- **WHEN** a REST source with `rowCap: 500` is sampled and the reply holds 3,303 rows
+- **THEN** the label reads "sample · first 500 of 3,303 rows · fetched <age>" with the caveat
 
 #### Scenario: Static source over the cap
 - **WHEN** an uploaded CSV has 12,431 rows
