@@ -170,7 +170,7 @@ The observed row count SHALL be carried out of inference on the existing inferen
 - **THEN** the create response carries no `rowCapNotice` — SQL inference samples at most 100 rows and cannot observe the true total
 
 #### Scenario: A multi-object source that leaves something out advises
-- **WHEN** an `s3` source with `objectMatch: prefix` is created over 250 objects, or over objects holding more rows than its cap
+- **WHEN** an `s3` source with `objectMatch: prefix` and no `refreshMode` is created over 250 objects, or over objects holding more rows than its cap
 - **THEN** the create response carries a `rowCapNotice` naming the cut that applies and no invented total
 
 ### Requirement: Truncation survives the session that produced it
@@ -342,10 +342,14 @@ be used and `objectsRead` omitted. The signal SHALL survive in the stored run re
 decode. A marker driven only by the truncated flag SHALL NOT name the row cap as the cause.
 
 #### Scenario: Objects left out, rows under the cap
-- **WHEN** a run reads a source that matches 250 one-row objects
+- **WHEN** a run reads a source without `refreshMode: newest` that matches 250 one-row objects
 - **THEN** the run reports `sourceTruncated: true` with `objectsRead: 200` and a notice about objects, not rows, and the
   run record read back later reports the same
 
 #### Scenario: Every object read
 - **WHEN** a run reads a source that matches 3 objects under the row cap
 - **THEN** the run reports `sourceTruncated: false`
+
+#### Scenario: A newest source leaves nothing out
+- **WHEN** a run reads a `refreshMode: newest` source whose prefix matches 250 objects, the newest under the row cap
+- **THEN** the run reports `sourceTruncated: false` and no `objectsRead`

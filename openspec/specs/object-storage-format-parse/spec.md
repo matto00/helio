@@ -69,7 +69,8 @@ schema-inference facade consumes, so that inference over the rows needs no per-f
 Unsupported formats, malformed content and content over the size bounds SHALL produce a curated, human-readable
 error message suitable for the connector fetch-error envelope. The message SHALL NOT contain an exception class
 name, a stack trace or raw parser internals, and parsing SHALL NOT throw. A connector that reads several objects as one
-source MAY put the failing object's position in front of the message, and SHALL otherwise forward it unmodified.
+source, or the newest of several, MAY put the failing object's position, or that it is the newest object, in front of the
+message, and SHALL otherwise forward it unmodified.
 
 #### Scenario: Malformed content per format
 
