@@ -1,0 +1,7 @@
+- `.github/workflows/ci.yml` — backend job runs five legs (`shard`, `max-parallel`, selftest on leg 4) and comments; one e2e-job comment's job sum
+- `backend/project/test-suite-weights.tsv` — regenerated from five green main runs, plus 27 rows for suites not yet on main
+- `backend/project/extract-fresh-junit.py` — docstring no longer names a leg count
+- `scripts/check-ci-backend-selftest-leg.mjs` — also fails when `max-parallel` differs from the leg count
+- `scripts/check-ci-backend-selftest-leg.selftest.mjs` — max-parallel cases and five-leg anchors
+- `MISTAKES.md` — five backend legs, 19 parallel jobs, ~1/5 of the suites
+- `openspec/changes/five-balanced-backend-legs/` — planning files and evidence (profile, regeneration, red and green proofs)
