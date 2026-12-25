@@ -1,16 +1,25 @@
 package com.helio.domain.connectors
 
+import java.time.Instant
 import scala.concurrent.Future
+import scala.util.Try
 
 /** HEL-583 D3: the listing half of the object-storage seam, what a prefix or glob source needs from a vendor. One key load and one token exchange
  *  serve the whole read. */
 
 /** One listed object. `version` pins its read (a GCS generation, an S3 ETag); `readBound` is the most bytes its content can be: the listed size, or
- *  [[ObjectRef.UnknownBound]] where the store may decompress it on the way (GCS with a `contentEncoding`). */
-final case class ObjectRef(key: String, size: Long, version: String, readBound: Long)
+ *  [[ObjectRef.UnknownBound]] where the store may decompress it on the way (GCS with a `contentEncoding`). `written` is when its content was written
+ *  (GCS `timeCreated`, S3 `LastModified`), `None` when the store gave no valid time (HEL-587 D3). */
+final case class ObjectRef(key: String, size: Long, version: String, readBound: Long, written: Option[Instant] = None)
 
 object ObjectRef {
   val UnknownBound: Long = Long.MaxValue
+
+  /** The one accepted form: UTC with `Z`, an optional fraction of 1 to 9 digits, and a real date and time of day. */
+  private val UtcTime = """[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]{1,9})?Z""".r
+
+  def writeTime(text: String): Option[Instant] =
+    if (UtcTime.pattern.matcher(text).matches()) Try(Instant.parse(text)).toOption else None
 }
 
 /** One page of a listing, in the store's own order. */

@@ -1,7 +1,7 @@
 # gcs-source-connector Specification
 
 ## Purpose
-A `gcs` data source reads one object, or every object under a prefix or matching a glob (`multi-object-storage-read`),
+A `gcs` data source reads one object, every object under a prefix or matching a glob (`multi-object-storage-read`), or only the newest of those (`object-storage-refresh-mode`),
 from a user's own Google Cloud Storage bucket with the service-account key the user supplied, turns it into rows through the object-format parse layer, and is off unless the `gcsSource` flag is on.
 
 ## Requirements

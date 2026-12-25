@@ -16,10 +16,15 @@ final case class CsvPreviewResponse(headers: Vector[String], rows: Vector[Vector
 /** `GET /api/data-sources/csv-limits`: the backend's CSV caps, so clients derive their pre-checks from the
  *  one source of truth ([[com.helio.services.sources.CsvLimits]]) instead of hard-coding a copy. */
 final case class CsvLimitsResponse(maxBytes: Long, maxRows: Long, maxCells: Long)
+/** `newestObject` (HEL-587): set only for the preview of a `newest` object source, which its owner alone may ask for; omitted when `None`. */
 final case class PreviewSourceResponse(
     rows: Vector[JsValue],
-    evaluationErrors: Vector[String] = Vector.empty
+    evaluationErrors: Vector[String] = Vector.empty,
+    newestObject: Option[NewestObjectResponse] = None
 )
+
+/** The object a preview read, and when its content was written (ISO 8601, UTC). */
+final case class NewestObjectResponse(key: String, writtenAt: String)
 
 
 final case class CsvSourceConfigPayload(path: String, sourceUrl: Option[String] = None)

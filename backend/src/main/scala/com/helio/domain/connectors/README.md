@@ -72,7 +72,7 @@ With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matchin
   matched over the whole key by code point. Bit-parallel, one pass per key, never a regex. The text before the first wildcard is the list prefix.
 - **Selection** (`ObjectSelection`): keys ending `/` and zero-byte objects are skipped; listed keys must ascend in UTF-8 byte order (an S3
   directory bucket does not, and is refused); at most 200 objects, 64 MiB of listed sizes and 10 pages of 1,000 names. Format, size and key shape
-  of every selected object are checked before any content is read. This object is the seam for another selection mode (HEL-587, newest object).
+  of every selected object are checked before any content is read. A `newest` source selects differently (below).
 - **Reading** (`ObjectUnionRead`): consecutive objects in groups of at most 8 whose bounds sum to no more than one single-object read (a GCS
   object with a `contentEncoding` reads alone), fetched together and parsed in order. The outcome is that of reading them one by one and stopping at
   the row cap. Kept rows are charged to the rows pool and bounded at 192 MB.
@@ -80,6 +80,31 @@ With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matchin
   where `SchemaInferenceEngine.join` joins them.
 - **Time.** The 15 s total is unchanged. About 200 small CSV or JSON objects fit; a Parquet object starts one child JVM each, so perhaps 10 to 15
   small files fit, after which the timeout message says to match fewer objects.
+
+### What a refresh or run reads again (HEL-587)
+
+A config's `refreshMode` says it. Absent or `same` (stored as absent): the configured object, or every matching object, is read again.
+`newest` (only with `objectMatch`): exactly one object is read, the newest match. There is no schedule and no edit of the mode here: a config
+edit is refused for these kinds, so the mode is chosen when the source is created.
+
+- **The rule.** Newest is the latest time the object's content was written (GCS `timeCreated`, not `updated`, which also moves on a metadata
+  change; S3 `LastModified`, which has one-second resolution). Of equal times, the key last in UTF-8 byte order. Time and not name, because
+  names do not sort by date in general (`export-9` against `export-10`). Connection test, infer, create, refresh, preview, sample and run all
+  pick by it.
+- **Cases.** Uploading an old file again, or copying an object onto itself, makes it the newest (back-fill under another prefix). An S3
+  multipart upload is timed at its start. Keys ending `/` and zero-byte objects never count, so an export that lands empty leaves the previous
+  file as the newest. If the newest match has an unknown extension with no `format`, is over the size cap, is refused or changed after the
+  listing, the read fails: the next-newest is never taken.
+- **Bound.** The whole listing is examined. If the tenth page still names another, the read fails and asks for a narrower prefix (a newer file
+  might be on a page not read); so does a counted match with no valid write time. The union's 200-object and 64 MiB bounds do not apply, and
+  nothing is ever reported as "left out".
+- **Which file was read.** `GET /api/sources/:id/preview` returns `newestObject` (`key`, `writtenAt`) to the source's owner. Error texts, run
+  records, samples and logs do not name it.
+- **Changing columns.** A run reads the newest file as it is; the source's stored schema follows at the next refresh. A step that names a
+  column the new file lacks behaves as for any other source whose columns change (a select drops it silently).
+- **Boundary with incremental sync.** Every read is a full reload that replaces. `newest` keeps no marker of what it read and appends nothing;
+  files that land between two reads are never seen. `supportsIncremental` stays false. Append (HEL-428, HEL-606) is its own setting, not a third
+  `refreshMode`, and must refuse a source with `newest`.
 
 | Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

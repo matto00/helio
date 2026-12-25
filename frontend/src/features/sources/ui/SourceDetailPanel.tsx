@@ -2,16 +2,14 @@ import { Pencil } from "lucide-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 
 import "./SourceDetailPanel.css";
-import { fetchCsvPreview, fetchRestPreview } from "../services/dataSourceService";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
-import type { DataSource, DataSourceKind } from "../types/dataSource";
+import type { DataSource } from "../types/dataSource";
 import { InlineError } from "../../../shared/chrome/InlineError";
-import {
-  classifyRequestError,
-  type RequestErrorKind,
-} from "../../../services/classifyRequestError";
 import { DataGrid, TextField } from "../../../shared/ui/index";
+import { useSourcePreview } from "../hooks/useSourcePreview";
+import { labelForKind } from "../utils/labelForKind";
+import { NewestObjectLine } from "./NewestObjectLine";
 import { SchemaFieldViewer } from "../../../shared/ui/SchemaFieldViewer";
 import { EmptySchemaAffordance } from "./EmptySchemaAffordance";
 import { SourcePreviewSkeleton } from "./SourcePreviewSkeleton";
@@ -29,46 +27,19 @@ interface SourceDetailPanelProps {
   source: DataSource;
 }
 
-function labelForKind(kind: DataSourceKind): string {
-  switch (kind) {
-    case "rest_api":
-      return "REST API";
-    case "csv":
-      return "CSV";
-    case "dataset":
-      return "Static";
-    case "sql":
-      return "SQL";
-    case "text":
-      return "Text/Markdown";
-    case "pdf":
-      return "PDF";
-    case "image":
-      return "Image";
-    case "bigquery":
-      return "BigQuery";
-    case "gcs":
-      return "Cloud Storage";
-    case "s3":
-      return "Amazon S3";
-  }
-}
-
 export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
   const dispatch = useAppDispatch();
   const now = useNow(60_000);
-  const [previewRows, setPreviewRows] = useState<Record<string, unknown>[] | null>(null);
-  const [previewHeaders, setPreviewHeaders] = useState<string[] | undefined>(undefined);
-  const [isLoading, setIsLoading] = useState(false);
-  // D5a — split from a single `error` state: `previewError` is a real,
-  // retryable fetch failure (the `catch` below); `previewUnsupported` is the
-  // deterministic "Preview is not supported for <kind> sources" capability
-  // message, which is not a failure at all and must never carry Retry (a
-  // Retry button that can never succeed is exactly the retry-spam the
-  // ticket's AC forbids).
-  const [previewError, setPreviewError] = useState<string | null>(null);
-  const [previewErrorKind, setPreviewErrorKind] = useState<RequestErrorKind | null>(null);
-  const [previewUnsupported, setPreviewUnsupported] = useState<string | null>(null);
+  const {
+    rows: previewRows,
+    headers: previewHeaders,
+    newestObject,
+    isLoading,
+    error: previewError,
+    errorKind: previewErrorKind,
+    unsupported: previewUnsupported,
+    load: handlePreview,
+  } = useSourcePreview(source);
 
   // F-070: rename exists end-to-end in state/API (`updateSource`) but had no
   // UI trigger anywhere in this feature. Wired here rather than on the
@@ -86,12 +57,14 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
 
   // Selecting a different source while mid-rename must not leave a stale
   // edit open (and definitely must not later commit the wrong source's
-  // typed value).
-  useEffect(() => {
+  // typed value). Adjusted during render, so the next source never paints with them.
+  const [renameSourceId, setRenameSourceId] = useState(source.id);
+  if (renameSourceId !== source.id) {
+    setRenameSourceId(source.id);
     setIsRenaming(false);
     setRenameError(null);
     setIsEditingSettings(false);
-  }, [source.id]);
+  }
 
   useEffect(() => {
     if (isRenaming && renameStatus === "idle") {
@@ -143,40 +116,6 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
     } else if (event.key === "Escape") {
       event.preventDefault();
       cancelRename();
-    }
-  }
-
-  async function handlePreview() {
-    setIsLoading(true);
-    setPreviewError(null);
-    setPreviewErrorKind(null);
-    setPreviewUnsupported(null);
-    try {
-      if (source.type === "csv" || source.type === "dataset") {
-        const result = await fetchCsvPreview(source.id, 25);
-        setPreviewHeaders(result.headers);
-        setPreviewRows(
-          result.rows.map((row) =>
-            Object.fromEntries(result.headers.map((h, i) => [h, row[i] ?? null])),
-          ),
-        );
-      } else if (source.type === "rest_api") {
-        const result = await fetchRestPreview(source.id);
-        setPreviewHeaders(undefined);
-        setPreviewRows(result.rows);
-      } else {
-        // Deterministic capability limitation, not a caught error — never
-        // run through classifyRequestError, never Retry-eligible.
-        setPreviewUnsupported(`Preview is not supported for ${labelForKind(source.type)} sources.`);
-        setPreviewRows(null);
-      }
-    } catch (err) {
-      const classified = classifyRequestError(err, "Failed to fetch preview.");
-      setPreviewError(classified.message);
-      setPreviewErrorKind(classified.kind);
-      setPreviewRows(null);
-    } finally {
-      setIsLoading(false);
     }
   }
 
@@ -348,7 +287,10 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
       ) : (
         <section className="source-detail-panel__preview" aria-label="Preview">
           <h4 className="eyebrow source-detail-panel__section-title">Preview</h4>
-          {/* D5a — mutually exclusive (both clear together in handlePreview):
+          {newestObject && previewRows !== null ? (
+            <NewestObjectLine objectKey={newestObject.key} writtenAt={newestObject.writtenAt} />
+          ) : null}
+          {/* D5a — mutually exclusive (both clear together in useSourcePreview):
               previewUnsupported is a deterministic capability limitation and
               never gets a Retry action; previewError is a real, retryable
               fetch failure. */}

@@ -19,7 +19,13 @@ import { rowCapNoticeToast } from "../../utils/rowCapNoticeToast";
 import type { BrandFormProps } from "../brandForms";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import { FORMAT_OPTIONS } from "./objectFormatOptions";
-import { ObjectPathFields, missingPathMessage, type FilesToRead } from "./ObjectPathFields";
+import {
+  ObjectPathFields,
+  fileChoiceConfig,
+  missingPathMessage,
+  type FilesToRead,
+  type ReadWhich,
+} from "./ObjectPathFields";
 
 // Cloud Storage bucket names: lowercase letters, digits, dashes, underscores and dots, starting and ending with a letter or digit, 3 to 222
 // characters (a name with no dot is at most 63; the server applies the exact rule, this only saves the round trip for an obvious typo).
@@ -48,6 +54,7 @@ export function GcsSourceForm({
   const [bucket, setBucket] = useState("");
   const [objectKey, setObjectKey] = useState("");
   const [filesToRead, setFilesToRead] = useState<FilesToRead>("");
+  const [readWhich, setReadWhich] = useState<ReadWhich>("");
   const [format, setFormat] = useState("");
   const [rowCap, setRowCap] = useState("");
   const [serviceAccountKey, setServiceAccountKey] = useState("");
@@ -97,7 +104,7 @@ export function GcsSourceForm({
     return {
       bucket: bucket.trim(),
       objectKey: objectKey.trim(),
-      ...(filesToRead ? { objectMatch: filesToRead } : {}),
+      ...fileChoiceConfig(filesToRead, readWhich),
       serviceAccountKey,
       ...(format ? { format: format as GcsSourceConfigBody["format"] } : {}),
       ...(rowCap.trim() && Number.isInteger(cap) && cap > 0 ? { rowCap: cap } : {}),
@@ -187,6 +194,8 @@ export function GcsSourceForm({
           setFilesToRead(value);
           setObjectKeyError(null);
         }}
+        readWhich={readWhich}
+        onReadWhichChange={setReadWhich}
         objectKey={objectKey}
         onObjectKeyChange={(value) => {
           setObjectKey(value);

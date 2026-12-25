@@ -73,6 +73,7 @@ object S3ConnectorDriver {
     else if (!validRegion(config.region)) Left("Invalid region: use lowercase letters, digits and '-' (for example us-east-1)")
     else
       config.endpoint.fold[Either[String, Unit]](Right(()))(e => validateEndpoint(e).map(_ => ()))
+        .flatMap(_ => ObjectRefreshMode.validate(config.refreshMode, config.objectMatch))
         .flatMap(_ => ObjectMatch.validateFormat(config.objectMatch, config.format, config.objectKey))
 }
 
@@ -133,7 +134,9 @@ class S3ConnectorDriver(
       objectMatch = ObjectMatch.parse(config.objectMatch).toOption.flatten,
       rowCap = config.rowCap,
       listRefused = MultiObjectMessages.S3ListRefused,
-      keyReadable = validKey
+      keyReadable = validKey,
+      // An unknown value never gets this far: `validation` above refuses it before any request.
+      refreshMode = ObjectRefreshMode.parse(config.refreshMode).getOrElse(ObjectRefreshMode.Same)
     )
 
   /** The connection test before a source exists, the key from the create request: open and HEAD only (proves the key, the permission and the object). */

@@ -1,0 +1,2858 @@
+FAIL src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx
+  ● the gcs form's newest choice › starts at all matching files and states the rule when the newest is chosen
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Of these, read"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Bucket":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-bucket"[39m
+        [33mplaceholder[39m=[32m"my-company-data"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Prefix":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-object"[39m
+        [33mplaceholder[39m=[32m"exports/2026/"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Service account key (JSON)":
+      [36m<textarea[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+        [33mid[39m=[32m"gcs-key"[39m
+        [33mplaceholder[39m=[32m"Paste the key file's contents, or choose the file below"[39m
+        [33mrows[39m=[32m"4"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Files to read":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_a_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"gcs-files"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Format (optional)":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_d_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"gcs-format"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-row-cap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"gcs-source-form"[39m
+          [33mid[39m=[32m"gcs-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-bucket"[39m
+            [36m>[39m
+              [0mBucket[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-bucket"[39m
+              [33mplaceholder[39m=[32m"my-company-data"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-files"[39m
+            [36m>[39m
+              [0mFiles to read[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_a_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"gcs-files"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mAll files under a prefix[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-object"[39m
+            [36m>[39m
+              [0mPrefix[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-object"[39m
+              [33mplaceholder[39m=[32m"exports/2026/"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mEvery file whose path starts with this is read. The key also needs storage.objects.list to list the bucket.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-format"[39m
+            [36m>[39m
+              [0mFormat (optional)[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_d_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"gcs-format"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mDetect from the file extension[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-row-cap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-row-cap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-key"[39m
+            [36m>[39m
+              [0mService account key (JSON)[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"gcs-key"[39m
+              [33mplaceholder[39m=[32m"Paste the key file's contents, or choose the file below"[39m
+              [33mrows[39m=[32m"4"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+            [36m/>[39m
+            [36m<input[39m
+              [33maccept[39m=[32m".json,application/json"[39m
+              [33maria-label[39m=[32m"Service account key file"[39m
+              [33mclass[39m=[32m"add-source-modal__input"[39m
+              [33mtype[39m=[32m"file"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mGrant the service account read access to this bucket (Storage Object Viewer). The key is stored encrypted and is never shown again. Helio requests the read-only scope and uses only this key.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      72 |     renderWithStore(<Form {...props(id)} />);
+      73 |     choose("Files to read", "All files under a prefix");
+    > 74 |     expect(screen.getByRole("combobox", { name: "Of these, read" })).toHaveTextContent(
+         |                   ^
+      75 |       "All matching files",
+      76 |     );
+      77 |     choose("Format (optional)", "Parquet");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:74:19)
+
+  ● the s3 form's newest choice › starts at all matching files and states the rule when the newest is chosen
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Of these, read"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Bucket":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-bucket"[39m
+        [33mplaceholder[39m=[32m"my-company-data"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Prefix":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-object"[39m
+        [33mplaceholder[39m=[32m"exports/2026/"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Region":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-region"[39m
+        [33mplaceholder[39m=[32m"us-east-1"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Endpoint (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-endpoint"[39m
+        [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Access key ID":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-key-id"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Files to read":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_t_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-files"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Format (optional)":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_12_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-format"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-row-cap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"s3-source-form"[39m
+          [33mid[39m=[32m"s3-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-bucket"[39m
+            [36m>[39m
+              [0mBucket[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-bucket"[39m
+              [33mplaceholder[39m=[32m"my-company-data"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-files"[39m
+            [36m>[39m
+              [0mFiles to read[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_t_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-files"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mAll files under a prefix[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-object"[39m
+            [36m>[39m
+              [0mPrefix[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-object"[39m
+              [33mplaceholder[39m=[32m"exports/2026/"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mEvery file whose path starts with this is read. The key also needs s3:ListBucket to list the bucket.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-region"[39m
+            [36m>[39m
+              [0mRegion[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-region"[39m
+              [33mplaceholder[39m=[32m"us-east-1"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-endpoint"[39m
+              [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mOnly for an S3-compatible service (https). Left empty, Amazon's own address for the region is used.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-format"[39m
+            [36m>[39m
+              [0mFormat (optional)[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_12_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-format"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mDetect from the file extension[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-row-cap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-row-cap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-key-id"[39m
+            [36m>[39m
+              [0mAccess key ID[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-key-id"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mGive the key read access to this bucket (s3:GetObject). Helio uses only this key; the key is stored encrypted and is never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-secret"[39m
+            [36m>[39m
+              [0mSecret access key[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"new-password"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-secret"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"password"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      72 |     renderWithStore(<Form {...props(id)} />);
+      73 |     choose("Files to read", "All files under a prefix");
+    > 74 |     expect(screen.getByRole("combobox", { name: "Of these, read" })).toHaveTextContent(
+         |                   ^
+      75 |       "All matching files",
+      76 |     );
+      77 |     choose("Format (optional)", "Parquet");
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:74:19)
+
+  ● what the forms send › sends refreshMode for the newest of a prefix
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Of these, read"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Bucket":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-bucket"[39m
+        [33mplaceholder[39m=[32m"my-company-data"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"my-bucket"[39m
+      [36m/>[39m
+
+      Name "Prefix":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-object"[39m
+        [33mplaceholder[39m=[32m"exports/2026/"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Region":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-region"[39m
+        [33mplaceholder[39m=[32m"us-east-1"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"us-east-1"[39m
+      [36m/>[39m
+
+      Name "Endpoint (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-endpoint"[39m
+        [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Access key ID":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-key-id"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"AKIAIOSFODNN7EXAMPLE"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Files to read":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_18_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-files"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Format (optional)":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1d_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-format"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-row-cap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"s3-source-form"[39m
+          [33mid[39m=[32m"s3-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-bucket"[39m
+            [36m>[39m
+              [0mBucket[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-bucket"[39m
+              [33mplaceholder[39m=[32m"my-company-data"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"my-bucket"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-files"[39m
+            [36m>[39m
+              [0mFiles to read[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_18_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-files"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mAll files under a prefix[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-object"[39m
+            [36m>[39m
+              [0mPrefix[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-object"[39m
+              [33mplaceholder[39m=[32m"exports/2026/"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mEvery file whose path starts with this is read. The key also needs s3:ListBucket to list the bucket.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-region"[39m
+            [36m>[39m
+              [0mRegion[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-region"[39m
+              [33mplaceholder[39m=[32m"us-east-1"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"us-east-1"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-endpoint"[39m
+              [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mOnly for an S3-compatible service (https). Left empty, Amazon's own address for the region is used.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-format"[39m
+            [36m>[39m
+              [0mFormat (optional)[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1d_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-format"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mDetect from the file extension[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-row-cap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-row-cap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-key-id"[39m
+            [36m>[39m
+              [0mAccess key ID[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-key-id"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"AKIAIOSFODNN7EXAMPLE"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mGive the key read access to this bucket (s3:GetObject). Helio uses only this key; the key is stored encrypted and is never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-secret"[39m
+            [36m>[39m
+              [0mSecret access key[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"new-password"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-secret"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"password"[39m
+              [33mvalue[39m=[32m"example-secret"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      39 |
+      40 | function choose(select: string, option: string) {
+    > 41 |   fireEvent.click(screen.getByRole("combobox", { name: select }));
+         |                          ^
+      42 |   fireEvent.click(screen.getByRole("option", { name: option }));
+      43 | }
+      44 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at choose (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:41:26)
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:97:5)
+
+  ● what the forms send › sends the newest choice from the Cloud Storage form
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Of these, read"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Bucket":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-bucket"[39m
+        [33mplaceholder[39m=[32m"my-company-data"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"my-bucket"[39m
+      [36m/>[39m
+
+      Name "Pattern":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-object"[39m
+        [33mplaceholder[39m=[32m"exports/*.csv"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Service account key (JSON)":
+      [36m<textarea[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+        [33mid[39m=[32m"gcs-key"[39m
+        [33mplaceholder[39m=[32m"Paste the key file's contents, or choose the file below"[39m
+        [33mrows[39m=[32m"4"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Files to read":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1j_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"gcs-files"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Format (optional)":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1m_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"gcs-format"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"gcs-row-cap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"gcs-source-form"[39m
+          [33mid[39m=[32m"gcs-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-bucket"[39m
+            [36m>[39m
+              [0mBucket[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-bucket"[39m
+              [33mplaceholder[39m=[32m"my-company-data"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"my-bucket"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-files"[39m
+            [36m>[39m
+              [0mFiles to read[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1j_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"gcs-files"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mFiles matching a pattern[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-object"[39m
+            [36m>[39m
+              [0mPattern[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-object"[39m
+              [33mplaceholder[39m=[32m"exports/*.csv"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0m* matches within a folder, ** across folders, ? one character. The key also needs storage.objects.list to list the bucket.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-format"[39m
+            [36m>[39m
+              [0mFormat (optional)[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1m_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"gcs-format"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mDetect from the file extension[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-row-cap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"gcs-row-cap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"gcs-key"[39m
+            [36m>[39m
+              [0mService account key (JSON)[0m
+            [36m</label>[39m
+            [36m<textarea[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-textarea ui-input--mono"[39m
+              [33mid[39m=[32m"gcs-key"[39m
+              [33mplaceholder[39m=[32m"Paste the key file's contents, or choose the file below"[39m
+              [33mrows[39m=[32m"4"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+            [36m>[39m
+              [0m{}[0m
+            [36m</textarea>[39m
+            [36m<input[39m
+              [33maccept[39m=[32m".json,application/json"[39m
+              [33maria-label[39m=[32m"Service account key file"[39m
+              [33mclass[39m=[32m"add-source-modal__input"[39m
+              [33mtype[39m=[32m"file"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mGrant the service account read access to this bucket (Storage Object Viewer). The key is stored encrypted and is never shown again. Helio requests the read-only scope and uses only this key.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      39 |
+      40 | function choose(select: string, option: string) {
+    > 41 |   fireEvent.click(screen.getByRole("combobox", { name: select }));
+         |                          ^
+      42 |   fireEvent.click(screen.getByRole("option", { name: option }));
+      43 | }
+      44 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at choose (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:41:26)
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:112:5)
+
+  ● what the forms send › sends no refreshMode for all matching files, nor after going back to one file
+
+    TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "Of these, read"
+
+    Here are the accessible roles:
+
+      textbox:
+
+      Name "Bucket":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-bucket"[39m
+        [33mplaceholder[39m=[32m"my-company-data"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"my-bucket"[39m
+      [36m/>[39m
+
+      Name "Prefix":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-object"[39m
+        [33mplaceholder[39m=[32m"exports/2026/"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Region":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-region"[39m
+        [33mplaceholder[39m=[32m"us-east-1"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"us-east-1"[39m
+      [36m/>[39m
+
+      Name "Endpoint (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-endpoint"[39m
+        [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      Name "Access key ID":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-key-id"[39m
+        [33mspellcheck[39m=[32m"false"[39m
+        [33mtype[39m=[32m"text"[39m
+        [33mvalue[39m=[32m"AKIAIOSFODNN7EXAMPLE"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      combobox:
+
+      Name "Files to read":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_1r_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-files"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Format (optional)":
+      [36m<button[39m
+        [33maria-controls[39m=[32m"_r_20_-listbox"[39m
+        [33maria-expanded[39m=[32m"false"[39m
+        [33maria-haspopup[39m=[32m"listbox"[39m
+        [33mclass[39m=[32m"ui-select__trigger"[39m
+        [33mid[39m=[32m"s3-format"[39m
+        [33mrole[39m=[32m"combobox"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      paragraph:
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      Name "":
+      [36m<p[39m
+        [33mclass[39m=[32m"ui-form-field__hint"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      spinbutton:
+
+      Name "Row cap (optional)":
+      [36m<input[39m
+        [33mautocomplete[39m=[32m"off"[39m
+        [33mclass[39m=[32m"ui-input"[39m
+        [33mid[39m=[32m"s3-row-cap"[39m
+        [33mmin[39m=[32m"1"[39m
+        [33mtype[39m=[32m"number"[39m
+        [33mvalue[39m=[32m""[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+      button:
+
+      Name "Cancel":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Test connection":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m/>[39m
+
+      Name "Create source":
+      [36m<button[39m
+        [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+        [33mtype[39m=[32m"submit"[39m
+      [36m/>[39m
+
+      --------------------------------------------------
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<form[39m
+          [33mclass[39m=[32m"s3-source-form"[39m
+          [33mid[39m=[32m"s3-form"[39m
+          [33mnovalidate[39m=[32m""[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-bucket"[39m
+            [36m>[39m
+              [0mBucket[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-bucket"[39m
+              [33mplaceholder[39m=[32m"my-company-data"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"my-bucket"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-files"[39m
+            [36m>[39m
+              [0mFiles to read[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_1r_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-files"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mAll files under a prefix[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-object"[39m
+            [36m>[39m
+              [0mPrefix[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-object"[39m
+              [33mplaceholder[39m=[32m"exports/2026/"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mEvery file whose path starts with this is read. The key also needs s3:ListBucket to list the bucket.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-region"[39m
+            [36m>[39m
+              [0mRegion[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-region"[39m
+              [33mplaceholder[39m=[32m"us-east-1"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"us-east-1"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-endpoint"[39m
+            [36m>[39m
+              [0mEndpoint (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-endpoint"[39m
+              [33mplaceholder[39m=[32m"https://minio.example.com"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mOnly for an S3-compatible service (https). Left empty, Amazon's own address for the region is used.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-format"[39m
+            [36m>[39m
+              [0mFormat (optional)[0m
+            [36m</label>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-select"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"_r_20_-listbox"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-haspopup[39m=[32m"listbox"[39m
+                [33mclass[39m=[32m"ui-select__trigger"[39m
+                [33mid[39m=[32m"s3-format"[39m
+                [33mrole[39m=[32m"combobox"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                [36m>[39m
+                  [0mDetect from the file extension[0m
+                [36m</span>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-row-cap"[39m
+            [36m>[39m
+              [0mRow cap (optional)[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-row-cap"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m""[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mThe most rows a run reads. Left empty, the server's limit applies.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-key-id"[39m
+            [36m>[39m
+              [0mAccess key ID[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"off"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-key-id"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"text"[39m
+              [33mvalue[39m=[32m"AKIAIOSFODNN7EXAMPLE"[39m
+            [36m/>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-form-field__hint"[39m
+            [36m>[39m
+              [0mGive the key read access to this bucket (s3:GetObject). Helio uses only this key; the key is stored encrypted and is never shown again.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"ui-form-field"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"ui-form-field__label"[39m
+              [33mfor[39m=[32m"s3-secret"[39m
+            [36m>[39m
+              [0mSecret access key[0m
+            [36m</label>[39m
+            [36m<input[39m
+              [33mautocomplete[39m=[32m"new-password"[39m
+              [33mclass[39m=[32m"ui-input"[39m
+              [33mid[39m=[32m"s3-secret"[39m
+              [33mspellcheck[39m=[32m"false"[39m
+              [33mtype[39m=[32m"password"[39m
+              [33mvalue[39m=[32m"example-secret"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"add-source-modal__actions add-source-modal__wrap"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mCancel[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"test-connection-affordance"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"test-connection-affordance__row"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mTest connection[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"submit"[39m
+            [36m>[39m
+              [0mCreate source[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</form>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      39 |
+      40 | function choose(select: string, option: string) {
+    > 41 |   fireEvent.click(screen.getByRole("combobox", { name: select }));
+         |                          ^
+      42 |   fireEvent.click(screen.getByRole("option", { name: option }));
+      43 | }
+      44 |
+
+      at Object.getElementError (node_modules/@testing-library/dom/dist/config.js:37:19)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+      at node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+      at node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+      at choose (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:41:26)
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:126:5)
+
+  ● objectLocationText for a newest source › says the newest file is read
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "s3://b/exports/ (newest file under this prefix)"
+    Received: "s3://b/exports/ (all files under this prefix)"
+
+      138 |
+      139 |   it("says the newest file is read", () => {
+    > 140 |     expect(objectLocationText("s3", { ...config, objectMatch: "prefix" })).toBe(
+          |                                                                            ^
+      141 |       "s3://b/exports/ (newest file under this prefix)",
+      142 |     );
+      143 |     expect(objectLocationText("gs", { ...config, objectMatch: "glob" })).toBe(
+
+      at Object.<anonymous> (src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx:140:76)
+
+FAIL src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx (9.835 s)
+  ● previewing a newest s3 source › shows the rows and the file they came from
+
+    Unable to find an element with the text: Read exports/2026-12-24.csv, written 12/23/2026, 10:00:00 PM. The next run picks the newest file again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Daily export"[39m
+              [36m>[39m
+                [0mDaily export[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Daily export"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mAmazon S3[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type source-detail-panel__type--location"[39m
+              [36m>[39m
+                [0ms3://my-bucket/exports/ (all files under this prefix) · eu-west-1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Amazon S3 sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      73 |     renderWithStore(<SourceDetailPanel source={source} />);
+      74 |     preview();
+    > 75 |     expect(await screen.findByText(line)).toBeInTheDocument();
+         |                         ^
+      76 |     expect(previewMock).toHaveBeenCalledWith(source.id);
+      77 |     expect(screen.getByRole("columnheader", { name: /id/ })).toBeInTheDocument();
+      78 |     expect(screen.queryByText(/Preview is not supported/)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx:75:25)
+
+  ● previewing a newest gcs source › shows the rows and the file they came from
+
+    Unable to find an element with the text: Read exports/2026-12-24.csv, written 12/23/2026, 10:00:00 PM. The next run picks the newest file again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Orders bucket"[39m
+              [36m>[39m
+                [0mOrders bucket[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Orders bucket"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mCloud Storage[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type source-detail-panel__type--location"[39m
+              [36m>[39m
+                [0mgs://my-bucket/exports/ (all files under this prefix) · Service account: sa@my-project.iam.gserviceaccount.com[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Cloud Storage sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      73 |     renderWithStore(<SourceDetailPanel source={source} />);
+      74 |     preview();
+    > 75 |     expect(await screen.findByText(line)).toBeInTheDocument();
+         |                         ^
+      76 |     expect(previewMock).toHaveBeenCalledWith(source.id);
+      77 |     expect(screen.getByRole("columnheader", { name: /id/ })).toBeInTheDocument();
+      78 |     expect(screen.queryByText(/Preview is not supported/)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx:75:25)
+
+  ● the newest file line › is absent for a preview that names no file
+
+    Unable to find role="columnheader" and name `/id/`
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Daily export"[39m
+              [36m>[39m
+                [0mDaily export[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Daily export"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mAmazon S3[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type source-detail-panel__type--location"[39m
+              [36m>[39m
+                [0ms3://my-bucket/exports/ (all files under this prefix) · eu-west-1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Amazon S3 sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      85 |     renderWithStore(<SourceDetailPanel source={s3Newest} />);
+      86 |     preview();
+    > 87 |     await screen.findByRole("columnheader", { name: /id/ });
+         |                  ^
+      88 |     expect(screen.queryByText(/The next run picks/)).not.toBeInTheDocument();
+      89 |   });
+      90 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx:87:18)
+
+  ● the newest file line › is cleared with the rows when a reload fails
+
+    Unable to find an element with the text: Read exports/2026-12-24.csv, written 12/23/2026, 10:00:00 PM. The next run picks the newest file again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Daily export"[39m
+              [36m>[39m
+                [0mDaily export[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Daily export"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mAmazon S3[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type source-detail-panel__type--location"[39m
+              [36m>[39m
+                [0ms3://my-bucket/exports/ (all files under this prefix) · eu-west-1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Amazon S3 sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      93 |     renderWithStore(<SourceDetailPanel source={s3Newest} />);
+      94 |     preview();
+    > 95 |     await screen.findByText(line);
+         |                  ^
+      96 |     fireEvent.click(screen.getByRole("button", { name: "Reload" }));
+      97 |     await screen.findByRole("alert");
+      98 |     expect(screen.queryByText(line)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx:95:18)
+
+  ● the newest file line › is cleared with the rows when another source is shown
+
+    Unable to find an element with the text: Read exports/2026-12-24.csv, written 12/23/2026, 10:00:00 PM. The next run picks the newest file again.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Daily export"[39m
+              [36m>[39m
+                [0mDaily export[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Daily export"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mAmazon S3[0m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type source-detail-panel__type--location"[39m
+              [36m>[39m
+                [0ms3://my-bucket/exports/ (all files under this prefix) · eu-west-1[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Amazon S3 sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      104 |     const { rerender } = renderWithStore(<SourceDetailPanel source={s3Newest} />);
+      105 |     preview();
+    > 106 |     await screen.findByText(line);
+          |                  ^
+      107 |     rerender(<SourceDetailPanel source={gcsNewest} />);
+      108 |     expect(screen.queryByText(line)).not.toBeInTheDocument();
+      109 |     expect(screen.queryByRole("columnheader", { name: /id/ })).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx:106:18)
+
+Test Suites: 2 failed, 2 total
+Tests:       11 failed, 3 passed, 14 total
+Snapshots:   0 total
+Time:        10.457 s
+Ran all test suites matching ObjectPathFields.newest|SourceDetailPanel.objectPreview.

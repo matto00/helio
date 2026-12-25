@@ -8,10 +8,14 @@ export type GcsObjectFormat = "csv" | "json" | "ndjson" | "parquet";
  *  object is read. */
 export type ObjectMatch = "prefix" | "glob";
 
+/** HEL-587: `newest` reads only the newest file of a prefix or pattern; absent means every matching file is read. */
+export type ObjectRefreshMode = "newest";
+
 export interface GcsSourceConfig {
   bucket: string;
   objectKey: string;
   objectMatch?: ObjectMatch;
+  refreshMode?: ObjectRefreshMode;
   format?: GcsObjectFormat;
   rowCap?: number;
   clientEmail: string;

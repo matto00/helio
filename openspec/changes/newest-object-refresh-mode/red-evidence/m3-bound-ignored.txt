@@ -1,0 +1,167 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/newest-object-refresh-mode/HEL-587/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/newest-object-refresh-mode/HEL-587/backend/)
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/newest-object-refresh-mode/HEL-587/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+00:40:56,984 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+00:40:56,985 |-INFO in ch.qos.logback.classic.util.ContextInitializer@161184f6 - No custom configurators were discovered as a service.
+00:40:56,985 |-INFO in ch.qos.logback.classic.util.ContextInitializer@161184f6 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:40:56,985 |-INFO in ch.qos.logback.classic.util.ContextInitializer@161184f6 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:40:56,987 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+00:40:56,989 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/newest-object-refresh-mode/HEL-587/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+00:40:57,039 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+00:40:57,041 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ffa2059 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+00:40:57,041 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+00:40:57,045 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+00:40:57,046 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ffa2059 - value "plain" substituted for "${LOG_APPENDER}"
+00:40:57,047 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+00:40:57,047 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+00:40:57,047 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+00:40:57,051 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+00:40:57,069 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+00:40:57,069 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+00:40:57,070 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+00:40:57,070 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ffa2059 - value "INFO" substituted for "${LOG_LEVEL}"
+00:40:57,070 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+00:40:57,070 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3ffa2059 - value "plain" substituted for "${LOG_APPENDER}"
+00:40:57,070 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+00:40:57,070 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@3fe0f8f2 - End of configuration.
+00:40:57,071 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@1b94c9eb - Registering current configuration as safe fallback point
+00:40:57,074 |-INFO in ch.qos.logback.classic.util.ContextInitializer@161184f6 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 86 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+00:40:57.077 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+00:40:57.107 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3NewestObjectReadSpec:
+[info] the newest rule
+[info] - should take the latest write time, whatever the names' order, and request only that object
+[info] - should take the later name when two times are equal
+[info] - should break a tie by UTF-8 byte order, not by a string compare
+[info] - should compare times as instants, a fraction included
+[info] - should take an old file that was uploaded again
+[info] - should never take a folder key or a zero-byte object
+[info] - should pick within a pattern
+[info] a newest read over the whole listing
+[info] - should find the newest object on the tenth page
+[info] - should not stop at 201 matches
+[info] - should fail when the tenth page names an eleventh, and request no content *** FAILED ***
+[info]   expected a refusal (NewestObjectReadSpec.scala:36)
+[info] - should say so also when nothing matched so far *** FAILED ***
+[info]   "[No object matches this] prefix or pattern" was not equal to "[The bucket lists more names than one read covers (10 pages of up to 1,000), so its newest file cannot be told for certain; use a narrower] prefix or pattern" (NewestObjectReadSpec.scala:102)
+[info] - should fail with a message, never zero rows, when nothing counts
+[info] a newest object that cannot be read
+[info] - should be refused for an unknown extension, with no content request
+[info] - should be refused when it is over the size cap, with no content request
+[info] - should fail when it does not parse, the message naming no position and no key
+[info] - should fail on a 403 after the listing and request no other object
+[info] - should fail on a 404 after the listing and request no other object
+[info] - should fail on a 412 after the listing and request no other object
+[info] write times
+[info] - should refuse a newest read when a counted match's time is missing, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is not a time, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is with an offset, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is an impossible day, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is hour 24, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is too long a fraction, and leave a union unaffected
+[info] - should not matter on a skipped placeholder
+[info] a newest source on every read path
+[info] - should test the newest object's metadata
+[info] - should infer the newest object's columns only
+[info] - should preview its rows and say which object and when
+[info] - should apply the run's row cap, naming the row cap and no object count
+[info] - should read same as the union, and same stored as `same` likewise
+[info] - should refuse newest without objectMatch and an unknown mode, with no request
+[info] an s3 listing
+[info] - should be refused when an entry names LastModified twice
+00:40:58.306 INFO  [s3-stub-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+00:40:58,882 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+00:40:58,882 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8e76c - No custom configurators were discovered as a service.
+00:40:58,882 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8e76c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:40:58,882 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8e76c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+00:40:58,884 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+00:40:58,886 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/newest-object-refresh-mode/HEL-587/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+00:40:58,939 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+00:40:58,941 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@49c542ae - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+00:40:58,941 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+00:40:58,945 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+00:40:58,946 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@49c542ae - value "plain" substituted for "${LOG_APPENDER}"
+00:40:58,946 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+00:40:58,946 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+00:40:58,946 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+00:40:58,951 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+00:40:58,967 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+00:40:58,967 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+00:40:58,967 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+00:40:58,967 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@49c542ae - value "INFO" substituted for "${LOG_LEVEL}"
+00:40:58,967 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+00:40:58,967 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@49c542ae - value "plain" substituted for "${LOG_APPENDER}"
+00:40:58,967 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+00:40:58,968 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6024e929 - End of configuration.
+00:40:58,968 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@d14c771 - Registering current configuration as safe fallback point
+00:40:58,971 |-INFO in ch.qos.logback.classic.util.ContextInitializer@2f8e76c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 86 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+00:40:58.975 INFO  [gcs-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GcsNewestObjectReadSpec:
+[info] the newest rule
+[info] - should take the latest write time, whatever the names' order, and request only that object
+[info] - should take the later name when two times are equal
+[info] - should break a tie by UTF-8 byte order, not by a string compare
+[info] - should compare times as instants, a fraction included
+[info] - should take an old file that was uploaded again
+[info] - should never take a folder key or a zero-byte object
+[info] - should pick within a pattern
+[info] a newest read over the whole listing
+[info] - should find the newest object on the tenth page
+[info] - should not stop at 201 matches
+[info] - should fail when the tenth page names an eleventh, and request no content *** FAILED ***
+[info]   expected a refusal (NewestObjectReadSpec.scala:36)
+[info] - should say so also when nothing matched so far *** FAILED ***
+[info]   "[No object matches this] prefix or pattern" was not equal to "[The bucket lists more names than one read covers (10 pages of up to 1,000), so its newest file cannot be told for certain; use a narrower] prefix or pattern" (NewestObjectReadSpec.scala:102)
+[info] - should fail with a message, never zero rows, when nothing counts
+[info] a newest object that cannot be read
+[info] - should be refused for an unknown extension, with no content request
+[info] - should be refused when it is over the size cap, with no content request
+[info] - should fail when it does not parse, the message naming no position and no key
+[info] - should fail on a 403 after the listing and request no other object
+[info] - should fail on a 404 after the listing and request no other object
+[info] - should fail on a 412 after the listing and request no other object
+[info] write times
+[info] - should refuse a newest read when a counted match's time is missing, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is not a time, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is with an offset, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is an impossible day, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is hour 24, and leave a union unaffected
+[info] - should refuse a newest read when a counted match's time is too long a fraction, and leave a union unaffected
+[info] - should not matter on a skipped placeholder
+[info] a newest source on every read path
+[info] - should test the newest object's metadata
+[info] - should infer the newest object's columns only
+[info] - should preview its rows and say which object and when
+[info] - should apply the run's row cap, naming the row cap and no object count
+[info] - should read same as the union, and same stored as `same` likewise
+[info] - should refuse newest without objectMatch and an unknown mode, with no request
+[info] a gcs listing
+[info] - should go by when the content was written, not when metadata changed
+00:41:00.095 INFO  [gcs-stub-pekko.actor.default-dispatcher-3] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=4 aborted=0 unreadable=0
+[info] Run completed in 3 seconds, 796 milliseconds.
+[info] Total number of tests run: 64
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 60, failed 4, canceled 0, ignored 0, pending 0
+[info] *** 4 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.GcsNewestObjectReadSpec
+[error] 	com.helio.domain.connectors.S3NewestObjectReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 6 s, cache 93%, 27 disk cache hits, 2 onsite tasks

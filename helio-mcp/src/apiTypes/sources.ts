@@ -142,10 +142,13 @@ export interface CsvPreview {
   rows: string[][];
 }
 
-/** REST/SQL source preview (`GET /api/sources/:id/preview`). */
+/** REST/SQL/object source preview (`GET /api/sources/:id/preview`). `newestObject` (HEL-587) is
+ *  present only for a `gcs` or `s3` source with `refreshMode: "newest"`: the object read and when
+ *  it was written. */
 export interface RowsPreview {
   rows: unknown[];
   evaluationErrors?: string[];
+  newestObject?: { key: string; writtenAt: string };
 }
 
 /** `POST /api/sources` response (REST/SQL create) — mirrors the backend's

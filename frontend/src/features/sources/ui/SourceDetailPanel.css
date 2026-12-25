@@ -184,6 +184,14 @@
   color: var(--app-text-muted);
 }
 
+/* HEL-587: the file a newest source's preview read. An object key has no spaces to wrap at. */
+.source-detail-panel__newest-object {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+  overflow-wrap: anywhere;
+}
+
 .source-detail-panel__preview-empty {
   margin: 0;
   font-size: var(--text-xs);

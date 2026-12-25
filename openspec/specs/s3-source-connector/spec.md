@@ -1,7 +1,7 @@
 # s3-source-connector Specification
 
 ## Purpose
-An `s3` data source reads one object, or every object under a prefix or matching a glob (`multi-object-storage-read`),
+An `s3` data source reads one object, every object under a prefix or matching a glob (`multi-object-storage-read`), or only the newest of those (`object-storage-refresh-mode`),
 from a user's own Amazon S3 or S3-compatible bucket with the access key and secret the user supplied, turns it into rows through the object-format parse layer, and is off unless `s3Source` is on.
 
 ## Requirements

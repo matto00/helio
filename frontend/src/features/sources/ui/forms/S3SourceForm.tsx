@@ -18,7 +18,13 @@ import { rowCapNoticeToast } from "../../utils/rowCapNoticeToast";
 import type { BrandFormProps } from "../brandForms";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import { FORMAT_OPTIONS } from "./objectFormatOptions";
-import { ObjectPathFields, missingPathMessage, type FilesToRead } from "./ObjectPathFields";
+import {
+  ObjectPathFields,
+  fileChoiceConfig,
+  missingPathMessage,
+  type FilesToRead,
+  type ReadWhich,
+} from "./ObjectPathFields";
 
 // S3 bucket names: lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit, 3 to 63 characters. The server
 // applies the exact rule; this only saves the round trip for an obvious typo. Regions look like `us-east-1` or `eu-central-2`.
@@ -48,6 +54,7 @@ export function S3SourceForm({
   const [bucket, setBucket] = useState("");
   const [objectKey, setObjectKey] = useState("");
   const [filesToRead, setFilesToRead] = useState<FilesToRead>("");
+  const [readWhich, setReadWhich] = useState<ReadWhich>("");
   const [region, setRegion] = useState("");
   const [endpoint, setEndpoint] = useState("");
   const [format, setFormat] = useState("");
@@ -101,7 +108,7 @@ export function S3SourceForm({
     return {
       bucket: bucket.trim(),
       objectKey: objectKey.trim(),
-      ...(filesToRead ? { objectMatch: filesToRead } : {}),
+      ...fileChoiceConfig(filesToRead, readWhich),
       region: region.trim(),
       ...(endpoint.trim() ? { endpoint: endpoint.trim() } : {}),
       accessKeyId: accessKeyId.trim(),
@@ -191,6 +198,8 @@ export function S3SourceForm({
           setFilesToRead(value);
           clearError("objectKey");
         }}
+        readWhich={readWhich}
+        onReadWhichChange={setReadWhich}
         objectKey={objectKey}
         onObjectKeyChange={(value) => {
           setObjectKey(value);

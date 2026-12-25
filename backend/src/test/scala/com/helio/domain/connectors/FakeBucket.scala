@@ -4,6 +4,7 @@ import com.helio.services.sources.formats.ParquetChildProcess
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 
 import java.nio.charset.StandardCharsets
+import java.time.Instant
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicInteger
 import scala.concurrent.duration._
@@ -41,7 +42,8 @@ final class FakeBucket(pages: Vector[ObjectPage], content: String => Future[Eith
 
 object FakeBucket {
 
-  def ref(key: String, size: Long, readBound: Option[Long] = None): ObjectRef = ObjectRef(key, size, "v1", readBound.getOrElse(size))
+  def ref(key: String, size: Long, readBound: Option[Long] = None, written: Option[Instant] = None): ObjectRef =
+    ObjectRef(key, size, "v1", readBound.getOrElse(size), written)
 
   /** One page per `perPage` refs, the tokens the next page's index. */
   def pages(refs: Seq[ObjectRef], perPage: Int = 1000): Vector[ObjectPage] = {
@@ -70,7 +72,7 @@ object FakeBucket {
 
   def read(bucket: FakeBucket, limits: UnionLimits, account: RowsAccount = null)(implicit ec: ExecutionContext): Either[String, UnionRows] =
     Await.result(
-      ObjectUnionRead.read(bucket, "b", ObjectMatcher(ObjectMatch.Prefix, ""), Some("csv"), _ => true, "list refused", limits, account),
+      ObjectUnionRead.read(bucket, "b", ObjectMatcher(ObjectMatch.Prefix, ""), ObjectRefreshMode.Same, Some("csv"), _ => true, "list refused", limits, account),
       30.seconds
     )
 }
