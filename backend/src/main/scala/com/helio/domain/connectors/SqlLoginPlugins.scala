@@ -1,5 +1,7 @@
 package com.helio.domain.connectors
 
+import com.mysql.cj.callback.MysqlCallbackHandler
+import com.mysql.cj.protocol.Protocol
 import com.mysql.cj.protocol.a.NativePacketPayload
 import com.mysql.cj.protocol.a.authentication.{AuthenticationKerberosClient, AuthenticationLdapSaslClientPlugin}
 
@@ -18,11 +20,15 @@ private[connectors] object SqlLoginStep {
   /** RFC 7677 asks for at least 4,096 and pgjdbc's own cap is 100,000; this bounds how long a step left behind can run. */
   val MaxIterations = 10000000
 
-  def apply(pool: SqlHelperPools => SqlHelperPool)(step: => Boolean): Boolean = {
-    // A query's cancel connection logs in on a thread with no deadline; its step waits at most the default limit.
-    val deadline = SqlConnectDeadline.current.getOrElse(SqlConnectDeadline(SqlConnectDeadline.DefaultLimit))
+  def apply(protocol: Option[Protocol[NativePacketPayload]], pool: SqlHelperPools => SqlHelperPool)(step: => Boolean): Boolean = {
+    // A query's cancel connection logs in on a thread with no deadline; its step waits for what is left of the cancel connection's
+    // limit (HEL-2264), else at most the default limit.
+    val deadline = SqlConnectDeadline.current.orElse(cancelDeadline(protocol)).getOrElse(SqlConnectDeadline(SqlConnectDeadline.DefaultLimit))
     pool(deadline.pools).within(deadline.leftNanos)(step).getOrElse(throw deadline.exceeded)
   }
+
+  private def cancelDeadline(protocol: Option[Protocol[NativePacketPayload]]): Option[SqlConnectDeadline] =
+    protocol.flatMap(p => SqlCancelLimit.of(p.getPropertySet))
 
   /** Whether the server's message asks for more than [[MaxIterations]]. Read without moving the packet's position, split and parsed
    *  as the driver does it; anything that does not parse is left to the driver. */
@@ -39,14 +45,28 @@ private[connectors] object SqlLoginStep {
 
 /** Named in the driver property `authenticationPlugins`: it replaces the built-in of the same protocol name. */
 final class SqlLdapSaslPlugin extends AuthenticationLdapSaslClientPlugin {
+  private var protocol: Option[Protocol[NativePacketPayload]] = None
+
+  override def init(prot: Protocol[NativePacketPayload], callback: MysqlCallbackHandler): Unit = {
+    protocol = Some(prot)
+    super.init(prot, callback)
+  }
+
   override def nextAuthenticationStep(fromServer: NativePacketPayload, toServer: JList[NativePacketPayload]): Boolean = {
     if (SqlLoginStep.tooManyIterations(fromServer)) throw new SqlLoginIterationsException
-    SqlLoginStep(_.ldap)(super.nextAuthenticationStep(fromServer, toServer))
+    SqlLoginStep(protocol, _.ldap)(super.nextAuthenticationStep(fromServer, toServer))
   }
 }
 
 /** Named in the driver property `authenticationPlugins`: it replaces the built-in of the same protocol name. */
 final class SqlKerberosPlugin extends AuthenticationKerberosClient {
+  private var protocol: Option[Protocol[NativePacketPayload]] = None
+
+  override def init(prot: Protocol[NativePacketPayload], callback: MysqlCallbackHandler): Unit = {
+    protocol = Some(prot)
+    super.init(prot, callback)
+  }
+
   override def nextAuthenticationStep(fromServer: NativePacketPayload, toServer: JList[NativePacketPayload]): Boolean =
-    SqlLoginStep(_.kerberos)(super.nextAuthenticationStep(fromServer, toServer))
+    SqlLoginStep(protocol, _.kerberos)(super.nextAuthenticationStep(fromServer, toServer))
 }

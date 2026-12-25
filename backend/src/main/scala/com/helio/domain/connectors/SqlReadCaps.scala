@@ -14,7 +14,9 @@ final case class SqlReadCaps(
     budgetBytes: Long,
     deadline: FiniteDuration,
     // HEL-2256: how long opening the connection may take; `deadline` above is the read's own, on the open connection.
-    connectLimit: FiniteDuration = SqlConnectDeadline.DefaultLimit
+    connectLimit: FiniteDuration = SqlConnectDeadline.DefaultLimit,
+    // HEL-2264: how long each step on the open connection, other than the query and its fetches, may take.
+    stepLimit: FiniteDuration = SqlOpenConnection.DefaultLimit
 ) {
 
   /** The most the driver can hold at once: one fetch batch on PostgreSQL, one row on mysql (design D4). */

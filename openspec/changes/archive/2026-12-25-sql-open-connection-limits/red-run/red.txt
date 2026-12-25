@@ -1,0 +1,583 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlStepLimitReadSpec:
+[info] a mysql server that goes silent during session setup
+10:13:48,731 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:13:48,731 |-INFO in ch.qos.logback.classic.util.ContextInitializer@49aeab50 - No custom configurators were discovered as a service.
+10:13:48,731 |-INFO in ch.qos.logback.classic.util.ContextInitializer@49aeab50 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:13:48,731 |-INFO in ch.qos.logback.classic.util.ContextInitializer@49aeab50 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:13:48,733 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:13:48,734 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:13:48,768 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:13:48,770 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5a47b349 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:13:48,770 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:13:48,777 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:13:48,777 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5a47b349 - value "plain" substituted for "${LOG_APPENDER}"
+10:13:48,778 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:13:48,778 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:13:48,778 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:13:48,781 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:13:48,798 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:13:48,798 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:13:48,798 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:13:48,798 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5a47b349 - value "INFO" substituted for "${LOG_LEVEL}"
+10:13:48,798 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:13:48,798 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@5a47b349 - value "plain" substituted for "${LOG_APPENDER}"
+10:13:48,798 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:13:48,798 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@8b11c4c - End of configuration.
+10:13:48,799 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@679335c4 - Registering current configuration as safe fallback point
+10:13:48,801 |-INFO in ch.qos.logback.classic.util.ContextInitializer@49aeab50 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 68 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should fail the read, close the connection and give the rows claim back *** FAILED ***
+[info]   still running after 4 seconds (SqlDeadlineSpecSupport.scala:45)
+10:13:52.730 WARN  [sql-deadline-spec] c.h.d.c.SqlSessionModeReader$ - could not read the mysql session sql_mode; the guard will check every mode
+[info] a mysql server that goes silent after the last row
+10:13:52.736 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+java.sql.SQLNonTransientConnectionException: No operations allowed after connection closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:111)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:98)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:90)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:64)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:74)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:73)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:2022)
+	at com.helio.domain.connectors.SqlReadOnlyTxn$.begin(SqlReadOnlyTxn.scala:29)
+	at com.helio.domain.connectors.SqlClaimedRead$.queryRows(SqlClaimedRead.scala:55)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$5(SqlClaimedRead.scala:43)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$readOn$1(SqlConnectorDriver.scala:227)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$4(SqlClaimedRead.scala:43)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$3(SqlClaimedRead.scala:43)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$2(SqlClaimedRead.scala:44)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.mysql.cj.exceptions.ConnectionIsClosedException: No operations allowed after connection closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:61)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:104)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:149)
+	at com.mysql.cj.NativeSession.checkClosed(NativeSession.java:756)
+	at com.mysql.cj.jdbc.ConnectionImpl.checkClosed(ConnectionImpl.java:556)
+	at com.mysql.cj.jdbc.ConnectionImpl.setAutoCommit(ConnectionImpl.java:1964)
+	... 18 common frames omitted
+Caused by: com.mysql.cj.exceptions.CJCommunicationsException: Communications link failure
+
+The last packet successfully received from the server was 3,605 milliseconds ago. The last packet sent successfully to the server was 3,646 milliseconds ago.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:61)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:104)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:149)
+	at com.mysql.cj.exceptions.ExceptionFactory.createCommunicationsException(ExceptionFactory.java:165)
+	at com.mysql.cj.protocol.a.NativeProtocol.readMessage(NativeProtocol.java:582)
+	at com.mysql.cj.protocol.a.NativeProtocol.checkErrorMessage(NativeProtocol.java:762)
+	at com.mysql.cj.protocol.a.NativeProtocol.sendCommand(NativeProtocol.java:701)
+	at com.mysql.cj.protocol.a.NativeProtocol.sendQueryPacket(NativeProtocol.java:1050)
+	at com.mysql.cj.protocol.a.NativeProtocol.sendQueryString(NativeProtocol.java:997)
+	at com.mysql.cj.NativeSession.execSQL(NativeSession.java:658)
+	at com.mysql.cj.jdbc.StatementImpl.executeQuery(StatementImpl.java:1178)
+	at com.helio.domain.connectors.SqlSessionModeReader$.$anonfun$queryMysqlSqlMode$1(SqlSessionMode.scala:54)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlSessionModeReader$.queryMysqlSqlMode(SqlSessionMode.scala:51)
+	at com.helio.domain.connectors.SqlSessionModeReader$.$anonfun$read$4(SqlSessionMode.scala:33)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlSessionModeReader$.readMysqlWith(SqlSessionMode.scala:61)
+	at com.helio.domain.connectors.SqlSessionModeReader$.read(SqlSessionMode.scala:33)
+	at com.helio.domain.connectors.SqlClaimedRead$.queryRows(SqlClaimedRead.scala:52)
+	... 16 common frames omitted
+Caused by: java.io.EOFException: Can not read response from server. Expected to read 4 bytes, read 0 bytes before connection was unexpectedly lost.
+	at com.mysql.cj.protocol.FullReadInputStream.readFully(FullReadInputStream.java:67)
+	at com.mysql.cj.protocol.a.SimplePacketReader.readHeaderLocal(SimplePacketReader.java:81)
+	at com.mysql.cj.protocol.a.SimplePacketReader.readHeader(SimplePacketReader.java:63)
+	at com.mysql.cj.protocol.a.SimplePacketReader.readHeader(SimplePacketReader.java:45)
+	at com.mysql.cj.protocol.a.TimeTrackingPacketReader.readHeader(TimeTrackingPacketReader.java:52)
+	at com.mysql.cj.protocol.a.TimeTrackingPacketReader.readHeader(TimeTrackingPacketReader.java:41)
+	at com.mysql.cj.protocol.a.MultiPacketReader.readHeader(MultiPacketReader.java:54)
+	at com.mysql.cj.protocol.a.MultiPacketReader.readHeader(MultiPacketReader.java:44)
+	at com.mysql.cj.protocol.a.NativeProtocol.readMessage(NativeProtocol.java:576)
+	... 30 common frames omitted
+10:13:53.023 WARN  [sql-deadline-spec] c.h.d.c.SqlSessionModeReader$ - could not read the mysql session sql_mode; the guard will check every mode
+[info] - should leave the read its rows *** FAILED ***
+[info]   still running after 4 seconds (SqlDeadlineSpecSupport.scala:45)
+[info] a postgresql server that goes silent on the rollback of an unpooled read
+10:13:56.742 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+10:13:56.753 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+10:13:56.754 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+10:13:56.780 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg17304710594137502102 ... ok
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+10:13:56.787 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+10:13:56.793 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+10:13:56.803 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+10:13:56.809 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+10:13:56.809 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+10:13:56.871 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+10:13:57.057 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg17304710594137502102 -l logfile start
+10:13:57.062 INFO  [initdb:pid(1369546)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:13:57.062 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0a0a7899-973d-4d69-89cf-aac25595100c initdb completed in 00:00:00.281
+10:13:57.065 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0a0a7899-973d-4d69-89cf-aac25595100c postmaster started as Process[pid=1369566, exitValue="not exited"] on port 34061.  Waiting up to PT10S for server startup to finish.
+10:13:57.080 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 10:13:57.080 PST [1369569] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+10:13:57.080 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:13:57.080 PST [1369569] LOG:  listening on IPv6 address "::1", port 34061
+10:13:57.080 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:13:57.080 PST [1369569] LOG:  listening on IPv4 address "127.0.0.1", port 34061
+10:13:57.081 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:13:57.080 PST [1369569] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34061"
+10:13:57.081 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:13:57.081 PST [1369570] LOG:  database system was shut down at 2026-12-25 10:13:57 PST
+10:13:57.083 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:13:57.083 PST [1369569] LOG:  database system is ready to accept connections
+10:13:57.169 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+10:13:57.169 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+10:13:57.198 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitReadSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 0a0a7899-973d-4d69-89cf-aac25595100c postmaster startup finished in 00:00:00.133
+10:14:02.201 INFO  [postgres:pid(1369566)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:02.201 PST [1369585] LOG:  unexpected EOF on client connection with an open transaction
+[info] - should leave the read its rows, and the connection is closed *** FAILED ***
+[info]   still running after 5 seconds (SqlDeadlineSpecSupport.scala:45)
+[info] a mysql server that goes silent on the rollback of an unpooled read
+10:14:02.492 WARN  [sql-deadline-spec] c.h.d.c.SqlSessionModeReader$ - could not read the mysql session sql_mode; the guard will check every mode
+[info] - should leave the read its rows, and the connection is closed *** FAILED ***
+[info]   still running after 5 seconds (SqlDeadlineSpecSupport.scala:45)
+[info] a pooled postgresql connection
+10:14:12.209 WARN  [sql-deadline-spec] c.h.d.connectors.SqlPooledAccess$ - SQL pooled connection reset failed (SQLSTATE 08006); closing it
+[info] - should leave the read its rows and stay out of the pool when the reset on return gets no answer *** FAILED ***
+[info]   still running after 5 seconds (SqlDeadlineSpecSupport.scala:45)
+10:14:18.260 WARN  [sql-deadline-spec] c.h.d.connectors.SqlPooledAccess$ - SQL pooled connection reset failed (SQLSTATE 08006); closing it
+[info] - should be replaced by a new one, within the limit for opening it, when it stopped answering while idle *** FAILED ***
+[info]   still running after 6 seconds (SqlDeadlineSpecSupport.scala:45)
+10:14:18.262 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: Connection to db.deadline.invalid:41203 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:191)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$default$7$1(SqlConnectorDriver.scala:158)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$5(SqlConnectorDriver.scala:169)
+	at com.helio.domain.connectors.SqlConnectDeadline$.run(SqlConnectDeadline.scala:77)
+	at com.helio.domain.connectors.SqlConnectorDriver$.driverConnect$1(SqlConnectorDriver.scala:169)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$9(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.EgressConnectGuard$.withPredicate(SqlEgressSocketFactories.scala:108)
+	at com.helio.domain.connectors.EgressConnectGuard$.withTarget(SqlEgressSocketFactories.scala:116)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$8(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$7(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.ConnectSockets.closingOnFailure(SqlEgressSocketFactories.scala:55)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$6(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlConnectDeadline.expiring(SqlConnectDeadline.scala:35)
+	at com.helio.domain.connectors.SqlConnectorDriver$.connect(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlStepSpecSupport.$anonfun$pooledRegistry$1(SqlStepSpecSupport.scala:54)
+	at com.helio.domain.connectors.SqlPooledAccess$.$anonfun$withConnection$6(SqlPooledAccess.scala:53)
+	at com.helio.domain.connectors.SqlConnectDeadline$.run(SqlConnectDeadline.scala:77)
+	at com.helio.domain.connectors.SqlPooledAccess$.$anonfun$withConnection$5(SqlPooledAccess.scala:53)
+	at scala.Option.getOrElse(Option.scala:201)
+	at com.helio.domain.connectors.SqlPooledAccess$.withConnection(SqlPooledAccess.scala:53)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$executePooledRaw$1(SqlConnectorDriver.scala:262)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$4(SqlClaimedRead.scala:43)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$3(SqlClaimedRead.scala:43)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$2(SqlClaimedRead.scala:44)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at com.helio.domain.connectors.EgressValidatingSocket.connect(SqlEgressSocketFactories.scala:138)
+	at com.helio.domain.connectors.PgEgressSocketFactory.connectedTo(SqlEgressSocketFactories.scala:175)
+	at com.helio.domain.connectors.PgEgressSocketFactory.createSocket(SqlEgressSocketFactories.scala:182)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:258)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 41 common frames omitted
+10:14:23.309 WARN  [sql-deadline-spec] c.h.d.connectors.SqlPooledAccess$ - SQL pooled connection reset failed (SQLSTATE 08006); closing it
+[info] - should fail at the one limit for opening when the new connection gets no answer either *** FAILED ***
+[info]   still running after 5 seconds (SqlDeadlineSpecSupport.scala:45)
+10:14:23.310 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectorDriver$ - SQL execution failed
+org.postgresql.util.PSQLException: Connection to db.deadline.invalid:39183 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295)
+	at org.postgresql.Driver.makeConnection(Driver.java:437)
+	at org.postgresql.Driver.connect(Driver.java:305)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:683)
+	at java.sql/java.sql.DriverManager.getConnection(DriverManager.java:191)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$default$7$1(SqlConnectorDriver.scala:158)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$5(SqlConnectorDriver.scala:169)
+	at com.helio.domain.connectors.SqlConnectDeadline$.run(SqlConnectDeadline.scala:77)
+	at com.helio.domain.connectors.SqlConnectorDriver$.driverConnect$1(SqlConnectorDriver.scala:169)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$9(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.EgressConnectGuard$.withPredicate(SqlEgressSocketFactories.scala:108)
+	at com.helio.domain.connectors.EgressConnectGuard$.withTarget(SqlEgressSocketFactories.scala:116)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$8(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$7(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.ConnectSockets.closingOnFailure(SqlEgressSocketFactories.scala:55)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$connect$6(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlConnectDeadline.expiring(SqlConnectDeadline.scala:35)
+	at com.helio.domain.connectors.SqlConnectorDriver$.connect(SqlConnectorDriver.scala:172)
+	at com.helio.domain.connectors.SqlStepSpecSupport.$anonfun$pooledRegistry$1(SqlStepSpecSupport.scala:54)
+	at com.helio.domain.connectors.SqlPooledAccess$.$anonfun$withConnection$6(SqlPooledAccess.scala:53)
+	at com.helio.domain.connectors.SqlConnectDeadline$.run(SqlConnectDeadline.scala:77)
+	at com.helio.domain.connectors.SqlPooledAccess$.$anonfun$withConnection$5(SqlPooledAccess.scala:53)
+	at scala.Option.getOrElse(Option.scala:201)
+	at com.helio.domain.connectors.SqlPooledAccess$.withConnection(SqlPooledAccess.scala:53)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$executePooledRaw$1(SqlConnectorDriver.scala:262)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$4(SqlClaimedRead.scala:43)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$3(SqlClaimedRead.scala:43)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlClaimedRead$.$anonfun$claimedRead$2(SqlClaimedRead.scala:44)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.net.ConnectException: Connection refused (connect failed)
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:694)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at com.helio.domain.connectors.EgressValidatingSocket.connect(SqlEgressSocketFactories.scala:138)
+	at com.helio.domain.connectors.PgEgressSocketFactory.connectedTo(SqlEgressSocketFactories.scala:175)
+	at com.helio.domain.connectors.PgEgressSocketFactory.createSocket(SqlEgressSocketFactories.scala:182)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:258)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367)
+	... 41 common frames omitted
+10:14:23.412 INFO  [pg_ctl:pid(1370607)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+10:14:23.413 INFO  [pg_ctl:pid(1370607)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+10:14:23.413 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 0a0a7899-973d-4d69-89cf-aac25595100c shut down postmaster in 00:00:00.102
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlStepLimitTlsSpec:
+10:14:24,379 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:14:24,379 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63a9dbe7 - No custom configurators were discovered as a service.
+10:14:24,379 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63a9dbe7 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:14:24,380 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63a9dbe7 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:14:24,381 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:14:24,383 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:14:24,416 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:14:24,418 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@d3bcf31 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:14:24,418 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:14:24,426 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:14:24,427 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@d3bcf31 - value "plain" substituted for "${LOG_APPENDER}"
+10:14:24,427 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:14:24,428 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:14:24,428 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:14:24,431 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:14:24,449 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:14:24,449 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:14:24,449 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:14:24,449 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@d3bcf31 - value "INFO" substituted for "${LOG_LEVEL}"
+10:14:24,449 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:14:24,449 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@d3bcf31 - value "plain" substituted for "${LOG_APPENDER}"
+10:14:24,450 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:14:24,450 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6aa991c7 - End of configuration.
+10:14:24,450 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@4ffb082 - Registering current configuration as safe fallback point
+10:14:24,452 |-INFO in ch.qos.logback.classic.util.ContextInitializer@63a9dbe7 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 70 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:14:24.460 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+10:14:24.471 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+10:14:24.473 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+10:14:24.500 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg13739027659374082139 ... ok
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+10:14:24.507 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+10:14:24.514 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+10:14:24.524 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+10:14:24.531 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+10:14:24.531 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+10:14:24.596 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+10:14:24.786 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg13739027659374082139 -l logfile start
+10:14:24.790 INFO  [initdb:pid(1370797)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:24.791 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5182d03b-4c46-42a8-b448-17b0289147ad initdb completed in 00:00:00.290
+10:14:24.794 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5182d03b-4c46-42a8-b448-17b0289147ad postmaster started as Process[pid=1370817, exitValue="not exited"] on port 42197.  Waiting up to PT10S for server startup to finish.
+10:14:24.810 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 10:14:24.810 PST [1370820] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+10:14:24.811 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:24.811 PST [1370820] LOG:  listening on IPv6 address "::1", port 42197
+10:14:24.811 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:24.811 PST [1370820] LOG:  listening on IPv4 address "127.0.0.1", port 42197
+10:14:24.811 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:24.811 PST [1370820] LOG:  listening on Unix socket "/tmp/.s.PGSQL.42197"
+10:14:24.811 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:24.811 PST [1370821] LOG:  database system was shut down at 2026-12-25 10:14:24 PST
+10:14:24.813 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:24.813 PST [1370820] LOG:  database system is ready to accept connections
+10:14:24.898 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+10:14:24.899 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+10:14:25.016 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5182d03b-4c46-42a8-b448-17b0289147ad postmaster startup finished in 00:00:00.223
+[info] a read whose query is being written to a server that stopped reading
+10:14:31.150 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:31.150 PST [1370872] LOG:  could not receive data from client: Connection reset by peer
+10:14:31.150 INFO  [postgres:pid(1370817)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:31.150 PST [1370872] LOG:  incomplete message from client
+[info] - should end at the read's own deadline *** FAILED ***
+[info]   still running after 6 seconds (SqlDeadlineSpecSupport.scala:45)
+10:14:31.258 INFO  [pg_ctl:pid(1371390)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+10:14:31.259 INFO  [pg_ctl:pid(1371390)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+10:14:31.259 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5182d03b-4c46-42a8-b448-17b0289147ad shut down postmaster in 00:00:00.102
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] SqlStepLimitTestAndCancelSpec:
+[info] a postgresql connection test whose query gets no answer
+10:14:31,622 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+10:14:31,622 |-INFO in ch.qos.logback.classic.util.ContextInitializer@52826c2c - No custom configurators were discovered as a service.
+10:14:31,622 |-INFO in ch.qos.logback.classic.util.ContextInitializer@52826c2c - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:14:31,623 |-INFO in ch.qos.logback.classic.util.ContextInitializer@52826c2c - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+10:14:31,624 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+10:14:31,626 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/bug/sql-open-connection-limits/HEL-2264/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+10:14:31,656 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+10:14:31,658 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15b4896f - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+10:14:31,658 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+10:14:31,663 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+10:14:31,664 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15b4896f - value "plain" substituted for "${LOG_APPENDER}"
+10:14:31,664 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+10:14:31,664 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+10:14:31,664 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+10:14:31,667 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+10:14:31,684 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+10:14:31,684 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+10:14:31,684 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+10:14:31,684 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15b4896f - value "INFO" substituted for "${LOG_LEVEL}"
+10:14:31,684 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+10:14:31,684 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@15b4896f - value "plain" substituted for "${LOG_APPENDER}"
+10:14:31,684 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+10:14:31,684 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@450e55d6 - End of configuration.
+10:14:31,685 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@8dac17f - Registering current configuration as safe fallback point
+10:14:31,687 |-INFO in ch.qos.logback.classic.util.ContextInitializer@52826c2c - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+10:14:31.694 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+10:14:31.706 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+10:14:31.707 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+10:14:31.735 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg2698741044505068414 ... ok
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+10:14:31.742 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+10:14:31.748 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+10:14:31.758 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+10:14:31.765 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+10:14:31.765 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+10:14:31.828 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+10:14:32.024 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg2698741044505068414 -l logfile start
+10:14:32.030 INFO  [initdb:pid(1371464)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+10:14:32.030 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 968f32f4-13b3-432e-b305-6886e9783d7e initdb completed in 00:00:00.294
+10:14:32.033 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 968f32f4-13b3-432e-b305-6886e9783d7e postmaster started as Process[pid=1371507, exitValue="not exited"] on port 38483.  Waiting up to PT10S for server startup to finish.
+10:14:32.049 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 10:14:32.049 PST [1371510] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+10:14:32.049 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:32.049 PST [1371510] LOG:  listening on IPv6 address "::1", port 38483
+10:14:32.049 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:32.049 PST [1371510] LOG:  listening on IPv4 address "127.0.0.1", port 38483
+10:14:32.049 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:32.049 PST [1371510] LOG:  listening on Unix socket "/tmp/.s.PGSQL.38483"
+10:14:32.050 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:32.050 PST [1371511] LOG:  database system was shut down at 2026-12-25 10:14:32 PST
+10:14:32.052 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:14:32.052 PST [1371510] LOG:  database system is ready to accept connections
+10:14:32.138 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+10:14:32.138 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+10:14:32.182 INFO  [pool-1-thread-1-ScalaTest-running-SqlStepLimitTestAndCancelSpec] i.z.t.d.p.embedded.EmbeddedPostgres - 968f32f4-13b3-432e-b305-6886e9783d7e postmaster startup finished in 00:00:00.149
+10:14:36.206 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectionProbe$ - SQL connection failed
+org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:474)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1(SqlConnectionProbe.scala:54)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1$adapted(SqlConnectionProbe.scala:48)
+	at scala.util.Either.map(Either.scala:390)
+	at com.helio.domain.connectors.SqlConnectionProbe$.probe(SqlConnectionProbe.scala:48)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$2(SqlConnectionProbe.scala:23)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$1(SqlConnectionProbe.scala:21)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.SqlConnectionProbe$.test(SqlConnectionProbe.scala:20)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$2(SqlConnectorDriver.scala:328)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$1(SqlConnectorDriver.scala:328)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	... 25 common frames omitted
+[info] - should end at one limit, with one connection opened *** FAILED ***
+[info]   still running after 4 seconds (SqlDeadlineSpecSupport.scala:45)
+[info] a mysql connection test whose query gets no answer
+10:14:36.584 WARN  [sql-deadline-spec] c.h.d.c.SqlSessionModeReader$ - could not read the mysql session sql_mode; the guard will check every mode
+[info] - should end at one limit, with one connection opened *** FAILED ***
+[info]   still running after 4 seconds (SqlDeadlineSpecSupport.scala:45)
+10:14:40.220 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectionProbe$ - SQL connection failed
+java.sql.SQLException: No operations allowed after statement closed.
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:130)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:98)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:90)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:64)
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:74)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:82)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1(SqlConnectionProbe.scala:54)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1$adapted(SqlConnectionProbe.scala:48)
+	at scala.util.Either.map(Either.scala:390)
+	at com.helio.domain.connectors.SqlConnectionProbe$.probe(SqlConnectionProbe.scala:48)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$2(SqlConnectionProbe.scala:23)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$1(SqlConnectionProbe.scala:21)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.SqlConnectionProbe$.test(SqlConnectionProbe.scala:20)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$2(SqlConnectorDriver.scala:328)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$1(SqlConnectorDriver.scala:328)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: com.mysql.cj.exceptions.StatementIsClosedException: No operations allowed after statement closed.
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:61)
+	at com.mysql.cj.exceptions.ExceptionFactory.createException(ExceptionFactory.java:85)
+	at com.mysql.cj.jdbc.StatementImpl.checkClosed(StatementImpl.java:340)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:907)
+	... 22 common frames omitted
+[info] a connection test whose connect used most of the limit
+10:14:46.223 ERROR [sql-deadline-spec] c.h.d.connectors.SqlConnectionProbe$ - SQL connection failed
+org.postgresql.util.PSQLException: An I/O error occurred while sending to the backend.
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:474)
+	at org.postgresql.jdbc.PgStatement.executeInternal(PgStatement.java:533)
+	at org.postgresql.jdbc.PgStatement.execute(PgStatement.java:449)
+	at org.postgresql.jdbc.PgPreparedStatement.executeWithFlags(PgPreparedStatement.java:197)
+	at org.postgresql.jdbc.PgPreparedStatement.executeQuery(PgPreparedStatement.java:140)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1(SqlConnectionProbe.scala:54)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$probe$1$adapted(SqlConnectionProbe.scala:48)
+	at scala.util.Either.map(Either.scala:390)
+	at com.helio.domain.connectors.SqlConnectionProbe$.probe(SqlConnectionProbe.scala:48)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$2(SqlConnectionProbe.scala:23)
+	at com.helio.domain.connectors.SqlDriverCall$.apply(SqlDriverCall.scala:18)
+	at com.helio.domain.connectors.SqlDriverCall$.$anonfun$attempt$1(SqlDriverCall.scala:21)
+	at scala.util.Try$.apply(Try.scala:217)
+	at com.helio.domain.connectors.SqlDriverCall$.attempt(SqlDriverCall.scala:21)
+	at com.helio.domain.connectors.SqlConnectionProbe$.$anonfun$test$1(SqlConnectionProbe.scala:21)
+	at scala.util.Either.flatMap(Either.scala:360)
+	at com.helio.domain.connectors.SqlConnectionProbe$.test(SqlConnectionProbe.scala:20)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$2(SqlConnectorDriver.scala:328)
+	at scala.concurrent.BlockContext$DefaultBlockContext$.blockOn(BlockContext.scala:62)
+	at scala.concurrent.package$.blocking(package.scala:124)
+	at com.helio.domain.connectors.SqlConnectorDriver$.$anonfun$testConnection$1(SqlConnectorDriver.scala:328)
+	at scala.concurrent.Future$.$anonfun$apply$1(Future.scala:687)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:467)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+Caused by: java.io.EOFException
+	at org.postgresql.core.PGStream.receiveChar(PGStream.java:482)
+	at org.postgresql.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:2383)
+	at org.postgresql.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:446)
+	... 25 common frames omitted
+[info] - should give its query only what is left *** FAILED ***
+[info]   still running after 6 seconds (SqlDeadlineSpecSupport.scala:45)
+[info] a cancel connection that gets no answer
+[info] - should be closed at the limit and leave a postgresql statement to its server *** FAILED ***
+[info]   false was not equal to true (SqlStepLimitTestAndCancelSpec.scala:60)
+[info] - should be closed at the limit and leave a mysql statement to its server *** FAILED ***
+[info]   false was not equal to true (SqlStepLimitTestAndCancelSpec.scala:60)
+[info] a mysql cancel over two addresses whose TCP connect never completes
+[info] - should share one limit *** FAILED ***
+[info]   3015235029 nanoseconds was not less than 1800 milliseconds (SqlStepLimitTestAndCancelSpec.scala:93)
+[info] a cancel connection's directory login
+[info] - should end with the cancel connection's limit *** FAILED ***
+[info]   still running after 8 seconds (SqlDeadlineSpecSupport.scala:45)
+10:15:03.909 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:15:03.909 PST [1371510] LOG:  received fast shutdown request
+10:15:03.909 INFO  [postgres:pid(1371507)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 10:15:03.909 PST [1371510] LOG:  aborting any active transactions
+10:15:04.009 INFO  [pg_ctl:pid(1375516)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+10:15:04.010 INFO  [pg_ctl:pid(1375516)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+10:15:04.010 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 968f32f4-13b3-432e-b305-6886e9783d7e shut down postmaster in 00:00:00.102
+[info] [hel1468-guard] ScalaTest summary: failed=15 aborted=0 unreadable=0
+[info] Run completed in 1 minute, 15 seconds.
+[info] Total number of tests run: 15
+[info] Suites: completed 3, aborted 0
+[info] Tests: succeeded 0, failed 15, canceled 0, ignored 0, pending 0
+[info] *** 15 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.SqlStepLimitTestAndCancelSpec
+[error] 	com.helio.domain.connectors.SqlStepLimitTlsSpec
+[error] 	com.helio.domain.connectors.SqlStepLimitReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 78 s (0:01:18.0), cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -9,6 +9,7 @@ import java.io.{Closeable, IOException}
 import java.net.{InetAddress, InetSocketAddress, Socket, SocketAddress, SocketException}
 import java.util.{Collections, Properties, WeakHashMap}
 import javax.net.SocketFactory
+import scala.concurrent.duration.FiniteDuration
 
 /** Thrown by [[EgressValidatingSocket]] (and the pinned factories) before any TCP connect. Deliberately an `IOException` but
  *  NOT a `SocketException`: mysql-connector-j's address loop swallows `SocketException` and tries
@@ -19,12 +20,43 @@ final class EgressConnectRefusedException(msg: String)
     extends IOException(msg, SqlEgressRefusedException(msg))
 
 /** HEL-2256: the sockets made for one `connect`, so that a failed connect of any kind, and one whose deadline passes, closes them.
- *  Once the connect has ended the holder keeps nothing and ignores later sockets and a late `expire`, so an open connection and a later
- *  query cancel are never touched. No egress decision reads it. */
-final class ConnectSockets {
+ *  Once the connect has ended the holder ignores later sockets and a late `expire`, so the connect's deadline never touches an open
+ *  connection. After a success it keeps the sockets for [[endOpen]] only (HEL-2264), and `stepLimit` is the limit of each step on that
+ *  connection and of each cancel connection opened for it. No egress decision reads it. */
+final class ConnectSockets(val stepLimit: FiniteDuration = SqlOpenConnection.DefaultLimit) {
   private var held    = List.empty[Socket]
   private var ended   = false
   private var expired = false
+  // HEL-2264: set by a successful connect.
+  private var succeeded                              = false
+  private var kept                                   = List.empty[Socket]
+  private var cancelBy: Option[SqlConnectDeadline] = None
+
+  /** The deadline of the latest cancel connection of this connection, for a login step of it. */
+  private[connectors] def cancelDeadline: Option[SqlConnectDeadline] = synchronized(cancelBy)
+
+  /** Where a socket factory holds the sockets of the connection it is making now: this holder while the connect is running or has
+   *  failed; after a success the socket is a cancel connection's, which gets a holder of its own that expires at `stepLimit`. */
+  private[connectors] def opening(): ConnectSockets = {
+    val cancel = synchronized {
+      Option.when(succeeded) {
+        val deadline = SqlConnectDeadline(stepLimit)
+        cancelBy = Some(deadline)
+        deadline
+      }
+    }
+    cancel.fold(this) { deadline =>
+      val sockets = new ConnectSockets(stepLimit)
+      deadline.expire(sockets)
+      sockets
+    }
+  }
+
+  /** Closes the sockets of a connection that is open. */
+  private[connectors] def endOpen(): Unit = {
+    val made = synchronized { val sockets = kept; kept = Nil; sockets }
+    made.foreach(close)
+  }
 
   /** Under one lock a socket is either held before the expiry, and closed by it, or refused after it. The refusal is an `IOException`
    *  that is not a `SocketException`: Connector/J's address loop swallows those and would try the next address. */
@@ -60,8 +92,13 @@ final class ConnectSockets {
       }
       result
     } finally {
-      val made = synchronized { ended = true; take() }
-      if (!connected) made.foreach(close)
+      val failed = synchronized {
+        ended = true
+        val made = take()
+        if (connected) { succeeded = true; kept = made; Nil }
+        else made
+      }
+      failed.foreach(close)
     }
   }
 
@@ -169,7 +206,7 @@ final class PgEgressSocketFactory(props: Properties) extends SocketFactory {
 
   private def connectedTo(t: ConnectTarget, address: InetAddress, local: Option[InetSocketAddress]): Socket = {
     val s = new EgressValidatingSocket(Some(t.predicate))
-    t.sockets.hold(s)
+    t.sockets.opening().hold(s)
     try {
       local.foreach(s.bind(_))
       s.connect(new InetSocketAddress(address, t.port), connectTimeoutMs)
@@ -223,12 +260,14 @@ final class MysqlEgressSocketFactory extends StandardSocketFactory {
     val connectTimeout = pset.getIntegerProperty(PropertyKey.connectTimeout).getValue
     if (target.validated.isEmpty) throw new SocketException("No addresses for host")
     var lastException: SocketException = null
+    // One call is one connection, so every address tried shares one holder, and a cancel connection's one limit.
+    val sockets                        = target.sockets.opening()
     val it                             = target.validated.iterator
     while (this.rawSocket == null && it.hasNext) {
       val address = it.next()
       try {
         this.rawSocket = new EgressValidatingSocket(Some(target.predicate))
-        target.sockets.hold(this.rawSocket)
+        sockets.hold(this.rawSocket)
         configureSocket(this.rawSocket, pset)
         this.rawSocket.connect(new InetSocketAddress(address, portNumber), getRealTimeout(connectTimeout))
       } catch {
@@ -245,8 +284,16 @@ final class MysqlEgressSocketFactory extends StandardSocketFactory {
   }
 }
 
+/** HEL-2264: what a login step on a cancel connection asks of the factory's pins, without naming the factory. */
+private[connectors] object SqlCancelLimit {
+  def of(pset: PropertySet): Option[SqlConnectDeadline] = MysqlEgressSocketFactory.cancelDeadline(pset)
+}
+
 object MysqlEgressSocketFactory {
   private val pins = Collections.synchronizedMap(new WeakHashMap[PropertySet, ConnectTarget]())
+
+  /** The limit of the latest cancel connection of the session with this `PropertySet`, if a connect registered one; refuses nothing. */
+  private[connectors] def cancelDeadline(pset: PropertySet): Option[SqlConnectDeadline] = Option(pins.get(pset)).flatMap(_.sockets.cancelDeadline)
 
   /** The thread's own target (registered for this session's `PropertySet` so a later cancel session finds it), else the one a
    *  previous connect of the same `PropertySet` registered, else a refusal. */

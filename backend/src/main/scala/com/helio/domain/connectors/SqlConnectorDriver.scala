@@ -163,13 +163,15 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       case Left(msg) => throw SqlEgressRefusedException(msg)
       case Right(validated) =>
         val predicate = connectIsBlocked.getOrElse((addr: InetAddress) => isBlocked(config.host, addr))
-        val target    = ConnectTarget(validated, config.port, predicate, config.host)
+        val target    = ConnectTarget(validated, config.port, predicate, config.host, new ConnectSockets(caps.stepLimit))
         // HEL-2256: a failed connect, of any kind, closes every socket made for it; a driver error leaves as an ordinary failure.
         def driverConnect =
           SqlConnectDeadline.run(deadline)(getConnection(buildJdbcUrl(config), connectionProperties(config, caps, testTrustStore)))
         try
           deadline.expiring(target.sockets) {
-            target.sockets.closingOnFailure(SqlDriverCall(EgressConnectGuard.withTarget(target)(driverConnect)))(SqlDriverCall.close)
+            val conn = target.sockets.closingOnFailure(SqlDriverCall(EgressConnectGuard.withTarget(target)(driverConnect)))(SqlDriverCall.close)
+            SqlOpenConnection.register(conn, target.sockets)
+            conn
           }
         catch {
           case e: Exception =>
@@ -226,8 +228,9 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
       val conn = open()
       try body(conn)
       finally {
-        SqlReadOnlyTxn.end(conn)
-        SqlDriverCall.close(conn)
+        // HEL-2264: one step; the read's outcome stands.
+        SqlOpenConnection.cleanup(conn) { SqlReadOnlyTxn.end(conn); SqlDriverCall.close(conn) }
+        ()
       }
     }
 
@@ -325,7 +328,7 @@ object SqlConnectorDriver extends ConnectorDriver[SqlSourceConfig] {
   )(implicit ec: ExecutionContext): Future[Either[String, Unit]] =
     Future {
       blocking {
-        SqlConnectionProbe.test(config.query, config.dialect, () => connect(config, resolveHost, isBlocked, caps = caps))
+        SqlConnectionProbe.test(config.query, config.dialect, () => connect(config, resolveHost, isBlocked, caps = caps), caps)
       }
     }
 
