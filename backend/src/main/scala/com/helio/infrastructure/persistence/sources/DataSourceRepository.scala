@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteGuard}
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, WebhookConfigCodec}
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.engine.{DatasetRowValidator, PipelineRowJson, SchemaField}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -32,7 +32,8 @@ class DataSourceRepository(
     with DataSourceWriteBackOps
     with DataSourceAppendOps
     with DataSourceRowOps
-    with DataSourceSchemaOps {
+    with DataSourceSchemaOps
+    with DataSourceWebhookOps {
 
   import DataSourceRepository._
 
@@ -88,6 +89,8 @@ class DataSourceRepository(
         GcsSource(id, row.name, ownerId, row.createdAt, row.updatedAt, GcsConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.S3 =>
         S3Source(id, row.name, ownerId, row.createdAt, row.updatedAt, S3ConfigCodec.decode(row.config), row.tag)
+      case DataSourceKind.Webhook =>
+        WebhookSource(id, row.name, ownerId, row.createdAt, row.updatedAt, WebhookConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Static | DataSourceKind.Dataset =>
         // HEL-1074 migrated every stored `source_type` value from "static" to "dataset"; the
         // `DataSourceKind.Static` arm here is defensive only (no row is ever stored as "static"
@@ -146,6 +149,7 @@ class DataSourceRepository(
       case b: BigQuerySource => (DataSourceKind.BigQuery, BigQueryConfigCodec.encode(b.config))
       case g: GcsSource      => (DataSourceKind.Gcs, GcsConfigCodec.encode(g.config))
       case x: S3Source       => (DataSourceKind.S3, S3ConfigCodec.encode(x.config))
+      case w: WebhookSource  => (DataSourceKind.Webhook, WebhookConfigCodec.encode(w.config))
       // HEL-1074 design.md Decision 6: writes the canonical stored value "dataset" (not
       // "static") -- a new DatasetSource row would otherwise be rejected by the post-migration
       // `data_sources_source_type_check` constraint, which no longer accepts "static".
@@ -170,11 +174,11 @@ class DataSourceRepository(
    *  under the caller's user context. Serializes every write to a given source (append, PUT
    *  replace, and refresh's replace) against every other concurrent write to the SAME source --
    *  the single shared choke point that closes the refresh-races-append and
-   *  concurrent-appends-jointly-exceed-the-limit races (design.md Risks). Returns `DBIO[Unit]`
-   *  (not the row) -- every caller re-reads whatever columns it actually needs immediately after,
-   *  inside the same transaction, so the lock and the read are never accidentally decoupled. */
-  private[sources] def lockSource(id: DataSourceId): DBIO[Unit] =
-    sql"SELECT id FROM data_sources WHERE id = ${id.value} FOR UPDATE".as[String].map(_ => ())
+   *  concurrent-appends-jointly-exceed-the-limit races (design.md Risks). Returns whether the source
+   *  still exists (not the row) -- every caller re-reads whatever columns it actually needs immediately
+   *  after, inside the same transaction, so the lock and the read are never accidentally decoupled. */
+  private[sources] def lockSource(id: DataSourceId): DBIO[Boolean] =
+    sql"SELECT id FROM data_sources WHERE id = ${id.value} FOR UPDATE".as[String].map(_.nonEmpty)
 }
 
 object DataSourceRepository {

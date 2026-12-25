@@ -1,0 +1,38 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[info] done compiling
+[info] compiling 1 Scala source to /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/src/test/scala/com/helio/services/pipelines/WebhookAutoRunPileupSpec.scala:15:28: The outer reference in this type test cannot be checked at run time.
+[warn]   private final case class Outcome(before: Vector[Int], after: Vector[Int], capRefusals: Int)
+[warn]                            ^
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] WebhookAutoRunPileupSpec:
+[info] twelve pipelines whose owner's run slots are held for three minutes
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   3 was not less than or equal to 1 (WebhookAutoRunPileupSpec.scala:51)
+[info]   + rate slots per window before: 4; after: 10,8,5,4; cap refusals: 3 
+[info] twenty pipelines whose instance is down for five minutes
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   4 was not less than or equal to 1 (WebhookAutoRunPileupSpec.scala:51)
+[info]   + rate slots per window before: 4; after: 10,10,10,10; cap refusals: 28 
+[info] thirty pipelines whose delivery runs all fall overdue together
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   4 was not less than or equal to 1 (WebhookAutoRunPileupSpec.scala:51)
+[info]   + rate slots per window before: 4; after: 10,10,10,10; cap refusals: 28 
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 41 seconds, 789 milliseconds.
+[info] Total number of tests run: 3
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 0, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunPileupSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 44 s, cache 93%, 27 disk cache hits, 2 onsite tasks

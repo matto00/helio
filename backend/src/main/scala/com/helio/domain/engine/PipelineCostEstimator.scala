@@ -53,14 +53,15 @@ object PipelineCostEstimator {
 
   /** Source kinds recognized well enough to reason about remote-ness. Anything outside this set
    *  (or an unresolved root) is `unclassified-source`. */
-  private val KnownLocalKinds: Set[String] = Set("csv", "text", "pdf", "image", "dataset")
+  private val KnownLocalKinds: Set[String] = Set("csv", "text", "pdf", "image", "dataset", "webhook")
   private val RemoteKinds: Set[String]     = Set("rest_api", "sql", "bigquery", "gcs", "s3")
 
   /** One enabled step's op, as gathered by the caller (enabled steps only -- disabled steps
    *  never execute and are neither counted nor classified). */
   final case class StepInput(stepId: String, op: String)
 
-  /** One pipeline root's resolved source, as gathered by the caller. `kind = None` means the
+  /** One pipeline root's resolved source, as gathered by the caller. `datasetRowCount` is the stored row count of a root that keeps its
+   *  rows in the database (a dataset, or a webhook source's deliveries, HEL-604). `kind = None` means the
    *  root could not be resolved (e.g. `findByIdOwned` returned `None` for a shared viewer) --
    *  treated identically to an unknown kind. */
   final case class RootCost(rootId: String, kind: Option[String], hasSourceUrl: Boolean, datasetRowCount: Option[Long])

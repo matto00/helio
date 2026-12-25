@@ -4,6 +4,7 @@ import com.helio.api._
 import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.domain.engine.InProcessPipelineEngine
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.model.{AuthenticatedUser, UserId}
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.audit.AuditEventRepository
@@ -14,6 +15,7 @@ import com.helio.infrastructure.persistence.pipelines.{PipelineAutoRunDebounceRe
 import com.helio.services.pipelines.PipelineRunGuardConfig
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.ratelimit.RateLimitConfig
+import com.helio.services.sources.WebhookIngestSettings
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
@@ -118,6 +120,10 @@ abstract class TwoUserRlsApiFixture
   protected def dashboardRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): DashboardRepository = new DashboardRepository(ctx)(ec)
   protected def panelRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PanelRepository = new PanelRepository(ctx)(ec)
   protected def apiTokenRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): ApiTokenRepository = null
+  /** HEL-604: a spec of a flagged surface turns its flag on here; the default is the shipped resolver. */
+  protected def featureFlagsFor: FeatureFlagResolver = FeatureFlagResolver.default
+  protected def webhookIngestSettings: Option[WebhookIngestSettings] = None
+  protected def clientIpEnvFor: Map[String, String] = sys.env
   /** HEL-1898: a spec that asserts the auto-run a dataset write arms overrides this; `null` (the default) wires no auto-run. */
   protected def autoRunDebounceRepoFor(ctx: DbContext)(implicit ec: ExecutionContext): PipelineAutoRunDebounceRepository = null
 
@@ -180,6 +186,9 @@ abstract class TwoUserRlsApiFixture
       draftPreviewConfig = draftPreviewConfig,
       draftPreviewAfterNode = draftPreviewAfterNode,
       draftPreviewEngine = draftPreviewEngine(ec),
+      featureFlags = featureFlagsFor,
+      webhookIngest = webhookIngestSettings,
+      clientIpEnv = clientIpEnvFor,
       dbContext = ctx
     ).routes
 

@@ -80,6 +80,14 @@
     "icon": { "type": "generic", "key": "hard-drive" }
   },
   {
+    "id": "webhook",
+    "displayName": "Incoming webhook",
+    "kind": "webhook",
+    "transport": "push",
+    "authTypes": ["none"],
+    "icon": { "type": "generic", "key": "webhook" }
+  },
+  {
     "id": "google_sheets",
     "displayName": "Google Sheets",
     "kind": "rest_api",

@@ -68,6 +68,7 @@ function locationFor(source: DataSource): string | null {
     case "s3":
       return objectLocationText("s3", source.config);
     case "dataset":
+    case "webhook": // HEL-604: it receives rows; there is no place they are read from.
       return null;
   }
 }

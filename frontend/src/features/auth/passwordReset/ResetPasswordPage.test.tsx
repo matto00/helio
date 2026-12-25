@@ -76,6 +76,7 @@ describe("ResetPasswordPage", () => {
     expect(
       screen.getByText(/every access token and connected app was disconnected/i),
     ).toBeInTheDocument();
+    expect(screen.getByText(/incoming webhook tokens were revoked too/i)).toBeInTheDocument();
     expect(screen.getByText(/share links keep working/i)).toBeInTheDocument();
     // The old promise (tokens and apps keep working) is gone, and nothing else on the page claims it.
     expect(screen.queryByText(/access tokens and connected apps keep working/i)).toBeNull();
@@ -88,6 +89,7 @@ describe("ResetPasswordPage", () => {
       screen.getByText(/also disconnects every access token and connected app/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/set them up again/i)).toBeInTheDocument();
+    expect(screen.getByText(/revokes incoming webhook tokens/i)).toBeInTheDocument();
     expect(screen.getByText(/share links keep working/i)).toBeInTheDocument();
     expect(confirm).not.toHaveBeenCalled();
   });

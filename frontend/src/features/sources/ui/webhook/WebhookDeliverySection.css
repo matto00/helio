@@ -1,0 +1,202 @@
+/* HEL-604: the delivery section of a webhook source, a sibling of the panel's Schema and Preview sections. */
+.webhook-delivery {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+/* The schema that follows carries no rule or heading of its own, so without one it reads as part of the example request. */
+.webhook-delivery + * {
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--app-border-subtle);
+}
+
+.webhook-delivery__text {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.webhook-delivery__text strong {
+  color: var(--app-text);
+  font-weight: var(--weight-semibold);
+}
+
+.webhook-delivery__label {
+  margin: var(--space-3) 0 var(--space-1);
+  color: var(--app-text-muted);
+}
+
+.webhook-delivery__row,
+.webhook-delivery__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* A delivery URL has no spaces: it must break anywhere rather than widen the page on a phone. */
+.webhook-delivery__url,
+.webhook-delivery__example {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-surface-soft);
+  color: var(--app-text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+.webhook-delivery__url {
+  flex: 0 1 auto;
+}
+
+.webhook-delivery__example {
+  white-space: pre-wrap;
+  margin-bottom: var(--space-2);
+}
+
+.webhook-delivery__copy-status {
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}
+
+.webhook-delivery__copy-status:empty {
+  position: absolute;
+}
+
+.webhook-delivery__token {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.webhook-delivery__token > .webhook-delivery__label {
+  margin-bottom: 0;
+}
+
+/* The state that is losing data: said in words first, the warning surface only draws the eye to them. */
+.webhook-delivery__notice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--app-radius-sm);
+  background: var(--app-warning-surface);
+}
+
+.webhook-delivery__notice .webhook-delivery__text {
+  color: var(--app-text);
+}
+
+.webhook-delivery__reveal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-self: stretch;
+  padding: var(--space-4);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-md);
+  background: var(--app-surface-soft);
+}
+
+.webhook-delivery__warning {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--app-text);
+}
+
+.webhook-delivery__reveal .ui-input {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.webhook-delivery__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  height: var(--control-sm);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--app-border-subtle);
+  border-radius: var(--app-radius-sm);
+  background: transparent;
+  color: var(--app-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--app-transition),
+    border-color var(--app-transition);
+}
+
+@media (hover: hover) {
+  .webhook-delivery__btn:hover:not(:disabled) {
+    border-color: var(--app-border-strong);
+    background: var(--app-surface-soft);
+    color: var(--app-text);
+  }
+}
+
+.webhook-delivery__btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.webhook-delivery__btn--primary {
+  border-color: transparent;
+  background: var(--app-accent);
+  color: var(--app-accent-ink);
+}
+
+@media (hover: hover) {
+  .webhook-delivery__btn--primary:hover:not(:disabled) {
+    border-color: transparent;
+    background: var(--app-accent-strong);
+    color: var(--app-accent-ink);
+  }
+}
+
+.webhook-delivery__btn--danger {
+  border-color: color-mix(in srgb, var(--app-error) 60%, transparent);
+  color: var(--app-error);
+}
+
+@media (hover: hover) {
+  .webhook-delivery__btn--danger:hover:not(:disabled) {
+    border-color: var(--app-error);
+    background: var(--app-error-surface);
+    color: var(--app-error);
+  }
+}
+
+.webhook-delivery__done {
+  align-self: flex-end;
+}
+
+/* The 44px touch floor (DESIGN.md §3): a painted button keeps its size and takes a 44px hit strip. */
+@media (max-width: 768px), (pointer: coarse) {
+  .webhook-delivery__btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  .webhook-delivery__actions {
+    row-gap: var(--space-4);
+  }
+}

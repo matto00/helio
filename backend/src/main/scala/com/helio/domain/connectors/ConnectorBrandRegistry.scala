@@ -58,6 +58,18 @@ object ConnectorBrandRegistry {
       logoUsage   = LogoUsage.NoThirdPartyMark,
       feature     = Some(FeatureFlags.S3Source)
     ),
+    // HEL-604: a push source, behind the webhookSource flag. The wording keeps it apart from the pipeline-run hook.
+    ConnectorBrand(
+      id          = "webhook",
+      displayName = "Incoming webhook",
+      kind        = "webhook",
+      transport   = ConnectorTransport.Push,
+      authTypes   = Vector(Auth.NoAuth),
+      icon        = BrandIcon.Generic("webhook"),
+      defaultBaseUrl = None,
+      logoUsage   = LogoUsage.NoThirdPartyMark,
+      feature     = Some(FeatureFlags.WebhookSource)
+    ),
     // HEL-514: after every generic brand. A Sheets source is a rest_api source on an oauth2 connector, not a new kind. No Google logo
     // ships: Google's brand rules (Partner Marketing Hub, read 2026-12-20) need an approval form Helio has not filed, so a generic icon.
     ConnectorBrand(

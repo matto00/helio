@@ -16,7 +16,7 @@ engine that calls connectors (`domain/engine/InProcessPipelineEngine`), or sourc
 
 ## The layers, as code
 
-**Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`, `object_storage`), required on every
+**Transport** is a declared value, `ConnectorTransport` (`http`, `sql`, `file`, `manual`, `object_storage`, `push`), required on every
 `ConnectorMetadata`. Nothing moved on disk: the files of a transport are named here, not in a sub-package.
 Two kinds ride `http`: `rest_api` and `bigquery` (HEL-527). The BigQuery driver sends its requests through
 `RestRequestIssuer`'s SSRF-guarded `issuePage`, but it does not take part in REST retries, paging or rate
@@ -34,6 +34,12 @@ most 60 s per request (15 s for a connection test; a paged read also ends its re
 60 s plus `maxWaitSeconds` across its retries). Each request owns one pinned connection (`PinnedLane`) while it runs, so it can be
 aborted alone, and the connection is reused only after a response body was read to its end. A permit, slot or reservation is released
 when the request has ended, which after an abort that does not take effect is later than the caller's answer.
+
+**`push`** (HEL-604, the `webhook` kind, "Incoming webhook") fetches nothing: an outside system sends the rows to
+`POST /api/ingest/webhook/:sourceId` with the source's ingest token in `Authorization: Bearer`. There is no egress, so infer,
+connection test, refresh and config edit refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
+can only sign its requests (HMAC) or cannot set a header is not supported. This is not the pipeline-run hook (`/api/hooks/run`),
+which starts a run and takes no data.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.
@@ -88,6 +94,7 @@ With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matchin
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `push`            | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
 | `manual`          | the `dataset` kind: rows typed in; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 Object storage (S3, GCS) will be the next transport. It is documented, not declared, until it exists.

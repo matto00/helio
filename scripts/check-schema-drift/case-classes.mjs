@@ -77,6 +77,7 @@ const SKIP = new Set([
   "SqlSourceResponse", // HEL-564: branches of DataSourceResponse split into their own files (file-length rule). Each case class's
   "BigQuerySourceResponse", // wire object also carries the `type` discriminator, injected by `dataSourceResponseFormat.write`, so the
   "S3SourceResponse", // HEL-568: same as the three below (the `type` discriminator is injected by the write).
+  "WebhookSourceResponse", // HEL-604: likewise.
   "GcsSourceResponse", // schema has one property the case class lacks; they were unchecked while inside the skipped DataSourceResponse.
 ]);
 

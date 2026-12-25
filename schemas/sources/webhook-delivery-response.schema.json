@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/webhook-delivery-response.schema.json",
+  "title": "WebhookDeliveryResponse",
+  "description": "HEL-604: body of 200 POST /api/ingest/webhook/:sourceId, sent only after the delivery has committed.",
+  "type": "object",
+  "required": ["rowCount", "receivedAt"],
+  "properties": {
+    "rowCount": { "type": "integer", "minimum": 0, "maximum": 10000 },
+    "receivedAt": { "type": "string" }
+  },
+  "additionalProperties": false
+}

@@ -103,6 +103,14 @@ same readiness settings as `gcsSource` (`CONNECTOR_MASTER_KEY`, `CONNECTOR_MASTE
 The refusal is `403 FEATURE_OFF`; a stored source whose owner loses the flag keeps its data and refuses its reads. Turning it on for
 production is the owner's call: `s3Source=owner` first. The e2e backend runs with `s3Source=owner`.
 
+## Incoming webhook (`webhookSource`, HEL-604)
+
+`webhookSource` gates the Incoming webhook tile, create, ingest token creation and the delivery endpoint. It is off for every tier and needs
+no other setting. Create and token creation answer `403 FEATURE_OFF`; a delivery to a source whose owner has it off gets the endpoint's one
+`401`, the same as a wrong token. Reading stored rows, token status, revoking and deleting keep working. A password reset revokes the
+account's ingest tokens whatever the flag says, so its sources then answer `401` until a new token is created. Turning it on for production is the
+owner's call: `webhookSource=owner` first.
+
 ## Google BigQuery (`bigquerySource`, HEL-2252)
 
 `bigquerySource` gates the BigQuery tile, create/infer/test, a config edit and every read of a `bigquery` source (preview, refresh, sample,

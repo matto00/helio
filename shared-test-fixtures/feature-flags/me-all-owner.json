@@ -3,7 +3,13 @@
   "email": "user@example.test",
   "createdAt": "2026-01-01T00:00:00Z",
   "tier": "owner",
-  "features": { "googleSheets": true, "gcsSource": true, "bigquerySource": true, "s3Source": true },
+  "features": {
+    "googleSheets": true,
+    "gcsSource": true,
+    "bigquerySource": true,
+    "s3Source": true,
+    "webhookSource": true
+  },
   "preferences": { "zoomLevels": {} },
   "emailVerification": "unavailable"
 }

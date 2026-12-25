@@ -51,6 +51,13 @@ object AuthRefusal {
     "Amazon S3 is not available for your account"
   )
 
+  /** HEL-604: the refusal of a `webhook` source create or ingest-token creation while `webhookSource` is off for the caller. */
+  val WebhookSourceOff: AuthRefusal = AuthRefusal(
+    AuthRefusalKind.FeatureOff,
+    FeatureOffCode,
+    "Incoming webhook sources are not available for your account"
+  )
+
   val GoogleEmailUnverified: AuthRefusal = AuthRefusal(
     AuthRefusalKind.Unverified,
     GoogleEmailUnverifiedCode,

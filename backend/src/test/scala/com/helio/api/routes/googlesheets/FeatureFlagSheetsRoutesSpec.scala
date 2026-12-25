@@ -38,6 +38,9 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
       responseAs[String].parseJson.asJsObject.fields("features").asJsObject.fields.map { case (k, v) => k -> v.convertTo[Boolean](DefaultJsonProtocol.BooleanJsonFormat) }
     }
 
+  private def allFlags(on: Boolean): Map[String, Boolean] =
+    Vector("googleSheets", "gcsSource", "bigquerySource", "s3Source", "webhookSource").map(_ -> on).toMap
+
   private def brandIds(routes: Route, session: String): Vector[String] =
     authed(Get("/api/connector-brands"), session) ~> routes ~> check {
       status shouldBe StatusCodes.OK
@@ -54,16 +57,16 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
 
   "GET /api/auth/me features" should {
     "carry googleSheets false for everyone when Sheets is off" in {
-      featuresOf(offRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false, "s3Source" -> false)
-      featuresOf(offRoutes, sessionB) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false, "s3Source" -> false)
+      featuresOf(offRoutes, sessionA) shouldBe allFlags(on = false)
+      featuresOf(offRoutes, sessionB) shouldBe allFlags(on = false)
     }
     "carry googleSheets true for everyone when Sheets is on for all" in {
-      featuresOf(allRoutes, sessionA) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true, "s3Source" -> true)
-      featuresOf(allRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true, "s3Source" -> true)
+      featuresOf(allRoutes, sessionA) shouldBe allFlags(on = true)
+      featuresOf(allRoutes, sessionB) shouldBe allFlags(on = true)
     }
     "carry googleSheets true for the owner tier only when Sheets is on for owner only" in {
-      featuresOf(ownerOnlyRoutes, sessionA) shouldBe Map("googleSheets" -> false, "gcsSource" -> false, "bigquerySource" -> false, "s3Source" -> false)
-      featuresOf(ownerOnlyRoutes, sessionB) shouldBe Map("googleSheets" -> true, "gcsSource" -> true, "bigquerySource" -> true, "s3Source" -> true)
+      featuresOf(ownerOnlyRoutes, sessionA) shouldBe allFlags(on = false)
+      featuresOf(ownerOnlyRoutes, sessionB) shouldBe allFlags(on = true)
     }
   }
 

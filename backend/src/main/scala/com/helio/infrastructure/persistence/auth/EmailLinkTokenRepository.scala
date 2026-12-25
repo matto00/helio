@@ -2,6 +2,7 @@ package com.helio.infrastructure.persistence.auth
 
 import com.helio.domain.model.UserId
 import com.helio.infrastructure.persistence.DbContext
+import com.helio.infrastructure.persistence.sources.WebhookTokenRevocation
 import com.helio.services.auth.{EmailLinkPurpose, LoginThrottle}
 import slick.jdbc.PostgresProfile.api._
 
@@ -134,8 +135,8 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
   /** HEL-1716 D5: uses a reset link, in the consume transaction: sets the password (only while the stored address still equals the
    *  token's and the account still has a password), spends every other unconsumed reset link of the user (superseded rows too, or the
    *  per-account count breaks), deletes every session and pending MFA challenge, and clears the login lockout of an account without
-   *  enabled MFA, and (D6) deletes every access token with the refresh families behind them. Any failing statement rolls all of it
-   *  back, the token included. Answers the address the link was issued to and the numbers revoked. */
+   *  enabled MFA, and (D6) deletes every access token with the refresh families behind them and (HEL-604) the ingest token of every
+   *  webhook source of the account. Any failing statement rolls all of it back, the token included. Answers the address the link was issued to and the numbers revoked. */
   def consumeResetPassword(tokenHash: String, newPasswordHash: String): Future[Either[ConsumeFailure, ResetConsumed]] =
     consume(tokenHash, EmailLinkPurpose.ResetPassword) { t =>
       val uid   = t.userId.value
@@ -153,7 +154,8 @@ class EmailLinkTokenRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
             // would take family then token while DELETE /api/tokens/:id takes token then family: a deadlock.
             families <- McpRefreshFamilyRepository.countOf(t.userId)
             tokens   <- ApiTokenRepository.deleteAllOf(t.userId)
-          } yield Right(ResetConsumed(t, Revoked(sessions, tokens, families))): Either[ConsumeFailure, ResetConsumed]
+            webhooks <- WebhookTokenRevocation.deleteAllOfOwner(t.userId)
+          } yield Right(ResetConsumed(t, Revoked(sessions, tokens, families, webhooks))): Either[ConsumeFailure, ResetConsumed]
         case _ => DBIO.successful(Left(ConsumeFailure.Unknown): Either[ConsumeFailure, ResetConsumed])
       }
     }
@@ -194,7 +196,7 @@ object EmailLinkTokenRepository {
 
   /** What a reset ended or deleted, as numbers only (the audit row carries exactly these). An MCP client without the refresh grant
    *  has no family and counts only as an access token. */
-  final case class Revoked(sessions: Int, accessTokens: Int, refreshFamilies: Int)
+  final case class Revoked(sessions: Int, accessTokens: Int, refreshFamilies: Int, webhookTokens: Int)
 
   final case class ResetConsumed(token: ConsumedToken, revoked: Revoked)
 

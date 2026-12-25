@@ -98,7 +98,7 @@ class PasswordResetRevocationSpec extends AnyWordSpec with Matchers with HelioRo
       confirmReset(raw, NewPassword).status shouldBe 200
       awaitAuditCount(sql"SELECT count(*) FROM audit_events WHERE action = 'auth.password_reset' AND resource_id = $u".as[Int].head, atLeast = 1) shouldBe 1
       val meta = await(db.run(sql"SELECT metadata::text FROM audit_events WHERE action = 'auth.password_reset' AND resource_id = $u".as[String].head)).parseJson.asJsObject
-      meta.fields.keySet shouldBe Set("sessionsEnded", "accessTokensRevoked", "refreshFamiliesRevoked")
+      meta.fields.keySet shouldBe Set("sessionsEnded", "accessTokensRevoked", "refreshFamiliesRevoked", "webhookTokensRevoked")
       meta.fields("accessTokensRevoked") shouldBe JsNumber(2)
       meta.fields("refreshFamiliesRevoked") shouldBe JsNumber(1)
       meta.fields("sessionsEnded") shouldBe JsNumber(1)

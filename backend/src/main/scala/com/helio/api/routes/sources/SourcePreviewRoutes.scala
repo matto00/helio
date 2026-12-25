@@ -12,7 +12,7 @@ import com.helio.api.protocols.IdParsing.DataSourceIdSegment
 import com.helio.api.protocols.sources.{BigQueryInferRequest, GcsInferRequest, S3InferRequest}
 import com.helio.domain.connectors.SchemaUnits
 import com.helio.domain.model._
-import com.helio.services.sources.SourceService
+import com.helio.services.sources.{SourceService, SourceWebhookOps}
 import spray.json._
 
 import scala.concurrent.ExecutionContextExecutor
@@ -58,7 +58,9 @@ final class SourcePreviewRoutes(
                 .collect { case JsString(s) => s }
                 .getOrElse(DataSourceKind.RestApi)
 
-              if (typeStr == DataSourceKind.BigQuery) {
+              if (typeStr == DataSourceKind.Webhook) {
+                complete(StatusCodes.BadRequest, ErrorResponse(SourceWebhookOps.NothingToFetch))
+              } else if (typeStr == DataSourceKind.BigQuery) {
                 Try(json.convertTo[BigQueryInferRequest]) match {
                   case Success(request) => ServiceResponse.run(sourceService.inferBigQuery(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
@@ -101,7 +103,9 @@ final class SourcePreviewRoutes(
                 .collect { case JsString(s) => s }
                 .getOrElse(DataSourceKind.RestApi)
 
-              if (typeStr == DataSourceKind.BigQuery) {
+              if (typeStr == DataSourceKind.Webhook) {
+                complete(StatusCodes.BadRequest, ErrorResponse(SourceWebhookOps.NothingToFetch))
+              } else if (typeStr == DataSourceKind.BigQuery) {
                 Try(json.convertTo[BigQueryInferRequest]) match {
                   case Success(request) => ServiceResponse.run(sourceService.testBigQuery(request, user))(identity)
                   case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))

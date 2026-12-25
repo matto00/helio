@@ -11,6 +11,7 @@ import {
   Sheet,
   Table,
   Warehouse,
+  Webhook,
   type LucideIcon,
 } from "lucide-react";
 
@@ -31,6 +32,7 @@ const GENERIC_ICONS: Record<string, LucideIcon> = {
   sheet: Sheet,
   cloud: Cloud,
   "hard-drive": HardDrive,
+  webhook: Webhook,
 };
 
 export function isKnownBrandIconKey(key: string): boolean {

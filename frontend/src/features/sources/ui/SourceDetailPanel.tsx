@@ -5,7 +5,9 @@ import "./SourceDetailPanel.css";
 import { fetchCsvPreview, fetchRestPreview } from "../services/dataSourceService";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
-import type { DataSource, DataSourceKind } from "../types/dataSource";
+import type { DataSource } from "../types/dataSource";
+import { labelForKind } from "../utils/labelForKind";
+import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import {
   classifyRequestError,
@@ -27,31 +29,6 @@ import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBad
 
 interface SourceDetailPanelProps {
   source: DataSource;
-}
-
-function labelForKind(kind: DataSourceKind): string {
-  switch (kind) {
-    case "rest_api":
-      return "REST API";
-    case "csv":
-      return "CSV";
-    case "dataset":
-      return "Static";
-    case "sql":
-      return "SQL";
-    case "text":
-      return "Text/Markdown";
-    case "pdf":
-      return "PDF";
-    case "image":
-      return "Image";
-    case "bigquery":
-      return "BigQuery";
-    case "gcs":
-      return "Cloud Storage";
-    case "s3":
-      return "Amazon S3";
-  }
 }
 
 export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
@@ -160,7 +137,8 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             Object.fromEntries(result.headers.map((h, i) => [h, row[i] ?? null])),
           ),
         );
-      } else if (source.type === "rest_api") {
+      } else if (source.type === "rest_api" || source.type === "webhook") {
+        // HEL-604: a webhook source's preview reads its stored rows, in the REST preview's shape.
         const result = await fetchRestPreview(source.id);
         setPreviewHeaders(undefined);
         setPreviewRows(result.rows);
@@ -287,6 +265,15 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         </div>
       ) : null}
 
+      {/* HEL-604: keyed by id, so a token shown for one source never follows the panel to another. */}
+      {source.type === "webhook" ? (
+        <WebhookDeliverySection
+          key={source.id}
+          sourceId={source.id}
+          rootSelector={source.config.rootSelector}
+        />
+      ) : null}
+
       {source.inferredSchema.length > 0 ? (
         <section className="source-detail-panel__schema" aria-label="Inferred schema">
           {/* HEL-1022: a REST source's schema can carry ~200 dotted-path
@@ -328,6 +315,11 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             )}
           />
         </section>
+      ) : source.type === "webhook" ? (
+        // HEL-604: nothing to refresh or re-upload: the next delivery brings the columns.
+        <p className="source-detail-panel__preview-empty">
+          Columns appear after the first delivery.
+        </p>
       ) : (
         <EmptySchemaAffordance source={source} />
       )}

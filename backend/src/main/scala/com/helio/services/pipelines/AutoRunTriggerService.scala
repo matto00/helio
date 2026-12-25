@@ -43,6 +43,10 @@ final class AutoRunTriggerService(
 
   private val costInputGathering = new PipelineCostInputGathering(pipelineRepo, dataSourceRepo)
 
+  /** HEL-604: the same verdict and debounce table, for webhook deliveries (the ingest service and the scheduler tick). */
+  val deliveries: WebhookDeliveryArming =
+    new WebhookDeliveryArming(pipelineRootRepo, pipelineRepo, dataSourceRepo, debounceRepo, evaluateAtFire)
+
   /** Evaluates every pipeline whose root reads `dataSourceId` and schedules a debounced auto-run
    *  for each one whose `PipelineCostEstimator` verdict is `autoRunnable`. One pipeline's failure
    *  (a DB error, an unexpected exception) is logged and does not block its siblings -- mirrors

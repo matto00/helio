@@ -7,7 +7,8 @@
     "googleSheets": false,
     "gcsSource": false,
     "bigquerySource": false,
-    "s3Source": false
+    "s3Source": false,
+    "webhookSource": false
   },
   "preferences": { "zoomLevels": {} },
   "emailVerification": "unavailable"

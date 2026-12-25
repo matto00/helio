@@ -13,7 +13,8 @@ import com.helio.services.auth.AiPipelineQuotaGate
 import com.helio.services.panels.{AutoLayoutService, OutputControlsValidator, PanelCapabilityService, PanelService}
 import com.helio.services.firstrun.FirstRunDashboardService
 import com.helio.services.proposals.{CombinedProposalService, DashboardProposalService}
-import com.helio.services.sources.{DataSourceService, SourceSampleService, SourceService}
+import com.helio.services.sources.{DataSourceService, SourceSampleService, SourceService, WebhookIngestService, WebhookIngestSettings, WebhookIngestTokenService}
+import com.helio.api.routes.sources.WebhookIngestRoutes
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
 import com.helio.services.dashboards.{DashboardContentsService, DashboardPanelStatusService}
@@ -39,6 +40,7 @@ import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import com.helio.infrastructure.persistence.patchsets.PatchSetApplicationRepository
 import java.net.InetAddress
+import java.time.Instant
 import scala.util.Try
 import org.slf4j.Logger
 import scala.concurrent.ExecutionContextExecutor
@@ -76,6 +78,7 @@ private[api] final class ApiRoutesPipelineWiring(
     rateLimitConfig: RateLimitConfig,
     draftPreviewAfterNode: DraftPreviewService.NodeHook,
     draftPreviewEngine: Option[InProcessPipelineEngine],
+    webhookSettings: WebhookIngestSettings,
     log: Logger
 )(implicit system: ActorSystem[_]) {
 
@@ -127,7 +130,16 @@ private[api] final class ApiRoutesPipelineWiring(
   private[api] val autoLayoutService = new AutoLayoutService(dashboardRepo, panelRepo, accessChecker, auditService)
   // HEL-1628: owns its own engine; shares the run's URL-fetch seam and host guards but never PipelineRunService.
   private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs, s3 = s3)
-  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs, s3 = s3)
+  private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs, s3 = s3, webhookRowsPool = webhookSettings.previewRowsPool)
+  // HEL-604: the public delivery route and the owner's token operations.
+  // D7a: a stored delivery arms the auto-runs of the pipelines that read it, wherever auto-run is wired.
+  private val armingWebhookSettings = webhookSettings.copy(afterDeliveryCommitted = (sourceId, ownerId, payloadId) => {
+    core.autoRunTriggerServiceOpt.foreach(_.deliveries.delivered(sourceId, ownerId, payloadId, () => Instant.now()))
+    webhookSettings.afterDeliveryCommitted(sourceId, ownerId, payloadId)
+  })
+  private[api] val webhookIngestRoutes = new WebhookIngestRoutes(
+    new WebhookIngestService(dataSourceRepo, core.featureGate, armingWebhookSettings), clientIpLimiter, clientIp.config.webhookIngest)
+  private[api] val webhookTokenService = new WebhookIngestTokenService(dataSourceRepo, core.featureGate, auditService)
   // HEL-904 task 4.1: `DataTypeService`/`DataTypeRoutes` deleted outright —
   // DataTypes no longer exist.
   // HEL-365: builds the panel-capabilities report from Outputs/node

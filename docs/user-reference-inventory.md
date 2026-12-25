@@ -73,8 +73,8 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 
 ## What deleting a user now reaches
 
-Since V119 (HEL-1347), `DELETE FROM users` cascades into `data_sources` (and from there `dataset_rows` and
-`pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
+Since V119 (HEL-1347), `DELETE FROM users` cascades into `data_sources` (and from there `dataset_rows`,
+`webhook_payloads`, `webhook_ingest_tokens` (V170, HEL-604: neither names a user) and `pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
 `binary_refs` (all via `root_id`), and from `outputs` to `panels`, `alert_rules`, `alert_events` and
 `output_snapshot_history`. Only a lane's first step carries `root_id`; later steps hang off it through
 `pipeline_steps.parent_step_id`, which is `NO ACTION`.

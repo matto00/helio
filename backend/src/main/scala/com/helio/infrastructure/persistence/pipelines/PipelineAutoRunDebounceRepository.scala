@@ -29,10 +29,19 @@ class PipelineAutoRunDebounceRepository(
     ctx: DbContext,
     /** HEL-1167 (design.md D1): told after a write arms a row, so the arming instance can wake at `fireAt`. Defaulted to a
      *  no-op so fixtures need not state it. Never invoked by a guard re-arm. */
-    onArmed: (PipelineId, Instant) => Unit = (_, _) => ()
-)(implicit ec: ExecutionContext) {
+    onArmed: (PipelineId, Instant) => Unit = (_, _) => (),
+    /** HEL-604 (design D7a): the bounds a delivery-armed due time keeps. */
+    protected val spacing: DeliverySpacing = DeliverySpacing.fromEnv()
+)(implicit ec: ExecutionContext) extends DebounceDeliveryOps {
 
   private val log = LoggerFactory.getLogger(getClass)
+
+  protected def deliveryContext: DbContext        = ctx
+  protected def executionContext: ExecutionContext = ec
+
+  protected def announceArmed(pipelineId: PipelineId, fireAt: Instant): Unit =
+    try onArmed(pipelineId, fireAt)
+    catch { case NonFatal(ex) => log.warn(s"Auto-run armed-row listener failed for pipeline ${pipelineId.value}", ex) }
 
   /** Forward-only UPSERT (design.md Decision 2): pushes `fire_at` forward to
    *  `max(current fire_at, fireAt)` and resets `claimed_at` to `NULL` unconditionally. The
@@ -43,24 +52,28 @@ class PipelineAutoRunDebounceRepository(
    *  resets `guard_retry_count` to 0 -- a fresh write is a new obligation with a new retry allowance.
    *
    *  HEL-1784: `writer` is the user whose write armed this window; the last writer wins (stored on insert and on
-   *  conflict). It has no default so a caller cannot silently drop the attribution. */
+   *  conflict). It has no default so a caller cannot silently drop the attribution.
+   *
+   *  HEL-604 (design D7a): a due time a delivery set does not delay a write. On such a row the write takes its own
+   *  `fireAt`, or the Retry-After kept in `not_before` if that is later; every other row behaves as before. */
   def upsertDebounce(pipelineId: PipelineId, fireAt: Instant, writer: UserId): Future[Unit] = {
     val fireAtTs = Timestamp.from(fireAt)
     ctx.withSystemContext(
       sqlu"""INSERT INTO pipeline_auto_run_debounce (pipeline_id, fire_at, claimed_at, triggered_by_user_id)
              VALUES (${pipelineId.value}, $fireAtTs, NULL, ${writer.value}::uuid)
              ON CONFLICT (pipeline_id) DO UPDATE
-               SET fire_at    = GREATEST(pipeline_auto_run_debounce.fire_at, EXCLUDED.fire_at),
+               SET fire_at    = GREATEST(CASE WHEN pipeline_auto_run_debounce.armed_by_delivery
+                                              THEN pipeline_auto_run_debounce.not_before
+                                              ELSE pipeline_auto_run_debounce.fire_at END, EXCLUDED.fire_at),
+                   armed_by_delivery = false,
+                   not_before = NULL,
                    claimed_at = NULL,
                    guard_retry_count = 0,
                    write_generation = EXCLUDED.write_generation,
                    triggered_by_user_id = EXCLUDED.triggered_by_user_id"""
-    ).map { _ =>
-      // HEL-1167 (design.md D1): inside this `.map` so the listener runs only after the upsert succeeded; a throwing
-      // listener must never fail the write (HEL-1096 awaits this future for the write response).
-      try onArmed(pipelineId, fireAt)
-      catch { case NonFatal(ex) => log.warn(s"Auto-run armed-row listener failed for pipeline ${pipelineId.value}", ex) }
-    }
+    // HEL-1167 (design.md D1): inside this `.map` so the listener runs only after the upsert succeeded; a throwing
+    // listener must never fail the write (HEL-1096 awaits this future for the write response).
+    ).map(_ => announceArmed(pipelineId, fireAt))
   }
 
   /** HEL-1167 (design.md D3): [[claimDue]]'s single atomic statement narrowed to ONE pipeline's write-armed row
@@ -149,12 +162,16 @@ class PipelineAutoRunDebounceRepository(
    *  either re-arms the row (`fire_at = fireAt`, `claimed_at = NULL`, `guard_retry_count + 1`) while
    *  `guard_retry_count < maxRetries`, or deletes it once the allowance is spent. A token mismatch
    *  (a fresh write re-armed the row, or another instance took over a stale claim) changes nothing and reports
-   *  [[RearmOutcome.Superseded]]. */
+   *  [[RearmOutcome.Superseded]].
+   *
+   *  HEL-604 (design D7a): a delivery-armed row is re-armed no earlier than `fireAt` but spaced from the owner's other
+   *  delivery runs ([[rearmDeliveryArmed]]); `now` bounds that search. Every other row is set to `fireAt` exactly. */
   def rearmAfterGuardRejection(
       pipelineId: PipelineId,
       claimedAt: Instant,
       fireAt: Instant,
-      maxRetries: Int
+      maxRetries: Int,
+      now: Instant = Instant.now()
   ): Future[RearmOutcome] = {
     val claimedTs = Timestamp.from(claimedAt)
     val fireAtTs  = Timestamp.from(fireAt)
@@ -167,13 +184,17 @@ class PipelineAutoRunDebounceRepository(
       sql"""DELETE FROM pipeline_auto_run_debounce
             WHERE pipeline_id = ${pipelineId.value} AND claimed_at = $claimedTs
             RETURNING guard_retry_count""".as[Int].headOption
+    val asAnyRow: DBIO[RearmOutcome] = rearm.flatMap {
+      case Some(attempt) => DBIO.successful(RearmOutcome.Rearmed(attempt))
+      case None          => exhaust.map {
+        case Some(count) => RearmOutcome.Exhausted(count)
+        case None        => RearmOutcome.Superseded
+      }
+    }
     ctx.withSystemContext(
-      rearm.flatMap {
-        case Some(attempt) => DBIO.successful(RearmOutcome.Rearmed(attempt))
-        case None          => exhaust.map {
-          case Some(count) => RearmOutcome.Exhausted(count)
-          case None        => RearmOutcome.Superseded
-        }
+      rearmDeliveryArmed(pipelineId, claimedAt, fireAt, maxRetries, now).flatMap {
+        case Some(outcome) => DBIO.successful(outcome)
+        case None          => asAnyRow
       }
     )
   }

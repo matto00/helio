@@ -109,6 +109,18 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
      `USE_PREVIOUS_KEY` and delete `helio-mcp-token-key-previous`. Anything still sealed with the old
      key then re-authorizes.
 
+## Webhook ingest tokens (stored by Helio, not a deploy secret)
+
+- **What it is**: the credential an outside system sends to `POST /api/ingest/webhook/:sourceId` (HEL-604), prefix `helio_whk_`, 32 random
+  bytes. One per webhook source; it can do nothing but replace that source's rows.
+- **Where it lives**: only its SHA-256, in `webhook_ingest_tokens.token_hash` (RLS by the source's owner). The value is answered once, by
+  the call that creates it, and cannot be read back.
+- **How to rotate**: the source's owner creates a new token (the old one stops working at once) or revokes it, with a signed-in session.
+  There is no operator step and no environment variable.
+- **Password reset**: revokes every webhook ingest token of the account. Deliveries then get `401` until the owner creates a new token and
+  gives it to the sender; the stored rows are kept.
+- **Not supported**: a sender that can only sign its requests (HMAC) or cannot set the `Authorization` header.
+
 ## `CONNECTOR_MASTER_KEY`
 
 - **What it is**: the envelope-encryption master key for `connector_credentials` (HEL-536) — a

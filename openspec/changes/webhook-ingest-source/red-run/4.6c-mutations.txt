@@ -1,0 +1,203 @@
+== M1 advisory lock in the same statement as the occupied-times read (WebhookAutoRunArmSpec)
+[info] - should pick times 15 seconds apart *** FAILED ***
+[info]   Set(2026-03-01T00:00:05Z) was not equal to Set(2026-03-01T00:00:05Z, 2026-03-01T00:00:20Z) (WebhookAutoRunArmSpec.scala:179)
+[info] a claim or a write landing while a delivery arms
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunArmSpec
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+== M2 debounce row read without FOR UPDATE (WebhookAutoRunArmSpec)
+[info] - should be read by it: a claim taken meanwhile gives the claimed row's rule *** FAILED ***
+[info]   Row(2026-03-01T00:00:05Z, true, true, None) was not equal to Row(2026-03-01T00:01:05Z, false, true, None) (WebhookAutoRunArmSpec.scala:190)
+[info] - should not move a row a dataset write inserted meanwhile
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunArmSpec
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+== M4 upsertDebounce keeps a delivery's due time (GREATEST on fire_at) (WebhookAutoRunArmSpec)
+[info] - should be due one window after it, although a delivery set a later time *** FAILED ***
+[info]   Row(2026-03-01T00:00:55Z, false, false, None) was not equal to Row(2026-03-01T00:00:06Z, false, false, None) (WebhookAutoRunArmSpec.scala:210)
+[info] a guard rejection of a delivery's run
+[info] - should keep it spaced from the Retry-After, and keep the Retry-After against a dataset write *** FAILED ***
+[info]   Row(2026-03-01T00:01:15Z, false, false, None) was not equal to Row(2026-03-01T00:01:00Z, false, false, None) (WebhookAutoRunArmSpec.scala:230)
+[info] - should drop it once the allowance is spent, and change nothing for a claim that is gone
+--
+[info] - should be woken and submitted after its own window, without a tick *** FAILED ***
+[info]   false was not equal to true (WebhookAutoRunArmSpec.scala:266)
+17:46:04.333 INFO  [postgres:pid(3595336)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 17:46:04.333 PST [3595339] LOG:  received fast shutdown request
+--
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunArmSpec
+[info] Tests: succeeded 14, failed 3, canceled 0, ignored 0, pending 0
+== M5 a dataset write ignores the kept Retry-After (not_before) (WebhookAutoRunArmSpec)
+[info] - should keep it spaced from the Retry-After, and keep the Retry-After against a dataset write *** FAILED ***
+[info]   Row(2026-03-01T00:00:27Z, false, false, None) was not equal to Row(2026-03-01T00:01:00Z, false, false, None) (WebhookAutoRunArmSpec.scala:230)
+[info] - should drop it once the allowance is spent, and change nothing for a claim that is gone
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunArmSpec
+[info] Tests: succeeded 16, failed 1, canceled 0, ignored 0, pending 0
+== M6 no 15 s owner spacing (WebhookAutoRun*)
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   10 was not less than or equal to 4 (WebhookAutoRunPileupSpec.scala:49)
+[info]   + rate slots per window before: 10; after: 10,10,10,10; cap refusals: 28 
+--
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   10 was not less than or equal to 4 (WebhookAutoRunPileupSpec.scala:49)
+[info]   + rate slots per window before: 10; after: 10,10,10,10; cap refusals: 35 
+--
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   10 was not less than or equal to 4 (WebhookAutoRunPileupSpec.scala:49)
+[info]   + rate slots per window before: 10; after: 10,10,10,10; cap refusals: 35 
+--
+[info] - should be due after 5 seconds, and fan out 15 seconds apart *** FAILED ***
+[info]   Vector(2026-03-01T00:00:05Z, 2026-03-01T00:00:05Z, 2026-03-01T00:00:05Z, 2026-03-01T00:00:05Z) was not equal to Vector(2026-03-01T00:00:05Z, 2026-03-01T00:00:20Z, 2026-03-01T00:00:35Z, 2026-03-01T00:00:50Z) (WebhookAutoRunArmSpec.scala:85)
+[info] - should keep 60 seconds from the pipeline's last auto-run and 15 from another pipeline's recent start
+--
+[info] - should be due 60 seconds after the claim when the run has no record yet, still 15 seconds from others *** FAILED ***
+[info]   2026-03-01T00:00:11Z was not equal to 2026-03-01T00:00:20Z (WebhookAutoRunArmSpec.scala:131)
+[info] - should keep 15 seconds from a delivery-armed pipeline near the claim plus 60 *** FAILED ***
+[info]   2026-03-01T00:01:05Z was not equal to 2026-03-01T00:01:16Z (WebhookAutoRunArmSpec.scala:147)
+[info] - should be due by the rules alone when that run is an auto-run in flight
+--
+[info] - should pick times 15 seconds apart *** FAILED ***
+[info]   Set(2026-03-01T00:00:05Z) was not equal to Set(2026-03-01T00:00:05Z, 2026-03-01T00:00:20Z) (WebhookAutoRunArmSpec.scala:179)
+[info] a claim or a write landing while a delivery arms
+--
+[info] - should keep it spaced from the Retry-After, and keep the Retry-After against a dataset write *** FAILED ***
+[info]   Vector(ClaimedAutoRun(PipelineId("0a232742-1424-48c0-8bdb-473904d0e0cc"), 2026-03-01T00:00:05Z, Some(UserId("4bcb9400-d1a3-448e-b01a-4eba240e7b26"))), ClaimedAutoRun(PipelineId("8cc1a667-f3b1-4612-b0c9-0d2813d58387"), 2026-03-01T00:00:05Z, Some(UserId("4bcb9400-d1a3-448e-b01a-4eba240e7b26")))) had size 2 instead of expected size 1 (WebhookAutoRunArmSpec.scala:35)
+[info] - should drop it once the allowance is spent, and change nothing for a claim that is gone
+--
+[info] - should take at most 4 runs per window, each run at least every 330 seconds, and leave the owner's manual run room *** FAILED ***
+[info]   'all' inspection failed, because: 
+--
+[info] *** 9 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunStreamSpec
+[info] Tests: succeeded 14, failed 9, canceled 0, ignored 0, pending 0
+== M7 no claimed_at + 60 s floor for a claimed row (WebhookAutoRunArmSpec)
+[info] - should be due 60 seconds after the claim when the run has no record yet, still 15 seconds from others *** FAILED ***
+[info]   Row(2026-03-01T00:00:12Z, false, true, None) was not equal to Row(2026-03-01T00:01:05Z, false, true, None) (WebhookAutoRunArmSpec.scala:136)
+[info] - should keep 15 seconds from a delivery-armed pipeline near the claim plus 60 *** FAILED ***
+[info]   2026-03-01T00:00:16Z was not equal to 2026-03-01T00:01:16Z (WebhookAutoRunArmSpec.scala:147)
+[info] - should be due by the rules alone when that run is an auto-run in flight
+--
+[info] - should be read by it: a claim taken meanwhile gives the claimed row's rule *** FAILED ***
+[info]   Row(2026-03-01T00:00:11Z, false, true, None) was not equal to Row(2026-03-01T00:01:05Z, false, true, None) (WebhookAutoRunArmSpec.scala:190)
+[info] - should not move a row a dataset write inserted meanwhile
+--
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunArmSpec
+[info] Tests: succeeded 14, failed 3, canceled 0, ignored 0, pending 0
+== M8 route wiring does not arm (WebhookAutoRunWiringSpec)
+[info] - should arm the pipeline that reads the source, and mark the delivery armed *** FAILED ***
+[info]   false was not equal to true (WebhookAutoRunWiringSpec.scala:42)
+[info] - should schedule nothing when it is refused
+--
+[info] - should say nothing about a denied pipeline, which gets no run *** FAILED ***
+[info]   false was not equal to true (WebhookAutoRunWiringSpec.scala:42)
+17:49:16.619 INFO  [com-helio-api-routes-sources-WebhookAutoRunWiringSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=8709ddd3-e27c-4a29-98a0-890c6ec23a85 rows=1 bytes=9
+--
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.sources.WebhookAutoRunWiringSpec
+[info] Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+== M9 delivery marked armed by source, not by payload id (WebhookDeliveryArmingSpec)
+[info] - should be redone once it is 30 seconds old, and no longer after 10 minutes *** FAILED ***
+[info]   31 s old: false was not equal to true (WebhookDeliveryArmingSpec.scala:51)
+17:49:42.404 ERROR [scala-execution-context-global-71] c.h.s.p.WebhookDeliveryArming - Auto-run arming of a delivery to source a4b7e2a4-c2a5-452c-9dcb-e572ce5e77bb failed
+--
+[info] - should be redone by the scheduler tick *** FAILED ***
+[info]   false was not equal to true (WebhookDeliveryArmingSpec.scala:41)
+17:49:52.483 ERROR [scala-execution-context-global-73] c.h.s.p.WebhookDeliveryArming - Auto-run arming of a delivery to source 480e7b05-ebe3-42a0-b72d-c650186914ed failed
+--
+[info] - should not delay the tick while its arming waits *** FAILED ***
+[info]   false was not equal to true (WebhookDeliveryArmingSpec.scala:41)
+[info] arming a delivery
+--
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookDeliveryArmingSpec
+[info] Tests: succeeded 2, failed 3, canceled 0, ignored 0, pending 0
+== M9 delivery marked armed for the whole source, not its payload id (WebhookDeliveryArmingSpec; the run above this one had invalid SQL and is void)
+[info] - should mark only that payload, not the one that replaced it *** FAILED ***
+[info]   true was not equal to false (WebhookDeliveryArmingSpec.scala:91)
+17:50:48.496 ERROR [scala-execution-context-global-55] c.h.s.p.WebhookDeliveryArming - Auto-run arming of pipeline 2767e3ae-dbef-4523-b1bb-79192bf1797c for data source 373d3a8e-dc0b-4b94-8bb3-01e7f4273c1f failed
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookDeliveryArmingSpec
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+== M10 the tick does not re-arm lost deliveries (WebhookDeliveryArmingSpec)
+[info] - should be redone by the scheduler tick *** FAILED ***
+[info]   false was not equal to true (WebhookDeliveryArmingSpec.scala:41)
+[info] - should not delay the tick while its arming waits *** FAILED ***
+[info]   false was not equal to true (WebhookDeliveryArmingSpec.scala:41)
+[info] arming a delivery
+--
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookDeliveryArmingSpec
+[info] Tests: succeeded 3, failed 2, canceled 0, ignored 0, pending 0
+== M11 the tick waits for the re-arm pass (WebhookDeliveryArmingSpec)
+[info] - should not delay the tick while its arming waits *** FAILED ***
+[info]   java.util.concurrent.TimeoutException: Future timed out after [30 seconds]
+[info]   at scala.concurrent.impl.Promise$DefaultPromise.tryAwait0(Promise.scala:248)
+--
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookDeliveryArmingSpec
+[info] Tests: succeeded 4, failed 1, canceled 0, ignored 0, pending 0
+== M12 a delivery moves a pending run (WebhookAutoRun*)
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   0 was not greater than or equal to 3 (WebhookAutoRunPileupSpec.scala:50)
+[info]   + rate slots per window before: ; after: ; cap refusals: 0 
+--
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   0 was not greater than 0 (WebhookAutoRunPileupSpec.scala:75)
+[info] thirty pipelines whose delivery runs all fall overdue together
+[info] - should take at most one full rate window afterwards, then at most 4 per window *** FAILED ***
+[info]   0 was not greater than 0 (WebhookAutoRunPileupSpec.scala:88)
+17:53:23.570 INFO  [postgres:pid(3690590)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-24 17:53:23.570 PST [3690593] LOG:  received fast shutdown request
+--
+[info] - should leave runs that become due, 60 seconds apart *** FAILED ***
+[info]   Vector() was not equal to Vector(6, 66, 126, 186, 246) (WebhookAutoRunArmSpec.scala:77)
+[info] a delivery to an idle source
+--
+[info] - should leave its due time, whoever set it, and renew the obligation *** FAILED ***
+[info]   Row(2026-03-01T00:00:08Z, false, true, None) was not equal to Row(2026-03-01T00:00:05Z, false, true, None) (WebhookAutoRunArmSpec.scala:115)
+[info] a delivery while a run is claimed
+[info] - should be due 60 seconds after the claim when the run has no record yet, still 15 seconds from others *** FAILED ***
+[info]   2026-03-01T00:00:11Z was not equal to 2026-03-01T00:01:05Z (WebhookAutoRunArmSpec.scala:134)
+[info] - should keep 15 seconds from a delivery-armed pipeline near the claim plus 60
+--
+[info] - should be told the row's own due time, and only a future one *** FAILED ***
+[info]   Vector(2026-03-01T00:00:05Z, 2026-03-01T00:00:07Z, 2026-03-01T00:00:35Z) was not equal to Vector(2026-03-01T00:00:05Z, 2026-03-01T00:00:05Z) (WebhookAutoRunArmSpec.scala:168)
+[info] two sessions arming the same owner's pipelines at once
+--
+[info] - should not move a row a dataset write inserted meanwhile *** FAILED ***
+[info]   Row(2026-03-01T00:00:05Z, false, false, None) was not equal to Row(2026-03-01T00:00:03Z, false, false, None) (WebhookAutoRunArmSpec.scala:199)
+[info] a dataset write beside deliveries
+--
+[info] - should keep it spaced from the Retry-After, and keep the Retry-After against a dataset write *** FAILED ***
+[info]   Row(2026-03-01T00:00:27Z, false, true, Some(2026-03-01T00:01:00Z)) was not equal to Row(2026-03-01T00:01:15Z, false, true, Some(2026-03-01T00:01:00Z)) (WebhookAutoRunArmSpec.scala:228)
+[info] - should drop it once the allowance is spent, and change nothing for a claim that is gone
+--
+[info] - should start runs 60 seconds apart, and run again after the last delivery *** FAILED ***
+[info]   Vector(304) was not equal to Vector(6, 66, 126, 186, 246, 306) (WebhookAutoRunStreamSpec.scala:36)
+[info] ten pipelines of one owner fed by one source, armed by two instances at once
+[info] - should take at most 4 runs per window, each run at least every 330 seconds, and leave the owner's manual run room *** FAILED ***
+[info]   java.util.NoSuchElementException: empty.head
+--
+[info] - should cancel the pending run they read, and the next delivery arms again *** FAILED ***
+[info]   scala.MatchError: Vector(204) (of class scala.collection.immutable.Vector1)
+--
+[info] *** 12 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.pipelines.WebhookAutoRunStreamSpec
+[info] Tests: succeeded 11, failed 12, canceled 0, ignored 0, pending 0

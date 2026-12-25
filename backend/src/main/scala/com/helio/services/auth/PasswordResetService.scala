@@ -46,7 +46,8 @@ final class PasswordResetService(
   /** D6: numbers only, named for what they count (an MCP client without the refresh grant has no family and counts only as an
    *  access token). Never a token value, hash or name. */
   private def revocationCounts(r: Revoked): JsValue =
-    JsObject("sessionsEnded" -> JsNumber(r.sessions), "accessTokensRevoked" -> JsNumber(r.accessTokens), "refreshFamiliesRevoked" -> JsNumber(r.refreshFamilies))
+    JsObject("sessionsEnded" -> JsNumber(r.sessions), "accessTokensRevoked" -> JsNumber(r.accessTokens), "refreshFamiliesRevoked" -> JsNumber(r.refreshFamilies),
+      "webhookTokensRevoked" -> JsNumber(r.webhookTokens))
 
   /** Validates the address, checks that email is configured, starts the background job and returns at once. */
   def request(rawEmail: String): Either[PasswordResetRequestError, Unit] =

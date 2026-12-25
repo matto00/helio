@@ -127,7 +127,8 @@ function ResetPasswordCard({ token }: { token: string }) {
                 ? "Every browser signed in to that account was signed out. You are still signed in here with a different account."
                 : "Every browser signed in to that account was signed out."}{" "}
               Every access token and connected app was disconnected: set them up again when you need
-              them. Share links keep working.
+              them. Incoming webhook tokens were revoked too: create new ones for those sources.
+              Share links keep working.
             </p>
             <Link className="auth-submit auth-link-button" to={stillSignedIn ? "/home" : "/login"}>
               {stillSignedIn ? "Continue to Helio" : "Sign in"}
@@ -147,7 +148,8 @@ function ResetPasswordCard({ token }: { token: string }) {
             </p>
             <p className="auth-card__subtitle">
               Resetting your password also disconnects every access token and connected app, such as
-              an MCP connection. You will need to set them up again. Share links keep working.
+              an MCP connection, and revokes incoming webhook tokens, so those sources refuse
+              deliveries. You will need to set them up again. Share links keep working.
             </p>
             <form onSubmit={(e) => void handleSubmit(e)} noValidate>
               <div className="auth-field">

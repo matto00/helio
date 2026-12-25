@@ -14,6 +14,7 @@ import type { BigQuerySourceConfig, BigQuerySourceConfigBody } from "./bigQueryS
 import type { GcsSourceConfig, GcsSourceConfigBody, GcsObjectFormat } from "./gcsSourceConfig";
 import type { RestApiSourceConfig, SqlSourceConfig } from "./restSqlSourceConfig";
 import type { S3ObjectFormat, S3SourceConfig, S3SourceConfigBody } from "./s3SourceConfig";
+import type { WebhookSourceConfig } from "./webhookSourceConfig";
 
 // HEL-1073: the API returns "dataset" on read; "static" is still accepted on
 // write for one minor release as a legacy alias (backend `DataSourceKind.canonicalize`).
@@ -27,7 +28,8 @@ export type DataSourceKind =
   | "image"
   | "bigquery"
   | "gcs"
-  | "s3";
+  | "s3"
+  | "webhook";
 
 export interface CsvSourceConfig {
   path: string;
@@ -91,6 +93,12 @@ export interface S3Source extends DataSourceBase {
   config: S3SourceConfig;
 }
 
+// HEL-604: an incoming webhook source, which receives rows (config in `webhookSourceConfig.ts`).
+export interface WebhookSource extends DataSourceBase {
+  type: "webhook";
+  config: WebhookSourceConfig;
+}
+
 // HEL-527: a Google BigQuery source (config in `bigQuerySourceConfig.ts`).
 export interface BigQuerySource extends DataSourceBase {
   type: "bigquery";
@@ -150,7 +158,8 @@ export type DataSource =
   | ImageSource
   | BigQuerySource
   | GcsSource
-  | S3Source;
+  | S3Source
+  | WebhookSource;
 
 // Used by multiple consumers (SourceDetailPanel, refresh dispatcher) so we
 // lift them out of the call sites.

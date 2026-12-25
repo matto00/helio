@@ -65,6 +65,9 @@ final case class S3SourceConfig(
     objectMatch: Option[String] = None
 )
 
+/** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched. */
+final case class WebhookSourceConfig(rootSelector: Option[String] = None)
+
 /** HEL-564: one object (`bucket` + `objectKey`) of a user's own Cloud Storage bucket. `format` (`csv`, `json`, `ndjson`, `parquet`) is optional: the key's
  *  extension decides without it. The service-account key is a `connector_credentials` row linked by `credentialId` (never on the wire); `clientEmail`
  *  is its non-secret identity. `rowCap`: as `SqlSourceConfig`. */

@@ -35,6 +35,8 @@ object AuditEventLabels {
     "data_source.create"               -> "Created data source",
     "data_source.update"               -> "Updated data source",
     "data_source.delete"               -> "Deleted data source",
+    "data_source.ingest_token.create"  -> "Created webhook ingest token",
+    "data_source.ingest_token.revoke"  -> "Revoked webhook ingest token",
     "image_upload.create"              -> "Uploaded image",
     "data_type.update"                 -> "Updated data type",
     "data_type.delete"                 -> "Deleted data type",

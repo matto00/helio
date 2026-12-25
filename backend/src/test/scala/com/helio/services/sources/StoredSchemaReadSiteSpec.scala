@@ -46,6 +46,7 @@ class StoredSchemaReadSiteSpec extends AnyWordSpec with Matchers {
     "infrastructure/persistence/sources/DataSourceRowOps.scala"      -> (2 -> Writes),
     "infrastructure/persistence/sources/DataSourceSchemaOps.scala"   -> (1 -> Writes),
     "infrastructure/persistence/sources/DataSourceStoredSchemaOps.scala" -> (4 -> s"$Sql; one bad-shape fallback"),
+    "infrastructure/persistence/sources/DataSourceWebhookOps.scala"  -> (1 -> "writes the column of a delivery, never reads it"),
     "infrastructure/persistence/sources/DataSourceWriteOps.scala"    -> (3 -> Writes),
     "infrastructure/persistence/sources/StoredSchemaTypeWarnings.scala" -> (1 -> Sql),
     "services/patchsets/PatchSetApplyForward.scala"                  -> (1 -> Written),

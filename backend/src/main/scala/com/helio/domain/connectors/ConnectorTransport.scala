@@ -13,6 +13,8 @@ object ConnectorTransport {
   case object Manual extends ConnectorTransport("manual")
   /** HEL-564: one object read from a user's own bucket (GCS today; S3 slots in as another client of the same reader). */
   case object ObjectStorage extends ConnectorTransport("object_storage")
+  /** HEL-604: an outside system sends the rows to helio; nothing is fetched. */
+  case object Push extends ConnectorTransport("push")
 
-  val all: Vector[ConnectorTransport] = Vector(Http, Sql, File, Manual, ObjectStorage)
+  val all: Vector[ConnectorTransport] = Vector(Http, Sql, File, Manual, ObjectStorage, Push)
 }

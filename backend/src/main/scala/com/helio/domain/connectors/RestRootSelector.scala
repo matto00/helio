@@ -7,15 +7,15 @@ import spray.json._
 
 /** The rows a read built, and how many rows the reply holds. For a shaped read `rows` is at most the row limit and `available` is the reply's
  *  own count; for a read without a row shape `rows` is every row. */
-private[connectors] final case class RowsRead(rows: Vector[JsValue], available: Long)
+private[helio] final case class RowsRead(rows: Vector[JsValue], available: Long)
 
-private[connectors] object RowsRead {
+private[helio] object RowsRead {
   val Empty: RowsRead = RowsRead(Vector.empty, 0L)
 }
 
 /** [[RestApiConnectorDriver.toRowsEither]]'s body, moved out unchanged to keep the driver within its size budget
  *  (HEL-597). Logs under the driver's own category so the warn line keeps its name. */
-private[connectors] object RestRootSelector {
+private[helio] object RestRootSelector {
   private val log = LoggerFactory.getLogger(classOf[RestApiConnectorDriver])
 
   /** `rowShape = None` is today's behaviour, byte for byte. With a row shape (HEL-504 D4) the value found at the selector is shaped by
@@ -32,8 +32,15 @@ private[connectors] object RestRootSelector {
       case _                                    => bounded(json, config.rootSelector, config.rowShape, Int.MaxValue)
     }
 
-  /** [[rows]] building at most `maxRows` rows of a shaped value. A read without a row shape ignores `maxRows` (the caller truncates). */
-  def bounded(json: JsValue, rootSelector: Option[String], rowShape: Option[RowShape], maxRows: Int): Either[String, RowsRead] = {
+  /** [[rows]] building at most `maxRows` rows of a shaped value. A read without a row shape ignores `maxRows` (the caller truncates).
+   *  `readerName` names the reader in the mismatch WARN (a webhook delivery reuses this selector, HEL-604). */
+  def bounded(
+      json: JsValue,
+      rootSelector: Option[String],
+      rowShape: Option[RowShape],
+      maxRows: Int,
+      readerName: String = "REST source"
+  ): Either[String, RowsRead] = {
     val target: Either[String, JsValue] = rootSelector match {
       case None       => Right(json)
       case Some(path) =>
@@ -44,11 +51,11 @@ private[connectors] object RestRootSelector {
               case Some(next) => Right(next)
               case None if rowShape.isDefined && index == segments.length - 1 => Right(JsArray.empty)
               case None =>
-                log.warn(s"REST source rootSelector '$path' did not match the response shape; yielding zero rows")
+                log.warn(s"$readerName rootSelector '$path' did not match the response shape; yielding zero rows")
                 Left(s"rootSelector '$path' not found: no field '$segment'")
             }
           case (Right(_), (segment, _)) =>
-            log.warn(s"REST source rootSelector '$path' did not match the response shape; yielding zero rows")
+            log.warn(s"$readerName rootSelector '$path' did not match the response shape; yielding zero rows")
             Left(s"rootSelector '$path' not found: '$segment' is not an object")
           case (left @ Left(_), _) => left
         }

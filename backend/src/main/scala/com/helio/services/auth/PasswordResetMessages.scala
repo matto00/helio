@@ -33,6 +33,8 @@ object PasswordResetMessages {
   def noticeBody(origin: AppOrigin): String =
     s"""The password of your Helio account was just changed. Every browser that was signed in was signed out, and every access token and connected app (such as an MCP connection) was disconnected. Set them up again when you need them.
        |
+       |Every webhook ingest token was revoked too: deliveries to a webhook source are refused with 401 until you create a new token on the source's page and give it to the sender.
+       |
        |Share links for your dashboards were not changed and keep working. If you shared a dashboard by link, you can review those links in Helio.
        |
        |If this was not you, reset your password again right away:

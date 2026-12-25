@@ -43,7 +43,8 @@ test.describe("HEL-2181 add-source brand tiles", () => {
       await setTheme(page, theme);
       await openAddSource(page);
       const group = page.getByRole("radiogroup", { name: "Source type" });
-      await expect(group.getByRole("radio")).toHaveCount(11);
+      await expect(group.getByRole("radio")).toHaveCount(12);
+      await expect(group.getByRole("radio", { name: "Incoming webhook" })).toHaveCount(1);
       await expect(group.getByRole("radio", { name: "Google Cloud Storage" })).toHaveCount(1);
       await expect(group.getByRole("radio", { name: "Amazon S3" })).toHaveCount(1);
       await group.getByRole("radio", { name: "CSV File" }).click();

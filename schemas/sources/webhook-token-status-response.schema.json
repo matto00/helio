@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/webhook-token-status-response.schema.json",
+  "title": "WebhookTokenStatusResponse",
+  "description": "HEL-604: body of 200 GET /api/data-sources/:id/ingest-token. Never the token or its hash. createdAt is present only while a token is active; lastDelivery outlives a revoked token.",
+  "type": "object",
+  "required": ["active"],
+  "properties": {
+    "active": { "type": "boolean" },
+    "createdAt": { "type": "string" },
+    "lastUsedAt": { "type": "string" },
+    "lastDelivery": {
+      "type": "object",
+      "required": ["receivedAt", "rowCount"],
+      "properties": {
+        "receivedAt": { "type": "string" },
+        "rowCount": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

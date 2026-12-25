@@ -7,6 +7,7 @@ import type { ComponentType } from "react";
 
 import { GcsSourceForm } from "./forms/GcsSourceForm";
 import { S3SourceForm } from "./forms/S3SourceForm";
+import { WebhookSourceForm } from "./forms/WebhookSourceForm";
 import {
   GoogleSheetsSourceForm,
   type GoogleSheetsSourceFormProps,
@@ -38,5 +39,11 @@ export const BRAND_FORMS: Readonly<Record<string, BrandFormEntry>> = {
     ownsFooter: true,
     feature: "s3Source",
     namePlaceholder: "e.g. Orders export",
+  },
+  webhook: {
+    Form: WebhookSourceForm,
+    ownsFooter: true,
+    feature: "webhookSource",
+    namePlaceholder: "e.g. Order events",
   },
 };
