@@ -17,7 +17,7 @@ import scala.util.{Failure, Success, Try}
  *  Return: the read-only transaction is rolled back and the same reset runs BEFORE the connection is kept idle, so an idle
  *  connection holds no lock or transaction on the customer's database. A connection is closed instead of kept when its reset
  *  fails, its pool is closed, its lifetime is over, the idle deque is full, or the read failed with a SQLSTATE class `08` or `57014`
- *  (connection trouble / a query cancel that could still land on a later read).
+ *  (connection trouble / a query cancel that could still land on a later read), or a driver error happened on it (HEL-2256).
  *
  *  The reset is `rollback` (only when autocommit is off: pgjdbc throws 25P01 otherwise), `setReadOnly(false)`,
  *  `setAutoCommit(true)`, `DISCARD ALL` (which also proves a borrowed connection alive). Session state it cannot clear (PRNG
@@ -51,26 +51,29 @@ private[connectors] object SqlPooledAccess {
   }
 
   private def giveBack(pool: SqlConnectionPool, pooled: PooledConnection, failure: Option[Throwable]): Unit = {
-    val kept = Try {
-      failure.forall(!poisonsConnection(_)) && !pool.isClosed && !pool.lifetimeOver(pooled) && {
-        SqlReadOnlyTxn.end(pooled.conn)
-        reset(pooled.conn)
-      } && pool.giveBack(pooled)
+    val kept = SqlDriverCall.attempt {
+      failure.forall(!poisonsConnection(_)) && !pool.isClosed && !pool.lifetimeOver(pooled) &&
+      SqlReadOnlyTxn.end(pooled.conn) && reset(pooled.conn) && pool.giveBack(pooled)
     }.getOrElse(false)
     if (!kept) SqlConnectionPool.closeQuietly(pooled.conn)
   }
 
   /** True when the session was restored to its connection-time state; false (the caller closes it) on any failure. */
   private[connectors] def reset(conn: Connection): Boolean =
-    Try {
+    SqlDriverCall.attempt {
       if (!conn.getAutoCommit) conn.rollback()
       conn.setReadOnly(false)
       conn.setAutoCommit(true)
-      val st = conn.createStatement()
+      val st          = conn.createStatement()
+      var closeBroken = false
       try st.execute("DISCARD ALL")
-      finally Try(st.close())
+      finally closeBroken = SqlDriverCall.cleanup(st.close())
+      !closeBroken
     } match {
-      case Success(_) => true
+      case Success(clean) => clean
+      case Failure(e: SqlDriverErrorException) =>
+        log.error("SQL driver error in a pooled connection reset; closing it", e)
+        false
       case Failure(e) =>
         log.warn(s"SQL pooled connection reset failed (SQLSTATE ${sqlState(e).getOrElse("none")}); closing it")
         false
@@ -87,6 +90,8 @@ private[connectors] object SqlPooledAccess {
       depth < 20 && t != null && (t match {
         // HEL-1963: a limit refusal or a deadline aborted the connection (a streaming result was not drained): never reuse it.
         case _: SqlReadLimitException | _: SqlReadDeadlineException | _: SqlRowsBusyException => true
+        // HEL-2256: a driver error. The raw form too: the pool sees it before the read's boundary converts it.
+        case _: SqlDriverErrorException | _: LinkageError => true
         case s: SQLException =>
           Option(s.getSQLState).exists(st => st.startsWith("08") || st == "57014") || walk(s.getNextException, depth + 1) || walk(s.getCause, depth + 1)
         case other => walk(other.getCause, depth + 1)

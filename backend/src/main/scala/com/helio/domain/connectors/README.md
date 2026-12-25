@@ -80,6 +80,9 @@ read the brand's published usage guidelines, link them, and date the check. The 
 
 **Source** is everything above the connector: its config, its rows and the sync marker.
 
+**SQL driver errors** (HEL-2256). SQL driver calls go through `SqlDriverCall`, so driver errors become an ordinary connection
+failure.
+
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery

@@ -8,7 +8,6 @@ import java.sql.{Connection, PreparedStatement, ResultSet, SQLException, Types}
 import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
 import java.util.concurrent.{Executors, ScheduledExecutorService, TimeUnit}
 import scala.collection.mutable
-import scala.util.Try
 
 /** HEL-1963 design D5: a SQL read refused by one of its limits (the driver fetch limit or the per-read budget). `curated` is the message built
  *  from `SourceReadLimits`; it carries no value, query fragment or driver text. */
@@ -51,7 +50,7 @@ private[connectors] object SqlRowReader {
   def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null): Seq[Map[String, JsValue]] = {
     val state      = new AtomicInteger(Running)
     val aborted    = new AtomicBoolean(false)
-    val abort      = () => if (aborted.compareAndSet(false, true)) Try(conn.abort(_.run()))
+    val abort      = () => if (aborted.compareAndSet(false, true) && SqlDriverCall.cleanup(conn.abort(_.run()))) SqlDriverCall.close(conn)
     val deadlineAt = System.nanoTime() + caps.deadline.toNanos
     val task = deadlines.schedule(
       // HEL-1987 D10: the timer thread only flips the state and hands the abort to the abort pool, so an abort that blocks cannot delay another read's deadline.
@@ -85,8 +84,10 @@ private[connectors] object SqlRowReader {
       // The deadline stays armed through the closes: after an ordinary failure Connector/J's streaming `close()` drains the rest of the result,
       // and only the timer can then abort it. After a success the state is already FINISHED, and a deadline or a refusal has already aborted the
       // connection in the catch (a budget or packet refusal stays RUNNING until the compare-and-set below, but its abort has already happened).
-      if (rs != null) Try(rs.close())
-      if (stmt != null) Try(stmt.close())
+      // HEL-2256: after a driver error from a close, the connection is aborted so nothing reuses it; the rows are kept.
+      val resultBroken    = rs != null && SqlDriverCall.cleanup(rs.close())
+      val statementBroken = stmt != null && SqlDriverCall.cleanup(stmt.close())
+      if (resultBroken || statementBroken) abort()
       state.compareAndSet(Running, Finished)
       task.cancel(false)
     }
