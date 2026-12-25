@@ -101,9 +101,29 @@ class WebhookIngestBoundsSpec extends WebhookIngestFixture {
       post(wide, wideTok, columns(1000)).status shouldBe 200
     }
 
-    "refuse a U+0000 or an unpaired surrogate in any name or value with one fixed 422" in {
+    // spray's parser reads U+FFFF as end of input: stored raw, the rows could not be parsed again.
+    "refuse a U+FFFF in a value or a name and keep the earlier rows readable" in {
+      // The six characters of the escape, as a sender writes them: the raw character in a body is already a 400.
+      val escape = "\\uffff"
+      for (body <- Vector(s"""[{"a":"v$escape"}]""", s"""[{"a$escape":1}]""", s"""[{"o":{"b$escape":1}}]""")) {
+        val (id, token) = seeded()
+        val reply       = post(id, token, body)
+        withClue(s"$body ${reply.body}")(reply.status shouldBe 422)
+        previewRows(id) shouldBe Vector(JsObject("name" -> JsString("keep")))
+      }
+    }
+
+    "refuse a raw U+FFFF, in a row or after a complete body, and store nothing of it" in {
+      val raw = 0xffff.toChar.toString
+      for (body <- Vector(s"""[{"a":1}]$raw,{"a":2}]""", s"""[{"a":"v$raw"}]""", s"""[{"a$raw":1}]""")) {
+        val reply = refused(422, body)
+        messageOf(reply) should include("U+FFFF")
+      }
+    }
+
+    "refuse a U+0000, a U+FFFF or an unpaired surrogate in any name or value with one fixed 422" in {
       val replies = for {
-        bad  <- Vector("\\u0000", "\\ud800", "\\udc00")
+        bad  <- Vector("\\u0000", "\\uffff", "\\ud800", "\\udc00")
         body <- Vector(s"""[{"a$bad":1}]""", s"""[{"o":{"b$bad":1}}]""", s"""[{"a":"v$bad"}]""", s"""[{"o":{"b":["v$bad"]}}]""")
       } yield refused(422, body)
       replies.map(_.body).distinct should have size 1
@@ -127,11 +147,11 @@ class WebhookIngestBoundsSpec extends WebhookIngestFixture {
     }
 
     // Stored in `data_sources.config` (jsonb), which refuses U+0000; a lone surrogate could never match a delivered name.
-    "be refused at create with the usual 400 when the root selector holds U+0000 or an unpaired surrogate" in {
+    "be refused at create with the usual 400 when the root selector holds U+0000, U+FFFF or an unpaired surrogate" in {
       def create(selector: String): Reply = send(req(HttpMethods.POST, "/api/sources", userA,
         Some(s"""{"name":"s","type":"webhook","config":{"rootSelector":"$selector"}}""")))
       val usual = messageOf(create(""))
-      for (bad <- Vector("a\\u0000", "a.\\ud800", "\\udc00.b")) {
+      for (bad <- Vector("a\\u0000", "a\\uffffb", "a.\\ud800", "\\udc00.b")) {
         val reply = create(bad)
         withClue(s"$bad ${reply.body}")(reply.status shouldBe 400)
         messageOf(reply) shouldBe usual

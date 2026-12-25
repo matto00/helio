@@ -6,6 +6,8 @@ import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 import spray.json._
 
+import scala.util.Try
+
 /** HEL-604: the pure bytes-to-rows step at its boundaries (the statuses on the wire are `WebhookIngestBoundsSpec`). */
 class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
 
@@ -23,6 +25,42 @@ class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
       read("""[{"a":"😀"}]""").isRight shouldBe true
       for (bad <- Vector("\\ud83d", "\\ude00", "\\ude00\\ud83d", "\\ud83d\\ud83d"))
         read(s"""[{"a":"x${bad}y"}]""") shouldBe Left(BadCharacters)
+    }
+
+    // The invariant behind the refusals: what is accepted is stored as text and parsed again by every preview and run
+    // (`JsonParser` over the stored text, as `EnginePreReadOps` does), so it must come back as it was sent.
+    "parse every accepted character back from the stored text, sent as an escape in a name and in a value" in {
+      // The escape of one BMP code (a lone surrogate included), between two letters.
+      def escaped(code: Int): String = "a\\u%04xb".format(code)
+      val positions = Vector[(String, Int => String, String => JsObject)](
+        ("name", c => s"""[{"${escaped(c)}":1}]""", s => JsObject(s -> JsNumber(1))),
+        ("value", c => s"""[{"v":"${escaped(c)}"}]""", s => JsObject("v" -> JsString(s)))
+      )
+      for ((position, body, row) <- positions) withClue(s"in a $position: ") {
+        val results = (0 to 0xffff).map { code =>
+          code -> read(body(code)).map(p => Try(JsonParser(p.rows)).toOption.contains(JsArray(row("a" + code.toChar + "b"))))
+        }
+        results.collect { case (code, Right(false)) => f"U+$code%04X" } shouldBe empty
+        val refused = results.collect { case (code, Left(rejection)) => code -> rejection }
+        refused.map(_._2).distinct shouldBe Vector(BadCharacters)
+        refused.map(_._1) shouldBe (0 +: (0xd800 to 0xdfff) :+ 0xffff)
+      }
+      val pair = read("""[{"a\ud83d\ude00":"b\ud83d\ude00"}]""").map(p => JsonParser(p.rows))
+      pair shouldBe Right(JsArray(JsObject("a\ud83d\ude00" -> JsString("b\ud83d\ude00"))))
+    }
+
+    // Sent as the character itself, not an escape. spray reads U+FFFF as end of input, so a body that is complete before one would be
+    // accepted with whatever follows it silently dropped.
+    "refuse a raw U+FFFF wherever it sits, and never store what came before it" in {
+      val raw = 0xffff.toChar.toString
+      for (body <- Vector(
+          s"""[{"a":1}]$raw,{"a":2}]""",
+          s"""{"a":1}$raw{"a":2}""",
+          s"""[{"a":1}]$raw""",
+          s"""$raw[{"a":1}]""",
+          s"""[{"a":"x${raw}y"}]""",
+          s"""[{"a${raw}":1}]"""
+        )) withClue(body.replace(raw, "<FFFF>") + ": ")(read(body) shouldBe Left(BadCharacters))
     }
 
     "refuse every parse failure, whatever its class, without quoting the body" in {

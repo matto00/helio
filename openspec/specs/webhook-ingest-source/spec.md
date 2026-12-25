@@ -9,7 +9,7 @@ nothing else, and the payload replaces the source's rows. It is off unless `webh
 ### Requirement: A webhook source is created empty
 `POST /api/sources` with `type: "webhook"`, a name and an optional `rootSelector` SHALL create a source with no rows, no
 columns and no ingest token. `rootSelector`, when given, SHALL be 1 to 200 characters of non-empty dot-separated
-segments holding no U+0000 and no unpaired surrogate; anything else SHALL be `400` before anything is stored. Preview and pipeline runs of a source that has received
+segments holding no U+0000, no U+FFFF and no unpaired surrogate; anything else SHALL be `400` before anything is stored. Preview and pipeline runs of a source that has received
 nothing SHALL read zero rows, not fail. The source's config SHALL NOT be editable after create.
 
 #### Scenario: Create, then read before any delivery
@@ -107,7 +107,7 @@ other than `application/json` or `application/*+json`, or any content encoding (
 declared length over 2 MiB (`413`), and no free capacity to hold the body (`503`). While reading, it SHALL refuse a body past 2 MiB
 (`413`) and one not finished within 10 seconds (`408`). It SHALL then refuse invalid JSON or UTF-8, or nesting deeper than 64
 (`400`); and more than 10,000 rows, more than 1,000 columns, more than 8 column names that share a hash code, names
-or values too dense to read safely, a U+0000 or an unpaired surrogate in any name or value of a row, or a selector that does not match (`422`). Every `429` and `503` SHALL carry
+or values too dense to read safely, a U+0000, a U+FFFF or an unpaired surrogate in any name or value of a row, or a selector that does not match (`422`). Every `429` and `503` SHALL carry
 `Retry-After`. Every message SHALL be fixed text that quotes nothing from the payload, and none of these SHALL be a `500`.
 
 #### Scenario: Malformed and oversized payloads
@@ -116,7 +116,7 @@ or values too dense to read safely, a U+0000 or an unpaired surrogate in any nam
 - **THEN** the answers are `400`, `413`, `413`, `400`, `422` and `422`, each with a fixed message, and the rows are unchanged
 
 #### Scenario: Characters that cannot be stored
-- **WHEN** a delivery holds `\u0000` or an unpaired surrogate in a top-level name, a nested name or a value
+- **WHEN** a delivery holds `\u0000`, `\uffff` or an unpaired surrogate in a top-level name, a nested name or a value
 - **THEN** each answer is the same fixed `422`, and the rows are unchanged
 
 #### Scenario: Reading stored rows is bounded too

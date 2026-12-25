@@ -32,7 +32,7 @@ object WebhookPayloadReader {
   case object TooManySameHash
       extends Rejection(422, s"Too many field names share one hash code (more than ${SourceReadLimits.MaxSameHashNames}); rename some fields")
   case object NamesTooLong extends Rejection(422, "The payload's nested field names are too long to flatten")
-  case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000 or an unpaired surrogate")
+  case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000, U+FFFF or an unpaired surrogate")
 
   /** The estimated heap of the parsed body, from an allocation-free scan of its bytes. */
   def estimate(body: ByteString): Long = {
@@ -55,13 +55,21 @@ object WebhookPayloadReader {
     }
 
   private def parse(body: ByteString): Either[Rejection, JsValue] =
-    Try {
-      val decoder = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
-      val text    = decoder.decode(body.asByteBuffer).toString
+    for {
+      text <- orNotJson {
+        val decoder = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+        decoder.decode(body.asByteBuffer).toString
+      }
+      // Before the parser sees it: spray reads a raw U+FFFF as end of input, so a body complete before one would be accepted and the rest
+      // silently dropped. The escaped form parses, and is refused with every other such character by the walk of the rows.
+      _    <- Either.cond(text.indexOf(0xffff) < 0, (), BadCharacters)
       // spray counts the scalar inside the innermost container as a level of its own, so its limit is one more than the containers allowed.
-      JsonParser(ParserInput(text), JsonParserSettings.default.withMaxDepth(MaxDepth + 1))
-    }.toEither.left.map {
-      // Every non-fatal failure, not only spray's `ParsingException`: `1e99999999999` is a `NumberFormatException`.
+      json <- orNotJson(JsonParser(ParserInput(text), JsonParserSettings.default.withMaxDepth(MaxDepth + 1)))
+    } yield json
+
+  // Every non-fatal failure, not only spray's `ParsingException`: `1e99999999999` is a `NumberFormatException`.
+  private def orNotJson[A](step: => A): Either[Rejection, A] =
+    Try(step).toEither.left.map {
       case NonFatal(_) => NotJson
       case fatal       => throw fatal
     }
@@ -71,8 +79,9 @@ object WebhookPayloadReader {
     Either.cond(objects.size == rows.size, objects, NotRows)
   }
 
-  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value) and no unpaired surrogate (encoding turns it into `?`,
-   *  which can merge two names) in any name or value. Recursion is bounded by the parser's depth limit. */
+  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value), no U+FFFF (spray's parser reads it as end of input, so
+   *  the stored text could not be parsed again) and no unpaired surrogate (encoding turns it into `?`, which can merge two names) in any name
+   *  or value. Recursion is bounded by the parser's depth limit. */
   private def storable(value: JsValue): Boolean = value match {
     case JsString(s)  => storableText(s)
     case JsObject(fs) => fs.forall { case (k, v) => storableText(k) && storable(v) }
@@ -86,7 +95,7 @@ object WebhookPayloadReader {
     var ok = true
     while (ok && i < s.length) {
       val c = s.charAt(i)
-      if (c == 0.toChar || Character.isLowSurrogate(c)) ok = false
+      if (c == 0.toChar || c == 0xffff.toChar || Character.isLowSurrogate(c)) ok = false
       else if (Character.isHighSurrogate(c)) {
         ok = i + 1 < s.length && Character.isLowSurrogate(s.charAt(i + 1))
         i += 1

@@ -1,0 +1,1110 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/test-classes ...
+[warn] 2 deprecations (since 2.13.2); re-run with -deprecation for details
+[warn] one warning found
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] WebhookPayloadReaderSpec:
+[info] WebhookPayloadReader
+07:03:42,890 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+07:03:42,890 |-INFO in ch.qos.logback.classic.util.ContextInitializer@29cb73b0 - No custom configurators were discovered as a service.
+07:03:42,890 |-INFO in ch.qos.logback.classic.util.ContextInitializer@29cb73b0 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:03:42,891 |-INFO in ch.qos.logback.classic.util.ContextInitializer@29cb73b0 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:03:42,893 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+07:03:42,895 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+07:03:42,939 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+07:03:42,942 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@17229b85 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+07:03:42,942 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+07:03:42,950 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+07:03:42,951 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@17229b85 - value "plain" substituted for "${LOG_APPENDER}"
+07:03:42,951 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+07:03:42,951 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+07:03:42,951 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+07:03:42,956 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+07:03:42,976 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+07:03:42,976 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+07:03:42,976 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+07:03:42,976 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@17229b85 - value "INFO" substituted for "${LOG_LEVEL}"
+07:03:42,976 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+07:03:42,976 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@17229b85 - value "plain" substituted for "${LOG_APPENDER}"
+07:03:42,976 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+07:03:42,977 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@1ad3fec0 - End of configuration.
+07:03:42,977 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@3a0e949e - Registering current configuration as safe fallback point
+07:03:42,979 |-INFO in ch.qos.logback.classic.util.ContextInitializer@29cb73b0 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 86 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+[info] - should accept 64 levels and refuse 65
+[info] - should accept a surrogate pair and refuse either half alone or in the wrong order
+[info] - should parse every accepted character back from the stored text, sent as an escape in a name and in a value
+[info] - should refuse a raw U+FFFF wherever it sits, and never store what came before it *** FAILED ***
+[info]   [{"a":1}]<FFFF>,{"a":2}]: Right(Payload("[{"a":1}]", 1, 9, Some(Vector(SchemaField("a", "integer", None))))) was not equal to Left(BadCharacters) (WebhookPayloadReaderSpec.scala:61)
+[info] - should refuse every parse failure, whatever its class, without quoting the body
+[info] - should store the selected rows compactly and infer their columns
+[info] - should keep the columns (no schema) for an empty delivery
+07:03:44.461 WARN  [pool-1-thread-1-ScalaTest-running-WebhookPayloadReaderSpec] c.h.d.c.RestApiConnectorDriver - Webhook source rootSelector 'a.b' did not match the response shape; delivery refused, the stored rows are kept
+07:03:44.461 WARN  [pool-1-thread-1-ScalaTest-running-WebhookPayloadReaderSpec] c.h.d.c.RestApiConnectorDriver - Webhook source rootSelector 'zz' did not match the response shape; delivery refused, the stored rows are kept
+[info] - should say the selector did not match, in fixed words
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+07:03:45,130 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+07:03:45,130 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1dfabee - No custom configurators were discovered as a service.
+07:03:45,130 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1dfabee - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:03:45,131 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1dfabee - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+07:03:45,133 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+07:03:45,134 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+07:03:45,171 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+07:03:45,172 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@74a8ce04 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+07:03:45,172 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+07:03:45,175 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+07:03:45,175 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@74a8ce04 - value "plain" substituted for "${LOG_APPENDER}"
+07:03:45,176 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+07:03:45,176 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+07:03:45,176 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+07:03:45,180 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+07:03:45,193 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+07:03:45,193 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+07:03:45,193 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+07:03:45,193 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@74a8ce04 - value "INFO" substituted for "${LOG_LEVEL}"
+07:03:45,193 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+07:03:45,193 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@74a8ce04 - value "plain" substituted for "${LOG_APPENDER}"
+07:03:45,194 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+07:03:45,194 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@69164950 - End of configuration.
+07:03:45,194 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@5e4c54f0 - Registering current configuration as safe fallback point
+07:03:45,196 |-INFO in ch.qos.logback.classic.util.ContextInitializer@1dfabee - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 63 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+07:03:45.198 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] WebhookIngestBoundsSpec:
+07:03:45.912 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+07:03:45.925 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+07:03:45.926 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+07:03:45.958 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg16476138744424032876 ... ok
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+07:03:45.966 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+07:03:45.973 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+07:03:45.983 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+07:03:45.989 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+07:03:45.990 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+07:03:46.052 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+07:03:46.246 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg16476138744424032876 -l logfile start
+07:03:46.251 INFO  [initdb:pid(178082)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+07:03:46.252 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5144aa0b-8d53-47e6-bbf7-744b969fe434 initdb completed in 00:00:00.293
+07:03:46.255 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5144aa0b-8d53-47e6-bbf7-744b969fe434 postmaster started as Process[pid=178116, exitValue="not exited"] on port 34805.  Waiting up to PT10S for server startup to finish.
+07:03:46.271 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 07:03:46.271 PST [178120] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+07:03:46.271 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:03:46.271 PST [178120] LOG:  listening on IPv6 address "::1", port 34805
+07:03:46.271 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:03:46.271 PST [178120] LOG:  listening on IPv4 address "127.0.0.1", port 34805
+07:03:46.271 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:03:46.271 PST [178120] LOG:  listening on Unix socket "/tmp/.s.PGSQL.34805"
+07:03:46.272 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:03:46.272 PST [178125] LOG:  database system was shut down at 2026-12-25 07:03:46 PST
+07:03:46.274 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:03:46.274 PST [178120] LOG:  database system is ready to accept connections
+07:03:46.360 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+07:03:46.360 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+07:03:46.409 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5144aa0b-8d53-47e6-bbf7-744b969fe434 postmaster startup finished in 00:00:00.154
+07:03:46.520 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:34805/postgres?user=postgres (PostgreSQL 14.10)
+07:03:46.568 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+07:03:46.573 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 162 migrations (execution time 00:00.036s)
+07:03:46.586 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+07:03:46.612 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+07:03:46.617 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+07:03:46.628 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+07:03:46.633 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+07:03:46.639 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+07:03:46.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+07:03:46.651 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+07:03:46.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+07:03:46.663 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+07:03:46.670 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+07:03:46.677 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+07:03:46.683 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+07:03:46.689 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+07:03:46.692 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+07:03:46.694 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+07:03:46.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+07:03:46.700 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+07:03:46.705 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+07:03:46.709 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+07:03:46.713 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+07:03:46.721 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+07:03:46.725 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+07:03:46.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+07:03:46.735 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+07:03:46.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+07:03:46.743 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+07:03:46.745 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+07:03:46.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+07:03:46.750 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+07:03:46.753 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+07:03:46.759 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+07:03:46.761 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+07:03:46.765 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+07:03:46.769 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+07:03:46.780 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+07:03:46.788 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+07:03:46.802 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+07:03:46.810 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+07:03:46.814 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+07:03:46.819 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+07:03:46.820 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+07:03:46.826 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+07:03:46.828 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+07:03:46.832 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+07:03:46.836 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+07:03:46.838 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+07:03:46.840 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+07:03:46.843 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+07:03:46.846 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+07:03:46.848 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+07:03:46.850 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+07:03:46.852 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+07:03:46.855 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+07:03:46.857 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+07:03:46.859 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+07:03:46.862 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+07:03:46.865 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+07:03:46.867 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+07:03:46.869 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+07:03:46.872 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+07:03:46.874 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+07:03:46.877 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+07:03:46.882 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+07:03:46.886 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+07:03:46.891 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+07:03:46.893 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+07:03:46.895 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+07:03:46.897 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+07:03:46.899 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+07:03:46.901 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+07:03:46.904 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+07:03:46.906 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+07:03:46.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+07:03:46.910 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+07:03:46.912 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+07:03:46.916 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+07:03:46.918 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+07:03:46.922 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+07:03:46.925 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+07:03:46.928 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+07:03:46.931 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+07:03:46.935 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+07:03:46.940 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+07:03:46.942 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+07:03:46.945 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+07:03:46.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+07:03:46.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+07:03:46.952 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+07:03:46.954 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+07:03:46.956 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+07:03:46.961 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+07:03:46.966 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+07:03:46.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+07:03:46.974 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+07:03:46.978 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+07:03:46.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+07:03:47.017 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+07:03:47.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+07:03:47.022 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+07:03:47.027 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+07:03:47.039 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+07:03:47.042 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+07:03:47.046 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+07:03:47.050 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+07:03:47.052 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+07:03:47.056 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+07:03:47.058 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+07:03:47.062 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+07:03:47.067 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+07:03:47.070 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+07:03:47.073 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+07:03:47.077 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+07:03:47.080 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+07:03:47.083 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+07:03:47.086 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+07:03:47.094 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+07:03:47.097 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+07:03:47.101 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+07:03:47.107 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+07:03:47.109 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+07:03:47.111 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+07:03:47.114 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+07:03:47.117 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+07:03:47.120 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+07:03:47.120 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+07:03:47.124 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+07:03:47.126 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+07:03:47.128 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+07:03:47.131 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+07:03:47.134 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+07:03:47.136 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+07:03:47.138 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+07:03:47.140 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+07:03:47.145 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+07:03:47.148 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+07:03:47.152 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+07:03:47.157 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+07:03:47.159 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+07:03:47.163 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+07:03:47.169 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+07:03:47.171 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+07:03:47.176 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+07:03:47.178 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+07:03:47.180 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+07:03:47.182 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+07:03:47.184 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+07:03:47.186 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+07:03:47.189 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+07:03:47.193 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+07:03:47.196 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+07:03:47.199 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+07:03:47.202 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+07:03:47.207 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+07:03:47.210 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+07:03:47.212 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+07:03:47.215 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+07:03:47.217 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+07:03:47.219 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+07:03:47.221 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+07:03:47.223 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+07:03:47.227 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+07:03:47.240 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+07:03:47.244 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+07:03:47.246 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+07:03:47.251 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+07:03:47.255 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+07:03:47.258 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+07:03:47.260 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+07:03:47.263 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+07:03:47.271 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 162 migrations to schema "public", now at version v170 (execution time 00:00.243s)
+07:03:47.300 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+07:03:47.308 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3e373c85
+07:03:47.309 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+07:03:47.313 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+07:03:47.317 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@4e915719
+07:03:47.317 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+07:03:47.317 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Starting...
+07:03:47.320 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@63f89057
+07:03:47.320 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Start completed.
+07:03:47.496 WARN  [pool-1-thread-1] c.h.i.email.EmailProvider$ - Outbound email is unconfigured (Missing required environment variable RESEND_API_KEY): POST /api/beta-access/request will return 503 and verification, welcome and password reset email are unavailable
+07:03:47.497 WARN  [pool-1-thread-1] c.h.infrastructure.email.AppOrigin$ - HELIO_APP_URL is not set: verification, welcome and password reset email are unavailable
+07:03:47.677 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+07:03:47.683 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+07:03:47.733 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+07:03:47.734 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+07:03:47.734 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+07:03:47.735 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] a delivery
+07:03:49.209 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=64e47c9a-4995-4e3a-8713-986c3fa81f62 rows=1 bytes=17
+07:03:49.225 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=64e47c9a-4995-4e3a-8713-986c3fa81f62 rows=1 bytes=17
+[info] - should accept application/json and +json types only, and no content encoding
+07:03:49.439 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.448 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.458 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.466 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.476 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.484 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.492 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.502 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.510 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.518 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.525 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.532 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.539 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.546 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.554 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.561 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.570 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.578 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.585 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.592 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.599 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.607 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.614 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.621 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.628 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.635 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.642 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.648 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.656 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.663 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=dc4a2c0b-085c-4619-beaa-a224a3caff93 rows=1 bytes=17
+07:03:49.898 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=82a38c40-b556-47eb-8154-53afff746f91 rows=1 bytes=17
+[info] - should be limited per source to 30 a minute, with Retry-After
+07:03:50.091 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=6c9c6870-4abe-436c-ba47-1a4f3a747a5d rows=1 bytes=17
+07:03:50.260 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-4] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=0ca80bdf-8b7e-4815-a43e-69cfd58443eb rows=1 bytes=17
+[info] - should refuse a declared or streamed body over 2 MiB with 413
+07:03:50.432 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=acd1578d-700b-4c7a-85c7-1b8a527983ea rows=1 bytes=17
+07:04:00.470 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=acd1578d-700b-4c7a-85c7-1b8a527983ea rows=1 bytes=17
+[info] - should answer 408 to a sender that stops sending, within the read deadline
+07:04:00.651 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=77503ec7-a2fd-45e0-8b6b-eeb14a428f64 rows=1 bytes=17
+07:04:00.821 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=979a7486-914d-4818-9816-7150e0494d42 rows=1 bytes=17
+07:04:00.972 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=14fa7b63-e64b-440d-a99f-bffbf149b1c7 rows=1 bytes=17
+07:04:01.139 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=cb4f37f3-099b-4812-a0cb-7b6922af3dab rows=1 bytes=17
+07:04:01.287 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=5b1cd4b0-aa18-4fc6-9c4a-da5c3dd1d257 rows=1 bytes=17
+07:04:01.437 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=52d9e793-be06-476b-a625-74ed20134660 rows=1 bytes=14
+[info] - should refuse bytes that are not JSON, not UTF-8 or too deep with 400, never a 500
+07:04:01.604 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=594abeaa-331c-420d-8183-2b4315fc1971 rows=1 bytes=17
+07:04:01.762 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=fb62081f-ab09-4222-aad8-57d996d70609 rows=1 bytes=17
+07:04:01.918 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=042988f4-7040-4e8c-bc67-c8aa65a14c09 rows=1 bytes=17
+07:04:02.062 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=4ca1c69e-4a0e-46d7-89ff-575733581567 rows=1 bytes=17
+07:04:02.228 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=f67c797d-161a-4fde-859e-76a20cc2de1f rows=1 bytes=17
+[info] - should refuse what is not an object or an array of objects with 422
+07:04:02.382 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=f7674f14-7d9f-4dbe-8109-84ed3ac94bef rows=1 bytes=17
+07:04:02.591 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=44edef8e-87c1-4171-b1c6-66bcec619484 rows=1 bytes=17
+07:04:02.770 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=e4e147f6-ac3f-4a30-8f4e-6e38a76c3539 rows=1 bytes=17
+07:04:03.013 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=1370da41-35ea-4ad4-a9cb-54ae8e243c39 rows=10000 bytes=80001
+07:04:03.228 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=d793401b-be2d-4198-b5ee-da12b9e75622 rows=1 bytes=8896
+[info] - should refuse too many rows, columns or same-hash names with 422
+07:04:03.405 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=7657889c-8b5c-4462-8601-36aea29165a9 rows=1 bytes=17
+07:04:03.654 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=6b678e8f-ca45-4a6a-ba68-a73863b46f58 rows=1 bytes=17
+07:04:03.850 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=e933f966-4afc-4065-a62e-218c27df8757 rows=1 bytes=17
+[info] - should refuse a U+FFFF in a value or a name and keep the earlier rows readable
+07:04:04.052 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=96d4f860-0de0-4655-aaa2-e114014ea0e2 rows=1 bytes=17
+07:04:04.056 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=96d4f860-0de0-4655-aaa2-e114014ea0e2 rows=1 bytes=9
+[info] - should refuse a raw U+FFFF, in a row or after a complete body, and store nothing of it *** FAILED ***
+[info]   200 was not equal to 422 (WebhookIngestBoundsSpec.scala:29)
+07:04:04.235 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=980cbe01-b638-4511-afe9-12c867411413 rows=1 bytes=17
+07:04:04.485 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=a01aa193-7c38-44cd-82ae-6a5f2038f6a2 rows=1 bytes=17
+07:04:04.645 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=d678c6a0-bce7-4ad4-b4f1-224f4ff8c074 rows=1 bytes=17
+07:04:04.799 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=1a679f8d-964d-468e-994f-938a22a53f5a rows=1 bytes=17
+07:04:05.010 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=56e85388-14e6-4633-a8cc-8159ec3ff954 rows=1 bytes=17
+07:04:05.187 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=ce7c8417-a9aa-47d8-8f8c-730376d0f123 rows=1 bytes=17
+07:04:05.373 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=12e34390-ec97-417d-9ebf-9a23bba49750 rows=1 bytes=17
+07:04:05.556 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=a73f095f-0a84-4215-89ea-bf3e6602a6dd rows=1 bytes=17
+07:04:05.740 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=54b7e063-3637-49bb-9b46-c907090fb1de rows=1 bytes=17
+07:04:05.902 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=3fc0089e-9b04-4ca9-b12a-86d7e9ead6fb rows=1 bytes=17
+07:04:06.045 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=83500054-85ea-4cb2-a8c4-0c17150c1511 rows=1 bytes=17
+07:04:06.221 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=9be6709a-3465-463d-843b-a30451812f15 rows=1 bytes=17
+07:04:06.364 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=222f0cdf-236e-4e7c-afa0-443a75aac18d rows=1 bytes=17
+07:04:06.504 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=b5bcc1de-521d-4c57-b056-036a99eec826 rows=1 bytes=17
+07:04:06.663 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=d0a6b1d6-b225-4a64-adaa-4608e06b3616 rows=1 bytes=17
+07:04:06.797 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=04a666bd-a1d2-4cd9-b5b1-9ea04ea26c9c rows=1 bytes=17
+07:04:06.956 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=0389d6e8-74df-41f0-8061-dfba605b6997 rows=1 bytes=14
+[info] - should refuse a U+0000, a U+FFFF or an unpaired surrogate in any name or value with one fixed 422
+07:04:07.188 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=2f40c485-9e2e-4f22-9f14-09eecc9fc207 rows=1 bytes=17
+07:04:07.193 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=2f40c485-9e2e-4f22-9f14-09eecc9fc207 rows=2 bytes=17
+07:04:07.270 DEBUG [pool-1-thread-1-ScalaTest-running-WebhookIngestBoundsSpec] slick.basic.BasicBackend.action - #1: [fused] cleanUp
+      try: andThen
+        1: StartTransaction
+        2: : StreamingInvokerAction$HeadOptionAction 
+           : [SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
+           :             FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id
+           :             WHERE t.token_hash = ? AND ds.source_type = ?]
+07:04:07.270 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.statement - Preparing statement: SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
+            FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id
+            WHERE t.token_hash = ? AND ds.source_type = ?
+07:04:07.273 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.statement - Executing prepared statement: HikariProxyPreparedStatement@483997016 wrapping SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
+            FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id
+            WHERE t.token_hash = ('d7947a2aa587e81e7b19ff622d5acc1de2266f63a7134620a4f52aa45bca28ea') AND ds.source_type = ('webhook')
+07:04:07.273 DEBUG [AsyncExecutor.default-9] s.j.J.statementAndParameter - Executing prepared statement: HikariProxyPreparedStatement@483997016 wrapping SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
+            FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id
+            WHERE t.token_hash = ('d7947a2aa587e81e7b19ff622d5acc1de2266f63a7134620a4f52aa45bca28ea') AND ds.source_type = ('webhook')
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - /---------------------------+---------\
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - | 1                         | 2       |
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - | String                    | String  |
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - |---------------------------+---------|
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - | d7947a2aa587e81e7b19ff... | webhook |
+07:04:07.277 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.parameter - \---------------------------+---------/
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.JdbcBackend.benchmark - Execution of prepared statement took 182µs
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - /----------------------+----------------------+----------------------+----------------------\
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - | 1                    | 2                    | 3                    | 4                    |
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - | data_source_id       | owner_id             | token_hash           | config               |
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - |----------------------+----------------------+----------------------+----------------------|
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - | 2f40c485-9e2e-4f2... | 00000000-0000-000... | d7947a2aa587e81e7... | {"rootSelector": ... |
+07:04:07.278 DEBUG [AsyncExecutor.default-9] slick.jdbc.StatementInvoker.result - \----------------------+----------------------+----------------------+----------------------/
+07:04:07.282 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - Source:
+| Filter s2
+|   from s2: TableExpansion
+|     table s3: Table users
+|     columns: TypeMapping
+|       0: ProductNode
+|         1: Path s3.id : java.util.UUID'
+|         2: Path s3.email : String'
+|         3: Path s3.password_hash : Option[String']
+|         4: Path s3.display_name : Option[String']
+|         5: Path s3.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s3.google_id : Option[String']
+|         7: Path s3.avatar_url : Option[String']
+|         8: Path s3.tier : String'
+|         9: Path s3.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|   where: Apply Function =
+|     0: Path s2.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false)
+
+07:04:07.282 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.AssignUniqueSymbols - Detected features: UsedFeatures(false,true,false,false)
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase assignUniqueSymbols:
+| Filter s4
+|   from s4: TableExpansion
+|     table s5: Table users
+|     columns: TypeMapping
+|       0: ProductNode
+|         1: Path s5.id : java.util.UUID'
+|         2: Path s5.email : String'
+|         3: Path s5.password_hash : Option[String']
+|         4: Path s5.display_name : Option[String']
+|         5: Path s5.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s5.google_id : Option[String']
+|         7: Path s5.avatar_url : Option[String']
+|         8: Path s5.tier : String'
+|         9: Path s5.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|   where: Apply Function =
+|     0: Path s4.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false)
+
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase unrollTailBinds: (no change)
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase inferTypes: (no change)
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.ExpandTables - Found Selects for NominalTypes: @(slick.jdbc.PostgresProfile$._.users)
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.ExpandTables - With correct table types:
+| Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   where: Apply Function = : Boolean
+|     0: Path s4.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+
+07:04:07.283 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.ExpandTables - Table expansions: @t6 -> (s5,TypeMapping)
+07:04:07.284 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.ExpandTables - Expanding tables in result type
+07:04:07.284 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase expandTables:
+| Bind : Vector[t8<Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]>]
+|   from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     where: Apply Function = : Boolean
+|       0: Path s4.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   select: Pure t8 : Vector[t8<Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]>]
+|     value: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|       0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|         1: Path s7.id : java.util.UUID'
+|         2: Path s7.email : String'
+|         3: Path s7.password_hash : Option[String']
+|         4: Path s7.display_name : Option[String']
+|         5: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s7.google_id : Option[String']
+|         7: Path s7.avatar_url : Option[String']
+|         8: Path s7.tier : String'
+|         9: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.285 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase forceOuterBinds:
+| Bind : Vector[t8<Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]>]
+|   from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     where: Apply Function = : Boolean
+|       0: Path s4.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   select: Pure t8 : Vector[t8<Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]>]
+|     value: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|       0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|         1: Path s7.id : java.util.UUID'
+|         2: Path s7.email : String'
+|         3: Path s7.password_hash : Option[String']
+|         4: Path s7.display_name : Option[String']
+|         5: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s7.google_id : Option[String']
+|         7: Path s7.avatar_url : Option[String']
+|         8: Path s7.tier : String'
+|         9: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.286 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase removeMappedTypes:
+| Bind : Vector[t8<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|   from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     where: Apply Function = : Boolean
+|       0: Path s4.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   select: Pure t8 : Vector[t8<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|     value: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s7.id : java.util.UUID'
+|       2: Path s7.email : String'
+|       3: Path s7.password_hash : Option[String']
+|       4: Path s7.display_name : Option[String']
+|       5: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s7.google_id : Option[String']
+|       7: Path s7.avatar_url : Option[String']
+|       8: Path s7.tier : String'
+|       9: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.286 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase expandSums: (no change)
+07:04:07.286 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase expandRecords:
+| Bind : Vector[t8<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|   from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     where: Apply Function = : Boolean
+|       0: Path s4.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   select: Pure t8 : Vector[t8<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|     value: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s7.id : java.util.UUID'
+|       2: Path s7.email : String'
+|       3: Path s7.password_hash : Option[String']
+|       4: Path s7.display_name : Option[String']
+|       5: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s7.google_id : Option[String']
+|       7: Path s7.avatar_url : Option[String']
+|       8: Path s7.tier : String'
+|       9: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s4.id with symbols 
+| Path s4.id : java.util.UUID'
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s4.id to:
+| Path s4.id
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening projection t8
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.id with symbols 
+| Path s7.id : java.util.UUID'
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.id to:
+| Path s7.id
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.email with symbols 
+| Path s7.email : String'
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.email to:
+| Path s7.email
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.password_hash with symbols 
+| Path s7.password_hash : Option[String']
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.password_hash to:
+| Path s7.password_hash
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.display_name with symbols 
+| Path s7.display_name : Option[String']
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.display_name to:
+| Path s7.display_name
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.created_at with symbols 
+| Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.created_at to:
+| Path s7.created_at
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.google_id with symbols 
+| Path s7.google_id : Option[String']
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.google_id to:
+| Path s7.google_id
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.avatar_url with symbols 
+| Path s7.avatar_url : Option[String']
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.avatar_url to:
+| Path s7.avatar_url
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.tier with symbols 
+| Path s7.tier : String'
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.tier to:
+| Path s7.tier
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Analyzing s7.email_verified_at with symbols 
+| Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Translated s7.email_verified_at to:
+| Path s7.email_verified_at
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path 
+| ProductNode
+|   1: Path s7.id
+|   2: Path s7.email
+|   3: Path s7.password_hash
+|   4: Path s7.display_name
+|   5: Path s7.created_at
+|   6: Path s7.google_id
+|   7: Path s7.avatar_url
+|   8: Path s7.tier
+|   9: Path s7.email_verified_at
+
+07:04:07.287 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _1
+| Path s7.id
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s9 -> Path s7.id
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _2
+| Path s7.email
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s10 -> Path s7.email
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _3
+| Path s7.password_hash
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s11 -> Path s7.password_hash
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _4
+| Path s7.display_name
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s12 -> Path s7.display_name
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _5
+| Path s7.created_at
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s13 -> Path s7.created_at
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _6
+| Path s7.google_id
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s14 -> Path s7.google_id
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _7
+| Path s7.avatar_url
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s15 -> Path s7.avatar_url
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _8
+| Path s7.tier
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s16 -> Path s7.tier
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattening node at Path _9
+| Path s7.email_verified_at
+
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding definition: s17 -> Path s7.email_verified_at
+07:04:07.288 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Adding translation for t8: (HashMap(List(_5) -> s13, List(_2) -> s10, List(_9) -> s17, List(_7) -> s15, List(_4) -> s12, List(_1) -> s9, List(_3) -> s11, List(_8) -> s16, List(_6) -> s14), UnassignedType)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.FlattenProjections - Flattened projection to
+| Pure t8
+|   value: StructNode
+|     s9: Path s7.id
+|     s10: Path s7.email
+|     s11: Path s7.password_hash
+|     s12: Path s7.display_name
+|     s13: Path s7.created_at
+|     s14: Path s7.google_id
+|     s15: Path s7.avatar_url
+|     s16: Path s7.tier
+|     s17: Path s7.email_verified_at
+
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase flattenProjections:
+| Bind : Vector[t8<{s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}>]
+|   from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     where: Apply Function = : Boolean
+|       0: Path s4.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   select: Pure t8 : Vector[t8<{s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}>]
+|     value: StructNode : {s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}
+|       s9: Path s7.id : java.util.UUID'
+|       s10: Path s7.email : String'
+|       s11: Path s7.password_hash : Option[String']
+|       s12: Path s7.display_name : Option[String']
+|       s13: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       s14: Path s7.google_id : Option[String']
+|       s15: Path s7.avatar_url : Option[String']
+|       s16: Path s7.tier : String'
+|       s17: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase rewriteJoins: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase verifySymbols: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase relabelUnions: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase createAggregates: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase resolveZipJoins: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.PruneProjections - Unreferenced: t8; Field refs: (@t6,email), (@t6,created_at), (@t6,display_name), (@t6,tier), (@t6,password_hash), (@t6,id), (@t6,email_verified_at), (@t6,google_id), (@t6,avatar_url)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase pruneProjections: (no change)
+07:04:07.289 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from t8<Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]>
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from java.util.UUID'
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from String'
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from Option[String']
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from Option[String']
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from Option[String']
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from Option[String']
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from String'
+07:04:07.290 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.CreateResultSetMapping - Creating mapping from Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+07:04:07.291 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase createResultSetMapping:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: Bind : Vector[t8<{s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}>]
+|     from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|       from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|       where: Apply Function = : Boolean
+|         0: Path s4.id : java.util.UUID'
+|         1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|     select: Pure t8 : Vector[t8<{s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}>]
+|       value: StructNode : {s9: java.util.UUID', s10: String', s11: Option[String'], s12: Option[String'], s13: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s14: Option[String'], s15: Option[String'], s16: String', s17: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]}
+|         s9: Path s7.id : java.util.UUID'
+|         s10: Path s7.email : String'
+|         s11: Path s7.password_hash : Option[String']
+|         s12: Path s7.display_name : Option[String']
+|         s13: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         s14: Path s7.google_id : Option[String']
+|         s15: Path s7.avatar_url : Option[String']
+|         s16: Path s7.tier : String'
+|         s17: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18.s9 : java.util.UUID'
+|       2: Path s18.s10 : String'
+|       3: Path s18.s11 : Option[String']
+|       4: Path s18.s12 : Option[String']
+|       5: Path s18.s13 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18.s14 : Option[String']
+|       7: Path s18.s15 : Option[String']
+|       8: Path s18.s16 : String'
+|       9: Path s18.s17 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.291 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.HoistClientOps - Hoisting operations from defs: 
+07:04:07.291 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.HoistClientOps - New defs: HashMap(0 -> (Path s7.id,s19), 5 -> (Path s7.google_id,s20), 1 -> (Path s7.email,s21), 6 -> (Path s7.avatar_url,s22), 2 -> (Path s7.password_hash,s23), 7 -> (Path s7.tier,s24), 3 -> (Path s7.display_name,s25), 8 -> (Path s7.email_verified_at,s26), 4 -> (Path s7.created_at,s27))
+07:04:07.296 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.HoistClientOps - New ResultSetMapping:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: Bind : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|     from s7: ...
+|     select: Pure t28 : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|       value: StructNode : {s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}
+|         s25: Path s7.display_name : Option[String']
+|         s24: Path s7.tier : String'
+|         s26: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|         s20: Path s7.google_id : Option[String']
+|         s22: Path s7.avatar_url : Option[String']
+|         s19: Path s7.id : java.util.UUID'
+|         s27: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         s23: Path s7.password_hash : Option[String']
+|         s21: Path s7.email : String'
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18.s19 : java.util.UUID'
+|       2: Path s18.s21 : String'
+|       3: Path s18.s23 : Option[String']
+|       4: Path s18.s25 : Option[String']
+|       5: Path s18.s27 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18.s20 : Option[String']
+|       7: Path s18.s22 : Option[String']
+|       8: Path s18.s24 : String'
+|       9: Path s18.s26 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.296 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase hoistClientOps:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: Bind : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|     from s7: Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|       from s4: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|       where: Apply Function = : Boolean
+|         0: Path s4.id : java.util.UUID'
+|         1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|     select: Pure t28 : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|       value: StructNode : {s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}
+|         s25: Path s7.display_name : Option[String']
+|         s24: Path s7.tier : String'
+|         s26: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|         s20: Path s7.google_id : Option[String']
+|         s22: Path s7.avatar_url : Option[String']
+|         s19: Path s7.id : java.util.UUID'
+|         s27: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         s23: Path s7.password_hash : Option[String']
+|         s21: Path s7.email : String'
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18.s19 : java.util.UUID'
+|       2: Path s18.s21 : String'
+|       3: Path s18.s23 : Option[String']
+|       4: Path s18.s25 : Option[String']
+|       5: Path s18.s27 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18.s20 : Option[String']
+|       7: Path s18.s22 : Option[String']
+|       8: Path s18.s24 : String'
+|       9: Path s18.s26 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.297 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase reorderOperations: (no change)
+07:04:07.297 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Table fields: HashMap(@t6 -> Vector(id, display_name, tier, email_verified_at, google_id, avatar_url, created_at, password_hash, email))
+07:04:07.297 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Creating source from TableNode:
+| Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+
+07:04:07.297 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Mappings are: ConstArray(((@t6,id),List(id)), ((@t6,display_name),List(display_name)), ((@t6,tier),List(tier)), ((@t6,email_verified_at),List(email_verified_at)), ((@t6,google_id),List(google_id)), ((@t6,avatar_url),List(avatar_url)), ((@t6,created_at),List(created_at)), ((@t6,password_hash),List(password_hash)), ((@t6,email),List(email)))
+07:04:07.297 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Building new Comprehension from:
+| Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+
+07:04:07.298 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Built new Comprehension:
+| Comprehension s29, None, None, ConstArray(), None, None, None, None, false : Vector[t30<{s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}>]
+|   from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   select: Pure t30 : Vector[t30<{s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}>]
+|     value: StructNode : {s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}
+|       s31: Path s29.id : java.util.UUID'
+|       s32: Path s29.display_name : Option[String']
+|       s33: Path s29.tier : String'
+|       s34: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|       s35: Path s29.google_id : Option[String']
+|       s36: Path s29.avatar_url : Option[String']
+|       s37: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       s38: Path s29.password_hash : Option[String']
+|       s39: Path s29.email : String'
+
+07:04:07.298 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Replacements are: HashMap((@t6,email) -> s39, (@t6,created_at) -> s37, (@t6,display_name) -> s32, (@t6,tier) -> s33, (@t6,password_hash) -> s38, (@t6,id) -> s31, (@t6,email_verified_at) -> s34, (@t6,google_id) -> s35, (@t6,avatar_url) -> s36)
+07:04:07.298 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Merging Filter into Comprehension:
+| Filter s4 : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   from s4: ...
+|   where: Apply Function = : Boolean
+|     0: Path s4.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+
+07:04:07.300 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Merged Filter into Comprehension:
+| Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t30<{s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}>]
+|   from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   select: Pure t30 : Vector[t30<{s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}>]
+|     value: StructNode : {s31: java.util.UUID', s32: Option[String'], s33: String', s34: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s35: Option[String'], s36: Option[String'], s37: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s38: Option[String'], s39: String'}
+|       s31: Path s29.id : java.util.UUID'
+|       s32: Path s29.display_name : Option[String']
+|       s33: Path s29.tier : String'
+|       s34: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|       s35: Path s29.google_id : Option[String']
+|       s36: Path s29.avatar_url : Option[String']
+|       s37: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       s38: Path s29.password_hash : Option[String']
+|       s39: Path s29.email : String'
+|   where: Apply Function = : Boolean
+|     0: Path s29.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+
+07:04:07.300 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Merging Bind into Comprehension as 'select':
+| Bind : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|   from s7: ...
+|   select: Pure t28 : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|     value: StructNode : {s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}
+|       s25: Path s7.display_name : Option[String']
+|       s24: Path s7.tier : String'
+|       s26: Path s7.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|       s20: Path s7.google_id : Option[String']
+|       s22: Path s7.avatar_url : Option[String']
+|       s19: Path s7.id : java.util.UUID'
+|       s27: Path s7.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       s23: Path s7.password_hash : Option[String']
+|       s21: Path s7.email : String'
+
+07:04:07.301 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Merged Bind into Comprehension as 'select':
+| Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|   from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   select: Pure t28 : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|     value: StructNode : {s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}
+|       s25: Path s29.display_name : Option[String']
+|       s24: Path s29.tier : String'
+|       s26: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|       s20: Path s29.google_id : Option[String']
+|       s22: Path s29.avatar_url : Option[String']
+|       s19: Path s29.id : java.util.UUID'
+|       s27: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       s23: Path s29.password_hash : Option[String']
+|       s21: Path s29.email : String'
+|   where: Apply Function = : Boolean
+|     0: Path s29.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+
+07:04:07.301 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Replacements are: HashMap((t28,s22) -> s22, (t28,s27) -> s27, (t28,s20) -> s20, (t28,s21) -> s21, (t28,s23) -> s23, (t28,s25) -> s25, (t28,s19) -> s19, (t28,s26) -> s26, (t28,s24) -> s24)
+07:04:07.301 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.MergeToComprehensions - Mappings are: ConstArray(((t28,s22),List(s22)), ((t28,s27),List(s27)), ((t28,s20),List(s20)), ((t28,s21),List(s21)), ((t28,s23),List(s23)), ((t28,s25),List(s25)), ((t28,s19),List(s19)), ((t28,s26),List(s26)), ((t28,s24),List(s24)))
+07:04:07.302 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase mergeToComprehensions:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|     from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     select: Pure t28 : Vector[t28<{s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}>]
+|       value: StructNode : {s25: Option[String'], s24: String', s26: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], s20: Option[String'], s22: Option[String'], s19: java.util.UUID', s27: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], s23: Option[String'], s21: String'}
+|         s25: Path s29.display_name : Option[String']
+|         s24: Path s29.tier : String'
+|         s26: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|         s20: Path s29.google_id : Option[String']
+|         s22: Path s29.avatar_url : Option[String']
+|         s19: Path s29.id : java.util.UUID'
+|         s27: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         s23: Path s29.password_hash : Option[String']
+|         s21: Path s29.email : String'
+|     where: Apply Function = : Boolean
+|       0: Path s29.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18.s19 : java.util.UUID'
+|       2: Path s18.s21 : String'
+|       3: Path s18.s23 : Option[String']
+|       4: Path s18.s25 : Option[String']
+|       5: Path s18.s27 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18.s20 : Option[String']
+|       7: Path s18.s22 : Option[String']
+|       8: Path s18.s24 : String'
+|       9: Path s18.s26 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.302 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase optimizeScalar: (no change)
+07:04:07.302 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase fixRowNumberOrdering: (no change)
+07:04:07.302 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.RemoveFieldNames - Required symbols: s25 -> 3, s24 -> 7, s26 -> 8, s20 -> 5, s22 -> 6, s19 -> 0, s27 -> 4, s23 -> 2, s21 -> 1
+07:04:07.303 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.RemoveFieldNames - Transformed RSM: 
+| ResultSetMapping
+|   from s18: Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|     from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     select: Pure t28 : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|       value: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|         1: Path s29.id : java.util.UUID'
+|         2: Path s29.email : String'
+|         3: Path s29.password_hash : Option[String']
+|         4: Path s29.display_name : Option[String']
+|         5: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s29.google_id : Option[String']
+|         7: Path s29.avatar_url : Option[String']
+|         8: Path s29.tier : String'
+|         9: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|     where: Apply Function = : Boolean
+|       0: Path s29.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18.s19 : java.util.UUID'
+|       2: Path s18.s21 : String'
+|       3: Path s18.s23 : Option[String']
+|       4: Path s18.s25 : Option[String']
+|       5: Path s18.s27 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18.s20 : Option[String']
+|       7: Path s18.s22 : Option[String']
+|       8: Path s18.s24 : String'
+|       9: Path s18.s26 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.303 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase removeFieldNames:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|     from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|     select: Pure t28 : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|       value: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|         1: Path s29.id : java.util.UUID'
+|         2: Path s29.email : String'
+|         3: Path s29.password_hash : Option[String']
+|         4: Path s29.display_name : Option[String']
+|         5: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: Path s29.google_id : Option[String']
+|         7: Path s29.avatar_url : Option[String']
+|         8: Path s29.tier : String'
+|         9: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|     where: Apply Function = : Boolean
+|       0: Path s29.id : java.util.UUID'
+|       1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+|   map: TypeMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     0: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s18._1 : java.util.UUID'
+|       2: Path s18._2 : String'
+|       3: Path s18._3 : Option[String']
+|       4: Path s18._4 : Option[String']
+|       5: Path s18._5 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s18._6 : Option[String']
+|       7: Path s18._7 : Option[String']
+|       8: Path s18._8 : String'
+|       9: Path s18._9 : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+
+07:04:07.303 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.CodeGen - Compiling server-side and mapping with server-side:
+| Comprehension s29, Some(Apply Function =), None, ConstArray(), None, None, None, None, false : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|   from s29: Table users : Vector[@t6<{email: String', google_id: Option[String'], password_hash: Option[String'], email_verified_at: Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']], created_at: MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], display_name: Option[String'], tier: String', avatar_url: Option[String'], id: java.util.UUID'}>]
+|   select: Pure t28 : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|     value: ProductNode : (java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])
+|       1: Path s29.id : java.util.UUID'
+|       2: Path s29.email : String'
+|       3: Path s29.password_hash : Option[String']
+|       4: Path s29.display_name : Option[String']
+|       5: Path s29.created_at : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|       6: Path s29.google_id : Option[String']
+|       7: Path s29.avatar_url : Option[String']
+|       8: Path s29.tier : String'
+|       9: Path s29.email_verified_at : Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']]
+|   where: Apply Function = : Boolean
+|     0: Path s29.id : java.util.UUID'
+|     1: LiteralNode 00000000-0000-0000-0000-0000000000b1 (volatileHint=false) : java.util.UUID'
+
+07:04:07.310 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.relational.ResultConverterCompiler - Compiled ResultConverter
+| TypeMappingResultConverter
+|   child: ProductResultConverter
+|     1: SpecializedJdbcResultConverter$$anon$1 idx=1, name=<computed> : java.util.UUID'
+|     2: SpecializedJdbcResultConverter$$anon$1 idx=2, name=<computed> : String'
+|     3: OptionResultConverter idx=3 : String'
+|     4: OptionResultConverter idx=4 : String'
+|     5: SpecializedJdbcResultConverter$$anon$1 idx=5, name=<computed> : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|     6: OptionResultConverter idx=6 : String'
+|     7: OptionResultConverter idx=7 : String'
+|     8: SpecializedJdbcResultConverter$$anon$1 idx=8, name=<computed> : String'
+|     9: OptionResultConverter idx=9 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+
+07:04:07.310 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.CodeGen - Compiled server-side to:
+| CompiledStatement "select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1'" : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+
+07:04:07.311 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.compiler.QueryCompiler - After phase codeGen:
+| ResultSetMapping : Vector[Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]]
+|   from s18: CompiledStatement "select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1'" : Vector[t28<(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])>]
+|   map: CompiledMapping : Mapped[(java.util.UUID', String', Option[String'], Option[String'], MappedJdbcType[java.time.Instant -> java.sql.Timestamp'], Option[String'], Option[String'], String', Option[MappedJdbcType[java.time.Instant -> java.sql.Timestamp']])]
+|     converter: TypeMappingResultConverter
+|       child: ProductResultConverter
+|         1: SpecializedJdbcResultConverter$$anon$1 idx=1, name=<computed> : java.util.UUID'
+|         2: SpecializedJdbcResultConverter$$anon$1 idx=2, name=<computed> : String'
+|         3: OptionResultConverter idx=3 : String'
+|         4: OptionResultConverter idx=4 : String'
+|         5: SpecializedJdbcResultConverter$$anon$1 idx=5, name=<computed> : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+|         6: OptionResultConverter idx=6 : String'
+|         7: OptionResultConverter idx=7 : String'
+|         8: SpecializedJdbcResultConverter$$anon$1 idx=8, name=<computed> : String'
+|         9: OptionResultConverter idx=9 : MappedJdbcType[java.time.Instant -> java.sql.Timestamp']
+
+07:04:07.311 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark - ------------------- Phase: Time ---------
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -       assignUniqueSymbols:    0.591838 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -           unrollTailBinds:    0.019647 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -                inferTypes:    0.029064 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -              expandTables:    1.663533 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -           forceOuterBinds:    0.924159 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -         removeMappedTypes:    0.591788 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -                expandSums:    0.011953 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -             expandRecords:    0.478626 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -        flattenProjections:    2.712575 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -              rewriteJoins:    0.015719 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -             verifySymbols:    0.012263 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -             relabelUnions:    0.014898 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -          createAggregates:    0.008306 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -           resolveZipJoins:    0.010119 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -          pruneProjections:    0.093054 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -    createResultSetMapping:    1.304682 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -            hoistClientOps:    5.786206 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -         reorderOperations:    0.033683 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -     mergeToComprehensions:    5.225397 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -            optimizeScalar:    0.022983 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -      fixRowNumberOrdering:    0.008666 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -          removeFieldNames:    1.284985 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -                   codeGen:    8.141333 ms
+07:04:07.312 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] s.compiler.QueryCompilerBenchmark -                     TOTAL:   28.985477 ms
+07:04:07.313 DEBUG [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] slick.basic.BasicBackend.action - #1: StreamingInvokerAction$HeadOptionAction [select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1']
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.JdbcBackend.statement - Preparing statement: select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1'
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.JdbcBackend.statement - Executing prepared statement: HikariProxyPreparedStatement@1739988946 wrapping select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1'
+07:04:07.313 DEBUG [AsyncExecutor.default-18] s.j.J.statementAndParameter - Executing prepared statement: HikariProxyPreparedStatement@1739988946 wrapping select "id", "email", "password_hash", "display_name", "created_at", "google_id", "avatar_url", "tier", "email_verified_at" from "users" where "id" = '00000000-0000-0000-0000-0000000000b1'
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.JdbcBackend.benchmark - Execution of prepared statement took 111µs
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - /----------------------+----------------------+---------------+--------------+----------------------+-----------+------------+-------+-------------------\
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - | 1                    | 2                    | 3             | 4            | 5                    | 6         | 7          | 8     | 9                 |
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - | id                   | email                | password_hash | display_name | created_at           | google_id | avatar_url | tier  | email_verified_at |
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - |----------------------+----------------------+---------------+--------------+----------------------+-----------+------------+-------+-------------------|
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - | 00000000-0000-000... | 00000000-0000-000... | NULL          | NULL         | 2026-12-25 07:03:... | NULL      | NULL       | owner | NULL              |
+07:04:07.313 DEBUG [AsyncExecutor.default-18] slick.jdbc.StatementInvoker.result - \----------------------+----------------------+---------------+--------------+----------------------+-----------+------------+-------+-------------------/
+07:04:07.314 WARN  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.d.c.RestApiConnectorDriver - Webhook source rootSelector 'data.items' did not match the response shape; delivery refused, the stored rows are kept
+[info] - should apply the root selector and refuse one that does not match, quoting nothing from the payload
+[info] - should be refused at create with the usual 400 when the root selector holds U+0000, U+FFFF or an unpaired surrogate
+07:04:07.870 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-5] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=c74b6cf2-6b03-41ef-b5a5-3f7f70f74572 rows=1 bytes=17
+07:04:07.874 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-7] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=c74b6cf2-6b03-41ef-b5a5-3f7f70f74572 rows=1 bytes=29
+07:04:07.881 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-9] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=c74b6cf2-6b03-41ef-b5a5-3f7f70f74572 rows=0 bytes=2
+[info] - should take a single object as one row and an empty array as none, keeping the columns
+[info] - should answer the same 401 before any limit is looked at when the token is wrong
+07:04:08.201 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] c.h.s.sources.WebhookIngestService - Webhook delivery stored: source=07070c13-8175-4774-a3d3-9a612eb7e7d7 rows=12 bytes=172
+[info] - should preview at most ten rows, flattened
+07:04:08.266 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown initiated...
+07:04:08.268 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-3 - Shutdown completed.
+07:04:08.269 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+07:04:08.270 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+07:04:08.270 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+07:04:08.271 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+07:04:08.273 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:04:08.273 PST [178120] LOG:  received fast shutdown request
+07:04:08.273 INFO  [postgres:pid(178116)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 07:04:08.273 PST [178120] LOG:  aborting any active transactions
+07:04:08.373 INFO  [pg_ctl:pid(181202)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+07:04:08.373 INFO  [pg_ctl:pid(181202)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+07:04:08.374 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 5144aa0b-8d53-47e6-bbf7-744b969fe434 shut down postmaster in 00:00:00.102
+07:04:08.435 INFO  [com-helio-api-routes-sources-WebhookIngestBoundsSpec-pekko.actor.default-dispatcher-6] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 26 seconds, 164 milliseconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 21, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.sources.WebhookPayloadReaderSpec
+[error] 	com.helio.api.routes.sources.WebhookIngestBoundsSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 28 s, cache 93%, 27 disk cache hits, 2 onsite tasks
