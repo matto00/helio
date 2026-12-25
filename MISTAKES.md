@@ -208,12 +208,12 @@ CON-166.)
 
 ### The backend CI job is sharded, and sbt's own forked-group limit of 1 beats yours
 
-The `backend` job is a 4-leg matrix (owner cap, HEL-1288: backend + e2e shared ~8 legs of a ~20-job free-plan pool; HEL-1698 then took e2e to 6 legs and HEL-1772 to 7 and HEL-1793 to 8 and HEL-2087 to 12 and HEL-2093 to 14 by owner ruling, so backend 4 + e2e 14 = 18 parallel jobs; adding legs is an owner decision) (`HELIO_TEST_SHARD_INDEX/COUNT`; `backend/project/TestShards.scala`
+The `backend` job is a 5-leg matrix (owner decision 2026-12-25, HEL-2267; before that 4, the owner cap of HEL-1288, when backend + e2e shared ~8 legs of a ~20-job free-plan pool; HEL-1698 then took e2e to 6 legs and HEL-1772 to 7 and HEL-1793 to 8 and HEL-2087 to 12 and HEL-2093 to 14 by owner ruling, so backend 5 + e2e 14 = 19 parallel jobs, against an account limit of 20; adding legs is an owner decision) (`HELIO_TEST_SHARD_INDEX/COUNT`; `backend/project/TestShards.scala`
 partitions suites exactly once and fails a leg naming any suite assigned to zero or two shards). Since HEL-2210 the
 backend is compiled ONCE per run by the `backend-compile` job (it restores the cached compile output so zinc compiles
 incrementally -- `backend/target/out` AND `~/.cache/sbt` as one entry, since sbt 2 symlinks into its disk cache, so
 `target/out` alone restores dangling links; saved only by main pushes under the `backend-compile-v3-` prefix, never test
-reports -- and hands the result to the legs as a tar artifact, `scripts/ci-backend-compiled.sh`). Each leg then runs ~1/4
+reports -- and hands the result to the legs as a tar artifact, `scripts/ci-backend-compiled.sh`). Each leg then runs ~1/5
 of the suites from that output and must compile nothing (it warns if it does). Before, every leg compiled inside its own
 840 s deadline, and a change that recompiled every test source (a widely used main type's declared parents or API
 changing; the HEL-2210 probe found a `Test / javaOptions` edit, an added dependency, a `project/*.scala` edit, a new

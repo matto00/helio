@@ -5,7 +5,7 @@ import org.slf4j.LoggerFactory
 
 import java.net.InetAddress
 import java.sql.{Connection, SQLException}
-import scala.concurrent.duration.FiniteDuration
+import scala.concurrent.duration._
 import scala.util.{Failure, Success, Try}
 
 /** HEL-534 design D4: the borrow/return protocol for a SAVED postgresql source's pooled connection.
@@ -46,21 +46,28 @@ private[connectors] object SqlPooledAccess {
       registry.discard(source.id, source.ownerId)
       throw SqlEgressRefusedException(msg)
     }
-    // What is left for opening; resetting an idle connection below is not part of opening one and is not counted.
-    val left = deadline.leftNanos
     val pool = registry.poolFor(source.id, source.ownerId, SqlPoolRegistry.fingerprint(config))
-    val pooled = pool.takeIdle().filter(p => reset(p.conn) || { SqlConnectionPool.closeQuietly(p.conn); false })
-      .getOrElse(PooledConnection(SqlConnectDeadline.run(deadline.resumed(left))(registry.opener(config, resolveHost, isBlocked)), registry.clock()))
+    // HEL-2264: the reset of an idle connection counts in the same deadline, so lookup, reset and a new connection take `limit` in all.
+    val pooled = pool.takeIdle().filter(p => readyToBorrow(p.conn, deadline))
+      .getOrElse(PooledConnection(SqlConnectDeadline.run(deadline)(registry.opener(config, resolveHost, isBlocked)), registry.clock()))
     var failure: Option[Throwable] = None
     try body(pooled.conn)
     catch { case e: Throwable => failure = Some(e); throw e }
     finally giveBack(pool, pooled, failure)
   }
 
+  /** The reset on borrow, with the close after a failed one, as one step of half the step limit (at most what `deadline` has left):
+   *  an idle connection that stopped answering is replaced, not a failed read. */
+  private def readyToBorrow(conn: Connection, deadline: SqlConnectDeadline): Boolean = {
+    val atMost = (SqlOpenConnection.limit(conn) / 2) min (deadline.leftNanos max 0L).nanos
+    SqlDriverCall.attempt(SqlOpenConnection.step(conn, Some(atMost))(reset(conn) || { SqlConnectionPool.closeQuietly(conn); false }))
+      .getOrElse(false)
+  }
+
   private def giveBack(pool: SqlConnectionPool, pooled: PooledConnection, failure: Option[Throwable]): Unit = {
     val kept = SqlDriverCall.attempt {
       failure.forall(!poisonsConnection(_)) && !pool.isClosed && !pool.lifetimeOver(pooled) &&
-      SqlReadOnlyTxn.end(pooled.conn) && reset(pooled.conn) && pool.giveBack(pooled)
+      SqlOpenConnection.step(pooled.conn)(SqlReadOnlyTxn.end(pooled.conn) && reset(pooled.conn)) && pool.giveBack(pooled)
     }.getOrElse(false)
     if (!kept) SqlConnectionPool.closeQuietly(pooled.conn)
   }
@@ -97,6 +104,8 @@ private[connectors] object SqlPooledAccess {
       depth < 20 && t != null && (t match {
         // HEL-1963: a limit refusal or a deadline aborted the connection (a streaming result was not drained): never reuse it.
         case _: SqlReadLimitException | _: SqlReadDeadlineException | _: SqlRowsBusyException => true
+        // HEL-2264: a step ran out of time, so its socket is closed.
+        case _: SqlStepLimitException => true
         // HEL-2256: a driver error. The raw form too: the pool sees it before the read's boundary converts it.
         case _: SqlDriverErrorException | _: LinkageError => true
         case s: SQLException =>

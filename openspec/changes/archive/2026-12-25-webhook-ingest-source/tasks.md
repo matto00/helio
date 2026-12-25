@@ -6,7 +6,7 @@
 - [C4] Writes run in the source owner's RLS context on the app pool, tested with a role that does not bypass RLS.
 - [C5] Flag `webhookSource` off for every tier; append, dedupe and replay are not built.
 - [C6] Red first with raw output committed as .txt; each guard has a mutation shown red; no file created or grown past ~400 lines.
-- [C7] No agent merge: stop at the PR with green CI; `helio-mcp` is not changed.
+- [C7] `helio-mcp` is not changed. (Its other half, "no agent merge", was retired on 2026-12-25: the driver reports that the owner chose "Auditor may merge" in the driver's form that day, given green CI, the final review and the driver's own check.)
 
 ## 1. Red first
 

@@ -48,11 +48,14 @@ private[connectors] object SqlClaimedRead {
   }
 
   private def queryRows(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, acct: RowsAccount): Seq[Map[String, JsValue]] = {
-    SqlDriverSendCheck
-      .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
-      .left.foreach(msg => throw SqlQueryRefusedException(msg))
-    // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
-    SqlReadOnlyTxn.begin(conn, config.dialect)
+    // HEL-2264: the session setup is one step; the query after it has the reader's own deadline.
+    SqlOpenConnection.step(conn) {
+      SqlDriverSendCheck
+        .check(conn, config.query, config.dialect, SqlSessionModeReader.read(conn, config.dialect))
+        .left.foreach(msg => throw SqlQueryRefusedException(msg))
+      // Defence in depth: the database itself refuses a write (e.g. a side-effecting function) in this transaction.
+      SqlReadOnlyTxn.begin(conn, config.dialect)
+    }
     SqlRowReader.read(conn, config, maxRows, caps, acct)
   }
 }

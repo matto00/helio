@@ -31,7 +31,9 @@ final class FakeMysqlServer(
     tls: FakeMysqlServer.Tls = FakeMysqlServer.Tls.Off,
     // HEL-2256, login mode (with `Tls.Off`): switch the client to `login`'s method, after upgrading to TLS with `serverTls` when given.
     login: Option[FakeMysqlLogin] = None,
-    serverTls: Option[SSLContext] = None
+    serverTls: Option[SSLContext] = None,
+    // HEL-2264: a query containing `slow_answer` gets one row, this long before the result's header and again before the row.
+    slowAnswer: Option[FiniteDuration] = None
 ) extends AutoCloseable {
   import FakeMysqlServer._
 
@@ -178,6 +180,10 @@ final class FakeMysqlServer(
       kills.add(Kill(id, sock.getLocalAddress, target))
       Option(latches.get(target)).foreach(_.countDown())
       write(out, 1, ok)
+    } else if (slowAnswer.isDefined && sql.contains("slow_answer")) {
+      val pause = () => Thread.sleep(slowAnswer.get.toMillis)
+      pause()
+      resultSet(out, List("1"), _ => "1", pause)
     } else if (login.isDefined && (sql.endsWith("SELECT 1") || sql.endsWith("@@SESSION.transaction_read_only"))) {
       // The query of a login test, and the read-only flag `SqlReadOnlyTxn` reads back: one column, the value 1.
       resultSet(out, List("1"), _ => "1")
@@ -188,13 +194,14 @@ final class FakeMysqlServer(
   }
 
   /** One text-protocol row of canned values, one VAR_STRING column per alias (no DEPRECATE_EOF, so EOF packets frame it). */
-  private def resultSet(out: OutputStream, aliases: List[String], value: String => String): Unit = {
+  private def resultSet(out: OutputStream, aliases: List[String], value: String => String, beforeRow: () => Unit = () => ()): Unit = {
     write(out, 1, Array(aliases.size.toByte))
     aliases.zipWithIndex.foreach { case (a, i) => write(out, 2 + i, columnDefinition(a)) }
     var seq = 2 + aliases.size
     write(out, seq, eof); seq += 1
     val row = new ByteArrayOutputStream()
     aliases.foreach(a => lenenc(row, value(a).getBytes(UTF_8)))
+    beforeRow()
     write(out, seq, row.toByteArray); seq += 1
     write(out, seq, eof)
   }

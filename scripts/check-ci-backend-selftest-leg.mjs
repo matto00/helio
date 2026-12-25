@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // HEL-1936 static guard: ci.yml's backend job runs the hang-diagnostics selftest on ONE leg, picked by
 // `if: matrix.shard == N`. If the leg count changes and N is not updated, the selftest silently stops running (or runs
-// on a middle leg). This asserts N equals the LAST (largest) value of the backend job's `shard: [..]` matrix list.
+// on a middle leg). This asserts N equals the LAST (largest) value of the backend job's `shard: [..]` matrix list, and
+// (HEL-2267) that the job's `max-parallel`, when present, equals the number of legs.
 // Text parse, node built-ins only: runs in the CI `frontend` job next to the other ci-sbt guards (CI-only, no hook).
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -36,6 +37,19 @@ export function checkText(text) {
     .map(Number);
   if (legs.length === 0 || legs.some((n) => !Number.isInteger(n)))
     return [`the backend matrix shard list is not a list of integers: [${matrix[1]}]`];
+  return [...selftestLegProblems(job, legs), ...maxParallelProblems(job, legs)];
+}
+
+// HEL-2267: `max-parallel` below the leg count would make legs wait for each other. Absent means unthrottled.
+function maxParallelProblems(job, legs) {
+  const found = job.map((l) => /^\s*max-parallel:\s*([^#]*?)\s*(?:#.*)?$/.exec(l)).find(Boolean);
+  if (!found || Number(found[1]) === legs.length) return [];
+  return [
+    `the backend job \`max-parallel\` is ${found[1]} but the matrix has ${legs.length} legs (shard: [${legs.join(", ")}])`,
+  ];
+}
+
+function selftestLegProblems(job, legs) {
   const last = Math.max(...legs);
   const stepAt = job.findIndex((l) => STEP.test(l));
   if (stepAt < 0) return ["the backend job has no `Selftest sbt hang diagnostics` step"];
