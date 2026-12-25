@@ -5,6 +5,7 @@ import { after, before, describe } from "node:test";
 import { deleteCases } from "./dev-data/selftest/cases-delete.mjs";
 import { lookupCases } from "./dev-data/selftest/cases-lookup.mjs";
 import { refusalCases } from "./dev-data/selftest/cases-refusals.mjs";
+import { savedRowCases } from "./dev-data/selftest/cases-saved-rows.mjs";
 import { settingCases } from "./dev-data/selftest/cases-setting.mjs";
 import { startCluster } from "./dev-data/selftest/harness.mjs";
 
@@ -15,6 +16,7 @@ describe("dev data teardown commands", () => {
   });
   after(() => context.cluster?.stop());
   deleteCases(context);
+  savedRowCases(context);
   settingCases(context);
   refusalCases(context);
   lookupCases(context);

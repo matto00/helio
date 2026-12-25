@@ -1,0 +1,76 @@
+--- foreign keys on pipelines and on the tables that hang from it (on_delete: c = cascade)
+            child            |     parent     | on_delete 
+-----------------------------+----------------+-----------
+ pipeline_steps              | pipelines      | c
+ pipeline_runs               | pipelines      | c
+ binary_refs                 | pipelines      | c
+ pipeline_schedules          | pipelines      | c
+ outputs                     | pipelines      | c
+ pipeline_roots              | pipelines      | c
+ pipeline_auto_run_debounce  | pipelines      | c
+ node_payload_history        | pipelines      | c
+ resource_folder_assignments | pipelines      | c
+ pipeline_steps              | pipeline_steps | a
+ binary_refs                 | pipeline_steps | c
+ outputs                     | pipeline_steps | c
+ pipeline_run_assertions     | pipeline_runs  | c
+ panels                      | outputs        | c
+ alert_rules                 | outputs        | c
+ alert_events                | outputs        | c
+ output_snapshot_history     | outputs        | c
+ output_insights             | outputs        | c
+ pipeline_steps              | pipeline_roots | c
+ binary_refs                 | pipeline_roots | c
+ outputs                     | pipeline_roots | c
+(21 rows)
+
+--- columns that can name a pipeline, with whether a foreign key covers them
+         table_name          |     column_name     | has_fk 
+-----------------------------+---------------------+--------
+ alert_events                | pipeline_run_id     | f
+ api_tokens                  | scoped_pipeline_ids | f
+ audit_events                | resource_id         | f
+ binary_refs                 | pipeline_id         | t
+ node_payload_history        | pipeline_id         | t
+ node_snapshots              | pipeline_id         | f
+ output_insights             | pipeline_id         | f
+ output_snapshot_history     | pipeline_id         | f
+ outputs                     | pipeline_id         | t
+ pipeline_auto_run_debounce  | pipeline_id         | t
+ pipeline_roots              | pipeline_id         | t
+ pipeline_runs               | pipeline_id         | t
+ pipeline_schedules          | pipeline_id         | t
+ pipeline_steps              | pipeline_id         | t
+ resource_folder_assignments | pipeline_id         | t
+ resource_permissions        | resource_id         | f
+(16 rows)
+
+--- tables with a json column (where a copy of rows, or a pipeline id, could sit)
+             table_name             |                         jsonb_columns                         
+------------------------------------+---------------------------------------------------------------
+ agent_preferences                  | preferences
+ alert_events                       | value
+ alert_rules                        | condition
+ api_tokens                         | scoped_pipeline_ids
+ assistant_proposal_outcomes        | links, notes
+ audit_events                       | metadata
+ authoring_conversations            | api_history, display_turns, latest_patch_set, latest_proposal
+ connectors                         | config
+ dashboards                         | appearance, layout
+ data_sources                       | config, dataset_schema, inferred_schema, paging_warning
+ dataset_rows                       | data
+ hel1387_dropped_output_config_keys | config_value
+ hel1410_migrated_output_formats    | original_format, prior_unit
+ node_payload_history               | rows
+ node_snapshots                     | data
+ output_insights                    | citations
+ output_snapshot_history            | summary
+ outputs                            | config, schema
+ panels                             | appearance, form_config, group_config, output_controls
+ patch_set_applications             | edits
+ pipeline_runs                      | step_row_counts, truncated_reads
+ pipelines                          | last_run_step_row_counts, last_source_schema
+ product_events                     | properties
+ product_ttfd_daily                 | histogram
+(24 rows)
+

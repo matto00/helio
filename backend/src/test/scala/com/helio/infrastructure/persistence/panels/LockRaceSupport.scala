@@ -110,6 +110,18 @@ trait LockRaceSupport extends LayoutStripDbSupport {
     try rows(su, s"SELECT 1 FROM $table WHERE id = '$id'")(_.getInt(1)).nonEmpty finally su.close()
   }
 
+  /** Runs `sql` as the superuser (RLS hides nothing); returns the update count. */
+  protected def superExec(sql: String): Int = {
+    val su = superConn()
+    try exec(su, sql) finally su.close()
+  }
+
+  /** How many `node_snapshots` rows carry `pipelineId`, seen as the superuser. */
+  protected def savedRows(pipelineId: String): Int = {
+    val su = superConn()
+    try rows(su, s"SELECT count(*) FROM node_snapshots WHERE pipeline_id = '$pipelineId'")(_.getInt(1)).head finally su.close()
+  }
+
   /** Gate holds `lowPanel` (`FOR UPDATE`, as `gateUser`), the writer starts and is observed blocked, then the gate
    *  deletes `dashboardId` and commits. Returns `(gateState, writerState)`; `writerState` reads the writer's
    *  failure through `writerAllowed` (default: only a PSQLException is a failure). */

@@ -52,4 +52,10 @@ object PipelineWriteAccess {
   /** Fails the transaction with [[PipelineWriteAccessRevoked]] unless `actor` may still write `pipelineId`. */
   def requireAction(pipelineId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
     currentAction(pipelineId, actor.id.value).flatMap(a => if (a.mayWrite) DBIO.successful(()) else DBIO.failed(PipelineWriteAccessRevoked(a)))
+
+  /** HEL-2265: [[requireAction]] for a write that holds no pipeline lock yet (the backfill's saved rows). Takes the row
+   *  `FOR KEY SHARE` first, which a pipeline delete's `FOR UPDATE` conflicts with: the delete waits for this write, or this
+   *  write waits for the delete and then fails as `PipelineGone`. Compatible with the definition writers' lock (3). */
+  def requireLockedAction(pipelineId: String, actor: AuthenticatedUser)(implicit ec: ExecutionContext): DBIO[Unit] =
+    sql"SELECT 1 FROM pipelines WHERE id = $pipelineId FOR KEY SHARE".as[Int] andThen requireAction(pipelineId, actor)
 }

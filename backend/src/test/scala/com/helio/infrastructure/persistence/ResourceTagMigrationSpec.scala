@@ -107,6 +107,10 @@ class ResourceTagMigrationSpec extends AnyWordSpec with Matchers with BeforeAndA
       10.seconds
     )
 
+    // HEL-2265: likewise `PipelineRepository.delete` now deletes the pipeline's `node_snapshots` rows, a V94 table; an
+    // empty stand-in with the one column it names.
+    Await.result(db.run(sqlu"CREATE TABLE node_snapshots (pipeline_id TEXT NOT NULL)"), 10.seconds)
+
     val ctx        = new DbContext(db, db)
     dataSourceRepo = new DataSourceRepository(ctx)
     pipelineRepo   = new PipelineRepository(ctx, dataSourceRepo)

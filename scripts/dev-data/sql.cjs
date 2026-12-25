@@ -168,6 +168,12 @@ const OWNERSHIP = `  FOR t IN SELECT DISTINCT r.tbl, c.relname AS name FROM pg_t
       ' and ', 'of another owner (' || v_owners || ')', 'of another record (' || v_records || ')');
   END IF;`;
 
+// node_snapshots (a pipeline's saved rows) has no foreign key, so no catalog walk finds it: the rows of every reached
+// pipeline go here, before the pipelines. This transaction is REPEATABLE READ, so rows a run commits after it began
+// are not seen and stay.
+const SAVED_ROWS = `  DELETE FROM public.node_snapshots s USING public.pipelines p, pg_temp.dd_reached r
+   WHERE r.tbl = 'public.pipelines'::regclass AND r.part = p.tableoid AND r.rid = p.ctid AND s.pipeline_id = p.id;`;
+
 // NO ACTION and RESTRICT keys and the zero-root trigger constrain the order, so a user's rows go in passes.
 const OWNED_ROWS = `  LOOP
     v_failed := NULL;
@@ -220,6 +226,7 @@ ${FOREIGN_KEYS}
 ${REACH(target)}
 ${TABLE_LIST(target)}
 ${OWNERSHIP}
+${SAVED_ROWS}
 ${kind === "user" ? OWNED_ROWS : ""}
   DELETE FROM public.${table} WHERE id = v_id::${cast};
   GET DIAGNOSTICS v_new = ROW_COUNT;

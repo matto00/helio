@@ -1,0 +1,61 @@
+PostgreSQL 18.7 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 16.2.1 20260810, 64-bit
+--- synthetic: 3,000,000 rows under 3,000 pipeline ids that do not exist, 200,000 rows under 200 that do
+--- the count query as the table-owning non-superuser role (FORCE RLS): the answer that looks like good news
+BEGIN
+SET
+ leftover_rows | leftover_row_data | leftover_pipeline_ids | whole_table_with_indexes 
+---------------+-------------------+-----------------------+--------------------------
+             0 | 0 bytes           |                     0 | 1615 MB
+(1 row)
+
+ROLLBACK
+--- the count query with row security bypassed (SET LOCAL ROLE helio_privileged, read-only)
+BEGIN
+SET
+Timing is on.
+ leftover_rows | leftover_row_data | leftover_pipeline_ids | whole_table_with_indexes 
+---------------+-------------------+-----------------------+--------------------------
+       3000000 | 1021 MB           |                  3000 | 1615 MB
+(1 row)
+
+Time: 1536.635 ms (00:01.537)
+ROLLBACK
+Time: 0.091 ms
+--- shape A: one statement in one transaction, its locks, rolled back after measuring
+BEGIN
+SET
+SET
+Timing is on.
+DELETE 3000000
+Time: 2193.134 ms (00:02.193)
+Timing is off.
+    relname     |       mode       | granted 
+----------------+------------------+---------
+ node_snapshots | RowExclusiveLock | t
+ pipelines      | AccessShareLock  | t
+(2 rows)
+
+ROLLBACK
+--- shape A again with a concurrent session: write and read a LIVE pipeline's rows while the delete is uncommitted
+SET
+Timing is on.
+INSERT 0 1
+Time: 2.036 ms
+ count 
+-------
+  1001
+(1 row)
+
+Time: 6.406 ms
+DELETE 1
+Time: 0.442 ms
+--- shape B: 100 pipeline ids per transaction, committed, until none is left
+ batches | rows_removed | total_ms | slowest_batch_ms 
+---------+--------------+----------+------------------
+      30 |      3000000 |     2515 |              136
+(1 row)
+
+--- after shape B
+rows left: 200000, under live pipelines: 200000
+table with indexes before VACUUM: 1615 MB
+table with indexes after plain VACUUM: 1615 MB
