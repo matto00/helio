@@ -4,7 +4,6 @@ import java.sql.Connection
 import java.util.ArrayDeque
 import scala.collection.mutable.ListBuffer
 import scala.concurrent.duration._
-import scala.util.Try
 
 /** HEL-534 design D5: everything a pool retains is bounded by these. Tests inject smaller values. */
 final case class SqlPoolBounds(
@@ -54,7 +53,7 @@ private[connectors] final class SqlConnectionPool(val fingerprint: String, bound
     }
     doomed.foreach(d => SqlConnectionPool.closeQuietly(d.conn))
     taken.filter { p =>
-      val alive = Try(!p.conn.isClosed).getOrElse(false)
+      val alive = SqlDriverCall.attempt(!p.conn.isClosed).getOrElse(false)
       if (!alive) SqlConnectionPool.closeQuietly(p.conn)
       alive
     }
@@ -94,5 +93,5 @@ private[connectors] final class SqlConnectionPool(val fingerprint: String, bound
 }
 
 private[connectors] object SqlConnectionPool {
-  def closeQuietly(c: Connection): Unit = { Try(c.close()); () }
+  def closeQuietly(c: Connection): Unit = SqlDriverCall.close(c)
 }

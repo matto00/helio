@@ -46,6 +46,16 @@ object FakePgJdbc {
     var failDiscard                 = false
     var onQuery: () => Unit         = () => ()
     var failQueryWith: Option[SQLException] = None
+    // HEL-2256: driver calls that fail with a driver error, each once; `raised` records the ones that did.
+    @volatile var raiseAt: Set[String] = Set.empty
+    @volatile var raised: List[String] = Nil
+
+    private def step(name: String): Unit =
+      if (raiseAt.contains(name)) {
+        raiseAt -= name
+        raised ::= name
+        throw new NoClassDefFoundError("fake driver")
+      }
 
     def effectiveSearchPath: String = pendingSearchPath.getOrElse(searchPath)
 
@@ -56,6 +66,7 @@ object FakePgJdbc {
       sql()
       calls += s"sql:$text"
       val upper = text.trim.toUpperCase
+      step(if (upper == "DISCARD ALL") "discard" else "query")
       if (upper == "DISCARD ALL") {
         if (inTxn) throw new SQLException("DISCARD ALL cannot run inside a transaction block", "25001")
         if (failDiscard) throw new SQLException("connection reset by peer", "08006")
@@ -86,7 +97,8 @@ object FakePgJdbc {
       var onRow = false
       proxyOf(classOf[ResultSet]) { (m, a) =>
         m.getName match {
-          case "next"           => val had = !onRow; onRow = true; java.lang.Boolean.valueOf(had)
+          case "next"           => step("rows"); val had = !onRow; onRow = true; java.lang.Boolean.valueOf(had)
+          case "close"          => step("resultClose"); null
           case "getString"      => value
           case "wasNull"        => java.lang.Boolean.FALSE
           case "getMetaData"    =>
@@ -110,6 +122,7 @@ object FakePgJdbc {
             val text = sqlText.getOrElse(a(0).toString)
             resultSet("v", exec(text).getOrElse(""))
           case "execute"      => exec(sqlText.getOrElse(a(0).toString)); java.lang.Boolean.FALSE
+          case "close"        => step(if (sqlText.isDefined) "statementClose" else "resetClose"); null
           case _              => default0(m.getReturnType)
         }
       }
@@ -139,13 +152,14 @@ object FakePgJdbc {
           if (inTxn) throw new SQLException("Cannot change transaction read-only property in the middle of a transaction.", "25001")
           readOnly = a(0).asInstanceOf[java.lang.Boolean].booleanValue; null
         case "rollback" =>
-          sql(); calls += "rollback"
+          sql(); calls += "rollback"; step("rollback")
           if (autoCommit) throw new SQLException("Cannot rollback when autoCommit is enabled.", "25P01")
           inTxn = false; pendingSearchPath = None; null
-        case "isClosed"        => java.lang.Boolean.valueOf(closed)
-        case "close"           => calls += "close"; closed = true; advisoryLock = false; null
+        case "isClosed"        => step("isClosed"); java.lang.Boolean.valueOf(closed)
+        case "close"           => calls += "close"; step("close"); closed = true; advisoryLock = false; null
+        case "abort"           => calls += "abort"; step("abort"); closed = true; advisoryLock = false; null
         case "nativeSQL"       => a(0)
-        case "unwrap"          => baseProxy
+        case "unwrap"          => step("unwrap"); baseProxy
         case "createStatement" => sql(); statement(None)
         case "prepareStatement" => sql(); statement(Some(a(0).toString))
         case _                 => default0(m.getReturnType)

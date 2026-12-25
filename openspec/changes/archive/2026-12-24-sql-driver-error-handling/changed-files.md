@@ -1,0 +1,15 @@
+- `backend/src/main/scala/com/helio/domain/connectors/SqlDriverCall.scala` — new: the one place a driver error becomes an ordinary failure; cleanup and close helpers
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectorDriver.scala` — read and connect boundaries, one PostgreSQL login method not started, two test seams
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectionProbe.scala` — connection-test boundary and close
+- `backend/src/main/scala/com/helio/domain/connectors/SqlEgressSocketFactories.scala` — per-connect socket holder (no egress decision changed)
+- `backend/src/main/scala/com/helio/domain/connectors/SqlPooledAccess.scala` — reset and return run to their end; such a connection is never pooled
+- `backend/src/main/scala/com/helio/domain/connectors/SqlConnectionPool.scala` — liveness check and close
+- `backend/src/main/scala/com/helio/domain/connectors/SqlReadOnlyTxn.scala` — `end` reports a driver error
+- `backend/src/main/scala/com/helio/domain/connectors/SqlRowReader.scala` — result, statement close and abort run to their end
+- `backend/src/main/scala/com/helio/domain/connectors/README.md` — how SQL driver errors are handled
+- `backend/src/test/scala/com/helio/domain/connectors/FakePgJdbc.scala` — new modes only: a named driver call raises once; `abort` closes
+- `backend/src/test/scala/com/helio/domain/connectors/SqlDriverErrorFixtures.scala` — real-driver connect fakes on an ephemeral loopback port
+- `backend/src/test/scala/com/helio/domain/connectors/SqlDriverErrorConnectSpec.scala` — errors inside each driver's connect
+- `backend/src/test/scala/com/helio/domain/connectors/SqlDriverErrorOpenConnectionSpec.scala` — errors on an open connection
+- `backend/src/test/scala/com/helio/domain/connectors/SqlDriverErrorCancelSpec.scala` — guards that later cancels still work
+- `backend/src/test/scala/com/helio/domain/connectors/SqlDriverErrorGuardSpec.scala` — what must not change: runtime failures, logins, settings
