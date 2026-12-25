@@ -82,4 +82,4 @@ later SHALL NOT open a connection.
 
 #### Scenario: The connection test's query gets no answer
 - **WHEN** a server completes the login of a connection test and does not answer its query, or any further connection
-- **THEN** the test answers "SQL connection failed" at its one limit, counted from the start of the test, and the server sees the connection close
+- **THEN** the test answers "SQL connection failed" no later than its one limit, counted from the start of the test, and the server sees the connection close
