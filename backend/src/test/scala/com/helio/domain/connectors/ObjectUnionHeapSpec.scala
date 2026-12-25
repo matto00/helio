@@ -121,7 +121,7 @@ class ObjectUnionHeapSpec extends AnyWordSpec with Matchers {
       () => false, "timeout", ParquetChildProcess.Settings.Default)
     measure(name) { () =>
       val out = Await.result(
-        ObjectUnionRead.read(bucket, "b", ObjectMatcher(ObjectMatch.Prefix, ""), None, _ => true, "refused", limits, null),
+        ObjectUnionRead.read(bucket, "b", ObjectMatcher(ObjectMatch.Prefix, ""), ObjectRefreshMode.Same, None, _ => true, "refused", limits, null),
         120.seconds
       )
       val what = out.fold(e => "refused: " + e.take(90), u => s"${u.rows.size} rows, leftOut ${u.leftOut}")

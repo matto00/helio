@@ -1,0 +1,56 @@
+# Changed files
+
+- `.claude/skills/helio-api-contract/SKILL.md`: newest mode in the API contract
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceProtocol.scala`: formats
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceRequestModels.scala`: preview `newestObject`
+- `backend/src/main/scala/com/helio/api/protocols/sources/GcsSourcePayloads.scala`: wire and stored `refreshMode` (`same` stored as absent)
+- `backend/src/main/scala/com/helio/api/protocols/sources/S3SourcePayloads.scala`: wire and stored `refreshMode` (`same` stored as absent)
+- `backend/src/main/scala/com/helio/domain/connectors/ConnectorDriver.scala`: `FetchOutcome.newestObject`
+- `backend/src/main/scala/com/helio/domain/connectors/GcsBucketSession.scala`: lists `timeCreated`
+- `backend/src/main/scala/com/helio/domain/connectors/GcsConnectorDriver.scala`: config check and plan carry the mode
+- `backend/src/main/scala/com/helio/domain/connectors/MultiObjectMessages.scala`: newest texts, all registered as read limits
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectBucketSession.scala`: `ObjectRef.written` and the strict UTC time parser
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectRefreshMode.scala`: new: the two modes, parse, stored form, check against `objectMatch`
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectSelection.scala`: one page walk for both modes; newest pick over the whole listing
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectStorageDriverCore.scala`: mode through the plan; newest timeout advice; `newestObject` on the outcome
+- `backend/src/main/scala/com/helio/domain/connectors/ObjectUnionRead.scala`: reads a newest pick as a selection of one; newest labels and size texts
+- `backend/src/main/scala/com/helio/domain/connectors/README.md`: modes, rule, bound, changing columns, incremental boundary
+- `backend/src/main/scala/com/helio/domain/connectors/S3ConnectorDriver.scala`: config check and plan carry the mode
+- `backend/src/main/scala/com/helio/domain/connectors/S3ListingXml.scala`: reads `LastModified`, at most once per entry
+- `backend/src/main/scala/com/helio/domain/model/SourceConfigs.scala`: `refreshMode` on both configs
+- `backend/src/main/scala/com/helio/services/sources/SourceGcsOps.scala`: uses the object-preview response
+- `backend/src/main/scala/com/helio/services/sources/SourceRefreshPreviewOps.scala`: one object-preview response
+- `backend/src/main/scala/com/helio/services/sources/SourceS3Ops.scala`: uses the object-preview response
+- `backend/src/test/scala/com/helio/domain/connectors/FakeBucket.scala`: write times in the fake listing
+- `backend/src/test/scala/com/helio/domain/connectors/MultiObjectHarness.scala`: fake listings carry write times; `refreshMode`, preview and stat keys
+- `backend/src/test/scala/com/helio/domain/connectors/NewestObjectMessageSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/domain/connectors/NewestObjectReadSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/domain/connectors/ObjectListingSpec.scala`: new `mode` argument and texts
+- `backend/src/test/scala/com/helio/domain/connectors/ObjectSourceStoredConfigGuardSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/domain/connectors/ObjectUnionHeapSpec.scala`: new `mode` argument
+- `backend/src/test/scala/com/helio/domain/connectors/ObjectUnionReadSpec.scala`: new `mode` argument
+- `backend/src/test/scala/com/helio/services/pipelines/NewestObjectRunSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/services/pipelines/ObjectSourceRunGuardSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/services/sources/NewestObjectSourceSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/services/sources/ObjectSourceRefreshGuardSpec.scala`: new tests
+- `backend/src/test/scala/com/helio/services/sources/ObjectSourceServiceFixture.scala`: new tests
+- `e2e/hel587-newest-object-source.spec.ts`: new e2e spec
+- `frontend/src/features/sources/hooks/useSourcePreview.ts`: new: preview state per source, split out of the panel; also enables `gcs` and `s3`
+- `frontend/src/features/sources/services/dataSourceService.ts`: preview response type
+- `frontend/src/features/sources/types/gcsSourceConfig.ts`: types
+- `frontend/src/features/sources/types/s3SourceConfig.ts`: types
+- `frontend/src/features/sources/ui/NewestObjectLine.tsx`: new: the "Read <key>, written <time>" line
+- `frontend/src/features/sources/ui/SourceDetailPanel.css`: style of the line
+- `frontend/src/features/sources/ui/SourceDetailPanel.objectPreview.test.tsx`: new tests
+- `frontend/src/features/sources/ui/SourceDetailPanel.tsx`: uses the hook and line; rename reset moved to render; private `labelForKind` copy removed
+- `frontend/src/features/sources/ui/forms/GcsSourceForm.tsx`: payload carries the choice
+- `frontend/src/features/sources/ui/forms/ObjectPathFields.newest.test.tsx`: new tests
+- `frontend/src/features/sources/ui/forms/ObjectPathFields.tsx`: "Of these, read" choice and hints
+- `frontend/src/features/sources/ui/forms/S3SourceForm.tsx`: payload carries the choice
+- `frontend/src/features/sources/utils/labelForKind.ts`: comment
+- `frontend/src/features/sources/utils/objectMatchText.ts`: newest location text
+- `helio-mcp/src/apiTypes/sources.ts`: helio-mcp preview type
+- `openspec/specs/gcs-source-connector/spec.md`: Purpose line
+- `openspec/specs/s3-source-connector/spec.md`: Purpose line
+- `schemas/sources/gcs-source-response.schema.json`: `refreshMode`
+- `schemas/sources/s3-source-response.schema.json`: `refreshMode`

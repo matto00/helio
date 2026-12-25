@@ -59,7 +59,7 @@ An implementation SHALL report `truncated = false` when the number of available 
   `FetchOutcome.rows` has exactly `maxRows` elements
 
 #### Scenario: A multi-object fetch that left objects out
-- **WHEN** an `s3` or `gcs` source with `objectMatch` matches 201 objects holding fewer than `maxRows` rows
+- **WHEN** an `s3` or `gcs` source with `objectMatch`, not `refreshMode: newest`, matches 201 objects holding fewer than `maxRows` rows
 - **THEN** `FetchOutcome.truncated` is `true`, `availableRowCount` is `None` and the outcome says 200 objects were read
 
 ### Requirement: refresh has no distinct SPI method

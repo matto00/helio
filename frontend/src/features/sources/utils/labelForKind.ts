@@ -5,8 +5,7 @@ import type { DataSourceKind } from "../types/dataSource";
  *  source field group, `CreatePipelineModal`'s source picker,
  *  `ShapeInstantiateStep`). Relocated here (HEL-719 design.md D2) from the
  *  now-retired `BoundSourceBar` — a pipelines-UI file was the wrong home for
- *  a sources-domain util with two pipelines-feature consumers.
- *  `SourceDetailPanel.tsx` keeps its own private copy (out of scope). */
+ *  a sources-domain util with two pipelines-feature consumers. */
 export function labelForKind(kind: DataSourceKind): string {
   switch (kind) {
     case "rest_api":

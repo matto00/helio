@@ -99,6 +99,8 @@ export interface CsvPreviewResponse {
 
 export interface RestPreviewResponse {
   rows: Record<string, unknown>[];
+  /** HEL-587: the file a `newest` Cloud Storage or S3 source's preview read, and when it was written. */
+  newestObject?: { key: string; writtenAt: string };
 }
 
 export async function fetchCsvPreview(

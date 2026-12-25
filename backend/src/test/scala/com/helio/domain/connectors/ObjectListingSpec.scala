@@ -121,8 +121,13 @@ class ObjectListingParseSpec extends AnyWordSpec with Matchers {
       val texts = Seq(
         MultiObjectMessages.GcsListRefused, MultiObjectMessages.S3ListRefused, MultiObjectMessages.BucketNotFound, MultiObjectMessages.ReadRefused,
         MultiObjectMessages.Changed, MultiObjectMessages.NoMatch, MultiObjectMessages.NoMatchWithinList, MultiObjectMessages.Unordered,
-        MultiObjectMessages.BadListing, MultiObjectMessages.unknownFormat(3), MultiObjectMessages.unreadableName(3), MultiObjectMessages.typeClash(3, 2),
-        MultiObjectMessages.cells(10L), MultiObjectMessages.budget(1024L * 1024L), "Amazon S3 read did not finish within 15 s" + MultiObjectMessages.TimeoutAdvice
+        MultiObjectMessages.BadListing, MultiObjectMessages.at(3, MultiObjectMessages.UnknownFormat),
+        MultiObjectMessages.at(3, MultiObjectMessages.UnreadableName), MultiObjectMessages.typeClash(3, 2),
+        MultiObjectMessages.cells(10L), MultiObjectMessages.budget(1024L * 1024L), "Amazon S3 read did not finish within 15 s" + MultiObjectMessages.TimeoutAdvice,
+        // HEL-587: the newest-mode texts, and an object's own error under the newest label.
+        MultiObjectMessages.NewestNotCertain, MultiObjectMessages.NoWriteTime, MultiObjectMessages.newestObject(MultiObjectMessages.UnknownFormat),
+        MultiObjectMessages.newestCells(10L), MultiObjectMessages.newestBudget(1024L * 1024L),
+        "Amazon S3 read did not finish within 15 s" + MultiObjectMessages.NewestTimeoutAdvice
       )
       texts.foreach(t => withClue(t)(SourceReadLimits.isLimitError(t) shouldBe true))
       SourceReadLimits.forSource("src", MultiObjectMessages.typeClash(3, 2)) should startWith("""Source "src": Object 3 (in name order): column 2""")

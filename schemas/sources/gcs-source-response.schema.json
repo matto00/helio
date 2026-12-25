@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://helio.local/schemas/sources/gcs-source-response.schema.json",
   "title": "GcsSourceResponse",
-  "description": "HEL-564: a Google Cloud Storage source: one object (or, with `objectMatch`, HEL-583, every object under a prefix or matching a glob) read through the user's own service-account key. The key is never returned: config carries the key's clientEmail and hasServiceAccountKey instead. One branch of the DataSourceResponse union (data-source.schema.json), split out to keep that file small.",
+  "description": "HEL-564: a Google Cloud Storage source: one object (or, with `objectMatch`, HEL-583, every object under a prefix or matching a glob, or with `refreshMode` \"newest\", HEL-587, only the newest of those) read through the user's own service-account key. The key is never returned: config carries the key's clientEmail and hasServiceAccountKey instead. One branch of the DataSourceResponse union (data-source.schema.json), split out to keep that file small.",
   "type": "object",
   "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
   "properties": {
@@ -20,6 +20,10 @@
         "objectMatch": {
           "enum": ["prefix", "glob"],
           "description": "HEL-583: absent for a single-object source; otherwise `objectKey` is a prefix or glob pattern."
+        },
+        "refreshMode": {
+          "const": "newest",
+          "description": "HEL-587: present only when a prefix or glob source reads just its newest object; absent means every matching object (`same`) is read again."
         },
         "format": { "enum": ["csv", "json", "ndjson", "parquet"] },
         "rowCap": { "type": "integer", "minimum": 1, "maximum": 25000 },

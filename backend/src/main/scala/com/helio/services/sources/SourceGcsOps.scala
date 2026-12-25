@@ -110,6 +110,6 @@ private[sources] trait SourceGcsOps { self: SourceService =>
         case Left(err) =>
           Left(SourceReadRefusal.fromConnectorError(err).fold[ServiceError](ServiceError.UnprocessableEntity(err))(_ =>
             SourceReadRefusal.namedConnectorFailure(err, source.name)))
-        case Right(outcome) => Right(PreviewSourceResponse(outcome.rows, Vector.empty))
+        case Right(outcome) => Right(objectPreview(outcome))
       }
 }

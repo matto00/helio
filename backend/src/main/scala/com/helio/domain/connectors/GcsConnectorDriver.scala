@@ -56,7 +56,7 @@ object GcsConnectorDriver {
     if (!validBucket(config.bucket)) Left("Invalid bucket name: use lowercase letters, digits, '-', '_' and '.', starting and ending with a letter or digit (3 to 63 characters)")
     else if (config.objectKey.isEmpty) Left("The object path is required")
     else if (config.objectKey.getBytes(StandardCharsets.UTF_8).length > 1024) Left("The object path is longer than 1,024 bytes")
-    else ObjectMatch.validateFormat(config.objectMatch, config.format, config.objectKey)
+    else ObjectRefreshMode.validate(config.refreshMode, config.objectMatch).flatMap(_ => ObjectMatch.validateFormat(config.objectMatch, config.format, config.objectKey))
 }
 
 /** HEL-564: reads one object of a user's own Cloud Storage bucket with the service-account key stored for the source, on the `object_storage`
@@ -124,7 +124,9 @@ class GcsConnectorDriver(
       timeLeft => new GcsObjectStoreClient(storageBase, fetcher, keySource, accessToken, timeLeft),
       objectMatch = ObjectMatch.parse(config.objectMatch).toOption.flatten,
       rowCap = config.rowCap,
-      listRefused = MultiObjectMessages.GcsListRefused
+      listRefused = MultiObjectMessages.GcsListRefused,
+      // An unknown value never gets this far: `validation` above refuses it before any request.
+      refreshMode = ObjectRefreshMode.parse(config.refreshMode).getOrElse(ObjectRefreshMode.Same)
     )
 
   /** The connection test before a source exists, the key from the create request: open and stat only (proves the key, the permission and the object). */

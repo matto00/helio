@@ -1,5 +1,6 @@
 package com.helio.api.protocols.sources
 
+import com.helio.domain.connectors.ObjectRefreshMode
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{ConnectorCredentialId, S3SourceConfig}
 import com.helio.services.auth.{HasSecrets, SecretField}
@@ -22,7 +23,8 @@ final case class S3SourceConfigPayload(
     accessKeyId: Option[String] = None,
     secretAccessKey: Option[String] = None,
     hasAccessKey: Option[Boolean] = None,
-    objectMatch: Option[String] = None
+    objectMatch: Option[String] = None,
+    refreshMode: Option[String] = None
 )
 
 final case class S3CreateSourceRequest(name: String, `type`: String, config: S3SourceConfigPayload)
@@ -42,7 +44,8 @@ object S3SourceConfigPayload {
         format = p.format.map(_.trim).filter(_.nonEmpty),
         rowCap = cap,
         credentialId = credentialId,
-        objectMatch = p.objectMatch
+        objectMatch = p.objectMatch,
+        refreshMode = ObjectRefreshMode.stored(p.refreshMode)
       )
     }
 
@@ -61,7 +64,8 @@ object S3SourceConfigPayload {
       accessKeyId = None,
       secretAccessKey = None,
       hasAccessKey = Some(true),
-      objectMatch = c.objectMatch
+      objectMatch = c.objectMatch,
+      refreshMode = c.refreshMode
     )
 
   /** Declares both keys as secret fields: a response projection built through `SecretRedaction.redact` can never carry either, even if a future
@@ -90,7 +94,7 @@ object S3ConfigCodec {
       Map[String, JsValue](
         "bucket" -> JsString(c.bucket), "objectKey" -> JsString(c.objectKey), "region" -> JsString(c.region), "credentialId" -> JsString(c.credentialId.value)
       ) ++ c.endpoint.map("endpoint" -> JsString(_)) ++ c.format.map("format" -> JsString(_)) ++ c.rowCap.map("rowCap" -> JsNumber(_)) ++
-        c.objectMatch.map("objectMatch" -> JsString(_))
+        c.objectMatch.map("objectMatch" -> JsString(_)) ++ c.refreshMode.map("refreshMode" -> JsString(_))
     ).compactPrint
 
   /** Total: a malformed blob decodes to an empty config that fails every read with a validation message, never a failed list. */
@@ -106,7 +110,8 @@ object S3ConfigCodec {
       rowCap = obj.fields.get("rowCap").collect { case JsNumber(n) if n.isValidInt => n.toInt },
       credentialId = ConnectorCredentialId(s("credentialId").getOrElse("")),
       // A stored value that is not a string is kept as an unknown one: every read then fails validation, never reads one object.
-      objectMatch = obj.fields.get("objectMatch").map { case JsString(v) => v; case _ => "" }
+      objectMatch = obj.fields.get("objectMatch").map { case JsString(v) => v; case _ => "" },
+      refreshMode = ObjectRefreshMode.stored(obj.fields.get("refreshMode").map { case JsString(v) => v; case _ => "" })
     )
   }
 }

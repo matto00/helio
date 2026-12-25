@@ -120,7 +120,7 @@ class ObjectUnionReadSpec extends AnyWordSpec with Matchers {
         case "a" => Future.successful(Left(ObjectFailure.Refused))
         case _   => slow.future
       })
-      val result = ObjectUnionRead.read(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), Some("csv"), _ => true, "no", limits(gate = gate), null)
+      val result = ObjectUnionRead.read(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), ObjectRefreshMode.Same, Some("csv"), _ => true, "no", limits(gate = gate), null)
       Thread.sleep(200)
       result.isCompleted shouldBe false
       Await.result(gate.withPermit(Long.MaxValue, 0L)(Future.successful(Right(1))), 5.seconds) shouldBe Left(LargeReadGate.BusyMessage)
@@ -152,7 +152,7 @@ class ObjectUnionReadSpec extends AnyWordSpec with Matchers {
       val b    = bucket(names(3).map(ref(_, 10L)))
       var held = 0L
       Await.result(RowsUnit.run(null, 1024L, pool) { account =>
-        ObjectUnionRead.read(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), Some("csv"), _ => true, "no", limits(), account).map { out =>
+        ObjectUnionRead.read(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), ObjectRefreshMode.Same, Some("csv"), _ => true, "no", limits(), account).map { out =>
           held = account.charged
           out
         }
@@ -212,7 +212,7 @@ class ObjectUnionReadSpec extends AnyWordSpec with Matchers {
     "test a connection by listing to the first match and reading its metadata only" in {
       val b = bucket(Vector(ref("a/", 0L), ref("b.csv", 10L), ref("c.csv", 10L)))
       Await.result(
-        ObjectUnionRead.check(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), None, _ => true, "no", limits()), 5.seconds
+        ObjectUnionRead.check(b, "b", ObjectMatcher(ObjectMatch.Prefix, ""), ObjectRefreshMode.Same, None, _ => true, "no", limits()), 5.seconds
       ) shouldBe Right(())
       b.statted.peek() shouldBe "b.csv"
       b.reads shouldBe empty

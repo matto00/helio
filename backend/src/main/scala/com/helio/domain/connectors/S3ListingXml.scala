@@ -78,11 +78,12 @@ private[connectors] object S3ListingXml {
     }
   }
 
-  /** One `Contents` element, consumed to its end tag: a `Key`, a `Size` and an `ETag`, each once. */
+  /** One `Contents` element, consumed to its end tag: a `Key`, a `Size` and an `ETag`, each once, and at most one `LastModified`. */
   private def entry(r: XMLStreamReader): ObjectRef = {
     var key   = Option.empty[String]
     var size  = Option.empty[Long]
     var etag  = Option.empty[String]
+    var time  = Option.empty[String]
     var depth = 1
     def once[A](current: Option[A], value: A): Option[A] = if (current.isEmpty) Some(value) else refuse()
     while (depth > 0) r.next() match {
@@ -102,13 +103,16 @@ private[connectors] object S3ListingXml {
             if (text.isEmpty || text.length > MaxEtagChars || !text.forall(c => c > ' ' && c < '\u007f')) refuse()
             etag = once(etag, text)
             depth -= 1
+          case "LastModified" =>
+            time = once(time, r.getElementText)
+            depth -= 1
           case _ => ()
         }
       case XMLStreamConstants.END_ELEMENT => depth -= 1
       case _                              => ()
     }
     (key, size, etag) match {
-      case (Some(k), Some(s), Some(e)) if k.nonEmpty => ObjectRef(k, s, e, s)
+      case (Some(k), Some(s), Some(e)) if k.nonEmpty => ObjectRef(k, s, e, s, time.flatMap(ObjectRef.writeTime))
       case _                                         => refuse()
     }
   }

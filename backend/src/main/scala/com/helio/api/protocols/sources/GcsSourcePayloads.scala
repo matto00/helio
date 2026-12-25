@@ -1,5 +1,6 @@
 package com.helio.api.protocols.sources
 
+import com.helio.domain.connectors.ObjectRefreshMode
 import com.helio.domain.engine.SourceReadLimits
 import com.helio.domain.model.{ConnectorCredentialId, GcsSourceConfig}
 import com.helio.services.auth.{HasSecrets, SecretField}
@@ -20,7 +21,8 @@ final case class GcsSourceConfigPayload(
     serviceAccountKey: Option[String] = None,
     clientEmail: Option[String] = None,
     hasServiceAccountKey: Option[Boolean] = None,
-    objectMatch: Option[String] = None
+    objectMatch: Option[String] = None,
+    refreshMode: Option[String] = None
 )
 
 final case class GcsCreateSourceRequest(name: String, `type`: String, config: GcsSourceConfigPayload)
@@ -32,7 +34,8 @@ object GcsSourceConfigPayload {
   /** The domain config of a create, once the key is stored: the row cap range-checked, the key's identity and credential link attached. */
   def toDomainChecked(p: GcsSourceConfigPayload, credentialId: ConnectorCredentialId, clientEmail: String): Either[String, GcsSourceConfig] =
     SourceReadLimits.validatedRowCap(p.rowCap).map { cap =>
-      GcsSourceConfig(p.bucket.trim, p.objectKey, p.format.map(_.trim).filter(_.nonEmpty), cap, credentialId, clientEmail, p.objectMatch)
+      GcsSourceConfig(p.bucket.trim, p.objectKey, p.format.map(_.trim).filter(_.nonEmpty), cap, credentialId, clientEmail, p.objectMatch,
+        ObjectRefreshMode.stored(p.refreshMode))
     }
 
   /** The shape checks that need no key, on a placeholder-linked config. */
@@ -49,7 +52,8 @@ object GcsSourceConfigPayload {
       serviceAccountKey = None,
       clientEmail = Some(c.clientEmail),
       hasServiceAccountKey = Some(true),
-      objectMatch = c.objectMatch
+      objectMatch = c.objectMatch,
+      refreshMode = c.refreshMode
     )
 
   /** Declares the key as the secret field: a response projection built through `SecretRedaction.redact` can never carry it, even if a future
@@ -73,7 +77,8 @@ object GcsConfigCodec {
       Map[String, JsValue](
         "bucket" -> JsString(c.bucket), "objectKey" -> JsString(c.objectKey),
         "credentialId" -> JsString(c.credentialId.value), "clientEmail" -> JsString(c.clientEmail)
-      ) ++ c.format.map("format" -> JsString(_)) ++ c.rowCap.map("rowCap" -> JsNumber(_)) ++ c.objectMatch.map("objectMatch" -> JsString(_))
+      ) ++ c.format.map("format" -> JsString(_)) ++ c.rowCap.map("rowCap" -> JsNumber(_)) ++ c.objectMatch.map("objectMatch" -> JsString(_)) ++
+        c.refreshMode.map("refreshMode" -> JsString(_))
     ).compactPrint
 
   /** Total: a malformed blob decodes to an empty config that fails every read with a validation message, never a failed list. */
@@ -88,7 +93,8 @@ object GcsConfigCodec {
       credentialId = ConnectorCredentialId(s("credentialId").getOrElse("")),
       clientEmail = s("clientEmail").getOrElse(""),
       // A stored value that is not a string is kept as an unknown one: every read then fails validation, never reads one object.
-      objectMatch = obj.fields.get("objectMatch").map { case JsString(v) => v; case _ => "" }
+      objectMatch = obj.fields.get("objectMatch").map { case JsString(v) => v; case _ => "" },
+      refreshMode = ObjectRefreshMode.stored(obj.fields.get("refreshMode").map { case JsString(v) => v; case _ => "" })
     )
   }
 }

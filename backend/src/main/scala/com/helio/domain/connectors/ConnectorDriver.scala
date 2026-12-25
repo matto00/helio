@@ -5,6 +5,7 @@ import com.helio.services.sources.ContentSourceSupport
 import spray.json.JsValue
 
 import java.net.InetAddress
+import java.time.Instant
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try
 
@@ -60,8 +61,13 @@ final case class FetchOutcome(
     // HEL-1901: `Some` only for a REST read (a read with no `pagination` is `Some(Clean)`); `None` for every other driver.
     pagingCheck: Option[PagingCheck] = None,
     // HEL-583: `Some(n)` only when a multi-object read of `n` objects left matching objects out and the row cap did not cut it.
-    objectsRead: Option[Int] = None
+    objectsRead: Option[Int] = None,
+    // HEL-587: `Some` only for a newest-mode object read: the object read. Shown to the source's owner in a preview; never carried into a run.
+    newestObject: Option[NewestObject] = None
 )
+
+/** HEL-587 D7: the object a newest-mode read picked, and when its content was written. */
+final case class NewestObject(key: String, writtenAt: Instant)
 
 /** Static capability metadata for a `ConnectorDriver[Config]` implementation.
  *  Describes properties of the connector kind itself (not a specific config
