@@ -58,11 +58,9 @@ object SqlReadOnlyTxn {
       } finally st.close()
     }.toOption.flatten
 
-  /** Roll back whatever the read-only transaction holds; never throws. */
-  def end(conn: Connection): Unit = {
-    Try(conn.rollback())
-    ()
-  }
+  /** Roll back whatever the read-only transaction holds; never throws. False after a driver error: the connection must not be
+   *  reused. Any other refusal of the rollback (autocommit still on, when a query was refused before [[begin]]) stays ignored. */
+  def end(conn: Connection): Boolean = !SqlDriverCall.cleanup(conn.rollback())
 
   /** True when the database refused a write because the transaction is read-only (SQLSTATE 25006: pg
    *  read_only_sql_transaction, MariaDB/MySQL error 1792), anywhere in the exception's cause or next chain. */

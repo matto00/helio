@@ -18,11 +18,36 @@ import javax.net.SocketFactory
 final class EgressConnectRefusedException(msg: String)
     extends IOException(msg, SqlEgressRefusedException(msg))
 
+/** HEL-2256: the sockets made for one `connect`, so that a failed connect of any kind closes them. Once the connect has ended the
+ *  holder keeps nothing and ignores later sockets, so an open connection and a later query cancel are never touched. No egress
+ *  decision reads it. */
+final class ConnectSockets {
+  private var held  = List.empty[Socket]
+  private var ended = false
+
+  private[connectors] def hold(socket: Socket): Unit = synchronized { if (!ended) held ::= socket }
+
+  private[connectors] def closingOnFailure[T](connect: => T): T = {
+    var connected = false
+    try { val result = connect; connected = true; result }
+    finally {
+      val made = synchronized { ended = true; val sockets = held; held = Nil; sockets }
+      if (!connected) made.foreach(s => try s.close() catch { case _: IOException => () })
+    }
+  }
+}
+
 /** HEL-2088: where one `SqlConnectorDriver.connect` is allowed to connect. `validated` is every address the injected resolver
  *  returned for the configured host in the gate's single resolution, each admitted by the egress policy, in the resolver's order;
  *  `predicate` is the connect-time check each pinned socket re-applies; `configuredHost` is for diagnostics only and no decision
  *  reads it. */
-final case class ConnectTarget(validated: Vector[InetAddress], port: Int, predicate: InetAddress => Boolean, configuredHost: String)
+final case class ConnectTarget(
+    validated: Vector[InetAddress],
+    port: Int,
+    predicate: InetAddress => Boolean,
+    configuredHost: String,
+    sockets: ConnectSockets = new ConnectSockets
+)
 
 /** HEL-998 / HEL-2088: what the factories consult. They are instantiated reflectively by the drivers, so the per-call state travels
  *  on thread-locals set by `SqlConnectorDriver.connect` around the synchronous `DriverManager.getConnection`: the connect-time
@@ -105,6 +130,7 @@ final class PgEgressSocketFactory(props: Properties) extends SocketFactory {
 
   private def connectedTo(t: ConnectTarget, address: InetAddress, local: Option[InetSocketAddress]): Socket = {
     val s = new EgressValidatingSocket(Some(t.predicate))
+    t.sockets.hold(s)
     try {
       local.foreach(s.bind(_))
       s.connect(new InetSocketAddress(address, t.port), connectTimeoutMs)
@@ -163,6 +189,7 @@ final class MysqlEgressSocketFactory extends StandardSocketFactory {
       val address = it.next()
       try {
         this.rawSocket = new EgressValidatingSocket(Some(target.predicate))
+        target.sockets.hold(this.rawSocket)
         configureSocket(this.rawSocket, pset)
         this.rawSocket.connect(new InetSocketAddress(address, portNumber), getRealTimeout(connectTimeout))
       } catch {

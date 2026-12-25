@@ -1,0 +1,353 @@
+leg 1/14: 24 files, 1504s weighted
+    13s  hel1345-rootid-step-placement.spec.ts
+    16s  hel1390-chart-tail-aggregate-live.spec.ts
+    40s  hel1517-chart-followups.spec.ts
+    80s  hel1579-pipeline-spine-layout-selection-and-sweep.spec.ts
+    34s  hel1631-draft-mode-burst-discard-save.spec.ts
+   115s  hel1656-pull-to-refresh-per-size-pull.spec.ts
+    50s  hel1678-home-large-font.spec.ts
+    49s  hel1716-password-reset.spec.ts  (defaulted)
+   134s  hel1733-draft-outputs-shapes-phone.spec.ts
+    72s  hel1735-feature-hover-desktop-hover.spec.ts
+     8s  hel1744-insight-panel-free-tier-upsell.spec.ts
+    65s  hel1762-popover-clears-bottom-nav.spec.ts
+    26s  hel1782-viewer-shell.spec.ts
+    30s  hel1835-no-update-depth-loop-on-load.spec.ts
+    56s  hel2033-pipeline-resizable-panes-screenshots.spec.ts
+    45s  hel2034-add-source-spacing.desktop.spec.ts
+    49s  hel2043-output-board.spec.ts  (defaulted)
+   305s  hel2103-gradient-error-banner.spec.ts
+    91s  hel2120-text-contrast-crossfilter.spec.ts
+    49s  hel2179-partial-undo-message.spec.ts  (defaulted)
+    49s  hel564-gcs-source.spec.ts  (defaulted)
+    22s  hel572-chart-click-drilldown.spec.ts
+     1s  state-surface-contrast-guard-hovered-ancestor.spec.ts
+   105s  state-surface-contrast-guard-narrow-390.spec.ts
+leg 2/14: 24 files, 1505s weighted
+    23s  hel1023-breakpoint-layout-derivation-valid-layout.spec.ts
+    80s  hel1172-multi-denial-toast-overflow-fade.spec.ts
+    26s  hel1304-output-charttype-render.spec.ts
+    35s  hel1572-appearance-preferences-type-style-no-flash.spec.ts
+    30s  hel1572-appearance-preferences-type-style-saves.spec.ts
+    45s  hel1573-motion-grid-chart-grid.spec.ts
+    72s  hel1574-shell-rail-folders-and-phone.spec.ts
+   137s  hel1575-dashboard-tabs-idle-device.spec.ts
+   283s  hel1582-sweep-375-maximal.spec.ts
+   105s  hel1582-sweep-768.spec.ts
+    11s  hel1587-public-viewer-layout.spec.ts
+    57s  hel1628-source-sample-label.spec.ts
+   116s  hel1632-live-output-server-step-and-screenshots.spec.ts
+    14s  hel1634-logout-user-switch.spec.ts
+    49s  hel1716-password-reset-request.spec.ts  (defaulted)
+    65s  hel1735-feature-hover-touch-tap.spec.ts
+    51s  hel1750-actions-menu-viewport-fit.spec.ts
+    20s  hel1905-deleted-output-preview.spec.ts
+    41s  hel2034-button-groups.spec.ts
+    49s  hel2043-open-page.spec.ts  (defaulted)
+     7s  hel2064-live-grid-locator.spec.ts
+    91s  hel2079-move-focus-lists.spec.ts
+    49s  hel2172-warm-output-settings-this-tab.spec.ts  (defaulted)
+    49s  hel527-bigquery-source.spec.ts  (defaulted)
+leg 3/14: 24 files, 1505s weighted
+   142s  hel1028-layout-undo-redo-visual-revert.spec.ts
+    72s  hel1392-remount-staleness.spec.ts
+    57s  hel1398-chart-narrow-footnotes-measure.spec.ts
+   117s  hel1444-footnoted-chart-canvas-widths.spec.ts
+    82s  hel1574-shell-rail-rail-and-list.spec.ts
+   105s  hel1582-sweep-390.spec.ts
+    30s  hel1583-home-375.spec.ts
+    91s  hel1584-motion-surfaces-grid-entrance-and-feedback.spec.ts
+    23s  hel1661-grantee-source-banner.spec.ts
+    49s  hel1716-api-counter.spec.ts  (defaulted)
+    11s  hel1743-insight-refresh.spec.ts
+   271s  hel1749-home-opening-skeleton-lines.spec.ts
+    66s  hel1774-modal-scroll-dashboard-panels.spec.ts
+    35s  hel1775-output-editor-chart-fills-card.spec.ts
+    26s  hel1781-ask-shared-dashboard.spec.ts
+    14s  hel2028-panel-group-roles.spec.ts
+    20s  hel2029-backgrounds-editor-indicator.spec.ts
+    49s  hel2043-dashboard-proposal-card.spec.ts  (defaulted)
+    52s  hel2120-text-contrast-phone-light.spec.ts
+    49s  hel2172-warm-output-settings-elsewhere.spec.ts  (defaulted)
+    41s  hel503-palette-global-resource-search.spec.ts
+    49s  hel514-google-sheets-return.spec.ts  (defaulted)
+     7s  hel908-step-card-split.spec.ts
+    47s  hel908-tail-attach.spec.ts
+leg 4/14: 24 files, 1505s weighted
+    36s  hel1087-form-submit-path.spec.ts
+    48s  hel1275-metric-delta-sparkline.spec.ts
+    59s  hel1305-chart-time-axis-dashboard.spec.ts
+    22s  hel1457-stale-tab-layout-save.spec.ts
+    55s  hel1508-chart-time-axis-followups.spec.ts
+    49s  hel1566-chart-entrance.spec.ts  (defaulted)
+   143s  hel1575-dashboard-tabs-dot-own-edit.spec.ts
+    70s  hel1582-mobile-pipeline-fit-and-touch-fit-and-sheet.spec.ts
+     9s  hel1657-layout-save-last-saved.spec.ts
+   224s  hel1665-home-phone-stability-dark-dashboards-first.spec.ts
+    95s  hel1774-modal-scroll-pipeline-palettes.spec.ts
+    73s  hel1783-shared-dashboard-tabs.spec.ts
+    49s  hel1859-font-promote.spec.ts  (defaulted)
+    43s  hel2034-add-source-spacing.phone.spec.ts
+    90s  hel2039-chat-opens-at-latest.spec.ts
+    49s  hel2043-proposal-card-refresh.spec.ts  (defaulted)
+     8s  hel2054-confirm-row-narrow.spec.ts
+    27s  hel2075-audit-table-stable-widths.spec.ts
+    34s  hel2082-home-neutral-glyph.spec.ts
+   110s  hel2083-image-readability.spec.ts
+    49s  hel2185-picker-url-lifecycle.spec.ts  (defaulted)
+    14s  hel588-cross-filter-panels-fullscreen-inspect.spec.ts
+    22s  hel910-pipeline-to-dashboard-flow.spec.ts
+   127s  state-surface-contrast-guard-routes-dense.spec.ts
+leg 5/14: 24 files, 1505s weighted
+    48s  hel1306-chart-reference-lines-editor.spec.ts
+    63s  hel1311-heatmap-histogram-charts-render.spec.ts
+   100s  hel1392-remount-request-burst.spec.ts
+    52s  hel1512-category-axis-labels.spec.ts
+    49s  hel1566-chart-labels-edge.spec.ts  (defaulted)
+   109s  hel1573-motion-primitives-full-subtle.spec.ts
+    85s  hel1579-pipeline-spine-layout-layout-and-accent.spec.ts
+    21s  hel1584-motion-perf.spec.ts
+    29s  hel1608-spine-count-overlap-compact-row-and-mode.spec.ts
+    31s  hel1618-form-min-rows.spec.ts
+    42s  hel1656-pull-to-refresh-motion-levels-and-screenshots.spec.ts
+    67s  hel1692-table-header-touch-scroll.spec.ts
+    22s  hel1704-narrow-preview-title.spec.ts
+   148s  hel1733-draft-outputs-shapes-desktop.spec.ts
+    76s  hel1733-draft-outputs-shapes-drafts-live-output-and-discard.spec.ts
+    38s  hel1763-output-editor-preview-scroll.spec.ts
+    49s  hel1875-ai-disclosure.spec.ts  (defaulted)
+   221s  hel2029-backgrounds-render.spec.ts
+    49s  hel2043-refresh-matrix.spec.ts  (defaulted)
+    14s  hel2097-move-picker-sheet-states.spec.ts
+    11s  hel2106-empty-folder-width.spec.ts
+    49s  hel2185-picker-url-picks.spec.ts  (defaulted)
+     7s  hel958-join-step-editor.spec.ts
+   125s  state-surface-contrast-guard-overlays-chrome.spec.ts
+leg 6/14: 24 files, 1505s weighted
+   206s  focus-presence-guard.spec.ts
+    41s  hel1277-output-history-scrubber.spec.ts
+    48s  hel1311-heatmap-histogram-charts-editor.spec.ts
+    82s  hel1398-chart-narrow-footnotes-geometry.spec.ts
+    10s  hel1521-lane-picker-dependents.spec.ts
+    20s  hel1562-landing-page.spec.ts
+    49s  hel1566-chart-words.spec.ts  (defaulted)
+   107s  hel1582-sweep-375-c8.spec.ts
+    40s  hel1583-refresh-line-no-shift.spec.ts
+    66s  hel1631-draft-mode-server-step-and-navigation.spec.ts
+    59s  hel1756-popover-viewport-fit-appearance-editor.spec.ts
+    54s  hel1780-shared-dashboard-panel-features.spec.ts
+    15s  hel1790-hover-probe.spec.ts
+    28s  hel1818-compact-counter-single-error.spec.ts
+    22s  hel1863-revoked-creator-output-panel.spec.ts
+    49s  hel1880-form-enter-submit.spec.ts  (defaulted)
+    80s  hel2029-backgrounds-maskless.spec.ts
+   157s  hel2029-backgrounds-scrolled.spec.ts
+    49s  hel2043-stale-exits.spec.ts  (defaulted)
+    31s  hel2053-ask-title-names-panel.spec.ts
+   131s  hel2078-desktop-unchanged.spec.ts
+   104s  hel2097-move-picker-sheet.spec.ts
+    49s  hel2213-rest-connector-list-failure.spec.ts  (defaulted)
+     8s  hel908-trunk-reorder-drag.spec.ts
+leg 7/14: 24 files, 1504s weighted
+     7s  hel1510-output-editor-table-overflow.spec.ts
+   206s  hel1575-dashboard-tabs-dot-away.spec.ts
+    41s  hel1575-dashboard-tabs-warm-and-palette-palette.spec.ts
+    76s  hel1575-dashboard-tabs-warm-and-palette-tabs.spec.ts
+    49s  hel1577-session-check-failure.spec.ts  (defaulted)
+    40s  hel1585-document-never-scrolls-route-tour.spec.ts
+    20s  hel1632-live-output-baseline-burst-and-stale.spec.ts
+   107s  hel1675-shared-hover.spec.ts
+    53s  hel1705-live-output-refresh.spec.ts
+    68s  hel1733-draft-outputs-shapes-drafts-kept-drafts.spec.ts
+    48s  hel1746-ask-ui-dashboard-drawer.spec.ts
+    15s  hel1822-auto-run-trigger-badge.spec.ts
+    10s  hel1907-edit-source-settings.spec.ts
+    49s  hel2028-panel-group-editing.spec.ts
+    62s  hel2029-backgrounds-editor-share.spec.ts
+    22s  hel2034-panel-header-box.spec.ts
+    49s  hel2043-table-board.spec.ts  (defaulted)
+    28s  hel2048-home-output-kind-glyph.spec.ts
+   155s  hel2078-overview-widths.spec.ts
+   133s  hel2083-image-plates.spec.ts
+    31s  hel2096-shared-pipeline-schedule-sidelist.spec.ts
+   102s  hel2107-folder-header-heights.spec.ts
+    49s  hel2216-feature-flag-sheets-tile.spec.ts  (defaulted)
+    84s  state-surface-contrast-guard-routes-light.spec.ts
+leg 8/14: 24 files, 1503s weighted
+    14s  hel1010-completion-token-transport.spec.ts
+    52s  hel1079-dataset-management-ui-live.spec.ts
+    30s  hel1090-form-panel-assembled-a11y-aria-live.spec.ts
+    49s  hel1444-footnoted-chart-canvas-inline-control.spec.ts
+    93s  hel1573-motion-primitives-off-reduce-snap.spec.ts
+    13s  hel1578-home-page.spec.ts
+   161s  hel1583-mobile-dashboard.spec.ts
+   198s  hel1668-phone-sheet.spec.ts
+   133s  hel1668-schema-panel-copy.spec.ts
+    49s  hel1717-connector-custom-headers.spec.ts  (defaulted)
+    40s  hel1734-draft-roots-add-and-remove.spec.ts
+    20s  hel1735-feature-hover-row-actions-reveal.spec.ts
+    89s  hel1744-insight-panel-author-and-public-viewer.spec.ts
+   114s  hel1774-modal-scroll-pipeline-dialogs.spec.ts
+    41s  hel1791-compact-counter-stack-height-editor-and-per-kind.spec.ts
+    29s  hel1794-viewer-read-only-scan-self-test-and-editor.spec.ts
+     4s  hel1861-share-token-header.spec.ts
+    68s  hel2029-backgrounds-color-kind.spec.ts
+    49s  hel2043-patch-proposal-card.spec.ts  (defaulted)
+    22s  hel2078-deeplink-pipelines-list.spec.ts
+    62s  hel2094-shared-pipelines-palette-recents.spec.ts
+    49s  hel2181-add-source-brand-tiles.spec.ts  (defaulted)
+    75s  hel519-recent-navigation.spec.ts
+    49s  hel568-s3-source.spec.ts  (defaulted)
+leg 9/14: 24 files, 1504s weighted
+    28s  hel1003-actions-menu-keyboard-reach.spec.ts
+    16s  hel1088-compact-counter-chrome.spec.ts
+    30s  hel1096-run-to-update-affordance.spec.ts
+    76s  hel1575-dashboard-tabs-warm-and-palette-warm-cache.spec.ts
+    67s  hel1575-reload-after-edit.spec.ts
+   168s  hel1582-mobile-pipeline-motion-and-states-sheet-motion-and-probes.spec.ts
+   106s  hel1583-glass-nav-light.spec.ts
+    49s  hel1591-landing-hotspots.spec.ts  (defaulted)
+    52s  hel1661-viewer-run-controls.spec.ts
+   196s  hel1665-home-phone-stability-dark-summary-first.spec.ts
+   130s  hel1681-refresh-control.spec.ts
+     7s  hel1757-web-fonts-local.spec.ts
+   104s  hel1759-popover-keyboard-focus.spec.ts
+    41s  hel1794-viewer-read-only-viewer-flow.spec.ts
+    48s  hel1838-viewer-beta-upsell.spec.ts
+    16s  hel1899-rest-form-pagination.spec.ts
+    83s  hel2028-panel-groups.spec.ts
+    64s  hel2032-refine-in-ask-dialog.spec.ts
+    49s  hel2040-assistant-markdown.spec.ts  (defaulted)
+    49s  hel2043-table-own-writes.spec.ts  (defaulted)
+    26s  hel2080-home-glyph-fit.spec.ts
+    10s  hel2111-contrast-guard-boot-wait.spec.ts
+    49s  hel2225-add-source-row-cap-notice.spec.ts  (defaulted)
+    40s  hel510-keyboard-shortcuts.spec.ts
+leg 10/14: 24 files, 1504s weighted
+    12s  hel1085-form-field-renderers-keyboard.spec.ts
+    24s  hel1094-sse-fan-out-panel-refresh.spec.ts
+    26s  hel1189-output-panel-controls-live.spec.ts
+    14s  hel1230-drag-then-create-persists.spec.ts
+    47s  hel1331-history-payloads-toggle.spec.ts
+    35s  hel1572-appearance-preferences-density-numerals.spec.ts
+    94s  hel1583-glass-nav-dark.spec.ts
+   127s  hel1584-motion-surfaces-surface-matrix.spec.ts
+    49s  hel1591-landing-rects.spec.ts  (defaulted)
+     6s  hel1643-run-events-reconnect.spec.ts
+   194s  hel1665-home-phone-stability-light-summary-first.spec.ts
+    89s  hel1746-ask-ui-output-sheet-and-narrow.spec.ts
+    61s  hel2029-backgrounds-header.spec.ts
+    74s  hel2030-home-key-numbers-load.spec.ts
+    49s  hel2040-refinement-dialog-markdown.spec.ts  (defaulted)
+    45s  hel2047-audit-server-sort.spec.ts
+    54s  hel2078-phone-sheet-folders.spec.ts
+    34s  hel2083-image-background.spec.ts
+    19s  hel2113-form-schema-request-count.spec.ts
+   112s  hel2120-text-contrast-desktop.spec.ts
+    49s  hel2125-audit-id-focus-ring.spec.ts  (defaulted)
+    49s  hel2227-sheets-edit-range.spec.ts  (defaulted)
+   172s  state-surface-contrast-guard-narrow-1100-768.spec.ts
+    69s  state-surface-contrast-guard-narrow-1160.spec.ts
+leg 11/14: 24 files, 1503s weighted
+    15s  hel1007-multi-root-reorder.spec.ts
+    58s  hel1065-pin-toggle-css-fixes.spec.ts
+    18s  hel1090-form-panel-assembled-a11y-keyboard-focus.spec.ts
+    24s  hel1307-conditional-formatting.spec.ts
+    27s  hel1350-chart-compare-picker.spec.ts
+    44s  hel1572-appearance-preferences-motion-tap-targets.spec.ts
+   128s  hel1575-dashboard-tabs-dot-other-user.spec.ts
+    12s  hel1633-panel-grid-ready.spec.ts
+    49s  hel1648-pipeline-scoped-source-sample.spec.ts
+    80s  hel1685-draft-polish.spec.ts
+    83s  hel1746-ask-ui-viewer-free-and-errors.spec.ts
+    36s  hel1774-modal-scroll-dashboard-dialogs.spec.ts
+    47s  hel1791-compact-counter-stack-height-owner-geometry-and-messages.spec.ts
+   100s  hel1837-grantee-schedule-chip.spec.ts
+     5s  hel1923-completion-stale-session.spec.ts
+   173s  hel2029-backgrounds-pinned.spec.ts
+   192s  hel2033-pipeline-resizable-panes-handles.spec.ts
+    67s  hel2035-resource-folders-layout.spec.ts
+    33s  hel2038-converse-cutoff-recovery.spec.ts
+    49s  hel2041-tool-step-sentences.spec.ts  (defaulted)
+    55s  hel2063-quick-launcher-send-fit.spec.ts
+   110s  hel2079-move-focus-tables.spec.ts
+    49s  hel2161-google-signin-button.spec.ts  (defaulted)
+    49s  hel2235-edit-source-row-cap-notice.spec.ts  (defaulted)
+leg 12/14: 24 files, 1503s weighted
+    43s  hel1080-dataset-row-grid-live.spec.ts
+    88s  hel1172-multi-denial-toast-rows-and-alignment.spec.ts
+    15s  hel1575-delayed-restore-no-update-loop.spec.ts
+   114s  hel1578-home-changed-dot.spec.ts
+    76s  hel1605-row-delete-confirm.spec.ts
+    67s  hel1608-spine-count-overlap-menu-and-markers.spec.ts
+   121s  hel1646-skeleton-refresh-slot.spec.ts
+    28s  hel1668-editor-phone-refresh.spec.ts
+    94s  hel1668-header-meta.spec.ts
+   190s  hel1684-draft-structural-desktop.spec.ts
+   180s  hel1684-draft-structural-phone-and-kept.spec.ts
+    49s  hel1715-email-verification-states.spec.ts  (defaulted)
+    12s  hel1724-panel-stack-ready.spec.ts
+    24s  hel1773-viewer-grantee-dashboard-editor-owner-stranger.spec.ts
+    52s  hel1819-form-live-region-gap.spec.ts
+    38s  hel2029-backgrounds-seam.spec.ts
+    18s  hel2029-backgrounds-wiring.spec.ts
+    31s  hel2034-steps-lane-clearance.spec.ts
+    49s  hel2042-proposal-review-summary.spec.ts  (defaulted)
+    47s  hel2077-shared-pipeline-lists.spec.ts
+    64s  hel2097-move-picker-desktop.spec.ts
+    49s  hel2171-deleted-panel-edits.spec.ts  (defaulted)
+    49s  hel514-google-sheets-connector-list.spec.ts  (defaulted)
+     5s  hel908-trunk-reorder-order.spec.ts
+leg 13/14: 25 files, 1505s weighted
+   105s  hel1023-breakpoint-layout-derivation-invalid-states.spec.ts
+    37s  hel1095-optimistic-pending-writing-panel-a11y.spec.ts
+    43s  hel1169-network-vs-rejection-reconcile-a11y.spec.ts
+    48s  hel1260-orphan-owner-repair.spec.ts
+    31s  hel1305-chart-time-axis-narrow-labels.spec.ts
+    49s  hel1566-chart-defaults.spec.ts  (defaulted)
+     3s  hel1585-document-never-scrolls-guard-preconditions.spec.ts
+    14s  hel1615-panel-modal-appearance-save-modal-save.spec.ts
+     4s  hel1624-direct-load-selection.spec.ts
+    54s  hel1642-home-phone-timeline.spec.ts
+   188s  hel1665-home-phone-stability-light-dashboards-first.spec.ts
+    80s  hel1734-draft-roots-discard-keep-and-screenshots.spec.ts
+    49s  hel1752-output-editor-footer-fit.spec.ts
+    83s  hel1756-popover-viewport-fit-provenance-popover.spec.ts
+   189s  hel1774-modal-scroll-shell.spec.ts
+    20s  hel1784-editor-form-submit.spec.ts
+   100s  hel2033-pipeline-resizable-panes-fit-and-chart.spec.ts
+    49s  hel2043-proposal-card-follow-link.spec.ts  (defaulted)
+   121s  hel2078-folder-header-pinned.spec.ts
+    12s  hel2078-move-picker-pinned.spec.ts
+    22s  hel2097-move-picker-hit-areas.spec.ts
+    67s  hel2108-folder-move-error.spec.ts
+    49s  hel2185-picker-url-fast-back.spec.ts  (defaulted)
+    30s  hel773-top-anchored-mobile-nav-sheet-anchor-and-tap-targets.spec.ts
+    58s  state-surface-contrast-guard-narrow-1000.spec.ts
+leg 14/14: 25 files, 1503s weighted
+    29s  auth-cookie-migration.spec.ts
+    57s  hel1306-chart-reference-lines-render.spec.ts
+    31s  hel1351-aggregated-chart-overlay.spec.ts
+    17s  hel1573-motion-grid-chart-entrance.spec.ts
+     1s  hel1575-switch-measurement.spec.ts
+    88s  hel1582-mobile-pipeline-fit-and-touch-touch-floor-and-states.spec.ts
+    43s  hel1582-mobile-pipeline-motion-and-states-state-contrast.spec.ts
+    49s  hel1715-email-verification.spec.ts  (defaulted)
+    73s  hel1738-refresh-during-first-load.spec.ts
+    16s  hel1773-viewer-grantee-dashboard-viewer-read-only.spec.ts
+    72s  hel1774-modal-scroll-pipeline-editor.spec.ts
+    37s  hel1786-shared-dashboard-freshness-role-refresh.spec.ts
+     4s  hel1786-shared-dashboard-freshness-viewer-phone.spec.ts
+   106s  hel2010-source-warning-spacing.spec.ts
+   120s  hel2035-resource-folders.spec.ts
+    49s  hel2043-card-output-names.spec.ts  (defaulted)
+   189s  hel2083-image-tinted-rows.spec.ts
+    56s  hel2120-text-contrast-phone-dark.spec.ts
+    49s  hel2172-warm-output-settings-draft.spec.ts  (defaulted)
+    49s  hel514-google-sheets-form.spec.ts  (defaulted)
+    97s  hel516-palette-quick-create.spec.ts
+    24s  hel588-cross-filter-panels-table-narrowing-and-indicator.spec.ts
+    12s  hel588-cross-filter-panels-truncation-disclosure.spec.ts
+    47s  hel773-top-anchored-mobile-nav-sheet-scrim-motion-and-reopen.spec.ts
+   188s  hel813-mobile-touch-target-floor.spec.ts
+defaulted (no weight row): hel1566-chart-defaults.spec.ts, hel1566-chart-entrance.spec.ts, hel1566-chart-labels-edge.spec.ts, hel1566-chart-words.spec.ts, hel1577-session-check-failure.spec.ts, hel1591-landing-hotspots.spec.ts, hel1591-landing-rects.spec.ts, hel1715-email-verification-states.spec.ts, hel1715-email-verification.spec.ts, hel1716-api-counter.spec.ts, hel1716-password-reset-request.spec.ts, hel1716-password-reset.spec.ts, hel1717-connector-custom-headers.spec.ts, hel1859-font-promote.spec.ts, hel1875-ai-disclosure.spec.ts, hel1880-form-enter-submit.spec.ts, hel2040-assistant-markdown.spec.ts, hel2040-refinement-dialog-markdown.spec.ts, hel2041-tool-step-sentences.spec.ts, hel2042-proposal-review-summary.spec.ts, hel2043-card-output-names.spec.ts, hel2043-dashboard-proposal-card.spec.ts, hel2043-open-page.spec.ts, hel2043-output-board.spec.ts, hel2043-patch-proposal-card.spec.ts, hel2043-proposal-card-follow-link.spec.ts, hel2043-proposal-card-refresh.spec.ts, hel2043-refresh-matrix.spec.ts, hel2043-stale-exits.spec.ts, hel2043-table-board.spec.ts, hel2043-table-own-writes.spec.ts, hel2125-audit-id-focus-ring.spec.ts, hel2161-google-signin-button.spec.ts, hel2171-deleted-panel-edits.spec.ts, hel2172-warm-output-settings-draft.spec.ts, hel2172-warm-output-settings-elsewhere.spec.ts, hel2172-warm-output-settings-this-tab.spec.ts, hel2179-partial-undo-message.spec.ts, hel2181-add-source-brand-tiles.spec.ts, hel2185-picker-url-fast-back.spec.ts, hel2185-picker-url-lifecycle.spec.ts, hel2185-picker-url-picks.spec.ts, hel2213-rest-connector-list-failure.spec.ts, hel2216-feature-flag-sheets-tile.spec.ts, hel2225-add-source-row-cap-notice.spec.ts, hel2227-sheets-edit-range.spec.ts, hel2235-edit-source-row-cap-notice.spec.ts, hel514-google-sheets-connector-list.spec.ts, hel514-google-sheets-form.spec.ts, hel514-google-sheets-return.spec.ts, hel527-bigquery-source.spec.ts, hel564-gcs-source.spec.ts, hel568-s3-source.spec.ts
