@@ -35,6 +35,9 @@ object SqlConnectionProbe {
         case SqlQueryRefusedException(msg) =>
           log.warn(s"SQL connection test refused: $msg")
           msg
+        case e: SqlConnectDeadlineException =>
+          log.warn(s"SQL connection stopped at its deadline (${e.limit})")
+          ConnectionFailedMessage
         case e =>
           log.error("SQL connection failed", e)
           ConnectionFailedMessage

@@ -83,9 +83,12 @@ class SqlDriverErrorGuardSpec extends AnyWordSpec with Matchers {
     }
 
     "switch off no mysql login method" in {
-      Seq("disabledAuthenticationPlugins", "authenticationPlugins", "defaultAuthenticationPlugin", "disableMariaDbAuthentication").foreach {
+      Seq("disabledAuthenticationPlugins", "defaultAuthenticationPlugin", "disableMariaDbAuthentication").foreach {
         key => properties("mysql").getProperty(key) shouldBe null
       }
+      // HEL-2256: two login methods are replaced, not switched off, by subclasses that run the driver's own step.
+      properties("mysql").getProperty("authenticationPlugins") shouldBe
+        s"${classOf[SqlLdapSaslPlugin].getName},${classOf[SqlKerberosPlugin].getName}"
     }
   }
 }

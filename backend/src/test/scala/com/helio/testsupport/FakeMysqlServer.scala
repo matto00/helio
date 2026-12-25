@@ -28,7 +28,10 @@ final class FakeMysqlServer(
     bind: InetAddress,
     stallMarker: String = "SLEEP(30)",
     stallCap: FiniteDuration = 15.seconds,
-    tls: FakeMysqlServer.Tls = FakeMysqlServer.Tls.Off
+    tls: FakeMysqlServer.Tls = FakeMysqlServer.Tls.Off,
+    // HEL-2256, login mode (with `Tls.Off`): switch the client to `login`'s method, after upgrading to TLS with `serverTls` when given.
+    login: Option[FakeMysqlLogin] = None,
+    serverTls: Option[SSLContext] = None
 ) extends AutoCloseable {
   import FakeMysqlServer._
 
@@ -54,6 +57,14 @@ final class FakeMysqlServer(
   private val latches = new ConcurrentHashMap[Int, CountDownLatch]()
   private val sockets = ConcurrentHashMap.newKeySet[Socket]()
   private val threads = ConcurrentHashMap.newKeySet[Thread]()
+  private val ended   = new AtomicInteger(0)
+
+  /** Bounded wait until `n` sessions have ended (the client closed, or the fake did). */
+  def awaitEnded(n: Int, within: FiniteDuration): Boolean = {
+    val end = System.nanoTime() + within.toNanos
+    while (ended.get < n && System.nanoTime() < end) Thread.sleep(10)
+    ended.get >= n
+  }
 
   private val acceptor = new Thread(() => acceptLoop(), s"$threadTag-accept")
   acceptor.setDaemon(true)
@@ -93,11 +104,31 @@ final class FakeMysqlServer(
       val out = sock.getOutputStream
       latches.put(id, new CountDownLatch(1))
       tls match {
+        case Tls.Off if login.isDefined => sock.setSoTimeout(30000); write(out, 0, greeting(id, serverTls.isDefined)); loginSession(sock, id, in, out, login.get)
         case Tls.Off => sock.setSoTimeout(30000); write(out, 0, greeting(id, offerSsl = false)); commandLoop(sock, id, in, out)
         case probe: HandshakeProbe => sock.setSoTimeout(10000); write(out, 0, greeting(id, probe.offerSsl)); handshakeProbe(sock, in, out, probe)
       }
     } catch { case _: IOException => () }
-    finally try sock.close() catch { case _: IOException => () }
+    finally { try sock.close() catch { case _: IOException => () }; ended.incrementAndGet(); () }
+
+  /** Login mode: the (optionally TLS) HandshakeResponse, the switched login, then the command loop with packet numbers as the client's. */
+  private def loginSession(sock: Socket, id: Int, plainIn: DataInputStream, plainOut: OutputStream, method: FakeMysqlLogin): Unit = {
+    var in  = plainIn
+    var out = plainOut
+    var seq = readNumbered(in)._1
+    serverTls.foreach { context =>
+      val ssl = context.getSocketFactory.createSocket(sock, null, sock.getPort, false).asInstanceOf[SSLSocket]
+      ssl.setUseClientMode(false)
+      ssl.startHandshake()
+      tlsCompleted.set(true)
+      in = new DataInputStream(ssl.getInputStream)
+      out = ssl.getOutputStream
+      seq = readNumbered(in)._1
+    }
+    val read  = () => { val (n, packet) = readNumbered(in); seq = n; packet }
+    val reply = (payload: Array[Byte]) => { seq += 1; write(out, seq, payload) }
+    if (method.exchange(read, reply)) { reply(ok); serveCommands(sock, id, in, out) }
+  }
 
   /** Probe mode: classify the first client packet, set the flags, then end the connection (no OK). */
   private def handshakeProbe(sock: Socket, in: DataInputStream, out: OutputStream, probe: HandshakeProbe): Unit = {
@@ -147,20 +178,23 @@ final class FakeMysqlServer(
       kills.add(Kill(id, sock.getLocalAddress, target))
       Option(latches.get(target)).foreach(_.countDown())
       write(out, 1, ok)
+    } else if (login.isDefined && (sql.endsWith("SELECT 1") || sql.endsWith("@@SESSION.transaction_read_only"))) {
+      // The query of a login test, and the read-only flag `SqlReadOnlyTxn` reads back: one column, the value 1.
+      resultSet(out, List("1"), _ => "1")
     } else {
       val aliases = AliasPattern.findAllMatchIn(sql).map(_.group(1)).toList
-      if (sql.contains("@@") && aliases.nonEmpty) resultSet(out, aliases) else write(out, 1, ok)
+      if (sql.contains("@@") && aliases.nonEmpty) resultSet(out, aliases, ServerVariables.getOrElse(_, "")) else write(out, 1, ok)
     }
   }
 
   /** One text-protocol row of canned values, one VAR_STRING column per alias (no DEPRECATE_EOF, so EOF packets frame it). */
-  private def resultSet(out: OutputStream, aliases: List[String]): Unit = {
+  private def resultSet(out: OutputStream, aliases: List[String], value: String => String): Unit = {
     write(out, 1, Array(aliases.size.toByte))
     aliases.zipWithIndex.foreach { case (a, i) => write(out, 2 + i, columnDefinition(a)) }
     var seq = 2 + aliases.size
     write(out, seq, eof); seq += 1
     val row = new ByteArrayOutputStream()
-    aliases.foreach(a => lenenc(row, ServerVariables.getOrElse(a, "").getBytes(UTF_8)))
+    aliases.foreach(a => lenenc(row, value(a).getBytes(UTF_8)))
     write(out, seq, row.toByteArray); seq += 1
     write(out, seq, eof)
   }
@@ -218,7 +252,7 @@ object FakeMysqlServer {
   }
 
   /** Protocol 10 greeting: PROTOCOL_41, SECURE_CONNECTION, PLUGIN_AUTH and the rest Connector/J requires, CLIENT_SSL only when `offerSsl`, `mysql_native_password`. */
-  private def greeting(id: Int, offerSsl: Boolean): Array[Byte] = {
+  private[testsupport] def greeting(id: Int, offerSsl: Boolean): Array[Byte] = {
     val caps = 0x1 | 0x4 | 0x8 | 0x200 | (if (offerSsl) 0x800 else 0) | 0x2000 | 0x8000 | (1 << 19) | (1 << 21)
     val b    = new ByteArrayOutputStream()
     b.write(0x0a)
@@ -241,13 +275,15 @@ object FakeMysqlServer {
     out.write(payload); out.flush()
   }
 
-  private def readPacket(in: DataInputStream): Array[Byte] = {
+  private def readPacket(in: DataInputStream): Array[Byte] = readNumbered(in)._2
+
+  private def readNumbered(in: DataInputStream): (Int, Array[Byte]) = {
     val header = new Array[Byte](4)
     in.readFully(header)
     val len = (header(0) & 0xff) | ((header(1) & 0xff) << 8) | ((header(2) & 0xff) << 16)
     if (len == 0) throw new EOFException("empty packet")
     val buf = new Array[Byte](len)
     in.readFully(buf)
-    buf
+    (header(3) & 0xff, buf)
   }
 }
