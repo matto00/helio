@@ -1,6 +1,6 @@
 package com.helio.api.routes.sources
 
-import com.helio.testsupport.{Reply, SameHashNames, WebhookIngestFixture}
+import com.helio.testsupport.{Reply, RootLogCapture, SameHashNames, WebhookIngestFixture}
 import org.apache.pekko.http.scaladsl.model._
 import org.apache.pekko.http.scaladsl.model.headers.RawHeader
 import org.apache.pekko.stream.scaladsl.Source
@@ -115,11 +115,28 @@ class WebhookIngestBoundsSpec extends WebhookIngestFixture {
       val (id, token) = seeded(Some("data.items"))
       post(id, token, """{"data":{"items":[{"z":1},{"z":2}]}}""").json.fields("rowCount") shouldBe JsNumber(2)
       previewRows(id) should have size 2
-      val miss = post(id, token, """{"data":{"secret-marker":[]}}""")
+      val (miss, lines) = RootLogCapture.during(post(id, token, """{"data":{"secret-marker":[]}}"""))
       miss.status shouldBe 422
+      // The delivery is refused and the rows are kept: the REST wording ("yielding zero rows") would be wrong here.
+      val warned = lines.filter(_.contains("rootSelector 'data.items' did not match"))
+      warned should not be empty
+      all(warned) should (include("delivery refused") and not include "zero rows")
       messageOf(miss) should not include "secret-marker"
       messageOf(miss) should not include "items"
       storedPayloads(id) should have size 1
+    }
+
+    // Stored in `data_sources.config` (jsonb), which refuses U+0000; a lone surrogate could never match a delivered name.
+    "be refused at create with the usual 400 when the root selector holds U+0000 or an unpaired surrogate" in {
+      def create(selector: String): Reply = send(req(HttpMethods.POST, "/api/sources", userA,
+        Some(s"""{"name":"s","type":"webhook","config":{"rootSelector":"$selector"}}""")))
+      val usual = messageOf(create(""))
+      for (bad <- Vector("a\\u0000", "a.\\ud800", "\\udc00.b")) {
+        val reply = create(bad)
+        withClue(s"$bad ${reply.body}")(reply.status shouldBe 400)
+        messageOf(reply) shouldBe usual
+      }
+      create("a\\ud83d\\ude00").status shouldBe 201
     }
 
     "take a single object as one row and an empty array as none, keeping the columns" in {

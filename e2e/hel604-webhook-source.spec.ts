@@ -245,6 +245,14 @@ test.describe("HEL-604 source detail header", () => {
               message: `document width at ${tag}`,
             })
             .toBeLessThanOrEqual(width);
+          // Nothing inside the header may pass the panel's own right edge, which the document width alone would not show.
+          const past = await page.locator(".source-detail-panel").evaluate((panel) => {
+            const edge = panel.getBoundingClientRect().right;
+            return [...panel.querySelectorAll(".source-detail-panel__header *")]
+              .filter((el) => el.getBoundingClientRect().right > edge + 0.5)
+              .map((el) => el.getAttribute("class"));
+          });
+          expect.soft(past, `header elements past the panel at ${tag}`).toEqual([]);
           if (width === 1280) {
             const nameBox = (await heading.boundingBox())!;
             const chip = (await page.locator(".source-detail-panel__type").first().boundingBox())!;

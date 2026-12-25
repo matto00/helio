@@ -4,10 +4,13 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 
-import { renderWithStore } from "../../../test/renderWithStore";
 import { fetchRestPreview } from "../services/dataSourceService";
 import { createWebhookToken, fetchWebhookTokenStatus } from "../services/dataSourceServiceWebhook";
-import { FAKE_TOKEN, webhookSource } from "../test/webhookFixtures";
+import {
+  FAKE_TOKEN,
+  renderAsWebhookUser as renderWithStore,
+  webhookSource,
+} from "../test/webhookFixtures";
 import { SourceDetailPanel } from "./SourceDetailPanel";
 
 jest.mock("../services/dataSourceService", () => ({

@@ -1,0 +1,111 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel604-wh-header-1798196599282-53450@example.test
+  ✘  1 [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop (11.8s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop 
+
+    Error: header elements past the panel at light-1280-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "source-detail-panel__header-actions",[39m
+    [31m+   "source-detail-panel__preview-btn",[39m
+    [31m+ ][39m
+
+      253 |               .map((el) => el.getAttribute("class"));
+      254 |           });
+    > 255 |           expect.soft(past, `header elements past the panel at ${tag}`).toEqual([]);
+          |                                                                         ^
+      256 |           if (width === 1280) {
+      257 |             const nameBox = (await heading.boundingBox())!;
+      258 |             const chip = (await page.locator(".source-detail-panel__type").first().boundingBox())!;
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:255:73
+
+    Error: header elements past the panel at light-520-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "source-detail-panel__header-actions",[39m
+    [31m+   "source-detail-panel__preview-btn",[39m
+    [31m+ ][39m
+
+      253 |               .map((el) => el.getAttribute("class"));
+      254 |           });
+    > 255 |           expect.soft(past, `header elements past the panel at ${tag}`).toEqual([]);
+          |                                                                         ^
+      256 |           if (width === 1280) {
+      257 |             const nameBox = (await heading.boundingBox())!;
+      258 |             const chip = (await page.locator(".source-detail-panel__type").first().boundingBox())!;
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:255:73
+
+    Error: header elements past the panel at dark-1280-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "source-detail-panel__header-actions",[39m
+    [31m+   "source-detail-panel__preview-btn",[39m
+    [31m+ ][39m
+
+      253 |               .map((el) => el.getAttribute("class"));
+      254 |           });
+    > 255 |           expect.soft(past, `header elements past the panel at ${tag}`).toEqual([]);
+          |                                                                         ^
+      256 |           if (width === 1280) {
+      257 |             const nameBox = (await heading.boundingBox())!;
+      258 |             const chip = (await page.locator(".source-detail-panel__type").first().boundingBox())!;
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:255:73
+
+    Error: header elements past the panel at dark-520-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "source-detail-panel__header-actions",[39m
+    [31m+   "source-detail-panel__preview-btn",[39m
+    [31m+ ][39m
+
+      253 |               .map((el) => el.getAttribute("class"));
+      254 |           });
+    > 255 |           expect.soft(past, `header elements past the panel at ${tag}`).toEqual([]);
+          |                                                                         ^
+      256 |           if (width === 1280) {
+      257 |             const nameBox = (await heading.boundingBox())!;
+      258 |             const chip = (await page.locator(".source-detail-panel__type").first().boundingBox())!;
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:255:73
+
+    Error Context: test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop 

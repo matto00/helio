@@ -3,13 +3,12 @@
 
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 
-import { renderWithStore } from "../../../../test/renderWithStore";
 import {
   createWebhookToken,
   fetchWebhookTokenStatus,
   revokeWebhookToken,
 } from "../../services/dataSourceServiceWebhook";
-import { FAKE_TOKEN } from "../../test/webhookFixtures";
+import { FAKE_TOKEN, renderAsWebhookUser as renderWithStore } from "../../test/webhookFixtures";
 import { WebhookDeliverySection } from "./WebhookDeliverySection";
 
 jest.mock("../../services/dataSourceServiceWebhook", () => ({
@@ -217,5 +216,35 @@ describe("WebhookDeliverySection", () => {
     expect(section).toHaveTextContent(/not the pipeline run hook/i);
     expect(section).toHaveTextContent(/Authorization header/);
     expect(section).toHaveTextContent(/HMAC.*not supported/i);
+  });
+});
+
+describe("WebhookDeliverySection while webhookSource is off for the owner", () => {
+  it("says deliveries are turned off and rows are kept, offers no token creation, and still revokes", async () => {
+    statusMock.mockResolvedValue(active);
+    renderWithStore(<WebhookDeliverySection sourceId="wh-1" />, false);
+    const section = screen.getByRole("region", { name: "Incoming webhook" });
+    expect(section).toHaveTextContent(/deliveries are turned off for this account/i);
+    expect(section).toHaveTextContent(/stored rows are kept/i);
+    expect(await screen.findByText("Token not accepted")).toBeInTheDocument();
+    expect(screen.queryByText("Active token")).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: /(create|replace) token/i }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(button("Revoke token"));
+    expect(screen.queryByText(/until you create a new token/i)).not.toBeInTheDocument();
+    fireEvent.click(button("Confirm revoke token"));
+    const state = await screen.findByText("No token");
+    await waitFor(() => expect(state.closest("p")).toHaveFocus());
+    expect(screen.queryByRole("button", { name: /token/i })).not.toBeInTheDocument();
+    expect(section).not.toHaveTextContent(/create a token and give it/i);
+  });
+
+  it("with no token offers none", async () => {
+    statusMock.mockResolvedValue({ active: false, lastDelivery });
+    renderWithStore(<WebhookDeliverySection sourceId="wh-1" />, false);
+    expect(await screen.findByText("No token")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /token/i })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Incoming webhook" })).toHaveTextContent(/3 rows/);
   });
 });

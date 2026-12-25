@@ -11,7 +11,7 @@ import type { WebhookTokenStatus } from "../../types/webhookSourceConfig";
 import { CopyButton } from "./CopyButton";
 
 type Action = "replace" | "revoke";
-type FocusTarget = "token" | "cancel" | "create" | Action;
+type FocusTarget = "token" | "cancel" | "create" | "noToken" | Action;
 
 const CONFIRM_TEXT: Record<Action, string> = {
   replace:
@@ -19,15 +19,26 @@ const CONFIRM_TEXT: Record<Action, string> = {
   revoke: "Revoke the token? Deliveries are refused until you create a new token.",
 };
 
+/** Creating a token is refused while the flag is off, so the usual "until you create a new token" would mislead. */
+const REVOKE_WHILE_OFF =
+  "Revoke the token? The sender will need a new one once deliveries are turned on again.";
+
 const when = (iso: string) => new Date(iso).toLocaleString();
 
 interface WebhookTokenControlsProps {
   sourceId: string;
   status: WebhookTokenStatus;
   onChange: (status: WebhookTokenStatus) => void;
+  /** False while the owner's `webhookSource` flag is off: a token is then refused and cannot be made, but can still be revoked. */
+  deliveriesOn: boolean;
 }
 
-export function WebhookTokenControls({ sourceId, status, onChange }: WebhookTokenControlsProps) {
+export function WebhookTokenControls({
+  sourceId,
+  status,
+  onChange,
+  deliveriesOn,
+}: WebhookTokenControlsProps) {
   const [token, setToken] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<Action | null>(null);
   const [pending, setPending] = useState<"create" | Action | null>(null);
@@ -38,6 +49,7 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
   const createRef = useRef<HTMLButtonElement>(null);
   const replaceRef = useRef<HTMLButtonElement>(null);
   const revokeRef = useRef<HTMLButtonElement>(null);
+  const noTokenRef = useRef<HTMLParagraphElement>(null);
 
   // Every control here is swapped out by the action it starts, which would drop focus to the page: it is placed after the render.
   useEffect(() => {
@@ -45,9 +57,13 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
     const element =
       focusTarget === "cancel"
         ? confirmRef.current?.querySelector<HTMLButtonElement>(".ui-confirm-inline__cancel-btn")
-        : { token: tokenRef, create: createRef, replace: replaceRef, revoke: revokeRef }[
-            focusTarget
-          ].current;
+        : {
+            token: tokenRef,
+            create: createRef,
+            replace: replaceRef,
+            revoke: revokeRef,
+            noToken: noTokenRef,
+          }[focusTarget].current;
     element?.focus();
     setFocusTarget(null);
   }, [focusTarget]);
@@ -76,7 +92,7 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
     try {
       await revokeWebhookToken(sourceId);
       onChange({ active: false, lastDelivery: status.lastDelivery });
-      setFocusTarget("create");
+      setFocusTarget(deliveriesOn ? "create" : "noToken");
     } catch (err) {
       setError(extractErrorMessage(err, "Failed to revoke the token."));
       setFocusTarget("revoke");
@@ -110,9 +126,14 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
       <h5 className="eyebrow webhook-delivery__label">Token</h5>
       {status.active ? (
         <p className="webhook-delivery__text">
-          <strong>Active token</strong>
+          <strong>{deliveriesOn ? "Active token" : "Token not accepted"}</strong>
           {status.createdAt && ` · created ${when(status.createdAt)}`}
           {` · ${status.lastUsedAt ? `last used ${when(status.lastUsedAt)}` : "not used yet"}`}
+        </p>
+      ) : !deliveriesOn ? (
+        // Focusable only by the script: revoking here leaves no button to move focus to.
+        <p ref={noTokenRef} tabIndex={-1} className="webhook-delivery__text">
+          <strong>No token</strong>
         </p>
       ) : (
         <div className="webhook-delivery__notice">
@@ -161,7 +182,9 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
       {confirming !== null ? (
         <div ref={confirmRef} onKeyDown={handleConfirmKeyDown}>
           <ConfirmInline
-            label={CONFIRM_TEXT[confirming]}
+            label={
+              confirming === "revoke" && !deliveriesOn ? REVOKE_WHILE_OFF : CONFIRM_TEXT[confirming]
+            }
             confirmLabel={confirming === "replace" ? "Replace" : "Revoke"}
             confirmAriaLabel={`Confirm ${confirming} token`}
             cancelAriaLabel={`Cancel ${confirming} token`}
@@ -174,15 +197,17 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
         <div className="webhook-delivery__actions">
           {status.active ? (
             <>
-              <button
-                ref={replaceRef}
-                type="button"
-                className="webhook-delivery__btn"
-                disabled={pending !== null}
-                onClick={() => ask("replace")}
-              >
-                {pending === "replace" ? "Replacing…" : "Replace token"}
-              </button>
+              {deliveriesOn && (
+                <button
+                  ref={replaceRef}
+                  type="button"
+                  className="webhook-delivery__btn"
+                  disabled={pending !== null}
+                  onClick={() => ask("replace")}
+                >
+                  {pending === "replace" ? "Replacing…" : "Replace token"}
+                </button>
+              )}
               <button
                 ref={revokeRef}
                 type="button"
@@ -193,7 +218,7 @@ export function WebhookTokenControls({ sourceId, status, onChange }: WebhookToke
                 {pending === "revoke" ? "Revoking…" : "Revoke token"}
               </button>
             </>
-          ) : (
+          ) : !deliveriesOn ? null : (
             <button
               ref={createRef}
               type="button"

@@ -219,7 +219,8 @@ of the suites from that output and must compile nothing (it warns if it does). B
 changing; the HEL-2210 probe found a `Test / javaOptions` edit, an added dependency, a `project/*.scala` edit, a new
 member and a method-body change did NOT, and did not probe compiler options) pushed legs past it with every test green.
 A single leg can be re-run alone within 7 days (the artifact's retention); past that, re-run the compile job too. The
-heap is set by a `.jvmopts` the CI step writes (not tracked). The suite weights live in
+heap is set by a `.jvmopts` the CI step writes (not tracked): 6 GB in `backend-compile`, 3 GB on the legs (HEL-604: a
+recompile of every test source ran out of heap at 3 GB). The suite weights live in
 `backend/project/test-suite-weights.tsv` (regenerate with `backend/project/gen-test-suite-weights.py` over
 `extract-fresh-junit.py` output); the measurement scripts are under the archived change's `evidence/`
 (`openspec/changes/archive/*compile-backend-once-for-ci/evidence/`). Three traps:

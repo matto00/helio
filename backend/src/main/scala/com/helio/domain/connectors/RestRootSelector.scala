@@ -33,13 +33,15 @@ private[helio] object RestRootSelector {
     }
 
   /** [[rows]] building at most `maxRows` rows of a shaped value. A read without a row shape ignores `maxRows` (the caller truncates).
-   *  `readerName` names the reader in the mismatch WARN (a webhook delivery reuses this selector, HEL-604). */
+   *  `readerName` names the reader in the mismatch WARN and `onMismatch` says what that reader then does (a webhook delivery reuses this
+   *  selector and is refused, HEL-604). */
   def bounded(
       json: JsValue,
       rootSelector: Option[String],
       rowShape: Option[RowShape],
       maxRows: Int,
-      readerName: String = "REST source"
+      readerName: String = "REST source",
+      onMismatch: String = "yielding zero rows"
   ): Either[String, RowsRead] = {
     val target: Either[String, JsValue] = rootSelector match {
       case None       => Right(json)
@@ -51,11 +53,11 @@ private[helio] object RestRootSelector {
               case Some(next) => Right(next)
               case None if rowShape.isDefined && index == segments.length - 1 => Right(JsArray.empty)
               case None =>
-                log.warn(s"$readerName rootSelector '$path' did not match the response shape; yielding zero rows")
+                log.warn(s"$readerName rootSelector '$path' did not match the response shape; $onMismatch")
                 Left(s"rootSelector '$path' not found: no field '$segment'")
             }
           case (Right(_), (segment, _)) =>
-            log.warn(s"$readerName rootSelector '$path' did not match the response shape; yielding zero rows")
+            log.warn(s"$readerName rootSelector '$path' did not match the response shape; $onMismatch")
             Left(s"rootSelector '$path' not found: '$segment' is not an object")
           case (left @ Left(_), _) => left
         }

@@ -31,7 +31,36 @@ class V170WebhookIngestNonSuperuserSpec extends AnyWordSpec with Matchers with B
       exec(c, "GRANT helio_privileged TO helio_migration_test WITH ADMIN OPTION")
     }
     url = pg.getJdbcUrl("helio_migration_test", "postgres")
-    Flyway.configure().dataSource(url, "helio_migration_test", "test").locations("classpath:db/migration").load().migrate()
+    val flyway = Flyway.configure().dataSource(url, "helio_migration_test", "test").locations("classpath:db/migration")
+    flyway.target("169").load().migrate()
+    seedBeforeV170()
+    before = snapshot()
+    flyway.target("latest").load().migrate()
+  }
+
+  private val earlierUser     = UUID.randomUUID().toString
+  private val earlierSource   = UUID.randomUUID().toString
+  private val earlierPipeline = UUID.randomUUID().toString
+  private var before          = ""
+
+  /** Rows of the two existing tables V170 changes, written as the schema stood before it. */
+  private def seedBeforeV170(): Unit = app { c =>
+    exec(c, "SET ROLE helio_privileged")
+    exec(c, s"INSERT INTO users (id, email, created_at) VALUES ('$earlierUser'::uuid, 'earlier@v170.test', now())")
+    exec(c, s"""INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at)
+                VALUES ('$earlierSource', 'earlier', 'csv', '{"path":"a.csv"}', '$earlierUser'::uuid, now(), now())""")
+    exec(c, s"""INSERT INTO pipelines (id, name, owner_id, created_at, updated_at)
+                VALUES ('$earlierPipeline', 'p', '$earlierUser'::uuid, now(), now())""")
+    exec(c, s"INSERT INTO pipeline_auto_run_debounce (pipeline_id, fire_at) VALUES ('$earlierPipeline', now())")
+    ()
+  }
+
+  /** Both seeded rows as JSON, without the two columns V170 adds. */
+  private def snapshot(): String = app { c =>
+    exec(c, "SET ROLE helio_privileged")
+    scalar(c, s"SELECT to_jsonb(s)::text FROM data_sources s WHERE id = '$earlierSource'") + "\n" +
+      scalar(c, s"""SELECT (to_jsonb(d) - 'armed_by_delivery' - 'not_before')::text
+                    FROM pipeline_auto_run_debounce d WHERE pipeline_id = '$earlierPipeline'""")
   }
 
   override def afterAll(): Unit = if (pg != null) pg.close()
@@ -55,6 +84,16 @@ class V170WebhookIngestNonSuperuserSpec extends AnyWordSpec with Matchers with B
   }
 
   "V170, applied by a non-superuser" should {
+    // A guard (HEL-604): V170 has no data DML, so the rows that existed before it must read the same after it.
+    "leave the existing data_sources and pipeline_auto_run_debounce rows as they were" in {
+      snapshot() shouldBe before
+      app { c =>
+        exec(c, "SET ROLE helio_privileged")
+        scalar(c, s"""SELECT armed_by_delivery::text || ' ' || coalesce(not_before::text, 'null')
+                      FROM pipeline_auto_run_debounce WHERE pipeline_id = '$earlierPipeline'""") shouldBe "false null"
+      }
+    }
+
     "force row-level security on both tables and grant helio_privileged what it uses" in app { c =>
       for (table <- Vector("webhook_payloads", "webhook_ingest_tokens")) {
         scalar(c, s"SELECT relforcerowsecurity FROM pg_class WHERE relname = '$table'") shouldBe "t"

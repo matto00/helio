@@ -50,11 +50,22 @@ async function openModal(page: Page, theme: Theme): Promise<void> {
     await page.goto("/sources");
     await page.waitForLoadState("networkidle");
     try {
+      // The modal asks for the brand list when it opens and shows a shorter fallback until it answers; the extra tiles then
+      // move everything below the picker, and a gap is read as two boxes one after the other. Measure only once the list is in.
+      const listed = page.waitForResponse(
+        (r) => new URL(r.url()).pathname === "/api/connector-brands",
+        { timeout: 15_000 },
+      );
+      listed.catch(() => {}); // a failed click retries below; this promise is then abandoned
       await page
         .locator("#app-main-content")
         .getByRole("button", { name: "Add source" })
         .click({ timeout: 15_000 });
       await page.getByRole("dialog").waitFor({ timeout: 10_000 });
+      const brands = (await (await listed).json()) as unknown[];
+      await expect(
+        page.getByRole("radiogroup", { name: "Source type" }).getByRole("radio"),
+      ).toHaveCount(brands.length);
       return;
     } catch (error) {
       if (attempt >= 3) throw error;

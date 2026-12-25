@@ -43,7 +43,8 @@ object WebhookPayloadReader {
   def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] =
     for {
       json    <- parse(body)
-      read    <- RestRootSelector.bounded(json, rootSelector, rowShape = None, maxRows = Int.MaxValue, readerName = "Webhook source").left.map(_ => SelectorMiss)
+      read    <- RestRootSelector.bounded(json, rootSelector, rowShape = None, maxRows = Int.MaxValue, readerName = "Webhook source",
+                   onMismatch = "delivery refused, the stored rows are kept").left.map(_ => SelectorMiss)
       rows    <- objectRows(read.rows)
       _       <- Either.cond(rows.size <= MaxRows, (), TooManyRows)
       _       <- Either.cond(rows.forall(storable), (), BadCharacters)
@@ -79,7 +80,8 @@ object WebhookPayloadReader {
     case _            => true
   }
 
-  private def storableText(s: String): Boolean = {
+  /** Also the create's check of a root selector. */
+  private[helio] def storableText(s: String): Boolean = {
     var i  = 0
     var ok = true
     while (ok && i < s.length) {

@@ -168,3 +168,13 @@ One full path per bullet (the squash guard does not expand brace shorthand).
 - `e2e/hel2181-add-source-brand-tiles.spec.ts`
 - `e2e/hel2216-feature-flag-sheets-tile.spec.ts`
 - `e2e/hel604-webhook-source.spec.ts`
+
+## Final review findings and the CI compile job
+
+- `.github/workflows/ci.yml`
+- `CONTRIBUTING.md`
+- `MISTAKES.md`
+- `openspec/specs/webhook-ingest-source/spec.md`
+- `backend/src/main/scala/com/helio/domain/connectors/RestRootSelector.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V170WebhookIngestNonSuperuserSpec.scala`
+- `e2e/support/hel2034-add-source-suite.ts`

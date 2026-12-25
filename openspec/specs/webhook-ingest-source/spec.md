@@ -9,7 +9,7 @@ nothing else, and the payload replaces the source's rows. It is off unless `webh
 ### Requirement: A webhook source is created empty
 `POST /api/sources` with `type: "webhook"`, a name and an optional `rootSelector` SHALL create a source with no rows, no
 columns and no ingest token. `rootSelector`, when given, SHALL be 1 to 200 characters of non-empty dot-separated
-segments; anything else SHALL be `400` before anything is stored. Preview and pipeline runs of a source that has received
+segments holding no U+0000 and no unpaired surrogate; anything else SHALL be `400` before anything is stored. Preview and pipeline runs of a source that has received
 nothing SHALL read zero rows, not fail. The source's config SHALL NOT be editable after create.
 
 #### Scenario: Create, then read before any delivery
@@ -156,6 +156,11 @@ removes it.
 #### Scenario: First set-up
 - **WHEN** the owner opens a new webhook source and creates a token
 - **THEN** the token appears once with its copy action, and after leaving and returning only its state is shown
+
+#### Scenario: The flag is off for the owner
+- **WHEN** the owner opens a webhook source while `webhookSource` is off for them
+- **THEN** the section says deliveries are turned off for the account and the stored rows are kept, does not call a token
+  active, offers no create or replace, and still revokes an existing token
 
 ### Requirement: Webhook data goes with its source
 Deleting the source, a tagged workspace teardown, or deleting the user SHALL remove the stored deliveries and the token.

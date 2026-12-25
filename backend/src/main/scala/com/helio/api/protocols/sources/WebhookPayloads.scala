@@ -1,6 +1,7 @@
 package com.helio.api.protocols.sources
 
 import com.helio.domain.model.WebhookSourceConfig
+import com.helio.services.sources.WebhookPayloadReader
 import spray.json._
 
 import scala.util.Try
@@ -34,7 +35,7 @@ object WebhookSourceConfigPayload {
   /** `rootSelector`, when given, is 1 to 200 characters of non-empty dot-separated segments. */
   def toDomain(p: WebhookSourceConfigPayload): Either[String, WebhookSourceConfig] =
     p.rootSelector match {
-      case Some(s) if s.isEmpty || s.length > MaxRootSelectorChars || s.split("\\.", -1).exists(_.isEmpty) =>
+      case Some(s) if s.isEmpty || s.length > MaxRootSelectorChars || s.split("\\.", -1).exists(_.isEmpty) || !WebhookPayloadReader.storableText(s) =>
         Left(s"rootSelector must be 1 to $MaxRootSelectorChars characters of non-empty names separated by dots")
       case other => Right(WebhookSourceConfig(other))
     }

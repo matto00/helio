@@ -1,0 +1,79 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2034-rhythm390-1798198516299-90887@example.test
+M|phone light REST API|type->name, name->next, label->input|[-162,16,8]
+M|phone light CSV File|type->name, name->next, label->input|[16,16,8]
+M|phone light Manual|type->name, name->next, label->input|[16,16,8]
+M|phone light SQL Database|type->name, name->next, label->input|[16,16,8]
+M|phone light Text/Markdown|type->name, name->next, label->input|[16,16,8]
+M|phone light PDF|type->name, name->next, label->input|[16,16,8]
+M|phone light Image|type->name, name->next, label->input|[16,16,8]
+M|phone light Google BigQuery|type->name, name->next, label->input|[16,16,8]
+M|phone dark REST API|type->name, name->next, label->input|[-162,16,8]
+M|phone dark CSV File|type->name, name->next, label->input|[16,16,8]
+M|phone dark Manual|type->name, name->next, label->input|[16,16,8]
+M|phone dark SQL Database|type->name, name->next, label->input|[16,16,8]
+M|phone dark Text/Markdown|type->name, name->next, label->input|[16,16,8]
+M|phone dark PDF|type->name, name->next, label->input|[16,16,8]
+M|phone dark Image|type->name, name->next, label->input|[16,16,8]
+M|phone dark Google BigQuery|type->name, name->next, label->input|[16,16,8]
+  ✘  1 [dev] › e2e/support/hel2034-add-source-suite.ts:181:9 › HEL-2034 add-source modal spacing, phone 390px › every source type: name, type toggle and the form below use one gap (1.5m)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/support/hel2034-add-source-suite.ts:181:9 › HEL-2034 add-source modal spacing, phone 390px › every source type: name, type toggle and the form below use one gap 
+
+    Error: phone light REST API Source type field to Source name field: expected 16, measured -162
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m178[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-add-source-suite.ts:91:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-add-source-suite.ts:199:11
+
+    Error: phone dark REST API Source type field to Source name field: expected 16, measured -162
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m1[39m
+    Received:    [31m178[39m
+
+       at support/hel2034-spacing.ts:23
+
+      21 |   expect
+      22 |     .soft(Math.abs(actual - expected), `${what}: expected ${expected}, measured ${actual}`)
+    > 23 |     .toBeLessThanOrEqual(TOLERANCE);
+         |      ^
+      24 | }
+      25 |
+      26 | export function atLeast(actual: number, min: number, what: string): void {
+        at near (/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-spacing.ts:23:6)
+        at measureRhythm (/home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-add-source-suite.ts:91:7)
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/support/hel2034-add-source-suite.ts:199:11
+
+    Error Context: test-results/hel2034-add-source-spacing-a5df5--the-form-below-use-one-gap-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2034-add-source-spacing-a5df5--the-form-below-use-one-gap-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2034-add-source-spacing-a5df5--the-form-below-use-one-gap-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/support/hel2034-add-source-suite.ts:181:9 › HEL-2034 add-source modal spacing, phone 390px › every source type: name, type toggle and the form below use one gap 

@@ -4,6 +4,7 @@
 import "./WebhookDeliverySection.css";
 import { apiUrl } from "../../../../services/apiUrl";
 import { InlineError } from "../../../../shared/chrome/InlineError";
+import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
 import { CopyButton } from "./CopyButton";
 import { exampleRequest, TOKEN_PLACEHOLDER } from "./exampleRequest";
@@ -17,6 +18,8 @@ interface WebhookDeliverySectionProps {
 
 export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDeliverySectionProps) {
   const { status, setStatus, loadError, retry } = useWebhookTokenStatus(sourceId);
+  // Off: the server refuses deliveries and token creation; the source, its rows and any token are kept.
+  const deliveriesOn = useFeature("webhookSource");
   // The API's own origin when the app is served from another one (production); this page's origin otherwise.
   const url = new URL(apiUrl(`/api/ingest/webhook/${sourceId}`), window.location.origin).href;
   const last = status?.lastDelivery;
@@ -28,6 +31,15 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
         Another system sends rows to this source with an HTTP POST, and each delivery replaces all
         of them. This is not the pipeline run hook, which starts a run and takes no data.
       </p>
+
+      {!deliveriesOn && (
+        <div className="webhook-delivery__notice">
+          <p className="webhook-delivery__text">
+            <strong>Deliveries are turned off for this account.</strong> Senders get 401. The source
+            and its stored rows are kept.
+          </p>
+        </div>
+      )}
 
       <h5 className="eyebrow webhook-delivery__label">Delivery URL</h5>
       <div className="webhook-delivery__row">
@@ -45,7 +57,12 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
         </div>
       ) : (
         <>
-          <WebhookTokenControls sourceId={sourceId} status={status} onChange={setStatus} />
+          <WebhookTokenControls
+            sourceId={sourceId}
+            status={status}
+            onChange={setStatus}
+            deliveriesOn={deliveriesOn}
+          />
           <h5 className="eyebrow webhook-delivery__label">Last delivery</h5>
           <p className="webhook-delivery__text">
             {last
