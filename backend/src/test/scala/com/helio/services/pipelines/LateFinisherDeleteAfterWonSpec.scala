@@ -39,18 +39,20 @@ class LateFinisherDeleteAfterWonSpec extends LateFinisherSpecBase {
       nothingWritten(fx) // the first node's guard already saw the deletion
     }
 
-    "answer success, keeping the node already written, when the delete landed between two node writes (HEL-1564)" in {
+    "answer success, leaving no saved rows, when the delete landed between two node writes (HEL-1564, HEL-2265)" in {
       val fx = seed()
       val written = terminalWritten
-      afterNodeWrite = n => if (n == 1) written.future.flatMap(_ => deletePipeline(fx)) else Future.unit
+      afterNodeWrite = n => if (n != 1) Future.unit else written.future.flatMap { _ =>
+        val nodes = scalar(s"SELECT count(DISTINCT coalesce(node_step_id, root_id)) FROM node_snapshots WHERE pipeline_id = '${fx.pid.value}'").toInt
+        // exactly one of the two nodes (which one is Set order)
+        require(count("node_snapshots", "pipeline_id", fx.pid.value) == 3 && nodes == 1, "exactly one node must be written before the delete")
+        deletePipeline(fx)
+      }
       val res = submitWith(fx, binary = false)
       res.map(_.isRight) shouldBe Success(true)
       awaitSucceeded(fx) shouldBe true
       eventsOf(fx).count(_ == "succeeded") shouldBe 1
-      count("node_snapshots", "pipeline_id", fx.pid.value) shouldBe 3 // exactly one of the two nodes (which one is Set order)
-      scalar(s"SELECT count(DISTINCT coalesce(node_step_id, root_id)) FROM node_snapshots WHERE pipeline_id = '${fx.pid.value}'").toInt shouldBe 1
-      count("output_snapshot_history", "pipeline_id", fx.pid.value) shouldBe 0 // cascaded
-      count("node_payload_history", "pipeline_id", fx.pid.value) shouldBe 0
+      nothingWritten(fx) // the delete removed the first node's rows and the history cascaded; no later node was written
     }
 
     "answer success when a post-fold binary-reference write fails because the pipeline was deleted after the run's own write won (HEL-1564)" in {

@@ -138,16 +138,15 @@ SHALL surface exactly as it would without a deletion.
 - **AND** this holds also when a later write of the success chain (for example a node snapshot write refused by the run guard) fails because
   the pipeline is gone
 - **AND** when the deletion lands before the early open-check, that execution writes nothing
-- **AND** when it lands later, no node is written after the deletion; node snapshots and write-back rows already
-  committed before it remain, as they do for any pipeline deletion, while history and payload rows go with the
-  cascade
+- **AND** when it lands later, no node is written after the deletion; node snapshots, history and payload rows
+  already committed before it go with the pipeline, while write-back dataset rows committed before it remain
 
 #### Scenario: Pipeline deleted after the run's own succeeded write won
 - **WHEN** a real run's own `succeeded` terminal write commits, and its pipeline is then deleted before, between or
   after the run's node writes
 - **THEN** the execution answers success and publishes exactly one `succeeded` event
-- **AND** no node is written after the deletion is observed; node snapshots already committed before it remain, as
-  they do for any pipeline deletion, while history and payload rows go with the cascade
+- **AND** no node is written after the deletion is observed; node snapshots, history and payload rows already
+  committed before it go with the pipeline, while write-back dataset rows committed before it remain
 - **AND** a later write that fails because the pipeline is gone (for example a binary reference) does not surface
 
 #### Scenario: Success-chain failure while the pipeline still exists

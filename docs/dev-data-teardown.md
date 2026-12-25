@@ -31,6 +31,10 @@ do not record its rows: they would be looked up on 5432 and read as `absent`. De
 | `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules and alert events |
 | `data-source` | its dataset rows and folder assignment                                                                 |
 
+A deleted pipeline's saved rows (`node_snapshots`) go with it too, whether the pipeline or its user is recorded. That
+table has no foreign key, so the delete names it. The delete reads the database as it was when it began: rows that a
+run commits while the delete waits for the pipeline stay behind. Stop the backend that runs the pipeline first.
+
 Any other row: create it under a throwaway user and record that user.
 
 A `user` must have an address at `example.test` or `example.com`. The system user and the owner account are always
@@ -77,7 +81,6 @@ error, including another database that is there and cannot be read.
 - A share grant on a deleted dashboard or pipeline (`resource_permissions.resource_id` has no foreign key).
 - Stored files: the delete triggers queue them, and a running backend removes them. A dropped lane database takes
   its queue with it.
-- A pipeline's `node_snapshots` rows: the table has no foreign key, and the app's own pipeline delete leaves them too.
 - Audit events, which are append-only.
 - Anything nobody recorded.
 

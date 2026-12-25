@@ -213,8 +213,9 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
   def runTransactionally[R](userId: String)(action: DBIO[R]): Future[R] = ctx.withUserContext(userId)(action)
 
   /** Owner-scoped delete. pipeline_steps and pipeline_runs cascade on
-    * delete via FK constraints (V23, V24). Returns `true` only if a row
-    * the caller owned was removed. */
+    * delete via FK constraints (V23, V24); `node_snapshots` has none, so
+    * [[PipelineDeletion]] removes the saved rows in the same transaction.
+    * Returns `true` only if a row the caller owned was removed. */
   def delete(id: PipelineId, user: AuthenticatedUser): Future[Boolean] = {
     val ownerUuid = UUID.fromString(user.id.value)
     val owned     = pipelinesTable.filter(r => r.id === id.value && r.ownerId === ownerUuid)
@@ -223,7 +224,7 @@ private[pipelines] trait PipelineWriteOps { self: PipelineRepository =>
     // locks nothing.
     val action = owned.map(_.id).result.headOption.flatMap {
       case None      => DBIO.successful(0)
-      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen owned.delete
+      case Some(pid) => PanelRowLocks.lockForDeletion(pipelines = Seq(pid)) andThen PipelineDeletion.deleteOwnedAction(Seq(pid), ownerUuid)
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)
   }

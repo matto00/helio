@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Task 4.1: the three statements of PipelineDeletion.deleteOwnedAction, timed under the non-superuser role (RLS and FORCE RLS
+# apply), on synthetic rows in the lane database. Seeding runs as the superuser.
+set -euo pipefail
+export PGHOST=localhost
+DB=helio_hel2265
+ROLE=helio_hel2265_app
+OWNER=22650000-0000-4000-8000-000000000001
+q() { psql -d "$DB" -X -v ON_ERROR_STOP=1 "$@"; }
+
+q -q -c "INSERT INTO users (id, email, created_at) VALUES ('$OWNER', 'hel2265@example.test', now()) ON CONFLICT DO NOTHING"
+
+# seed <pipeline count> <nodes per pipeline> <rows per node>
+seed() {
+  q -q <<EOF
+INSERT INTO pipelines (id, name, owner_id, created_at, updated_at)
+  SELECT 'measure-' || p, 'p', '$OWNER', now(), now() FROM generate_series(1, $1) p;
+INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data)
+  SELECT 'measure-' || p, 'step-' || n, r, jsonb_build_object('id', r, 'name', 'synthetic row ' || r, 'value', r * 1.5, 'at', '2026-12-25T00:00:00Z')
+    FROM generate_series(1, $1) p, generate_series(1, $2) n, generate_series(0, $3 - 1) r;
+ANALYZE node_snapshots;
+EOF
+}
+
+# delete <label> <pipeline count>
+delete() {
+  local ids
+  ids=$(seq -f "measure-%g" -s , 1 "$2")
+  echo "--- $1"
+  q -At -c "SELECT 'saved rows before: ' || count(*) FROM node_snapshots WHERE pipeline_id LIKE 'measure-%'"
+  q <<EOF
+BEGIN;
+SET LOCAL ROLE $ROLE;
+SELECT set_config('app.current_user_id', '$OWNER', true) \g /dev/null
+\timing on
+SELECT id FROM pipelines WHERE id = ANY('{$ids}') AND owner_id = '$OWNER' ORDER BY id FOR UPDATE \g /dev/null
+DELETE FROM node_snapshots WHERE pipeline_id = ANY('{$ids}');
+DELETE FROM pipelines WHERE id = ANY('{$ids}');
+COMMIT;
+EOF
+  q -At -c "SELECT 'saved rows after: ' || count(*) FROM node_snapshots WHERE pipeline_id LIKE 'measure-%'"
+  q -q -c "VACUUM node_snapshots"
+}
+
+psql -d "$DB" -X -Atc "SELECT version()"
+echo "role: $(psql -d "$DB" -X -Atc "SELECT rolname || ' super=' || rolsuper || ' bypassrls=' || rolbypassrls FROM pg_roles WHERE rolname = '$ROLE'")"
+for run in 1 2 3; do
+  seed 1 1 100000; delete "run $run: one pipeline, 100,000 rows" 1
+  seed 1 5 100000; delete "run $run: one pipeline, 500,000 rows (5 nodes)" 1
+  seed 5 1 100000; delete "run $run: teardown of 5 pipelines, 500,000 rows together" 5
+done
+echo "--- the policy is in the delete's plan (nothing is deleted: the seed is rolled back)"
+q <<EOF
+BEGIN;
+INSERT INTO pipelines (id, name, owner_id, created_at, updated_at) VALUES ('measure-1', 'p', '$OWNER', now(), now());
+INSERT INTO node_snapshots (pipeline_id, node_step_id, row_index, data) SELECT 'measure-1', 'step-1', r, '{}' FROM generate_series(1, 1000) r;
+SET LOCAL ROLE $ROLE;
+SELECT set_config('app.current_user_id', '$OWNER', true) \g /dev/null
+EXPLAIN (ANALYZE, COSTS OFF) DELETE FROM node_snapshots WHERE pipeline_id = ANY('{measure-1}');
+ROLLBACK;
+EOF
