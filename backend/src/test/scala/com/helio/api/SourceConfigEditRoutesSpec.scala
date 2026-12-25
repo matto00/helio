@@ -158,7 +158,11 @@ class SourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with HelioRou
 
     "answer a failed re-read with the previous list in the source, and a tuning-only edit likewise (guard)" in {
       val id = seedRest()
-      patch(ownerId, id, """{"config":{"endpoint":"/named"}}""") ~> api ~> check(status shouldBe StatusCodes.OK)
+      // The body is read: a streamed answer nobody takes keeps its rows-pool charge for up to 80 s, into later suites of the same JVM.
+      patch(ownerId, id, """{"config":{"endpoint":"/named"}}""") ~> api ~> check {
+        status shouldBe StatusCodes.OK
+        responseAs[String] should include("name")
+      }
       Seq("""{"config":{"endpoint":"/fail"}}""", """{"config":{"rowCap":2000}}""").foreach { edit =>
         patch(ownerId, id, edit) ~> api ~> check {
           val body = responseAs[String].parseJson.asJsObject

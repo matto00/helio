@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.JsonProtocols
 import com.helio.api.routes.sources.{SourcePreviewRoutes, SourceRoutes}
-import com.helio.domain.connectors.{S3ConnectorDriver, S3Stub}
+import com.helio.domain.connectors.{FakeObject, S3ConnectorDriver, S3MultiObjectHarness}
 import com.helio.domain.features.{FeatureFlagLog, FeatureFlagResolver, FeatureFlags}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
@@ -30,7 +30,7 @@ import scala.util.Success
 
 /** HEL-568: the HTTP dispatch of `type: "s3"` on `POST /api/sources`, `/infer`, `/test` and the preview route, over the real service, a real
  *  Postgres and the signature-verifying loopback stub. `S3SourceServiceSpec` covers the service; this covers what only the routes can get wrong. */
-class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with S3Stub with JsonProtocols with CreateEnvelopeAssertions {
+class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with S3MultiObjectHarness with JsonProtocols with CreateEnvelopeAssertions {
 
   private var pg: EmbeddedPostgres     = _
   private var db: JdbcBackend.Database = _
@@ -106,6 +106,20 @@ class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest w
       Post("/sources", createBody) ~> onRoutes ~> check {
         status shouldBe StatusCodes.Created
         assertListOnce(responseAs[String], responseEntity, Seq("n", "name"))
+      }
+    }
+
+    // GUARD (HEL-583): a prefix source's notice travels as `rowCapNotice` in the same envelope.
+    "keep the multi-file notice beside the one list (guard)" in {
+      serve((1 to 5).map(i => FakeObject(s"p/$i.csv", s"a\n$i\n")), 1000, _ => None, None)
+      val prefix = JsObject(config.fields ++ Map("objectKey" -> JsString("p/"), "objectMatch" -> JsString("prefix"), "rowCap" -> JsNumber(2)))
+      Post("/sources", json("name" -> JsString("routes-s3-prefix"), "type" -> JsString("s3"), "config" -> prefix)) ~> onRoutes ~> check {
+        status shouldBe StatusCodes.Created
+        val text = responseAs[String]
+        noKeys(text)
+        assertListOnce(text, responseEntity, Seq("a"))
+        text.parseJson.asJsObject.fields("rowCapNotice") shouldBe JsString(
+          "The matching objects hold more rows than the 2-row run cap. Pipeline runs over this source will read only the first 2 rows.")
       }
     }
 
