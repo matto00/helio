@@ -751,7 +751,9 @@ abandoned request. Inferences whose estimate fits SHALL infer exactly the schema
 
 A response that carries a column list SHALL be written from the column list a piece at a time, without building the whole
 response in memory, and its body SHALL be byte-identical to the body today's code writes for the same data, with the same
-status, content type and framing (`Content-Length` where it is set today, chunked where it is chunked today). Saving an
+status, content type and framing (`Content-Length` where it is set today, chunked where it is chunked today), except that
+the create envelope (a source create, or a config edit) carries the column list once: when it has `inferredSchema`, its
+`source.inferredSchema` is `[]` (HEL-2240, `fetch-error-envelope`) and every other byte is unchanged. Saving an
 inferred schema SHALL answer from the column list it wrote, not by reading the stored column back; the pipeline run inside
 an apply request SHALL read its root without the stored column list; and the stored schema-drift baseline SHALL be the same
 bytes today's code stores.
@@ -824,18 +826,23 @@ bytes today's code stores.
 
 #### Scenario: An ordinary wide reply
 - **WHEN** a REST source answers a few thousand distinct fields and the pool has room
-- **THEN** its schema and its response are the same as before this change
+- **THEN** its schema and its response are the same as before this change, apart from the create envelope's empty
+  `source.inferredSchema`
 
 #### Scenario: A streamed response is byte-identical
-- **WHEN** a REST source with an ordinary or a Sleeper-sized reply is inferred, refreshed, created or edited, or applied
-  in a proposal
+- **WHEN** a REST source with an ordinary or a Sleeper-sized reply is inferred, refreshed or applied in a proposal
 - **THEN** the response body has the same bytes as the body today's code writes, and the same status, content type and
   framing
 
+#### Scenario: A streamed create envelope carries the list once
+- **WHEN** a REST source with an ordinary or a Sleeper-sized reply is created or edited and its schema is inferred
+- **THEN** the response body equals the plain JSON of the envelope with `source.inferredSchema` empty, with the same status,
+  content type and framing as before, and a `Content-Length` equal to its bytes
+
 #### Scenario: A save answers from what it wrote
 - **WHEN** a source is created, edited or refreshed with an inferred schema
-- **THEN** the stored schema and the response are the same as before this change, and the stored column is not parsed
-  again to build the response
+- **THEN** the stored schema is the same as before this change, the response is the same apart from the create envelope's
+  empty `source.inferredSchema`, and the stored column is not parsed again to build the response
 
 #### Scenario: The schema-drift baseline after a run
 - **WHEN** a pipeline run succeeds, for a root whose stored schema is canonical, uses legacy or unknown types, has extra
@@ -871,7 +878,7 @@ bytes today's code stores.
 
 #### Scenario: A user string shaped like the stream's marker
 - **WHEN** a response that carries a column list also carries a user string equal to a splice marker
-- **THEN** the body is byte-identical to before this change, or the response fails; an array is never placed in the wrong spot
+- **THEN** the body is the same as the plain JSON of that response, or the response fails; an array is never placed in the wrong spot
 
 ### Requirement: Pipeline creation and apply read a root's stored column list only under a claim, without a full parse
 Creating a pipeline (`POST /api/pipelines`, and every proposal, combined-proposal, patch-set, assistant or first-run
