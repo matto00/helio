@@ -185,7 +185,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
     val rowsTable = TableQuery[DatasetRowTable]
     for {
       remainingRows <- rowsTable.filter(_.dataSourceId === sourceId.value).result
-      allCells       = remainingRows.map(r => r.data.parseJson.asInstanceOf[JsArray].elements)
+      allCells       = remainingRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements)
       inferredSchema = declaration.zipWithIndex.map { case (field, i) =>
         val cells = allCells.map(_.lift(i).getOrElse(JsNull))
         SchemaField(field.name, PipelineRowJson.staticColumnRuntimeType(DataFieldType.asString(field.fieldType), cells))
@@ -256,7 +256,7 @@ private[sources] trait DataSourceRowOps { self: DataSourceRepository =>
     ctx.withSystemContext(query.result).map { rows =>
       rows.headOption.map { case (schemaJsonOpt, _) =>
         val columns  = schemaJsonOpt.map(_.parseJson).getOrElse(JsArray.empty)
-        val dataRows = rows.flatMap(_._2).map(_.parseJson)
+        val dataRows = rows.flatMap(_._2).map(_.parseJson(StoredJson.ParserSettings))
         JsObject("columns" -> columns, "rows" -> JsArray(dataRows.toVector))
       }
     }

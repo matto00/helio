@@ -91,7 +91,7 @@ private[sources] trait DataSourceAppendOps { self: DataSourceRepository =>
     val inserted = validatedRows.zipWithIndex.map { case (row, idx) =>
       DatasetRowRow(UUID.randomUUID().toString, id.value, maxExistingSeq + 1 + idx, JsArray(row).compactPrint, updatedAt, updatedAt)
     }
-    val allCells = existingRows.map(r => r.data.parseJson.asInstanceOf[JsArray].elements) ++ inserted.map(r => r.data.parseJson.asInstanceOf[JsArray].elements)
+    val allCells = existingRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements) ++ inserted.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements)
     val inferredSchema = declaration.zipWithIndex.map { case (field, i) =>
       val cells = allCells.map(_.lift(i).getOrElse(JsNull))
       SchemaField(field.name, PipelineRowJson.staticColumnRuntimeType(DataFieldType.asString(field.fieldType), cells))

@@ -30,7 +30,7 @@ class AlertRuleRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
         throw new IllegalStateException(s"alert_rules row '${row.id}' has no target_output_id")
       )),
       metric         = row.metric,
-      condition      = row.condition.parseJson,
+      condition      = row.condition.parseJson(StoredJson.ParserSettings),
       name           = row.name,
       enabled        = row.enabled,
       severity       = Severity.fromString(row.severity)

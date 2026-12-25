@@ -31,7 +31,7 @@ class AlertEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
       targetOutputId   = OutputId(row.targetOutputId.getOrElse(
         throw new IllegalStateException(s"alert_events row '${row.id}' has no target_output_id")
       )),
-      value            = row.value.parseJson,
+      value            = row.value.parseJson(StoredJson.ParserSettings),
       pipelineRunId    = row.pipelineRunId,
       severity         = Severity.fromString(row.severity)
         .getOrElse(throw new IllegalStateException(s"Unknown severity in DB: '${row.severity}'")),

@@ -187,3 +187,18 @@ One full path per bullet (the squash guard does not expand brace shorthand).
 - `backend/src/test/scala/com/helio/api/routes/sources/WebhookDensestDeliverySpec.scala`
 - `backend/src/test/scala/com/helio/api/routes/sources/WebhookRowWidthSpec.scala` — a row too wide for a run is refused at ingest
 - `openspec/changes/archive/2026-12-25-webhook-ingest-source/red-run/run12-row-width.txt` — the width spec failing before the check
+- `backend/src/main/scala/com/helio/domain/model/StoredJson.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodePayloadHistoryRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/NodeSnapshotRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/pipelines/OutputInsightRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/alerts/AlertEventRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/alerts/AlertRuleRepository.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceRowOps.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceAppendOps.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/DataSourceSchemaOps.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/api/protocols/sources/DataSourceRequestModels.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/main/scala/com/helio/services/sources/DataSourceRowResults.scala` — long numbers in stored values are read back (`StoredJson`)
+- `backend/src/test/scala/com/helio/api/routes/sources/WebhookLongNumberReadSpec.scala` — history, payload, dataset, alert and insight reads after 1e150
+- `openspec/changes/archive/2026-12-25-webhook-ingest-source/red-run/run13-long-numbers.txt` — that spec failing before the fix
+- `backend/project/test-suite-weights.tsv` — rows for this change's backend specs, so the CI legs pack them by their real cost

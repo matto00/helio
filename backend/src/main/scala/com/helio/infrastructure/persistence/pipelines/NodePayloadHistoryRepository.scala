@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.pipelines
 
 import com.helio.domain.engine.JsonTextLength
 import com.helio.domain.history.{PayloadHistoryConfig, PayloadTierLimit}
-import com.helio.domain.model.UserTier
+import com.helio.domain.model.{StoredJson, UserTier}
 import com.helio.infrastructure.persistence.DbContext
 import org.slf4j.LoggerFactory
 import slick.jdbc.PostgresProfile.api._
@@ -153,7 +153,7 @@ class NodePayloadHistoryRepository(ctx: DbContext)(implicit ec: ExecutionContext
             FROM node_payload_history WHERE id = CAST($idStr AS uuid)"""
         .as[(String, String, Option[String], Option[String], Option[String], String, Timestamp, Int, String)].headOption
     ).map(_.map { case (pid, pipe, step, root, run, trig, at, count, rowsJson) =>
-      rowsJson.parseJson match {
+      rowsJson.parseJson(StoredJson.ParserSettings) match {
         case arr: JsArray => NodePayload(UUID.fromString(pid), pipe, step, root, run, trig, at.toInstant, count, arr)
         case other        => throw new IllegalStateException(s"node_payload_history $pid: rows is not a JSON array (${other.getClass.getSimpleName})")
       }

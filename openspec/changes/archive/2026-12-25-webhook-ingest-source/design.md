@@ -157,9 +157,11 @@ nothing else running. Sizes are bounded by ingest: 2 MiB body, 10,000 rows, 1,00
 | Step text, `MaxStringChars` 1,048,576 (`StringBudget`) | No | Only text a step creates. A stored string past it runs. Pipeline-dependent: `compute`, `stringops`, `cast` over a long string |
 | Flattening: 1,000 columns, names sharing a hash code, repeated nested names (`JsonFlattener`, run by `flattenedRows`) | No | The same function refuses them at ingest; the digest check proves the stored rows are the ones it judged |
 | Snapshot write: batches of 1,048,576 characters (`NodeSnapshotOverwriteOps.batchesOf`) | No | A wider row is a batch of its own, bounded by the row width above |
-| Snapshot read: numbers of 400 characters (`NodeSnapshotRepository`) | No | A cell's number is a double, about 330 characters at most; arrays and maps are strings |
-| Output history summary: 20 columns, 200 points, 256-character x values (`OutputSummaryReducer`) | Yes | Truncates, never fails |
-| Payload history: 1,000 rows, 1 MiB (`NodePayloadHistoryRepository`, opt-in) | Yes | The payload is skipped with a warning; the run succeeds |
+| Snapshot read: numbers of 400 characters (`StoredJson.ParserSettings`) | No | A cell's number is a double, about 330 characters at most; arrays and maps are strings |
+| Output history summary: 20 columns, 200 points, 256-character x values (`OutputSummaryReducer`) | Yes | Truncates |
+| Output history reading: numbers in the stored summary (`OutputRepository.jsObjectColumnType`) | No, since run 13 | `jsonb` writes `1e150` in full, past the default parser's 100 characters, which answered `500`; now read with `StoredJson.ParserSettings` |
+| Payload history writing: 1,000 rows, 1 MiB (`NodePayloadHistoryRepository`, opt-in) | Yes | The payload is skipped with a warning; the run succeeds |
+| Payload history reading: numbers in the stored rows (`NodePayloadHistoryRepository.findById`) | No, since run 13 | The same fault and the same setting. It also reads dataset rows, alert values and thresholds, and insight citations |
 | Column lists and analyze (`SchemaReadLimits`, `StoredSchemaLists`) | No | At most 1,000 columns and a few million name characters, far under the pool. Over 640,000 name characters the list is read under a claim |
 | Auto-run cost verdict, `MaxAutoRunRows` 10,000 (`PipelineCostEstimator`) | No | A delivery holds at most 10,000. Pipeline-dependent: more than 20 steps |
 | Draft preview of an unsaved pipeline: 4 MiB request, 1,800,000 cells, 20,000 rows (`DraftPreviewLimits`) | Cells and rows: no. Request: a sample of long names can pass it | Not a run: the editor shows its usual `413`; the saved pipeline previews and runs. Pipeline-dependent otherwise |

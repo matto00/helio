@@ -72,7 +72,7 @@ private[sources] trait DataSourceSchemaOps { self: DataSourceRepository =>
               DBIO.successful(Some(Left(SchemaUpdateRejection.Structural(structuralErrors))))
             case Right(edits) =>
               rowsTable.filter(_.dataSourceId === id.value).sortBy(_.seq).result.flatMap { existingRowRows =>
-                val existingRows = existingRowRows.map(r => r.data.parseJson.asInstanceOf[JsArray].elements).toVector
+                val existingRows = existingRowRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements).toVector
                 DatasetSchemaMigration.plan(oldDeclaration, existingRows, edits, confirmDrop) match {
                   case Left(rejection) => DBIO.successful(Some(Left(rejection)))
                   case Right(migration) =>
