@@ -61,7 +61,8 @@ final case class S3SourceConfig(
     endpoint: Option[String] = None,
     format: Option[String] = None,
     rowCap: Option[Int] = None,
-    credentialId: ConnectorCredentialId
+    credentialId: ConnectorCredentialId,
+    objectMatch: Option[String] = None
 )
 
 /** HEL-564: one object (`bucket` + `objectKey`) of a user's own Cloud Storage bucket. `format` (`csv`, `json`, `ndjson`, `parquet`) is optional: the key's
@@ -73,7 +74,10 @@ final case class GcsSourceConfig(
     format: Option[String] = None,
     rowCap: Option[Int] = None,
     credentialId: ConnectorCredentialId,
-    clientEmail: String
+    clientEmail: String,
+    // HEL-583: absent = the one object `objectKey`; `prefix` or `glob` = every matching object (`ObjectMatch`). Kept as stored, so an unknown
+    // value fails validation on read instead of being read as one object.
+    objectMatch: Option[String] = None
 )
 
 /** HEL-822: `RestApiConfig` no longer carries a host or credential — both live on the

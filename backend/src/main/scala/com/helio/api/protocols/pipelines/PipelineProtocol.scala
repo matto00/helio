@@ -241,7 +241,7 @@ trait PipelineProtocol
   // protocol trait initialize in declaration order, so declaring this after runResultResponseFormat
   // compiles but yields a null implicit at runtime.
   implicit val truncatedReadResponseFormat: RootJsonFormat[TruncatedReadResponse] =
-    jsonFormat5(TruncatedReadResponse.apply)
+    jsonFormat6(TruncatedReadResponse.apply)
   implicit val runResultResponseFormat: RootJsonFormat[RunResultResponse] = jsonFormat12(RunResultResponse.apply)
 
   // HEL-873: MUST be declared here -- AFTER truncatedReadResponseFormat (RunTruncationRecord's

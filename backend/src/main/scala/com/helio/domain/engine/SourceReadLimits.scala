@@ -1,6 +1,6 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{LargeReadGate, SqlTls}
+import com.helio.domain.connectors.{LargeReadGate, MultiObjectMessages, SqlTls}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{BigQuerySource, DataSource, GcsSource, RestApiConfig, RestSource, S3Source, SqlSource}
 import spray.json.{JsNull, JsNumber, JsValue}
@@ -107,8 +107,8 @@ object SourceReadLimits {
 
   private val PagePrefix = """^Page \d+: """.r
 
-  /** D4d: a limit message with its optional `Page n: ` prefix removed. */
-  private def withoutPagePrefix(err: String): String = PagePrefix.replaceFirstIn(err, "")
+  /** D4d: a limit message with its optional `Page n: ` prefix removed, and (HEL-583) its `Object n (in name order): ` prefix. */
+  private def withoutPagePrefix(err: String): String = MultiObjectMessages.withoutObjectPrefix(PagePrefix.replaceFirstIn(err, ""))
 
   /** Names the source in every limit error, keeping a `Page n: ` prefix in the final text; every other connector error passes through. */
   def forSource(sourceName: String, err: String): String =
@@ -120,7 +120,7 @@ object SourceReadLimits {
   def isLimitError(err: String): Boolean = {
     val e = withoutPagePrefix(err)
     e == FeatureFlags.GoogleSheetsOffMessage || e == FeatureFlags.GcsSourceOffMessage || e == FeatureFlags.BigQuerySourceOffMessage || e == FeatureFlags.S3SourceOffMessage || e.contains(ObjectTooLargeMarker) || e == TooManyValuesMessage || e == SqlTls.RefusedMessage || e == LargeReadGate.BusyMessage || e == PerPrincipalBusyMessage || e == SourceRowsBusyMessage ||
-    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
+    e == NestedNamesTooLongMessage || SchemaReadLimits.isLimitError(e) || MultiObjectMessages.isMessage(e) || e.startsWith(TooDensePrefix) || e.startsWith(PagingBudgetPrefix) ||
     e.startsWith(BodyTooLargePrefix) || e.startsWith(MaxRequestsPrefix) || e.startsWith(StoredBodyLimitPrefix) ||
     e.startsWith(SqlPostgresFetchPrefix) || e.startsWith(SqlMysqlFetchPrefix) || e.startsWith(SqlBudgetPrefix) || isHeaderRowLimit(e) || e.startsWith(StoredRowCapPrefix) || e.startsWith(BigQueryTotalPrefix)
   }
@@ -130,6 +130,8 @@ object SourceReadLimits {
 
   /** The opening claim of an object-storage read of up to `maxRows` rows: the same per-row rate and ceiling as a BigQuery read. */
   def objectClaimBytes(maxRows: Int): Long = bigQueryClaimBytes(maxRows)
+
+  lazy val ObjectReadBudgetBytes: Long = SqlReadBudgetBytes // HEL-583: the kept rows of one prefix or glob read, the SQL and BigQuery limit
 
   // ---- HEL-2211: the total a BigQuery read may hold -------------------------------------------------------------------------------
 
@@ -377,8 +379,9 @@ object SourceReadLimits {
   val StoredRowCapPrefix: String = "A stored rowCap of "
 
   /** The row limit of a REST config's own reads (inference, preview): its `rowCap` or [[DefaultRowCap]]; a stored value out of range is a `Left`, never clamped. */
-  def configRowCap(config: RestApiConfig): Either[String, Int] =
-    config.rowCap.fold[Either[String, Int]](Right(DefaultRowCap))(n =>
+  def configRowCap(config: RestApiConfig): Either[String, Int] = storedRowCap(config.rowCap)
+  def storedRowCap(rowCap: Option[Int]): Either[String, Int] =
+    rowCap.fold[Either[String, Int]](Right(DefaultRowCap))(n =>
       checkRowCapRange(n).left.map(msg => s"$StoredRowCapPrefix$n is outside the allowed range: $msg")
     )
 

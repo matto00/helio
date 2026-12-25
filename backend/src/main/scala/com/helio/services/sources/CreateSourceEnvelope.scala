@@ -143,7 +143,8 @@ object CreateSourceEnvelope {
               )
             }).toVector, pagingNotice = pagingNotice(schema))),
             fetchError   = None,
-            rowCapNotice = rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap))
+            // HEL-583: a prefix or glob read composes its own advisory (it read exactly what a run reads, and states no total).
+            rowCapNotice = schema.readNotice.orElse(rowCapNotice(schema, SourceReadLimits.rowCap(source).getOrElse(SourceReadLimits.DefaultRowCap)))
           ), updated.map(_ => fields))
 
         // The refused save drops the inferred list (nothing below holds `schema` or `fields`) before the previous one is read.

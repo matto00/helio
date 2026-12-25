@@ -4,7 +4,6 @@ import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{InferredSchema, S3SourceConfig, UserId}
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialDecryptionFailed, ConnectorCredentialRepository}
 import com.helio.services.sources.ContentSourceSupport
-import com.helio.services.sources.formats.ObjectFormat
 import com.helio.services.sources.formats.ObjectFormatLimits.Caps
 import com.helio.services.sources.formats.ParquetChildProcess
 import org.apache.pekko.actor.typed.ActorSystem
@@ -56,6 +55,10 @@ object S3ConnectorDriver {
   def validKey(key: String): Boolean =
     key.nonEmpty && key.getBytes(StandardCharsets.UTF_8).length <= 1024 && !key.split("/", -1).exists(s => s == "." || s == "..")
 
+  /** HEL-583: whether `validKey`'s path-segment rule applies to `objectKey` itself: only when it names one object (a prefix or pattern is sent as a
+   *  query parameter, and each matching key is checked after listing). */
+  private def readableAsGiven(config: S3SourceConfig): Boolean = config.objectMatch.isDefined || validKey(config.objectKey)
+
   /** The endpoint as it is stored: `https://host[:port]`, the host lowercased and a default `:443` dropped, so the signed host is the host sent.
    *  Anything but an https URL with a host and nothing else is refused, with a message that quotes none of the input. */
   def validateEndpoint(raw: String): Either[String, String] =
@@ -66,10 +69,11 @@ object S3ConnectorDriver {
     if (!validBucket(config.bucket)) Left("Invalid bucket name: use lowercase letters, digits, '-' and '.', starting and ending with a letter or digit (3 to 63 characters)")
     else if (config.objectKey.isEmpty) Left("The object path is required")
     else if (config.objectKey.getBytes(StandardCharsets.UTF_8).length > 1024) Left("The object path is longer than 1,024 bytes")
-    else if (!validKey(config.objectKey)) Left("The object path must not contain a '.' or '..' segment")
+    else if (!readableAsGiven(config)) Left("The object path must not contain a '.' or '..' segment")
     else if (!validRegion(config.region)) Left("Invalid region: use lowercase letters, digits and '-' (for example us-east-1)")
     else
-      config.endpoint.fold[Either[String, Unit]](Right(()))(e => validateEndpoint(e).map(_ => ())).flatMap(_ => ObjectFormat.resolve(config.format, config.objectKey).map(_ => ()))
+      config.endpoint.fold[Either[String, Unit]](Right(()))(e => validateEndpoint(e).map(_ => ()))
+        .flatMap(_ => ObjectMatch.validateFormat(config.objectMatch, config.format, config.objectKey))
 }
 
 /** HEL-568: reads one object of a user's own S3 (or S3-compatible) bucket with the access key stored for the source, on the `object_storage`
@@ -125,7 +129,11 @@ class S3ConnectorDriver(
       ObjectLocation(config.bucket, config.objectKey),
       config.format,
       validateConfig(config),
-      timeLeft => new S3ObjectStoreClient(endpointBase.orElse(config.endpoint), config.region, fetcher, keySource, timeLeft, () => now())
+      timeLeft => new S3ObjectStoreClient(endpointBase.orElse(config.endpoint), config.region, fetcher, keySource, timeLeft, () => now()),
+      objectMatch = ObjectMatch.parse(config.objectMatch).toOption.flatten,
+      rowCap = config.rowCap,
+      listRefused = MultiObjectMessages.S3ListRefused,
+      keyReadable = validKey
     )
 
   /** The connection test before a source exists, the key from the create request: open and HEAD only (proves the key, the permission and the object). */
@@ -179,6 +187,10 @@ class S3ConnectorDriver(
     case ConnectorResolveContext.Owned(user) => Right(user.id)
     case ConnectorResolveContext.Internal    => Left("An S3 source is read with its owner's key; the owner is required")
   }
+
+  /** The rows of a source preview, the stored key read as `ownerId` ([[ObjectStorageDriverCore.preview]]). */
+  def preview(config: S3SourceConfig, ownerId: UserId): Future[Either[String, FetchOutcome]] =
+    core.preview(plan(config, () => loadKey(config, ownerId)), ownerId)
 
   /** The run path's read (`EngineSourceLoadOps`): the rows-pool claim first, then the read. `rows` is the run's unit, or `null` for a standalone unit
    *  on the shared pool. Reads `maxRows + 1` rows so truncation is proven, never guessed. */

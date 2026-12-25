@@ -236,16 +236,27 @@ object SchemaInferenceEngine {
   // always reports StringType, matching what the row loader actually materializes), so this join
   // no longer diverges from a sibling CSV lattice -- it is simply the JSON/REST/SQL path's own,
   // order-independent join.
-  private def widenJson(a: DataFieldType, b: DataFieldType): DataFieldType = {
+  private def widenJson(a: DataFieldType, b: DataFieldType): DataFieldType = join(a, b).getOrElse(DataFieldType.StringType)
+
+  /** HEL-583 D6: the one table of which two types hold the same data: equal, integer with float, timestamp with string. `None` for any other pair,
+   *  which widens to string within one object and is refused across the objects of a multi-object read. */
+  private[helio] def join(a: DataFieldType, b: DataFieldType): Option[DataFieldType] = {
     import DataFieldType._
-    if (a == b) a
+    if (a == b) Some(a)
     else
       (a, b) match {
-        case (IntegerType, FloatType) | (FloatType, IntegerType)       => FloatType
-        case (TimestampType, StringType) | (StringType, TimestampType) => StringType
-        case _                                                         => StringType
+        case (IntegerType, FloatType) | (FloatType, IntegerType)       => Some(FloatType)
+        case (TimestampType, StringType) | (StringType, TimestampType) => Some(StringType)
+        case _                                                         => None
       }
   }
+
+  /** The type of a column's non-null values within one batch, as inference gives it; `None` when there is none. */
+  private[helio] def columnType(values: Iterator[JsValue]): Option[DataFieldType] =
+    values.filter(_ != JsNull).foldLeft(Option.empty[DataFieldType]) { (seen, value) =>
+      val (valueType, _) = inferJsonType(value)
+      Some(seen.fold(valueType)(widenJson(_, valueType)))
+    }
 
   private def inferJsonType(value: JsValue): (DataFieldType, Boolean) = value match {
     case JsNull        => (DataFieldType.StringType, true)

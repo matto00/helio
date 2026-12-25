@@ -19,6 +19,7 @@ class ObjectStorageReadSpec extends AnyWordSpec with Matchers {
   private final class Fake(size: String, bytes: Array[Byte]) extends ObjectStoreClient {
     val calls = new ConcurrentLinkedQueue[String]()
     def log: List[String] = calls.asScala.toList
+    override def openBucket(bucket: String): Future[Either[String, ObjectBucketSession]] = Future.successful(Left("not used"))
     override def open(l: ObjectLocation): Future[Either[String, ObjectStoreSession]] = {
       calls.add("open")
       Future.successful(Right(new ObjectStoreSession {

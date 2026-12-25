@@ -106,7 +106,7 @@ private[sources] trait SourceGcsOps { self: SourceService =>
   private[sources] def previewGcs(source: GcsSource): Future[Either[ServiceError, PreviewSourceResponse]] =
     if (gcs == null) unavailable
     else
-      gcs.fetchInUnit(source.config, 10, source.ownerId, null).map {
+      gcs.preview(source.config, source.ownerId).map {
         case Left(err) =>
           Left(SourceReadRefusal.fromConnectorError(err).fold[ServiceError](ServiceError.UnprocessableEntity(err))(_ =>
             SourceReadRefusal.namedConnectorFailure(err, source.name)))

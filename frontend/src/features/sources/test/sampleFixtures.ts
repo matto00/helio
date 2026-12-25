@@ -11,6 +11,11 @@ export function sample(overrides: Partial<SourceSample> = {}): SourceSample {
   };
 }
 
+/** `n` sample rows: a truncated sample's label counts the rows it holds (1,000 for a full one). */
+export function sampleRows(n: number = 1000): SourceSample["rows"] {
+  return Array.from({ length: n }, (_, i) => ({ id: { $int: i }, name: "a" }));
+}
+
 export function ownedSource(id: string, type: DataSource["type"] = "dataset"): DataSource {
   return {
     id,

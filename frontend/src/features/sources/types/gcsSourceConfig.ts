@@ -4,9 +4,14 @@
 /** The formats a stored object can be read as (the backend's `ObjectFormat`); absent means "by the object's extension". */
 export type GcsObjectFormat = "csv" | "json" | "ndjson" | "parquet";
 
+/** HEL-583: absent means `objectKey` names one object; otherwise it is a prefix or a glob pattern and every matching
+ *  object is read. */
+export type ObjectMatch = "prefix" | "glob";
+
 export interface GcsSourceConfig {
   bucket: string;
   objectKey: string;
+  objectMatch?: ObjectMatch;
   format?: GcsObjectFormat;
   rowCap?: number;
   clientEmail: string;

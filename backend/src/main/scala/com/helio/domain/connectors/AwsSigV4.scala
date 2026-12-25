@@ -37,11 +37,18 @@ object AwsSigV4 {
 
   /** `path` with each byte of every segment percent-encoded once (RFC 3986 unreserved kept) and every `/` kept as is: no normalisation, so an
    *  empty segment (`//`) survives and the encoded text is the exact request target. */
-  def encodePath(path: String): String = {
+  def encodePath(path: String): String = encode(path, keepSlash = true)
+
+  /** HEL-583: the canonical query string of `params`: names and values percent-encoded (RFC 3986 unreserved kept, `/` as `%2F`), `name=value` even
+   *  for an empty value, sorted by encoded name (then value). The same text is the query on the wire. */
+  def canonicalQuery(params: Seq[(String, String)]): String =
+    params.map { case (n, v) => (encode(n, keepSlash = false), encode(v, keepSlash = false)) }.sorted.map { case (n, v) => s"$n=$v" }.mkString("&")
+
+  private def encode(text: String, keepSlash: Boolean): String = {
     val out = new StringBuilder
-    path.getBytes(StandardCharsets.UTF_8).foreach { b =>
+    text.getBytes(StandardCharsets.UTF_8).foreach { b =>
       val c = b & 0xff
-      if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~' || c == '/') out.append(c.toChar)
+      if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '.' || c == '_' || c == '~' || (keepSlash && c == '/')) out.append(c.toChar)
       else out.append('%').append(f"$c%02X")
     }
     out.toString

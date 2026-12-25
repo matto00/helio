@@ -28,10 +28,15 @@ final class GcsObjectStoreClient(
   import GcsObjectStoreClient._
 
   override def open(loc: ObjectLocation): Future[Either[String, ObjectStoreSession]] =
+    withToken(t => new Session(loc, t): ObjectStoreSession)
+
+  override def openBucket(bucket: String): Future[Either[String, ObjectBucketSession]] =
+    withToken(t => new GcsBucketSession(base, bucket, t, fetch, timeLeft): ObjectBucketSession)
+
+  private def withToken[A](session: String => A): Future[Either[String, A]] =
     keySource().flatMap {
-      case Left(err) => Future.successful(Left(err))
-      case Right(key) =>
-        token(key).map(_.map(t => new Session(loc, t): ObjectStoreSession))
+      case Left(err)  => Future.successful(Left(err))
+      case Right(key) => token(key).map(_.map(session))
     }
 
   private final class Session(loc: ObjectLocation, bearer: String) extends ObjectStoreSession {

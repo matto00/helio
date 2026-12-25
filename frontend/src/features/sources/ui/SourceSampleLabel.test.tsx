@@ -7,7 +7,7 @@ import { fetchSourceSample, sourceSamplesReducer } from "../state/sourceSamplesS
 import { sourcesReducer } from "../state/sourcesSlice";
 import { pipelinesReducer } from "../../pipelines/state/pipelinesSlice";
 import type { PipelineCallerRole } from "../../pipelines/types/pipelineStep";
-import { ownedSource, sample } from "../test/sampleFixtures";
+import { ownedSource, sample, sampleRows } from "../test/sampleFixtures";
 import { SourceSampleLabel } from "./SourceSampleLabel";
 
 jest.mock("../services/dataSourceService", () => ({
@@ -151,7 +151,7 @@ describe("SourceSampleLabel", () => {
 
   it("static source over the cap: first 1,000 of N rows with the caveat", async () => {
     const store = makeStore();
-    await capture(store, sample({ truncated: true, sourceRowCount: 12431 }));
+    await capture(store, sample({ truncated: true, sourceRowCount: 12431, rows: sampleRows() }));
     renderLabel(store);
     expect(screen.getByText("first 1,000 of 12,431 rows")).toBeInTheDocument();
     expect(screen.getByText(/Counts and aggregates describe this sample/)).toBeInTheDocument();
@@ -173,6 +173,7 @@ describe("SourceSampleLabel", () => {
       sample({
         live: true,
         truncated: true,
+        rows: sampleRows(),
         sourceRowCount: 12431,
         capturedAt: new Date().toISOString(),
       }),

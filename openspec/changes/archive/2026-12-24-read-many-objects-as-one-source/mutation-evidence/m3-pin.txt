@@ -1,0 +1,141 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[info] compiling 3 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:33:13,392 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:33:13,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@db6fd39 - No custom configurators were discovered as a service.
+13:33:13,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@db6fd39 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:33:13,393 |-INFO in ch.qos.logback.classic.util.ContextInitializer@db6fd39 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:33:13,394 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:33:13,396 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:33:13,435 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:33:13,436 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@198facde - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:33:13,436 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:33:13,439 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:33:13,439 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@198facde - value "plain" substituted for "${LOG_APPENDER}"
+13:33:13,440 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:33:13,440 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:33:13,440 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:33:13,443 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:33:13,454 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:33:13,454 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:33:13,454 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:33:13,454 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@198facde - value "INFO" substituted for "${LOG_LEVEL}"
+13:33:13,454 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:33:13,454 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@198facde - value "plain" substituted for "${LOG_APPENDER}"
+13:33:13,454 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:33:13,455 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@4f731dbb - End of configuration.
+13:33:13,455 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@245d9af9 - Registering current configuration as safe fallback point
+13:33:13,457 |-INFO in ch.qos.logback.classic.util.ContextInitializer@db6fd39 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 62 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:33:13.460 INFO  [gcs-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (1) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+[info] GcsMultiObjectReadSpec:
+[info] a prefix source
+[info] - should return the rows of every matching object in key order, skipping folder keys and zero-byte objects *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should follow the listing's pages *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should give every row the union of the columns, a missing one null *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should flatten before filling, so a nested field makes no stray column *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should refuse a column that is a number in one object and text in another, quoting no name *** FAILED ***
+[info]   "An object was changed or removed while the source was read; try again" did not start with substring "Object 2 (in name order): " (MultiObjectReadSpec.scala:53)
+[info] - should fail with a message, never zero rows, when nothing matches
+[info] - should read the first 200 of 201 objects and say it was cut *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should read exactly 200 objects without saying it was cut *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should stop at the object that fills the row cap *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should fail the whole read when a listed version is gone
+[info] - should name the missing permission when the listing is refused
+[info] - should infer the columns of every object a run reads *** FAILED ***
+[info]   expected a schema (MultiObjectReadSpec.scala:100)
+[info] a glob source
+[info] - should not cross a folder unless asked *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] a source without objectMatch
+[info] - should read the one object its key names, star and all, with no list request
+13:33:14.162 INFO  [gcs-stub-pekko.actor.default-dispatcher-15] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:33:14,611 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:33:14,612 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c69ea2 - No custom configurators were discovered as a service.
+13:33:14,612 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c69ea2 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:33:14,612 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c69ea2 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:33:14,614 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:33:14,615 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:33:14,655 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:33:14,656 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b3bc34b - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:33:14,656 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:33:14,658 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:33:14,659 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b3bc34b - value "plain" substituted for "${LOG_APPENDER}"
+13:33:14,660 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:33:14,660 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:33:14,660 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:33:14,663 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:33:14,677 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:33:14,677 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:33:14,677 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:33:14,677 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b3bc34b - value "INFO" substituted for "${LOG_LEVEL}"
+13:33:14,677 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:33:14,677 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@4b3bc34b - value "plain" substituted for "${LOG_APPENDER}"
+13:33:14,677 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:33:14,677 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@65dd445e - End of configuration.
+13:33:14,677 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@60e27871 - Registering current configuration as safe fallback point
+13:33:14,680 |-INFO in ch.qos.logback.classic.util.ContextInitializer@6c69ea2 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 66 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:33:14.682 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:33:14.702 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3MultiObjectReadSpec:
+[info] a prefix source
+[info] - should return the rows of every matching object in key order, skipping folder keys and zero-byte objects *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should follow the listing's pages *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should give every row the union of the columns, a missing one null *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should flatten before filling, so a nested field makes no stray column *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should refuse a column that is a number in one object and text in another, quoting no name *** FAILED ***
+[info]   "An object was changed or removed while the source was read; try again" did not start with substring "Object 2 (in name order): " (MultiObjectReadSpec.scala:53)
+[info] - should fail with a message, never zero rows, when nothing matches
+[info] - should read the first 200 of 201 objects and say it was cut *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should read exactly 200 objects without saying it was cut *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should stop at the object that fills the row cap *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] - should fail the whole read when a listed version is gone
+[info] - should name the missing permission when the listing is refused
+[info] - should infer the columns of every object a run reads *** FAILED ***
+[info]   expected a schema (MultiObjectReadSpec.scala:100)
+[info] a glob source
+[info] - should not cross a folder unless asked *** FAILED ***
+[info]   the read failed: An object was changed or removed while the source was read; try again (MultiObjectReadSpec.scala:17)
+[info] a source without objectMatch
+[info] - should read the one object its key names, star and all, with no list request
+13:33:15.344 INFO  [s3-stub-pekko.actor.default-dispatcher-15] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[info] [hel1468-guard] ScalaTest summary: failed=20 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 467 milliseconds.
+[info] Total number of tests run: 28
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 8, failed 20, canceled 0, ignored 0, pending 0
+[info] *** 20 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.S3MultiObjectReadSpec
+[error] 	com.helio.domain.connectors.GcsMultiObjectReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

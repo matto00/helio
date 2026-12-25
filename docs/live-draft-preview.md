@@ -196,7 +196,7 @@ what `GET /data-sources/:id/preview` returns, because the client evaluator's par
 **Only one option is viable** for what rows to cache: any other row shape cannot be held to the corpus.
 
 **Exact vs sampled, and the label.** Two independent rules. (1) **Any source, static or not, whose row count exceeds `SAMPLE_MAX`** (an uploaded
-CSV of 12,431 rows included; a CSV may hold up to 50,000) shows the prefix label **"first 1,000 of N rows"** and the caveat that every count and
+CSV of 12,431 rows included; a CSV may hold up to 50,000) shows the prefix label **"first 1,000 of N rows"** (in every prefix label the first number is the rows the sample holds: 1,000 for a full sample, fewer under a lower row cap or when a prefix source left objects out, HEL-583, and an unknown total reads as that number and "+") and the caveat that every count and
 aggregate in the preview is a statement about the sample: there the preview's numbers are materially different from a run's, and hiding it would be
 the worst failure of this feature. (2) **Every non-static source** (`rest_api`, `sql`, connectors, a CSV with a live URL) **always** shows a sample
 label with its capture age, whether exact or not, because a cached sample ages against the live source: "sample · 412 rows · fetched 3m ago" (exact) or

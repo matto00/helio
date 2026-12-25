@@ -12,7 +12,13 @@ final case class InferredField(name: String, displayName: String, dataType: Data
  *  leaves this `None` rather than guess. Defaulted so all 11 existing construction sites keep
  *  compiling unchanged. Has no spray-json format of its own -- the wire type is the separate
  *  `InferredSchemaResponse`. */
-final case class InferredSchema(fields: Seq[InferredField], observedRowCount: Option[Long] = None, looksPaged: Boolean = false)
+final case class InferredSchema(
+    fields: Seq[InferredField],
+    observedRowCount: Option[Long] = None,
+    looksPaged: Boolean = false,
+    // HEL-583: the advisory of a multi-object read that left rows or objects out; it states no total.
+    readNotice: Option[String] = None
+)
 
 final case class DataField(
     name: String,

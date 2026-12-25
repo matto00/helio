@@ -45,7 +45,8 @@ final case class ConnectorFieldDescriptor(name: String, label: String, secret: B
  *  false positive for a source with exactly `maxRows` rows).
  *
  *  @param rows              the (possibly capped) rows returned, at most `maxRows` in length
- *  @param truncated         whether more rows existed than were returned
+ *  @param truncated         whether more rows existed than were returned; also set when a multi-object read left matching objects out, or (at its
+ *                           listing bound) may have
  *  @param availableRowCount the true total row count, when the driver could measure it for free;
  *                           `None` when truncation is known but the total is not (or cannot be
  *                           determined without an extra round trip)
@@ -57,7 +58,9 @@ final case class FetchOutcome(
     availableRowCount: Option[Long],
     pagesFetched: Option[Int] = None,
     // HEL-1901: `Some` only for a REST read (a read with no `pagination` is `Some(Clean)`); `None` for every other driver.
-    pagingCheck: Option[PagingCheck] = None
+    pagingCheck: Option[PagingCheck] = None,
+    // HEL-583: `Some(n)` only when a multi-object read of `n` objects left matching objects out and the row cap did not cut it.
+    objectsRead: Option[Int] = None
 )
 
 /** Static capability metadata for a `ConnectorDriver[Config]` implementation.

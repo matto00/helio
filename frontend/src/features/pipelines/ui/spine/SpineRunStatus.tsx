@@ -82,7 +82,7 @@ export function SpineLastRunMeta({
 }) {
   if (lastRunAt == null) return null;
   const full = `${lastRunRowCount != null ? `${lastRunRowCount.toLocaleString()} rows written · ` : ""}${formatRelativeTime(lastRunAt)}${
-    lastRunTruncated === true && lastRunRowCount != null ? " · Partial (row cap reached)" : ""
+    lastRunTruncated === true && lastRunRowCount != null ? " · Partial (source not fully read)" : ""
   }`;
   return (
     // In a narrow header the row-count part drops out whole (never cut); the full figures stay in the title.

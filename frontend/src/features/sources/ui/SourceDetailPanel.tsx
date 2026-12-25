@@ -22,6 +22,7 @@ import { SqlTlsWarning } from "./SqlTlsWarning";
 import { ICON_SIZE } from "../../../shared/ui/iconSize";
 import { useNow } from "../../../hooks/useNow";
 import { formatRelativeTime } from "../../../utils/formatRelativeTime";
+import { objectLocationText } from "../utils/objectMatchText";
 import { PagingStoppedEarlyBadge } from "../../pipelines/ui/TruncatedRowCountBadge";
 
 interface SourceDetailPanelProps {
@@ -224,14 +225,14 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
           )}
           <span className="source-detail-panel__type">{labelForKind(source.type)}</span>
           {source.type === "s3" && (
-            <span className="source-detail-panel__type">
-              {`s3://${source.config.bucket}/${source.config.objectKey} · ${source.config.region}`}
+            <span className="source-detail-panel__type source-detail-panel__type--location">
+              {`${objectLocationText("s3", source.config)} · ${source.config.region}`}
               {source.config.endpoint && ` · ${source.config.endpoint}`}
             </span>
           )}
           {source.type === "gcs" && (
-            <span className="source-detail-panel__type">
-              {`gs://${source.config.bucket}/${source.config.objectKey} · Service account: ${source.config.clientEmail}`}
+            <span className="source-detail-panel__type source-detail-panel__type--location">
+              {`${objectLocationText("gs", source.config)} · Service account: ${source.config.clientEmail}`}
             </span>
           )}
         </div>

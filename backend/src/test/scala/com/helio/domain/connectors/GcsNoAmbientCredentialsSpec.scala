@@ -162,7 +162,8 @@ class GcsNoAmbientCredentialsSpec extends AnyWordSpec with Matchers with GcsStub
       val files = Seq(
         "domain/connectors/GcsConnectorDriver.scala", "domain/connectors/GcsObjectStoreClient.scala", "domain/connectors/ObjectStoreClient.scala",
         "domain/connectors/ObjectStorageRead.scala", "domain/connectors/GuardedObjectFetch.scala", "services/sources/SourceGcsOps.scala",
-        "domain/connectors/GoogleServiceAccountToken.scala", "domain/connectors/ObjectStorageDriverCore.scala"
+        "domain/connectors/GoogleServiceAccountToken.scala", "domain/connectors/ObjectStorageDriverCore.scala",
+        "domain/connectors/GcsBucketSession.scala", "domain/connectors/ObjectSelection.scala", "domain/connectors/ObjectUnionRead.scala"
       ).map(root.resolve)
       files.foreach(f => withClue(s"$f: ")(Files.exists(f) shouldBe true))
       for (f <- files; name <- forbidden) withClue(s"$f names $name: ")(Files.readString(f) should not include name)

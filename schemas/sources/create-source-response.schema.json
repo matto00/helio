@@ -15,7 +15,11 @@
           "type": "array",
           "items": { "$ref": "data-source.schema.json#/$defs/InferredFieldResponse" }
         },
-        "pagingNotice": { "type": "string" }
+        "pagingNotice": { "type": "string" },
+        "readNotice": {
+          "type": "string",
+          "description": "HEL-583: on `POST /api/sources/infer` of a prefix or glob source whose read left rows or objects out; the create response carries that text as `rowCapNotice` instead."
+        }
       },
       "additionalProperties": false
     },

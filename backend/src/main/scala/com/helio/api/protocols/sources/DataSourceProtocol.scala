@@ -36,7 +36,7 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
     jsonFormat1(DataSourceReferencesResponse.apply)
 
   implicit val inferredFieldResponseFormat: RootJsonFormat[InferredFieldResponse]   = jsonFormat4(InferredFieldResponse.apply)
-  implicit val inferredSchemaResponseFormat: RootJsonFormat[InferredSchemaResponse] = jsonFormat2(InferredSchemaResponse.apply)
+  implicit val inferredSchemaResponseFormat: RootJsonFormat[InferredSchemaResponse] = jsonFormat3(InferredSchemaResponse.apply)
 
   implicit val csvSourceConfigPayloadFormat: RootJsonFormat[CsvSourceConfigPayload]   = jsonFormat2(CsvSourceConfigPayload.apply)
   implicit val csvSourceUrlConfigPayloadFormat: RootJsonFormat[CsvSourceUrlConfigPayload] = jsonFormat1(CsvSourceUrlConfigPayload.apply)
@@ -45,10 +45,10 @@ trait DataSourceProtocol extends SprayJsonSupport with DefaultJsonProtocol with 
   implicit val bigQuerySourceConfigPayloadFormat: RootJsonFormat[BigQuerySourceConfigPayload] = jsonFormat9(BigQuerySourceConfigPayload.apply)
   implicit val bigQueryCreateSourceRequestFormat: RootJsonFormat[BigQueryCreateSourceRequest] = jsonFormat3(BigQueryCreateSourceRequest.apply)
   implicit val bigQueryInferRequestFormat: RootJsonFormat[BigQueryInferRequest] = jsonFormat2(BigQueryInferRequest.apply)
-  implicit val gcsSourceConfigPayloadFormat: RootJsonFormat[GcsSourceConfigPayload] = jsonFormat7(GcsSourceConfigPayload.apply)
+  implicit val gcsSourceConfigPayloadFormat: RootJsonFormat[GcsSourceConfigPayload] = jsonFormat8(GcsSourceConfigPayload.apply)
   implicit val gcsCreateSourceRequestFormat: RootJsonFormat[GcsCreateSourceRequest] = jsonFormat3(GcsCreateSourceRequest.apply)
   implicit val gcsInferRequestFormat: RootJsonFormat[GcsInferRequest] = jsonFormat2(GcsInferRequest.apply)
-  implicit val s3SourceConfigPayloadFormat: RootJsonFormat[S3SourceConfigPayload] = jsonFormat9(S3SourceConfigPayload.apply)
+  implicit val s3SourceConfigPayloadFormat: RootJsonFormat[S3SourceConfigPayload] = jsonFormat10(S3SourceConfigPayload.apply)
   implicit val s3CreateSourceRequestFormat: RootJsonFormat[S3CreateSourceRequest] = jsonFormat3(S3CreateSourceRequest.apply)
   implicit val s3InferRequestFormat: RootJsonFormat[S3InferRequest] = jsonFormat2(S3InferRequest.apply)
   implicit val restApiAuthPayloadFormat: RootJsonFormat[RestApiAuthPayload]           = jsonFormat5(RestApiAuthPayload.apply)

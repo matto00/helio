@@ -1,13 +1,13 @@
 import "./TruncatedRowCountBadge.css";
 
-// HEL-873 (evaluation-1.md CR3): the single shared marker for "this row count was truncated by
-// the run's row cap" -- previously copy-pasted (identical role/aria-label/title/glyph) into
+// HEL-873 (evaluation-1.md CR3): the single shared marker for "this run read only part of its
+// source data" (the row cap, or a multi-object source's object bounds, HEL-583; the notice beside
+// it names which) -- previously copy-pasted (identical role/aria-label/title/glyph) into
 // PipelineDetailFooter, RunHistoryModal, and PipelineListTable, with three dead classNames
 // matching zero CSS rules (each rendered in inherited body colour, unlike HEL-861's sibling
 // truncation banner, which already uses the --app-warning token family). One accessible-name
 // string, one stylesheet, three call sites.
-export const TRUNCATED_ROW_COUNT_LABEL =
-  "Partial: this row count was truncated by the run's row cap";
+export const TRUNCATED_ROW_COUNT_LABEL = "Partial: this run read only part of its source data";
 
 /** The one warning-badge treatment (icon + text, never colour alone): `TruncatedRowCountBadge` and the paged-read
  *  early-stop badge are both this, so the two signals read as one family. */

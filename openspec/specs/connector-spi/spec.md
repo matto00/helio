@@ -27,7 +27,8 @@ JSON.
 `fetch(config, maxRows, resolveContext)` SHALL return a `FetchOutcome` carrying a `Vector[JsValue]`
 where each element is the JsObject shape already consumed by `SchemaInferenceEngine` and
 `SourceService` (one JsObject per row), bounded by `maxRows`, together with whether the read was
-truncated by `maxRows` and, when the implementation actually observed it, the number of rows
+truncated (by `maxRows`, or by the object bounds of a multi-object read, in which case the outcome also
+carries how many objects were read) and, when the implementation actually observed it, the number of rows
 available before truncation.
 
 `FetchOutcome.truncated` and `FetchOutcome.availableRowCount` SHALL be independent: an
@@ -36,7 +37,7 @@ implementation that can prove truncation without observing a total SHALL report
 `availableRowCount` from a saturation heuristic.
 
 An implementation SHALL report `truncated = false` when the number of available rows equals
-`maxRows` exactly — reaching the bound is not evidence that rows were discarded.
+`maxRows` exactly and nothing else was left out — reaching the bound is not evidence that rows were discarded.
 
 #### Scenario: SQL fetch row shape matches SourceService's existing row shape
 - **WHEN** `SqlConnectorDriver.fetch(config, maxRows, resolveContext)` succeeds
@@ -56,6 +57,10 @@ An implementation SHALL report `truncated = false` when the number of available 
 - **WHEN** `SqlConnectorDriver.fetch` finds more than `maxRows` rows available
 - **THEN** `FetchOutcome.truncated` is `true`, `FetchOutcome.availableRowCount` is `None`, and
   `FetchOutcome.rows` has exactly `maxRows` elements
+
+#### Scenario: A multi-object fetch that left objects out
+- **WHEN** an `s3` or `gcs` source with `objectMatch` matches 201 objects holding fewer than `maxRows` rows
+- **THEN** `FetchOutcome.truncated` is `true`, `availableRowCount` is `None` and the outcome says 200 objects were read
 
 ### Requirement: refresh has no distinct SPI method
 The `ConnectorDriver` trait SHALL document (not implement as a separate method) that the default

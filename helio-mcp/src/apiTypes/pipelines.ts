@@ -36,6 +36,8 @@ export interface RunTruncationRead {
   pagesFetched?: number;
   /** HEL-1012: the row cap this read was held to (the source's `rowCap`, else the default 1000). */
   rowCap: number;
+  /** HEL-583: present only when a prefix/glob source left matching objects out; the objects read. */
+  objectsRead?: number;
 }
 
 /** HEL-873/HEL-1901: the persisted truncation record on a run-history entry. `pagingStops` absent

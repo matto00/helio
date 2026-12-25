@@ -221,7 +221,7 @@ describe("phone Steps tab", () => {
     });
     await renderSpinePageSettled(store);
     expect(await screen.findByText("3 steps")).toBeVisible();
-    expect(screen.getByRole("img", { name: /^Partial: this row count/ })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /^Partial: this run read/ })).toBeInTheDocument();
   });
 
   it("a step on a branch lane shows its validation marker, as the desktop spine does", async () => {
