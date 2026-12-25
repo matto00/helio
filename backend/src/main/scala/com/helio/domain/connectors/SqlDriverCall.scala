@@ -29,7 +29,8 @@ private[connectors] object SqlDriverCall {
     case _ => false
   }
 
-  /** Close `conn`; after a driver error from `close`, `abort` it, so its socket does not wait for garbage collection. */
+  /** Close `conn`, as a step (HEL-2264); after a driver error from `close` or a `close` that ran out of time, `abort` it, so its
+   *  socket does not wait for garbage collection. */
   def close(conn: Connection): Unit =
-    if (cleanup(conn.close())) { cleanup(conn.abort(_.run())); () }
+    if (SqlOpenConnection.cleanup(conn)(conn.close())) { cleanup(conn.abort(_.run())); () }
 }

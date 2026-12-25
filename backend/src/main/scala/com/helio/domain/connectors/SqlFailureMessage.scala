@@ -35,6 +35,9 @@ private[connectors] object SqlFailureMessage {
       // HEL-2256: the limit only; no cause, host, user or driver text.
       log.warn(s"SQL connection stopped at its deadline (${e.limit})")
       "SQL execution failed"
+    case e: SqlStepLimitException =>
+      log.warn(s"SQL connection stopped at its step limit (${e.limit})")
+      "SQL execution failed"
     case e if SqlReadOnlyTxn.isViolation(e) =>
       log.warn("SQL execution refused by the database's read-only transaction", e)
       ReadOnlySqlGuard.ReadOnlyViolationMessage

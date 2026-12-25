@@ -42,19 +42,15 @@ private[connectors] object SqlRowReader {
     val t = new Thread(r, "sql-read-deadline"); t.setDaemon(true); t
   }
 
-  /** Daemon threads (created on demand, one per abort in flight) that run a deadline's `abort`. */
-  private val aborts = Executors.newCachedThreadPool { r =>
-    val t = new Thread(r, "sql-read-abort"); t.setDaemon(true); t
-  }
-
   def read(conn: Connection, config: SqlSourceConfig, maxRows: Int, caps: SqlReadCaps, account: RowsAccount = null): Seq[Map[String, JsValue]] = {
     val state      = new AtomicInteger(Running)
     val aborted    = new AtomicBoolean(false)
-    val abort      = () => if (aborted.compareAndSet(false, true) && SqlDriverCall.cleanup(conn.abort(_.run()))) SqlDriverCall.close(conn)
+    // HEL-2264: `kill`, not `abort` alone, which can wait for ever on a blocked TLS write.
+    val abort      = () => if (aborted.compareAndSet(false, true)) SqlOpenConnection.kill(conn)
     val deadlineAt = System.nanoTime() + caps.deadline.toNanos
     val task = deadlines.schedule(
       // HEL-1987 D10: the timer thread only flips the state and hands the abort to the abort pool, so an abort that blocks cannot delay another read's deadline.
-      new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) { aborts.execute(new Runnable { def run(): Unit = { abort(); () } }) } },
+      new Runnable { override def run(): Unit = if (state.compareAndSet(Running, TimedOut)) SqlOpenConnection.onKillThread(abort()) },
       caps.deadline.toNanos, TimeUnit.NANOSECONDS)
     var stmt: PreparedStatement = null
     var rs: ResultSet           = null
@@ -85,9 +81,13 @@ private[connectors] object SqlRowReader {
       // and only the timer can then abort it. After a success the state is already FINISHED, and a deadline or a refusal has already aborted the
       // connection in the catch (a budget or packet refusal stays RUNNING until the compare-and-set below, but its abort has already happened).
       // HEL-2256: after a driver error from a close, the connection is aborted so nothing reuses it; the rows are kept.
-      val resultBroken    = rs != null && SqlDriverCall.cleanup(rs.close())
-      val statementBroken = stmt != null && SqlDriverCall.cleanup(stmt.close())
-      if (resultBroken || statementBroken) abort()
+      // HEL-2264: the two closes are one step, and one that runs out of time leaves the read's outcome as it is.
+      val expired = SqlOpenConnection.cleanup(conn) {
+        val resultBroken    = rs != null && SqlDriverCall.cleanup(rs.close())
+        val statementBroken = stmt != null && SqlDriverCall.cleanup(stmt.close())
+        if (resultBroken || statementBroken) abort()
+      }
+      if (expired) abort()
       state.compareAndSet(Running, Finished)
       task.cancel(false)
     }

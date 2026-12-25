@@ -1,7 +1,7 @@
 package com.helio.domain.connectors
 
 import java.net.InetAddress
-import java.util.concurrent.{ScheduledThreadPoolExecutor, ThreadFactory, TimeUnit}
+import java.util.concurrent.{ScheduledFuture, ScheduledThreadPoolExecutor, ThreadFactory, TimeUnit}
 import scala.concurrent.duration._
 import scala.util.Try
 
@@ -9,7 +9,7 @@ import scala.util.Try
 final class SqlConnectDeadlineException(val limit: FiniteDuration) extends RuntimeException(s"SQL connection deadline of $limit passed")
 
 /** HEL-2256: the one deadline of an attempt to open a SQL connection: host lookup, TCP connect, TLS and login. It covers nothing on a
- *  connection that is already open, and leaves no timeout on one.
+ *  connection that is already open, and leaves no timeout on one (steps on an open one: [[SqlOpenConnection]]).
  *
  *  A lookup cannot be aborted and two login steps do not wait on the connection's socket, so those are waited for on a helper pool for
  *  what is left of the limit. Everything else is ended by closing the attempt's own sockets ([[ConnectSockets.expire]]), so the driver
@@ -22,22 +22,23 @@ private[connectors] final class SqlConnectDeadline private (val limit: FiniteDur
 
   def exceeded: SqlConnectDeadlineException = new SqlConnectDeadlineException(limit)
 
-  /** A deadline with `nanos` left, for the same attempt: time spent since `nanos` was read is not counted. */
-  def resumed(nanos: Long): SqlConnectDeadline = new SqlConnectDeadline(limit, pools, System.nanoTime() + nanos)
-
   /** `resolve`, waited for until the deadline. Running out of time is thrown, never returned as a lookup failure. */
   def lookup(resolve: String => Try[Array[InetAddress]]): String => Try[Array[InetAddress]] =
     host => pools.lookup.within(leftNanos)(resolve(host)).getOrElse(throw exceeded)
 
   /** Runs `connect` with a timer that expires `sockets` at the deadline; the timer is removed when `connect` has ended. */
   def expiring[T](sockets: ConnectSockets)(connect: => T): T = {
-    val timer = SqlConnectDeadline.timer.schedule((() => sockets.expire()): Runnable, leftNanos, TimeUnit.NANOSECONDS)
+    val timer = expire(sockets)
     try connect
     finally {
       timer.cancel(false)
       ()
     }
   }
+
+  /** Expires `sockets` at the deadline, unless the returned timer is cancelled first. */
+  def expire(sockets: ConnectSockets): ScheduledFuture[_] =
+    SqlConnectDeadline.after(leftNanos, TimeUnit.NANOSECONDS)(sockets.expire())
 }
 
 private[connectors] object SqlConnectDeadline {
@@ -58,6 +59,9 @@ private[connectors] object SqlConnectDeadline {
     executor.setRemoveOnCancelPolicy(true)
     executor
   }
+
+  /** The one timer of every limit on a SQL connection; a task must return at once. */
+  def after(delay: Long, unit: TimeUnit)(task: => Unit): ScheduledFuture[_] = timer.schedule((() => task): Runnable, delay, unit)
 
   // Its own thread-local, not one of the egress guard's.
   private val running = new ThreadLocal[Option[SqlConnectDeadline]] {
