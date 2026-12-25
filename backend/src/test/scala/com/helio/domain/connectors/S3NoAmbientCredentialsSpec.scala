@@ -155,7 +155,9 @@ class S3NoAmbientCredentialsSpec extends AnyWordSpec with Matchers with S3Stub w
     val files = Seq(
       "domain/connectors/AwsSigV4.scala", "domain/connectors/S3AccessKey.scala", "domain/connectors/S3ObjectStoreClient.scala",
       "domain/connectors/S3ConnectorDriver.scala", "services/sources/SourceS3Ops.scala", "domain/connectors/ObjectStorageDriverCore.scala",
-      "domain/connectors/GuardedObjectFetch.scala", "domain/connectors/ObjectStorageRead.scala"
+      "domain/connectors/GuardedObjectFetch.scala", "domain/connectors/ObjectStorageRead.scala",
+      "domain/connectors/S3BucketSession.scala", "domain/connectors/S3ListingXml.scala", "domain/connectors/ObjectSelection.scala",
+      "domain/connectors/ObjectUnionRead.scala"
     ).map(root.resolve)
 
     "name no ambient-credential API, no environment or home-directory read, and nothing from the uploads backend" in {

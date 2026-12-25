@@ -76,6 +76,18 @@
   flex-shrink: 0;
 }
 
+/* HEL-583: a bucket location can be longer than a phone is wide: it wraps inside the header, never under the actions. */
+.source-detail-panel__title-row:has(.source-detail-panel__type--location) {
+  flex-wrap: wrap;
+}
+
+.source-detail-panel__type--location {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  border-radius: var(--app-radius-sm);
+}
+
 .source-detail-panel__preview-btn {
   height: var(--control-sm);
   padding: 0 var(--space-3);

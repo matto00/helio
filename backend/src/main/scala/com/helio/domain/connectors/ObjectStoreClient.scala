@@ -26,4 +26,7 @@ trait ObjectStoreClient {
 
   /** Authenticates for `loc`. A missing, undecryptable or malformed credential is a `Left` and no request to the vendor has been made. */
   def open(loc: ObjectLocation): Future[Either[String, ObjectStoreSession]]
+
+  /** HEL-583: as [[open]], for a source that lists `bucket` and reads several of its objects. */
+  def openBucket(bucket: String): Future[Either[String, ObjectBucketSession]]
 }

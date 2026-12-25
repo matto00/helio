@@ -1,0 +1,87 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+13:34:08,702 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+13:34:08,702 |-INFO in ch.qos.logback.classic.util.ContextInitializer@567a4622 - No custom configurators were discovered as a service.
+13:34:08,702 |-INFO in ch.qos.logback.classic.util.ContextInitializer@567a4622 - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:34:08,703 |-INFO in ch.qos.logback.classic.util.ContextInitializer@567a4622 - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+13:34:08,704 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+13:34:08,706 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+13:34:08,744 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+13:34:08,745 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2a03e25b - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+13:34:08,745 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+13:34:08,748 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+13:34:08,749 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2a03e25b - value "plain" substituted for "${LOG_APPENDER}"
+13:34:08,749 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+13:34:08,749 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+13:34:08,749 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+13:34:08,752 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+13:34:08,763 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+13:34:08,763 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+13:34:08,763 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+13:34:08,764 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2a03e25b - value "INFO" substituted for "${LOG_LEVEL}"
+13:34:08,764 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+13:34:08,764 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@2a03e25b - value "plain" substituted for "${LOG_APPENDER}"
+13:34:08,764 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+13:34:08,764 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7c0a9bc2 - End of configuration.
+13:34:08,764 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@45b644a9 - Registering current configuration as safe fallback point
+13:34:08,766 |-INFO in ch.qos.logback.classic.util.ContextInitializer@567a4622 - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 61 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+13:34:08.768 INFO  [s3-stub-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+SLF4J(W): A number (4) of logging calls during the initialization phase have been intercepted and are
+SLF4J(W): now being replayed. These are subject to the filtering rules of the underlying logging system.
+SLF4J(W): See also https://www.slf4j.org/codes.html#replay
+13:34:08.789 INFO  [s3-stub-server-pekko.actor.default-dispatcher-3] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] S3MultiObjectReadSpec:
+[info] a prefix source
+[info] - should return the rows of every matching object in key order, skipping folder keys and zero-byte objects
+[info] - should follow the listing's pages
+[info] - should give every row the union of the columns, a missing one null
+[info] - should flatten before filling, so a nested field makes no stray column
+[info] - should refuse a column that is a number in one object and text in another, quoting no name *** FAILED ***
+[info]   expected a refusal (MultiObjectReadSpec.scala:52)
+[info] - should fail with a message, never zero rows, when nothing matches
+[info] - should read the first 200 of 201 objects and say it was cut
+[info] - should read exactly 200 objects without saying it was cut
+[info] - should stop at the object that fills the row cap
+[info] - should fail the whole read when a listed version is gone
+[info] - should name the missing permission when the listing is refused
+[info] - should infer the columns of every object a run reads
+[info] a glob source
+[info] - should not cross a folder unless asked
+[info] a source without objectMatch
+[info] - should read the one object its key names, star and all, with no list request
+13:34:09.869 INFO  [s3-stub-pekko.actor.default-dispatcher-7] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectUnionRowsSpec:
+[info] the union
+[info] - should flatten nested columns of every object before filling
+[info] - should classify maps over all rows, a map becoming its JSON text
+[info] - should keep an all-null column, and let null agree with any type
+[info] - should widen integer with float and timestamp with text, as inference does within one object
+[info] - should refuse number against text, boolean against text and number against boolean, naming positions only *** FAILED ***
+[info]   Right(Vector({"c":0.5,"secret":1}, {"c":0.5,"secret":"x"})) was not equal to Left("Object 2 (in name order): column 2 holds a different type than in an earlier object; make the objects agree or match fewer of them") (ObjectUnionRowsSpec.scala:49)
+[info] - should leave a mix inside one object as text, which then agrees with text and not with a number *** FAILED ***
+[info]   Right(Vector({"a":1}, {"a":"x"}, {"a":2})) was not equal to Left("Object 2 (in name order): column 1 holds a different type than in an earlier object; make the objects agree or match fewer of them") (ObjectUnionRowsSpec.scala:55)
+[info] - should never let CSV against CSV clash
+[info] - should refuse names that share a hash code only together, with advice that fits a union
+[info] - should refuse more cells than the limit, counting the filled ones
+[info] - should use the format's own cell cap
+[info] [hel1468-guard] ScalaTest summary: failed=3 aborted=0 unreadable=0
+[info] Run completed in 2 seconds, 45 milliseconds.
+[info] Total number of tests run: 24
+[info] Suites: completed 2, aborted 0
+[info] Tests: succeeded 21, failed 3, canceled 0, ignored 0, pending 0
+[info] *** 3 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ObjectUnionRowsSpec
+[error] 	com.helio.domain.connectors.S3MultiObjectReadSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 4 s, cache 93%, 27 disk cache hits, 2 onsite tasks

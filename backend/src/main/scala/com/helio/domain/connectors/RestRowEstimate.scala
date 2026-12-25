@@ -17,9 +17,19 @@ object RestRowEstimate {
   }
 
   def bytes(rows: Iterable[JsValue]): Long = {
+    val t = tally(rows)
+    SourceReadLimits.restRowBytes(t.rows, t.values, t.keys, t.chars)
+  }
+
+  /** HEL-583: the counts behind [[bytes]], so the estimate of a null-filled union can be taken before it is built. */
+  final case class Tally(rows: Long, values: Long, keys: Long, chars: Long) {
+    def +(o: Tally): Tally = Tally(rows + o.rows, values + o.values, keys + o.keys, chars + o.chars)
+  }
+
+  def tally(rows: Iterable[JsValue]): Tally = {
     val c = new Counts
     var n = 0L
     rows.foreach { r => n += 1; count(r, c) }
-    SourceReadLimits.restRowBytes(n, c.values, c.keys, c.chars)
+    Tally(n, c.values, c.keys, c.chars)
   }
 }

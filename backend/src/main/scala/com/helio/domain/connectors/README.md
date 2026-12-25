@@ -60,6 +60,27 @@ changed object is refused (`412`), never half-read. A dotless bucket on Amazon i
 only that key is ever used (`S3NoAmbientCredentialsSpec` proves it with the environment, the credentials file and a metadata endpoint all
 present). The flag is `s3Source` (off for every tier).
 
+### Prefix and glob sources (HEL-583)
+
+With `objectMatch: "prefix" | "glob"` a `gcs` or `s3` source reads every matching object as one row set. `ObjectStorageDriverCore` branches to
+`ObjectUnionRead` on the same owner gate, deadline, permit and rows pool; the single-object path is unchanged.
+
+- **Permission.** Listing needs `storage.objects.list` / `s3:ListBucket`, which a key that only reads objects does not have. The clients'
+  `openBucket` gives an `ObjectBucketSession` (list, stat, pinned read) whose failures are typed (`ObjectFailure`), so a refused listing names the
+  permission. A single-object source never lists.
+- **Glob** (`ObjectGlob`): `*` any run without `/`, `?` one character but `/`, `**` any run including `/`, everything else literal, no escape,
+  matched over the whole key by code point. Bit-parallel, one pass per key, never a regex. The text before the first wildcard is the list prefix.
+- **Selection** (`ObjectSelection`): keys ending `/` and zero-byte objects are skipped; listed keys must ascend in UTF-8 byte order (an S3
+  directory bucket does not, and is refused); at most 200 objects, 64 MiB of listed sizes and 10 pages of 1,000 names. Format, size and key shape
+  of every selected object are checked before any content is read. This object is the seam for another selection mode (HEL-587, newest object).
+- **Reading** (`ObjectUnionRead`): consecutive objects in groups of at most 8 whose bounds sum to no more than one single-object read (a GCS
+  object with a `contentEncoding` reads alone), fetched together and parsed in order. The outcome is that of reading them one by one and stopping at
+  the row cap. Kept rows are charged to the rows pool and bounded at 192 MB.
+- **Union** (`ObjectRowUnion`): limits over all rows, then flatten, then fill absent columns with null. Across objects, two types agree only
+  where `SchemaInferenceEngine.join` joins them.
+- **Time.** The 15 s total is unchanged. About 200 small CSV or JSON objects fit; a Parquet object starts one child JVM each, so perhaps 10 to 15
+  small files fit, after which the timeout message says to match fewer objects.
+
 | Transport         | Files                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |

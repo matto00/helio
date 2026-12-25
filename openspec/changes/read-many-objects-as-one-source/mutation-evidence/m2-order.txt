@@ -1,0 +1,40 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/multi-object-storage-read/HEL-583/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ObjectListingParseSpec:
+[info] an S3 listing
+[info] - should give each entry's key, size and ETag, the ETag's quotes included, and an ignored sibling element
+[info] - should give the continuation token of a truncated page, and refuse a truncated page without one
+[info] - should refuse a DTD, an external entity, another root, a missing or odd IsTruncated, and text that is not XML
+[info] - should refuse a key XML cannot carry
+[info] - should refuse a missing or malformed size, a missing ETag, an empty key and a repeated field
+[info] - should refuse more than 1,000 entries
+[info] a Cloud Storage listing
+[info] - should give each item, and no items for an empty page
+[info] - should bound an object's content by its size, except one with a content encoding
+[info] - should refuse anything else
+[info] the order and token rules
+[info] - should compare keys as UTF-8 bytes (a supplementary character sorts after U+FFFD, unlike in UTF-16) *** FAILED ***
+[info]   Right(2) was not equal to Left("The bucket did not list its objects in name order, so a prefix or pattern cannot be read from it") (ObjectListingSpec.scala:105)
+[info] - should refuse keys out of order or repeated, across pages too *** FAILED ***
+[info]   Right(2) was not equal to Left("The bucket did not list its objects in name order, so a prefix or pattern cannot be read from it") (ObjectListingSpec.scala:109)
+[info] - should refuse a repeated page token
+[info] the new errors
+[info] - should all be read limits, with and without an object position, and quote nothing
+[info] [hel1468-guard] ScalaTest summary: failed=2 aborted=0 unreadable=0
+[info] Run completed in 526 milliseconds.
+[info] Total number of tests run: 13
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 11, failed 2, canceled 0, ignored 0, pending 0
+[info] *** 2 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.domain.connectors.ObjectListingParseSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -1,7 +1,8 @@
 // HEL-564: the Google Cloud Storage source form, rendered inside AddSourceModal for the `gcs` brand tile (behind the `gcsSource` flag).
-// One object (bucket + object path) read through the user's own service-account key, pasted or read from a .json file. The key is sent
-// once, with the request, and cleared from this form as soon as the save settles; the server never returns it. Like the Sheets form this
-// one owns its Create button, so the modal withholds its "Preview schema" footer. "Test connection" reads the object's metadata only.
+// One object, or every object under a prefix or matching a pattern (HEL-583), read through the user's own service-account key, pasted or
+// read from a .json file. The key is sent once, with the request, and cleared from this form as soon as the save settles; the server never
+// returns it. Like the Sheets form this one owns its Create button, so the modal withholds its "Preview schema" footer. "Test connection"
+// reads object metadata only.
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { isAxiosError } from "axios";
@@ -18,6 +19,7 @@ import { rowCapNoticeToast } from "../../utils/rowCapNoticeToast";
 import type { BrandFormProps } from "../brandForms";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import { FORMAT_OPTIONS } from "./objectFormatOptions";
+import { ObjectPathFields, missingPathMessage, type FilesToRead } from "./ObjectPathFields";
 
 // Cloud Storage bucket names: lowercase letters, digits, dashes, underscores and dots, starting and ending with a letter or digit, 3 to 222
 // characters (a name with no dot is at most 63; the server applies the exact rule, this only saves the round trip for an obvious typo).
@@ -45,6 +47,7 @@ export function GcsSourceForm({
 
   const [bucket, setBucket] = useState("");
   const [objectKey, setObjectKey] = useState("");
+  const [filesToRead, setFilesToRead] = useState<FilesToRead>("");
   const [format, setFormat] = useState("");
   const [rowCap, setRowCap] = useState("");
   const [serviceAccountKey, setServiceAccountKey] = useState("");
@@ -82,9 +85,7 @@ export function GcsSourceForm({
     const badKey = objectKey.trim() === "";
     const noKey = serviceAccountKey.trim() === "";
     setBucketError(badBucket ? "Enter the bucket's name, e.g. my-company-data." : null);
-    setObjectKeyError(
-      !badBucket && badKey ? "Enter the object path, e.g. exports/orders.csv." : null,
-    );
+    setObjectKeyError(!badBucket && badKey ? missingPathMessage(filesToRead) : null);
     setKeyError(
       !badBucket && !badKey && noKey ? "Paste the service account key, or choose its file." : null,
     );
@@ -96,6 +97,7 @@ export function GcsSourceForm({
     return {
       bucket: bucket.trim(),
       objectKey: objectKey.trim(),
+      ...(filesToRead ? { objectMatch: filesToRead } : {}),
       serviceAccountKey,
       ...(format ? { format: format as GcsSourceConfigBody["format"] } : {}),
       ...(rowCap.trim() && Number.isInteger(cap) && cap > 0 ? { rowCap: cap } : {}),
@@ -146,7 +148,7 @@ export function GcsSourceForm({
     return (
       <div role="group" aria-label="Source created, not yet read" className="gcs-source-form">
         <InlineError
-          error={`Created, but the object could not be read yet: ${unread}`}
+          error={`Created, but the ${filesToRead ? "files" : "object"} could not be read yet: ${unread}`}
           variant="banner"
         />
         <div className="add-source-modal__actions">
@@ -178,26 +180,22 @@ export function GcsSourceForm({
           autoComplete="off"
         />
       </FormField>
-      <FormField
-        label="Object path"
-        htmlFor="gcs-object"
+      <ObjectPathFields
+        idPrefix="gcs"
+        filesToRead={filesToRead}
+        onFilesToReadChange={(value) => {
+          setFilesToRead(value);
+          setObjectKeyError(null);
+        }}
+        objectKey={objectKey}
+        onObjectKeyChange={(value) => {
+          setObjectKey(value);
+          setObjectKeyError(null);
+        }}
         error={objectKeyError}
-        errorId="gcs-object-error"
-        hint="One file in the bucket, e.g. exports/orders.csv."
-      >
-        <TextField
-          id="gcs-object"
-          value={objectKey}
-          aria-invalid={objectKeyError ? true : undefined}
-          aria-describedby={objectKeyError ? "gcs-object-error" : undefined}
-          onChange={(e) => {
-            setObjectKey(e.target.value);
-            setObjectKeyError(null);
-          }}
-          placeholder="exports/orders.csv"
-          autoComplete="off"
-        />
-      </FormField>
+        listPermission="storage.objects.list"
+        format={format}
+      />
       <FormField label="Format (optional)" htmlFor="gcs-format">
         <Select id="gcs-format" value={format} options={FORMAT_OPTIONS} onChange={setFormat} />
       </FormField>

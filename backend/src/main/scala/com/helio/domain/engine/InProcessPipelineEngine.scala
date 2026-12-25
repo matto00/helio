@@ -257,7 +257,7 @@ class InProcessPipelineEngine(
     (ds: DataSource) =>
       loadRowsWithStats(ds, dataSourceRepo, pagingSink, hold).map { case (rows, stats) =>
         if (stats.truncated)
-          truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap))
+          truncationSink.record(TruncatedRead(ds.name, rows.size.toLong, stats.availableRowCount, stats.pagesFetched, stats.rowCap, stats.objectsRead))
         rows
       }
 

@@ -36,7 +36,9 @@ export function registerWriteDashboardTools(server: McpServer, api: HelioApi): v
         "-- do not read them as run-wide, and do not conclude 'nothing was lost' just because they " +
         "look complete when a secondary was the one truncated. truncatedReads names EVERY truncated " +
         "source (rows read vs. rows available) -- the primary is included in it when the primary " +
-        "itself was truncated, so a one-entry array is not necessarily a secondary. It is present " +
+        "itself was truncated, so a one-entry array is not necessarily a secondary. An entry with " +
+        "`objectsRead` is a Cloud Storage or S3 prefix/glob source that left matching objects out (or may " +
+        "have) because one read covers a bounded number of objects and bytes, not because of the row cap. It is present " +
         "and empty ([]) when nothing was truncated. truncationNotice is a prose sentence covering the " +
         "same information — read truncatedReads for the machine-readable per-source detail before " +
         "treating a filter/sort/aggregate result as complete. Set dry=true to validate without " +

@@ -207,10 +207,15 @@ private[pipelines] final class PipelineRunQueries(
           },
           // HEL-1012: an entry written before rowCap existed was cut at the default cap, which was the only cap then. This default is that
           // legacy cap; a future change to the default must NOT reuse it for old records.
-          rowCap = readObj.fields.get("rowCap").map(_.convertTo[Int]).getOrElse(SourceReadLimits.DefaultRowCap)
+          rowCap = readObj.fields.get("rowCap").map(_.convertTo[Int]).getOrElse(SourceReadLimits.DefaultRowCap),
+          // HEL-583: absent on every read but a multi-object one that left objects out.
+          objectsRead = readObj.fields.get("objectsRead").flatMap {
+            case JsNull => None
+            case other  => Some(other.convertTo[Int])
+          }
         )
       }.toVector
-      val domainReads = reads.map(r => TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap))
+      val domainReads = reads.map(r => TruncatedRead(r.dataSourceName, r.rowsRead, r.availableRowCount, r.pagesFetched, r.rowCap, r.objectsRead))
       RunTruncationRecord(
         truncated                = reads.nonEmpty,
         primaryAvailableRowCount = primaryAvailableRowCount,

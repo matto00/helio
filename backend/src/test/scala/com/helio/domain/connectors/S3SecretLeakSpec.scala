@@ -86,6 +86,19 @@ class S3SecretLeakSpec extends AnyWordSpec with Matchers with S3Stub {
         // every case but the first is a failure the check below reads the message of
         withClue(s"messages: $messages: ")((successes, messages.size) shouldBe ((1, cases.size - 1)))
         messages should contain allOf (S3ObjectStoreClient.EmptyOrUnsizedMessage, S3ObjectStoreClient.BlockedMessage, S3ObjectStoreClient.UnreachableMessage)
+
+        // HEL-583: the list request and the reads behind it, succeeding and refused, under the same DEBUG capture.
+        val prefixed = cfg(objectKey = "p/").copy(objectMatch = Some("prefix"))
+        val listing =
+          """<ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>p/k.csv</Key><Size>4</Size><ETag>&quot;etag-1&quot;</ETag></Contents></ListBucketResult>"""
+        reset { s =>
+          if (s.rawTarget.contains("list-type=2")) HttpResponse(entity = HttpEntity(ContentTypes.`text/xml(UTF-8)`, listing)) else objectScript("a\n1\n")(s)
+        }
+        Await.result(new Driver().fetchInUnit(prefixed, 10, caller.id, null), 30.seconds).map(_.rows.size) shouldBe Right(1)
+        reset(_ => status(403))
+        val refused = Await.result(new Driver().fetchInUnit(prefixed, 10, caller.id, null), 30.seconds)
+        refused shouldBe Left(MultiObjectMessages.S3ListRefused)
+        messages += MultiObjectMessages.S3ListRefused
         val client = new S3ObjectStoreClient(Some(stubOrigin), "us-east-1", new GuardedObjectFetch((_: String) => Success(Array(InetAddress.getByName("127.0.0.1"))), (_, _) => false)(s3System), () => Future.successful(S3AccessKey.parse(keyJson)), () => 10.seconds, () => Instant.parse("2026-12-23T10:00:00Z"))
         reset(objectScript("a\n1\n"))
         val session = Await.result(client.open(ObjectLocation("my-bucket", "k.csv")), 10.seconds).toOption.get

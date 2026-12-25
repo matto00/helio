@@ -1,4 +1,4 @@
-import { sample } from "../test/sampleFixtures";
+import { sample, sampleRows } from "../test/sampleFixtures";
 import { SAMPLE_CAVEAT, describeSampleLabel } from "./describeSampleLabel";
 
 const NOW = Date.parse("2026-10-16T12:03:00Z");
@@ -14,7 +14,7 @@ describe("describeSampleLabel (docs/live-draft-preview.md §4)", () => {
 
   it("non-static prefix sample: first 1,000 of N, capture age and the caveat", () => {
     const label = describeSampleLabel(
-      sample({ live: true, truncated: true, sourceRowCount: 12431 }),
+      sample({ live: true, truncated: true, sourceRowCount: 12431, rows: sampleRows() }),
       NOW,
     );
     expect(label).toEqual({
@@ -25,15 +25,35 @@ describe("describeSampleLabel (docs/live-draft-preview.md §4)", () => {
 
   it("non-static prefix sample with an unknown total reads 1,000+", () => {
     const label = describeSampleLabel(
-      sample({ live: true, truncated: true, sourceRowCount: null }),
+      sample({ live: true, truncated: true, sourceRowCount: null, rows: sampleRows() }),
       NOW,
     );
     expect(label.text).toBe("sample · first 1,000 of 1,000+ rows · fetched 3 minutes ago");
     expect(label.caveat).toBe(SAMPLE_CAVEAT);
   });
 
+  it("a truncated sample holding fewer than 1,000 rows counts what it holds (HEL-583)", () => {
+    const label = describeSampleLabel(
+      sample({ live: true, truncated: true, sourceRowCount: null, rows: sampleRows(200) }),
+      NOW,
+    );
+    expect(label.text).toBe("sample · first 200 of 200+ rows · fetched 3 minutes ago");
+    expect(label.caveat).toBe(SAMPLE_CAVEAT);
+  });
+
+  it("a row cap below the sample size is not reported as 1,000", () => {
+    const label = describeSampleLabel(
+      sample({ live: true, truncated: true, sourceRowCount: 3303, rows: sampleRows(500) }),
+      NOW,
+    );
+    expect(label.text).toBe("sample · first 500 of 3,303 rows · fetched 3 minutes ago");
+  });
+
   it("static source over the cap: first 1,000 of N with the caveat and no capture age", () => {
-    const label = describeSampleLabel(sample({ truncated: true, sourceRowCount: 12431 }), NOW);
+    const label = describeSampleLabel(
+      sample({ truncated: true, sourceRowCount: 12431, rows: sampleRows() }),
+      NOW,
+    );
     expect(label).toEqual({ text: "first 1,000 of 12,431 rows", caveat: SAMPLE_CAVEAT });
   });
 

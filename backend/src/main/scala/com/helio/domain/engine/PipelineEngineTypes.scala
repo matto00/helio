@@ -48,7 +48,7 @@ object StepExecutionException {
 /** Per-read truncation stats (HEL-861, design D5) — `SourceReadStats(false, None)` for every
  *  uncapped kind (static/CSV/text/PDF/image), which is factually correct: those paths apply no
  *  cap. REST and SQL populate it from their `FetchOutcome`. */
-final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap)
+final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap, objectsRead: Option[Int] = None)
 
 /** HEL-905 (design.md Decision 8): the Phase-1 graph invariant was violated by the given step
  *  tree, identified by the offending node's id string (`"root"` for the virtual pipeline root)

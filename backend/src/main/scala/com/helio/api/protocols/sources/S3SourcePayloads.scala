@@ -21,7 +21,8 @@ final case class S3SourceConfigPayload(
     rowCap: Option[JsValue] = None,
     accessKeyId: Option[String] = None,
     secretAccessKey: Option[String] = None,
-    hasAccessKey: Option[Boolean] = None
+    hasAccessKey: Option[Boolean] = None,
+    objectMatch: Option[String] = None
 )
 
 final case class S3CreateSourceRequest(name: String, `type`: String, config: S3SourceConfigPayload)
@@ -40,7 +41,8 @@ object S3SourceConfigPayload {
         endpoint = p.endpoint.map(_.trim).filter(_.nonEmpty),
         format = p.format.map(_.trim).filter(_.nonEmpty),
         rowCap = cap,
-        credentialId = credentialId
+        credentialId = credentialId,
+        objectMatch = p.objectMatch
       )
     }
 
@@ -58,7 +60,8 @@ object S3SourceConfigPayload {
       rowCap = c.rowCap.map(n => JsNumber(n)),
       accessKeyId = None,
       secretAccessKey = None,
-      hasAccessKey = Some(true)
+      hasAccessKey = Some(true),
+      objectMatch = c.objectMatch
     )
 
   /** Declares both keys as secret fields: a response projection built through `SecretRedaction.redact` can never carry either, even if a future
@@ -86,7 +89,8 @@ object S3ConfigCodec {
     JsObject(
       Map[String, JsValue](
         "bucket" -> JsString(c.bucket), "objectKey" -> JsString(c.objectKey), "region" -> JsString(c.region), "credentialId" -> JsString(c.credentialId.value)
-      ) ++ c.endpoint.map("endpoint" -> JsString(_)) ++ c.format.map("format" -> JsString(_)) ++ c.rowCap.map("rowCap" -> JsNumber(_))
+      ) ++ c.endpoint.map("endpoint" -> JsString(_)) ++ c.format.map("format" -> JsString(_)) ++ c.rowCap.map("rowCap" -> JsNumber(_)) ++
+        c.objectMatch.map("objectMatch" -> JsString(_))
     ).compactPrint
 
   /** Total: a malformed blob decodes to an empty config that fails every read with a validation message, never a failed list. */
@@ -100,7 +104,9 @@ object S3ConfigCodec {
       endpoint = s("endpoint"),
       format = s("format"),
       rowCap = obj.fields.get("rowCap").collect { case JsNumber(n) if n.isValidInt => n.toInt },
-      credentialId = ConnectorCredentialId(s("credentialId").getOrElse(""))
+      credentialId = ConnectorCredentialId(s("credentialId").getOrElse("")),
+      // A stored value that is not a string is kept as an unknown one: every read then fails validation, never reads one object.
+      objectMatch = obj.fields.get("objectMatch").map { case JsString(v) => v; case _ => "" }
     )
   }
 }

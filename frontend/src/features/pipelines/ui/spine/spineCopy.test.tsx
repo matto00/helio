@@ -7,7 +7,7 @@ import { Provider } from "react-redux";
 import * as dataSourceService from "../../../sources/services/dataSourceService";
 import { fetchSourceSample, sourceSamplesReducer } from "../../../sources/state/sourceSamplesSlice";
 import { sourcesReducer } from "../../../sources/state/sourcesSlice";
-import { ownedSource, sample } from "../../../sources/test/sampleFixtures";
+import { ownedSource, sample, sampleRows } from "../../../sources/test/sampleFixtures";
 import { pipelinesReducer } from "../../state/pipelinesSlice";
 import { SpineSourceCard } from "./SpineSourceCard";
 import { SpineLastRunMeta } from "./SpineRunStatus";
@@ -81,7 +81,7 @@ describe("source card names its kind once (HEL-1668)", () => {
 
   it("truncated static sample: 'Static' once, on the meta line", async () => {
     const store = makeStore();
-    await capture(store, sample({ truncated: true, sourceRowCount: 12431 }));
+    await capture(store, sample({ truncated: true, sourceRowCount: 12431, rows: sampleRows() }));
     renderCard(store);
     expect(within(card()).getByText("first 1,000 of 12,431 rows")).toBeInTheDocument();
     expect(staticCount()).toBe(1);

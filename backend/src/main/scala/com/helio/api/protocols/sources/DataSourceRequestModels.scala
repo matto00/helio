@@ -73,8 +73,9 @@ object InferredFieldResponse {
   def of(f: SchemaField, legacyNullable: Boolean): InferredFieldResponse =
     InferredFieldResponse(f.name, f.name, f.`type`, nullable = f.nullable.getOrElse(legacyNullable))
 }
-/** `pagingNotice` (HEL-1013): set when an unconfigured REST response looks paged; omitted when `None`. */
-final case class InferredSchemaResponse(fields: Vector[InferredFieldResponse], pagingNotice: Option[String] = None)
+/** `pagingNotice` (HEL-1013): set when an unconfigured REST response looks paged; omitted when `None`. `readNotice` (HEL-583): set on `/infer` of
+ *  a prefix or glob source whose read left rows or objects out; omitted when `None`. */
+final case class InferredSchemaResponse(fields: Vector[InferredFieldResponse], pagingNotice: Option[String] = None, readNotice: Option[String] = None)
 
 final case class SqlCreateSourceRequest(name: String, `type`: String, config: SqlSourceConfigPayload)
 final case class SqlInferRequest(`type`: String, config: SqlSourceConfigPayload)

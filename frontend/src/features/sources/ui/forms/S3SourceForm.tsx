@@ -1,7 +1,7 @@
-// HEL-568: the Amazon S3 source form, rendered inside AddSourceModal for the `s3` brand tile (behind the `s3Source` flag). One object
-// (bucket + object path, in one region) read through the user's own access key id and secret. Both are sent once, with the request, and
-// cleared from this form as soon as the save settles; the server never returns either. Like the Sheets form this one owns its Create
-// button, so the modal withholds its "Preview schema" footer. "Test connection" reads the object's metadata only.
+// HEL-568: the Amazon S3 source form, rendered inside AddSourceModal for the `s3` brand tile (behind the `s3Source` flag). One object, or
+// every object under a prefix or matching a pattern (HEL-583), in one region, read through the user's own access key id and secret. Both
+// are sent once, with the request, and cleared from this form as soon as the save settles; the server never returns either. Like the Sheets
+// form this one owns its Create button, so the modal withholds its "Preview schema" footer. "Test connection" reads object metadata only.
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
@@ -18,6 +18,7 @@ import { rowCapNoticeToast } from "../../utils/rowCapNoticeToast";
 import type { BrandFormProps } from "../brandForms";
 import { TestConnectionAffordance } from "../TestConnectionAffordance";
 import { FORMAT_OPTIONS } from "./objectFormatOptions";
+import { ObjectPathFields, missingPathMessage, type FilesToRead } from "./ObjectPathFields";
 
 // S3 bucket names: lowercase letters, digits, dots and hyphens, starting and ending with a letter or digit, 3 to 63 characters. The server
 // applies the exact rule; this only saves the round trip for an obvious typo. Regions look like `us-east-1` or `eu-central-2`.
@@ -46,6 +47,7 @@ export function S3SourceForm({
 
   const [bucket, setBucket] = useState("");
   const [objectKey, setObjectKey] = useState("");
+  const [filesToRead, setFilesToRead] = useState<FilesToRead>("");
   const [region, setRegion] = useState("");
   const [endpoint, setEndpoint] = useState("");
   const [format, setFormat] = useState("");
@@ -80,7 +82,7 @@ export function S3SourceForm({
     if (!BUCKET_PATTERN.test(bucket.trim())) {
       next = { bucket: "Enter the bucket's name, e.g. my-company-data." };
     } else if (objectKey.trim() === "") {
-      next = { objectKey: "Enter the object path, e.g. exports/orders.csv." };
+      next = { objectKey: missingPathMessage(filesToRead) };
     } else if (!REGION_PATTERN.test(region.trim())) {
       next = { region: "Enter the bucket's region, e.g. us-east-1." };
     } else if (endpoint.trim() !== "" && !/^https:\/\/\S+$/i.test(endpoint.trim())) {
@@ -99,6 +101,7 @@ export function S3SourceForm({
     return {
       bucket: bucket.trim(),
       objectKey: objectKey.trim(),
+      ...(filesToRead ? { objectMatch: filesToRead } : {}),
       region: region.trim(),
       ...(endpoint.trim() ? { endpoint: endpoint.trim() } : {}),
       accessKeyId: accessKeyId.trim(),
@@ -149,7 +152,7 @@ export function S3SourceForm({
     return (
       <div role="group" aria-label="Source created, not yet read" className="s3-source-form">
         <InlineError
-          error={`Created, but the object could not be read yet: ${unread}`}
+          error={`Created, but the ${filesToRead ? "files" : "object"} could not be read yet: ${unread}`}
           variant="banner"
         />
         <div className="add-source-modal__actions">
@@ -181,26 +184,22 @@ export function S3SourceForm({
           autoComplete="off"
         />
       </FormField>
-      <FormField
-        label="Object path"
-        htmlFor="s3-object"
+      <ObjectPathFields
+        idPrefix="s3"
+        filesToRead={filesToRead}
+        onFilesToReadChange={(value) => {
+          setFilesToRead(value);
+          clearError("objectKey");
+        }}
+        objectKey={objectKey}
+        onObjectKeyChange={(value) => {
+          setObjectKey(value);
+          clearError("objectKey");
+        }}
         error={errors.objectKey}
-        errorId="s3-object-error"
-        hint="One file in the bucket, e.g. exports/orders.csv."
-      >
-        <TextField
-          id="s3-object"
-          value={objectKey}
-          aria-invalid={errors.objectKey ? true : undefined}
-          aria-describedby={errors.objectKey ? "s3-object-error" : undefined}
-          onChange={(e) => {
-            setObjectKey(e.target.value);
-            clearError("objectKey");
-          }}
-          placeholder="exports/orders.csv"
-          autoComplete="off"
-        />
-      </FormField>
+        listPermission="s3:ListBucket"
+        format={format}
+      />
       <FormField label="Region" htmlFor="s3-region" error={errors.region} errorId="s3-region-error">
         <TextField
           id="s3-region"
