@@ -54,3 +54,21 @@ a short spike.
 | incompressible | 0.119 | 0.151 | 0.179 | 0.210 |
 
 The rows the run created are under a throwaway user that the script deleted by id (its sources, tokens and payloads go with it).
+
+# Measurements: the parse-back check before the write (2026-12-25)
+
+`WebhookPayloadReader.read` alone, in the test JVM (2 GiB, G1, 12 threads, load about 3 to 5), two runs before the change
+and two after. Time is the median of 15 reads after 5 warm-ups. Peak live heap is the largest heap after a forced full GC,
+taken every 40 ms during 12 reads, less the value before them (the body already held).
+
+| body (2 MiB) | claim | read, before | read, after | peak live, before | peak live, after |
+| --- | --- | --- | --- | --- | --- |
+| largest: 10,000 rows of long strings | 12 MB | 115, 123 ms | 146, 145 ms | 5, 7 MB | 8, 8 MB |
+| densest: one array of one-digit numbers | 90 MB | 46, 53 ms | 144, 119 ms | 135, 122 MB | 135, 138 MB |
+
+The second parse does not raise the peak, because the first tree is unreachable before it starts and the two are compared by
+digest. The claim is unchanged.
+
+**The densest body already held more than its claim before this change.** Its parsed tree is 84 MB (within the claim), and
+`compactPrint` then leaves a cached string on every number (`BigDecimal`'s own cache), bringing the tree to 132 MB while
+it is still referenced. So the claim under-counts that shape by about 1.5 times. Not changed here.

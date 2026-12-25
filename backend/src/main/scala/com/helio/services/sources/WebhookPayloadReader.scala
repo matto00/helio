@@ -6,6 +6,7 @@ import org.apache.pekko.util.ByteString
 import spray.json._
 
 import java.nio.charset.{CodingErrorAction, StandardCharsets}
+import java.security.MessageDigest
 import scala.util.Try
 import scala.util.control.NonFatal
 
@@ -18,6 +19,22 @@ object WebhookPayloadReader {
   val MaxDepth: Int     = 64
   val MaxRows: Int      = 10000
   val MaxColumns: Int   = 1000
+
+  /** The longest number, in characters, a delivered body may hold (spray's own default). */
+  val MaxNumberChars: Int = 100
+
+  /** How stored rows (`webhook_payloads.rows`) are parsed, by every reader of them. Both limits EXCEED the ingest ones above because the
+   *  stored text is not the delivered text:
+   *   - a number is stored in its canonical form, which can be longer than what was sent (`111...1e9` gains a point and `E+103`). With p
+   *     digits that form is at most a sign, p digits, a point, `E`, a sign and a 10-digit exponent (it fits 32 bits): p + 14, and p is at
+   *     most [[MaxNumberChars]]. The plain forms (`0.00000...`) are at most p + 8.
+   *   - rows are stored inside an array, which adds one level to a single object sent at [[MaxDepth]]; spray counts a scalar as a level
+   *     of its own, which adds another. */
+  val StoredParserSettings: JsonParserSettings =
+    JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars + 14).withMaxDepth(MaxDepth + 2)
+
+  private val BodyParserSettings: JsonParserSettings =
+    JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars).withMaxDepth(MaxDepth + 1)
 
   /** `schema` is `None` for an empty delivery, which keeps the source's columns. */
   final case class Payload(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]])
@@ -33,6 +50,7 @@ object WebhookPayloadReader {
       extends Rejection(422, s"Too many field names share one hash code (more than ${SourceReadLimits.MaxSameHashNames}); rename some fields")
   case object NamesTooLong extends Rejection(422, "The payload's nested field names are too long to flatten")
   case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000, U+FFFF or an unpaired surrogate")
+  case object Unreadable extends Rejection(422, "The payload holds a value that could not be stored and read back unchanged")
 
   /** The estimated heap of the parsed body, from an allocation-free scan of its bytes. */
   def estimate(body: ByteString): Long = {
@@ -40,7 +58,25 @@ object WebhookPayloadReader {
     SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width)
   }
 
+  /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and
+   *  must be the rows it came from, whatever made it differ. It adds nothing to the claim: [[extract]] returns no reference to the first
+   *  parsed tree, so the second one takes its place under the same [[estimate]] (which is also why the two are compared by a digest). */
   def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] =
+    extract(body, rootSelector).flatMap { found =>
+      Either.cond(readsBack(found.stored, found.digest), Payload(found.stored, found.rowCount,
+        found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema), Unreadable)
+    }
+
+  /** What is kept of a parsed body: the text to store, and the digest of the rows it must read back as. */
+  private final case class Extracted(stored: String, rowCount: Int, schema: Option[Vector[SchemaField]], digest: Array[Byte])
+
+  private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean =
+    orNotJson(JsonParser(ParserInput(stored), StoredParserSettings)) match {
+      case Right(JsArray(rows)) => MessageDigest.isEqual(JsonValueDigest.of(rows), digest)
+      case _                    => false
+    }
+
+  private def extract(body: ByteString, rootSelector: Option[String]): Either[Rejection, Extracted] =
     for {
       json    <- parse(body)
       read    <- RestRootSelector.bounded(json, rootSelector, rowShape = None, maxRows = Int.MaxValue, readerName = "Webhook source",
@@ -49,10 +85,7 @@ object WebhookPayloadReader {
       _       <- Either.cond(rows.size <= MaxRows, (), TooManyRows)
       _       <- Either.cond(rows.forall(storable), (), BadCharacters)
       schema  <- schemaOf(rows)
-    } yield {
-      val stored = JsArray(rows).compactPrint
-      Payload(stored, rows.size, stored.getBytes(StandardCharsets.UTF_8).length, schema)
-    }
+    } yield Extracted(JsArray(rows).compactPrint, rows.size, schema, JsonValueDigest.of(rows))
 
   private def parse(body: ByteString): Either[Rejection, JsValue] =
     for {
@@ -64,7 +97,7 @@ object WebhookPayloadReader {
       // silently dropped. The escaped form parses, and is refused with every other such character by the walk of the rows.
       _    <- Either.cond(text.indexOf(0xffff) < 0, (), BadCharacters)
       // spray counts the scalar inside the innermost container as a level of its own, so its limit is one more than the containers allowed.
-      json <- orNotJson(JsonParser(ParserInput(text), JsonParserSettings.default.withMaxDepth(MaxDepth + 1)))
+      json <- orNotJson(JsonParser(ParserInput(text), BodyParserSettings))
     } yield json
 
   // Every non-fatal failure, not only spray's `ParsingException`: `1e99999999999` is a `NumberFormatException`.

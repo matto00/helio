@@ -3,10 +3,10 @@ package com.helio.domain.engine
 import com.helio.domain.connectors.{ClaimBudget, JsonValueScan, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
 import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.services.sources.CsvLimits
+import com.helio.services.sources.{CsvLimits, WebhookPayloadReader}
 import PipelineRowJson.{Row, parseStaticRows}
 import org.apache.pekko.util.ByteString
-import spray.json.{JsArray, JsObject, JsString, JsonParser}
+import spray.json.{JsArray, JsObject, JsString, JsonParser, ParserInput}
 
 import scala.concurrent.Future
 
@@ -98,7 +98,11 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
         Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(ds.name, SourceReadLimits.HeaderSameHashMessage)))
       else Future.successful((parseStaticRows(obj), stats))
     case (w: WebhookSource, PreRead.WebhookRows(deliveries)) =>
-      val rows = deliveries.flatMap(JsonParser(_) match { case JsArray(elements) => elements; case _ => Vector.empty })
+      // The stored text is read with the settings ingest checked it against (`WebhookPayloadReader.StoredParserSettings`), never the defaults.
+      val rows = deliveries.flatMap(text => JsonParser(ParserInput(text), WebhookPayloadReader.StoredParserSettings) match {
+        case JsArray(elements) => elements
+        case _                 => Vector.empty
+      })
       flattenedRows(w.name, rows).map(r => (r, stats))
     case (c: CsvSource, PreRead.Bytes(b))                   => csvRowsWithinLimits(c, b)
     case (t: TextSource, PreRead.Bytes(b))                  => Future.successful((loadTextRowFromBytes(t.config.path, b), stats))

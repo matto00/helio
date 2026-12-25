@@ -76,7 +76,9 @@ the owner's REST slots; the slot, body and parse waits share ONE 3 s deadline. `
 value. Names go into `inferred_schema` (jsonb, which refuses U+0000: a `500` otherwise), values reach jsonb in a run's snapshots, and encoding turns an unpaired
 surrogate into `?`, which can merge two names. One rule for names and values keeps "stored" meaning "can be run". Then `JsonFlattener.detectColumns` (same-hash and long-name guards) and its column count at most
 1,000; then `SchemaInferenceEngine` and `SchemaInferenceFacade.toSchemaFields`. Selector errors are re-worded to a fixed text. Every outcome
-releases what it holds. The whole request stays under Pekko's 20 s timeout.
+releases what it holds. The whole request stays under Pekko's 20 s timeout. The text to be stored can differ in form from what was sent (a long number
+grows), so before the write it is parsed back with the one setting every reader of `webhook_payloads.rows` uses (`StoredParserSettings`) and compared with the
+rows: that check is what makes a `200` mean the delivery can be read.
 
 **D7. The write** is one `withUserContext(owner)` transaction in a new `DataSourceWebhookOps` mixin of `DataSourceRepository`: `lockSource`; re-check that
 the token row still holds the admitted hash (else roll back, `401`) and stamp `last_used_at`; delete and insert payloads;

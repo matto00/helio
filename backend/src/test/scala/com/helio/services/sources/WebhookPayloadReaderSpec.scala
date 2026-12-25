@@ -15,6 +15,9 @@ class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
 
   private def deep(levels: Int): String = """{"a":""" * levels + "1" + "}" * levels
 
+  /** Stored text as the engine reads it. */
+  private def stored(rows: String): JsValue = JsonParser(ParserInput(rows), StoredParserSettings)
+
   "WebhookPayloadReader" should {
     "accept 64 levels and refuse 65" in {
       read(deep(64)).isRight shouldBe true
@@ -28,7 +31,7 @@ class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
     }
 
     // The invariant behind the refusals: what is accepted is stored as text and parsed again by every preview and run
-    // (`JsonParser` over the stored text, as `EnginePreReadOps` does), so it must come back as it was sent.
+    // (`JsonParser` with `StoredParserSettings`, as `EnginePreReadOps` does), so it must come back as it was sent.
     "parse every accepted character back from the stored text, sent as an escape in a name and in a value" in {
       // The escape of one BMP code (a lone surrogate included), between two letters.
       def escaped(code: Int): String = "a\\u%04xb".format(code)
@@ -38,14 +41,14 @@ class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
       )
       for ((position, body, row) <- positions) withClue(s"in a $position: ") {
         val results = (0 to 0xffff).map { code =>
-          code -> read(body(code)).map(p => Try(JsonParser(p.rows)).toOption.contains(JsArray(row("a" + code.toChar + "b"))))
+          code -> read(body(code)).map(p => Try(stored(p.rows)).toOption.contains(JsArray(row("a" + code.toChar + "b"))))
         }
         results.collect { case (code, Right(false)) => f"U+$code%04X" } shouldBe empty
         val refused = results.collect { case (code, Left(rejection)) => code -> rejection }
         refused.map(_._2).distinct shouldBe Vector(BadCharacters)
         refused.map(_._1) shouldBe (0 +: (0xd800 to 0xdfff) :+ 0xffff)
       }
-      val pair = read("""[{"a\ud83d\ude00":"b\ud83d\ude00"}]""").map(p => JsonParser(p.rows))
+      val pair = read("""[{"a\ud83d\ude00":"b\ud83d\ude00"}]""").map(p => stored(p.rows))
       pair shouldBe Right(JsArray(JsObject("a\ud83d\ude00" -> JsString("b\ud83d\ude00"))))
     }
 
@@ -61,6 +64,39 @@ class WebhookPayloadReaderSpec extends AnyWordSpec with Matchers {
           s"""[{"a":"x${raw}y"}]""",
           s"""[{"a${raw}":1}]"""
         )) withClue(body.replace(raw, "<FFFF>") + ": ")(read(body) shouldBe Left(BadCharacters))
+    }
+
+    // `StoredParserSettings` against the worst an accepted body can become: the longest canonical numbers, and the deepest single object.
+    "read back the longest numbers it accepts, and a single object at the depth limit" in {
+      // The last one's exponent is past 32 bits once printed in canonical form; Java still reads it.
+      val longest = Vector("-" + "1" * 97 + "e9", "1" * 96 + "e-99", "-" + "9" * 88 + "e999999999", "9" * 87 + "e-999999999", "11e2147483647")
+      val printed = longest.map { number =>
+        withClue(s"$number: ") {
+          number.length should be <= MaxNumberChars
+          val payload = read(s"""[{"v":$number}]""")
+          payload.map(p => stored(p.rows)) shouldBe Right(JsArray(JsObject("v" -> JsNumber(BigDecimal(number)))))
+          payload.toOption.get.rows.length - """[{"v":}]""".length
+        }
+      }
+      printed.max should (be > MaxNumberChars and be <= MaxNumberChars + 14)
+      read(deep(64)).map(p => stored(p.rows)).isRight shouldBe true
+    }
+
+    // The parse-back check itself. No body is known to reach it with the settings above, so it is driven with a text that differs.
+    "accept stored text only when it parses to the rows it came from" in {
+      val rows     = Vector[JsValue](JsObject("v" -> JsNumber(1), "s" -> JsString("a")))
+      val expected = JsonValueDigest.of(rows)
+      readsBack("""[{"s":"a","v":1}]""", expected) shouldBe true
+      for (other <- Vector(
+          """[{"s":"a","v":2}]""",
+          """[{"s":"a","v":1.0}]""",
+          """[{"s":"a","v":"1"}]""",
+          """[{"s":"a"}]""",
+          """[{"s":"a","v":1},{}]""",
+          """{"s":"a","v":1}""",
+          """[{"s":"a","v":1}""",
+          s"""[{"v":${"1" * (MaxNumberChars + 15)}}]"""
+        )) withClue(other)(readsBack(other, expected) shouldBe false)
     }
 
     "refuse every parse failure, whatever its class, without quoting the body" in {

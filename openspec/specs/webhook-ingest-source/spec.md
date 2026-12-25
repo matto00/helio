@@ -85,6 +85,14 @@ and schema as they were. Of two deliveries at once, the last to commit SHALL hol
 reads during a delivery SHALL see one delivery whole. A delivery with other columns SHALL be accepted, and pipelines that
 read the source SHALL then show the same schema-drift signal as for other sources.
 
+A delivery answered `200` SHALL always be readable back by preview and by a pipeline run. Before anything is written, the
+exact text to be stored SHALL be parsed with the settings its readers use and compared with the rows it came from; if it
+does not parse, or differs, the answer is `422` with a fixed message and nothing is stored.
+
+#### Scenario: A number stored longer than it was sent
+- **WHEN** a delivery holds a number of at most 100 characters whose stored form is longer than 100
+- **THEN** it answers `200`, and a preview and a run read it
+
 #### Scenario: Replace
 - **WHEN** a delivery of three rows is followed by a delivery of one row
 - **THEN** preview and a pipeline run read exactly the one row and its columns

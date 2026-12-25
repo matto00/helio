@@ -103,7 +103,7 @@ class WebhookIngestBoundsSpec extends WebhookIngestFixture {
 
     // spray's parser reads U+FFFF as end of input: stored raw, the rows could not be parsed again.
     "refuse a U+FFFF in a value or a name and keep the earlier rows readable" in {
-      // The six characters of the escape, as a sender writes them: the raw character in a body is already a 400.
+      // The six characters of the escape, as a sender writes them. The raw character is the same 422, checked separately below.
       val escape = "\\uffff"
       for (body <- Vector(s"""[{"a":"v$escape"}]""", s"""[{"a$escape":1}]""", s"""[{"o":{"b$escape":1}}]""")) {
         val (id, token) = seeded()
