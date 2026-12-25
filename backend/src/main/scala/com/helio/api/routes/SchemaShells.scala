@@ -40,7 +40,7 @@ object SchemaShell {
   }
 }
 
-/** The shell of every response shape that carries a column list (D4, D4c): infer, refresh, create and config edit (BOTH arrays), and the two apply bodies.
+/** The shell of every response shape that carries a column list (D4, D4c): infer, refresh, create and config edit (one list), and the two apply bodies.
  *  `newToken` makes the per-response marker; the default is random, a spec injects a fixed one to prove the once-check. */
 class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
 
@@ -91,15 +91,17 @@ class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
     SchemaShell(mark(dataSourceResponseFormat.write(withSchema(r, none)), "inferredSchema", t), Vector(t -> inferredList(r.inferredSchema))).checked
   }
 
-  /** `POST /api/sources` and a config edit: the schema is in `source.inferredSchema` AND in `inferredSchema.fields`. */
+  /** `POST /api/sources` and a config edit. HEL-2240: the list goes out once, in `inferredSchema.fields` with `source.inferredSchema` `[]`, or in
+   *  `source.inferredSchema` when there is no `inferredSchema`. Done here, not in the service: apply reads the envelope's source in process. */
   def created(r: CreateSourceResponse): SchemaShell = {
     val stripped = r.copy(source = withSchema(r.source, none), inferredSchema = r.inferredSchema.map(_.copy(fields = none)))
-    val inSource = newToken()
-    val inEnvelope = r.inferredSchema.map(_ => newToken())
-    val json0 = update(createSourceResponseFormat.write(stripped), "source")(mark(_, "inferredSchema", inSource))
-    val json  = inEnvelope.fold[JsObject](json0)(t => update(json0, "inferredSchema")(mark(_, "fields", t)))
-    val arrays = Vector(inSource -> inferredList(r.source.inferredSchema)) ++ inEnvelope.zip(r.inferredSchema).map { case (t, e) => t -> inferredList(e.fields) }
-    SchemaShell(json, arrays).checked
+    val shell    = createSourceResponseFormat.write(stripped)
+    val t        = newToken()
+    val (json, list) = r.inferredSchema match {
+      case Some(envelope) => update(shell, "inferredSchema")(mark(_, "fields", t)) -> envelope.fields
+      case None           => update(shell, "source")(mark(_, "inferredSchema", t)) -> r.source.inferredSchema
+    }
+    SchemaShell(json, Vector(t -> inferredList(list))).checked
   }
 
   /** The `sources[]` of an apply body: each source's `inferredSchema` array becomes a marker; returns the arrays in order. */

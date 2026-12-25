@@ -1,5 +1,6 @@
 import type { DataSource, GcsSourceConfigBody, InferredField } from "../types/dataSource";
 import { httpClient } from "../../../services/httpClient";
+import { withSourceColumns } from "./createEnvelope";
 
 // HEL-564: the Google Cloud Storage requests. The service-account key travels in `config.serviceAccountKey` on each of these
 // requests (write-only: no response ever carries it), so the form clears it after a save. The connection test is
@@ -7,6 +8,8 @@ import { httpClient } from "../../../services/httpClient";
 
 interface CreateGcsResponse {
   source: DataSource;
+  /** Present when the first read succeeded (HEL-2240). */
+  inferredSchema?: { fields: InferredField[] };
   fetchError: string | null;
   /** HEL-861: set when the object holds more rows than a run reads; absent otherwise (never null). */
   rowCapNotice?: string;
@@ -33,5 +36,5 @@ export async function createGcsSource(
     type: "gcs",
     config,
   });
-  return response.data;
+  return withSourceColumns(response.data);
 }

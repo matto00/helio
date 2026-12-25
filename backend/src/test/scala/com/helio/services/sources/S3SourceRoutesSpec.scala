@@ -11,7 +11,7 @@ import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.services.features.FeatureGate
 import com.helio.testkit.{HelioRouteTest, VerifiedEmbeddedPostgres}
-import com.helio.testsupport.UserSeeding
+import com.helio.testsupport.{CreateEnvelopeAssertions, UserSeeding}
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, StatusCodes}
 import org.apache.pekko.http.scaladsl.server.Directives.concat
@@ -30,7 +30,7 @@ import scala.util.Success
 
 /** HEL-568: the HTTP dispatch of `type: "s3"` on `POST /api/sources`, `/infer`, `/test` and the preview route, over the real service, a real
  *  Postgres and the signature-verifying loopback stub. `S3SourceServiceSpec` covers the service; this covers what only the routes can get wrong. */
-class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with S3Stub with JsonProtocols {
+class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with S3Stub with JsonProtocols with CreateEnvelopeAssertions {
 
   private var pg: EmbeddedPostgres     = _
   private var db: JdbcBackend.Database = _
@@ -98,6 +98,14 @@ class S3SourceRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest w
         val text = responseAs[String]
         noKeys(text)
         text.parseJson.asJsObject.fields("rows").asInstanceOf[JsArray].elements should have size 2
+      }
+    }
+
+    "answer a create with the column list once" in {
+      reset(objectScript("name,n\na,1\nb,2\n"))
+      Post("/sources", createBody) ~> onRoutes ~> check {
+        status shouldBe StatusCodes.Created
+        assertListOnce(responseAs[String], responseEntity, Seq("n", "name"))
       }
     }
 

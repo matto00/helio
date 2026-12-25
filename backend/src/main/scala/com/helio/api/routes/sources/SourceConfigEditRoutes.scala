@@ -41,7 +41,7 @@ final class SourceConfigEditRoutes(
             }
           }
         case (Some(_), Some(service)) =>
-          // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
+          // HEL-2215 D4: the response carries the column list (once, HEL-2240); it is streamed and the unit is held until its bytes are written.
           schemaHold(schemaUnits, user.id.value) { unit =>
             ServiceResponse.run(service.patch(sourceId, req, user, unit))(response => SchemaResponse(StatusCodes.OK, SchemaShells.created(response)))
           }

@@ -9,12 +9,13 @@ import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
 import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest}
-import com.helio.domain.connectors.SchemaUnits
+import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model._
+import com.helio.services.ServiceError
 import com.helio.services.sources.SourceService
 import spray.json._
 
-import scala.concurrent.ExecutionContextExecutor
+import scala.concurrent.{ExecutionContextExecutor, Future}
 import scala.util.{Failure, Success, Try}
 
 /** Thin HTTP shell for `/api/sources` create.
@@ -31,6 +32,13 @@ final class SourceRoutes(
 
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
 
+  /** How every create answers (HEL-2240): the column list once, streamed. Only a REST create charges the request's schema unit, which is then held
+   *  until the bytes are written (HEL-2215). SQL is handed the unit but opens no schema claim; BigQuery, GCS and S3 are not handed it. */
+  private def answerCreate(create: SchemaUnit => Future[Either[ServiceError, CreateSourceResponse]]): Route =
+    schemaHold(schemaUnits, user.id.value) { unit =>
+      ServiceResponse.run(create(unit))(resp => SchemaResponse(StatusCodes.Created, SchemaShells.created(resp)))
+    }
+
   val routes: Route =
     pathPrefix("sources") {
       pathEndOrSingleSlash {
@@ -43,33 +51,25 @@ final class SourceRoutes(
             if (typeStr == DataSourceKind.BigQuery) {
               // HEL-527: its own dispatch, so a `bigquery` body can never fall through to the REST decode below.
               Try(json.convertTo[BigQueryCreateSourceRequest]) match {
-                case Success(request) =>
-                  ServiceResponse.run(sourceService.createBigQuery(request, user)) { resp =>
-                    StatusCodes.Created -> resp
-                  }
-                case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+                case Success(request) => answerCreate(_ => sourceService.createBigQuery(request, user))
+                case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Gcs) {
               // HEL-564: its own dispatch too; the service checks the `gcsSource` flag before it parses or stores anything.
               Try(json.convertTo[GcsCreateSourceRequest]) match {
-                case Success(request) => ServiceResponse.run(sourceService.createGcs(request, user))(resp => StatusCodes.Created -> resp)
+                case Success(request) => answerCreate(_ => sourceService.createGcs(request, user))
                 case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.S3) {
               // HEL-568: its own dispatch too; the service checks the `s3Source` flag before it parses or stores anything.
               Try(json.convertTo[S3CreateSourceRequest]) match {
-                case Success(request) => ServiceResponse.run(sourceService.createS3(request, user))(resp => StatusCodes.Created -> resp)
+                case Success(request) => answerCreate(_ => sourceService.createS3(request, user))
                 case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Sql) {
               Try(json.convertTo[SqlCreateSourceRequest]) match {
                 case Success(request) =>
-                  // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
-                  schemaHold(schemaUnits, user.id.value) { unit =>
-                    ServiceResponse.run(sourceService.createSql(request, user, unit)) { resp =>
-                      SchemaResponse(StatusCodes.Created, SchemaShells.created(resp))
-                    }
-                  }
+                  answerCreate(sourceService.createSql(request, user, _))
                 case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else {
@@ -88,12 +88,7 @@ final class SourceRoutes(
                     )
                   )
                 case Success(request) =>
-                  // HEL-2215 D4: the response carries the column list twice; it is streamed and the unit is held until its bytes are written.
-                  schemaHold(schemaUnits, user.id.value) { unit =>
-                    ServiceResponse.run(sourceService.createRest(request, user, unit)) { resp =>
-                      SchemaResponse(StatusCodes.Created, SchemaShells.created(resp))
-                    }
-                  }
+                  answerCreate(sourceService.createRest(request, user, _))
                 case Failure(e) => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             }

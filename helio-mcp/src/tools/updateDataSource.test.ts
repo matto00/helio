@@ -148,6 +148,21 @@ describe("update_data_source — real HTTP server", () => {
     },
   );
 
+  // GUARD (HEL-2240): the list is only in `inferredSchema.fields` on the wire, and that is what the agent reads.
+  it("still lists the columns in the result of a re-inferring edit (guard)", async () => {
+    const response = fixture("response-change-endpoint.json");
+    expect((response.source as { inferredSchema: unknown[] }).inferredSchema).toEqual([]);
+    harness = await startHarness(response);
+    const result = await handler(harness.api)({
+      dataSourceId: "src-1",
+      ...fixture("request-change-endpoint.json"),
+    });
+    const out = JSON.parse(result.content[0]!.text) as {
+      inferredSchema: { fields: Array<{ name: string }> };
+    };
+    expect(out.inferredSchema.fields.map((f) => f.name)).toEqual(["id", "name"]);
+  });
+
   it("refuses out-of-bounds and create-only config before any request, naming the field", async () => {
     harness = await startHarness({});
     for (const [config, field] of [

@@ -1,0 +1,253 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=createEnvelope|sourceConfigEditService
+
+FAIL src/features/sources/services/sourceConfigEditService.test.ts
+  ● patchSourceConfig › sends the change-endpoint request fixture and accepts its response fixture
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    @@ -22,24 +22,11 @@
+            "method": "GET",
+            "rowCap": 2000,
+          },
+          "createdAt": "2026-01-01T00:00:00Z",
+          "id": "{{SOURCE_1}}",
+    -     "inferredSchema": Array [
+    -       Object {
+    -         "dataType": "integer",
+    -         "displayName": "Id",
+    -         "name": "id",
+    -         "nullable": false,
+    -       },
+    -       Object {
+    -         "dataType": "string",
+    -         "displayName": "Name",
+    -         "name": "name",
+    -         "nullable": false,
+    -       },
+    -     ],
+    +     "inferredSchema": Array [],
+          "name": "rest-src",
+          "type": "rest_api",
+          "updatedAt": "2026-01-01T00:00:00Z",
+        },
+      }
+
+      32 |         inferredSchema?: { fields: unknown[] };
+      33 |       };
+    > 34 |       expect(result).toEqual(
+         |                      ^
+      35 |         inferredSchema
+      36 |           ? {
+      37 |               ...(response as object),
+
+      at src/features/sources/services/sourceConfigEditService.test.ts:34:22
+
+FAIL src/features/sources/services/createEnvelope.test.ts
+  ● the create envelope's one column list › createRestSource returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+  ● the create envelope's one column list › createSqlSource returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+  ● the create envelope's one column list › createBigQuerySource returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+  ● the create envelope's one column list › createGcsSource returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+  ● the create envelope's one column list › createS3Source returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+  ● the create envelope's one column list › patchSourceConfig returns a source holding the envelope's columns
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 14
+    + Received  +  1
+
+    - Array [
+    -   Object {
+    -     "dataType": "integer",
+    -     "displayName": "Id",
+    -     "name": "id",
+    -     "nullable": false,
+    -   },
+    -   Object {
+    -     "dataType": "string",
+    -     "displayName": "Name",
+    -     "name": "name",
+    -     "nullable": false,
+    -   },
+    - ]
+    + Array []
+
+      52 |     answer(wire);
+      53 |     const result = await call();
+    > 54 |     expect(result.source.inferredSchema).toEqual(wire.inferredSchema!.fields);
+         |                                          ^
+      55 |     expect(result.source.inferredSchema).toHaveLength(2);
+      56 |   });
+      57 |
+
+      at src/features/sources/services/createEnvelope.test.ts:54:42
+
+Test Suites: 2 failed, 2 total
+Tests:       7 failed, 17 passed, 24 total
+Snapshots:   0 total
+Time:        4.53 s
+Ran all test suites matching createEnvelope|sourceConfigEditService.

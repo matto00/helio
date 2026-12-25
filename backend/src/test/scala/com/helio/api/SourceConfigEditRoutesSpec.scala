@@ -7,7 +7,7 @@ import com.helio.infrastructure.persistence.auth.{UserPreferenceRepository, User
 import com.helio.infrastructure.storage.{FileSystem, ListPage}
 import com.helio.spark.{PipelineRunCache, SparkJobSubmitter}
 import com.helio.testkit.HelioRouteTest
-import com.helio.testsupport.{JsonSchemaValidation, OutputHistoryApiHarness}
+import com.helio.testsupport.{CreateEnvelopeAssertions, JsonSchemaValidation, OutputHistoryApiHarness}
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.actor.typed.scaladsl.adapter._
 import org.apache.pekko.http.scaladsl.model.{ContentTypes, HttpEntity, HttpMethods, HttpRequest, StatusCodes}
@@ -27,7 +27,8 @@ import scala.concurrent.{ExecutionContext, Future}
  *  config-edit one, or a missing wiring, fails HERE), and the server half of the wire seam: the request bodies and the real responses the
  *  committed fixtures under `shared-test-fixtures/source-config-edit/` hold, which the web client and helio-mcp tests read. Regenerate with
  *  `HEL1907_WRITE_FIXTURE=1 sbt "testOnly *SourceConfigEditRoutesSpec"`. */
-class SourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with OutputHistoryApiHarness {
+class SourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with HelioRouteTest with BeforeAndAfterAll with OutputHistoryApiHarness
+    with CreateEnvelopeAssertions {
 
   private implicit val typedSystem: ActorSystem[Nothing] = system.toTyped
   override protected def harnessEc: ExecutionContext     = typedSystem.executionContext
@@ -143,6 +144,41 @@ class SourceConfigEditRoutesSpec extends AnyWordSpec with Matchers with HelioRou
         responseAs[String] should include("headers")
       }
       patch(ownerId, id, """{"config":"x"}""") ~> api ~> check(status shouldBe StatusCodes.BadRequest)
+    }
+  }
+
+  "a config edit that re-infers" should {
+    "answer with the column list once" in {
+      val id = seedRest()
+      patch(ownerId, id, """{"config":{"endpoint":"/named"}}""") ~> api ~> check {
+        status shouldBe StatusCodes.OK
+        assertListOnce(responseAs[String], responseEntity, Seq("id", "name"))
+      }
+    }
+
+    "answer a failed re-read with the previous list in the source, and a tuning-only edit likewise (guard)" in {
+      val id = seedRest()
+      patch(ownerId, id, """{"config":{"endpoint":"/named"}}""") ~> api ~> check(status shouldBe StatusCodes.OK)
+      Seq("""{"config":{"endpoint":"/fail"}}""", """{"config":{"rowCap":2000}}""").foreach { edit =>
+        patch(ownerId, id, edit) ~> api ~> check {
+          val body = responseAs[String].parseJson.asJsObject
+          body.fields.keySet should not contain "inferredSchema"
+          body.fields("source").asJsObject.fields("inferredSchema").asInstanceOf[JsArray].elements should have size 2
+        }
+      }
+    }
+  }
+
+  "the create response contract" should {
+    "refuse a body that carries both copies of the list, and accept the fixture as it is" in {
+      val schema  = "sources/create-source-response.schema.json"
+      val fixture = Files.readString(dir.resolve("response-change-endpoint.json")).replace("{{SOURCE_1}}", "s-1").parseJson.asJsObject
+      val source  = fixture.fields("source").asJsObject
+      val columns = fixture.fields("inferredSchema").asJsObject.fields("fields")
+      val both    = JsObject(fixture.fields.updated("source", JsObject(source.fields.updated("inferredSchema", columns))))
+      errors(schema, fixture) shouldBe empty
+      errors(schema, both) should not be empty
+      errors(schema, JsObject(both.fields - "inferredSchema")) shouldBe empty
     }
   }
 

@@ -9,9 +9,12 @@ import type {
 } from "../types/dataSource";
 import { httpClient } from "../../../services/httpClient";
 import type { RestPaginationBody } from "../pagination/restPagination";
+import { withSourceColumns } from "./createEnvelope";
 
 interface CreateSourceResponse {
   source: DataSource;
+  /** Present when the first read succeeded (HEL-2240). */
+  inferredSchema?: InferredSchemaResponse;
   fetchError: string | null;
   /** HEL-861: set when the source holds more rows than a run reads; absent otherwise (never null). */
   rowCapNotice?: string;
@@ -80,7 +83,7 @@ export async function createRestSource(
     config,
     fieldOverrides,
   });
-  return response.data;
+  return withSourceColumns(response.data);
 }
 
 export async function createCsvSource(
@@ -226,7 +229,7 @@ export async function createSqlSource(
     type: "sql",
     config,
   });
-  return response.data;
+  return withSourceColumns(response.data);
 }
 
 export interface TestConnectionResult {

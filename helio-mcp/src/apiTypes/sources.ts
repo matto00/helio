@@ -154,7 +154,9 @@ export interface RowsPreview {
  *  ALWAYS null. On the wire, `inferredSchema`/`fetchError`/`rowCapNotice` are Scala `Option`s
  *  and are OMITTED entirely when `None` (spray-json drops `None` fields); the `helioApi.ts`
  *  wrappers normalize a missing field to `null` before returning this shape, so callers can
- *  always rely on each field being present (never `undefined`). */
+ *  always rely on each field being present (never `undefined`). HEL-2240: when `inferredSchema`
+ *  is present the server sends `source.inferredSchema` as `[]`, so read the columns from
+ *  `inferredSchema.fields`. */
 export interface CreateSourceResult {
   source: DataSourceResponse;
   inferredSchema: InferredSchemaResponse | null;

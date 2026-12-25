@@ -1,0 +1,26 @@
+# Changed files
+
+- `backend/src/main/scala/com/helio/api/routes/SchemaShells.scala` — `created` sends the list once
+- `backend/src/main/scala/com/helio/api/routes/sources/SourceRoutes.scala` — every create answers through one streamed helper (BigQuery, GCS and S3 included)
+- `backend/src/main/scala/com/helio/api/routes/sources/SourceConfigEditRoutes.scala` — stale comment
+- `backend/src/test/scala/com/helio/testsupport/CreateEnvelopeAssertions.scala` — shared raw-body assertions
+- `backend/src/test/scala/com/helio/api/routes/pipelines/CreateEnvelopeWireSpec.scala` — REST and SQL creates, failed read, apply guard
+- `backend/src/test/scala/com/helio/services/sources/BigQueryCreateRouteSpec.scala` — BigQuery create over the route
+- `backend/src/test/scala/com/helio/services/sources/GcsCreateRouteSpec.scala` — GCS create over the route
+- `backend/src/test/scala/com/helio/services/sources/S3SourceRoutesSpec.scala` — S3 create over the route
+- `backend/src/test/scala/com/helio/api/SourceConfigEditRoutesSpec.scala` — config edit on the wire; the schema refuses both copies
+- `backend/src/test/scala/com/helio/api/routes/SchemaJsonStreamSpec.scala` — new expected bytes, each name once
+- `shared-test-fixtures/source-config-edit/response-change-endpoint.json` — regenerated through the production routes
+- `frontend/src/features/sources/services/createEnvelope.ts` — puts the list back on `source`
+- `frontend/src/features/sources/services/createEnvelope.test.ts` — the five creates and the config edit
+- `frontend/src/features/sources/services/dataSourceServiceCreate.ts` — REST and SQL use the helper
+- `frontend/src/features/sources/services/dataSourceServiceBigQuery.ts` — uses the helper
+- `frontend/src/features/sources/services/dataSourceServiceGcs.ts` — uses the helper
+- `frontend/src/features/sources/services/dataSourceServiceS3.ts` — uses the helper
+- `frontend/src/features/sources/services/sourceConfigEditService.ts` — uses the helper
+- `frontend/src/features/sources/services/sourceConfigEditService.test.ts` — expects the list restored
+- `helio-mcp/src/apiTypes/sources.ts` — doc comment only
+- `helio-mcp/src/tools/updateDataSource.test.ts` — guard: the result still lists the columns
+- `helio-mcp/src/tools/bigQuerySource.test.ts` — guard: the same for a create tool
+- `schemas/sources/create-source-response.schema.json` — states and enforces one copy
+- `.claude/skills/helio-api-contract/SKILL.md` — contract wording
