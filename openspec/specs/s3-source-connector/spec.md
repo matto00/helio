@@ -1,7 +1,7 @@
 # s3-source-connector Specification
 
 ## Purpose
-An `s3` data source reads one object, or every object under a prefix or matching a glob (`multi-object-storage-read`),
+An `s3` data source reads one object, every object under a prefix or matching a glob (`multi-object-storage-read`), or only the newest of those (`object-storage-refresh-mode`),
 from a user's own Amazon S3 or S3-compatible bucket with the access key and secret the user supplied, turns it into rows through the object-format parse layer, and is off unless `s3Source` is on.
 
 ## Requirements
@@ -9,7 +9,8 @@ from a user's own Amazon S3 or S3-compatible bucket with the access key and secr
 ### Requirement: An s3 source names one object, its region and the user's own keys
 An `s3` source SHALL be created through `POST /api/sources` with `type: "s3"` and a config of `bucket`, `objectKey`,
 `region`, an optional `objectMatch` (`prefix` or `glob`; then `objectKey` is a prefix or pattern and the source reads every
-matching object, see `multi-object-storage-read`), an optional `endpoint`, an optional `format` (`csv`, `json`, `ndjson`,
+matching object, see `multi-object-storage-read`), an optional `refreshMode` (`same` or `newest`; `newest` needs `objectMatch` and reads only the newest matching object, see
+`object-storage-refresh-mode`), an optional `endpoint`, an optional `format` (`csv`, `json`, `ndjson`,
 `parquet`; else the key's extension decides), an optional `rowCap`, `accessKeyId` and `secretAccessKey`. The bucket SHALL be
 3 to 63 characters of lowercase letters, digits, `.` and `-`, starting and ending with a letter or digit, with no `..` and
 not shaped like an IPv4 address; the object key SHALL be non-empty, at most 1,024 UTF-8 bytes, and, without `objectMatch`,
@@ -19,7 +20,7 @@ query or fragment), and SHALL be stored with its host lowercased and a default `
 host sent. `accessKeyId` SHALL be 3 to 128 printable ASCII characters with no whitespace, `/`, `,` or `=` (AWS,
 R2 and MinIO keys such as `minioadmin` all fit), and `secretAccessKey` 1 to 256 printable non-space ASCII characters. Any
 invalid field SHALL be refused with `400` and a message that quotes none of the input, before anything is stored and
-before any request. Creating the source SHALL read the object (or the matching objects), infer its schema and store the
+before any request. Creating the source SHALL read the object (or the matching objects, or the newest of them), infer its schema and store the
 source with that schema in one step, as other remote sources do.
 
 #### Scenario: A readable CSV object creates a source with a schema

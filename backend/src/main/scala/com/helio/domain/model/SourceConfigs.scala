@@ -62,7 +62,9 @@ final case class S3SourceConfig(
     format: Option[String] = None,
     rowCap: Option[Int] = None,
     credentialId: ConnectorCredentialId,
-    objectMatch: Option[String] = None
+    objectMatch: Option[String] = None,
+    // HEL-587: as `GcsSourceConfig.refreshMode`.
+    refreshMode: Option[String] = None
 )
 
 /** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched. */
@@ -80,7 +82,9 @@ final case class GcsSourceConfig(
     clientEmail: String,
     // HEL-583: absent = the one object `objectKey`; `prefix` or `glob` = every matching object (`ObjectMatch`). Kept as stored, so an unknown
     // value fails validation on read instead of being read as one object.
-    objectMatch: Option[String] = None
+    objectMatch: Option[String] = None,
+    // HEL-587: absent (or `same`) = read the same objects again; `newest` = only the newest match (`ObjectRefreshMode`). Kept as stored too.
+    refreshMode: Option[String] = None
 )
 
 /** HEL-822: `RestApiConfig` no longer carries a host or credential — both live on the

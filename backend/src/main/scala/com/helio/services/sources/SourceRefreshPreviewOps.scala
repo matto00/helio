@@ -1,10 +1,10 @@
 package com.helio.services.sources
 
 import com.helio.services.{ServiceError, SourceReadRefusal}
-import com.helio.domain.connectors.{ConnectorResolveContext, RestPagination, SchemaUnit, SqlConnectorDriver}
+import com.helio.domain.connectors.{ConnectorResolveContext, FetchOutcome, RestPagination, SchemaUnit, SqlConnectorDriver}
 import com.helio.domain.engine.JsonFlattener
 import com.helio.domain.connectors.RestApiConnectorDriver
-import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, PreviewSourceResponse}
+import com.helio.api.protocols.sources.{InferredFieldResponse, InferredSchemaResponse, NewestObjectResponse, PreviewSourceResponse}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import spray.json._
@@ -95,6 +95,10 @@ private[sources] trait SourceRefreshPreviewOps { self: SourceService =>
       case Some(_) =>
         Future.successful(Left(ServiceError.BadRequest("preview is only supported for rest_api, sql, bigquery, gcs, s3 and webhook sources via this endpoint")))
     }
+
+  /** HEL-587 D7: a `gcs` or `s3` preview, which names the object a newest read picked. `preview` above has checked the caller owns the source. */
+  private[sources] def objectPreview(outcome: FetchOutcome): PreviewSourceResponse =
+    PreviewSourceResponse(outcome.rows, Vector.empty, outcome.newestObject.map(o => NewestObjectResponse(o.key, o.writtenAt.toString)))
 
   private def previewSql(source: SqlSource, user: AuthenticatedUser): Future[Either[ServiceError, PreviewSourceResponse]] =
     SqlConnectorDriver.executePooled(source, maxRows = 10, sqlResolveHost, sqlIsBlocked, claim = sqlRowsClaim).map {

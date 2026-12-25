@@ -1,0 +1,102 @@
+import { useState } from "react";
+
+import {
+  classifyRequestError,
+  type RequestErrorKind,
+} from "../../../services/classifyRequestError";
+import {
+  fetchCsvPreview,
+  fetchRestPreview,
+  type RestPreviewResponse,
+} from "../services/dataSourceService";
+import type { DataSource } from "../types/dataSource";
+import { labelForKind } from "../utils/labelForKind";
+
+/** One source's preview. HEL-587: the rows and the file they came from are one value, tagged with the source they are
+ *  of, so they are cleared together and an answer for a source that is no longer shown is dropped. */
+interface PreviewState {
+  sourceId: string;
+  rows: Record<string, unknown>[] | null;
+  headers: string[] | undefined;
+  newestObject: RestPreviewResponse["newestObject"];
+  isLoading: boolean;
+  // D5a — `error` is a real, retryable fetch failure; `unsupported` is the deterministic "Preview is not supported for
+  // <kind> sources" message, which is not a failure and must never carry Retry.
+  error: string | null;
+  errorKind: RequestErrorKind | null;
+  unsupported: string | null;
+}
+
+function idle(sourceId: string): PreviewState {
+  return {
+    sourceId,
+    rows: null,
+    headers: undefined,
+    newestObject: undefined,
+    isLoading: false,
+    error: null,
+    errorKind: null,
+    unsupported: null,
+  };
+}
+
+/** The read-only preview of the source shown in the detail panel. */
+export function useSourcePreview(source: DataSource) {
+  const [state, setState] = useState(() => idle(source.id));
+  // Adjusted during render, not in an effect, so another source's rows are never painted, even for one frame.
+  if (state.sourceId !== source.id) setState(idle(source.id));
+  const shown = state.sourceId === source.id ? state : idle(source.id);
+
+  async function load() {
+    const sourceId = source.id;
+    const settle = (next: Partial<PreviewState>) =>
+      setState((prev) => (prev.sourceId === sourceId ? { ...prev, ...next } : prev));
+    settle({ isLoading: true, error: null, errorKind: null, unsupported: null });
+    try {
+      if (source.type === "csv" || source.type === "dataset") {
+        const result = await fetchCsvPreview(sourceId, 25);
+        settle({
+          headers: result.headers,
+          rows: result.rows.map((row) =>
+            Object.fromEntries(result.headers.map((h, i) => [h, row[i] ?? null])),
+          ),
+          newestObject: undefined,
+          isLoading: false,
+        });
+      } else if (
+        source.type === "rest_api" ||
+        source.type === "gcs" ||
+        source.type === "s3" ||
+        // HEL-604: a webhook source's preview reads its stored rows, in the same shape.
+        source.type === "webhook"
+      ) {
+        const result = await fetchRestPreview(sourceId);
+        settle({
+          headers: undefined,
+          rows: result.rows,
+          newestObject: result.newestObject,
+          isLoading: false,
+        });
+      } else {
+        // Deterministic capability limitation, not a caught error — never run through classifyRequestError.
+        settle({
+          unsupported: `Preview is not supported for ${labelForKind(source.type)} sources.`,
+          rows: null,
+          newestObject: undefined,
+          isLoading: false,
+        });
+      }
+    } catch (err) {
+      const classified = classifyRequestError(err, "Failed to fetch preview.");
+      settle({
+        error: classified.message,
+        errorKind: classified.kind,
+        rows: null,
+        newestObject: undefined,
+        isLoading: false,
+      });
+    }
+  }
+
+  return { ...shown, load };
+}

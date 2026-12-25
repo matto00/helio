@@ -16,7 +16,8 @@ import scala.concurrent.{ExecutionContext, Future}
  *  before anything else, so a bad config costs no request) and how to build the vendor client for this read, from the read's remaining time.
  *
  *  HEL-583: with `objectMatch` the source is every object `loc.key` (a prefix or pattern) matches; `rowCap` is its configured cap, `listRefused` the
- *  vendor's text for a refused listing, and `keyReadable` the vendor's shape check of one listed key. */
+ *  vendor's text for a refused listing, and `keyReadable` the vendor's shape check of one listed key. HEL-587: `refreshMode` says whether all the
+ *  matching objects are read or only the newest. */
 final case class ObjectReadPlan(
     loc: ObjectLocation,
     format: Option[String],
@@ -25,7 +26,8 @@ final case class ObjectReadPlan(
     objectMatch: Option[ObjectMatch] = None,
     rowCap: Option[Int] = None,
     listRefused: String = "",
-    keyReadable: String => Boolean = _ => true
+    keyReadable: String => Boolean = _ => true,
+    refreshMode: ObjectRefreshMode = ObjectRefreshMode.Same
 )
 
 private[connectors] object ObjectStorageDriverCore {
@@ -69,7 +71,9 @@ private[connectors] final class ObjectStorageDriverCore(
   val timeoutMessage: String = s"$readLabel read did not finish within ${totalTimeout.toSeconds} s"
 
   private def timeoutFor(plan: ObjectReadPlan): String =
-    if (plan.objectMatch.isEmpty) timeoutMessage else timeoutMessage + MultiObjectMessages.TimeoutAdvice
+    if (plan.objectMatch.isEmpty) timeoutMessage
+    else if (plan.refreshMode == ObjectRefreshMode.Newest) timeoutMessage + MultiObjectMessages.NewestTimeoutAdvice
+    else timeoutMessage + MultiObjectMessages.TimeoutAdvice
 
   /** The full read on one shared deadline. `body` gets the client and the deadline check. A deadline that passes first is the timeout message. */
   def withClient[A](plan: ObjectReadPlan, principal: UserId)(
@@ -114,8 +118,8 @@ private[connectors] final class ObjectStorageDriverCore(
       rowCap: Int
   ): Future[Either[String, UnionRows]] =
     withClient(plan, principal) { (client, ended) =>
-      ObjectUnionRead.read(client, plan.loc.bucket, ObjectMatcher(mode, plan.loc.key), plan.format, plan.keyReadable, plan.listRefused,
-        limits(plan, rowCap, ended), account)
+      ObjectUnionRead.read(client, plan.loc.bucket, ObjectMatcher(mode, plan.loc.key), plan.refreshMode, plan.format, plan.keyReadable,
+        plan.listRefused, limits(plan, rowCap, ended), account)
     }
 
   /** The connection test: open and stat only (proves the credential, the permission and the object). A prefix or glob source lists up to its first
@@ -125,8 +129,8 @@ private[connectors] final class ObjectStorageDriverCore(
       plan.objectMatch match {
         case None => ObjectStorageRead.check(client, plan.loc)
         case Some(mode) =>
-          ObjectUnionRead.check(client, plan.loc.bucket, ObjectMatcher(mode, plan.loc.key), plan.format, plan.keyReadable, plan.listRefused,
-            limits(plan, SourceReadLimits.DefaultRowCap, ended))
+          ObjectUnionRead.check(client, plan.loc.bucket, ObjectMatcher(mode, plan.loc.key), plan.refreshMode, plan.format, plan.keyReadable,
+            plan.listRefused, limits(plan, SourceReadLimits.DefaultRowCap, ended))
       }
     }
 
@@ -145,7 +149,7 @@ private[connectors] final class ObjectStorageDriverCore(
             RowsUnit.run(null, SourceReadLimits.objectClaimBytes(cap + 1), rowsPool) { account =>
               readUnion(plan, mode, principal, account, cap).map(_.flatMap { union =>
                 SchemaInferenceEngine.inferSchemaFromRows(union.rows).map(
-                  _.copy(readNotice = MultiObjectMessages.readNotice(union.rowCapCut, union.leftOut, cap, union.objectsRead))
+                  _.copy(readNotice = MultiObjectMessages.readNotice(union.rowCapCut, union.leftOut, cap, union.objectsRead, union.newest.isDefined))
                 )
               })
             }
@@ -176,7 +180,7 @@ private[connectors] final class ObjectStorageDriverCore(
         case Some(mode) =>
           readUnion(plan, mode, principal, account, maxRows).map(_.map { union =>
             FetchOutcome(union.rows, truncated = union.rowCapCut || union.leftOut, availableRowCount = None,
-              objectsRead = if (!union.rowCapCut && union.leftOut) Some(union.objectsRead) else None)
+              objectsRead = if (!union.rowCapCut && union.leftOut) Some(union.objectsRead) else None, newestObject = union.newest)
           })
       }
     }

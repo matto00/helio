@@ -52,7 +52,8 @@ private[connectors] final class GcsBucketSession(
 
 private[connectors] object GcsBucketSession {
 
-  private val ListFields       = "nextPageToken,items(name,size,generation,contentEncoding)"
+  // `timeCreated` is when this generation's content was written; `updated` also moves on a metadata change (HEL-587 D2).
+  private val ListFields       = "nextPageToken,items(name,size,generation,contentEncoding,timeCreated)"
   private val MetadataMaxBytes = 4096L
 
   private def failure(f: Failure): ObjectFailure = f match {
@@ -101,7 +102,8 @@ private[connectors] object GcsBucketSession {
       } yield {
         // Cloud Storage may decompress an object that declares an encoding, so its content can be longer than its listed size.
         val encoded = o.fields.get("contentEncoding").exists { case JsString(e) => e.nonEmpty; case _ => true }
-        ObjectRef(name, size, generation, if (encoded) ObjectRef.UnknownBound else size)
+        val written = o.fields.get("timeCreated").collect { case JsString(t) => t }.flatMap(ObjectRef.writeTime)
+        ObjectRef(name, size, generation, if (encoded) ObjectRef.UnknownBound else size, written)
       }
     case _ => None
   }

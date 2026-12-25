@@ -8,8 +8,8 @@ import spray.json.JsValue
 import scala.concurrent.{ExecutionContext, Future, blocking}
 import scala.util.Try
 
-/** What one union read yields: the rows, which of the two cuts happened, and how many objects the read covers. */
-final case class UnionRows(rows: Vector[JsValue], rowCapCut: Boolean, leftOut: Boolean, objectsRead: Int)
+/** What one union read yields: the rows, which of the two cuts happened, how many objects the read covers, and (newest mode) which one. */
+final case class UnionRows(rows: Vector[JsValue], rowCapCut: Boolean, leftOut: Boolean, objectsRead: Int, newest: Option[NewestObject] = None)
 
 /** What one union read is bounded by: the format layer's caps, the row cap, the heap the kept rows may take, the shared large-read gate, and the
  *  read's own deadline. */
@@ -24,7 +24,8 @@ final case class UnionLimits(
     parquetChild: ParquetChildProcess.Settings
 )
 
-/** HEL-583 D5: reads the selected objects of a prefix or glob source, under ONE large-read permit taken after the listing.
+/** HEL-583 D5: reads the selected objects of a prefix or glob source, under ONE large-read permit taken after the listing. A newest-mode read
+ *  (HEL-587) is a selection of one, so it is pinned, capped, charged and typed exactly as a union read is.
  *
  *  Consecutive objects form a group while there are at most [[MaxGroup]] and their read bounds sum to no more than a single-object read may hold; a
  *  group is fetched concurrently, then parsed in name order and each object's bytes dropped. The outcome is exactly that of reading the objects one by
@@ -43,11 +44,12 @@ object ObjectUnionRead {
       stopped: Boolean
   )
 
-  /** The connection test of a prefix or glob source: list to the first match, check its format and size, then read its metadata. */
+  /** The connection test of a prefix or glob source: list to the first match (or the newest), check its format and size, then read its metadata. */
   def check(
       client: ObjectStoreClient,
       bucket: String,
       matcher: ObjectMatcher,
+      mode: ObjectRefreshMode,
       explicitFormat: Option[String],
       keyReadable: String => Boolean,
       listRefused: String,
@@ -57,7 +59,7 @@ object ObjectUnionRead {
       case Left(err) => Future.successful(Left(err))
       case Right(session) =>
         ObjectSelection
-          .first(session, matcher, explicitFormat, limits.caps, keyReadable, listRefused, limits.ended, limits.timeoutMessage)
+          .first(session, matcher, mode, explicitFormat, limits.caps, keyReadable, listRefused, limits.ended, limits.timeoutMessage)
           .flatMap {
             case Left(err)    => Future.successful(Left(err))
             case Right(first) => session.stat(first.ref).map(_.left.map(readMessage(_, first, limits.caps)))
@@ -68,6 +70,7 @@ object ObjectUnionRead {
       client: ObjectStoreClient,
       bucket: String,
       matcher: ObjectMatcher,
+      mode: ObjectRefreshMode,
       explicitFormat: Option[String],
       keyReadable: String => Boolean,
       listRefused: String,
@@ -78,7 +81,7 @@ object ObjectUnionRead {
       case Left(err) => Future.successful(Left(err))
       case Right(session) =>
         ObjectSelection
-          .select(session, matcher, explicitFormat, limits.caps, keyReadable, listRefused, limits.ended, limits.timeoutMessage)
+          .select(session, matcher, mode, explicitFormat, limits.caps, keyReadable, listRefused, limits.ended, limits.timeoutMessage)
           .flatMap {
             case Left(err) => Future.successful(Left(err))
             case Right(selection) =>
@@ -87,11 +90,18 @@ object ObjectUnionRead {
                 groups(session, selection.objects, start, limits, account).map(_.flatMap { done =>
                   ObjectRowUnion
                     .union(done.objects, limits.caps.maxCells, limits.budgetBytes, done.tally, done.charged, account)
-                    .map(UnionRows(_, done.stopped, selection.leftOut, selection.objects.size))
+                    .left.map(err => if (selection.newest.isDefined) ofNewest(err, limits) else err)
+                    .map(UnionRows(_, done.stopped, selection.leftOut, selection.objects.size, selection.newest))
                 })
               }
           }
     }
+
+  /** The union's two size refusals, reworded for a read of one newest object, where there are no objects to match fewer of. */
+  private def ofNewest(err: String, limits: UnionLimits): String =
+    if (err == MultiObjectMessages.budget(limits.budgetBytes)) MultiObjectMessages.newestBudget(limits.budgetBytes)
+    else if (err == MultiObjectMessages.cells(limits.caps.maxCells)) MultiObjectMessages.newestCells(limits.caps.maxCells)
+    else err
 
   private def bound(o: SelectedObject, caps: Caps): Long = math.min(o.ref.readBound, caps.maxBytes)
 
@@ -141,7 +151,7 @@ object ObjectUnionRead {
         case Right(_) if limits.ended()     => Future.successful(Left(limits.timeoutMessage))
         case Right(bytes) =>
           Future(blocking(ObjectFormatParser.parse(bytes, o.format, limits.caps, limits.parquetChild))).flatMap {
-            case Left(err)   => Future.successful(Left(MultiObjectMessages.at(o.position, err)))
+            case Left(err)   => Future.successful(Left(o.labelled(err)))
             case Right(rows) =>
               keep(o, rows, progress, limits, account) match {
                 case Left(err)   => Future.successful(Left(err))
@@ -157,7 +167,8 @@ object ObjectUnionRead {
     val kept  = rows.take(room)
     val tally = RestRowEstimate.tally(kept)
     val bytes = SourceReadLimits.restRowBytes(tally.rows, tally.values, tally.keys, tally.chars)
-    if (progress.charged + bytes > limits.budgetBytes) Left(MultiObjectMessages.budget(limits.budgetBytes))
+    if (progress.charged + bytes > limits.budgetBytes)
+      Left(if (o.newest) MultiObjectMessages.newestBudget(limits.budgetBytes) else MultiObjectMessages.budget(limits.budgetBytes))
     else if (account != null && !account.charge(bytes)) Left(SourceReadLimits.SourceRowsBusyMessage)
     else
       Right(Progress(progress.objects :+ ObjectRows(o.position, kept), progress.kept + kept.size, progress.tally + tally, progress.charged + bytes,
@@ -167,7 +178,7 @@ object ObjectUnionRead {
   private def readMessage(failure: ObjectFailure, o: SelectedObject, caps: Caps): String = failure match {
     case ObjectFailure.Refused                        => MultiObjectMessages.ReadRefused
     case ObjectFailure.NotFound | ObjectFailure.Changed => MultiObjectMessages.Changed
-    case ObjectFailure.OverCap                        => MultiObjectMessages.at(o.position, ObjectFormatLimits.message(o.format, caps))
+    case ObjectFailure.OverCap                        => o.labelled(ObjectFormatLimits.message(o.format, caps))
     case ObjectFailure.BadListing                     => MultiObjectMessages.BadListing
     case ObjectFailure.Other(message)                 => message
   }

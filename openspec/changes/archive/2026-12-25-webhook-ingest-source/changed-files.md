@@ -178,3 +178,4 @@ One full path per bullet (the squash guard does not expand brace shorthand).
 - `backend/src/main/scala/com/helio/domain/connectors/RestRootSelector.scala`
 - `backend/src/test/scala/com/helio/infrastructure/persistence/V170WebhookIngestNonSuperuserSpec.scala`
 - `e2e/support/hel2034-add-source-suite.ts`
+- `frontend/src/features/sources/hooks/useSourcePreview.ts`
