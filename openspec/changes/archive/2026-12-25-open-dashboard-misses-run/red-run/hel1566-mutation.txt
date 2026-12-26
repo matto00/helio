@@ -1,0 +1,38 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (11.5s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's 
+
+    Error: P bar5 load 0: the entrance dropped back at frame 20 of 180: 30,30,30,30,37,53,69,85,93,103,111,117,122,126,129,131,132,133,133,133,30,30,35,53,69,82,94,103,111,118,123,126,129,131,132,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133,133
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m-1[39m
+    Received: [31m20[39m
+
+      88 |         drop,
+      89 |         `${title} load ${load}: the entrance dropped back at frame ${drop} of ${sample.frames.length}: ${sample.frames.join(",")}`,
+    > 90 |       ).toBe(-1);
+         |         ^
+      91 |     }
+      92 |   }
+      93 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/hel1566-chart-entrance.spec.ts:90:9
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-1566/hel1566-chart-entrance-144-8d32f--5-and-4-rows-like-a-line-s-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-1566/hel1566-chart-entrance-144-8d32f--5-and-4-rows-like-a-line-s-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-1566/hel1566-chart-entrance-144-8d32f--5-and-4-rows-like-a-line-s-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's 

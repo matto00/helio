@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+[count1566] after open, then after each load: 44 72 91 111 130 149
+[count1566] 149 /api requests, max 60s window 149 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 30 GET /api/pipelines/:id/run-events; 24 GET /api/pipelines/:id/runs/latest; 18 GET /api/outputs/:id/assertion-status; 18 GET /api/pipelines/:id; 7 GET /api/auth/me; 6 GET /api/dashboard-folders; 6 GET /api/dashboards; 6 GET /api/dashboard-changes
+  ✓  1 [dev] › e2e/zz-hel2269-1566.spec.ts:12:5 › count (32.6s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (33.3s)

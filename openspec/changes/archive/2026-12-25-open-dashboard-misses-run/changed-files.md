@@ -42,6 +42,13 @@ New rows within 20 s of their run, before and after: 5 pipelines 5 of 5 and 5 of
 - `design.md` Risks — the wider window of the "newest by start time" case, for HEL-2273.
 - `docs/live-draft-preview.md` §13 — the note about the fan-out's header comment now says it was corrected.
 
+## Request budget of `hel1566-chart-entrance` (test only)
+
+CI refused its last reload with a `429` (126 `/api` requests in 60 s, limit 120). Counted with `apiRequestCounter`, seeding included (`red-run/hel1566-count-*.txt`): 143 on main's fan-out, 149 on this branch (in the dev build a reload now requests each stream twice under StrictMode and reads `runs/latest` once less, net +6 over five loads).
+
+- `e2e/hel1566-chart-entrance.spec.ts` — resets the user's rate window before the second load and asserts each side of it: 72 before, 77 after (target 90). Timeouts and entrance assertions unchanged, still five loads. On a backend without the reset route the helper waits 62 s, within the test's 240 s (from `rateWindowReset.ts`, not run here).
+- Run 5 of 5 (`red-run/hel1566-after.txt`). Mounting a bar chart before its width is known (`ChartPanel.tsx`, temporary) turns it red (`red-run/hel1566-mutation.txt`).
+
 ## Task 1.6, `usePipelineRunEvents` (not changed)
 
 Same shape on a first connect: it reads no record (`red-run/probe-editor.txt`), so a run that ends before the stream is accepted leaves its status `null`. The editor opens that stream only for a run the page itself posts, and the POST's own result refreshes previews and run history and closes the stream (`usePipelineRunAndSaveActions.ts`, `usePipelineRunStream.ts`, read, not run), so nothing stays stale.
