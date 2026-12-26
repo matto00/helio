@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.domain.connectors.ConnectorAuthShape
+import com.helio.domain.connectors.{ConnectorAuthShape, SecretDestination}
 import com.helio.domain.model._
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.infrastructure.crypto.TokenHashing
@@ -123,9 +123,12 @@ final class ConnectorCompletionService(
    *  that same holder (bind an arbitrary credential) -- it is not a new oracle, since every
    *  failure mode still collapses to the same [[RefusalError]]. Never returns the credential
    *  itself (there isn't one yet) and never a field this Connector doesn't already expose via
-   *  `ConnectorMeta.config` to its owner. */
-  def describePending(rawToken: String, requestingUser: Option[AuthenticatedUser]): Future[Either[ServiceError, ConnectorAuthShape]] =
-    resolveValidToken(rawToken, requestingUser).map(_.map(c => ConnectorAuthShape.parse(c.config)))
+   *  `ConnectorMeta.config` to its owner.
+   *
+   *  HEL-2274: with the origin of the base URL, so the person asked for the credential sees where it goes; `None` when the
+   *  stored address does not parse. A pending Connector cannot move to another origin, so it still holds at the submit. */
+  def describePending(rawToken: String, requestingUser: Option[AuthenticatedUser]): Future[Either[ServiceError, (ConnectorAuthShape, Option[String])]] =
+    resolveValidToken(rawToken, requestingUser).map(_.map(c => (ConnectorAuthShape.parse(c.config), SecretDestination.printableOrigin(c.baseUrl))))
 
   /** Anonymous completion submission (design.md D5): every failure mode -- unknown/expired/
    *  consumed/superseded token, empty credential, encryption failure, an authenticated

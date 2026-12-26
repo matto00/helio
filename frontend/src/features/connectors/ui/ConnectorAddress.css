@@ -1,0 +1,8 @@
+/* HEL-2274: the edit form and the "Replace credential" dialog quote an address, which has no break points of its own. It wraps
+   rather than widen the dialog. Scoped to these two, because `anywhere` in the shared styles narrows text that shares a row. */
+.edit-connector-form .ui-form-field__hint,
+.edit-connector-form .inline-error,
+.connector-address-dialog .ui-modal__description,
+.connector-address-dialog .inline-error {
+  overflow-wrap: anywhere;
+}

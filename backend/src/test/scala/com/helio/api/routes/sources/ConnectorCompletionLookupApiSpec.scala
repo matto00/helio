@@ -48,16 +48,28 @@ class ConnectorCompletionLookupApiSpec
   }
 
   "POST /api/connectors/completion/lookup" should {
-    "return exactly the auth shape for a live token, never defaultHeaders or credential material" in {
-      val c   = pendingConnector(ownerId, """{"authType":"apiKey","apiKeyName":"X-Key","apiKeyPlacement":"header","defaultHeaders":{"X-Internal-Secret":"hdr-secret-1010"}}""")
+    "return exactly the auth shape and the destination origin for a live token, never defaultHeaders or credential material" in {
+      val c   = pendingConnector(
+        ownerId,
+        """{"authType":"apiKey","apiKeyName":"X-Key","apiKeyPlacement":"header","defaultHeaders":{"X-Internal-Secret":"hdr-secret-1010"}}""",
+        "https://someone:made-up@API.example.test:8443/v1/things?tenant=made-up-tenant"
+      )
       val tok = mintToken(c)
       val (code, body) = statusAndBody(postRaw(LookupPath, lookupBody(tok)))
       code shouldBe 200
       body should not include "hdr-secret-1010"
       body should not include "defaultHeaders"
-      body.parseJson.asJsObject.fields.keySet shouldBe Set("authType", "apiKeyName", "apiKeyPlacement")
+      body.parseJson.asJsObject.fields.keySet shouldBe Set("authType", "apiKeyName", "apiKeyPlacement", "destination")
       body.parseJson.asJsObject.fields("authType") shouldBe JsString("apiKey")
+      body.parseJson.asJsObject.fields("destination") shouldBe JsString("https://api.example.test:8443")
+      Seq("someone", "/v1", "tenant").foreach(part => body should not include part)
       stillPending(c) shouldBe true // a lookup mutates nothing
+    }
+
+    "leave the destination out when the stored address does not parse" in {
+      val (code, body) = statusAndBody(postRaw(LookupPath, lookupBody(mintToken(pendingConnector(ownerId, baseUrl = "not a url")))))
+      code shouldBe 200
+      body.parseJson.asJsObject.fields.keySet shouldBe Set("authType")
     }
 
     "answer unknown, expired, consumed, superseded and never-existed tokens with one byte-identical status and body" in {
@@ -79,6 +91,7 @@ class ConnectorCompletionLookupApiSpec
         answers.map(_._2).distinct should have size 1
       }
       answers.head._2._2 should not include "unknown-"
+      answers.head._2._2 should not include "example.invalid"
     }
 
     "decode the shared seam fixture and answer it with the token-refusal body, not the malformed-body 400" in {
