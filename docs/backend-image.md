@@ -26,8 +26,26 @@ build on its first answer:
   no network request.
 - In CI, `scripts/docker-prepull-base-images.sh` pre-pulls the two base images under the same kind of bound before the build.
 
+## The builder's sbt heap
+
+Every sbt run in the builder stage gets a 4 GB maximum heap (HEL-2278). Without it sbt's runner gives the JVM 1 GB, and
+`assembly` ran out of memory once the backend reached about 1,050 main sources. The value is `heap_max` in
+`scripts/docker-sbt-update.sh`; it needs no build argument, so CD's plain `docker build` gets it, and it does not touch the
+runtime image (whose heap is set by the `Dockerfile`'s `ENTRYPOINT`). The measurement behind it: the compile needs about
+1.4 to 1.9 GB.
+
+The build log shows what the JVM really got (`Heap Max Capacity: 4G`, one or more per sbt step). The CI `docker-image` job checks
+that with `scripts/check-image-build-heap.sh <build log>` and fails when either step shows another value or none, or when
+sbt warns that more than half of a 10 s window went to garbage collection (`were spent in GC`). The second case means the
+heap is getting tight: raise `heap_max` before the build runs out. CD does not run the check.
+
+A layer-cached local rebuild prints no heap lines, so to run the check locally build with `--no-cache` and save the whole
+output (`docker build --no-cache -t helio-backend:local . 2>&1 | tee <log>`).
+
+## Self-tests
+
 Their self-tests (`npm run selftest:docker-sbt-update`, `selftest:docker-install-sbt`, `selftest:docker-prepull-base-images`)
-need no network or docker.
+need no network or docker. The heap check is covered by `selftest:docker-sbt-update`.
 
 ## Boot it
 
