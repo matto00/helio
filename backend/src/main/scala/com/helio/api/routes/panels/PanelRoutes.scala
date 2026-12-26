@@ -1,5 +1,6 @@
 package com.helio.api.routes.panels
 
+import com.helio.api.http.DatasetBody
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{Multipart, StatusCodes}
@@ -20,6 +21,7 @@ import spray.json._
 
 import scala.concurrent.{ExecutionContextExecutor, Future}
 import scala.concurrent.duration.DurationInt
+import scala.util.Try
 
 /** Thin HTTP shell for `/api/panels`. All validation, ACL, and patch
  *  composition lives in [[com.helio.services.PanelService]] (which absorbed
@@ -148,7 +150,7 @@ final class PanelRoutes(
         path(PanelIdSegment / "submit") { panelId =>
           post {
             concat(
-              entity(as[FormSubmitRequest]) { request =>
+              entity(DatasetBody.of[FormSubmitRequest]) { request =>
                 completeSubmit(panelService.submitForm(panelId, request.values.fields, user, submitKey = request.submitKey))
               },
               submitFormMultipartRoute(panelId)
@@ -181,13 +183,16 @@ final class PanelRoutes(
       onSuccess(collectedF) { parts =>
         // HEL-2221: part names are caller-chosen; refuse same-hash ones before `.toMap` builds a hashed map of them.
         if (RequestNameLimits.problem(parts.map(_._1)).isDefined) complete(StatusCodes.BadRequest, ErrorResponse(RequestNameLimits.Message)) else {
-        val valuesJsonOpt = parts.collectFirst { case ("values", data, _) => data.utf8String }
-        val values: Map[String, JsValue] =
-          valuesJsonOpt.map(_.parseJson.asJsObject.fields).getOrElse(Map.empty)
+        // HEL-2270: parsed as the JSON branch parses its body; a part that is not a JSON object is refused the same way, and
+        // nothing of it is logged (a parser's message quotes its input). An absent part is no values.
+        val values: Option[Map[String, JsValue]] = parts.collectFirst { case ("values", data, _) => data } match {
+          case None       => Some(Map.empty)
+          case Some(data) => Try(DatasetBody.parse(data)).toOption.collect { case o: JsObject => o.fields }
+        }
         val files: Map[String, (String, Array[Byte])] = parts.collect {
           case (name, data, Some(filename)) if name != "values" => name -> (filename, data.toArray)
         }.toMap
-        completeSubmit(panelService.submitForm(panelId, values, user, files))
+        values.fold[Route](reject(DatasetBody.notJson))(found => completeSubmit(panelService.submitForm(panelId, found, user, files)))
         }
       }
     }

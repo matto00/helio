@@ -1,0 +1,13 @@
+Each mutation was applied alone to the finished fix and reverted; mutation-<n>-*.txt is that run's whole output.
+
+m1  validateValue skips the storability check           16 failed (DatasetStorableValueRoutesSpec, FormSubmitStorableValueSpec)
+m2  no check of a filled default                         1 failed (route spec, "refuse a fill from a stored default")
+m3  no field-name check                                  3 failed (route spec, UpsertStorableValueSpec)
+m4  no check before a new-source dataset                 3 failed (UpsertStorableValueSpec)
+m5  no kept-cell rejection on a schema change            1 failed (route spec, stored U+FFFF row)
+m6  StoredJson does not escape U+FFFF                    8 failed (route spec, RunStoredCharacterSpec, assistant and authoring specs)
+m7  StoredJson keeps spray's 100-character number limit  6 failed (round-trip, form, route specs)
+m8  no request escape                                    9 failed (route and form specs)
+m9  no kind gate, option printed, one plain parseJson    3 failed (route spec, form spec, StoredJsonParseGuardSpec)
+m10 U+FFFF dropped from the one character rule           1 failed (WebhookIngestBoundsSpec "422": the webhook uses the same rule)
+m11 no finite-double and no zero-exponent bound          2 failed (round-trip, route spec)

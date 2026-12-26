@@ -141,7 +141,7 @@ class AuditEventRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
       action       = row.action,
       resourceType = row.resourceType,
       resourceId   = row.resourceId,
-      metadata     = row.metadata.parseJson,
+      metadata     = StoredJson.parse(row.metadata),
       createdAt    = row.createdAt
     )
 }

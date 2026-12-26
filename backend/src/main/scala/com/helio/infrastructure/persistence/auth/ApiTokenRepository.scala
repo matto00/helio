@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.auth
 
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.domain.model.{ApiToken, ApiTokenId, AuthenticatedUser, UserId}
+import com.helio.domain.model.{ApiToken, ApiTokenId, AuthenticatedUser, StoredJson, UserId}
 import slick.jdbc.PostgresProfile.api._
 import spray.json.DefaultJsonProtocol._
 import spray.json._
@@ -161,7 +161,7 @@ object ApiTokenRepository {
     MappedColumnType.base[String, String](s => s, s => s)
 
   private[infrastructure] def encodeScope(ids: Set[String]): String = ids.toVector.sorted.toJson.compactPrint
-  private[infrastructure] def decodeScope(json: String): Set[String] = json.parseJson.convertTo[Vector[String]].toSet
+  private[infrastructure] def decodeScope(json: String): Set[String] = StoredJson.parse(json).convertTo[Vector[String]].toSet
 
   final case class ApiTokenRow(
       id: UUID,

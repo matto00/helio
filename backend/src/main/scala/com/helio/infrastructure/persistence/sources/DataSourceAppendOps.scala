@@ -54,7 +54,7 @@ private[sources] trait DataSourceAppendOps { self: DataSourceRepository =>
         case None => DBIO.successful(None)
         case Some(schemaCol) =>
           val declaration = schemaCol
-            .map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]])
+            .map(StoredJson.parseDeclaration)
             .getOrElse(Vector.empty)
           for {
             existingRows  <- rowsTable.filter(_.dataSourceId === id.value).sortBy(_.seq).result
@@ -91,7 +91,7 @@ private[sources] trait DataSourceAppendOps { self: DataSourceRepository =>
     val inserted = validatedRows.zipWithIndex.map { case (row, idx) =>
       DatasetRowRow(UUID.randomUUID().toString, id.value, maxExistingSeq + 1 + idx, JsArray(row).compactPrint, updatedAt, updatedAt)
     }
-    val allCells = existingRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements) ++ inserted.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements)
+    val allCells = (existingRows ++ inserted).map(r => StoredJson.parse(r.data).asInstanceOf[JsArray].elements)
     val inferredSchema = declaration.zipWithIndex.map { case (field, i) =>
       val cells = allCells.map(_.lift(i).getOrElse(JsNull))
       SchemaField(field.name, PipelineRowJson.staticColumnRuntimeType(DataFieldType.asString(field.fieldType), cells))
@@ -199,7 +199,7 @@ private[sources] trait DataSourceAppendOps { self: DataSourceRepository =>
       result <- schemaColOpt match {
         case None => DBIO.successful(None)
         case Some(schemaCol) =>
-          val declaration = schemaCol.map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]]).getOrElse(Vector.empty)
+          val declaration = schemaCol.map(StoredJson.parseDeclaration).getOrElse(Vector.empty)
           val existing: DBIO[Option[Either[FormRowBuildFailure, KeyedAppend]]] =
             stamp.filter(_ => lookupFirst).fold[DBIO[Option[Either[FormRowBuildFailure, KeyedAppend]]]](DBIO.successful(None))(lookup)
           existing.flatMap {

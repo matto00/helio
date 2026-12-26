@@ -160,7 +160,7 @@ object OutputInsightRepository {
     val triggerRaw  = r.nextString()
     val statusRaw   = r.nextString()
     val markdown    = r.nextStringOption()
-    val citations   = StoredInsightCitation.fromJsonArray(r.nextString().parseJson(StoredJson.ParserSettings))
+    val citations   = StoredInsightCitation.fromJsonArray(StoredJson.parse(r.nextString()))
     val digest      = r.nextStringOption()
     val model       = r.nextStringOption()
     val inTok       = r.nextIntOption()

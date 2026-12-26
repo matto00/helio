@@ -268,13 +268,13 @@ object DashboardRepository {
   implicit val dashboardAppearanceColumnType: BaseColumnType[DashboardAppearance] =
     MappedColumnType.base[DashboardAppearance, String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[DashboardAppearance]
+      StoredJson.parse(_).convertTo[DashboardAppearance]
     )
 
   implicit val dashboardLayoutColumnType: BaseColumnType[DashboardLayout] =
     MappedColumnType.base[DashboardLayout, String](
       _.toJson.compactPrint,
-      _.parseJson.convertTo[DashboardLayout]
+      StoredJson.parse(_).convertTo[DashboardLayout]
     )
 
   case class DashboardRow(
