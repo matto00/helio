@@ -45,6 +45,22 @@ class IpRateLimitConfigSpec extends AnyWordSpec with Matchers {
     }
   }
 
+  "the webhook budgets (HEL-604, HEL-2271)" should {
+    "default to 600 for token deliveries and 6000 for signed ones, each per 60 s" in {
+      val (cfg, warnings) = load(Map.empty, window = 45)
+      cfg.webhookIngest shouldBe IpLimitPolicy("webhook_ingest", 600, 60, cfg.webhookIngest.message)
+      cfg.webhookSignedIngest shouldBe IpLimitPolicy("webhook_signed_ingest", 6000, 60, cfg.webhookSignedIngest.message)
+      warnings shouldBe empty
+    }
+    "be set apart, and fall back with a warning naming the variable" in {
+      val set = load(Map("WEBHOOK_INGEST_IP_LIMIT" -> "8", "WEBHOOK_SIGNED_INGEST_IP_LIMIT" -> "9"))._1
+      (set.webhookIngest.limit, set.webhookSignedIngest.limit) shouldBe ((8, 9))
+      val (cfg, warnings) = load(Map("WEBHOOK_SIGNED_INGEST_IP_LIMIT" -> "none"))
+      cfg.webhookSignedIngest.limit shouldBe 6000
+      warnings.head should include("WEBHOOK_SIGNED_INGEST_IP_LIMIT")
+    }
+  }
+
   "the variables" should {
     "override each budget" in {
       val (cfg, warnings) = load(

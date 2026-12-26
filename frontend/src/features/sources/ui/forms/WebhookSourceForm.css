@@ -10,3 +10,18 @@
   font-size: var(--text-xs);
   color: var(--app-text-muted);
 }
+
+/* HEL-2271: the shared segmented control is as wide as its labels and cannot shrink, so on a phone the three senders
+   share the width instead: less side padding, and a label wraps before it can pass the control's edge. */
+@media (max-width: 768px) {
+  .webhook-source-form .ui-segmented {
+    display: flex;
+  }
+
+  .webhook-source-form .ui-segmented__option {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 var(--space-2);
+    white-space: normal;
+  }
+}

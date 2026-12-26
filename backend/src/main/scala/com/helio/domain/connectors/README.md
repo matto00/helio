@@ -36,10 +36,20 @@ aborted alone, and the connection is reused only after a response body was read 
 when the request has ended, which after an abort that does not take effect is later than the caller's answer.
 
 **`push`** (HEL-604, the `webhook` kind, "Incoming webhook") fetches nothing: an outside system sends the rows to
-`POST /api/ingest/webhook/:sourceId` with the source's ingest token in `Authorization: Bearer`. There is no egress, so infer,
-connection test, refresh and config edit refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
-can only sign its requests (HMAC) or cannot set a header is not supported. This is not the pipeline-run hook (`/api/hooks/run`),
-which starts a run and takes no data.
+`POST /api/ingest/webhook/:sourceId`, with the source's ingest token in `Authorization: Bearer` or, for a source created for a
+signing service (`config.service`, HEL-2271), that service's signature over the body. There is no egress, so infer,
+connection test, refresh and config edit refuse with fixed text, and a run or preview reads the stored deliveries. This is not
+the pipeline-run hook (`/api/hooks/run`), which starts a run and takes no data.
+
+Signing services are one `WebhookSignatureScheme` each (`services/sources/signing`): GitHub and Stripe. A new one adds an
+object and its registry entry there, a `signingServices.ts` entry in the frontend and its id in
+`schemas/sources/webhook-source-response.schema.json`; the ingest path does not change.
+
+**Replays.** A Stripe delivery is refused when its signed time is more than 5 minutes from now; inside that window a captured
+request can be sent again. GitHub signs no time (and `X-GitHub-Delivery` is outside the signature), so a captured GitHub
+request stays valid until the secret is replaced. Capturing one needs TLS or an endpoint to be broken, and a captured token
+is worse: it signs anything. In `replace` mode a replay puts an old delivery over newer rows. Recognising repeats is not done
+yet (HEL-609).
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.

@@ -10,8 +10,8 @@ import java.time.Instant
 import java.util.UUID
 import scala.concurrent.Future
 
-/** HEL-604: what a token hash resolves to. `config` is the source's stored config text. */
-final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, tokenHash: String, config: String)
+/** HEL-604: an admitted delivery's source, owner and credential. `config` is the source's stored config text. */
+final case class WebhookAdmission(sourceId: DataSourceId, ownerId: UserId, credential: WebhookCredential, config: String)
 
 /** HEL-604: one accepted delivery. `rows` is the compact JSON array of the selected row objects; `schema` is `None` for an empty one, which
  *  keeps the columns the source already has. `id` becomes the stored payload's id, which marks its auto-run arming. */
@@ -44,7 +44,7 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
    *  established (as `ApiTokenRepository.findUserByTokenHash`). The caller's source id is never part of the query. */
   def findWebhookByTokenHash(hash: String): Future[Option[WebhookAdmission]] = {
     implicit val read: GetResult[WebhookAdmission] =
-      GetResult(r => WebhookAdmission(DataSourceId(r.nextString()), UserId(r.nextString()), r.nextString(), r.nextString()))
+      GetResult(r => WebhookAdmission(DataSourceId(r.nextString()), UserId(r.nextString()), WebhookCredential.IngestToken(r.nextString()), r.nextString()))
     ctx.withSystemContext(
       sql"""SELECT t.data_source_id, ds.owner_id::text, t.token_hash, ds.config::text
             FROM webhook_ingest_tokens t JOIN data_sources ds ON ds.id = t.data_source_id
@@ -53,8 +53,8 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
   }
 
   /** Replaces the source's rows (and, unless the delivery is empty, its columns) in ONE transaction under the owner's RLS context. `false`, with
-   *  nothing written, when `tokenHash` is no longer the source's token (rotated or revoked since admission). */
-  def replaceWebhookDelivery(owner: UserId, id: DataSourceId, tokenHash: String, delivery: WebhookDelivery): Future[Boolean] = {
+   *  nothing written, when `credential` is no longer the source's (replaced or removed since admission). */
+  def replaceWebhookDelivery(owner: UserId, id: DataSourceId, credential: WebhookCredential, delivery: WebhookDelivery): Future[Boolean] = {
     val at     = Timestamp.from(delivery.receivedAt)
     val source = table.filter(_.id === id.value)
     val write = for {
@@ -66,7 +66,7 @@ private[sources] trait DataSourceWebhookOps { self: DataSourceRepository =>
                source.map(r => (r.inferredSchema, r.updatedAt)).update((fields, delivery.receivedAt)))
     } yield true
     val action = lockSource(id)
-      .andThen(sqlu"UPDATE webhook_ingest_tokens SET last_used_at = $at WHERE data_source_id = ${id.value} AND token_hash = $tokenHash")
+      .andThen(credential.claim(id.value, at))
       .flatMap(current => if (current == 1) write else DBIO.successful(false))
     ctx.withUserContext(owner.value)(action.transactionally)
   }

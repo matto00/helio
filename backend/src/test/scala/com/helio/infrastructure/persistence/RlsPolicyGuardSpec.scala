@@ -171,6 +171,7 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     // V170 — webhook deliveries and ingest tokens, indirect owner via data_source_id (HEL-604)
     "webhook_payloads" -> None,
     "webhook_ingest_tokens" -> None,
+    "webhook_signing_secrets" -> None,
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,

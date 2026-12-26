@@ -258,7 +258,7 @@ private[api] final class ApiRoutesTree(
                   new PermissionRoutes(permissionService, authenticatedUser).routes,
                   new ShareTokenRoutes(shareTokenService, authenticatedUser).routes,
                   new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit), schemaUnits).routes,
-                  new WebhookTokenRoutes(webhookTokenService, authenticatedUser).routes,
+                  new WebhookTokenRoutes(webhookTokenService, webhookSigningSecretService, authenticatedUser).routes,
                   // HEL-505 (design.md Decision 6): the tighter per-user rate limit is threaded
                   // IN to each route class and applied AFTER its own internal path match, never
                   // wrapped externally around the whole `.routes` value -- an external wrap here

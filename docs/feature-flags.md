@@ -105,11 +105,12 @@ production is the owner's call: `s3Source=owner` first. The e2e backend runs wit
 
 ## Incoming webhook (`webhookSource`, HEL-604)
 
-`webhookSource` gates the Incoming webhook tile, create, ingest token creation and the delivery endpoint. It is off for every tier and needs
-no other setting. Create and token creation answer `403 FEATURE_OFF`; a delivery to a source whose owner has it off gets the endpoint's one
-`401`, the same as a wrong token. Reading stored rows, token status, revoking and deleting keep working. A password reset revokes the
-account's ingest tokens whatever the flag says, so its sources then answer `401` until a new token is created. Turning it on for production is the
-owner's call: `webhookSource=owner` first.
+`webhookSource` gates the Incoming webhook tile, create, ingest token and signing-secret creation and the delivery endpoint. It is off for every
+tier. Signed sources (GitHub, Stripe, HEL-2271) also need `CONNECTOR_MASTER_KEY` and `CONNECTOR_MASTER_KEY_ID`; without them signed deliveries
+and secret creation answer `503`. Create, token creation and secret creation answer `403 FEATURE_OFF`; a delivery to a source whose owner has it
+off gets the endpoint's one `401`, the same as a wrong token or signature. Reading stored rows, status, revoking and deleting keep working. A
+password reset revokes the account's ingest tokens and signing secrets whatever the flag says, so its sources then answer `401` until they are
+created again. Turning it on for production is the owner's call: `webhookSource=owner` first.
 
 ## Google BigQuery (`bigquerySource`, HEL-2252)
 

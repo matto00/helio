@@ -127,3 +127,9 @@ or a dashboard deleted mid-request maps to that route's existing 404, and a call
 maps to `Dashboard not found` (what admission answers them today). Legitimate, not an oracle: the 403 is reached only
 for a caller who already holds a named viewer grant, i.e. who already sees the dashboard, and every other case is the
 same 404 an absent resource gets.
+
+## I. HEL-2271 note (2026-12-26)
+
+New producer `WebhookSigningSecretService.scala -> 1`: setting and removing a webhook source's signing secret refuse a
+personal access token (`This needs a signed-in session, not an access token`) before any source is looked up, so the
+answer depends only on the caller's credential type and names no resource. Legitimate, as the ingest-token service's is.

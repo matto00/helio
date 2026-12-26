@@ -13,7 +13,8 @@ import com.helio.services.auth.AiPipelineQuotaGate
 import com.helio.services.panels.{AutoLayoutService, OutputControlsValidator, PanelCapabilityService, PanelService}
 import com.helio.services.firstrun.FirstRunDashboardService
 import com.helio.services.proposals.{CombinedProposalService, DashboardProposalService}
-import com.helio.services.sources.{DataSourceService, SourceSampleService, SourceService, WebhookIngestService, WebhookIngestSettings, WebhookIngestTokenService}
+import com.helio.services.sources.{DataSourceService, SourceSampleService, SourceService, WebhookIngestService, WebhookIngestSettings, WebhookIngestTokenService, WebhookSignedIngestService, WebhookSigningSecretService}
+import com.helio.services.sources.signing.UnverifiedBodyPool
 import com.helio.api.routes.sources.WebhookIngestRoutes
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider}
 import com.helio.infrastructure.persistence.sources.ConnectorRepository
@@ -137,9 +138,17 @@ private[api] final class ApiRoutesPipelineWiring(
     core.autoRunTriggerServiceOpt.foreach(_.deliveries.delivered(sourceId, ownerId, payloadId, () => Instant.now()))
     webhookSettings.afterDeliveryCommitted(sourceId, ownerId, payloadId)
   })
+  private val webhookIngestService = new WebhookIngestService(dataSourceRepo, core.featureGate, armingWebhookSettings)
+  // HEL-2271: deliveries signed by a service, and the owner's signing secrets, under the same master keys as other stored credentials.
+  private val webhookMasterKeys = Option(webhookSettings.masterKeys).getOrElse(new EnvMasterKeyProvider())
   private[api] val webhookIngestRoutes = new WebhookIngestRoutes(
-    new WebhookIngestService(dataSourceRepo, core.featureGate, armingWebhookSettings), clientIpLimiter, clientIp.config.webhookIngest)
+    webhookIngestService,
+    new WebhookSignedIngestService(dataSourceRepo, core.featureGate, webhookIngestService, webhookMasterKeys,
+      Option(webhookSettings.unverified).getOrElse(UnverifiedBodyPool.shared)),
+    clientIpLimiter, clientIp.config.webhookIngest, clientIp.config.webhookSignedIngest)
   private[api] val webhookTokenService = new WebhookIngestTokenService(dataSourceRepo, core.featureGate, auditService)
+  private[api] val webhookSigningSecretService = new WebhookSigningSecretService(dataSourceRepo,
+    new ConnectorCredentialRepository(dbContext, new EncryptedSecretBackend(webhookMasterKeys)), core.featureGate, auditService)
   // HEL-904 task 4.1: `DataTypeService`/`DataTypeRoutes` deleted outright —
   // DataTypes no longer exist.
   // HEL-365: builds the panel-capabilities report from Outputs/node

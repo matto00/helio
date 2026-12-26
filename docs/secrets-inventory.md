@@ -119,7 +119,21 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
   There is no operator step and no environment variable.
 - **Password reset**: revokes every webhook ingest token of the account. Deliveries then get `401` until the owner creates a new token and
   gives it to the sender; the stored rows are kept.
-- **Not supported**: a sender that can only sign its requests (HMAC) or cannot set the `Authorization` header.
+- **Senders that sign instead**: a source created for GitHub or Stripe takes a signing secret (below) and no token. Other
+  signing services, and senders that can do neither, are not supported.
+
+## Webhook signing secrets (stored by Helio, not a deploy secret)
+
+- **What it is**: the HMAC key a signing service and Helio share for one webhook source (HEL-2271). For GitHub, Helio creates
+  it (`helio_whs_` plus 32 random bytes) and shows it once; for Stripe, the owner pastes the endpoint's `whsec_...` value.
+  Anyone who holds it can write that source's rows.
+- **Where it lives**: encrypted, as a `connector_credentials` row named `webhook:<sourceId>`, linked by
+  `webhook_signing_secrets` (RLS by the source's owner). No route answers it again, and it is in no log or audit row.
+- **How to rotate**: the source's owner creates or pastes a new one (the old one stops at once) or removes it, with a
+  signed-in session. Stripe signs with both secrets for up to 7 days after a roll, so pasting the new one inside that time
+  loses nothing; GitHub signs with one, so paste it straight away and redeliver what failed. A master-key rotation
+  re-wraps these rows with the other stored credentials.
+- **Password reset**: deletes every signing secret of the account, with the ingest tokens.
 
 ## `CONNECTOR_MASTER_KEY`
 

@@ -90,6 +90,8 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
         locks.choose(LockSite.SourceDeleteSourceRow, owned.map(_.id).forUpdate.result.map(_ => ()), DBIO.successful(())) andThen
           PanelRowLocks.lockForDeletion(dataSources = Seq(sid)) andThen
           locks.lockPipelinesRootedOn(LockSite.SourceDelete, Nil, Seq(sid)) andThen
+          // HEL-2271: a signing secret is found through the source's link row, so it goes BEFORE the source does.
+          WebhookSigningSecretDeletion.ofSource(sid) andThen
           owned.delete.flatMap(n => deleteSourceCredential(n, sourceType, config))
     }
     ctx.withUserContext(user.id.value)(action.transactionally).map(_ > 0)

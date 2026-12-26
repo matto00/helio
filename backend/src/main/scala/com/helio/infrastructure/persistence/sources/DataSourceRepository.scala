@@ -33,7 +33,8 @@ class DataSourceRepository(
     with DataSourceAppendOps
     with DataSourceRowOps
     with DataSourceSchemaOps
-    with DataSourceWebhookOps {
+    with DataSourceWebhookOps
+    with DataSourceWebhookSigningOps {
 
   import DataSourceRepository._
 

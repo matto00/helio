@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
+import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookLastResultResponse, WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, WebhookSource}
 import com.helio.infrastructure.crypto.TokenHashing
@@ -29,15 +29,22 @@ final class WebhookIngestTokenService(
 
   private val SessionRequired = ServiceError.Forbidden("This needs a signed-in session, not an access token")
   private val notFound        = ServiceError.NotFound("Data source not found")
+  private val TakesSecret     = ServiceError.BadRequest("This source takes a signing secret, not an ingest token")
 
   private def audit(action: String, id: DataSourceId, user: AuthenticatedUser): Unit =
     if (auditService != null)
       auditService.record(Some(user.id), user.tokenId, user.source, action, "data_source", Some(id.value), JsObject.empty)
 
-  private def owned[A](id: DataSourceId, user: AuthenticatedUser)(body: => Future[Either[ServiceError, A]]): Future[Either[ServiceError, A]] =
+  private def owned[A](id: DataSourceId, user: AuthenticatedUser)(body: WebhookSource => Future[Either[ServiceError, A]]): Future[Either[ServiceError, A]] =
     dataSourceRepo.findByIdOwned(id, user).flatMap {
-      case Some(_: WebhookSource) => body
-      case _                      => Future.successful(Left(notFound))
+      case Some(source: WebhookSource) => body(source)
+      case _                           => Future.successful(Left(notFound))
+    }
+
+  /** HEL-2271: an owned source that takes a token; one of a signing service takes a secret instead. */
+  private def tokenSource[A](id: DataSourceId, user: AuthenticatedUser)(body: => Future[Either[ServiceError, A]]): Future[Either[ServiceError, A]] =
+    owned(id, user) { source =>
+      if (source.config.service.isDefined) Future.successful(Left(TakesSecret)) else body
     }
 
   private def newToken(): String = {
@@ -52,7 +59,7 @@ final class WebhookIngestTokenService(
       featureGate.require(FeatureFlags.WebhookSource, user.id, AuthRefusal.WebhookSourceOff).flatMap {
         case Left(refusal) => Future.successful(Left(refusal))
         case Right(()) =>
-          owned(id, user) {
+          tokenSource(id, user) {
             val token = newToken()
             val now   = Instant.now().truncatedTo(ChronoUnit.MICROS)
             sessionTokenHash
@@ -70,22 +77,40 @@ final class WebhookIngestTokenService(
           }
       }
 
+  /** The state of either kind of credential: a signed source's (HEL-2271) also says what became of its last verified delivery. */
   def status(id: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, WebhookTokenStatusResponse]] =
-    owned(id, user) {
-      dataSourceRepo.webhookTokenStatus(user, id).map { case (token, delivery) =>
-        Right(WebhookTokenStatusResponse(
-          active = token.isDefined,
-          createdAt = token.map(_.createdAt.toString),
-          lastUsedAt = token.flatMap(_.lastUsedAt).map(_.toString),
-          lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount))
-        ))
+    owned(id, user) { source =>
+      dataSourceRepo.webhookTokenStatus(user, id).flatMap { case (token, delivery) =>
+        val lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount))
+        if (source.config.service.isEmpty)
+          Future.successful(Right(WebhookTokenStatusResponse(
+            active = token.isDefined,
+            createdAt = token.map(_.createdAt.toString),
+            lastUsedAt = token.flatMap(_.lastUsedAt).map(_.toString),
+            lastDelivery = lastDelivery
+          )))
+        else
+          dataSourceRepo.webhookSigningStatus(user, id).map { secret =>
+            Right(WebhookTokenStatusResponse(
+              active = secret.isDefined,
+              createdAt = secret.map(_.createdAt.toString),
+              lastUsedAt = secret.flatMap(_.lastUsedAt).map(_.toString),
+              lastDelivery = lastDelivery,
+              lastResult = for {
+                s      <- secret
+                result <- s.lastResult
+                at     <- s.lastResultAt
+              } yield WebhookLastResultResponse(result, at.toString, s.lastRefusal),
+              lastLimitedAt = secret.flatMap(_.lastLimitedAt).map(_.toString)
+            ))
+          }
       }
     }
 
   def revoke(id: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, Unit]] =
     if (user.tokenId.isDefined) Future.successful(Left(SessionRequired))
     else
-      owned(id, user) {
+      tokenSource(id, user) {
         dataSourceRepo.revokeWebhookToken(user, id).map { _ =>
           audit("data_source.ingest_token.revoke", id, user)
           Right(())

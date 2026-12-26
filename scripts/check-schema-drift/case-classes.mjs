@@ -78,6 +78,8 @@ const SKIP = new Set([
   "BigQuerySourceResponse", // wire object also carries the `type` discriminator, injected by `dataSourceResponseFormat.write`, so the
   "S3SourceResponse", // HEL-568: same as the three below (the `type` discriminator is injected by the write).
   "WebhookSourceResponse", // HEL-604: likewise.
+  "WebhookSigningSecretRequest", // HEL-2271: read from raw text so that no parse failure can quote the secret, so no case class exists;
+  // WebhookSigningSecretSpec proves the refusals and the response's schema is checked by WebhookSchemaSeamSpec's signed case.
   "GcsSourceResponse", // schema has one property the case class lacks; they were unchecked while inside the skipped DataSourceResponse.
 ]);
 

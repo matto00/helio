@@ -67,6 +67,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `pipeline_runs.triggered_by_token_id`                       | `api_tokens(id)`, `ON DELETE SET NULL`            | The user's tokens cascade away; the run keeps its row with the token id cleared.                                                                                                                         |
 | `connectors.credential_id`                                  | `connector_credentials(id)`, `ON DELETE RESTRICT` | Both `connectors` and `connector_credentials` cascade from `users`. RESTRICT is checked immediately rather than at end of statement, so the outcome depends on which RI trigger fires first (see below). |
 | `google_sheets_grants.refresh_credential_id`                | `connector_credentials(id)`, `ON DELETE CASCADE`  | The grant goes with its refresh credential, and with the user directly (HEL-492); `access_credential_id` is `ON DELETE SET NULL`.                                                                        |
+| `webhook_signing_secrets.credential_id`                     | `connector_credentials(id)`, `ON DELETE CASCADE`  | The link goes with its secret, and with its source. The application deletes the credential before a source row goes (HEL-2271).                                                                          |
 | `audit_events.actor_user_id`, `audit_events.actor_token_id` | none (V91)                                        | Rows are kept. See "Permanent audit residue".                                                                                                                                                            |
 | `dashboards.created_by`, `panels.created_by`                | none, TEXT provenance                             | Left as-is.                                                                                                                                                                                              |
 | `connectors.completed_by`                                   | none, TEXT principal (V103)                       | Left as-is.                                                                                                                                                                                              |
@@ -74,7 +75,8 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 ## What deleting a user now reaches
 
 Since V119 (HEL-1347), `DELETE FROM users` cascades into `data_sources` (and from there `dataset_rows`,
-`webhook_payloads`, `webhook_ingest_tokens` (V170, HEL-604: neither names a user) and `pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
+`webhook_payloads`, `webhook_ingest_tokens` (V170, HEL-604: neither names a user), `webhook_signing_secrets` (V173, HEL-2271: names no user; its
+`credential_id` cascades from `connector_credentials`, which cascades from `users`) and `pipeline_roots`) and `image_uploads`. A `pipeline_roots` delete cascades further: `pipeline_steps`, `outputs` and
 `binary_refs` (all via `root_id`), and from `outputs` to `panels`, `alert_rules`, `alert_events` and
 `output_snapshot_history`. Only a lane's first step carries `root_id`; later steps hang off it through
 `pipeline_steps.parent_step_id`, which is `NO ACTION`.
