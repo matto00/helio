@@ -21,6 +21,12 @@
 # records the winning list, because coursier's cache is keyed by URL and `assembly` (which makes no network request,
 # probe D0.5) must see the same list.
 #
+# Heap (HEL-2278): without an -Xmx the sbt runner gives the JVM 1 GB, and `assembly` ran out of it. Every sbt run here
+# gets `heap_max`, chosen from a measurement (openspec change raise-image-build-sbt-heap: the compile needs about
+# 1.4 to 1.9 GB; the runner has 16 GB). Any -Xmx stops the runner adding ALL its memory defaults, so -Xms and the 4 MB
+# thread stack are repeated. They go before the caller's SBT_OPTS, so a caller's own -Xmx wins. `-Xlog:gc+init` prints
+# the maximum the JVM really got (`Heap Max Capacity`), which scripts/check-image-build-heap.sh reads from the CI log.
+#
 # Test-only overrides (scripts/docker-sbt-update.selftest.sh sets them; the image build sets none of them):
 # SBT_UPDATE_SBT, SBT_UPDATE_ATTEMPTS, SBT_UPDATE_BACKOFF_BASE, SBT_UPDATE_ATTEMPT_BOUND, SBT_UPDATE_KILL_AFTER,
 # SBT_UPDATE_SLEEP, SBT_UPDATE_REPO_DIR, SBT_UPDATE_STATE, SBT_UPDATE_LAUNCHER_MARKER.
@@ -38,10 +44,13 @@ state_file="${SBT_UPDATE_STATE:-/root/.cache/helio-sbt-active-repositories}"
 launcher_marker="${SBT_UPDATE_LAUNCHER_MARKER:-/root/.cache/sbt/boot/sbt-launch}"
 connect_ms=15000
 read_ms=30000
+# scripts/check-image-build-heap.sh reads the next line: keep it `heap_max=<number><unit>`, with nothing after it
+heap_max=4g
+jvm_opts="-Xms1024m -Xmx$heap_max -Xss4M -Xlog:gc+init:stdout"
 base_opts="${SBT_OPTS:-}" # whatever the caller already set; each attempt's own flags are added to this, never to the last attempt's
 
 sbt_opts_for() {
-  printf '%s' "-Dsbt.repository.config=$1 -Dsbt.override.build.repos=true -Dsun.net.client.defaultConnectTimeout=$connect_ms -Dsun.net.client.defaultReadTimeout=$read_ms $base_opts"
+  printf '%s' "$jvm_opts -Dsbt.repository.config=$1 -Dsbt.override.build.repos=true -Dsun.net.client.defaultConnectTimeout=$connect_ms -Dsun.net.client.defaultReadTimeout=$read_ms $base_opts"
 }
 
 if [ "$mode" = "assembly" ]; then
@@ -51,6 +60,8 @@ if [ "$mode" = "assembly" ]; then
   fi
   SBT_OPTS="$(sbt_opts_for "$(cat "$state_file")")"
   export SBT_OPTS
+  # check-image-build-heap.sh tells the two sbt steps' log lines apart by this: `update` alone prints two heap lines
+  echo "docker-sbt-update: starting assembly"
   exec "$sbt_cmd" --server -batch assembly
 fi
 if [ "$mode" != "update" ]; then

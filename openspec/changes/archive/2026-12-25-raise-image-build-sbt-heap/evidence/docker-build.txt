@@ -1,0 +1,13 @@
+# Extract of the whole output of: nice -n 19 docker build --cpuset-cpus 0,1 -t hel2278-after:local <worktree>  (no build argument)
+# grep -nE 'Heap Max Capacity|docker-sbt-update: |^Step 1[24]/|\[success\]|^Successfully' ; then grep -c 'were spent in GC'
+34:Step 12/23 : RUN cd backend && /usr/local/bin/docker-sbt-update.sh
+46:[0.003s][info][gc,init] Heap Max Capacity: 4G
+62:[0.003s][info][gc,init] Heap Max Capacity: 4G
+153:[success] elapsed time: 12 s, cache 0%, 2 onsite tasks
+158:Step 14/23 : RUN cd backend && /usr/local/bin/docker-sbt-update.sh assembly
+160:docker-sbt-update: starting assembly
+171:[0.004s][info][gc,init] Heap Max Capacity: 4G
+304:[success] elapsed time: 95 s (0:01:35.0), cache 29%, 5 disk cache hits, 12 onsite tasks
+333:Successfully built 552a13725881
+334:Successfully tagged hel2278-after:local
+GC warning count: 0

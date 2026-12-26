@@ -1096,7 +1096,8 @@ jobs:
     # HEL-2142 D4, worst case with EVERY bound hit (all sequential), each `timeout` counting its 5 s --kill-after grace:
     # base-image pre-pull 2 images x (3 x (45 s + 5 s) + 5 s + 10 s) = 330 s; build = sbt install 186 s
     # (docker-install-sbt.sh: 3 x (15 s connect, 60 s total) + 2 s + 4 s) + dependency resolution 585 s
-    # (docker-sbt-update.sh: 3 x (180 s + 5 s) + 10 s + 20 s) + assembly 180 s (no network; measured 108-143 s in CI)
+    # (docker-sbt-update.sh: 3 x (180 s + 5 s) + 10 s + 20 s) + assembly 180 s (no network; measured 168 s and 195 s in CI
+    # under sbt's default 1 GB heap, mostly GC, which HEL-2278 raised; about 90 s locally at 4 GB on 2 CPUs)
     # + copies/export 30 s = 981 s; HEL-578's Parquet read check adds 2 x (60 s + 5 s) = 130 s; job set-up/report/clean-up
     # 40 s. Total 1481 s; +60 s required headroom = 1541 s, so 28 min (1680 s, 199 s headroom). The step clamps below
     # (6 + 17 + 3 min = 1560 s) plus the 40 s set-up allowance (1600 s) also fit inside 1680 s. Healthy runs are about 230 s,
@@ -1117,7 +1118,14 @@ jobs:
       # locally) whatever the Dockerfile's own bounds do.
       - name: Build image
         timeout-minutes: 17
-        run: docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} .
+        # `pipefail` keeps a failed build failing this step through `tee`; `2>&1` because BuildKit writes to stderr.
+        run: |
+          set -o pipefail
+          docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} . 2>&1 | tee "$RUNNER_TEMP/docker-build.log"
+      # HEL-2278: fails when the builder's sbt heap did not take effect or sbt reports it is getting tight. CI only, so it
+      # can never block a release that builds (cd-backend.yml does not run it).
+      - name: Check the image build's sbt heap
+        run: bash scripts/check-image-build-heap.sh "$RUNNER_TEMP/docker-build.log"
       # HEL-578: the Parquet child JVM runs snappy and zstd natively, which depend on musl: no other test can see a codec that
       # fails only in this Alpine image (an older snappy-java did). `ParquetReadCheck` reads the object from stdin with every
       # default (the class path too) and prints only `rows=N` or the curated message, so a child that cannot start turns this red.

@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Self-test for scripts/docker-sbt-update.sh (HEL-2142). No network: a stub `sbt` stands in for the real one and a
-# stub `sleep` records the backoff it was asked for. Usage: docker-sbt-update.selftest.sh [script-under-test]
-# The optional argument lets a mutated copy of the script be run to prove each guard can go red
-# (openspec/changes/harden-docker-sbt-dependency-fetch/evidence/mutations.txt).
+# Self-test for scripts/docker-sbt-update.sh (HEL-2142) and scripts/check-image-build-heap.sh (HEL-2278). No network: a
+# stub `sbt` stands in for the real one and a stub `sleep` records the backoff it was asked for.
+# Usage: docker-sbt-update.selftest.sh [script-under-test [heap-check-under-test [ci-workflow-under-test]]]
+# The optional arguments let mutated copies be run to prove each guard can go red (the `evidence/mutations.txt` of the
+# OpenSpec changes harden-docker-sbt-dependency-fetch and raise-image-build-sbt-heap).
 set -uo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd "$here/.." && pwd)"
 target="${1:-$here/docker-sbt-update.sh}"
+heap_check="${2:-$here/check-image-build-heap.sh}"
+workflow="${3:-$repo/.github/workflows/ci.yml}"
 tmp="$(mktemp -d)"
 child_pid_file="$tmp/hang-child.pid"
 cleanup() {
@@ -170,6 +173,69 @@ check "Dockerfile resolves with docker-sbt-update.sh" grep -q 'RUN cd backend &&
 check "Dockerfile assembles with docker-sbt-update.sh assembly" grep -q 'docker-sbt-update.sh assembly' "$dockerfile"
 check "Dockerfile copies both repository lists" bash -c 'grep -q "docker-sbt-repositories.txt" "$1" && grep -q "docker-sbt-repositories-mirror-only.txt" "$1"' _ "$dockerfile"
 check "Dockerfile has no inline unbounded 'sbt --server -batch update'" bash -c '! grep -v "^#" "$1" | grep -q "sbt --server -batch update"' _ "$dockerfile"
+
+# --- the builder's sbt heap (HEL-2278) ------------------------------------------
+heap_flags="-Xms1024m -Xmx4g -Xss4M -Xlog:gc+init:stdout"
+last_xmx() { grep -o -- '-Xmx[^ ]*' <<<"$1" | tail -1; }
+check "update mode sets the heap, stack size and heap log" contains "$(head -1 "$tmp/run-ok/opts")" "$heap_flags"
+check "assembly mode sets the heap, stack size and heap log" contains "$(head -1 "$tmp/run-assembly/opts")" "$heap_flags"
+run_update caller-xmx update SBT_OPTS=-Xmx2g
+check "update mode: a caller's own -Xmx comes last, so it wins" test "$(last_xmx "$(head -1 "$dir/opts")")" = "-Xmx2g"
+: >"$dir/opts"
+asm_out="$(env SBT_OPTS=-Xmx2g SBT_UPDATE_SBT="$tmp/stubs/sbt" SBT_UPDATE_STATE="$dir/state" STUB_COUNT="$dir/count" \
+  STUB_ARGS="$dir/args" STUB_OPTS="$dir/opts" STUB_LISTS="$dir/lists" bash "$target" assembly 2>&1)"
+check "assembly mode: a caller's own -Xmx comes last, so it wins" test "$(last_xmx "$(head -1 "$dir/opts")")" = "-Xmx2g"
+check "assembly mode marks where its log lines start" test "$(head -1 <<<"$asm_out")" = "docker-sbt-update: starting assembly"
+
+# --- the check on the image build's log ------------------------------------------
+good='[0.003s][info][gc,init] Heap Max Capacity: 4G'
+prefixed='#21 3.514 [0.003s][info][gc,init] Heap Max Capacity: 4G' # BuildKit prefixes every line
+# the real line of the failed docker-image job 160413760433
+gc_warning='#21 65.08 [warn] In the last 10 seconds, 5.170 CPU seconds (53.6%) of GC pause were spent in GC. [Heap: 0.04GB free of 1.00GB, max 1.00GB] Consider increasing the JVM heap using `-Xmx` or try a different collector, e.g. `-XX:+UseG1GC`, for better performance.'
+run_check() { # run_check <name> <script-with-the-heap> [log line ...]: sets $rc and $out
+  local name="$1" source_script="$2"
+  shift 2
+  printf '%s\n' "$@" >"$tmp/log-$name"
+  out="$(bash "$heap_check" "$tmp/log-$name" "$source_script" 2>&1)"
+  rc=$?
+}
+rejects() { test "$rc" -eq 1 && contains "$out" "$1"; } # exit 1 AND the named reason, so a crash is not a rejection
+
+marker='#21 0.2 docker-sbt-update: starting assembly' # printed by assembly mode: update's lines are before it
+
+run_check ok "$target" "$good" "$marker" "$prefixed"
+check "heap check passes with a 4G line in each sbt step and no GC warning" test "$rc" -eq 0
+run_check gc "$target" "$good" "$marker" "$prefixed" "$gc_warning"
+check "heap check fails on sbt's GC warning" rejects "spent more than half"
+check "heap check says which file and setting to raise" contains "$out" "raise heap_max in scripts/docker-sbt-update.sh"
+# `update` starts two JVMs on a cold boot, so two lines do not show that `assembly` got the heap
+run_check noasm "$target" "$good" "$prefixed" "$marker"
+check "heap check fails when only the update step shows its heap" rejects "the assembly step shows no"
+run_check noupdate "$target" "$marker" "$good" "$prefixed"
+check "heap check fails when only the assembly step shows its heap" rejects "the update step shows no"
+run_check nomarker "$target" "$good" "$prefixed"
+check "heap check fails when it cannot tell the sbt steps apart" rejects "no 'docker-sbt-update: starting assembly' line"
+run_check small "$target" "$good" "$marker" '#21 2.1 [0.003s][info][gc,init] Heap Max Capacity: 1G'
+check "heap check fails when any sbt step got another heap" rejects "got a maximum heap of 1G, not 4G"
+sed 's/^heap_max=.*/heap_max=6g/' "$target" >"$tmp/update-6g.sh"
+run_check raised "$tmp/update-6g.sh" "${good/4G/6G}" "$marker" "${prefixed/4G/6G}"
+check "heap check reads the expected heap from the script" test "$rc" -eq 0
+grep -v '^heap_max=' "$target" >"$tmp/update-noheap.sh"
+run_check noheap "$tmp/update-noheap.sh" "$good" "$marker" "$prefixed"
+check "heap check fails when it cannot read the configured heap" rejects "cannot read heap_max"
+out="$(bash "$heap_check" "$tmp/no-such-log" "$target" 2>&1)"
+rc=$?
+check "heap check fails when the log is missing" rejects "cannot read the build log"
+
+# --- the CI docker-image job runs the check ---------------------------------------
+job="$(awk '/^  [A-Za-z0-9_-]+:$/ { in_job = ($1 == "docker-image:") } in_job' "$workflow" | grep -v '^ *#')"
+step() { awk -v name="$1" '/^      - / { in_step = index($0, "- name: " name) > 0 } in_step' <<<"$job"; }
+build_step="$(step "Build image")"
+check_step="$(step "Check the image build's sbt heap")"
+check "CI build step sets pipefail before docker build" bash -c 'p=$(grep -n "set -o pipefail" <<<"$1" | head -1 | cut -d: -f1); b=$(grep -n "docker build " <<<"$1" | head -1 | cut -d: -f1); [ -n "$p" ] && [ -n "$b" ] && [ "$p" -lt "$b" ]' _ "$build_step"
+check "CI build step saves stdout and stderr with tee" grep -qE 'docker build .* 2>&1 \| tee "\$RUNNER_TEMP/docker-build\.log"$' <<<"$build_step"
+check "CI checks the saved build log" grep -qE 'run: bash scripts/check-image-build-heap\.sh "\$RUNNER_TEMP/docker-build\.log"$' <<<"$check_step"
+check "CI heap check step cannot be skipped or ignored" bash -c '[ -n "$1" ] && ! grep -qE "^ +(if|continue-on-error):" <<<"$1"' _ "$check_step"
 
 echo
 if [ "$fails" -eq 0 ]; then
