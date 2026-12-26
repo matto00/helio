@@ -1,0 +1,16 @@
+
+Running 3 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269l-o3-0-1798238202004-48730@example.test
+[probeLarge] outputs=3 offset=0 run=8233ms new rows shown requests=1978:rows 2218:runs/latest 2320:run-events 2398:runs/latest 8230:run-events 8315:rows 8321:runs/latest
+  ✓  1 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run (27.2s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-1500-1798238228847-64801@example.test
+[probeLarge] outputs=3 offset=1500 run=7153ms new rows shown requests=3057:rows 3274:runs/latest 3375:run-events 3431:runs/latest 7150:run-events 7226:rows 7233:runs/latest
+  ✓  2 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run (24.8s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-3000-1798238253607-19798@example.test
+[probeLarge] outputs=3 offset=3000 run=6906ms new rows shown requests=4631:rows 4755:runs/latest 4888:run-events 4956:runs/latest 6904:run-events 6968:rows 6973:runs/latest
+  ✓  3 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run (24.3s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+  3 passed (1.3m)

@@ -1,0 +1,74 @@
+FAIL src/features/panels/services/pipelineRunFanout.besideStream.test.ts
+  ● a live event reaches the listeners while the comparison never answers
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      56 |   await settle();
+      57 |
+    > 58 |   expect(told).toHaveBeenCalledTimes(1);
+         |                ^
+      59 | });
+      60 |
+      61 | describe("a comparison that answers after its stream ended changes nothing", () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.besideStream.test.ts:58:16)
+
+  ● a comparison that answers after its stream ended changes nothing › after a terminal event
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      64 |     server.lastStream().push("succeeded", "r2");
+      65 |     await settle();
+    > 66 |     expect(server.heldReads[0].signal?.aborted).toBe(true);
+         |                                                 ^
+      67 |
+      68 |     await answerLate();
+      69 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.besideStream.test.ts:66:49)
+
+  ● a comparison that answers after its stream ended changes nothing › after a drop and a reconnect
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      76 |     server.lastStream()[end]();
+      77 |     await settle();
+    > 78 |     expect(server.heldReads[0].signal?.aborted).toBe(true);
+         |                                                 ^
+      79 |     await advance(1_000);
+      80 |     server.lastStream().accept();
+      81 |     await settle();
+
+      at src/features/panels/services/pipelineRunFanout.besideStream.test.ts:78:49
+
+  ● a comparison that answers after its stream ended changes nothing › after a close and a reconnect
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      76 |     server.lastStream()[end]();
+      77 |     await settle();
+    > 78 |     expect(server.heldReads[0].signal?.aborted).toBe(true);
+         |                                                 ^
+      79 |     await advance(1_000);
+      80 |     server.lastStream().accept();
+      81 |     await settle();
+
+      at src/features/panels/services/pipelineRunFanout.besideStream.test.ts:78:49
+
+Test Suites: 1 failed, 1 total
+Tests:       4 failed, 1 passed, 5 total
+Snapshots:   0 total
+Time:        3.622 s
+Ran all test suites matching pipelineRunFanout.besideStream.

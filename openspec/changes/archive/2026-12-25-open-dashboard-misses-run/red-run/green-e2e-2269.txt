@@ -1,0 +1,11 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269-first-1798236003678-78810@example.test
+[HEL-1300 e2e] throwaway user: hel2269-return-1798236003687-75828@example.test
+  ✓  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.9s)
+  ✓  2 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:104:5 › return: a run that ends before the stream reopens reaches the dashboard (9.2s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (9.9s)

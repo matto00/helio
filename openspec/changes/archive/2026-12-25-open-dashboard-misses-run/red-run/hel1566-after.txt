@@ -1,0 +1,17 @@
+
+Running 5 tests using 1 worker
+
+[HEL-1566 api] before the reset 72, after it 77
+  ✓  1 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (34.9s)
+[HEL-1566 api] before the reset 72, after it 77
+  ✓  2 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (30.7s)
+[HEL-1566 api] before the reset 72, after it 77
+  ✓  3 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (31.6s)
+[HEL-1566 api] before the reset 72, after it 77
+  ✓  4 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (33.2s)
+[HEL-1566 api] before the reset 72, after it 77
+  ✓  5 [dev] › e2e/hel1566-chart-entrance.spec.ts:36:5 › 1440x720: a bar chart's entrance plays once per load at 5 and 4 rows, like a line's (31.4s)
+userCleanup: removed 0 of 5 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 5 recorded throwaway user(s)
+
+  5 passed (2.7m)

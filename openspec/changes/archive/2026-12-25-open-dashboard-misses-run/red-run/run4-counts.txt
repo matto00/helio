@@ -1,0 +1,254 @@
+
+Running 25 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1392-1798242303475-82849@example.test
+[HEL-1300 e2e] throwaway user: hel1094-fanout-1798242303475-38072@example.com
+[HEL-1392 e2e] created {"dashboard":"220089aa-c7c6-4e13-84d3-4db8d11ed78e","pipelines":["dd1d5188-730f-4b8b-81a9-7bb605b5deec"],"source":"b1b722e9-b56b-49a6-a36a-b3883a4e95d4"} user hel1392-1798242303475-82849@example.test
+  ✓   1 [dev] › e2e/hel1094-sse-fan-out-panel-refresh.spec.ts:32:7 › HEL-1094 SSE fan-out panel refresh (real backend, default tick interval) › a form panel submit's downstream auto-run visibly refreshes a bound table panel, with a computed a11y announcement, and survives a second run (17.9s)
+[HEL-1300 e2e] throwaway user: hel1392s-dark-1798242320808-18052@example.test
+[HEL-1392 e2e] staleness user hel1392s-dark-1798242320808-18052@example.test created {"dashboard":"9c92726d-f583-4fa3-baca-cd9f3ed4b41f","pipeline":"8da4ef74-48c5-4b5e-a8f3-7a1e8a8c8e6f","source":"6f964ec3-161f-41a8-8117-af996a46ac14"}
+[HEL-1392 e2e] staleness deleted {"dashboard":204,"pipeline":204,"source":204}
+  ✓   3 [dev] › e2e/hel1392-remount-staleness.spec.ts:66:9 › HEL-1392 staleness in the running app › an Output edit and a pipeline re-run are visible after a remount (dark) (25.1s)
+[HEL-1300 e2e] throwaway user: hel1392s-light-1798242345915-7884@example.test
+[HEL-1392 e2e] staleness user hel1392s-light-1798242345915-7884@example.test created {"dashboard":"87c11f33-638f-4adc-87a1-50684c08000e","pipeline":"8ad598e2-8bc0-42aa-9703-af8b8c9a9196","source":"f0add186-a7c1-4b95-8449-7fbbff4430ec"}
+[HEL-1392 e2e] staleness deleted {"dashboard":204,"pipeline":204,"source":204}
+  ✓   4 [dev] › e2e/hel1392-remount-staleness.spec.ts:66:9 › HEL-1392 staleness in the running app › an Output edit and a pipeline re-run are visible after a remount (light) (25.0s)
+  ✓   5 [dev] › e2e/hel1643-run-events-reconnect.spec.ts:21:5 › a dropped run-events stream shows 'reconnecting', a reconnect clears it, and the chip settles (3.5s)
+  -   6 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element
+  -   7 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 375x812, dark › every modal in the group ends at its content, natural and with an injected hidden element
+  -   8 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element
+  -   9 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-dialogs-1280-light-1798242374568-86981@example.test
+[HEL-1774 natural] panel-inspect 1280x800 light {"dialog":{"scrollHeight":303,"clientHeight":303,"contentBottom":303.59375},"body":{"scrollHeight":185,"clientHeight":185,"contentBottom":184.59375}}
+[HEL-1774 abs] panel-inspect 1280x800 light []
+[HEL-1774 injected] panel-inspect 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1785,"clientHeight":600,"contentBottom":1784.59375}}
+[HEL-1774 natural] output-picker 1280x800 light {"dialog":{"scrollHeight":425,"clientHeight":425,"contentBottom":426},"body":{"scrollHeight":364,"clientHeight":364,"contentBottom":364}}
+[HEL-1774 abs] output-picker 1280x800 light []
+[HEL-1774 injected] output-picker 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1964,"clientHeight":657,"contentBottom":1964}}
+[HEL-1774 natural] ask-drawer 1280x800 light {"dialog":{"scrollHeight":145,"clientHeight":145,"contentBottom":146},"body":{"scrollHeight":84,"clientHeight":84,"contentBottom":84}}
+[HEL-1774 abs] ask-drawer 1280x800 light [{"el":"span.sr-only","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":420.5,"left":824,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":407.5,"left":390,"width":1,"height":1}}]
+[HEL-1774 injected] ask-drawer 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1684,"clientHeight":657,"contentBottom":1684}}
+[HEL-1774 api] dashboard-dialogs 1280 light 54 /api requests, max 60s window 54 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 6 GET /api/pipelines/:id/runs/latest; 4 GET /api/auth/me; 4 GET /api/dashboards; 3 GET /api/dashboard-folders; 3 GET /api/dashboard-changes; 3 GET /api/dashboards/:id/panels; 3 GET /api/outputs/:id; 3 GET /api/outputs/:id/rows
+  ✓  10 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 1280x800, light › every modal in the group ends at its content, natural and with an injected hidden element (10.3s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-dialogs-1280-dark-1798242384847-53285@example.test
+[HEL-1774 natural] panel-inspect 1280x800 dark {"dialog":{"scrollHeight":303,"clientHeight":303,"contentBottom":303.59375},"body":{"scrollHeight":185,"clientHeight":185,"contentBottom":184.59375}}
+[HEL-1774 abs] panel-inspect 1280x800 dark []
+[HEL-1774 injected] panel-inspect 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1785,"clientHeight":600,"contentBottom":1784.59375}}
+[HEL-1774 natural] output-picker 1280x800 dark {"dialog":{"scrollHeight":425,"clientHeight":425,"contentBottom":426},"body":{"scrollHeight":364,"clientHeight":364,"contentBottom":364}}
+[HEL-1774 abs] output-picker 1280x800 dark []
+[HEL-1774 injected] output-picker 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1964,"clientHeight":657,"contentBottom":1964}}
+[HEL-1774 natural] ask-drawer 1280x800 dark {"dialog":{"scrollHeight":145,"clientHeight":145,"contentBottom":146},"body":{"scrollHeight":84,"clientHeight":84,"contentBottom":84}}
+[HEL-1774 abs] ask-drawer 1280x800 dark [{"el":"span.sr-only","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":420.5,"left":824,"width":1,"height":1}},{"el":"p.sr-only","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":407.5,"left":390,"width":1,"height":1}}]
+[HEL-1774 injected] ask-drawer 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1684,"clientHeight":657,"contentBottom":1684}}
+[HEL-1774 api] dashboard-dialogs 1280 dark 54 /api requests, max 60s window 54 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 6 GET /api/pipelines/:id/runs/latest; 4 GET /api/auth/me; 4 GET /api/dashboards; 3 GET /api/dashboard-folders; 3 GET /api/dashboard-changes; 3 GET /api/dashboards/:id/panels; 3 GET /api/outputs/:id; 3 GET /api/outputs/:id/rows
+  ✓  11 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-dialogs): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element (10.2s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-375-light-1798242395014-7039@example.test
+[HEL-1774 natural] panel-detail-edit 375x812 light {"dialog":{"scrollHeight":812,"clientHeight":812,"contentBottom":812},"body":{"scrollHeight":694,"clientHeight":694,"contentBottom":714}}
+[HEL-1774 abs] panel-detail-edit 375x812 light [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":61,"left":0,"width":375,"height":694}}]
+[HEL-1774 injected] panel-detail-edit 375x812 light {"dialog":{"scrollHeight":812,"clientHeight":812,"contentBottom":812},"body":{"scrollHeight":2318,"clientHeight":694,"contentBottom":2318}}
+[HEL-1774 api] dashboard-panels 375 light 24 /api requests, max 60s window 24 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 2 GET /api/auth/me; 2 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id/runs/latest; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 GET /api/home-summary; 1 POST /api/pipelines
+  ✓  12 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element (5.0s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-375-dark-1798242399981-54403@example.test
+[HEL-1774 natural] panel-detail-edit 375x812 dark {"dialog":{"scrollHeight":812,"clientHeight":812,"contentBottom":812},"body":{"scrollHeight":694,"clientHeight":694,"contentBottom":714}}
+[HEL-1774 abs] panel-detail-edit 375x812 dark [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":61,"left":0,"width":375,"height":694}}]
+[HEL-1774 injected] panel-detail-edit 375x812 dark {"dialog":{"scrollHeight":812,"clientHeight":812,"contentBottom":812},"body":{"scrollHeight":2318,"clientHeight":694,"contentBottom":2318}}
+[HEL-1774 api] dashboard-panels 375 dark 24 /api requests, max 60s window 24 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 2 GET /api/auth/me; 2 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id/runs/latest; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary
+  ✓  13 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 375x812, dark › every modal in the group ends at its content, natural and with an injected hidden element (5.0s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-390-light-1798242405026-16782@example.test
+[HEL-1774 natural] panel-detail-edit 390x844 light {"dialog":{"scrollHeight":844,"clientHeight":844,"contentBottom":844},"body":{"scrollHeight":726,"clientHeight":726,"contentBottom":746}}
+[HEL-1774 abs] panel-detail-edit 390x844 light [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":61,"left":0,"width":390,"height":726}}]
+[HEL-1774 injected] panel-detail-edit 390x844 light {"dialog":{"scrollHeight":844,"clientHeight":844,"contentBottom":844},"body":{"scrollHeight":2414,"clientHeight":726,"contentBottom":2414}}
+[HEL-1774 api] dashboard-panels 390 light 24 /api requests, max 60s window 24 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 2 GET /api/auth/me; 2 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id/runs/latest; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary
+  ✓  14 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element (5.2s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-390-dark-1798242410208-48580@example.test
+[HEL-1774 natural] panel-detail-edit 390x844 dark {"dialog":{"scrollHeight":844,"clientHeight":844,"contentBottom":844},"body":{"scrollHeight":726,"clientHeight":726,"contentBottom":746}}
+[HEL-1774 abs] panel-detail-edit 390x844 dark [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":61,"left":0,"width":390,"height":726}}]
+[HEL-1392 e2e] after crossings [[4,0,0],[12,0,0],[4,0,0]] burst total 20
+[HEL-1774 injected] panel-detail-edit 390x844 dark {"dialog":{"scrollHeight":844,"clientHeight":844,"contentBottom":844},"body":{"scrollHeight":2414,"clientHeight":726,"contentBottom":2414}}
+[HEL-1774 api] dashboard-panels 390 dark 24 /api requests, max 60s window 24 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 2 GET /api/auth/me; 2 GET /api/dashboards; 2 POST /api/panels; 2 GET /api/pipelines/:id/runs/latest; 1 POST /api/auth/login; 1 POST /api/data-sources; 1 POST /api/pipelines; 1 GET /api/home-summary
+  ✓  15 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element (5.2s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-1280-light-1798242415395-15837@example.test
+[HEL-1392 e2e] deleted {"dashboard":204,"pipelines":[204],"source":204}
+  ✓   2 [dev] › e2e/hel1392-remount-request-burst.spec.ts:131:7 › HEL-1392 desktop <-> phone crossing request burst › read > 30s on the dashboard, then 3 crossings in a burst (1.9m)
+[HEL-1300 e2e] throwaway user: hel1392-1798242415520-12238@example.test
+[HEL-1392 e2e] created {"dashboard":"5cf2cfb5-2ccc-48ad-a276-30ee16d4e4a3","pipelines":["1a983ecc-021a-4427-a636-7957bb723084"],"source":"2e0ce7a5-83ce-4d27-81da-094ebe4e671c"} user hel1392-1798242415520-12238@example.test
+[HEL-1774 natural] dashboard-share 1280x800 light {"dialog":{"scrollHeight":580,"clientHeight":580,"contentBottom":580.796875},"body":{"scrollHeight":447,"clientHeight":447,"contentBottom":447}}
+[HEL-1774 abs] dashboard-share 1280x800 light []
+[HEL-1774 injected] dashboard-share 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2047,"clientHeight":585,"contentBottom":2047}}
+[HEL-1774 natural] panel-detail-edit 1280x800 light {"dialog":{"scrollHeight":678,"clientHeight":678,"contentBottom":679},"body":{"scrollHeight":560,"clientHeight":560,"contentBottom":580}}
+[HEL-1774 abs] panel-detail-edit 1280x800 light [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":122,"left":371,"width":538,"height":560}}]
+[HEL-1774 injected] panel-detail-edit 1280x800 light {"dialog":{"scrollHeight":678,"clientHeight":678,"contentBottom":679},"body":{"scrollHeight":2160,"clientHeight":560,"contentBottom":2160}}
+[HEL-1774 natural] panel-fullscreen 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":642,"clientHeight":642,"contentBottom":642.203125}}
+[HEL-1774 abs] panel-fullscreen 1280x800 light [{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":136.796875,"left":61,"width":1158,"height":602}},{"el":"dialog.ui-modal","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":0,"left":0,"width":0,"height":0}}]
+[HEL-1774 injected] panel-fullscreen 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2242,"clientHeight":642,"contentBottom":2242.203125}}
+[HEL-1774 api] dashboard-panels 1280 light 53 /api requests, max 60s window 53 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 6 GET /api/pipelines/:id/runs/latest; 4 GET /api/auth/me; 4 GET /api/dashboards; 3 GET /api/dashboard-folders; 3 GET /api/dashboard-changes; 3 GET /api/dashboards/:id/panels; 3 GET /api/outputs/:id; 3 GET /api/outputs/:id/rows
+  ✓  16 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 1280x800, light › every modal in the group ends at its content, natural and with an injected hidden element (10.9s)
+[HEL-1300 e2e] throwaway user: hel1774-dashboard-panels-1280-dark-1798242426342-34256@example.test
+[HEL-1774 natural] dashboard-share 1280x800 dark {"dialog":{"scrollHeight":580,"clientHeight":580,"contentBottom":580.796875},"body":{"scrollHeight":447,"clientHeight":447,"contentBottom":447}}
+[HEL-1774 abs] dashboard-share 1280x800 dark []
+[HEL-1774 injected] dashboard-share 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2047,"clientHeight":585,"contentBottom":2047}}
+[HEL-1392 e2e] after early crossings [[4,0,0],[12,0,0]]
+[HEL-1392 e2e] deleted {"dashboard":204,"pipelines":[204],"source":204}
+  ✓  17 [dev] › e2e/hel1392-remount-request-burst.spec.ts:167:7 › HEL-1392 desktop <-> phone crossing request burst › crossing within seconds of the first load (16.0s)
+[HEL-1300 e2e] throwaway user: hel1392-1798242431509-18629@example.test
+[HEL-1774 natural] panel-detail-edit 1280x800 dark {"dialog":{"scrollHeight":678,"clientHeight":678,"contentBottom":679},"body":{"scrollHeight":560,"clientHeight":560,"contentBottom":580}}
+[HEL-1774 abs] panel-detail-edit 1280x800 dark [{"el":"div.panel-detail-modal__scroll-fade","position":"absolute","containingBlock":"div.panel-detail-modal__scroll-area","hidden":false,"rect":{"top":122,"left":371,"width":538,"height":560}}]
+[HEL-1774 injected] panel-detail-edit 1280x800 dark {"dialog":{"scrollHeight":678,"clientHeight":678,"contentBottom":679},"body":{"scrollHeight":2160,"clientHeight":560,"contentBottom":2160}}
+[HEL-1392 e2e] created {"dashboard":"4aab2c31-542d-4063-90fc-77e59c523199","pipelines":["7d3eea0a-2fd0-4f5f-964b-bd9c8f5683c6"],"source":"a69d856b-0c2f-4998-b76f-40074c24d495"} user hel1392-1798242431509-18629@example.test
+[HEL-1774 natural] panel-fullscreen 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":642,"clientHeight":642,"contentBottom":642.203125}}
+[HEL-1774 abs] panel-fullscreen 1280x800 dark [{"el":"canvas.","position":"absolute","containingBlock":"div.","hidden":false,"rect":{"top":136.796875,"left":61,"width":1158,"height":602}},{"el":"dialog.ui-modal","position":"absolute","containingBlock":"body","hidden":true,"rect":{"top":0,"left":0,"width":0,"height":0}}]
+[HEL-1774 injected] panel-fullscreen 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2242,"clientHeight":642,"contentBottom":2242.203125}}
+[HEL-1774 api] dashboard-panels 1280 dark 53 /api requests, max 60s window 53 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 6 GET /api/pipelines/:id/runs/latest; 4 GET /api/auth/me; 4 GET /api/dashboards; 3 GET /api/dashboard-folders; 3 GET /api/dashboard-changes; 3 GET /api/dashboards/:id/panels; 3 GET /api/outputs/:id; 3 GET /api/outputs/:id/rows
+  ✓  18 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (dashboard-panels): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element (10.6s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-375-light-1798242436915-32768@example.test
+[HEL-1774 natural] create-pipeline 375x812 light {"dialog":{"scrollHeight":319,"clientHeight":319,"contentBottom":320},"body":{"scrollHeight":201,"clientHeight":201,"contentBottom":201}}
+[HEL-1774 abs] create-pipeline 375x812 light []
+[HEL-1774 injected] create-pipeline 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1825,"clientHeight":611,"contentBottom":1825}}
+[HEL-1774 natural] add-source 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1229,"clientHeight":611,"contentBottom":1229.1875}}
+[HEL-1774 abs] add-source 375x812 light []
+[HEL-1774 injected] add-source 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2853,"clientHeight":611,"contentBottom":2853.1875}}
+[HEL-1774 natural] command-palette 375x812 light {"dialog":{"scrollHeight":632,"clientHeight":632,"contentBottom":633.1875},"body":{"scrollHeight":571,"clientHeight":571,"contentBottom":571.1875}}
+[HEL-1774 abs] command-palette 375x812 light [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":178.90625,"left":52,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":668,"clientHeight":668,"contentBottom":667.796875}}
+[HEL-1774 natural] create-connector 375x812 light {"dialog":{"scrollHeight":478,"clientHeight":478,"contentBottom":478.796875},"body":{"scrollHeight":309,"clientHeight":309,"contentBottom":309}}
+[HEL-1774 abs] create-connector 375x812 light []
+[HEL-1774 injected] create-connector 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1933,"clientHeight":560,"contentBottom":1933}}
+[HEL-1774 natural] quick-launcher 375x812 light {"dialog":{"scrollHeight":560,"clientHeight":560,"contentBottom":561.171875},"body":{"scrollHeight":499,"clientHeight":499,"contentBottom":499.171875}}
+[HEL-1774 abs] quick-launcher 375x812 light []
+[HEL-1774 injected] quick-launcher 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2123,"clientHeight":668,"contentBottom":2123.171875}}
+[HEL-1774 natural] mfa-enroll 375x812 light {"dialog":{"scrollHeight":553,"clientHeight":553,"contentBottom":554},"body":{"scrollHeight":492,"clientHeight":492,"contentBottom":492}}
+[HEL-1774 abs] mfa-enroll 375x812 light []
+[HEL-1774 injected] mfa-enroll 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2116,"clientHeight":668,"contentBottom":2116}}
+[HEL-1392 e2e] after cross-filter crossings [[4,0,0],[12,0,0]]
+[HEL-1392 e2e] deleted {"dashboard":204,"pipelines":[204],"source":204}
+  ✓  19 [dev] › e2e/hel1392-remount-request-burst.spec.ts:190:7 › HEL-1392 desktop <-> phone crossing request burst › an active cross-filter, then a crossing (20.7s)
+[HEL-1774 natural] help-overlay 375x812 light {"dialog":{"scrollHeight":393,"clientHeight":393,"contentBottom":394},"body":{"scrollHeight":332,"clientHeight":332,"contentBottom":332}}
+[HEL-1774 abs] help-overlay 375x812 light []
+[HEL-1774 injected] help-overlay 375x812 light {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1956,"clientHeight":668,"contentBottom":1956}}
+[HEL-1774 api] shell 375 light 86 /api requests, max 60s window 86 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 5 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  20 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 375x812, light › every modal in the group ends at its content, natural and with an injected hidden element (16.7s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-375-dark-1798242453612-35606@example.test
+[HEL-1774 natural] create-pipeline 375x812 dark {"dialog":{"scrollHeight":319,"clientHeight":319,"contentBottom":320},"body":{"scrollHeight":201,"clientHeight":201,"contentBottom":201}}
+[HEL-1774 abs] create-pipeline 375x812 dark []
+[HEL-1774 injected] create-pipeline 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1825,"clientHeight":611,"contentBottom":1825}}
+[HEL-1774 natural] add-source 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1229,"clientHeight":611,"contentBottom":1229.1875}}
+[HEL-1774 abs] add-source 375x812 dark []
+[HEL-1774 injected] add-source 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2853,"clientHeight":611,"contentBottom":2853.1875}}
+[HEL-1774 natural] command-palette 375x812 dark {"dialog":{"scrollHeight":632,"clientHeight":632,"contentBottom":633.1875},"body":{"scrollHeight":571,"clientHeight":571,"contentBottom":571.1875}}
+[HEL-1774 abs] command-palette 375x812 dark [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":178.90625,"left":52,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":668,"clientHeight":668,"contentBottom":667.796875}}
+[HEL-1774 natural] create-connector 375x812 dark {"dialog":{"scrollHeight":478,"clientHeight":478,"contentBottom":478.796875},"body":{"scrollHeight":309,"clientHeight":309,"contentBottom":309}}
+[HEL-1774 abs] create-connector 375x812 dark []
+[HEL-1774 injected] create-connector 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1933,"clientHeight":560,"contentBottom":1933}}
+[HEL-1774 natural] quick-launcher 375x812 dark {"dialog":{"scrollHeight":560,"clientHeight":560,"contentBottom":561.171875},"body":{"scrollHeight":499,"clientHeight":499,"contentBottom":499.171875}}
+[HEL-1774 abs] quick-launcher 375x812 dark []
+[HEL-1774 injected] quick-launcher 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2123,"clientHeight":668,"contentBottom":2123.171875}}
+[HEL-1774 natural] mfa-enroll 375x812 dark {"dialog":{"scrollHeight":553,"clientHeight":553,"contentBottom":554},"body":{"scrollHeight":492,"clientHeight":492,"contentBottom":492}}
+[HEL-1774 abs] mfa-enroll 375x812 dark []
+[HEL-1774 injected] mfa-enroll 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":2116,"clientHeight":668,"contentBottom":2116}}
+[HEL-1774 natural] help-overlay 375x812 dark {"dialog":{"scrollHeight":393,"clientHeight":393,"contentBottom":394},"body":{"scrollHeight":332,"clientHeight":332,"contentBottom":332}}
+[HEL-1774 abs] help-overlay 375x812 dark []
+[HEL-1774 injected] help-overlay 375x812 dark {"dialog":{"scrollHeight":729,"clientHeight":729,"contentBottom":729.796875},"body":{"scrollHeight":1956,"clientHeight":668,"contentBottom":1956}}
+[HEL-1774 api] shell 375 dark 86 /api requests, max 60s window 86 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 5 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  21 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 375x812, dark › every modal in the group ends at its content, natural and with an injected hidden element (16.1s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-390-light-1798242469744-59767@example.test
+[HEL-1774 natural] create-pipeline 390x844 light {"dialog":{"scrollHeight":319,"clientHeight":319,"contentBottom":320},"body":{"scrollHeight":201,"clientHeight":201,"contentBottom":201}}
+[HEL-1774 abs] create-pipeline 390x844 light []
+[HEL-1774 injected] create-pipeline 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1889,"clientHeight":640,"contentBottom":1889}}
+[HEL-1774 natural] add-source 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1229,"clientHeight":640,"contentBottom":1229.1875}}
+[HEL-1774 abs] add-source 390x844 light []
+[HEL-1774 injected] add-source 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2917,"clientHeight":640,"contentBottom":2917.1875}}
+[HEL-1774 natural] command-palette 390x844 light {"dialog":{"scrollHeight":651,"clientHeight":651,"contentBottom":652.390625},"body":{"scrollHeight":590,"clientHeight":590,"contentBottom":590.390625}}
+[HEL-1774 abs] command-palette 390x844 light [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":185.296875,"left":52,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":697,"clientHeight":697,"contentBottom":696.59375}}
+[HEL-1774 natural] create-connector 390x844 light {"dialog":{"scrollHeight":478,"clientHeight":478,"contentBottom":478.796875},"body":{"scrollHeight":309,"clientHeight":309,"contentBottom":309}}
+[HEL-1774 abs] create-connector 390x844 light []
+[HEL-1774 injected] create-connector 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1997,"clientHeight":589,"contentBottom":1997}}
+[HEL-1774 natural] quick-launcher 390x844 light {"dialog":{"scrollHeight":560,"clientHeight":560,"contentBottom":561.171875},"body":{"scrollHeight":499,"clientHeight":499,"contentBottom":499.171875}}
+[HEL-1774 abs] quick-launcher 390x844 light []
+[HEL-1774 injected] quick-launcher 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2187,"clientHeight":697,"contentBottom":2187.171875}}
+[HEL-1774 natural] mfa-enroll 390x844 light {"dialog":{"scrollHeight":553,"clientHeight":553,"contentBottom":554},"body":{"scrollHeight":492,"clientHeight":492,"contentBottom":492}}
+[HEL-1774 abs] mfa-enroll 390x844 light []
+[HEL-1774 injected] mfa-enroll 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2180,"clientHeight":697,"contentBottom":2180}}
+[HEL-1774 natural] help-overlay 390x844 light {"dialog":{"scrollHeight":393,"clientHeight":393,"contentBottom":394},"body":{"scrollHeight":332,"clientHeight":332,"contentBottom":332}}
+[HEL-1774 abs] help-overlay 390x844 light []
+[HEL-1774 injected] help-overlay 390x844 light {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2020,"clientHeight":697,"contentBottom":2020}}
+[HEL-1774 api] shell 390 light 86 /api requests, max 60s window 86 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 5 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  22 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 390x844, light › every modal in the group ends at its content, natural and with an injected hidden element (15.7s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-390-dark-1798242485459-55393@example.test
+[HEL-1774 natural] create-pipeline 390x844 dark {"dialog":{"scrollHeight":319,"clientHeight":319,"contentBottom":320},"body":{"scrollHeight":201,"clientHeight":201,"contentBottom":201}}
+[HEL-1774 abs] create-pipeline 390x844 dark []
+[HEL-1774 injected] create-pipeline 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1889,"clientHeight":640,"contentBottom":1889}}
+[HEL-1774 natural] add-source 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1229,"clientHeight":640,"contentBottom":1229.1875}}
+[HEL-1774 abs] add-source 390x844 dark []
+[HEL-1774 injected] add-source 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2917,"clientHeight":640,"contentBottom":2917.1875}}
+[HEL-1774 natural] command-palette 390x844 dark {"dialog":{"scrollHeight":651,"clientHeight":651,"contentBottom":652.390625},"body":{"scrollHeight":590,"clientHeight":590,"contentBottom":590.390625}}
+[HEL-1774 abs] command-palette 390x844 dark [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":185.296875,"left":52,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":697,"clientHeight":697,"contentBottom":696.59375}}
+[HEL-1774 natural] create-connector 390x844 dark {"dialog":{"scrollHeight":478,"clientHeight":478,"contentBottom":478.796875},"body":{"scrollHeight":309,"clientHeight":309,"contentBottom":309}}
+[HEL-1774 abs] create-connector 390x844 dark []
+[HEL-1774 injected] create-connector 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":1997,"clientHeight":589,"contentBottom":1997}}
+[HEL-1774 natural] quick-launcher 390x844 dark {"dialog":{"scrollHeight":560,"clientHeight":560,"contentBottom":561.171875},"body":{"scrollHeight":499,"clientHeight":499,"contentBottom":499.171875}}
+[HEL-1774 abs] quick-launcher 390x844 dark []
+[HEL-1774 injected] quick-launcher 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2187,"clientHeight":697,"contentBottom":2187.171875}}
+[HEL-1774 natural] mfa-enroll 390x844 dark {"dialog":{"scrollHeight":553,"clientHeight":553,"contentBottom":554},"body":{"scrollHeight":492,"clientHeight":492,"contentBottom":492}}
+[HEL-1774 abs] mfa-enroll 390x844 dark []
+[HEL-1774 injected] mfa-enroll 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2180,"clientHeight":697,"contentBottom":2180}}
+[HEL-1774 natural] help-overlay 390x844 dark {"dialog":{"scrollHeight":393,"clientHeight":393,"contentBottom":394},"body":{"scrollHeight":332,"clientHeight":332,"contentBottom":332}}
+[HEL-1774 abs] help-overlay 390x844 dark []
+[HEL-1774 injected] help-overlay 390x844 dark {"dialog":{"scrollHeight":758,"clientHeight":758,"contentBottom":758.59375},"body":{"scrollHeight":2020,"clientHeight":697,"contentBottom":2020}}
+[HEL-1774 api] shell 390 dark 86 /api requests, max 60s window 86 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 5 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  23 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 390x844, dark › every modal in the group ends at its content, natural and with an injected hidden element (15.4s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-1280-light-1798242500817-36269@example.test
+[HEL-1774 natural] create-pipeline 1280x800 light {"dialog":{"scrollHeight":307,"clientHeight":307,"contentBottom":308},"body":{"scrollHeight":189,"clientHeight":189,"contentBottom":189}}
+[HEL-1774 abs] create-pipeline 1280x800 light []
+[HEL-1774 injected] create-pipeline 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1789,"clientHeight":600,"contentBottom":1789}}
+[HEL-1774 natural] add-source 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1011,"clientHeight":600,"contentBottom":1010.59375}}
+[HEL-1774 abs] add-source 1280x800 light []
+[HEL-1774 injected] add-source 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2611,"clientHeight":600,"contentBottom":2610.59375}}
+[HEL-1774 natural] command-palette 1280x800 light {"dialog":{"scrollHeight":625,"clientHeight":625,"contentBottom":626},"body":{"scrollHeight":564,"clientHeight":564,"contentBottom":564}}
+[HEL-1774 abs] command-palette 1280x800 light [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":176.5,"left":313,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":657,"clientHeight":657,"contentBottom":657}}
+[HEL-1774 natural] create-connector 1280x800 light {"dialog":{"scrollHeight":448,"clientHeight":448,"contentBottom":448.796875},"body":{"scrollHeight":297,"clientHeight":297,"contentBottom":297}}
+[HEL-1774 abs] create-connector 1280x800 light []
+[HEL-1774 injected] create-connector 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1897,"clientHeight":567,"contentBottom":1897}}
+[HEL-1774 natural] quick-launcher 1280x800 light {"dialog":{"scrollHeight":497,"clientHeight":497,"contentBottom":497.78125},"body":{"scrollHeight":436,"clientHeight":436,"contentBottom":435.78125}}
+[HEL-1774 abs] quick-launcher 1280x800 light []
+[HEL-1774 injected] quick-launcher 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2036,"clientHeight":657,"contentBottom":2035.78125}}
+[HEL-1774 natural] mfa-enroll 1280x800 light {"dialog":{"scrollHeight":535,"clientHeight":535,"contentBottom":536},"body":{"scrollHeight":474,"clientHeight":474,"contentBottom":474}}
+[HEL-1774 abs] mfa-enroll 1280x800 light []
+[HEL-1774 injected] mfa-enroll 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2074,"clientHeight":657,"contentBottom":2074}}
+[HEL-1774 natural] help-overlay 1280x800 light {"dialog":{"scrollHeight":347,"clientHeight":347,"contentBottom":348},"body":{"scrollHeight":286,"clientHeight":286,"contentBottom":286}}
+[HEL-1774 abs] help-overlay 1280x800 light []
+[HEL-1774 injected] help-overlay 1280x800 light {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1886,"clientHeight":657,"contentBottom":1886}}
+[HEL-1774 api] shell 1280 light 90 /api requests, max 60s window 90 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 7 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  24 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 1280x800, light › every modal in the group ends at its content, natural and with an injected hidden element (16.0s)
+[HEL-1300 e2e] throwaway user: hel1774-shell-1280-dark-1798242516785-68883@example.test
+[HEL-1774 natural] create-pipeline 1280x800 dark {"dialog":{"scrollHeight":307,"clientHeight":307,"contentBottom":308},"body":{"scrollHeight":189,"clientHeight":189,"contentBottom":189}}
+[HEL-1774 abs] create-pipeline 1280x800 dark []
+[HEL-1774 injected] create-pipeline 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1789,"clientHeight":600,"contentBottom":1789}}
+[HEL-1774 natural] add-source 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1011,"clientHeight":600,"contentBottom":1010.59375}}
+[HEL-1774 abs] add-source 1280x800 dark []
+[HEL-1774 injected] add-source 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2611,"clientHeight":600,"contentBottom":2610.59375}}
+[HEL-1774 natural] command-palette 1280x800 dark {"dialog":{"scrollHeight":625,"clientHeight":625,"contentBottom":626},"body":{"scrollHeight":564,"clientHeight":564,"contentBottom":564}}
+[HEL-1774 abs] command-palette 1280x800 dark [{"el":"svg.[object","position":"absolute","containingBlock":"div.command-palette__search","hidden":false,"rect":{"top":176.5,"left":313,"width":16,"height":16}}]
+[HEL-1774 injected] command-palette 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":657,"clientHeight":657,"contentBottom":657}}
+[HEL-1774 natural] create-connector 1280x800 dark {"dialog":{"scrollHeight":448,"clientHeight":448,"contentBottom":448.796875},"body":{"scrollHeight":297,"clientHeight":297,"contentBottom":297}}
+[HEL-1774 abs] create-connector 1280x800 dark []
+[HEL-1774 injected] create-connector 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1897,"clientHeight":567,"contentBottom":1897}}
+[HEL-1774 natural] quick-launcher 1280x800 dark {"dialog":{"scrollHeight":497,"clientHeight":497,"contentBottom":497.78125},"body":{"scrollHeight":436,"clientHeight":436,"contentBottom":435.78125}}
+[HEL-1774 abs] quick-launcher 1280x800 dark []
+[HEL-1774 injected] quick-launcher 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2036,"clientHeight":657,"contentBottom":2035.78125}}
+[HEL-1774 natural] mfa-enroll 1280x800 dark {"dialog":{"scrollHeight":535,"clientHeight":535,"contentBottom":536},"body":{"scrollHeight":474,"clientHeight":474,"contentBottom":474}}
+[HEL-1774 abs] mfa-enroll 1280x800 dark []
+[HEL-1774 injected] mfa-enroll 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":2074,"clientHeight":657,"contentBottom":2074}}
+[HEL-1774 natural] help-overlay 1280x800 dark {"dialog":{"scrollHeight":347,"clientHeight":347,"contentBottom":348},"body":{"scrollHeight":286,"clientHeight":286,"contentBottom":286}}
+[HEL-1774 abs] help-overlay 1280x800 dark []
+[HEL-1774 injected] help-overlay 1280x800 dark {"dialog":{"scrollHeight":718,"clientHeight":718,"contentBottom":719},"body":{"scrollHeight":1886,"clientHeight":657,"contentBottom":1886}}
+[HEL-1774 api] shell 1280 dark 90 /api requests, max 60s window 90 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 10 GET /api/dashboard-changes; 10 GET /api/dashboards/:id/panels; 8 GET /api/auth/me; 8 GET /api/dashboards; 7 GET /api/data-sources; 4 GET /api/home-summary; 4 GET /api/connectors; 3 GET /api/pipelines
+  ✓  25 [dev] › e2e/support/modalScrollExtent/suite.ts:32:13 › HEL-1774 modal scroll extent (shell): 1280x800, dark › every modal in the group ends at its content, natural and with an injected hidden element (16.0s)
+userCleanup: removed 0 of 21 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 21 recorded throwaway user(s)
+
+  4 skipped
+  21 passed (3.8m)

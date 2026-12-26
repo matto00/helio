@@ -1,0 +1,23 @@
+FAIL src/features/panels/services/pipelineRunFanout.compare.test.ts
+  ● a succeeded run found in the record waits for its event (D5) › a newer failed run announced during the wait stays the baseline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "d5-back-failed"
+    Received: "d5-back-new"
+
+      322 |     await advance(2_000); // the waiting run's timer fires
+      323 |     expect(told).toHaveBeenCalledTimes(1);
+    > 324 |     expect(getObservedRunId("d5-back")).toBe("d5-back-failed");
+          |                                         ^
+      325 |
+      326 |     server.record = { id: "d5-back-failed", status: "failed" };
+      327 |     await accept();
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:324:41)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 27 passed, 28 total
+Snapshots:   0 total
+Time:        4.264 s, estimated 5 s
+Ran all test suites matching pipelineRunFanout.compare.

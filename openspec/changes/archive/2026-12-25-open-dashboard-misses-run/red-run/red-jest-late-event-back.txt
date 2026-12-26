@@ -1,0 +1,23 @@
+FAIL src/features/panels/services/pipelineRunFanout.compare.test.ts
+  ● a succeeded run found in the record waits for its event (D5) › a late event after a newer run is told again, and the newer run stays the baseline
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "d5-late-back-failed"
+    Received: "d5-late-back-new"
+
+      341 |     await event("succeeded", "d5-late-back-new");
+      342 |     expect(told).toHaveBeenCalledTimes(2);
+    > 343 |     expect(getObservedRunId("d5-late-back")).toBe("d5-late-back-failed");
+          |                                              ^
+      344 |
+      345 |     await reopen(); // the record names the newer run
+      346 |     await advance(10_000);
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.compare.test.ts:343:46)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 28 passed, 29 total
+Snapshots:   0 total
+Time:        3.813 s
+Ran all test suites matching pipelineRunFanout.compare.

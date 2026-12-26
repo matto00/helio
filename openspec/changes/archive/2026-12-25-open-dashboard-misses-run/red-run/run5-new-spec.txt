@@ -1,0 +1,14 @@
+
+Running 3 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269-first-1798247901959-65994@example.test
+[HEL-1300 e2e] throwaway user: hel2269-six-1798247901965-26539@example.test
+  ✓  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (12.0s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798247913408-25341@example.test
+[HEL-2269 api] 73 /api requests, max 60s window 73 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 13 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 7 GET /api/pipelines/:id/run-events; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status
+  ✓  2 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (12.7s)
+  ✓  3 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (9.4s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+  3 passed (22.1s)

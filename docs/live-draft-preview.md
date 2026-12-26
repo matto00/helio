@@ -774,9 +774,9 @@ Order: (a) and (b) first; (c) and (d) in parallel with them (backend); (e) and (
 
 ## 13. Spinoff candidates found (not fixed here)
 
-- `pipelineRunFanout.ts:4-8` still says the backend registry holds exactly one subscriber per pipeline and a second `subscribe`
-  overwrites the first; HEL-1168 replaced that with a `Set` of subscribers (`PipelineRunRegistry.scala:73-77,82`). The comment is
-  stale.
+- `pipelineRunFanout.ts`'s header comment said the backend registry holds exactly one subscriber per pipeline and a second
+  `subscribe` overwrites the first; HEL-1168 replaced that with a `Set` of subscribers (`PipelineRunRegistry.scala:73-77,82`).
+  The comment was corrected in HEL-2269.
 - `useStepCardPersist` (400 ms) and `useStepCardPreview` (500 ms) are independent timers: the preview reads the saved
   config, so a PATCH slower than the 100 ms gap would produce a preview of the previous config. Moot if HEL-1581 removes
   both for editor edits; otherwise a latent race.

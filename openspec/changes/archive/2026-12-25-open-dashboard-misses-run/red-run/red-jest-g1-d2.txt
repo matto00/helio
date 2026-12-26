@@ -1,0 +1,91 @@
+FAIL src/features/panels/services/pipelineRunFanout.streamGap.test.ts
+  ● a run that ends while the stream is opening (G1) › first connect: the listener is told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      42 |     await pastTheWait();
+      43 |
+    > 44 |     expect(listener).toHaveBeenCalledTimes(1);
+         |                      ^
+      45 |   });
+      46 |
+      47 |   it("reconnect: the listener is told once about the new run", async () => {
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.streamGap.test.ts:44:22)
+
+  ● a run that ends while the stream is opening (G1) › reconnect: the listener is told once about the new run
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 2
+    Received number of calls: 1
+
+      60 |     await pastTheWait();
+      61 |
+    > 62 |     expect(listener).toHaveBeenCalledTimes(2);
+         |                      ^
+      63 |   });
+      64 |
+      65 |   it.each([
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.streamGap.test.ts:62:22)
+
+  ● a run that ends while the stream is opening (G1) › first ever run, the read before the stream found no run at all (404): told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      75 |     await pastTheWait();
+      76 |
+    > 77 |     expect(listener).toHaveBeenCalledTimes(1);
+         |                      ^
+      78 |   });
+      79 | });
+      80 |
+
+      at src/features/panels/services/pipelineRunFanout.streamGap.test.ts:77:22
+
+  ● a run that ends while the stream is opening (G1) › first ever run, the read before the stream found a run still in progress: told once
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      75 |     await pastTheWait();
+      76 |
+    > 77 |     expect(listener).toHaveBeenCalledTimes(1);
+         |                      ^
+      78 |   });
+      79 | });
+      80 |
+
+      at src/features/panels/services/pipelineRunFanout.streamGap.test.ts:77:22
+
+  ● a run that was only adopted on the first connect › is announced when its own event arrives later
+
+    expect(jest.fn()).toHaveBeenCalledTimes(expected)
+
+    Expected number of calls: 1
+    Received number of calls: 0
+
+      91 |     await settle();
+      92 |
+    > 93 |     expect(listener).toHaveBeenCalledTimes(1);
+         |                      ^
+      94 |   });
+      95 | });
+      96 |
+
+      at Object.<anonymous> (src/features/panels/services/pipelineRunFanout.streamGap.test.ts:93:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 5 total
+Snapshots:   0 total
+Time:        3.681 s
+Ran all test suites matching pipelineRunFanout.streamGap.

@@ -1,61 +1,38 @@
 // HEL-1094 (design.md D1-D3, D6) — a module-scoped, ref-counted fan-out manager for the
 // pipeline run-status SSE channel (`GET /api/pipelines/:id/run-events`).
 //
-// The backend `PipelineRunRegistry` holds exactly ONE subscriber per `pipelineId` (a second
-// concurrent `subscribe` silently overwrites the first) — so this manager consolidates every
-// panel on a dashboard bound to the same pipeline down to a single connection and fans a
-// `succeeded` event out to all of them, rather than letting each panel open its own connection
-// and starve the others.
+// Every panel on a dashboard bound to the same pipeline shares one connection, and a `succeeded`
+// run is fanned out to all of them.
 //
-// HEL-1174 (design.md Decisions 2-3): `run-events` is ephemeral with no replay — a run that
-// reaches a terminal status while no subscriber is registered (structurally, the gap between the
-// old stream's terminal-triggered close and the new stream's `connect()` registering, which D3
-// below creates on every terminal event) is otherwise lost forever. Every `connect()` call
-// (initial subscribe, D3's post-terminal reconnect, and a post-backoff retry alike) therefore
-// first reconciles against `GET /api/pipelines/:id/runs/latest` — the durable `pipeline_runs`
-// record — before opening the live SSE stream, so a missed terminal outcome is still observed on
-// the very next (re)connect.
+// `run-events` has no replay, so each `connect()` also compares with `GET .../runs/latest`
+// (HEL-1174). HEL-2269: the comparison is made AFTER the stream is accepted, so a run that ended
+// before the subscription is in the record and a later one is on the stream. Only when the page
+// knows nothing about the pipeline is the record also read first, to have something to compare
+// with.
 
 import { apiUrl } from "../../../services/apiUrl";
-import { declareSessionResetCoverage } from "../../../shared/session/sessionReset";
-import { invalidatePipeline, onFreshnessReset } from "../state/outputFreshness";
+import { onFreshnessReset } from "../state/outputFreshness";
+import { getObservedRunId } from "./pipelineRunMemory";
+import {
+  clearPendingRun,
+  handleLiveRun,
+  hasSomethingToCompare,
+  reconcile,
+  TERMINAL_STATUSES,
+  type FanoutEntry,
+  type SucceededListener,
+} from "./pipelineRunRecord";
 
-type SucceededListener = () => void;
-
-interface FanoutEntry {
-  listeners: Set<SucceededListener>;
-  /** HEL-1207 — notified on EVERY non-dry terminal outcome (succeeded or failed), for consumers
-   *  (the provenance cache) whose content changes on a failed run too. Shares this entry's single
-   *  SSE connection; refcounted together with `listeners`. */
-  terminalListeners: Set<SucceededListener>;
-  controller: AbortController | null;
-  retryTimeoutId: ReturnType<typeof setTimeout> | null;
-  attempt: number;
-  // HEL-1174 (design.md Decision 3): the most recent run id this entry has already notified its
-  // listeners about (via EITHER the live SSE path or the reconcile-on-connect path below) —
-  // `undefined` until the first run is observed by either path. Guards against double-firing for
-  // the same run id and lets a later `failed`/`dry_run` run correctly stop being treated as "new".
-  lastObservedRunId: string | undefined;
-}
-
-const TERMINAL_STATUSES = new Set(["succeeded", "failed", "dry_run"]);
+export {
+  getObservedRunId,
+  hasRunBaseline,
+  resetRunBaselines,
+  seedObservedRun,
+} from "./pipelineRunMemory";
 
 const entries = new Map<string, FanoutEntry>();
-
-// HEL-1392 design.md D5 — the last terminal run id observed per pipeline, kept for the page's
-// lifetime. `closeEntry` deletes the entry (and with it `lastObservedRunId`) when the last
-// subscriber leaves, so without this a resubscribe is a "first observation" that never notifies: a
-// run that finished while no card was subscribed would go unnoticed. Seeding a new entry from here
-// makes that reconnect a real observation. Its presence also is the "run baseline" row reuse
-// requires (`hasRunBaseline`).
-const lastObservedRunIdByPipeline = new Map<string, string>();
-// Logout (and every test) forgets them with the rest of the freshness state.
-onFreshnessReset(() => lastObservedRunIdByPipeline.clear());
-declareSessionResetCoverage(
-  "features/panels/services/pipelineRunFanout.ts",
-  ["lastObservedRunIdByPipeline"],
-  "outputFreshness",
-);
+// A session reset leaves no run waiting to be announced.
+onFreshnessReset(() => entries.forEach(clearPendingRun));
 
 function createEntry(pipelineId: string): FanoutEntry {
   return {
@@ -64,38 +41,13 @@ function createEntry(pipelineId: string): FanoutEntry {
     controller: null,
     retryTimeoutId: null,
     attempt: 0,
-    lastObservedRunId: lastObservedRunIdByPipeline.get(pipelineId),
+    lastObservedRunId: getObservedRunId(pipelineId),
+    pending: null,
   };
 }
 
-function recordObservedRun(pipelineId: string, entry: FanoutEntry, runId: string): void {
-  entry.lastObservedRunId = runId;
-  lastObservedRunIdByPipeline.set(pipelineId, runId);
-}
-
-/** True once a terminal run id has been recorded for `pipelineId` in this page's lifetime. */
-export function hasRunBaseline(pipelineId: string): boolean {
-  return lastObservedRunIdByPipeline.has(pipelineId);
-}
-
-/** HEL-1575 D5: the last terminal run id observed for `pipelineId`, for capturing a warm entry. */
-export function getObservedRunId(pipelineId: string): string | undefined {
-  return lastObservedRunIdByPipeline.get(pipelineId);
-}
-
-/** HEL-1575 D5 step 4: seeds a run id captured before a reload, so the first reconcile after the reload
- *  is a real comparison (a run that finished meanwhile bumps the generation) rather than a silent first
- *  observation. Never overwrites an id already observed in this page's lifetime. */
-export function seedObservedRun(pipelineId: string, runId: string): void {
-  if (!lastObservedRunIdByPipeline.has(pipelineId)) {
-    lastObservedRunIdByPipeline.set(pipelineId, runId);
-  }
-}
-
-/** Test helper: forgets every recorded run id. */
-export function resetRunBaselines(): void {
-  lastObservedRunIdByPipeline.clear();
-}
+// How long after a terminal event the stream is reopened (HEL-2269 design.md D6).
+const REOPEN_DELAY_MS = 500;
 
 /** Bounded exponential backoff for a non-terminal connection failure (design.md D6):
  *  1s, 2s, 4s, ... capped at 30s. `attempt` resets to 0 on the next successful connection. */
@@ -169,6 +121,7 @@ function closeEntry(pipelineId: string, entry: FanoutEntry): void {
     clearTimeout(entry.retryTimeoutId);
     entry.retryTimeoutId = null;
   }
+  clearPendingRun(entry);
   entry.controller?.abort();
 }
 
@@ -178,115 +131,57 @@ function scheduleRetry(pipelineId: string, entry: FanoutEntry): void {
   if (watcherCount(entry) === 0 || entries.get(pipelineId) !== entry) return;
   const delay = computeRetryDelayMs(entry.attempt);
   entry.attempt += 1;
+  scheduleConnect(pipelineId, entry, delay);
+}
+
+/** The entry's one scheduled `connect()`; `closeEntry` clears it. */
+function scheduleConnect(pipelineId: string, entry: FanoutEntry, delay: number): void {
   entry.retryTimeoutId = setTimeout(() => {
     entry.retryTimeoutId = null;
     void connect(pipelineId, entry);
   }, delay);
 }
 
-interface LatestRunSummary {
-  id?: string;
-  status?: string;
-}
-
-/** HEL-1174 (design.md Decisions 2-3): reconciles `entry.lastObservedRunId` against the
- *  pipeline's durable latest-run record before the live SSE stream (re)opens. Best-effort —
- *  swallows every failure mode (network error, non-2xx, malformed body) as a silent no-op, since
- *  this is a supplementary fallback, never the authoritative channel: the live SSE fetch that
- *  follows still covers everything from this point on regardless of whether reconcile succeeded. */
-async function reconcile(
+/** The accepted event stream, or `null` if it could not be opened. */
+async function openStream(
   pipelineId: string,
-  entry: FanoutEntry,
   signal: AbortSignal,
-): Promise<void> {
-  let response: Response;
+): Promise<ReadableStreamDefaultReader<Uint8Array> | null> {
   try {
-    response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/runs/latest`), {
+    const response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/run-events`), {
       credentials: "include",
       signal,
     });
+    const contentType = response.headers.get("Content-Type") ?? "";
+    if (!response.ok || !contentType.includes("text/event-stream")) return null;
+    return response.body?.getReader() ?? null;
   } catch {
-    return;
+    return null;
   }
-  // 404 means "no runs yet" (or the pipeline is inaccessible) — nothing to reconcile against.
-  if (!response.ok) return;
-
-  let data: LatestRunSummary;
-  try {
-    data = (await response.json()) as LatestRunSummary;
-  } catch {
-    return;
-  }
-  if (!data.id || data.id === entry.lastObservedRunId) return;
-
-  // HEL-1174 (skeptic-final-1.md, Change Request 1): a NON-TERMINAL ("queued"/"running") row
-  // must be a complete no-op -- nothing has actually completed yet, so there is nothing to adopt
-  // as an "observed" baseline. Adopting it anyway (the pre-fix behavior) opened a NEW dedup hole
-  // of the exact same class this ticket exists to close: an ordinary page load/panel mount that
-  // happens to race an in-flight run (a window that exists on every run's queued+running
-  // duration, not just the reconnect race) would silently establish that run's id as "already
-  // observed" before it ever completed. When that same run's terminal `succeeded` event then
-  // arrived on the live SSE path moments later carrying the SAME `runId`, the live path's own
-  // dedup check (below) would already see it as observed and never fire -- the panel would
-  // silently never learn the run it should have caught succeeded. Returning here before touching
-  // `lastObservedRunId` leaves the live SSE stream (already open by the time this matters) as the
-  // sole, correct observer of that run's eventual outcome.
-  if (!data.status || !TERMINAL_STATUSES.has(data.status)) return;
-
-  // HEL-1174 (probe-confirmed against the real e2e, not merely design.md's literal wording — see
-  // files-modified.md): a subscriber's VERY FIRST connect ever (lastObservedRunId still
-  // `undefined`) must establish the baseline WITHOUT firing, even when the pipeline already has a
-  // succeeded run. The panel's own initial data fetch (e.g. GET /api/outputs/:id/rows) already
-  // reflects whatever the pipeline's current state is at mount time -- firing here too would be a
-  // redundant, surprising "just connected" notification for data the UI already shows, and it
-  // measurably broke hel1094-sse-fan-out-panel-refresh.spec.ts's "the status region is empty
-  // before any fan-out-triggered refresh" assertion when probed live. This matches the
-  // `pipeline-run-sse` spec delta's own scenario precondition ("a subscriber's connection has
-  // closed AFTER A PRIOR run's terminal event") -- reconcile's notify path is for a RECONNECT
-  // that already has a baseline, not a subscriber's first-ever mount.
-  const isFirstObservation = entry.lastObservedRunId === undefined;
-  if (data.status === "succeeded" && !isFirstObservation) {
-    // Same "notify" path the live SSE succeeded-event handler below uses — a reconciled outcome
-    // and a live one are indistinguishable to a listener.
-    invalidatePipeline(pipelineId);
-    for (const listener of entry.listeners) listener();
-  }
-  if ((data.status === "succeeded" || data.status === "failed") && !isFirstObservation) {
-    for (const listener of entry.terminalListeners) listener();
-  }
-  // Set regardless of status (succeeded, failed, or dry_run) — a later failed/dry_run run must
-  // also stop being treated as "new" on the next reconcile call (design.md Decision 3).
-  recordObservedRun(pipelineId, entry, data.id);
 }
 
+// The read before the stream, and the one after a refused stream, are awaited: no stream is open
+// then. The comparison after the stream is accepted runs BESIDE it (HEL-2269 D3), so a read waiting
+// for a connection never holds back events, and it is aborted when its stream ends, so its answer
+// can never be applied after a newer event. An abort (the last listener left) returns at once,
+// without a retry.
 async function connect(pipelineId: string, entry: FanoutEntry): Promise<void> {
   const controller = new AbortController();
   entry.controller = controller;
+  const { signal } = controller;
 
-  await reconcile(pipelineId, entry, controller.signal);
-  // The entry may have been closed (last listener unsubscribed) while reconcile was in flight.
-  if (controller.signal.aborted) return;
-
-  let response: Response;
-  try {
-    response = await fetch(apiUrl(`/api/pipelines/${pipelineId}/run-events`), {
-      credentials: "include",
-      signal: controller.signal,
-    });
-  } catch (err) {
-    if ((err as Error).name === "AbortError") return;
-    scheduleRetry(pipelineId, entry);
-    return;
+  const readFirst = !hasSomethingToCompare(pipelineId, entry);
+  if (readFirst) {
+    await reconcile(pipelineId, entry, signal);
+    if (signal.aborted) return;
   }
 
-  const contentType = response.headers.get("Content-Type") ?? "";
-  if (!response.ok || !contentType.includes("text/event-stream")) {
-    scheduleRetry(pipelineId, entry);
-    return;
-  }
-
-  const reader = response.body?.getReader();
+  const reader = await openStream(pipelineId, signal);
+  if (signal.aborted) return;
   if (!reader) {
+    // One read per failed attempt, so a run is found while the stream stays down.
+    if (!readFirst) await reconcile(pipelineId, entry, signal);
+    if (signal.aborted) return;
     scheduleRetry(pipelineId, entry);
     return;
   }
@@ -294,6 +189,11 @@ async function connect(pipelineId: string, entry: FanoutEntry): Promise<void> {
   // A validated SSE response is a successful connection — reset the backoff counter
   // (design.md D6) even though the run itself hasn't reached a terminal status yet.
   entry.attempt = 0;
+
+  const comparison = new AbortController();
+  signal.addEventListener("abort", () => comparison.abort(), { once: true });
+  // Best-effort: whatever goes wrong here must not surface as an unhandled rejection.
+  void reconcile(pipelineId, entry, comparison.signal).catch(() => undefined);
 
   const decoder = new TextDecoder();
   let buffer = "";
@@ -319,20 +219,8 @@ async function connect(pipelineId: string, entry: FanoutEntry): Promise<void> {
               const parsed = JSON.parse(data) as { status?: string; runId?: string };
               if (parsed.status && TERMINAL_STATUSES.has(parsed.status)) {
                 terminalReceived = true;
-                // HEL-1174 (design.md Decision 3): dedup against a run id already observed via
-                // reconcile-on-connect (or a prior live event) — an absent `runId` (should not
-                // happen once the backend carries it, but kept defensive) always fires, matching
-                // this manager's pre-HEL-1174 behavior.
-                const isNewRun =
-                  parsed.runId === undefined || parsed.runId !== entry.lastObservedRunId;
-                if (parsed.status === "succeeded" && isNewRun) {
-                  invalidatePipeline(pipelineId);
-                  for (const listener of entry.listeners) listener();
-                }
-                if ((parsed.status === "succeeded" || parsed.status === "failed") && isNewRun) {
-                  for (const listener of entry.terminalListeners) listener();
-                }
-                if (parsed.runId !== undefined) recordObservedRun(pipelineId, entry, parsed.runId);
+                // An absent `runId` (kept defensive) always announces.
+                handleLiveRun(pipelineId, entry, parsed.status, parsed.runId);
                 reader.cancel();
                 break readLoop;
               }
@@ -350,15 +238,21 @@ async function connect(pipelineId: string, entry: FanoutEntry): Promise<void> {
     if ((err as Error).name === "AbortError") return;
     scheduleRetry(pipelineId, entry);
     return;
+  } finally {
+    // The stream is over (a terminal event, a drop or a close): the next connect compares again.
+    comparison.abort();
   }
 
-  if (controller.signal.aborted) return;
+  if (signal.aborted) return;
 
   if (terminalReceived) {
-    // design.md D3 — reconnect immediately after every terminal status (succeeded, failed, or
-    // dry_run) so a later write is still caught, as long as a listener remains subscribed.
+    // Reconnect after every terminal status (succeeded, failed, or dry_run) so a later write is
+    // still caught, as long as a listener remains subscribed. HEL-2269 D6: not at once, so the cards
+    // just told request their rows first. Over HTTP/1.1 the new stream would otherwise take the
+    // connection the ended one freed. A run that ends meanwhile is found by the comparison. This is
+    // not a failure, so the backoff counter is left alone.
     if (watcherCount(entry) > 0) {
-      void connect(pipelineId, entry);
+      scheduleConnect(pipelineId, entry, REOPEN_DELAY_MS);
     }
   } else {
     // The stream ended without ever reporting a terminal status — a connection failure per

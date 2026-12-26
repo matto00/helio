@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269-six-1798240796077-39233@example.test
+  ✓  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (6.3s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (6.9s)
