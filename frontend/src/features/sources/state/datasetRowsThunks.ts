@@ -1,6 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { isAxiosError } from "axios";
 
+import { classifyRequestError } from "../../../services/classifyRequestError";
 import {
   deleteSourceRow,
   fetchDatasetSchema,
@@ -11,23 +12,46 @@ import type { DatasetSchemaResponse, RowListResponse, RowResponseRow } from "../
 import {
   DATASET_GRID_PAGE_SIZE,
   extractErrorMessage,
+  type DatasetLoadError,
   type DatasetRowsState,
 } from "./datasetRowsShared";
 
+/** HEL-2286: classified here, while the HTTP status is still known. A 5xx message adds nothing, so it is dropped. */
+function toLoadError(
+  err: unknown,
+  during: DatasetLoadError["during"],
+  rowId?: string,
+): DatasetLoadError {
+  const { message, kind } = classifyRequestError(err, "");
+  const status = isAxiosError(err) ? (err.response?.status ?? 0) : 0;
+  const reason = status >= 400 && status < 500 && message ? message : null;
+  return { kind, reason, during, ...(rowId !== undefined ? { rowId } : {}) };
+}
+
 export const fetchDatasetSchemaThunk = createAsyncThunk<
   { sourceId: string; schema: DatasetSchemaResponse },
-  { sourceId: string }
->("datasetRows/fetchSchema", async ({ sourceId }) => {
-  const schema = await fetchDatasetSchema(sourceId);
-  return { sourceId, schema };
+  { sourceId: string },
+  { rejectValue: DatasetLoadError }
+>("datasetRows/fetchSchema", async ({ sourceId }, { rejectWithValue }) => {
+  try {
+    const schema = await fetchDatasetSchema(sourceId);
+    return { sourceId, schema };
+  } catch (err) {
+    return rejectWithValue(toLoadError(err, "load"));
+  }
 });
 
 export const fetchDatasetRowsPage = createAsyncThunk<
   { sourceId: string; page: RowListResponse; cursor: number | undefined },
-  { sourceId: string; cursor?: number }
->("datasetRows/fetchRowsPage", async ({ sourceId, cursor }) => {
-  const page = await fetchSourceRows(sourceId, { cursor, limit: DATASET_GRID_PAGE_SIZE });
-  return { sourceId, page, cursor };
+  { sourceId: string; cursor?: number; during?: DatasetLoadError["during"] },
+  { rejectValue: DatasetLoadError }
+>("datasetRows/fetchRowsPage", async ({ sourceId, cursor, during }, { rejectWithValue }) => {
+  try {
+    const page = await fetchSourceRows(sourceId, { cursor, limit: DATASET_GRID_PAGE_SIZE });
+    return { sourceId, page, cursor };
+  } catch (err) {
+    return rejectWithValue(toLoadError(err, during ?? "load"));
+  }
 });
 
 /** skeptic-final-2.md CR-A: `patchRow`/`deleteRow` (`DataSourceService.scala`) map
@@ -122,14 +146,21 @@ export const refetchConflict = createAsyncThunk<
     editedFieldIndex?: number;
     editedValue?: unknown;
   },
-  { state: { datasetRows: DatasetRowsState } }
+  { state: { datasetRows: DatasetRowsState }; rejectValue: DatasetLoadError }
 >(
   "datasetRows/refetchConflict",
-  async ({ sourceId, rowId, action, editedFieldIndex, editedValue }, { getState }) => {
+  async (
+    { sourceId, rowId, action, editedFieldIndex, editedValue },
+    { getState, rejectWithValue },
+  ) => {
     const state = getState().datasetRows.bySource[sourceId];
     const cursor = state?.cursorStack[state.cursorStack.length - 1];
-    const page = await fetchSourceRows(sourceId, { cursor, limit: DATASET_GRID_PAGE_SIZE });
-    const current = page.rows.find((r) => r.id === rowId) ?? null;
-    return { sourceId, rowId, action, current, editedFieldIndex, editedValue };
+    try {
+      const page = await fetchSourceRows(sourceId, { cursor, limit: DATASET_GRID_PAGE_SIZE });
+      const current = page.rows.find((r) => r.id === rowId) ?? null;
+      return { sourceId, rowId, action, current, editedFieldIndex, editedValue };
+    } catch (err) {
+      return rejectWithValue(toLoadError(err, "after-conflict", rowId));
+    }
   },
 );
