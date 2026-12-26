@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.sources
 
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
-import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
+import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import slick.jdbc.PostgresProfile.api._
 
 import java.sql.Timestamp
@@ -26,7 +26,7 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
 
   private val table = TableQuery[ConnectorTable]
 
-  private val retirement = new ConnectorCredentialRetirement(ctx, credentialRepo)
+  private val addressWrites = new ConnectorAddressWrites(ctx, credentialRepo)
 
   private def rowToDomain(row: ConnectorRow): Connector = toDomain(row)
 
@@ -194,25 +194,19 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
     ).map(_.map(rowToDomain).toVector)
   }
 
-  /** Credential rotation (HEL-824 design.md Decision 1; made atomic by HEL-1338). Scoped by
-   *  `findByIdOwned` first (not-found for another owner's Connector id, matching `update`/`delete`;
-   *  pending Connectors are refused). The new secret is encrypted BEFORE any database work, so the
-   *  no-master-key path fails with zero writes.
-   *
-   *  The rotation itself is ONE transaction under the caller's user context (RLS-enforced, never
-   *  the privileged pool): lock-read the Connector's current `credential_id` (`FOR UPDATE`, first
-   *  statement, so concurrent rotations serialise), insert the NEW credential row, repoint
-   *  `credential_id`, then delete the OLD credential row (`connectors.credential_id` is
-   *  `ON DELETE RESTRICT`, hence that order). The returned Future completes only after COMMIT, so
-   *  the old credential is gone (unresolvable) whenever this reports success. Any failure,
-   *  including the old-credential delete, rolls the whole rotation back: the Connector keeps its
-   *  original, still-decryptable credential and no new row remains. A Connector deleted or
-   *  made pending concurrently yields `Left(ConnectorRotationNotFound)` with nothing written. */
+  /** Credential rotation (HEL-824 design.md Decision 1; made atomic by HEL-1338), optionally moving the Connector (HEL-2274). Scoped
+   *  by `findByIdOwned` first (not-found for another owner's Connector id; pending Connectors are refused); the write itself is one
+   *  locked transaction, see [[ConnectorAddressWrites.rotate]]. The returned Future completes only after COMMIT, so the old
+   *  credential is gone whenever this reports success. `expectedBaseUrl` is the address the caller saw, or the one the request was
+   *  checked against; `None` (no address to hold the caller to: `ConnectorEntityService` refuses such a request) takes the one
+   *  read here. */
   def rotateCredential(
       id: ConnectorId,
       newCredentialPlaintext: String,
       credentialName: String,
-      user: AuthenticatedUser
+      user: AuthenticatedUser,
+      newBaseUrl: Option[String] = None,
+      expectedBaseUrl: Option[String] = None
   ): Future[Either[ConnectorRotationRefusal, Connector]] =
     findByIdOwned(id, user).flatMap {
       case None => Future.successful(Left(ConnectorRotationNotFound))
@@ -224,50 +218,20 @@ class ConnectorRepository(ctx: DbContext, credentialRepo: ConnectorCredentialRep
       case Some(existing) if existing.isPending =>
         Future.successful(Left(ConnectorRotationPending))
       case Some(existing) =>
-        credentialRepo.insertAction(user.id, credentialName, newCredentialPlaintext) match {
-          case Left(err) => Future.failed(ConnectorCredentialEncryptionFailed(err))
-          case Right((insertNew, newCredentialMeta)) =>
-            val connectorUuid = UUID.fromString(id.value)
-            val ownerUuid     = UUID.fromString(user.id.value)
-            val now           = Instant.now()
-            val newCredUuid   = UUID.fromString(newCredentialMeta.id.value)
-            val rotation: DBIO[Either[ConnectorRotationRefusal, Connector]] =
-              table.filter(r => r.id === connectorUuid && r.ownerId === ownerUuid).forUpdate.result.headOption.flatMap {
-                case Some(locked) if locked.credentialId.isDefined =>
-                  val oldCredentialId = ConnectorCredentialId(locked.credentialId.get.toString)
-                  for {
-                    _ <- insertNew
-                    _ <- table.filter(_.id === connectorUuid).map(r => (r.credentialId, r.updatedAt)).update((Some(newCredUuid), now))
-                    _ <- credentialRepo.deleteAction(oldCredentialId)
-                  } yield Right(rowToDomain(locked).copy(credentialId = Some(newCredentialMeta.id), updatedAt = now)): Either[ConnectorRotationRefusal, Connector]
-                case Some(_) =>
-                  DBIO.successful(Left(ConnectorRotationPending): Either[ConnectorRotationRefusal, Connector])
-                case None =>
-                  DBIO.successful(Left(ConnectorRotationNotFound): Either[ConnectorRotationRefusal, Connector])
-              }
-            ctx.withUserContext(user.id.value)(rotation)
-        }
+        addressWrites.rotate(id, newCredentialPlaintext, credentialName, user, expectedBaseUrl.getOrElse(existing.baseUrl), newBaseUrl)
     }
 
-  /** Updates non-secret fields only (name/baseUrl/config) + updatedAt. Never
-   *  touches `credential_id` -- rotation is a dedicated operation, see
-   *  [[rotateCredential]] (HEL-824 design.md Decision 1). */
-  def update(id: ConnectorId, name: String, baseUrl: String, config: String, updatedAt: Instant, user: AuthenticatedUser): Future[Option[Connector]] = {
-    val action = table
-      .filter(_.id === UUID.fromString(id.value))
-      .map(r => (r.name, r.baseUrl, r.config, r.updatedAt))
-      .update((name, baseUrl, config, updatedAt))
-      .andThen(table.filter(_.id === UUID.fromString(id.value)).result.headOption)
-      .map(_.map(rowToDomain))
-    ctx.withUserContext(user.id.value)(action)
-  }
-
-  /** HEL-2228: [[update]] that also retires a bound secret (for a config naming `none`/`oauth2`); see
-   *  [[ConnectorCredentialRetirement]]. One transaction: any failure keeps the old config and the original credential. */
-  def updateRetiringCredential(
-      id: ConnectorId, name: String, baseUrl: String, config: String, updatedAt: Instant, user: AuthenticatedUser
-  ): Future[Option[Connector]] =
-    retirement.update(id, name, baseUrl, config, updatedAt, user)
+  /** Updates the named non-secret fields (`None` keeps the stored value) + updatedAt, deciding on the locked row whether a move
+   *  to another origin is allowed and whether a bound secret is retired; see [[ConnectorAddressWrites.patch]]. */
+  def patch(
+      id: ConnectorId,
+      name: Option[String],
+      baseUrl: Option[String],
+      config: Option[String],
+      updatedAt: Instant,
+      user: AuthenticatedUser
+  ): Future[Either[ConnectorUpdateRefusal, Connector]] =
+    addressWrites.patch(id, name, baseUrl, config, updatedAt, user)
 
   /** Deletes a Connector and its associated credential, blocking (409-shaped,
    *  via the returned `Left`) when `dependentCount` reports a nonzero count
@@ -330,6 +294,12 @@ case object ConnectorRotationNotFound extends ConnectorRotationRefusal
  *  completion (see `rotateCredential`'s doc comment). The service layer maps this to a
  *  400-class error naming the completion path. */
 case object ConnectorRotationPending extends ConnectorRotationRefusal
+
+/** HEL-2274: the base URL is no longer the one the request was checked against; nothing is written. */
+case object ConnectorRotationRowChanged extends ConnectorRotationRefusal
+
+/** HEL-2274: a personal access token cannot move a Connector that has a stored credential. */
+case object ConnectorRotationByToken extends ConnectorRotationRefusal
 
 object ConnectorRepository {
   implicit val instantColumnType: BaseColumnType[Instant] =

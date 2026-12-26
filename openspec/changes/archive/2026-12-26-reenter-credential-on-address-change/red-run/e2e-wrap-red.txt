@@ -1,0 +1,408 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2274-w1280-1798257425766-75672@example.test
+  ✘  1 [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (1280px, both themes) (12.3s)
+[HEL-1300 e2e] throwaway user: hel2274-long1280-1798257438776-30701@example.test
+  ✘  2 [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (1280px, both themes) (13.5s)
+[HEL-1300 e2e] throwaway user: hel2274-w390-1798257452921-66977@example.test
+  ✘  3 [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (390px, both themes) (13.2s)
+[HEL-1300 e2e] throwaway user: hel2274-long390-1798257466778-1045@example.test
+  ✘  4 [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (390px, both themes) (14.5s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (1280px, both themes) 
+
+    Error: 1280px light hint: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m619[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 1280px light hint: #edit-connector-credential-hint
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m639[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 1280px dark hint: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m619[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 1280px dark hint: #edit-connector-credential-hint
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m639[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error Context: test-results/hel2274-connector-address--4e62d-es-both-1280px-both-themes--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2274-connector-address--4e62d-es-both-1280px-both-themes--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2274-connector-address--4e62d-es-both-1280px-both-themes--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (1280px, both themes) 
+
+    Error: 1280px light server message: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m619[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 1280px light server message: .inline-error
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m639[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 1280px light description: .ui-modal__description
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m695[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:200:9
+
+    Error: 1280px dark server message: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m619[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 1280px dark server message: .inline-error
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m639[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 1280px dark description: .ui-modal__description
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m695[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:200:9
+
+    Error Context: test-results/hel2274-connector-address--fd848-dential-1280px-both-themes--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2274-connector-address--fd848-dential-1280px-both-themes--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2274-connector-address--fd848-dential-1280px-both-themes--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (390px, both themes) 
+
+    Error: 390px light hint: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m807[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 390px light hint: #edit-connector-credential-hint
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m827[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 390px dark hint: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m807[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error: 390px dark hint: #edit-connector-credential-hint
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m827[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:110:9
+
+    Error Context: test-results/hel2274-connector-address--f261f-ves-both-390px-both-themes--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2274-connector-address--f261f-ves-both-390px-both-themes--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2274-connector-address--f261f-ves-both-390px-both-themes--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (390px, both themes) 
+
+    Error: 390px light server message: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m807[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 390px light server message: .inline-error
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m827[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 390px light description: .ui-modal__description
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m883[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:200:9
+
+    Error: 390px dark server message: dialog body
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m807[39m
+
+      26 |   expect
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+    > 28 |     .toBeLessThanOrEqual(0);
+         |      ^
+      29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:28:6)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 390px dark server message: .inline-error
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m827[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:196:9
+
+    Error: 390px dark description: .ui-modal__description
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m883[39m
+
+      27 |     .soft(await dialog.locator(".ui-modal__body").evaluate(sideways), `${what}: dialog body`)
+      28 |     .toBeLessThanOrEqual(0);
+    > 29 |   expect.soft(await text.evaluate(sideways), `${what}: ${selector}`).toBeLessThanOrEqual(0);
+         |                                                                      ^
+      30 |   expect.soft(past, `${what}: ${selector} past the dialog's edge`).toBeLessThanOrEqual(0);
+      31 | }
+      32 |
+        at expectWrapped (/home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:29:70)
+        at /home/matt/Development/helio/.claude/worktrees/bug/connector-address-asks-credential/HEL-2274/e2e/hel2274-connector-address.spec.ts:200:9
+
+    Error Context: test-results/hel2274-connector-address--1d0dc-edential-390px-both-themes--dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2274-connector-address--1d0dc-edential-390px-both-themes--dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2274-connector-address--1d0dc-edential-390px-both-themes--dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (1280px, both themes) 
+    [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (1280px, both themes) 
+    [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (390px, both themes) 
+    [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (390px, both themes) 

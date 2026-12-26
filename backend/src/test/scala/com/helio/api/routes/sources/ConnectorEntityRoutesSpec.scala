@@ -317,7 +317,7 @@ class ConnectorEntityRoutesSpec
       val creds = createBody(name = "Rotatable", credential = "old-secret-value")
       val created = Post("/connectors", creds) ~> routesFor(userA) ~> check { responseAs[ConnectorMeta] }
 
-      val rotateBody = JsObject("credential" -> JsString("new-secret-value"))
+      val rotateBody = JsObject("credential" -> JsString("new-secret-value"), "expectedBaseUrl" -> JsString(created.baseUrl))
       Put(s"/connectors/${created.id}/credential", rotateBody) ~> routesFor(userA) ~> check {
         status shouldBe StatusCodes.OK
         val rotated = responseAs[ConnectorMeta]

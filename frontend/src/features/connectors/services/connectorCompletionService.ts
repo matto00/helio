@@ -25,6 +25,8 @@ export interface PendingConnectorAuthShape {
   authType: string;
   apiKeyName?: string;
   apiKeyPlacement?: string;
+  /** HEL-2274: the origin the credential will be sent to; absent when the stored address does not parse. */
+  destination?: string;
 }
 
 /** `POST /api/connectors/completion/lookup` with `{token}` in the body -- HEL-955 evaluation-1.md CR4: the pending

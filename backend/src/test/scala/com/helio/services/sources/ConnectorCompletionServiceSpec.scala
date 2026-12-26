@@ -61,7 +61,8 @@ class ConnectorCompletionServiceSpec extends AnyWordSpec with Matchers with Befo
         user
       )).getOrElse(fail("expected Right"))
 
-      val shape = await(service.describePending(minted.rawToken, requestingUser = None)).getOrElse(fail("expected Right"))
+      val (shape, destination) = await(service.describePending(minted.rawToken, requestingUser = None)).getOrElse(fail("expected Right"))
+      destination shouldBe Some("https://describe.example.test")
       shape.authType shouldBe "api_key"
       shape.apiKeyName shouldBe Some("X-Api-Key")
       shape.apiKeyPlacement shouldBe Some("header")

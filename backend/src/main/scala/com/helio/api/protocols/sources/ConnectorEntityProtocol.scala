@@ -83,8 +83,10 @@ final case class UpdateConnectorRequest(
 
 /** Credential rotation request (HEL-824 design.md Decision 1) -- write-only, dedicated from
  *  `UpdateConnectorRequest` so a rotated secret can never ride along in a general-purpose PATCH
- *  body. */
-final case class RotateConnectorCredentialRequest(credential: String)
+ *  body. HEL-2274: `baseUrl` moves the Connector in the same transaction, so an address and the
+ *  credential entered for it are saved together. `expectedBaseUrl` is the stored address the caller saw; given, nothing is
+ *  written when it is no longer the stored one. A request names at least one of the two, or it is refused. */
+final case class RotateConnectorCredentialRequest(credential: String, baseUrl: Option[String] = None, expectedBaseUrl: Option[String] = None)
 
 object ConnectorMeta {
   def fromDomain(connector: Connector, dependentCount: Int): ConnectorMeta =
@@ -118,14 +120,16 @@ final case class CompletionRequest(token: String, credential: String)
 final case class CompletionLookupRequest(token: String)
 
 /** HEL-955 evaluation-1.md CR4: the completion page's lookup response (HEL-1010: now `POST .../completion/lookup`) -- the pending
- *  Connector's intended auth shape ONLY (authType + api-key placement metadata). Deliberately a
+ *  Connector's intended auth shape (authType + api-key placement metadata) and, HEL-2274, the origin the credential will be
+ *  sent to (`destination`: scheme, host and port; never user info, path or query). Deliberately a
  *  narrow, dedicated type rather than `ConnectorAuthShape` itself -- excludes `defaultHeaders`
  *  (free-form, potentially credential-shaped, HEL-828's own concern) and the server-owned
  *  `implicit` flag, neither of which the completion page needs to render its form. */
 final case class PendingConnectorAuthShapeResponse(
     authType: String,
     apiKeyName: Option[String],
-    apiKeyPlacement: Option[String]
+    apiKeyPlacement: Option[String],
+    destination: Option[String] = None
 )
 
 /** HEL-955 task 5.1: `create_connector`'s credentialed-host request body -- the intended auth
@@ -147,12 +151,12 @@ trait ConnectorEntityProtocol extends SprayJsonSupport with DefaultJsonProtocol 
   implicit val createConnectorRequestFormat: RootJsonFormat[CreateConnectorRequest] = jsonFormat5(CreateConnectorRequest.apply)
   implicit val updateConnectorRequestFormat: RootJsonFormat[UpdateConnectorRequest] = jsonFormat3(UpdateConnectorRequest.apply)
   implicit val rotateConnectorCredentialRequestFormat: RootJsonFormat[RotateConnectorCredentialRequest] =
-    jsonFormat1(RotateConnectorCredentialRequest.apply)
+    jsonFormat3(RotateConnectorCredentialRequest.apply)
   implicit val completionTokenResponseFormat: RootJsonFormat[CompletionTokenResponse] = jsonFormat3(CompletionTokenResponse.apply)
   implicit val completionRequestFormat: RootJsonFormat[CompletionRequest]             = jsonFormat2(CompletionRequest.apply)
   implicit val completionLookupRequestFormat: RootJsonFormat[CompletionLookupRequest] = jsonFormat1(CompletionLookupRequest.apply)
   implicit val createPendingConnectorRequestFormat: RootJsonFormat[CreatePendingConnectorRequest] =
     jsonFormat6(CreatePendingConnectorRequest.apply)
   implicit val pendingConnectorAuthShapeResponseFormat: RootJsonFormat[PendingConnectorAuthShapeResponse] =
-    jsonFormat3(PendingConnectorAuthShapeResponse.apply)
+    jsonFormat4(PendingConnectorAuthShapeResponse.apply)
 }

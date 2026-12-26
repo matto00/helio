@@ -67,24 +67,30 @@ export const createConnector = createAsyncThunk<
 export const updateConnector = createAsyncThunk<
   Connector,
   { id: string; request: UpdateConnectorRequest },
-  { rejectValue: string }
+  { rejectValue: string; rejectedMeta: { status: number | undefined } }
 >("connectors/updateConnector", async ({ id, request }, { rejectWithValue }) => {
   try {
     return await updateConnectorRequest(id, request);
   } catch (err: unknown) {
-    return rejectWithValue(extractMessage(err, "Failed to update connector."));
+    // HEL-2274: the edit form tells a refused address (400/409) apart from other failures.
+    return rejectWithValue(extractMessage(err, "Failed to update connector."), {
+      status: isAxiosError(err) ? err.response?.status : undefined,
+    });
   }
 });
 
 export const rotateConnectorCredential = createAsyncThunk<
   Connector,
   { id: string; request: RotateConnectorCredentialRequest },
-  { rejectValue: string }
+  { rejectValue: string; rejectedMeta: { status: number | undefined } }
 >("connectors/rotateConnectorCredential", async ({ id, request }, { rejectWithValue }) => {
   try {
     return await rotateConnectorCredentialRequest(id, request);
   } catch (err: unknown) {
-    return rejectWithValue(extractMessage(err, "Failed to rotate credential."));
+    // HEL-2274: on a 409 the forms read the Connector again.
+    return rejectWithValue(extractMessage(err, "Failed to rotate credential."), {
+      status: isAxiosError(err) ? err.response?.status : undefined,
+    });
   }
 });
 
