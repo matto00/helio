@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269p-seven-1798240135856-55776@example.test
+[probe7] load {"total":42,"GET /api/auth/me":1,"GET /api/dashboard-folders":1,"GET /api/dashboards":1,"GET /api/dashboard-changes":1,"GET /api/dashboards/:id/panels":1,"GET /api/outputs/:id":5,"GET /api/outputs/:id/rows":5,"GET /api/outputs/:id/assertion-status":5,"GET /api/pipelines/:id/runs/latest":10,"GET /api/pipelines/:id":5,"GET /api/pipelines/:id/run-events":5,"PATCH /api/users/me/preferences":1,"POST /api/events":1} cardsWithRows=5 streamsAnswered=5
+[probe7] run on pipeline 0: new row 409 ms {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 1: new row 395 ms {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 2: new row 403 ms {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 3: new row 398 ms {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 4: new row 396 ms {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+  ✓  1 [dev] › e2e/zz-hel2269-probe.spec.ts:96:5 › seven pipelines on one dashboard: load requests, and do events still arrive (1.4m)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (1.4m)

@@ -1,0 +1,21 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269p-away-1798235735612-68414@example.test
+[HEL-1300 e2e] throwaway user: hel2269p-seven-1798235735612-64386@example.test
+[probeAway] first load {"total":14,"GET /api/auth/me":1,"GET /api/dashboard-folders":1,"GET /api/dashboards":1,"GET /api/dashboard-changes":1,"GET /api/dashboards/:id/panels":1,"GET /api/outputs/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/outputs/:id/assertion-status":1,"GET /api/pipelines/:id/runs/latest":2,"GET /api/pipelines/:id":1,"GET /api/pipelines/:id/run-events":1,"PATCH /api/users/me/preferences":1,"POST /api/events":1}
+[probe7] load {"total":55,"GET /api/auth/me":1,"GET /api/dashboard-folders":1,"GET /api/dashboards":1,"GET /api/dashboard-changes":1,"GET /api/dashboards/:id/panels":1,"GET /api/outputs/:id":7,"GET /api/outputs/:id/rows":7,"GET /api/outputs/:id/assertion-status":7,"GET /api/pipelines/:id/runs/latest":13,"GET /api/pipelines/:id":7,"GET /api/pipelines/:id/run-events":7,"PATCH /api/users/me/preferences":1,"POST /api/events":1} cardsWithRows=7 streamsAnswered=6
+[probeAway] return: new row 2941 ms {"total":8,"GET /api/pipelines/:id/run-events":1,"GET /api/pipelines/:id":3,"GET /api/outputs/:id/assertion-status":1,"GET /api/pipelines/:id/runs/latest":1,"GET /api/outputs/:id":1,"GET /api/outputs/:id/rows":1}
+  ✓  2 [dev] › e2e/zz-hel2269-probe.spec.ts:117:5 › return after a run that finished while away (1.4m)
+[probe7] run on pipeline 0: new row not within 20 s {"total":0}
+[probe7] run on pipeline 1: new row not within 20 s {"total":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 2: new row not within 20 s {"total":12,"GET /api/pipelines/:id/run-events":2,"GET /api/outputs/:id":3,"GET /api/pipelines/:id":3,"GET /api/outputs/:id/rows":3,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 3: new row not within 20 s {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 4: new row not within 20 s {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+[probe7] run on pipeline 5: new row not within 20 s {"total":6,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1,"GET /api/dashboard-changes":1}
+[probe7] run on pipeline 6: new row not within 20 s {"total":5,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/pipelines/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/pipelines/:id/runs/latest":1}
+  ✓  1 [dev] › e2e/zz-hel2269-probe.spec.ts:96:5 › seven pipelines on one dashboard: load requests, and do events still arrive (3.7m)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+  2 passed (3.7m)

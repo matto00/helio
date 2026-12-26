@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269-six-1798241895560-30628@example.test
+[probeCount] page /api requests 54
+  ✓  1 [dev] › e2e/zz-hel2269-count.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (8.9s)
+[probeCount] page /api requests 54
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (9.7s)

@@ -115,8 +115,8 @@ describe("subscribeToPipelineSucceeded — one connection per pipelineId (task 1
 
     await flushMicrotasks();
 
-    // HEL-1174: one reconcile call (runs/latest) plus one SSE call (run-events) per connect().
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // HEL-2269: a first connect reads runs/latest, opens run-events, then reads runs/latest again.
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock).toHaveBeenCalledWith(
       "/api/pipelines/pipe-1-1/run-events",
       expect.objectContaining({ credentials: "include" }),
@@ -157,12 +157,13 @@ describe("subscribeToPipelineSucceeded — closes on last unsubscribe (task 1.2)
     expect(signal.aborted).toBe(true);
 
     await Promise.resolve();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 });
 
 describe("subscribeToPipelineSucceeded — reconnect after terminal status (task 1.3)", () => {
   it("reconnects after a succeeded event while a listener remains subscribed", async () => {
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock();
     global.fetch = fetchMock;
 
@@ -170,14 +171,16 @@ describe("subscribeToPipelineSucceeded — reconnect after terminal status (task
     const unsubscribe = subscribeToPipelineSucceeded("pipe-1-3", listener);
 
     await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
 
     connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 1 }));
 
     await flushMicrotasks();
 
-    // A second connect() attempt (reconcile + SSE) fired on reconnect.
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    // A second connect() attempt (SSE + reconcile) fires on reconnect, 500 ms later (HEL-2269 D6).
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    await jest.advanceTimersByTimeAsync(500);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
     expect(listener).toHaveBeenCalledTimes(1);
 
     unsubscribe();
@@ -191,7 +194,7 @@ describe("subscribeToPipelineSucceeded — reconnect after terminal status (task
     const unsubscribe = subscribeToPipelineSucceeded("pipe-1-3b", listener);
 
     await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
 
     unsubscribe();
     connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 1 }));
@@ -199,7 +202,7 @@ describe("subscribeToPipelineSucceeded — reconnect after terminal status (task
     await flushMicrotasks();
 
     // No reconnect — the last listener unsubscribed before the terminal event arrived.
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(listener).not.toHaveBeenCalled();
   });
 });
@@ -292,8 +295,9 @@ describe("subscribeToPipelineSucceeded — fan-out to multiple listeners (task 3
 
     await flushMicrotasks();
 
-    // At no point were two concurrent SSE connections open for this pipeline.
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    // At no point were two concurrent SSE connections open for this pipeline (two reads, one stream).
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(connections).toHaveLength(1);
 
     connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 3 }));
 

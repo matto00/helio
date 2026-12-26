@@ -10,7 +10,7 @@ type Latest = { id: string; status: string } | null;
 
 function mockFetch(latest: Latest[]): void {
   let call = 0;
-  global.fetch = jest.fn((url: unknown, init?: { signal?: AbortSignal }) => {
+  global.fetch = jest.fn((url: unknown) => {
     if (typeof url === "string" && url.includes("/runs/latest")) {
       const fixture = latest[call++] ?? null;
       return Promise.resolve(
@@ -19,12 +19,13 @@ function mockFetch(latest: Latest[]): void {
           : ({ ok: false, status: 404, json: () => Promise.resolve({}) } as Response),
       );
     }
-    // `run-events`: a stream that never produces anything until the manager aborts it.
-    return new Promise((_, reject) => {
-      init?.signal?.addEventListener("abort", () =>
-        reject(Object.assign(new Error("aborted"), { name: "AbortError" })),
-      );
-    });
+    // `run-events`: accepted (HEL-2269 compares only once it is), then silent.
+    return Promise.resolve({
+      ok: true,
+      status: 200,
+      headers: { get: () => "text/event-stream" },
+      body: new ReadableStream<Uint8Array>({ start: () => undefined }),
+    } as unknown as Response);
   }) as unknown as typeof fetch;
 }
 
@@ -38,11 +39,15 @@ beforeEach(() => {
 });
 afterEach(() => {
   global.fetch = originalFetch;
+  jest.useRealTimers();
 });
 
 describe("pipelineRunFanout run baseline across a resubscribe (HEL-1392)", () => {
   it("notifies a resubscriber about a run that finished while nobody was subscribed", async () => {
+    // HEL-2269: two reads on the first connect, one on the return; a run found there waits 2 s for its event.
+    jest.useFakeTimers();
     mockFetch([
+      { id: "run-1", status: "succeeded" },
       { id: "run-1", status: "succeeded" },
       { id: "run-2", status: "succeeded" },
     ]);
@@ -58,6 +63,9 @@ describe("pipelineRunFanout run baseline across a resubscribe (HEL-1392)", () =>
     const second = jest.fn();
     const unsubscribeSecond = subscribeToPipelineSucceeded("pipe-A", second);
     await flush();
+    await jest.advanceTimersByTimeAsync(1_999);
+    expect(second).not.toHaveBeenCalled();
+    await jest.advanceTimersByTimeAsync(1);
 
     expect(second).toHaveBeenCalledTimes(1);
     expect(currentGeneration("out-A")).toBeGreaterThan(generation);
@@ -66,6 +74,7 @@ describe("pipelineRunFanout run baseline across a resubscribe (HEL-1392)", () =>
 
   it("does not notify, or invalidate, when the resubscriber sees the run it already knew", async () => {
     mockFetch([
+      { id: "run-1", status: "succeeded" },
       { id: "run-1", status: "succeeded" },
       { id: "run-1", status: "succeeded" },
     ]);

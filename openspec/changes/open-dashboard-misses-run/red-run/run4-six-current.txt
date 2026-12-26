@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244263360-79487@example.test
+[HEL-2269 api] 73 /api requests, max 60s window 73 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 13 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 7 GET /api/pipelines/:id/run-events; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status
+  ✓  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (7.2s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+  1 passed (7.9s)

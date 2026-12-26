@@ -1,0 +1,37 @@
+
+Running 15 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269-first-1798241999087-23695@example.test
+[HEL-1300 e2e] throwaway user: hel2269-six-1798241999090-38116@example.test
+  ✓   1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (10.2s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798242008813-76420@example.test
+  ✓   2 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (10.8s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798242010110-43523@example.test
+  ✓   3 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:159:5 › return: a run that ends before the stream reopens reaches the dashboard (8.5s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798242018004-61684@example.test
+  ✓   4 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.4s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798242018218-10345@example.test
+  ✓   5 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (8.6s)
+  ✓   6 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:159:5 › return: a run that ends before the stream reopens reaches the dashboard (8.1s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798242027115-56155@example.test
+[HEL-1300 e2e] throwaway user: hel2269-six-1798242027169-93226@example.test
+  ✓   7 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.9s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798242035495-38428@example.test
+  ✓   8 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (9.0s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798242036407-77481@example.test
+  ✓   9 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:159:5 › return: a run that ends before the stream reopens reaches the dashboard (7.9s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798242044051-93458@example.test
+  ✓  10 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.4s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798242044428-21925@example.test
+  ✓  11 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (8.2s)
+  ✓  12 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:159:5 › return: a run that ends before the stream reopens reaches the dashboard (7.9s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798242052587-23066@example.test
+[HEL-1300 e2e] throwaway user: hel2269-six-1798242052977-17237@example.test
+  ✓  13 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.2s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798242060512-49974@example.test
+  ✓  14 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:106:5 › six pipelines on one dashboard: a run still reaches its card (8.2s)
+  ✓  15 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:159:5 › return: a run that ends before the stream reopens reaches the dashboard (7.6s)
+userCleanup: removed 0 of 15 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 15 recorded throwaway user(s)
+
+  15 passed (1.2m)

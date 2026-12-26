@@ -34,9 +34,11 @@ describe("pipelineRunFanout targets the API origin (HEL-2117)", () => {
     await new Promise((resolve) => setTimeout(resolve, 20));
     unsubscribe();
 
+    // HEL-2269: a first connect reads runs/latest on both sides of opening the stream.
     expect(urls).toEqual([
       "https://api.example.test/api/pipelines/pipe-origin/runs/latest",
       "https://api.example.test/api/pipelines/pipe-origin/run-events",
+      "https://api.example.test/api/pipelines/pipe-origin/runs/latest",
     ]);
   });
 });

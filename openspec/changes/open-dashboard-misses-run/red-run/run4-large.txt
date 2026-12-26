@@ -1,0 +1,34 @@
+
+Running 9 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269l-o3-0-1798242069595-15949@example.test
+[probeLarge] outputs=3 offset=0 run=7289ms new rows shown requests=1601:rows 1681:runs/latest 1774:run-events 1848:runs/latest 7339:rows 7787:run-events 7833:runs/latest
+  ✓  1 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run (25.5s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-1500-1798242094699-54784@example.test
+[probeLarge] outputs=3 offset=1500 run=7140ms new rows shown requests=3022:rows 3176:runs/latest 3236:run-events 3323:runs/latest 7198:rows 7639:run-events 7689:runs/latest
+  ✓  2 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run (24.6s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-3000-1798242119270-807@example.test
+[probeLarge] outputs=3 offset=3000 run=7652ms new rows shown requests=4726:rows 4858:runs/latest 4924:run-events 4991:runs/latest 7704:rows 8151:run-events 8195:runs/latest
+  ✓  3 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run (25.8s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-0-1798242145834-38442@example.test
+[probeLarge] outputs=3 offset=0 run=8017ms new rows shown requests=1709:rows 1858:runs/latest 1929:run-events 1982:runs/latest 8070:rows 8515:run-events 8563:runs/latest
+  ✓  4 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run (26.0s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-1500-1798242171533-54720@example.test
+[probeLarge] outputs=3 offset=1500 run=7563ms new rows shown requests=3142:rows 3271:runs/latest 3375:run-events 3425:runs/latest 7618:rows 8061:run-events 8110:runs/latest
+  ✓  5 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run (24.9s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-3000-1798242196405-56049@example.test
+[probeLarge] outputs=3 offset=3000 run=7424ms new rows shown requests=4575:rows 4774:runs/latest 4874:run-events 4936:runs/latest 7478:rows 7923:run-events 7977:runs/latest
+  ✓  6 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run (25.2s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-0-1798242222353-91979@example.test
+[probeLarge] outputs=3 offset=0 run=7019ms new rows shown requests=1580:rows 1710:runs/latest 1789:run-events 1874:runs/latest 7078:rows 7517:run-events 7568:runs/latest
+  ✓  7 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run (25.4s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-1500-1798242247385-21772@example.test
+[probeLarge] outputs=3 offset=1500 run=7254ms new rows shown requests=3081:rows 3171:runs/latest 3283:run-events 3340:runs/latest 7305:rows 7753:run-events 7802:runs/latest
+  ✓  8 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run (25.2s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-3000-1798242272603-59268@example.test
+[probeLarge] outputs=3 offset=3000 run=7264ms new rows shown requests=4618:rows 4780:runs/latest 4912:run-events 4997:runs/latest 7315:rows 7763:run-events 7819:runs/latest
+  ✓  9 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run (25.2s)
+userCleanup: removed 0 of 9 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 9 recorded throwaway user(s)
+
+  9 passed (3.8m)

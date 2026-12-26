@@ -1,0 +1,43 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269p-seven-1798233999564-78371@example.test
+[HEL-1300 e2e] throwaway user: hel2269p-away-1798233999564-88036@example.test
+[probeAway] first load {"total":13,"GET /api/auth/me":1,"GET /api/dashboard-folders":1,"GET /api/dashboards":1,"GET /api/dashboard-changes":1,"GET /api/dashboards/:id/panels":1,"GET /api/outputs/:id":1,"GET /api/outputs/:id/rows":1,"GET /api/outputs/:id/assertion-status":1,"GET /api/pipelines/:id/runs/latest":1,"GET /api/pipelines/:id":1,"GET /api/pipelines/:id/run-events":1,"PATCH /api/users/me/preferences":1,"POST /api/events":1}
+[probeAway] return: new row 432 ms {"total":8,"GET /api/pipelines/:id/runs/latest":1,"GET /api/pipelines/:id":3,"GET /api/outputs/:id/assertion-status":1,"GET /api/pipelines/:id/run-events":1,"GET /api/outputs/:id":1,"GET /api/outputs/:id/rows":1}
+  ✓  1 [dev] › e2e/zz-hel2269-probe.spec.ts:118:5 › return after a run that finished while away (2.4m)
+  ✘  2 [dev] › e2e/zz-hel2269-probe.spec.ts:97:5 › seven pipelines on one dashboard: load requests, and do events still arrive (4.0m)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-hel2269-probe.spec.ts:97:5 › seven pipelines on one dashboard: load requests, and do events still arrive 
+
+    [31mTest timeout of 240000ms exceeded.[39m
+
+    Error: page.waitForTimeout: Test timeout of 240000ms exceeded.
+
+       at support/rateWindowReset.ts:23
+
+      21 |   if (res.status() === 404 && !process.env.CI) {
+      22 |     // A local lane whose backend was started by start-servers.sh has no hook: wait the window out, as the spec always did.
+    > 23 |     await page.waitForTimeout(RATE_WINDOW_WAIT_MS);
+         |                ^
+      24 |     return;
+      25 |   }
+      26 |   throw new Error(
+        at resetRateWindow (/home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/support/rateWindowReset.ts:23:16)
+        at seed (/home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/zz-hel2269-probe.spec.ts:29:5)
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/zz-hel2269-probe.spec.ts:101:18
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-probe/zz-hel2269-probe-seven-pip-84d1f--and-do-events-still-arrive-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-probe/zz-hel2269-probe-seven-pip-84d1f--and-do-events-still-arrive-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/zz-hel2269-probe.spec.ts:97:5 › seven pipelines on one dashboard: load requests, and do events still arrive 
+  1 passed (4.0m)

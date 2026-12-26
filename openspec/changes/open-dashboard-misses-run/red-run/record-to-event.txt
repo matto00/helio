@@ -1,0 +1,6 @@
+rows=100 outputs=1 record->event ms: 4 4 3 5 4 | whole run ms: 76 82 76 92 80
+rows=100 outputs=3 record->event ms: 19 17 19 17 20 | whole run ms: 84 92 92 80 92
+rows=5000 outputs=1 record->event ms: 234 225 222 239 231 | whole run ms: 311 298 294 316 304
+rows=5000 outputs=3 record->event ms: 675 652 687 685 671 | whole run ms: 757 724 760 1157 859
+rows=50000 outputs=1 record->event ms: 2200 2201 2261 2286 2254 | whole run ms: 2363 2340 2398 2419 2391
+rows=50000 outputs=3 record->event ms: 6280 6440 6397 6573 6485 | whole run ms: 6453 6638 6570 6705 6669

@@ -1,0 +1,98 @@
+
+Running 3 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2269l-o3-0-1798238279535-63292@example.test
+[probeLarge] outputs=3 offset=0 run=6987ms OLD rows at the end requests=1578:rows 1732:runs/latest 1821:run-events 6984:runs/latest 7038:run-events
+  ✘  1 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run (46.9s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-1500-1798238326870-3766@example.test
+[probeLarge] outputs=3 offset=1500 run=7679ms OLD rows at the end requests=3642:rows 3833:runs/latest 3924:run-events 7676:runs/latest 7746:run-events
+  ✘  2 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run (47.5s)
+[HEL-1300 e2e] throwaway user: hel2269l-o3-3000-1798238374927-75942@example.test
+[probeLarge] outputs=3 offset=3000 run=7322ms OLD rows at the end requests=4803:rows 4997:runs/latest 5084:run-events 7319:runs/latest 7376:run-events
+  ✘  3 [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run (48.1s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run ──
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"[7mnew[27m rows [7mshown[27m"[39m
+    Received: [31m"[7mOLD[27m rows [7mat the end[27m"[39m
+
+      107 |       `[probeLarge] outputs=${outputs} offset=${offset} run=${ranFor}ms ${outcome} requests=${seen.join(" ")}`,
+      108 |     );
+    > 109 |     expect(outcome).toBe("new rows shown");
+          |                     ^
+      110 |   });
+      111 | }
+      112 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/zz-hel2269-large.spec.ts:109:21
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-1f398-ut-s-open-0-ms-into-the-run-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-1f398-ut-s-open-0-ms-into-the-run-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-1f398-ut-s-open-0-ms-into-the-run-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"[7mnew[27m rows [7mshown[27m"[39m
+    Received: [31m"[7mOLD[27m rows [7mat the end[27m"[39m
+
+      107 |       `[probeLarge] outputs=${outputs} offset=${offset} run=${ranFor}ms ${outcome} requests=${seen.join(" ")}`,
+      108 |     );
+    > 109 |     expect(outcome).toBe("new rows shown");
+          |                     ^
+      110 |   });
+      111 | }
+      112 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/zz-hel2269-large.spec.ts:109:21
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-d7a2c-s-open-1500-ms-into-the-run-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-d7a2c-s-open-1500-ms-into-the-run-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-d7a2c-s-open-1500-ms-into-the-run-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"[7mnew[27m rows [7mshown[27m"[39m
+    Received: [31m"[7mOLD[27m rows [7mat the end[27m"[39m
+
+      107 |       `[probeLarge] outputs=${outputs} offset=${offset} run=${ranFor}ms ${outcome} requests=${seen.join(" ")}`,
+      108 |     );
+    > 109 |     expect(outcome).toBe("new rows shown");
+          |                     ^
+      110 |   });
+      111 | }
+      112 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/zz-hel2269-large.spec.ts:109:21
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-35e7b-s-open-3000-ms-into-the-run-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-35e7b-s-open-3000-ms-into-the-run-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-large/zz-hel2269-large-50-000-ro-35e7b-s-open-3000-ms-into-the-run-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 0 ms into the run ───
+    [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 1500 ms into the run 
+    [dev] › e2e/zz-hel2269-large.spec.ts:25:7 › 50,000 rows, 3 output(s), open 3000 ms into the run 

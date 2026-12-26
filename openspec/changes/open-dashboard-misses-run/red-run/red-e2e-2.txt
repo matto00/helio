@@ -1,0 +1,79 @@
+
+Running 2 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269-first-1798235981154-72354@example.test
+[HEL-1300 e2e] throwaway user: hel2269-return-1798235981154-5796@example.test
+  ✘  1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard (21.0s)
+  ✘  2 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:104:5 › return: a run that ends before the stream reopens reaches the dashboard (21.3s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('cell', { name: 'North', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 15000ms[22m
+    [2m  - waiting for getByRole('cell', { name: 'North', exact: true })[22m
+
+
+       99 |   held.release();
+      100 |
+    > 101 |   await expect(cell(page, "North")).toBeVisible({ timeout: 15_000 });
+          |                                     ^
+      102 | });
+      103 |
+      104 | test("return: a run that ends before the stream reopens reaches the dashboard", async ({
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/hel2269-run-while-stream-opens.spec.ts:101:37
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-3e925--reaches-the-open-dashboard-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-3e925--reaches-the-open-dashboard-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-3e925--reaches-the-open-dashboard-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:104:5 › return: a run that ends before the stream reopens reaches the dashboard 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('cell', { name: 'North', exact: true })
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  15000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 15000ms[22m
+    [2m  - waiting for getByRole('cell', { name: 'North', exact: true })[22m
+
+
+      123 |   held.release();
+      124 |
+    > 125 |   await expect(cell(page, "North")).toBeVisible({ timeout: 15_000 });
+          |                                     ^
+      126 | });
+      127 |
+        at /home/matt/Development/helio/.claude/worktrees/bug/open-dashboard-misses-run/HEL-2269/e2e/hel2269-run-while-stream-opens.spec.ts:125:37
+
+    Error Context: ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-89d72-opens-reaches-the-dashboard-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-89d72-opens-reaches-the-dashboard-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace ../../../../../.concertino/scratch/HEL-2269/pw-red2/hel2269-run-while-stream-o-89d72-opens-reaches-the-dashboard-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:86:5 › first connect: a run that ends before the stream opens reaches the open dashboard 
+    [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:104:5 › return: a run that ends before the stream reopens reaches the dashboard 

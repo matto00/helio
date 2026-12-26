@@ -102,7 +102,8 @@ describe("subscribeToPipelineSucceeded — scoped refetch only (task 3.2, C6)", 
     const unsubscribeB = subscribeToPipelineSucceeded("pipe-3-2-b", listenerB);
 
     await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    // HEL-2269: per pipeline, a first connect is two runs/latest reads and one stream.
+    expect(fetchMock).toHaveBeenCalledTimes(6);
 
     // Only pipeline A succeeds.
     connections[0].push("run-status", JSON.stringify({ status: "succeeded", rowCount: 1 }));
@@ -117,6 +118,7 @@ describe("subscribeToPipelineSucceeded — scoped refetch only (task 3.2, C6)", 
   });
 
   it("does not call a listener when its watched pipeline fails rather than succeeds", async () => {
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock();
     global.fetch = fetchMock;
 
@@ -131,8 +133,10 @@ describe("subscribeToPipelineSucceeded — scoped refetch only (task 3.2, C6)", 
 
     expect(listener).not.toHaveBeenCalled();
     // A failed run is still terminal — the manager reconnects to catch the next run (D3).
-    // Two connect() attempts total (initial + reconnect), each reconcile + SSE.
-    expect(fetchMock).toHaveBeenCalledTimes(4);
+    // Two connect() attempts: the first is read + SSE + read, the reconnect SSE + read (HEL-2269),
+    // 500 ms after the event (D6).
+    await jest.advanceTimersByTimeAsync(500);
+    expect(fetchMock).toHaveBeenCalledTimes(5);
 
     unsubscribe();
   });
@@ -151,7 +155,11 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
   // region is empty before any fan-out-triggered refresh" assertion when measured live.
   it("does not fire on the very first connect, even when the pipeline's latest run is already succeeded", async () => {
     const { fetchMock, connections } = createFetchMock({
-      latestRuns: [{ id: "run-already-done", status: "succeeded", rowCount: 5 }],
+      // HEL-2269: one answer for the read before the stream, one for the read after it.
+      latestRuns: [
+        { id: "run-already-done", status: "succeeded", rowCount: 5 },
+        { id: "run-already-done", status: "succeeded", rowCount: 5 },
+      ],
     });
     global.fetch = fetchMock;
 
@@ -177,7 +185,10 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
   // refreshing") this ticket exists to close.
   it("fires when a run that was in-flight (queued) at mount time later succeeds via the live SSE path, with the SAME run id", async () => {
     const { fetchMock, connections } = createFetchMock({
-      latestRuns: [{ id: "run-inflight", status: "queued" }],
+      latestRuns: [
+        { id: "run-inflight", status: "queued" },
+        { id: "run-inflight", status: "queued" },
+      ],
     });
     global.fetch = fetchMock;
 
@@ -212,8 +223,10 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
     // demonstrates at the registry level. The second SSE connection's mock never pushes anything
     // for run-2 -- if this test passes, it is PURELY because of the reconcile call, not because
     // the live channel happened to catch it.
+    // HEL-2269: the first connect reads twice; run-2 is what the reconnect's read finds. It waits 2 s for its event.
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock({
-      latestRuns: [null, { id: "run-2", status: "succeeded", rowCount: 2 }],
+      latestRuns: [null, null, { id: "run-2", status: "succeeded", rowCount: 2 }],
     });
     global.fetch = fetchMock;
 
@@ -229,8 +242,11 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
     );
 
     await flushMicrotasks();
+    await jest.advanceTimersByTimeAsync(500); // the reconnect (D6)
 
     expect(connections).toHaveLength(2);
+    expect(listener).toHaveBeenCalledTimes(1);
+    await jest.advanceTimersByTimeAsync(2_000);
     // Once for run-1 (live SSE), once for run-2 (reconcile-on-connect alone).
     expect(listener).toHaveBeenCalledTimes(2);
 
@@ -244,8 +260,9 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
     // was still the latest row at the moment this reconcile call raced the reconnect) — a
     // genuine dedup case now that a baseline already exists, unlike the very-first-connect case
     // above.
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock({
-      latestRuns: [null, { id: "run-1", status: "succeeded", rowCount: 1 }],
+      latestRuns: [null, null, { id: "run-1", status: "succeeded", rowCount: 1 }],
     });
     global.fetch = fetchMock;
 
@@ -258,6 +275,7 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
       JSON.stringify({ status: "succeeded", rowCount: 1, runId: "run-1" }),
     );
     await flushMicrotasks();
+    await jest.advanceTimersByTimeAsync(2_500); // the reconnect (D6), then past D5's wait
 
     expect(connections).toHaveLength(2);
     expect(listener).toHaveBeenCalledTimes(1);
@@ -269,8 +287,9 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
     // Establishes a real baseline first (live SSE succeeded for run-1), then the reconnect's
     // reconcile call reports a DIFFERENT id whose status is "failed" -- isolates "non-succeeded
     // status never fires" from the separate "first-connect never fires" rule above.
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock({
-      latestRuns: [null, { id: "run-2-failed", status: "failed" }],
+      latestRuns: [null, null, { id: "run-2-failed", status: "failed" }],
     });
     global.fetch = fetchMock;
 
@@ -283,6 +302,7 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
       JSON.stringify({ status: "succeeded", rowCount: 1, runId: "run-1" }),
     );
     await flushMicrotasks();
+    await jest.advanceTimersByTimeAsync(500); // the reconnect (D6)
 
     expect(connections).toHaveLength(2);
     // Exactly once — from the live run-1 event only, not from run-2-failed's reconcile.
@@ -308,6 +328,7 @@ describe("subscribeToPipelineSucceeded — reconcile-on-connect (HEL-1174, desig
 
 describe("subscribeToPipelineTerminal (HEL-1207)", () => {
   it("fires on a failed run (which the succeeded-only listener ignores) and on succeeded, once per run", async () => {
+    jest.useFakeTimers();
     const { fetchMock, connections } = createFetchMock();
     global.fetch = fetchMock;
     const onTerminal = jest.fn();
@@ -321,7 +342,7 @@ describe("subscribeToPipelineTerminal (HEL-1207)", () => {
     expect(onTerminal).toHaveBeenCalledTimes(1);
     expect(onSucceeded).not.toHaveBeenCalled();
 
-    await flushMicrotasks(20);
+    await jest.advanceTimersByTimeAsync(500); // the reconnect (D6)
     connections[1].push("run-status", JSON.stringify({ status: "succeeded", runId: "r2" }));
     await flushMicrotasks(20);
     expect(onTerminal).toHaveBeenCalledTimes(2);
@@ -336,9 +357,9 @@ describe("subscribeToPipelineTerminal (HEL-1207)", () => {
     global.fetch = fetchMock;
     const unsub = subscribeToPipelineTerminal("pipe-term-2", jest.fn());
     await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     unsub();
     await flushMicrotasks();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
   });
 });

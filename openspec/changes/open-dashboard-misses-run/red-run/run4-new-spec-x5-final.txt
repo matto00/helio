@@ -1,0 +1,42 @@
+
+Running 15 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel2269-first-1798244287803-66276@example.test
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244287807-48098@example.test
+[HEL-2269 api] 73 /api requests, max 60s window 73 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 13 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 7 GET /api/pipelines/:id/run-events; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status
+  ✓   1 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (8.2s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798244295443-58426@example.test
+  ✓   2 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (9.0s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798244297038-34582@example.test
+  ✓   3 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (7.7s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244303808-21001@example.test
+  ✓   4 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.3s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798244304944-7344@example.test
+[HEL-2269 api] 73 /api requests, max 60s window 73 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 13 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 7 GET /api/pipelines/:id/run-events; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status
+  ✓   5 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (7.4s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798244311579-48270@example.test
+  ✓   6 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (7.9s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244313527-61755@example.test
+[HEL-2269 api] 70 /api requests, max 60s window 70 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 12 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status; 6 GET /api/pipelines/:id/run-events
+  ✓   8 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (6.1s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798244319293-46174@example.test
+  ✓   7 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.2s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798244320258-4456@example.test
+  ✓   9 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (8.1s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244328109-82897@example.test
+  ✓  10 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.5s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798244328381-80628@example.test
+[HEL-2269 api] 73 /api requests, max 60s window 73 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 13 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 7 GET /api/pipelines/:id/run-events; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status
+  ✓  11 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (7.4s)
+[HEL-1300 e2e] throwaway user: hel2269-first-1798244335908-35576@example.test
+  ✓  12 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (8.0s)
+[HEL-1300 e2e] throwaway user: hel2269-six-1798244337179-90252@example.test
+[HEL-2269 api] 70 /api requests, max 60s window 70 (limit 120, target <= 90), 2 uncharged, 0 x 429; top: 12 GET /api/pipelines/:id/runs/latest; 7 GET /api/outputs/:id; 7 GET /api/outputs/:id/rows; 7 GET /api/pipelines/:id; 6 POST /api/pipelines; 6 POST /api/pipelines/:id/outputs; 6 GET /api/outputs/:id/assertion-status; 6 GET /api/pipelines/:id/run-events
+  ✓  14 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:107:5 › six pipelines on one dashboard: a run still reaches its card (6.2s)
+[HEL-1300 e2e] throwaway user: hel2269-return-1798244343049-38597@example.test
+  ✓  13 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:87:5 › first connect: a run that ends before the stream opens reaches the open dashboard (8.4s)
+  ✓  15 [dev] › e2e/hel2269-run-while-stream-opens.spec.ts:164:5 › return: a run that ends before the stream reopens reaches the dashboard (7.4s)
+userCleanup: removed 0 of 15 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 15 recorded throwaway user(s)
+
+  15 passed (1.1m)

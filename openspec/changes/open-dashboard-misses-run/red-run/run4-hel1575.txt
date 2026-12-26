@@ -1,0 +1,167 @@
+
+Running 80 tests using 2 workers
+
+[HEL-1300 e2e] throwaway user: hel1575-1798242538428-93644@example.test
+[HEL-1300 e2e] throwaway user: hel1575-1798242538431-76028@example.test
+  ✓   1 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (16.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242554446-39442@example.test
+  ✓   2 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242554642-78347@example.test
+  ✓   3 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.2s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242565320-86717@example.test
+  ✓   5 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.3s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242580337-98719@example.test
+  ✓   6 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (14.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242595181-18662@example.test
+  ✓   7 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242604815-45712@example.test
+  ✓   4 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798242680543-35936@example.test
+  ✓   9 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242695634-85095@example.test
+  ✓  10 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (14.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242710539-81889@example.test
+  ✓  11 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.7s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242720233-23786@example.test
+  ✓   8 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798242730387-41363@example.test
+  ✓  13 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242745584-17187@example.test
+  ✓  14 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242761116-1293@example.test
+  ✓  15 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.0s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242771117-6151@example.test
+  ✓  12 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798242845899-73532@example.test
+  ✓  17 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242862005-8544@example.test
+  ✓  18 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242877435-5305@example.test
+  ✓  19 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242887246-48166@example.test
+  ✓  16 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798242896993-23547@example.test
+  ✓  21 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242912484-22783@example.test
+  ✓  22 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.7s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242928149-56257@example.test
+  ✓  23 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.2s)
+[HEL-1300 e2e] throwaway user: hel1575-1798242938348-96682@example.test
+  ✓  20 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243013017-20780@example.test
+  ✓  25 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.3s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243028972-17160@example.test
+  ✓  26 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (14.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243043860-51460@example.test
+  ✓  27 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243054256-40111@example.test
+  ✓  24 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243064305-48286@example.test
+  ✓  29 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.1s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243080022-54905@example.test
+  ✓  30 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.3s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243095365-12943@example.test
+  ✓  31 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243105256-72378@example.test
+  ✓  28 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243180244-86245@example.test
+  ✓  33 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243195351-21705@example.test
+  ✓  34 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.1s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243210473-48766@example.test
+  ✓  35 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.0s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243220455-37640@example.test
+  ✓  32 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243231229-59837@example.test
+  ✓  37 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243247390-26052@example.test
+  ✓  38 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243262981-45023@example.test
+  ✓  39 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243272939-75683@example.test
+  ✓  36 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243346382-17484@example.test
+  ✓  41 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243362938-40280@example.test
+  ✓  42 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (16.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243379815-79752@example.test
+  ✓  43 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.7s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243390517-48162@example.test
+  ✓  40 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243399218-67852@example.test
+  ✓  45 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243415336-20002@example.test
+  ✓  46 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.0s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243430387-83259@example.test
+  ✓  47 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243440158-58652@example.test
+  ✓  44 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243516696-83120@example.test
+  ✓  49 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (16.0s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243532364-68735@example.test
+  ✓  50 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.2s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243547560-2026@example.test
+  ✓  51 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243557058-78050@example.test
+  ✓  48 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243565782-79260@example.test
+  ✓  53 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243581062-31409@example.test
+  ✓  54 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.1s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243596170-2901@example.test
+  ✓  55 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.1s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243606263-93023@example.test
+  ✓  52 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243682855-87548@example.test
+  ✓  57 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (17.0s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243699480-97628@example.test
+  ✓  58 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (16.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243716368-31440@example.test
+  ✓  59 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243727277-36349@example.test
+  ✓  56 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243732664-98951@example.test
+  ✓  61 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (17.2s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243749513-18988@example.test
+  ✓  62 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (16.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243766420-13760@example.test
+  ✓  63 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.7s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243777090-54144@example.test
+  ✓  60 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243853586-14544@example.test
+  ✓  65 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243868707-38118@example.test
+  ✓  66 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.3s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243884013-68957@example.test
+  ✓  67 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243893819-4887@example.test
+  ✓  64 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798243903511-29098@example.test
+  ✓  69 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243918829-9997@example.test
+  ✓  70 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (16.1s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243934967-3035@example.test
+  ✓  71 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (10.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798243945448-53300@example.test
+  ✓  68 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798244019585-33417@example.test
+  ✓  73 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (15.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244034676-83933@example.test
+  ✓  74 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (15.9s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244050566-71155@example.test
+  ✓  75 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.6s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244060198-67958@example.test
+  ✓  72 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+[HEL-1300 e2e] throwaway user: hel1575-1798244071451-93667@example.test
+  ✓  77 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:32:7 › HEL-1575 changed dot and own edits › a dragged panel: switch and return is warm with no dot, also after a reload and in a second context (14.8s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244085983-78638@example.test
+  ✓  78 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:77:7 › HEL-1575 changed dot and own edits › a renamed panel: switch and return is warm with no dot, also after a reload and in a second context (14.5s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244100492-86741@example.test
+  ✓  79 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:117:7 › HEL-1575 changed dot and own edits › a run while the tab is active, then leave and return within the TTL: still warm (9.4s)
+[HEL-1300 e2e] throwaway user: hel1575-1798244109931-4531@example.test
+  ✓  76 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+  ✓  80 [dev] › e2e/hel1575-dashboard-tabs-dot-away.spec.ts:141:7 › HEL-1575 changed dot and own edits › a run while the tab is away marks it with a dot, refreshes its rows on return without a panel-list request, and the dot clears (2.1m)
+userCleanup: removed 0 of 80 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 80 recorded throwaway user(s)
+
+  80 passed (28.3m)
