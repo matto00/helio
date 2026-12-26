@@ -125,6 +125,14 @@ Base: aa1568811. All paths relative to the worktree.
 - `TwitchHostileTextSpec` (new), `TwitchTokenLeakSpec` (Slick positive control), `V171TwitchGrantNonSuperuserSpec` (order and type list), `TwitchFixture`
 - Spec deltas `connector-registry` (task 6.2), `connector-brands`, `twitch-source-connector`; `design.md` D2; `docs/feature-flags.md` (HEL-562)
 
+## Run 5: CI fix on PR #1592
+
+CI's `selftest:dev-data` needs a seed row in every user-owned table; V171 added two. The teardown command finds tables from the foreign keys,
+so only the self-test's seeds changed.
+
+- `scripts/dev-data/selftest/seeds.mjs` — seeds `twitch_grant_states`, and `twitch_grants` with its own two `connector_credentials` rows
+- `openspec/changes/archive/2026-12-26-twitch-connector/changed-files.md` — this note
+
 ## Contracts, tests, docs
 
 - `schemas/auth/twitch-*.schema.json`, `schemas/sources/{twitch-source-response,data-source}.schema.json`, `scripts/check-schema-drift/case-classes.mjs`
