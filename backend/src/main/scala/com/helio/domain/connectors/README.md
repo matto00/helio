@@ -204,6 +204,15 @@ with a clear error.
   (`java.util` hashed collections), never `distinct` or a Scala `mutable` hashed collection.
 - File kinds and `dataset`: none.
 
+### The credential stays with its address (HEL-2274)
+
+A REST Connector's stored credential belongs to the origin (scheme, host, effective port; `SecretDestination.sameOrigin`) it was
+entered for. Moving to another origin means entering it again: `PATCH` refuses the move while a secret is bound, and
+`PUT .../credential` takes the new `baseUrl` with the credential. A credential is only bound when the request names the address
+it is for (`expectedBaseUrl`, `baseUrl`, or both), or when the address cannot have changed (create, and a pending Connector).
+Both writes lock the row and decide on it
+(`ConnectorAddressWrites`); any new write of `connectors.base_url` belongs there.
+
 ### Custom request headers (`defaultHeaders`, HEL-1717)
 
 `ConnectorHeaders.validate` is the one validator, called by `ConnectorEntityService.create` and `update` before any write

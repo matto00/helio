@@ -178,7 +178,8 @@ describe("DatasetRowGrid pager error banner clears on a later success (skeptic-f
       response: { status: 429, data: { message: "Too many requests" } },
     });
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    await screen.findByText("Failed to load the next page.");
+    // HEL-2286: a 4xx answer's reason is part of the text.
+    await screen.findByText("Failed to load the next page: Too many requests");
     // The failed fetch must not have advanced the page.
     expect(screen.getByText("Page 1")).toBeInTheDocument();
 
@@ -188,7 +189,7 @@ describe("DatasetRowGrid pager error banner clears on a later success (skeptic-f
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await screen.findByText("page2");
 
-    expect(screen.queryByText("Failed to load the next page.")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Failed to load the next page/)).not.toBeInTheDocument();
     expect(screen.getByText("Page 2")).toBeInTheDocument();
   });
 

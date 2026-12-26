@@ -187,8 +187,8 @@ log level, for any outcome of either operation. The human-facing completion page
 
 - **WHEN** the completion page reads the pending Connector's intended auth shape
 - **THEN** it sends the token in the request body of a POST, and the request URI contains no token
-- **AND** a valid token returns only the auth type, API-key name and API-key placement, never credential material
-  or default headers
+- **AND** a valid token returns only the auth type, API-key name, API-key placement and the origin of the base URL, never
+  credential material, default headers, or the base URL's user info, path or query
 
 #### Scenario: A token in a query string is never honoured
 

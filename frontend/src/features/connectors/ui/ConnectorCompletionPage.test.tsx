@@ -67,6 +67,29 @@ describe("ConnectorCompletionPage", () => {
     expect(getShapeMock).not.toHaveBeenCalled();
   });
 
+  it("names the address the credential will be sent to, tied to the field", async () => {
+    const shape = { authType: "bearer", destination: "https://api.example.invalid:8443" };
+    getShapeMock.mockResolvedValue(shape);
+    renderAt("/connectors/complete#token=good-token");
+
+    const field = await screen.findByLabelText(/Bearer token value/i);
+    expect(
+      screen.getByText("Helio will send this credential to https://api.example.invalid:8443."),
+    ).toBeInTheDocument();
+    expect(field).toHaveAccessibleDescription(
+      "Helio will send this credential to https://api.example.invalid:8443.",
+    );
+  });
+
+  it("shows no address line when the lookup names none", async () => {
+    getShapeMock.mockResolvedValue({ authType: "bearer" });
+    renderAt("/connectors/complete#token=good-token");
+
+    const field = await screen.findByLabelText(/Bearer token value/i);
+    expect(screen.queryByText(/Helio will send this credential/)).not.toBeInTheDocument();
+    expect(field).not.toHaveAttribute("aria-describedby");
+  });
+
   it("renders the credential field labeled from the FETCHED auth shape (api_key), never a chooser", async () => {
     getShapeMock.mockResolvedValue({ authType: "api_key" });
     renderAt("/connectors/complete?token=good-token");

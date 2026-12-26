@@ -1,0 +1,15 @@
+
+Running 4 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2274-w1280-1798257497825-21030@example.test
+  ✓  1 [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (1280px, both themes) (12.9s)
+[HEL-1300 e2e] throwaway user: hel2274-long1280-1798257510284-76823@example.test
+  ✓  2 [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (1280px, both themes) (12.1s)
+[HEL-1300 e2e] throwaway user: hel2274-w390-1798257522434-55020@example.test
+  ✓  3 [dev] › e2e/hel2274-connector-address.spec.ts:74:7 › HEL-2274: a move asks for the credential and saves both (390px, both themes) (11.2s)
+[HEL-1300 e2e] throwaway user: hel2274-long390-1798257533598-25811@example.test
+  ✓  4 [dev] › e2e/hel2274-connector-address.spec.ts:152:7 › HEL-2274: a long address wraps in the server message and in Replace credential (390px, both themes) (11.5s)
+userCleanup: removed 0 of 4 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 4 recorded throwaway user(s)
+
+  4 passed (48.3s)
