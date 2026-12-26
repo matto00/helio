@@ -6,7 +6,6 @@ import com.helio.infrastructure.persistence.DbContext
 import org.slf4j.LoggerFactory
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SQLActionBuilder
-import spray.json._
 
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.Try

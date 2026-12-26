@@ -5,7 +5,6 @@ import com.helio.domain.panels.{GroupPanel, GroupPanelConfig}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.services.panels.{GroupLayout, PlacementSizes}
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 // After the wildcard on purpose, as in `PanelLayoutPlacement`: the layout column's mapping is this one.
 import DashboardRepository.{dashboardLayoutColumnType, instantColumnType}
 

@@ -4,7 +4,6 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import com.helio.domain.model.AuditEvent.NewAuditEvent
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.sql.Timestamp
 import java.time.Instant

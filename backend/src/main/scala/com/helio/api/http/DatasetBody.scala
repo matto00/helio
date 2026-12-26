@@ -1,6 +1,6 @@
 package com.helio.api.http
 
-import org.apache.pekko.http.scaladsl.model.{HttpRequest, MediaTypes}
+import org.apache.pekko.http.scaladsl.model.MediaTypes
 import org.apache.pekko.http.scaladsl.server.{MalformedRequestContentRejection, Rejection}
 import org.apache.pekko.http.scaladsl.unmarshalling.{FromEntityUnmarshaller, FromRequestUnmarshaller, Unmarshaller}
 import org.apache.pekko.util.ByteString

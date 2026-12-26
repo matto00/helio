@@ -57,13 +57,14 @@ unchanged).
 | `inferred_schema`, a column name | U+0000 | no | Postgres refuses it | unchanged | probe |
 | Output history summaries, alert values and conditions | U+FFFF | possible | read with spray's parser, so failing | read through `StoredJson` | code (`OutputRepository.jsObjectColumnType`, `AlertEventRepository`); not probed |
 | `pipelines.last_source_schema` (a run's source schema) | U+FFFF | yes | compared inside Postgres, never parsed by the app | unchanged | code (`PipelineDriftOps`) |
+| `connectors.config` (the owner's own API call) | U+FFFF, or a number over 100 characters written out (`1e150`) | yes | saved, then PATCH, read and list `500`; the oauth2 and Sheets flag checks on it were skipped | answered and checked. `ConnectorAuthShape.parse` (fetch and edit) still reads such a config as `none` (code, not probed) | `ConnectorStoredConfigRoutesSpec` |
 
 The run rows cannot receive an extreme number from any probed source: parsed numbers become doubles in a run, CSV cells
 are text and a SQL numeric that large fails the read.
 
 ## Copies of stored values, and their readers
 
-Every parse under `infrastructure/persistence` goes through `StoredJson.parse` (`StoredJsonParseGuardSpec`, 112 files).
+Every parse under `infrastructure/persistence` goes through `StoredJson.parse` (`StoredJsonParseGuardSpec`, 113 files).
 Outside it:
 
 | Written from stored values | Read by | Now |

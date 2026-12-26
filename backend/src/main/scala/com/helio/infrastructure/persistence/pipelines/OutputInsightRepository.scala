@@ -5,7 +5,6 @@ import com.helio.domain.model.{StoredJson, UserTier}
 import com.helio.infrastructure.persistence.DbContext
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.{GetResult, SetParameter}
-import spray.json._
 
 import java.sql.{Timestamp, Types}
 import java.time.{Duration, Instant}

@@ -132,7 +132,7 @@ final class ConnectorEntityService(
     // Sheets connector (or makes a connector one) goes through the flag first. Rows and the connector itself are kept either way.
     connectorRepo.findByIdOwned(id, user).flatMap { found =>
       val touchesSheets = (req.config.isDefined || req.baseUrl.isDefined) && (
-        found.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.config.parseJson.asJsObject)).getOrElse(false)) ||
+        found.exists(c => Try(GoogleSheetsConnectorRules.isSheets(StoredJson.parse(c.config).asJsObject)).getOrElse(false)) ||
           req.config.exists(c => Try(GoogleSheetsConnectorRules.isSheets(c.asJsObject)).getOrElse(false))
       )
       requireSheetsOn(touchesSheets, user).flatMap {
@@ -166,9 +166,9 @@ final class ConnectorEntityService(
           .getOrElse(existing.config)
         // HEL-504 D3: the rules apply to the MERGED connector (stored values overlaid by the patch), so a baseUrl-only patch is checked too. A
         // connector that is `oauth2` stays `oauth2`: switching it away would leave a credential-less connector sending an empty token.
-        val merged         = Try(config.parseJson.asJsObject).getOrElse(JsObject.empty)
+        val merged         = Try(StoredJson.parse(config).asJsObject).getOrElse(JsObject.empty)
         val oauthRules     = GoogleSheetsConnectorRules.validate(existing.kind, baseUrl, merged, hasCredential = false, sheetsBaseUrl)
-        val leavesOAuth    = Try(existing.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) && !GoogleSheetsConnectorRules.isOAuth2(merged)
+        val leavesOAuth    = Try(StoredJson.parse(existing.config).asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) && !GoogleSheetsConnectorRules.isOAuth2(merged)
         if (name.isEmpty)
           Future.successful(Left(ServiceError.BadRequest("name must not be empty")))
         else if (baseUrl.isEmpty)
@@ -231,7 +231,7 @@ final class ConnectorEntityService(
       // HEL-504 D3: an `oauth2` connector's token comes from the owner's Google grant, so a rotated credential would be silently ignored.
       connectorRepo.findByIdOwned(id, user).flatMap {
         case None => Future.successful(Left(ServiceError.NotFound("Connector not found")))
-        case Some(c) if Try(c.config.parseJson.asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
+        case Some(c) if Try(StoredJson.parse(c.config).asJsObject).toOption.exists(GoogleSheetsConnectorRules.isOAuth2) =>
           Future.successful(Left(ServiceError.BadRequest("This connector has no credential to rotate: its token comes from the owner's Google grant")))
         // HEL-2274: a credential is only bound when the request says which address it is for. A pending Connector goes on to its own
         // refusal below.

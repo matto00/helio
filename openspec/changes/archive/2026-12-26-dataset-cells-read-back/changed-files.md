@@ -68,4 +68,12 @@ Tests and documents:
 - `backend/src/test/scala/com/helio/services/pipelines/RunStoredCharacterSpec.scala`
 - `backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala` - the truncated multipart part now answers `400`
 - `.claude/skills/helio-api-contract/SKILL.md` - documents the refusals
-- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorAddressWrites.scala` - after merging main: HEL-2274's parse of the stored config goes through `StoredJson.parse` (`red-run/merge-main-guard-red.txt`)
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorAddressWrites.scala` - after merging main: HEL-2274's parse of the stored config goes through `StoredJson.parse` (`red-run/merge-main-guard-red.txt`); unused import removed
+
+Connector configs outside `infrastructure/persistence` (`red-run/connector-config-red.txt`, `red-run/connector-config-red-service.txt`):
+
+- `backend/src/main/scala/com/helio/api/protocols/sources/ConnectorEntityProtocol.scala` - the response reads the stored config through `StoredJson.parse`
+- `backend/src/main/scala/com/helio/services/sources/ConnectorEntityService.scala` - the Sheets flag, oauth2 and rotation checks do too
+- `backend/src/test/scala/com/helio/api/routes/sources/ConnectorStoredConfigRoutesSpec.scala` - new
+
+Unused imports removed (files listed above): `DatasetBody.scala`, `AlertRuleRepository.scala`, `AuditEventRepository.scala`, `PanelGroupDbio.scala`, `OutputInsightRepository.scala`, `DataSourceReferenceRepository.scala`, `DataSourceAppendOps.scala`.

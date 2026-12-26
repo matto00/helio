@@ -3,7 +3,6 @@ package com.helio.infrastructure.persistence.alerts
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.sql.Timestamp
 import java.time.Instant

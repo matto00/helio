@@ -5,7 +5,6 @@ import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.time.Instant
 import java.util.UUID

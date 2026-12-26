@@ -96,7 +96,7 @@ object ConnectorMeta {
       name           = connector.name,
       kind           = connector.kind,
       baseUrl        = connector.baseUrl,
-      config         = connector.config.parseJson,
+      config         = StoredJson.parse(connector.config),
       createdAt      = connector.createdAt.toString,
       updatedAt      = connector.updatedAt.toString,
       dependentCount = dependentCount,

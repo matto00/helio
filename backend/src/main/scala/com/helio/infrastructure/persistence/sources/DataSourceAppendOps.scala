@@ -6,7 +6,6 @@ import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
 import com.helio.domain.model._
 import slick.jdbc.PostgresProfile.api._
 import spray.json._
-import spray.json.DefaultJsonProtocol._
 
 import java.time.Instant
 import java.util.UUID
