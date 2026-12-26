@@ -44,7 +44,7 @@ brands, and `push`, used only by the `webhook` brand.
 
 #### Scenario: The Google Sheets brand
 - **WHEN** the brand list is enumerated
-- **THEN** after the `webhook` brand it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
+- **THEN** after the `twitch` brand, which follows `webhook`, it holds `google_sheets` ("Google Sheets", kind `rest_api`, transport `http`, auth
   types `oauth2`, `oauthProvider` `google_sheets`, default base URL `https://sheets.googleapis.com/v4`), whose icon is
   either the official logo with a checked usage record or a generic icon
 
@@ -189,3 +189,22 @@ SHALL equal the list the server returns to a caller with every flag off.
 #### Scenario: No flash of the tile
 - **WHEN** a user with `bigquerySource` off, or with no answer for it, opens Add source
 - **THEN** no BigQuery tile is shown, before or after the brand list loads, even if the received list carries it
+
+### Requirement: The Twitch brand is behind its flag
+The brand list SHALL hold `twitch` after every other brand whose id is its kind and directly before `google_sheets`: ("Twitch", kind `twitch`, transport `http`, auth types `oauth2`, no default base URL, no
+`oauthProvider`), tied to the `twitchSource` flag, with a generic icon and a "no third-party mark" record. Twitch's logo SHALL NOT be used
+until its published rules have been checked.
+
+The registry invariant SHALL require an `oauthProvider` and a pinned base URL of an `oauth2`-only brand only when its kind is `rest_api`, the kind that reads through a Connector, and SHALL refuse an `oauthProvider` on a brand of any other kind.
+
+#### Scenario: Invariant
+- **WHEN** the brand invariant is checked
+- **THEN** the `twitch` entry passes with no `oauthProvider`, and a `rest_api` brand that is `oauth2` with no `oauthProvider` is reported
+
+#### Scenario: Hidden while off
+- **WHEN** a client whose tier has `twitchSource` off sends `GET /api/connector-brands`, or opens Add source
+- **THEN** there is no Twitch element and no Twitch tile
+
+#### Scenario: Shown while on
+- **WHEN** a client whose tier has `twitchSource` on opens Add source
+- **THEN** a "Twitch" tile with a generic icon is shown and opens the Twitch form
