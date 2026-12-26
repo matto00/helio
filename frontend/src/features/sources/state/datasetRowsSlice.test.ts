@@ -8,7 +8,6 @@ import {
   markRowDeleted,
   popCursorStack,
   pushCursorStack,
-  resetCursorStack,
 } from "./datasetRowsSlice";
 import type { RowResponseRow } from "../types/dataSource";
 
@@ -152,11 +151,18 @@ describe("datasetRowsSlice", () => {
     expect(state.bySource[sourceId].cursorStack).toEqual([undefined]);
   });
 
-  it("resetCursorStack (skeptic-final-2.md CR-C) discards any prior stack back to just page 1", () => {
+  it("page one's arrival discards any prior stack back to just page 1 (skeptic-final-2.md CR-C)", () => {
     let state = datasetRowsReducer(undefined, pushCursorStack({ sourceId, cursor: 5 }));
     state = datasetRowsReducer(state, pushCursorStack({ sourceId, cursor: 10 }));
     expect(state.bySource[sourceId].cursorStack).toEqual([undefined, 5, 10]);
-    state = datasetRowsReducer(state, resetCursorStack({ sourceId }));
+    state = datasetRowsReducer(
+      state,
+      fetchDatasetRowsPage.fulfilled(
+        { sourceId, page: { rows: [row1], total: 1 }, cursor: undefined },
+        "req",
+        { sourceId },
+      ),
+    );
     expect(state.bySource[sourceId].cursorStack).toEqual([undefined]);
   });
 

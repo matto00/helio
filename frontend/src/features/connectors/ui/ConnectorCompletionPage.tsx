@@ -33,10 +33,11 @@ import {
   getPendingConnectorAuthShape,
 } from "../services/connectorCompletionService";
 import "../../auth/ui/auth.css";
+import "./ConnectorCompletionPage.css";
 
 type ShapeStatus =
   | { kind: "loading" }
-  | { kind: "loaded"; authType: string }
+  | { kind: "loaded"; authType: string; destination?: string }
   | { kind: "error" }
   | { kind: "busy" };
 
@@ -90,7 +91,8 @@ function CompletionForm({ token }: { token: string }) {
     let cancelled = false;
     getPendingConnectorAuthShape(token)
       .then((result) => {
-        if (!cancelled) setShape({ kind: "loaded", authType: result.authType });
+        const { authType, destination } = result;
+        if (!cancelled) setShape({ kind: "loaded", authType, destination });
       })
       .catch((failure: unknown) => {
         if (!cancelled) setShape(isTooManyRequests(failure) ? { kind: "busy" } : { kind: "error" });
@@ -119,6 +121,7 @@ function CompletionForm({ token }: { token: string }) {
     shape.kind === "loaded" && shape.authType === "api_key"
       ? "API key value"
       : "Bearer token value";
+  const destination = shape.kind === "loaded" ? shape.destination : undefined;
 
   return (
     <div className="auth-page">
@@ -165,6 +168,11 @@ function CompletionForm({ token }: { token: string }) {
               A credential is needed to finish setting up this Connector.
             </p>
             <form onSubmit={(e) => void handleSubmit(e)} noValidate>
+              {destination && (
+                <p id="completion-destination" className="connector-completion__destination">
+                  Helio will send this credential to {destination}.
+                </p>
+              )}
               <div className="auth-field">
                 <label className="eyebrow" htmlFor="completion-credential">
                   {credentialLabel}
@@ -174,6 +182,7 @@ function CompletionForm({ token }: { token: string }) {
                   type="password"
                   mono
                   autoComplete="off"
+                  aria-describedby={destination ? "completion-destination" : undefined}
                   value={credential}
                   onChange={(e) => setCredential(e.target.value)}
                   required

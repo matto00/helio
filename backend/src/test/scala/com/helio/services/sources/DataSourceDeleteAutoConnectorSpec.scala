@@ -159,7 +159,7 @@ class DataSourceDeleteAutoConnectorSpec
     "keep an implicit Connector the user renamed so it no longer starts with 'Auto: '" in {
       val connector = autoConnector(userA)
       val source    = restSource(userA, "adopted", connector.id)
-      await(connectorRepo.update(connector.id, "My Stripe", connector.baseUrl, connector.config, Instant.now(), userA)).isDefined shouldBe true
+      await(connectorRepo.patch(connector.id, Some("My Stripe"), None, None, Instant.now(), userA)).isRight shouldBe true
 
       await(service.delete(source.id, userA)) shouldBe Right(())
 

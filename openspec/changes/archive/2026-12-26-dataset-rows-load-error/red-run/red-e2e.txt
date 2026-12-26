@@ -1,0 +1,82 @@
+
+Running 2 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel2286-first-1798307410790-60846@example.test
+  ✘  1 [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:45:7 › HEL-2286 dataset rows that can't be loaded › first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px (12.1s)
+[HEL-1300 e2e] throwaway user: hel2286-page-1798307423467-12934@example.test
+  ✘  2 [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:98:7 › HEL-2286 dataset rows that can't be loaded › a further page fails: the rows and page number stay, and Retry loads that page (9.5s)
+userCleanup: removed 0 of 2 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 2 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:45:7 › HEL-2286 dataset rows that can't be loaded › first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('region', { name: 'Rows' }).getByRole('alert')
+    Expected string: [32m"Failed to load this dataset's rows."[39m
+    Received: <element(s) not found>
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Rows' }).getByRole('alert')[22m
+
+
+      66 |           await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      67 |
+    > 68 |           await expect(banner).toContainText(ROWS_FAILED);
+         |                                ^
+      69 |           await expect(rows.getByText(EMPTY_TEXT)).toHaveCount(0);
+      70 |           await expect(rows.getByRole("button", { name: "Add row" })).toHaveAttribute(
+      71 |             "aria-disabled",
+        at /home/matt/Development/helio/.claude/worktrees/bug/dataset-rows-load-error/HEL-2286/e2e/hel2286-dataset-rows-load-error.spec.ts:68:32
+
+    Error Context: test-results/hel2286-dataset-rows-load--f28b0-h-themes-at-1280-and-390-px-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2286-dataset-rows-load--f28b0-h-themes-at-1280-and-390-px-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2286-dataset-rows-load--f28b0-h-themes-at-1280-and-390-px-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:98:7 › HEL-2286 dataset rows that can't be loaded › a further page fails: the rows and page number stay, and Retry loads that page 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: getByRole('region', { name: 'Rows' }).getByRole('alert')
+    Expected string: [32m"Failed to load the next page."[39m
+    Received string: [31m"Request failed with status code 500Retry"[39m
+    Timeout: 5000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Rows' }).getByRole('alert')[22m
+    [2m    8 × locator resolved to <div role="alert" class="inline-error inline-error--banner">…</div>[22m
+    [2m      - unexpected value "Request failed with status code 500Retry"[22m
+
+
+      115 |
+      116 |       const banner = rows.getByRole("alert");
+    > 117 |       await expect(banner).toContainText("Failed to load the next page.");
+          |                            ^
+      118 |       await expect(rows.getByRole("gridcell", { name: "row-0", exact: true })).toBeVisible();
+      119 |       await expect(rows.getByText("Page 1")).toBeVisible();
+      120 |       for (const theme of ["light", "dark"]) {
+        at /home/matt/Development/helio/.claude/worktrees/bug/dataset-rows-load-error/HEL-2286/e2e/hel2286-dataset-rows-load-error.spec.ts:117:28
+
+    Error Context: test-results/hel2286-dataset-rows-load--ee9eb-y-and-Retry-loads-that-page-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel2286-dataset-rows-load--ee9eb-y-and-Retry-loads-that-page-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel2286-dataset-rows-load--ee9eb-y-and-Retry-loads-that-page-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:45:7 › HEL-2286 dataset rows that can't be loaded › first load: an error with Retry, never the empty message, in both themes at 1280 and 390 px 
+    [dev] › e2e/hel2286-dataset-rows-load-error.spec.ts:98:7 › HEL-2286 dataset rows that can't be loaded › a further page fails: the rows and page number stay, and Retry loads that page 

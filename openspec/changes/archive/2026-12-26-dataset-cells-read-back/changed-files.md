@@ -68,3 +68,4 @@ Tests and documents:
 - `backend/src/test/scala/com/helio/services/pipelines/RunStoredCharacterSpec.scala`
 - `backend/src/test/scala/com/helio/api/http/MalformedBodyNoEchoSpec.scala` - the truncated multipart part now answers `400`
 - `.claude/skills/helio-api-contract/SKILL.md` - documents the refusals
+- `backend/src/main/scala/com/helio/infrastructure/persistence/sources/ConnectorAddressWrites.scala` - after merging main: HEL-2274's parse of the stored config goes through `StoredJson.parse` (`red-run/merge-main-guard-red.txt`)

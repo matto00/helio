@@ -86,14 +86,16 @@ Inserted by SQL into the lane database `helio_hel2270` and driven through the ru
 | Action | Result |
 |---|---|
 | Row list, preview, append, schema change, editing another row | `500` |
-| Source page in the app | loads; the row grid says "This dataset has no rows yet" (the failed list is not shown as an error) |
+| Source page in the app | loads; the row grid says "Failed to load this dataset's rows." with Retry, lists no rows and disables "Add row" (since HEL-2286; checked after merging main) |
 | Schema read, source list | work |
 | `PATCH .../rows/:rowId` on the bad row, `DELETE` of it | work (`200`, `204`), but need the row id and `updatedAt`, which the app cannot list |
 | `PUT .../rows` (replace all; MCP `replace_dataset_rows`) | works; the app has no control for it |
 | Delete the source in the app | works |
 
-So in the app a user can only delete the source (refused while a panel or pipeline uses it). By API or MCP, replacing
-all rows keeps the source and everything bound to it.
+The grid shows the failure, but Retry fails again and the bad row is never listed, so in the app a user can only delete
+the source (refused while a panel or pipeline uses it). By API or MCP, replacing all rows keeps the source and
+everything bound to it. With the bad row on a later page (row 121 of 121), the earlier pages still show their rows and
+"Next" onto the bad page says "Failed to load the next page."
 
 Smallest way out (proposal, not built): the row list returns a row it cannot parse as its `id`, `seq` and `updatedAt`
 with an `unreadable` mark, so the grid can show it and the existing delete and edit, which already work, can repair it.

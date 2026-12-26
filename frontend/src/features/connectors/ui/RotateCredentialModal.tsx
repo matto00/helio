@@ -9,19 +9,33 @@ import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { useToast } from "../../toasts/hooks/useToast";
 import { Modal } from "../../../shared/ui/index";
 import { InlineError } from "../../../shared/chrome/InlineError";
+import { originOf } from "../connectorOrigin";
 import { rotateConnectorCredential } from "../state/connectorsSlice";
 import type { Connector } from "../types/connector";
 import {
   ConnectorCredentialField,
   emptyConnectorCredentialFieldValue,
 } from "./ConnectorCredentialField";
+import "./ConnectorAddress.css";
 
 interface RotateCredentialModalProps {
   connector: Connector;
+  /** HEL-2274: the stored address the person was shown. It is named here and sent along, so the server can tell if it moved. */
+  shownBaseUrl: string;
+  /** HEL-2274: an address to save together with the new credential. */
+  baseUrl?: string;
+  /** HEL-2274: reads the Connector again after a `409`, so `shownBaseUrl` is the fresh one; a message when the address changed. */
+  onConflict: () => Promise<string | null>;
   onClose: () => void;
 }
 
-export function RotateCredentialModal({ connector, onClose }: RotateCredentialModalProps) {
+export function RotateCredentialModal({
+  connector,
+  shownBaseUrl,
+  baseUrl,
+  onConflict,
+  onClose,
+}: RotateCredentialModalProps) {
   const dispatch = useAppDispatch();
   const { push: pushToast } = useToast();
 
@@ -42,21 +56,30 @@ export function RotateCredentialModal({ connector, onClose }: RotateCredentialMo
     setIsSubmitting(true);
     setError(null);
     const result = await dispatch(
-      rotateConnectorCredential({ id: connector.id, request: { credential: value.credential } }),
+      rotateConnectorCredential({
+        id: connector.id,
+        request: {
+          credential: value.credential,
+          ...(baseUrl === undefined ? {} : { baseUrl }),
+          expectedBaseUrl: shownBaseUrl,
+        },
+      }),
     );
-    setIsSubmitting(false);
 
     if (rotateConnectorCredential.fulfilled.match(result)) {
       pushToast({ variant: "success", message: `Credential rotated for "${connector.name}".` });
       onClose();
     } else {
-      setError(result.payload ?? "Failed to rotate credential.");
+      const changed = result.meta.status === 409 ? await onConflict() : null;
+      setError(changed ?? result.payload ?? "Failed to rotate credential.");
     }
+    setIsSubmitting(false);
   }
 
   return (
     <Modal
       title={`Replace credential for ${connector.name}`}
+      className="connector-address-dialog"
       // HEL-824 skeptic-final-1.md non-blocking suggestion: the
       // irreversibility warning used to appear here AND again in
       // `ConnectorCredentialField`'s own hint below the credential input --
@@ -66,7 +89,11 @@ export function RotateCredentialModal({ connector, onClose }: RotateCredentialMo
       // irreversibility statement, since it's the more contextually
       // relevant of the two locations (right next to the input the user is
       // about to submit).
-      description="Dependent sources pick up the new value automatically once this is saved."
+      description={
+        baseUrl === undefined
+          ? `It will be sent to ${originOf(shownBaseUrl)}. Dependent sources pick up the new value automatically once this is saved.`
+          : `The base URL ${baseUrl} is saved together with this credential. Dependent sources pick up both.`
+      }
       open
       onClose={onClose}
       footer={
