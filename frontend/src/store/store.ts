@@ -36,6 +36,7 @@ import "../features/pipelines/state/keptDraft";
 // HEL-514: registers the Google Sheets return record's sign-out hook. Imported here, eagerly, because the record can exist after a
 // full page load back from Google, when no lazy chunk that would otherwise import it has loaded.
 import "../features/sources/googleSheets/googleSheetsReturnState";
+import "../features/sources/twitch/twitchReturnState";
 import "../features/dashboards/state/refinementConversationIds";
 import { TOAST_IGNORED_ACTION_PATHS } from "./serializableCheckPaths";
 import { addRecentVisitsListeners } from "../features/commandPalette/state/recentVisitsListeners";

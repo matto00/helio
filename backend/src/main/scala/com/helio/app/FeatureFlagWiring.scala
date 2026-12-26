@@ -1,6 +1,7 @@
 package com.helio.app
 
 import com.helio.domain.features.{FeatureFlagLog, FeatureFlagResolver, FeatureFlags, Readiness}
+import com.helio.services.twitch.TwitchSettings
 
 /** HEL-2216 D2: builds the ONE [[FeatureFlagResolver]] of the process from the environment. `Main` passes the same instance to `ApiRoutes`
  *  (and through it to every user response, the brand list and the Sheets routes) and to `GoogleSheetsTokenWiring.build`.
@@ -27,7 +28,9 @@ object FeatureFlagWiring {
       FeatureFlags.GoogleSheets.name -> readinessOf(SheetsSetting),
       FeatureFlags.GcsSource.name    -> readinessOf(KeyedSourceSetting),
       FeatureFlags.BigQuerySource.name -> readinessOf(KeyedSourceSetting),
-      FeatureFlags.S3Source.name     -> readinessOf(KeyedSourceSetting)
+      FeatureFlags.S3Source.name     -> readinessOf(KeyedSourceSetting),
+      // HEL-2257: the three Twitch settings, and the encryption its tokens are stored with. `HELIO_APP_URL` is left out as for Sheets.
+      FeatureFlags.TwitchSource.name -> readinessOf(TwitchSettings.EnvNames ++ KeyedSourceSetting)
     )
     val resolver  = FeatureFlagResolver.build(FeatureFlags.all, env.get("HELIO_FEATURE_FLAGS"), readiness, log)
 

@@ -54,7 +54,7 @@ object PipelineCostEstimator {
   /** Source kinds recognized well enough to reason about remote-ness. Anything outside this set
    *  (or an unresolved root) is `unclassified-source`. */
   private val KnownLocalKinds: Set[String] = Set("csv", "text", "pdf", "image", "dataset", "webhook")
-  private val RemoteKinds: Set[String]     = Set("rest_api", "sql", "bigquery", "gcs", "s3")
+  private val RemoteKinds: Set[String]     = Set("rest_api", "sql", "bigquery", "gcs", "s3", "twitch")
 
   /** One enabled step's op, as gathered by the caller (enabled steps only -- disabled steps
    *  never execute and are neither counted nor classified). */

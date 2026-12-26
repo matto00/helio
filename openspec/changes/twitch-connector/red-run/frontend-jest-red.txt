@@ -1,0 +1,45 @@
+FAIL src/features/sources/twitch/twitchSeam.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/twitch/twitchSeam.test.ts[0m:[93m5[0m:[93m33[0m - [91merror[0m[90m TS2307: [0mCannot find module './twitchDatasets' or its corresponding type declarations.
+
+    [7m5[0m import { TWITCH_DATASETS } from "./twitchDatasets";
+    [7m [0m [91m                                ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/twitchSeam.test.ts[0m:[93m6[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find module './twitchGrantService' or its corresponding type declarations.
+
+    [7m6[0m import { getTwitchGrantStatus } from "./twitchGrantService";
+    [7m [0m [91m                                     ~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/twitchSeam.test.ts[0m:[93m10[0m:[93m33[0m - [91merror[0m[90m TS7006: [0mParameter 'd' implicitly has an 'any' type.
+
+    [7m10[0m     expect(TWITCH_DATASETS.map((d) => d.value)).toEqual(wire.datasets);
+    [7m  [0m [91m                                ~[0m
+
+FAIL src/features/sources/twitch/TwitchSourceForm.test.tsx
+  ● Test suite failed to run
+
+    [96msrc/features/sources/twitch/TwitchSourceForm.test.tsx[0m:[93m7[0m:[93m10[0m - [91merror[0m[90m TS2724: [0m'"../services/dataSourceService"' has no exported member named 'createTwitchSource'. Did you mean 'createStaticSource'?
+
+    [7m7[0m import { createTwitchSource } from "../services/dataSourceService";
+    [7m [0m [91m         ~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/TwitchSourceForm.test.tsx[0m:[93m9[0m:[93m34[0m - [91merror[0m[90m TS2307: [0mCannot find module './externalRedirect' or its corresponding type declarations.
+
+    [7m9[0m import { redirectToTwitch } from "./externalRedirect";
+    [7m [0m [91m                                 ~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/TwitchSourceForm.test.tsx[0m:[93m10[0m:[93m31[0m - [91merror[0m[90m TS2307: [0mCannot find module './twitchGrantService' or its corresponding type declarations.
+
+    [7m10[0m import * as grantService from "./twitchGrantService";
+    [7m  [0m [91m                              ~~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/TwitchSourceForm.test.tsx[0m:[93m11[0m:[93m79[0m - [91merror[0m[90m TS2307: [0mCannot find module './twitchReturnState' or its corresponding type declarations.
+
+    [7m11[0m import { TWITCH_RETURN_KEY, takeTwitchReturnRecord, twitchReturnNotice } from "./twitchReturnState";
+    [7m  [0m [91m                                                                              ~~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/twitch/TwitchSourceForm.test.tsx[0m:[93m12[0m:[93m34[0m - [91merror[0m[90m TS2307: [0mCannot find module './TwitchSourceForm' or its corresponding type declarations.
+
+    [7m12[0m import { TwitchSourceForm } from "./TwitchSourceForm";
+    [7m  [0m [91m                                 ~~~~~~~~~~~~~~~~~~~~[0m
+
+Test Suites: 2 failed, 2 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        4.482 s
+Ran all test suites matching src/features/sources/twitch.

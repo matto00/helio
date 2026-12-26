@@ -39,7 +39,7 @@ class FeatureFlagSheetsRoutesSpec extends AnyWordSpec with Matchers with GoogleS
     }
 
   private def allFlags(on: Boolean): Map[String, Boolean] =
-    Vector("googleSheets", "gcsSource", "bigquerySource", "s3Source", "webhookSource").map(_ -> on).toMap
+    Vector("googleSheets", "gcsSource", "bigquerySource", "s3Source", "webhookSource", "twitchSource").map(_ -> on).toMap
 
   private def brandIds(routes: Route, session: String): Vector[String] =
     authed(Get("/api/connector-brands"), session) ~> routes ~> check {

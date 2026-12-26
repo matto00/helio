@@ -1,0 +1,25 @@
+{
+  "grantStatusConnected": {
+    "connected": true,
+    "reconnectNeeded": false,
+    "login": "streamer_one",
+    "scopes": ["moderator:read:followers"],
+    "connectedAt": "2026-12-25T12:00:00Z"
+  },
+  "grantStatusReconnect": {
+    "connected": false,
+    "reconnectNeeded": true,
+    "login": "streamer_one"
+  },
+  "createRequest": {
+    "name": "My stream",
+    "type": "twitch",
+    "config": { "dataset": "current_stream" }
+  },
+  "sourceConfig": {
+    "dataset": "current_stream",
+    "broadcasterId": "1001",
+    "channel": "streamer_one"
+  },
+  "datasets": ["current_stream", "channel_totals", "recent_followers"]
+}

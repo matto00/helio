@@ -14,6 +14,7 @@ object DataSourceColumns {
     case s: GcsSource      => s.copy(inferredSchema = columns)
     case s: S3Source       => s.copy(inferredSchema = columns)
     case s: WebhookSource  => s.copy(inferredSchema = columns)
+    case s: TwitchSource   => s.copy(inferredSchema = columns)
     case s: DatasetSource  => s.copy(inferredSchema = columns)
     case s: TextSource     => s.copy(inferredSchema = columns)
     case s: PdfSource      => s.copy(inferredSchema = columns)

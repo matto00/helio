@@ -1,0 +1,33 @@
+.twitch-source-form,
+.twitch-grant {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.twitch-source-form {
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.twitch-grant__text,
+.twitch-source-form__note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--app-text-muted);
+}
+
+.twitch-grant__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* The read-failure group takes focus when it appears; its focus ring must not touch the buttons inside. */
+.twitch-source-form__unread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}

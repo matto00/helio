@@ -66,6 +66,17 @@ object FeatureFlags {
     onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
   )
 
+  /** HEL-2257: Twitch sources, read with the user's own Twitch grant. Off for every tier; it must not be on in a release without HEL-2265 (saved rows
+   *  deleted with their pipeline). `FeatureFlagWiring` also resolves it off while a `TWITCH_*` setting or `CONNECTOR_MASTER_KEY`/`_ID` is unset. */
+  val TwitchSource: FeatureFlag = FeatureFlag(
+    "twitchSource",
+    "Twitch sources: the Add source tile, connecting, create, config edit and every read.",
+    onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
+  )
+
+  /** The curated text of a `twitch` read refused because the source owner's tier has [[TwitchSource]] off (see `TwitchMessages`). */
+  val TwitchSourceOffMessage: String = "Twitch is turned off for this account. The source and its data are kept."
+
   /** Every declared flag, in the order `/me` lists them. A spec fails when a flag declared above is missing here. */
-  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source, WebhookSource)
+  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source, WebhookSource, TwitchSource)
 }

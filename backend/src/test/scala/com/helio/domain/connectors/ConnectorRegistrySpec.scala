@@ -19,13 +19,13 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
   // DataSourceKind.All. If either production value drifts from this set
   // (a kind added/removed on one side only), one of the assertions below fails.
   private val expectedKinds: Set[String] =
-    Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook")
+    Set("csv", "rest_api", "sql", "dataset", "text", "pdf", "image", "bigquery", "gcs", "s3", "webhook", "twitch")
 
   "ConnectorRegistry.all" should {
 
     "contain exactly one entry per source kind, matching the independently-authored kind set" in {
       ConnectorRegistry.all.map(_.kind).toSet shouldBe expectedKinds
-      ConnectorRegistry.all should have size 11
+      ConnectorRegistry.all should have size 12
     }
 
     "equal DataSourceKind.All (pins the derivation invariant against a future literal-Set regression)" in {
@@ -59,7 +59,8 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
         "bigquery" -> "http",
         "gcs"      -> "object_storage",
         "s3"       -> "object_storage",
-        "webhook"  -> "push"
+        "webhook"  -> "push",
+        "twitch"   -> "http"
       )
     }
 
@@ -76,7 +77,8 @@ class ConnectorRegistrySpec extends AnyWordSpec with Matchers {
         ("bigquery", "Google BigQuery", false, "service_account"),
         ("gcs", "Google Cloud Storage", false, "service_account"),
         ("s3", "Amazon S3", false, "access_key"),
-        ("webhook", "Incoming webhook", false, "none")
+        ("webhook", "Incoming webhook", false, "none"),
+        ("twitch", "Twitch", false, "oauth2")
       )
     }
   }

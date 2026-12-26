@@ -109,6 +109,17 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
      `USE_PREVIOUS_KEY` and delete `helio-mcp-token-key-previous`. Anything still sealed with the old
      key then re-authorizes.
 
+## `TWITCH_CLIENT_SECRET`
+
+- **What it is**: the client secret of Helio's Twitch application (HEL-2257), sent only to `id.twitch.tv` in the code exchange and the token
+  refresh. With `TWITCH_CLIENT_ID` and `TWITCH_REDIRECT_URI` (not secrets) it enables the Twitch connector.
+- **Where it lives**: nowhere yet. No Twitch application exists and no deploy file names it; adding it is one of the owner's steps in
+  `docs/feature-flags.md` (a Secret Manager secret injected by `infra/deploy-backend.sh`'s `--set-secrets`).
+- **Users' tokens** are not secrets of this kind: each access and refresh token is an envelope-encrypted `connector_credentials` row
+  (`twitch:access`, `twitch:refresh`) under `CONNECTOR_MASTER_KEY`.
+- **Rotation**: issue a new secret in the Twitch developer console, add it as a new secret version and redeploy. A refresh refused because
+  of the client secret keeps every user's grant.
+
 ## Webhook ingest tokens (stored by Helio, not a deploy secret)
 
 - **What it is**: the credential an outside system sends to `POST /api/ingest/webhook/:sourceId` (HEL-604), prefix `helio_whk_`, 32 random

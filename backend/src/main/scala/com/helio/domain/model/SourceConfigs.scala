@@ -51,6 +51,10 @@ final case class BigQuerySourceConfig(
     clientEmail: String
 )
 
+/** HEL-2257: `dataset` is a [[TwitchDataset]] id. `broadcasterId` and `channel` are filled by the server from the owner's grant at create: a read
+ *  is refused when the grant is for another account. No credential is linked to the source. */
+final case class TwitchSourceConfig(dataset: String, broadcasterId: String, channel: String)
+
 /** HEL-568: one object (`bucket` + `objectKey`) of a user's own S3 or S3-compatible bucket, in `region`; `endpoint` (https, stored canonical) names an
  *  S3-compatible store (MinIO, R2) and is read path-style. The access key id and secret are one `connector_credentials` row linked by `credentialId`
  *  (never on the wire). `format`, `rowCap`: as `GcsSourceConfig`. */

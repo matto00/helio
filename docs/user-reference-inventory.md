@@ -2,7 +2,7 @@
 
 Every column that references a user, what happens to it when the user row is deleted, and what a `DELETE FROM users`
 now reaches. Written for HEL-1347 (V119 bound `data_sources` and `image_uploads` to their owner) and as input to the
-account-deletion design (HEL-1301). **No application code deletes users today**; this describes the database's
+account-deletion design (HEL-562). **No application code deletes users today**; this describes the database's
 behaviour, not a feature.
 
 ## Foreign keys referencing users
@@ -33,6 +33,8 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `email_link_tokens`            | `user_id`              | CASCADE   |
 | `google_sheets_grant_states`   | `user_id`              | CASCADE   |
 | `google_sheets_grants`         | `user_id`              | CASCADE   |
+| `twitch_grant_states`          | `user_id`              | CASCADE   |
+| `twitch_grants`                | `user_id`              | CASCADE   |
 | `image_uploads`                | `owner_id`             | CASCADE   |
 | `invite_codes`                 | `user_id`              | NO ACTION |
 | `mcp_refresh_families`         | `user_id`              | CASCADE   |
@@ -67,6 +69,7 @@ three columns and the `| Table | Column | ON DELETE |` header exactly.
 | `pipeline_runs.triggered_by_token_id`                       | `api_tokens(id)`, `ON DELETE SET NULL`            | The user's tokens cascade away; the run keeps its row with the token id cleared.                                                                                                                         |
 | `connectors.credential_id`                                  | `connector_credentials(id)`, `ON DELETE RESTRICT` | Both `connectors` and `connector_credentials` cascade from `users`. RESTRICT is checked immediately rather than at end of statement, so the outcome depends on which RI trigger fires first (see below). |
 | `google_sheets_grants.refresh_credential_id`                | `connector_credentials(id)`, `ON DELETE CASCADE`  | The grant goes with its refresh credential, and with the user directly (HEL-492); `access_credential_id` is `ON DELETE SET NULL`.                                                                        |
+| `twitch_grants.refresh_credential_id`                       | `connector_credentials(id)`, `ON DELETE SET NULL` | As `access_credential_id` (HEL-2257). The grant row goes with the user directly; nothing Twitch-specific is needed for account deletion (HEL-562).                                                       |
 | `audit_events.actor_user_id`, `audit_events.actor_token_id` | none (V91)                                        | Rows are kept. See "Permanent audit residue".                                                                                                                                                            |
 | `dashboards.created_by`, `panels.created_by`                | none, TEXT provenance                             | Left as-is.                                                                                                                                                                                              |
 | `connectors.completed_by`                                   | none, TEXT principal (V103)                       | Left as-is.                                                                                                                                                                                              |
@@ -110,7 +113,7 @@ Each outcome below is pinned by `V119OwnerFkMigrationSpec` with an explicit lane
   listed by `node scripts/prune-orphan-conversation-folders.mjs --uploads-root <abs> --database-url <url> [...]`
   (pass every database whose users may own one; a dry run unless `--delete`). Production has no account deletion.
 
-These are follow-ups for HEL-1301's account-deletion design. V119 itself never reaches any of this on deploy: its guard
+These are follow-ups for HEL-562's account-deletion design. V119 itself never reaches any of this on deploy: its guard
 aborts, before deleting anything, if a data source it would delete is still referenced.
 
 ## Permanent audit residue

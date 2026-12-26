@@ -1,0 +1,544 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/)
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+22:23:03,985 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found logback-core version 1.5.38
+22:23:03,985 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e837eac - No custom configurators were discovered as a service.
+22:23:03,985 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e837eac - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:23:03,986 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e837eac - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+22:23:03,988 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+22:23:03,990 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Found resource [logback.xml] at [jar:file:/home/matt/Development/helio/.claude/worktrees/feature/twitch-connector/HEL-2257/backend/target/out/jvm/scala-2.13.15/helio-backend/helio-backend_2.13-0.1.0-SNAPSHOT.jar!/logback.xml]
+22:23:04,032 |-INFO in ch.qos.logback.classic.model.processor.ConfigurationModelHandlerFull - Scan attribute not set or set to unrecognized value.
+22:23:04,034 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3032cc87 - value "INFO" substituted for "${LOG_LEVEL:-INFO}"
+22:23:04,034 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - About to instantiate property definer of type [com.helio.logging.LogFormatPropertyDefiner]
+22:23:04,039 |-INFO in ch.qos.logback.core.model.processor.DefineModelHandler - Setting property LOG_APPENDER=plain in scope LOCAL
+22:23:04,040 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3032cc87 - value "plain" substituted for "${LOG_APPENDER}"
+22:23:04,041 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [json] not referenced. Skipping further processing.
+22:23:04,041 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [plain]
+22:23:04,041 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+22:23:04,044 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+22:23:04,056 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - NOTE: Writing to the console can be slow. Try to avoid logging to the 
+22:23:04,056 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - console in production environments, especially in high volume systems.
+22:23:04,056 |-INFO in ch.qos.logback.core.ConsoleAppender[plain] - See also https://logback.qos.ch/codes.html#slowConsole
+22:23:04,057 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [slick] to INFO
+22:23:04,057 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3032cc87 - value "INFO" substituted for "${LOG_LEVEL}"
+22:23:04,057 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+22:23:04,057 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@3032cc87 - value "plain" substituted for "${LOG_APPENDER}"
+22:23:04,057 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [plain] to Logger[ROOT]
+22:23:04,057 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@6cde84b6 - End of configuration.
+22:23:04,057 |-INFO in ch.qos.logback.classic.joran.JoranConfigurator@26a888d9 - Registering current configuration as safe fallback point
+22:23:04,060 |-INFO in ch.qos.logback.classic.util.ContextInitializer@4e837eac - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 71 milliseconds. ExecutionStatus=DO_NOT_INVOKE_NEXT_IF_ANY
+
+22:23:04.062 INFO  [com-helio-api-routes-twitch-TwitchHostileTextSpec-pekko.actor.default-dispatcher-5] o.a.pekko.event.slf4j.Slf4jLogger - Slf4jLogger started
+[info] TwitchHostileTextSpec:
+22:23:04.755 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Detected a Linux x86_64 system
+22:23:04.773 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - Detected distribution: 'Arch'
+22:23:04.774 INFO  [pool-1-thread-1] i.z.t.d.p.e.DefaultPostgresBinaryResolver - System specific postgres binaries found: 'postgres-linux-x86_64.txz'
+22:23:04.801 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - Postgres binaries at /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - The files belonging to this database system will be owned by user "matt".
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - This user must also own the server process.
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - The database cluster will be initialized with locale "en_US.UTF-8".
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - The default text search configuration will be set to "english".
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - Data page checksums are disabled.
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - fixing permissions on existing directory /tmp/epg17671198977425674840 ... ok
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - creating subdirectories ... ok
+22:23:04.808 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting dynamic shared memory implementation ... posix
+22:23:04.815 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default max_connections ... 100
+22:23:04.826 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default shared_buffers ... 128MB
+22:23:04.838 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - selecting default time zone ... America/Los_Angeles
+22:23:04.839 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - creating configuration files ... ok
+22:23:04.911 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - running bootstrap script ... ok
+22:23:05.145 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - performing post-bootstrap initialization ... ok
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - syncing data to disk ... ok
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - Success. You can now start the database server using:
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres -     /tmp/embedded-pg/PG-1a75b2fdb57c5cfc8674f29ebb0d831b/bin/pg_ctl -D /tmp/epg17671198977425674840 -l logfile start
+22:23:05.149 INFO  [initdb:pid(920606)] i.z.t.d.p.embedded.EmbeddedPostgres - 
+22:23:05.150 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 14be3090-e565-43c1-a338-67f125eb073d initdb completed in 00:00:00.348
+22:23:05.153 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 14be3090-e565-43c1-a338-67f125eb073d postmaster started as Process[pid=920650, exitValue="not exited"] on port 33727.  Waiting up to PT10S for server startup to finish.
+22:23:05.168 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to start....2026-12-25 22:23:05.168 PST [920657] LOG:  starting PostgreSQL 14.10 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+22:23:05.168 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:05.168 PST [920657] LOG:  listening on IPv6 address "::1", port 33727
+22:23:05.168 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:05.168 PST [920657] LOG:  listening on IPv4 address "127.0.0.1", port 33727
+22:23:05.168 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:05.168 PST [920657] LOG:  listening on Unix socket "/tmp/.s.PGSQL.33727"
+22:23:05.169 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:05.169 PST [920658] LOG:  database system was shut down at 2026-12-25 22:23:05 PST
+22:23:05.170 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:05.170 PST [920657] LOG:  database system is ready to accept connections
+22:23:05.257 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres -  done
+22:23:05.257 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - server started
+22:23:05.300 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 14be3090-e565-43c1-a338-67f125eb073d postmaster startup finished in 00:00:00.148
+22:23:05.398 INFO  [pool-1-thread-1] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:33727/postgres?user=postgres (PostgreSQL 14.10)
+22:23:05.443 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history" does not exist yet
+22:23:05.449 INFO  [pool-1-thread-1] o.f.core.internal.command.DbValidate - Successfully validated 163 migrations (execution time 00:00.037s)
+22:23:05.456 INFO  [pool-1-thread-1] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history" ...
+22:23:05.476 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Current version of schema "public": << Empty Schema >>
+22:23:05.480 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - init"
+22:23:05.489 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - cascade delete"
+22:23:05.493 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - panel type"
+22:23:05.496 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - data sources and types"
+22:23:05.500 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - panel type binding"
+22:23:05.514 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - users"
+22:23:05.520 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - user sessions"
+22:23:05.526 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - google oauth"
+22:23:05.532 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - users schema fix"
+22:23:05.536 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - owner id"
+22:23:05.539 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - user sessions complete"
+22:23:05.544 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "12 - add computed fields to data types"
+22:23:05.546 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "13 - add sql source type"
+22:23:05.549 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "14 - data sources owner"
+22:23:05.551 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "15 - data types owner"
+22:23:05.553 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "16 - resource permissions"
+22:23:05.557 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "17 - add owner indexes"
+22:23:05.560 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "18 - user preferences"
+22:23:05.562 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "19 - panel content"
+22:23:05.564 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "20 - image panel type"
+22:23:05.566 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "21 - divider panel type"
+22:23:05.567 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "22 - pipelines"
+22:23:05.570 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "23 - pipeline steps"
+22:23:05.572 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "24 - pipeline runs"
+22:23:05.575 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "25 - add select op"
+22:23:05.577 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "26 - add limit op"
+22:23:05.579 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "27 - add sort op"
+22:23:05.581 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "28 - pipeline runs dry run status"
+22:23:05.583 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "29 - data type rows"
+22:23:05.585 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "30 - pipeline last run row count"
+22:23:05.587 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "31 - add aggregate op"
+22:23:05.589 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "32 - pipelines owner"
+22:23:05.593 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "33 - jsonb columns"
+22:23:05.599 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "34 - rls privileged role"
+22:23:05.603 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "35 - rls owner only tables"
+22:23:05.611 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "36 - rls sharing aware tables"
+22:23:05.620 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "37 - rls performance indexes"
+22:23:05.625 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "38 - rls privileged grants"
+22:23:05.631 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "39 - pipeline sharing grants"
+22:23:05.635 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "pipelines_select" for relation "pipelines" does not exist, skipping
+22:23:05.640 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "40 - fix rls policy function recursion"
+22:23:05.643 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "41 - pipeline only panel binding"
+22:23:05.646 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "42 - api tokens"
+22:23:05.649 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "43 - panel aggregation column"
+22:23:05.650 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "44 - panel metric literal columns"
+22:23:05.652 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "45 - hash session tokens"
+22:23:05.654 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "46 - binary refs"
+22:23:05.656 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "47 - add text source type"
+22:23:05.658 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "48 - add pdf source type"
+22:23:05.659 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "49 - add image source type"
+22:23:05.660 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "50 - add splittext op"
+22:23:05.662 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "51 - add extractheadings op"
+22:23:05.664 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "52 - add chunkbytokencount op"
+22:23:05.666 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "53 - panel column widths"
+22:23:05.667 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "54 - image uploads"
+22:23:05.669 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "55 - panel table display config"
+22:23:05.671 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "56 - panel chart options"
+22:23:05.673 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "57 - panel collection options"
+22:23:05.675 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "58 - panel timeline options"
+22:23:05.676 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "59 - panel caption annotation"
+22:23:05.678 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "60 - alert rules"
+22:23:05.682 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "61 - alert events"
+22:23:05.686 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "62 - pipeline schedules"
+22:23:05.689 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "63 - pipeline run trigger source"
+22:23:05.691 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "64 - add datebucket op"
+22:23:05.694 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "65 - add pivot op"
+22:23:05.696 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "66 - add window op"
+22:23:05.698 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "67 - add unpivot op"
+22:23:05.701 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "68 - add dedupe op"
+22:23:05.703 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "69 - add fillnull op"
+22:23:05.708 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "70 - add stringops op"
+22:23:05.710 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "71 - add union op"
+22:23:05.713 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "72 - add lookup op"
+22:23:05.718 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "73 - add resource tag"
+22:23:05.722 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "74 - api token scope and run audit"
+22:23:05.725 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "75 - metrics"
+22:23:05.728 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "76 - panel metric id"
+22:23:05.730 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "77 - authoring conversations"
+22:23:05.733 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "78 - refinement conversations"
+22:23:05.735 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "79 - patch set applications"
+22:23:05.738 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "80 - assistant conversations"
+22:23:05.741 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "81 - agent preferences"
+22:23:05.743 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "82 - agent memory"
+22:23:05.745 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "83 - add assert op"
+22:23:05.747 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "84 - pipeline run assertions"
+22:23:05.750 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "85 - pipeline last source schema"
+22:23:05.751 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "86 - pipeline steps enabled"
+22:23:05.753 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "87 - assistant conversation idempotency key"
+22:23:05.754 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "88 - user tier"
+22:23:05.757 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "89 - totp mfa"
+22:23:05.761 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "90 - invite codes"
+22:23:05.764 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "91 - audit events"
+22:23:05.768 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "92 - connector credentials"
+22:23:05.771 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "93 - connectors"
+22:23:05.779 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "94 - outputs model"
+22:23:05.809 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "95 - dashboard tag"
+22:23:05.814 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "96 - canonicalize inferred schema type"
+22:23:05.817 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "97 - discriminated secondary input"
+22:23:05.821 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "98 - pipeline roots"
+22:23:05.830 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "99 - prevent zero root pipelines"
+22:23:05.832 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "100 - zero root guard rls independent"
+22:23:05.835 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "101 - share tokens"
+22:23:05.838 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "102 - share tokens privileged grant"
+22:23:05.839 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "103 - pending connectors"
+22:23:05.842 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "104 - pipeline run truncation signal"
+22:23:05.844 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "105 - oauth states"
+22:23:05.846 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "106 - dataset rows"
+22:23:05.850 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "107 - add writeback ops"
+22:23:05.852 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "108 - add form panel kind"
+22:23:05.853 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "109 - pipeline run rate window"
+22:23:05.855 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "110 - pipeline auto run debounce"
+22:23:05.858 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "111 - safe cast functions"
+22:23:05.859 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "112 - add output panel controls"
+22:23:05.861 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "113 - product events"
+22:23:05.866 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "114 - backfill signup completed events"
+22:23:05.869 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "115 - output snapshot history"
+22:23:05.873 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "116 - node payload history"
+22:23:05.879 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "117 - migrate v94 dead output config keys"
+22:23:05.882 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1387_dropped_output_config_keys_deny_all" for relation "hel1387_dropped_output_config_keys" does not exist, skipping
+22:23:05.885 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "118 - map legacy metric format objects"
+22:23:05.889 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: policy "hel1410_migrated_output_formats_deny_all" for relation "hel1410_migrated_output_formats" does not exist, skipping
+22:23:05.894 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "119 - data sources image uploads owner fk"
+22:23:05.897 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned or ownerless data_sources rows (dataset_rows cascade)
+22:23:05.897 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - DB: HEL-1347: deleted 0 orphaned image_uploads rows
+22:23:05.900 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "120 - history retention captured at indexes"
+22:23:05.903 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "121 - monthly active users"
+22:23:05.905 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "122 - strip deleted panel layout items"
+22:23:05.908 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "123 - strip existing ghost layout items"
+22:23:05.910 INFO  [pool-1-thread-1] o.f.c.i.s.DefaultSqlScriptExecutor - +-----------------------------------+
+| hel1456_repair_ghost_layout_items |
++-----------------------------------+
+| 0                                 |
++-----------------------------------+
+
+22:23:05.911 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "124 - pipeline runs triggered by user"
+22:23:05.913 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "125 - auto run debounce guard retry count"
+22:23:05.914 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "126 - pipeline runs heartbeat"
+22:23:05.916 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "127 - dashboard layout version"
+22:23:05.918 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "128 - stored object deletions"
+22:23:05.922 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "129 - lock panels for deletion"
+22:23:05.924 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "130 - lock dashboards for output deletion"
+22:23:05.926 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "131 - patch set applied proposals"
+22:23:05.930 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "132 - form and conversation object deletions"
+22:23:05.935 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "133 - pipeline run rate window user cascade"
+22:23:05.937 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "134 - dashboard folders"
+22:23:05.942 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "135 - pipeline run step row counts"
+22:23:05.943 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "136 - pipeline runs pipeline started idx"
+22:23:05.945 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "137 - lock pipelines for definition writes"
+22:23:05.947 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "140 - assistant conversation model"
+22:23:05.949 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "141 - outputs kind insight"
+22:23:05.951 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "144 - auto run debounce write generation"
+22:23:05.954 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "145 - output insights"
+22:23:05.957 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "146 - auto run debounce triggered by"
+22:23:05.959 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "147 - mcp refresh families"
+22:23:05.962 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "148 - users email lower unique"
+22:23:05.964 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "149 - dataset rows submit key"
+22:23:05.968 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "150 - dashboard write access fn"
+22:23:05.970 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "151 - data source paging warning"
+22:23:05.972 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "152 - login attempts"
+22:23:05.975 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "153 - oauth states binding and pkce"
+22:23:05.977 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "154 - cap api token expiry"
+22:23:05.979 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "155 - sql sources tls mode grandfather"
+22:23:05.981 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "156 - soften dashboard appearance presets"
+22:23:05.984 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "157 - panel group kind"
+22:23:05.987 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "158 - resource folders"
+22:23:05.996 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "160 - email verification"
+22:23:06.002 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "161 - password reset grants"
+22:23:06.006 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "162 - assistant proposal outcomes"
+22:23:06.011 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "165 - google sheets grants"
+22:23:06.014 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "167 - add bigquery source type"
+22:23:06.016 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "168 - add gcs source type"
+22:23:06.018 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "169 - add s3 source type"
+22:23:06.020 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "170 - add webhook ingest"
+22:23:06.024 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "171 - add twitch source"
+22:23:06.031 INFO  [pool-1-thread-1] o.f.core.internal.command.DbMigrate - Successfully applied 163 migrations to schema "public", now at version v171 (execution time 00:00.193s)
+22:23:06.053 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+22:23:06.060 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4d0cb533
+22:23:06.061 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+22:23:06.061 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Starting...
+22:23:06.065 INFO  [pool-1-thread-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@3977f242
+22:23:06.065 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Start completed.
+22:23:06.443 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.447 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.497 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.498 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.498 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.498 WARN  [pool-1-thread-1] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] a follower name holding an escaped U+0000
+22:23:06.674 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.674 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.675 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.675 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.675 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:06.675 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a\u0000b" was not equal to "a�b" (TwitchHostileTextSpec.scala:54)
+[info] a stream title holding an escaped U+0000
+22:23:08.234 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.234 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.235 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.235 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.235 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.235 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a\u0000b" was not equal to "a�b" (TwitchHostileTextSpec.scala:54)
+[info] a follower name holding an escaped U+FFFF
+22:23:08.684 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.684 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.685 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.685 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.685 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:08.685 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   spray.json.JsonParser$ParsingException: Unexpected end-of-input at input index 87 (line 1, position 88), expected '"':
+[info] {"evaluationErrors":[],"rows":[{"followed_at":"2026-12-20T10:00:00Z","follower_name":"a
+[info]                                                                                        ^
+[info]   at spray.json.JsonParser.fail(JsonParser.scala:237)
+[info]   at spray.json.JsonParser.require(JsonParser.scala:220)
+[info]   at spray.json.JsonParser.string(JsonParser.scala:168)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:78)
+[info]   at spray.json.JsonParser.members$1(JsonParser.scala:96)
+[info]   at spray.json.JsonParser.object(JsonParser.scala:100)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:75)
+[info]   at spray.json.JsonParser.values$1(JsonParser.scala:116)
+[info]   at spray.json.JsonParser.array(JsonParser.scala:120)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:76)
+[info]   ...
+[info] a stream title holding an escaped U+FFFF
+22:23:09.124 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.124 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   spray.json.JsonParser$ParsingException: Unexpected end-of-input at input index 45 (line 1, position 46), expected '"':
+[info] {"evaluationErrors":[],"rows":[{"category":"a
+[info]                                              ^
+[info]   at spray.json.JsonParser.fail(JsonParser.scala:237)
+[info]   at spray.json.JsonParser.require(JsonParser.scala:220)
+[info]   at spray.json.JsonParser.string(JsonParser.scala:168)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:78)
+[info]   at spray.json.JsonParser.members$1(JsonParser.scala:96)
+[info]   at spray.json.JsonParser.object(JsonParser.scala:100)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:75)
+[info]   at spray.json.JsonParser.values$1(JsonParser.scala:116)
+[info]   at spray.json.JsonParser.array(JsonParser.scala:120)
+[info]   at spray.json.JsonParser.value(JsonParser.scala:76)
+[info]   ...
+[info] a follower name holding a raw U+FFFF
+22:23:09.564 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.565 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.565 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.565 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.565 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.565 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   {"message":"Source \"tw\": Twitch sent an answer Helio could not read; try again shortly"} 503 was not equal to 200 (TwitchFixture.scala:248)
+[info] a stream title holding a raw U+FFFF
+22:23:09.984 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.984 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.985 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.985 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.985 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:09.985 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   {"message":"Source \"tw\": Twitch sent an answer Helio could not read; try again shortly"} 503 was not equal to 200 (TwitchFixture.scala:248)
+[info] a follower name holding a lone high surrogate
+22:23:10.413 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.413 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.414 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.414 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.414 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.415 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a?b" was not equal to "a�b" (TwitchHostileTextSpec.scala:54)
+[info] a stream title holding a lone high surrogate
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:10.807 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a?b" was not equal to "a�b" (TwitchHostileTextSpec.scala:54)
+[info] a follower name holding a lone low surrogate
+22:23:11.261 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.261 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.262 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.262 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.262 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.262 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a?" was not equal to "a�" (TwitchHostileTextSpec.scala:54)
+[info] a stream title holding a lone low surrogate
+22:23:11.664 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.664 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.664 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.665 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.665 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:11.665 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row *** FAILED ***
+[info]   "a?" was not equal to "a�" (TwitchHostileTextSpec.scala:54)
+[info] a follower name holding a surrogate pair (kept)
+22:23:12.079 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:12.079 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:12.080 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:12.080 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:12.080 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:12.080 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row
+[info] a stream title holding a surrogate pair (kept)
+22:23:13.201 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:13.202 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:13.202 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:13.202 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:13.202 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:13.202 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row
+[info] a very long stream title
+22:23:14.171 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:14.171 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:14.171 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:14.171 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:14.172 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:14.172 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in a readable row
+[info] a viewer_count of hundreds of digits
+22:23:15.124 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.125 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.539 WARN  [com-helio-api-routes-twitch-TwitchHostileTextSpec-pekko.actor.default-dispatcher-10] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 66e767d3-19db-440b-b2fa-244f842b3908, run bff3639d-cdb3-4155-bcb1-5d1fa202373f: source read refused: Source "tw": Twitch sent an answer Helio could not read; try again shortly
+[info] - should end in the unreadable message
+[info] a follower total of hundreds of digits
+22:23:15.593 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.593 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.594 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.594 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.594 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:15.594 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.014 WARN  [com-helio-api-routes-twitch-TwitchHostileTextSpec-pekko.actor.default-dispatcher-6] c.h.s.pipelines.PipelineRunService - Pipeline execution failed for pipeline 12d82550-1e4a-4afc-9e50-5576352fc6dd, run 1a079527-ea40-403f-acce-095fe92886c7: source read refused: Source "tw": Twitch sent an answer Helio could not read; try again shortly
+[info] - should end in the unreadable message
+[info] a viewer_count of a huge exponent
+22:23:16.049 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.049 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.049 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.050 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.050 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.050 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":1E+50}]} "{"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":1E+50}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a follower total of a huge exponent
+22:23:16.462 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.462 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.463 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.463 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.463 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.463 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":1E+50}]} "{"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":1E+50}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a viewer_count of a negative
+22:23:16.816 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.816 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.817 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.817 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.817 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:16.817 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":-1}]} "{"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":-1}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a follower total of a negative
+22:23:17.151 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.151 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.152 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.152 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.152 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.152 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":-1}]} "{"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":-1}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a viewer_count of a fraction
+22:23:17.512 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.513 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.513 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.513 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.513 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.513 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":1.5}]} "{"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"2026-12-25T18:00:00Z","title":"t","viewer_count":1.5}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a follower total of a fraction
+22:23:17.894 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.895 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.896 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.896 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.896 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:17.896 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":1.5}]} "{"evaluationErrors":[],"rows":[{"channel":"streamer_one","follower_count":1.5}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+[info] a time that is not one
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.248 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message for a stream start *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"yesterday\u0000","title":"t","viewer_count":7}]} "{"evaluationErrors":[],"rows":[{"category":"t","channel":"streamer_one","live":true,"started_at":"yesterday\u0000","title":"t","viewer_count":7}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+22:23:18.611 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - insight renders disabled (each render records a failed attempt): Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.611 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - pipeline 'analyzewithai' step disabled (falls back to ai-unavailable at run time): Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.612 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/authoring/dashboard disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.613 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/refinements disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.613 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/assistant-conversations/:id/converse disabled: Missing required environment variable ANTHROPIC_API_KEY
+22:23:18.613 WARN  [pool-1-thread-1-ScalaTest-running-TwitchHostileTextSpec] com.helio.api.ApiRoutes - POST /api/dashboards/:id/ask and /api/outputs/:id/ask disabled: Missing required environment variable ANTHROPIC_API_KEY
+[info] - should end in the unreadable message for a follow time *** FAILED ***
+[info]   {"evaluationErrors":[],"rows":[{"followed_at":"not-a-time","follower_name":"x"}]} "{"evaluationErrors":[],"rows":[{"followed_at":"not-a-time","follower_name":"x"}]}" did not include substring "Twitch sent an answer Helio could not read; try again shortly" (TwitchHostileTextSpec.scala:81)
+22:23:18.927 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown initiated...
+22:23:18.928 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-2 - Shutdown completed.
+22:23:18.929 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+22:23:18.930 INFO  [pool-1-thread-1] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+22:23:18.933 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:18.933 PST [920657] LOG:  received fast shutdown request
+22:23:18.933 INFO  [postgres:pid(920650)] i.z.t.d.p.embedded.EmbeddedPostgres - 2026-12-25 22:23:18.933 PST [920657] LOG:  aborting any active transactions
+22:23:19.033 INFO  [pg_ctl:pid(921941)] i.z.t.d.p.embedded.EmbeddedPostgres - waiting for server to shut down.... done
+22:23:19.034 INFO  [pg_ctl:pid(921941)] i.z.t.d.p.embedded.EmbeddedPostgres - server stopped
+22:23:19.036 INFO  [pool-1-thread-1] i.z.t.d.p.embedded.EmbeddedPostgres - 14be3090-e565-43c1-a338-67f125eb073d shut down postmaster in 00:00:00.105
+22:23:19.091 INFO  [com-helio-api-routes-twitch-TwitchHostileTextSpec-pekko.actor.default-dispatcher-31] o.a.pekko.actor.CoordinatedShutdown - Running CoordinatedShutdown with reason [ActorSystemTerminateReason]
+[ERROR] [12/25/2026 22:23:19.096] [com-helio-api-routes-twitch-TwitchHostileTextSpec-pekko.actor.default-dispatcher-26] [pekko://com-helio-api-routes-twitch-TwitchHostileTextSpec/system/pool-master] connection pool for Pool(shared->http://127.0.0.1:45215) has shut down unexpectedly
+java.lang.IllegalStateException: Pool shutdown unexpectedly
+	at org.apache.pekko.http.impl.engine.client.PoolInterface$Logic.postStop(PoolInterface.scala:223)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finalizeStage(GraphInterpreter.scala:615)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreter.finish(GraphInterpreter.scala:335)
+	at org.apache.pekko.stream.impl.fusing.GraphInterpreterShell.tryAbort(ActorGraphInterpreter.scala:702)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.$anonfun$postStop$1$adapted(ActorGraphInterpreter.scala:859)
+	at scala.collection.immutable.HashSet.foreach(HashSet.scala:951)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.postStop(ActorGraphInterpreter.scala:859)
+	at org.apache.pekko.actor.Actor.aroundPostStop(Actor.scala:566)
+	at org.apache.pekko.actor.Actor.aroundPostStop$(Actor.scala:566)
+	at org.apache.pekko.stream.impl.fusing.ActorGraphInterpreter.aroundPostStop(ActorGraphInterpreter.scala:729)
+	at org.apache.pekko.actor.dungeon.FaultHandling.finishTerminate(FaultHandling.scala:254)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate(FaultHandling.scala:210)
+	at org.apache.pekko.actor.dungeon.FaultHandling.terminate$(FaultHandling.scala:180)
+	at org.apache.pekko.actor.ActorCell.terminate(ActorCell.scala:420)
+	at org.apache.pekko.actor.ActorCell.invokeAll$1(ActorCell.scala:529)
+	at org.apache.pekko.actor.ActorCell.systemInvoke(ActorCell.scala:545)
+	at org.apache.pekko.dispatch.Mailbox.processAllSystemMessages(Mailbox.scala:297)
+	at org.apache.pekko.dispatch.Mailbox.run(Mailbox.scala:232)
+	at org.apache.pekko.dispatch.Mailbox.exec(Mailbox.scala:245)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(ForkJoinTask.java:387)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(ForkJoinPool.java:1312)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(ForkJoinPool.java:1843)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(ForkJoinPool.java:1808)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(ForkJoinWorkerThread.java:188)
+
+[info] [hel1468-guard] ScalaTest summary: failed=18 aborted=0 unreadable=0
+[info] Run completed in 16 seconds, 61 milliseconds.
+[info] Total number of tests run: 23
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 5, failed 18, canceled 0, ignored 0, pending 0
+[info] *** 18 TESTS FAILED ***
+[error] Failed tests:
+[error] 	com.helio.api.routes.twitch.TwitchHostileTextSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 18 s, cache 93%, 27 disk cache hits, 2 onsite tasks

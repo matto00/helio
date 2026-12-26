@@ -24,6 +24,7 @@ import com.helio.infrastructure.persistence.dashboards.{DashboardRepository, Das
 import com.helio.infrastructure.persistence.sources.{ConnectorRepository, DataSourceRepository, ImageUploadRepository, StoredObjectDeletionRepository}
 import com.helio.infrastructure.persistence.auth.ConnectorCredentialRepository
 import com.helio.infrastructure.persistence.googlesheets.GoogleSheetsGrantRepository
+import com.helio.services.twitch.TwitchSettings
 import com.helio.services.features.FeatureGate
 import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenWiring, GoogleTokenClient}
 import com.helio.services.auth.{EncryptedSecretBackend, EnvMasterKeyProvider, LoginThrottle, LoginThrottleConfig}
@@ -306,8 +307,11 @@ object Main {
         payloadHistoryConfig = payloadHistoryConfig,
         // HEL-492: optional; while this is unset the googleSheets flag resolves off for every tier (403 FEATURE_OFF), see FeatureFlagWiring.
         googleSheets = GoogleSheetsSettings(redirectUri = sheetsRedirectUri, tokenProvider = Some(sheetsTokenWiring.provider)),
-        featureFlags = featureFlags
+        featureFlags = featureFlags,
+        twitch = TwitchSettings.fromEnv(sys.env)
       )
+      // HEL-2257: the hourly-or-better token validation Twitch's rules ask for.
+      context.spawn(TwitchTokenValidationActor(apiRoutes.twitchValidationPass), "twitch-token-validation")
 
       // HEL-415: scheduler runtime — reuses apiRoutes.pipelineRunService so
       // scheduled runs share the manual-run path's PipelineRunCache/

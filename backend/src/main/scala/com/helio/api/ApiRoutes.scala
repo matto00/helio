@@ -31,6 +31,7 @@ import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.auth.LoginThrottleConfig
 import com.helio.services.googlesheets.{GoogleSheetsSettings, GoogleSheetsTokenProvider}
+import com.helio.services.twitch.{TwitchSettings, TwitchValidationPass}
 import com.helio.infrastructure.storage.FileSystem
 import com.helio.infrastructure.persistence.panels.PanelRepository
 import org.slf4j.LoggerFactory
@@ -210,6 +211,8 @@ final class ApiRoutes(
     // HEL-2216: the process's ONE feature-flag resolver (`Main` builds it from the environment via `FeatureFlagWiring`). The default is the
     // config object as written with every flag ready, so a spec gets Google Sheets off, exactly as production ships.
     featureFlags: FeatureFlagResolver = FeatureFlagResolver.default,
+    // HEL-2257: `Main` passes the three optional `TWITCH_*` settings; a spec passes its own loopback HTTP client and key backend.
+    twitch: TwitchSettings = TwitchSettings(),
     // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
     schemaUnits: SchemaUnits = SchemaUnits.production,
     // HEL-604: `None` reads `WEBHOOK_INGEST_RATE_LIMIT_PER_MINUTE` once; a spec passes its own pools, limit and after-delivery hook.
@@ -235,7 +238,7 @@ final class ApiRoutes(
     sqlUrlResolveHost, sqlUrlIsBlocked, alertRuleRepo, alertEventRepo, dbContext, auditEventRepo,
     pipelineRunGuardRepo, pipelineRunGuardConfig, autoRunDebounceRepo, claudeConfigProvider, outputHistoryRepo,
     payloadHistoryConfig, rateLimitConfig, draftPreviewAfterNode, draftPreviewEngine,
-    webhookIngest.getOrElse(WebhookIngestSettings.fromEnv(sys.env, log.warn(_))), log
+    webhookIngest.getOrElse(WebhookIngestSettings.fromEnv(sys.env, log.warn(_))), twitch, log
   )
   private val services = new ApiRoutesServiceWiring(
     core, pipelines, dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, userRepo, pipelineRepo,
@@ -257,6 +260,9 @@ final class ApiRoutes(
   val pipelineRunService = pipelines.pipelineRunService
   // HEL-504 D6: the provider the Sheets grant routes read tokens through (a spec asserts it is the one `Main` shares with the driver).
   val googleSheetsTokenProvider: GoogleSheetsTokenProvider = services.googleSheetsWiring.tokenProvider
+
+  // HEL-2257: `Main` arms the background validation timer over this.
+  val twitchValidationPass: TwitchValidationPass = pipelines.twitch.validationPass
 
   // Evaluated last, exactly as the old `val routes` was the last val of the class body.
   val routes: Route = new ApiRoutesTree(

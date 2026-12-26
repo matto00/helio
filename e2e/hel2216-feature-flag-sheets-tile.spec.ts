@@ -52,6 +52,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
       bigquerySource: false,
       s3Source: false,
       webhookSource: false,
+      twitchSource: false,
     });
 
     // Owner tier, then a reload: /me and the brand list are fetched again with the new tier.
@@ -67,6 +68,7 @@ test.describe("HEL-2216 Google Sheets feature flag", () => {
       bigquerySource: true,
       s3Source: true,
       webhookSource: true,
+      twitchSource: true,
     });
     await page.reload();
     await page.locator("#app-main-content").getByRole("button", { name: "Add source" }).click();
