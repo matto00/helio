@@ -1,0 +1,26 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalCapSpec:
+the shipped row cap
+- should not pass the number of rows up to which a pipeline updates by itself
+a source over its row cap
+- should skip the leading rows of the delivery the limit falls in, without rewriting its text *** FAILED ***
+  Vector(0, 0) was not equal to Vector(2, 0) (WebhookIncrementalCapSpec.scala:39)
+- should say so in the run's record as in its answer *** FAILED ***
+  java.util.NoSuchElementException: key not found: truncationNotice
+  at scala.collection.MapOps.default(Map.scala:289)
+  at scala.collection.MapOps.default$(Map.scala:288)
+  at scala.collection.AbstractMap.default(Map.scala:420)
+  at scala.collection.MapOps.apply(Map.scala:176)
+  at scala.collection.MapOps.apply$(Map.scala:175)
+  at scala.collection.AbstractMap.apply(Map.scala:420)
+  at com.helio.api.routes.sources.WebhookIncrementalCapSpec.$anonfun$new$5(WebhookIncrementalCapSpec.scala:57)
+  at org.scalatest.OutcomeOf.outcomeOf(OutcomeOf.scala:85)
+  at org.scalatest.OutcomeOf.outcomeOf$(OutcomeOf.scala:83)
+  at org.scalatest.OutcomeOf$.outcomeOf(OutcomeOf.scala:104)
+  ...
+- should say nothing while it has dropped nothing
+Run completed in 5 seconds, 492 milliseconds.
+Total number of tests run: 4
+Suites: completed 1, aborted 0
+Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+*** 2 TESTS FAILED ***

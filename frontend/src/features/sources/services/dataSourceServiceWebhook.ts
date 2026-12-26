@@ -3,18 +3,31 @@
 
 import { httpClient } from "../../../services/httpClient";
 import type { DataSource } from "../types/dataSource";
-import type { WebhookTokenCreated, WebhookTokenStatus } from "../types/webhookSourceConfig";
+import type {
+  WebhookSyncMode,
+  WebhookTokenCreated,
+  WebhookTokenStatus,
+} from "../types/webhookSourceConfig";
 
 export async function createWebhookSource(
   name: string,
   rootSelector?: string,
+  syncMode?: WebhookSyncMode,
 ): Promise<{ source: DataSource }> {
   const response = await httpClient.post<{ source: DataSource }>("/api/sources", {
     name,
     type: "webhook",
-    config: rootSelector ? { rootSelector } : {},
+    config: { ...(rootSelector ? { rootSelector } : {}), ...(syncMode ? { syncMode } : {}) },
   });
   return response.data;
+}
+
+/** HEL-606: the one editable setting of a webhook source. It changes no stored row. */
+export async function switchWebhookSyncMode(
+  sourceId: string,
+  syncMode: WebhookSyncMode,
+): Promise<void> {
+  await httpClient.patch(`/api/data-sources/${sourceId}`, { config: { syncMode } });
 }
 
 export async function fetchWebhookTokenStatus(sourceId: string): Promise<WebhookTokenStatus> {

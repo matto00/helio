@@ -1,0 +1,15 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalRedoSpec:
+a delivery
+- should be parsed again with a path another delivery decided in between *** FAILED ***
+  1 was not equal to 2 (WebhookIncrementalRedoSpec.scala:42)
+- should be answered 503 with Retry-After, storing nothing, when the paths change at every attempt *** FAILED ***
+  200 was not equal to 503 (WebhookIncrementalRedoSpec.scala:54)
+- should be parsed again as a replacing one when the source is switched in between
+a read over several deliveries
+- should not apply one delivery's limit on repeated nested names to their total
+Run completed in 4 seconds, 981 milliseconds.
+Total number of tests run: 4
+Suites: completed 1, aborted 0
+Tests: succeeded 2, failed 2, canceled 0, ignored 0, pending 0
+*** 2 TESTS FAILED ***

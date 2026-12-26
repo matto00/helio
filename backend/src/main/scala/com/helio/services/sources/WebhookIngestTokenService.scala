@@ -1,6 +1,6 @@
 package com.helio.services.sources
 
-import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
+import com.helio.api.protocols.sources.{WebhookLastDeliveryResponse, WebhookStoredRowsResponse, WebhookTokenCreatedResponse, WebhookTokenStatusResponse}
 import com.helio.domain.features.FeatureFlags
 import com.helio.domain.model.{AuthenticatedUser, DataSourceId, WebhookSource}
 import com.helio.infrastructure.crypto.TokenHashing
@@ -72,12 +72,13 @@ final class WebhookIngestTokenService(
 
   def status(id: DataSourceId, user: AuthenticatedUser): Future[Either[ServiceError, WebhookTokenStatusResponse]] =
     owned(id, user) {
-      dataSourceRepo.webhookTokenStatus(user, id).map { case (token, delivery) =>
+      dataSourceRepo.webhookTokenStatus(user, id).map { case (token, delivery, stored) =>
         Right(WebhookTokenStatusResponse(
           active = token.isDefined,
           createdAt = token.map(_.createdAt.toString),
           lastUsedAt = token.flatMap(_.lastUsedAt).map(_.toString),
-          lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount))
+          lastDelivery = delivery.map(d => WebhookLastDeliveryResponse(d.receivedAt.toString, d.rowCount)),
+          stored = WebhookStoredRowsResponse(stored.rowCount, stored.byteCount, stored.droppedRows, stored.lastDroppedAt.map(_.toString))
         ))
       }
     }

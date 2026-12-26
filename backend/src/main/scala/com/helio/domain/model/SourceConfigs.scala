@@ -67,8 +67,11 @@ final case class S3SourceConfig(
     refreshMode: Option[String] = None
 )
 
-/** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched. */
-final case class WebhookSourceConfig(rootSelector: Option[String] = None)
+/** HEL-604: a source that receives rows. `rootSelector` picks the value of a delivered body that holds them; nothing is fetched.
+ *  HEL-606: `syncMode` is [[WebhookSyncMode]]'s stored form (absent = each delivery replaces the rows). */
+final case class WebhookSourceConfig(rootSelector: Option[String] = None, syncMode: Option[String] = None) {
+  def incremental: Boolean = syncMode.contains(WebhookSyncMode.Incremental)
+}
 
 /** HEL-564: one object (`bucket` + `objectKey`) of a user's own Cloud Storage bucket. `format` (`csv`, `json`, `ndjson`, `parquet`) is optional: the key's
  *  extension decides without it. The service-account key is a `connector_credentials` row linked by `credentialId` (never on the wire); `clientEmail`

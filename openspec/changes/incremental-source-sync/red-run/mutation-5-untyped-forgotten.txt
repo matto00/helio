@@ -1,0 +1,21 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalColumnsSpec:
+the merged column list
+- should add a new column, give a null-only column its first type and widen integers to floats *** FAILED ***
+  Map("a" -> ("float", false), "b" -> ("string", true), "d" -> ("string", true)) was not equal to Map("a" -> ("float", false), "b" -> ("string", true), "d" -> ("integer", true)) (WebhookIncrementalColumnsSpec.scala:26)
+- should mark a column missing from a later delivery as nullable
+- should turn a column into a string column when the types clash, keeping the earlier rows
+a nested path
+- should stay separate columns when a later delivery's objects would be read as a map
+- should be kept as one column when the delivery that first holds it reads it as a map
+- should merge a literal dotted key with the nested one
+a delivery the merged list cannot take
+- should be refused at 1,001 columns, and taken at 1,000
+- should be refused when the column names together pass 640,000 characters
+- should be refused when more than 8 column names would share a hash code
+- should be refused when the recorded nested paths pass 10,000, though they make no column
+Run completed in 6 seconds, 12 milliseconds.
+Total number of tests run: 10
+Suites: completed 1, aborted 0
+Tests: succeeded 9, failed 1, canceled 0, ignored 0, pending 0
+*** 1 TEST FAILED ***

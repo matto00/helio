@@ -233,6 +233,7 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
           key={source.id}
           sourceId={source.id}
           rootSelector={source.config.rootSelector}
+          syncMode={source.config.syncMode}
         />
       ) : null}
 

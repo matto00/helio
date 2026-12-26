@@ -38,7 +38,10 @@ export function registerWriteDashboardTools(server: McpServer, api: HelioApi): v
         "source (rows read vs. rows available) -- the primary is included in it when the primary " +
         "itself was truncated, so a one-entry array is not necessarily a secondary. An entry with " +
         "`objectsRead` is a Cloud Storage or S3 prefix/glob source that left matching objects out (or may " +
-        "have) because one read covers a bounded number of objects and bytes, not because of the row cap. It is present " +
+        "have) because one read covers a bounded number of objects and bytes, not because of the row cap. An entry with " +
+        "`olderRowsDropped` is a webhook source that adds each delivery's rows: every row it holds was read (rowCap is the " +
+        "number it keeps, and reading again returns no more), but that many older rows had been dropped as newer ones " +
+        "arrived, so results describe only the newest rows. It is present " +
         "and empty ([]) when nothing was truncated. truncationNotice is a prose sentence covering the " +
         "same information — read truncatedReads for the machine-readable per-source detail before " +
         "treating a filter/sort/aggregate result as complete. Set dry=true to validate without " +
