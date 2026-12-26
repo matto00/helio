@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/webhook-source-response.schema.json",
+  "title": "WebhookSourceResponse",
+  "description": "HEL-604: an incoming webhook source, which receives rows on POST /api/ingest/webhook/:sourceId. Its config holds no secret; the ingest token is never part of a source response. One branch of the DataSourceResponse union (data-source.schema.json).",
+  "type": "object",
+  "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "type": { "const": "webhook" },
+    "config": {
+      "type": "object",
+      "properties": {
+        "rootSelector": { "type": "string", "minLength": 1, "maxLength": 200 }
+      },
+      "additionalProperties": false
+    },
+    "tag": { "type": "string" },
+    "inferredSchema": { "type": "array" }
+  },
+  "additionalProperties": false
+}

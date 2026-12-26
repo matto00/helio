@@ -16,6 +16,7 @@ describe("connector brands (HEL-2181)", () => {
       "bigquery",
       "gcs",
       "s3",
+      "webhook",
       "google_sheets",
     ]);
   });

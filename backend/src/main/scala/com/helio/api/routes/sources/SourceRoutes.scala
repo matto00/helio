@@ -8,7 +8,7 @@ import org.apache.pekko.http.scaladsl.model.StatusCodes
 import org.apache.pekko.http.scaladsl.server.Directives
 import org.apache.pekko.http.scaladsl.server.Route
 import com.helio.api._
-import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest}
+import com.helio.api.protocols.sources.{BigQueryCreateSourceRequest, GcsCreateSourceRequest, S3CreateSourceRequest, WebhookCreateSourceRequest}
 import com.helio.domain.connectors.{SchemaUnit, SchemaUnits}
 import com.helio.domain.model._
 import com.helio.services.ServiceError
@@ -33,7 +33,7 @@ final class SourceRoutes(
   private implicit val executionContext: ExecutionContextExecutor = system.executionContext
 
   /** How every create answers (HEL-2240): the column list once, streamed. Only a REST create charges the request's schema unit, which is then held
-   *  until the bytes are written (HEL-2215). SQL is handed the unit but opens no schema claim; BigQuery, GCS and S3 are not handed it. */
+   *  until the bytes are written (HEL-2215). SQL is handed the unit but opens no schema claim; BigQuery, GCS, S3 and webhook are not handed it. */
   private def answerCreate(create: SchemaUnit => Future[Either[ServiceError, CreateSourceResponse]]): Route =
     schemaHold(schemaUnits, user.id.value) { unit =>
       ServiceResponse.run(create(unit))(resp => SchemaResponse(StatusCodes.Created, SchemaShells.created(resp)))
@@ -64,6 +64,12 @@ final class SourceRoutes(
               // HEL-568: its own dispatch too; the service checks the `s3Source` flag before it parses or stores anything.
               Try(json.convertTo[S3CreateSourceRequest]) match {
                 case Success(request) => answerCreate(_ => sourceService.createS3(request, user))
+                case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
+              }
+            } else if (typeStr == DataSourceKind.Webhook) {
+              // HEL-604: its own dispatch; the service checks the `webhookSource` flag before anything is stored.
+              Try(json.convertTo[WebhookCreateSourceRequest]) match {
+                case Success(request) => answerCreate(_ => sourceService.createWebhook(request, user))
                 case Failure(e)       => complete(StatusCodes.BadRequest, ErrorResponse(BodyDecodeErrors.clientMessage(e)))
               }
             } else if (typeStr == DataSourceKind.Sql) {

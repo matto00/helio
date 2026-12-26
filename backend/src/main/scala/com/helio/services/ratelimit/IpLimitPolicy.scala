@@ -13,7 +13,9 @@ final case class IpRateLimitConfig(
     googleStart: IpLimitPolicy,
     // HEL-1716: `POST /api/auth/password-reset/request`, `AUTH_PASSWORD_RESET_IP_LIMIT`.
     passwordReset: IpLimitPolicy,
-    cspReport: IpLimitPolicy
+    cspReport: IpLimitPolicy,
+    // HEL-604: `POST /api/ingest/webhook/:sourceId`, `WEBHOOK_INGEST_IP_LIMIT`, counted before the token is looked at.
+    webhookIngest: IpLimitPolicy
 )
 
 object IpRateLimitConfig {
@@ -23,6 +25,8 @@ object IpRateLimitConfig {
   val DefaultGoogleStart: Int = 100
   val DefaultPasswordReset: Int = 10
   val DefaultCspReport: Int   = 20
+  val DefaultWebhookIngest: Int = 600
+  val WebhookIngestWindowSeconds: Int = 60
 
   val RegisterWindowSeconds: Int    = 3600
   val SignInWindowSeconds: Int      = 900
@@ -68,6 +72,10 @@ object IpRateLimitConfig {
       IpLimitPolicy(
         "csp_report", limit("CSP_REPORT_IP_LIMIT", DefaultCspReport), CspReportWindowSeconds,
         "Too many security reports from your network."
+      ),
+      IpLimitPolicy(
+        "webhook_ingest", limit("WEBHOOK_INGEST_IP_LIMIT", DefaultWebhookIngest), WebhookIngestWindowSeconds,
+        "Too many deliveries from your network."
       )
     )
   }

@@ -5,6 +5,7 @@ import "./SourceDetailPanel.css";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
 import type { DataSource } from "../types/dataSource";
+import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { DataGrid, TextField } from "../../../shared/ui/index";
 import { useSourcePreview } from "../hooks/useSourcePreview";
@@ -226,6 +227,15 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
         </div>
       ) : null}
 
+      {/* HEL-604: keyed by id, so a token shown for one source never follows the panel to another. */}
+      {source.type === "webhook" ? (
+        <WebhookDeliverySection
+          key={source.id}
+          sourceId={source.id}
+          rootSelector={source.config.rootSelector}
+        />
+      ) : null}
+
       {source.inferredSchema.length > 0 ? (
         <section className="source-detail-panel__schema" aria-label="Inferred schema">
           {/* HEL-1022: a REST source's schema can carry ~200 dotted-path
@@ -267,6 +277,11 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             )}
           />
         </section>
+      ) : source.type === "webhook" ? (
+        // HEL-604: nothing to refresh or re-upload: the next delivery brings the columns.
+        <p className="source-detail-panel__preview-empty">
+          Columns appear after the first delivery.
+        </p>
       ) : (
         <EmptySchemaAffordance source={source} />
       )}

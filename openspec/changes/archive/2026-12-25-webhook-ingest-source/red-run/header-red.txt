@@ -1,0 +1,183 @@
+
+Running 1 test using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel604-wh-header-1798174002725-67522@example.test
+  ✘  1 [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop (11.8s)
+userCleanup: removed 0 of 1 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 1 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop 
+
+    Error: name pixels cut off at light-390-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m137[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at light-360-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m167[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at light-320-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m190[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at light-360-dataset
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m8[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at light-320-dataset
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m48[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at dark-390-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m137[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at dark-360-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m167[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at dark-320-webhook
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m190[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at dark-360-dataset
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m8[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error: name pixels cut off at dark-320-dataset
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+    Expected: <= [32m0[39m
+    Received:    [31m48[39m
+
+      238 |           await shot(page, `header-${tag}`);
+      239 |           const cut = await heading.evaluate((el) => el.scrollWidth - el.clientWidth);
+    > 240 |           expect.soft(cut, `name pixels cut off at ${tag}`).toBeLessThanOrEqual(0);
+          |                                                             ^
+      241 |           const doc = await page.evaluate(() => document.documentElement.scrollWidth);
+      242 |           expect.soft(doc, `document width at ${tag}`).toBeLessThanOrEqual(width);
+      243 |           if (width === 1280) {
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:240:61
+
+    Error Context: test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel604-webhook-source-HEL--be5c6-s-and-one-line-on-a-desktop-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [dev] › e2e/hel604-webhook-source.spec.ts:202:7 › HEL-604 source detail header › keeps the whole name at phone widths in both themes, and one line on a desktop 

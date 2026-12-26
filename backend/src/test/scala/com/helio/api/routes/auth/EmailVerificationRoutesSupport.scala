@@ -3,6 +3,7 @@ package com.helio.api.routes.auth
 import com.helio.api._
 import com.helio.api.http.{AuthDirectives, SessionCookies}
 import com.helio.domain.connectors.RestApiConnectorDriver
+import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.model.AuditEvent.NewAuditEvent
 import com.helio.domain.model.AuditEventId
 import com.helio.infrastructure.email.{AppOrigin, EmailProvider}
@@ -65,6 +66,9 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
           .flatMap(_ => super.append(event))(typedSystem.executionContext)
     }
 
+  /** A spec of a flagged surface turns its flag on here; the default is the shipped resolver. */
+  protected def featureFlagsFor: FeatureFlagResolver = FeatureFlagResolver.default
+
   protected def buildRoutes(provider: EmailProvider, ipEnv: Map[String, String] = sys.env): Route = {
     val ctx            = new DbContext(db, db)
     val dataSourceRepo = new DataSourceRepository(ctx)
@@ -84,7 +88,8 @@ trait EmailVerificationRoutesSupport extends HelioRouteTest with BeforeAndAfterA
       apiTokenRepo = new ApiTokenRepository(ctx)(typedSystem.executionContext),
       mfaRepo = new MfaRepository(db), auditEventRepo = auditRepo(ctx), dbContext = ctx,
       emailProvider = Some(provider), emailSendDeadlineMillis = deadlineMillis,
-      clientIpEnv = ipEnv
+      clientIpEnv = ipEnv,
+      featureFlags = featureFlagsFor
     ).routes
   }
 

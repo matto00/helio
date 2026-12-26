@@ -126,6 +126,20 @@ final case class S3Source(
   override val kind: String = "s3"
 }
 
+/** HEL-604: rows an outside system POSTs to the source's own ingest URL. See [[WebhookSourceConfig]]. */
+final case class WebhookSource(
+    id: DataSourceId,
+    name: String,
+    ownerId: UserId,
+    createdAt: Instant,
+    updatedAt: Instant,
+    config: WebhookSourceConfig,
+    tag: Option[String] = None,
+    inferredSchema: Vector[SchemaField] = Vector.empty
+) extends DataSource {
+  override val kind: String = "webhook"
+}
+
 /** HEL-564: one object in a user's own Google Cloud Storage bucket, read with a stored service-account key. See [[GcsSourceConfig]]. */
 final case class GcsSource(
     id: DataSourceId,
@@ -309,6 +323,7 @@ object DataSourceKind {
   val BigQuery: String = "bigquery"
   val Gcs: String      = "gcs"
   val S3: String       = "s3"
+  val Webhook: String  = "webhook"
 
   /** HEL-1073: the retired `"static"` wire literal. Kept as a named public
    *  constant solely for [[canonicalize]] and the `DataSourceProtocol.scala`

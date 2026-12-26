@@ -159,7 +159,7 @@ object RowListResponse {
   def fromDomain(result: RowListResult): RowListResponse =
     RowListResponse(
       rows = result.rows.map(r =>
-        RowResponseRow(r.id, r.seq, r.updatedAt.toString, r.data.parseJson.asInstanceOf[JsArray].elements)
+        RowResponseRow(r.id, r.seq, r.updatedAt.toString, r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements)
       ),
       nextCursor = result.nextCursor,
       total      = result.total

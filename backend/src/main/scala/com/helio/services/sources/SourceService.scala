@@ -3,7 +3,7 @@ package com.helio.services.sources
 import com.helio.services.ServiceError
 import com.helio.services.audit.AuditService
 import com.helio.services.features.FeatureGate
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, ConnectorResolveContext, SchemaUnit, SqlConnectorDriver, SqlRowsClaim, WeightedReadPool}
 import com.helio.domain.engine.{RequestNameLimits, SchemaField}
 import com.helio.domain.connectors.RestApiConnectorDriver
 import com.helio.api.protocols.sources.{CreateSourceRequest, CreateSourceResponse, RestApiConfigPayload, SqlCreateSourceRequest}
@@ -60,13 +60,16 @@ final class SourceService(
     // method to a curated 500, never a source created without its key.
     private[sources] val gcs: GcsConnectorDriver = null,
     // HEL-568: the S3 driver, likewise: `null` degrades every `s3` method to a curated 500.
-    private[sources] val s3: S3ConnectorDriver = null
+    private[sources] val s3: S3ConnectorDriver = null,
+    // HEL-604: the rows pool a webhook preview claims from; `null` is the instance's shared pool (a spec injects a full one).
+    private[sources] val webhookRowsPool: WeightedReadPool = null
 )(implicit private[sources] val ec: ExecutionContext)
     extends SourceInferTestOps
     with SourceRefreshPreviewOps
     with SourceBigQueryOps
     with SourceGcsOps
-    with SourceS3Ops {
+    with SourceS3Ops
+    with SourceWebhookOps {
 
   private[sources] def audit(resourceId: Option[String], user: AuthenticatedUser, action: String = "data_source.create"): Unit =
     if (auditService != null)

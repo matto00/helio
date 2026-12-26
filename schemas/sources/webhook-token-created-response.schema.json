@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/webhook-token-created-response.schema.json",
+  "title": "WebhookTokenCreatedResponse",
+  "description": "HEL-604: body of 201 POST /api/data-sources/:id/ingest-token (session only, Cache-Control: no-store). The only response that carries the token value; it cannot be read again.",
+  "type": "object",
+  "required": ["token", "createdAt"],
+  "properties": {
+    "token": { "type": "string", "pattern": "^helio_whk_[A-Za-z0-9_-]{43}$" },
+    "createdAt": { "type": "string" }
+  },
+  "additionalProperties": false
+}

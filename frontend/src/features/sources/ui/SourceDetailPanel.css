@@ -32,6 +32,34 @@
   text-overflow: ellipsis;
 }
 
+/* HEL-604: in a narrow window the header wraps instead of squeezing the source's name to a few letters beside its kind chip and
+   buttons: whatever does not fit moves below. On a phone the title row always takes the full width. The name keeps room for the
+   rename pencil. */
+@media (max-width: 768px) {
+  .source-detail-panel__header,
+  .source-detail-panel__title-row {
+    flex-wrap: wrap;
+  }
+
+  .source-detail-panel__name {
+    /* 22px pencil plus the row's gap. */
+    max-width: calc(100% - 22px - var(--space-2));
+  }
+
+  /* A kind with a long location chip (S3, Cloud Storage) wraps inside the chip rather than past the panel. */
+  .source-detail-panel__title-row .source-detail-panel__type {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 430px) {
+  .source-detail-panel__title-row {
+    flex: 1 1 100%;
+  }
+}
+
 /* F-070: inline rename trigger + input, mirroring SidebarItemList's rename
    affordance (pencil button -> full swap to a text input in place). */
 .source-detail-panel__rename-btn {

@@ -83,6 +83,7 @@ class PasswordResetGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       val tokenId    = UUID.randomUUID().toString
       val pipelineId = UUID.randomUUID().toString
       val runId      = UUID.randomUUID().toString
+      val sourceId   = UUID.randomUUID().toString
       seed(
         s"INSERT INTO users (id, email, created_at, password_hash, email_verified_at) VALUES ('$uid', '$email', now(), 'old-hash', now())",
         s"INSERT INTO user_sessions (token_hash, user_id, created_at, expires_at) VALUES ('tok-1', '$uid', now(), now() + interval '1 day')",
@@ -96,8 +97,14 @@ class PasswordResetGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
             VALUES ('$uid', '$tokenId', 'client', 'https://mcp.example.test/mcp', 'jti', now() + interval '30 days')""",
         s"INSERT INTO pipelines (id, name, owner_id, created_at, updated_at) VALUES ('$pipelineId', 'pipe', '$uid', now(), now())",
         s"""INSERT INTO pipeline_runs (id, pipeline_id, status, started_at, trigger_source, heartbeat_at, triggered_by_token_id)
-            VALUES ('$runId', '$pipelineId', 'succeeded', now(), 'manual', now(), '$tokenId')"""
+            VALUES ('$runId', '$pipelineId', 'succeeded', now(), 'manual', now(), '$tokenId')""",
+        // HEL-604: V170 is applied after the default privileges are revoked, so its own GRANTs are all the pool holds on the webhook tables.
+        s"INSERT INTO data_sources (id, name, source_type, config, owner_id, created_at, updated_at) VALUES ('$sourceId', 'hook', 'webhook', '{}', '$uid', now(), now())",
+        s"INSERT INTO webhook_payloads (id, data_source_id, seq, received_at, row_count, byte_count, rows) VALUES (gen_random_uuid(), '$sourceId', 1, now(), 0, 2, '[]')",
+        s"INSERT INTO webhook_ingest_tokens (data_source_id, token_hash, created_at) VALUES ('$sourceId', 'whk-hash-1', now())"
       )
+      priv(sql"SELECT data_source_id FROM webhook_ingest_tokens WHERE token_hash = 'whk-hash-1'".as[String].head) shouldBe sourceId
+      priv(sql"SELECT rows FROM webhook_payloads WHERE data_source_id = $sourceId".as[String].head) shouldBe "[]"
       val repo = new EmailLinkTokenRepository(ctx)
       val issued = await(repo.issue(UserId(uid), EmailLinkPurpose.ResetPassword, "grants-hash", EmailLinkTokenRepository.IssueLimits(0, 10, 3600)))
       issued shouldBe EmailLinkTokenRepository.Issued(email)
@@ -105,7 +112,9 @@ class PasswordResetGrantsSpec extends AnyWordSpec with Matchers with BeforeAndAf
       await(repo.classify("grants-hash", EmailLinkPurpose.ResetPassword)) shouldBe None
       val consumed = await(repo.consumeResetPassword("grants-hash", "new-hash"))
       consumed.isRight shouldBe true
-      consumed.toOption.get.revoked shouldBe EmailLinkTokenRepository.Revoked(sessions = 1, accessTokens = 1, refreshFamilies = 1)
+      consumed.toOption.get.revoked shouldBe EmailLinkTokenRepository.Revoked(sessions = 1, accessTokens = 1, refreshFamilies = 1, webhookTokens = 1)
+      priv(sql"SELECT count(*) FROM webhook_ingest_tokens WHERE data_source_id = $sourceId".as[Int].head) shouldBe 0
+      priv(sql"SELECT count(*) FROM webhook_payloads WHERE data_source_id = $sourceId".as[Int].head) shouldBe 1
       priv(sql"SELECT count(*) FROM api_tokens WHERE user_id = $uid::uuid".as[Int].head) shouldBe 0
       priv(sql"SELECT count(*) FROM mcp_refresh_families WHERE user_id = $uid::uuid".as[Int].head) shouldBe 0
       priv(sql"SELECT triggered_by_token_id IS NULL FROM pipeline_runs WHERE id = $runId".as[Boolean].head) shouldBe true

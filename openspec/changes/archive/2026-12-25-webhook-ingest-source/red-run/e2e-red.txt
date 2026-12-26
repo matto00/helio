@@ -1,0 +1,78 @@
+
+Running 3 tests using 1 worker
+
+[HEL-1300 e2e] throwaway user: hel604-wh-free-1798168516363-36330@example.test
+  ✓  1 [dev] › e2e/hel604-webhook-source.spec.ts:35:7 › HEL-604 incoming webhook source › a free user sees no tile and cannot create one (5.8s)
+[HEL-1300 e2e] throwaway user: hel604-wh-owner-1798168521795-46792@example.test
+  ✘  2 [dev] › e2e/hel604-webhook-source.spec.ts:56:7 › HEL-604 incoming webhook source › create, token, delivery without a session, preview, rotate and revoke (2.5m)
+[HEL-1300 e2e] throwaway user: hel604-wh-layout-1798168673204-6704@example.test
+  ✘  3 [dev] › e2e/hel604-webhook-source.spec.ts:134:7 › HEL-604 incoming webhook source › the section fits a desktop and a phone in both themes (9.4s)
+userCleanup: removed 0 of 3 conversation folders, 0 failed
+[HEL-1301 e2e] deleted 3 recorded throwaway user(s)
+
+
+  1) [dev] › e2e/hel604-webhook-source.spec.ts:56:7 › HEL-604 incoming webhook source › create, token, delivery without a session, preview, rotate and revoke 
+
+    [31mTest timeout of 150000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 150000ms exceeded.
+    Call log:
+    [2m  - waiting for getByRole('dialog').getByLabel('Row path (optional)')[22m
+
+
+      70 |     await dialog.getByRole("radio", { name: "Incoming webhook" }).click();
+      71 |     await dialog.getByLabel("Source name").fill("HEL-604 orders");
+    > 72 |     await dialog.getByLabel("Row path (optional)").fill("data.items");
+         |                                                    ^
+      73 |     await dialog.getByRole("button", { name: "Create source" }).click();
+      74 |     await expect(page.getByRole("dialog")).toHaveCount(0);
+      75 |     await page
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:72:52
+
+    Error Context: test-results/hel604-webhook-source-HEL--b8744-n-preview-rotate-and-revoke-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel604-webhook-source-HEL--b8744-n-preview-rotate-and-revoke-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel604-webhook-source-HEL--b8744-n-preview-rotate-and-revoke-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [dev] › e2e/hel604-webhook-source.spec.ts:134:7 › HEL-604 incoming webhook source › the section fits a desktop and a phone in both themes 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m failed
+
+    Locator:  getByRole('region', { name: 'Incoming webhook' }).getByText('Active token')
+    Expected: visible
+    Received: <element(s) not found>
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for getByRole('region', { name: 'Incoming webhook' }).getByText('Active token')[22m
+
+
+      164 |         await page.evaluate((t) => window.localStorage.setItem("helio-theme", t), theme);
+      165 |         await page.goto(`/sources/${id}`);
+    > 166 |         await expect(section(page).getByText("Active token")).toBeVisible();
+          |                                                               ^
+      167 |         await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      168 |         await section(page).screenshot({ path: evidencePath("HEL-604", `active-${tag}.png`) });
+      169 |
+        at /home/matt/Development/helio/.claude/worktrees/feature/webhook-ingest-source/HEL-604/e2e/hel604-webhook-source.spec.ts:166:63
+
+    Error Context: test-results/hel604-webhook-source-HEL--642a2--and-a-phone-in-both-themes-dev/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/hel604-webhook-source-HEL--642a2--and-a-phone-in-both-themes-dev/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/hel604-webhook-source-HEL--642a2--and-a-phone-in-both-themes-dev/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [dev] › e2e/hel604-webhook-source.spec.ts:56:7 › HEL-604 incoming webhook source › create, token, delivery without a session, preview, rotate and revoke 
+    [dev] › e2e/hel604-webhook-source.spec.ts:134:7 › HEL-604 incoming webhook source › the section fits a desktop and a phone in both themes 
+  1 passed (2.8m)

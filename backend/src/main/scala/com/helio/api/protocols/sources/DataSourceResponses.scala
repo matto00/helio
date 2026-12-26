@@ -151,6 +151,19 @@ final case class S3SourceResponse(
   def `type`: String = DataSourceKind.S3
 }
 
+/** HEL-604: a push source. Its config holds no secret; the ingest token is never part of a source response. */
+final case class WebhookSourceResponse(
+    id: String,
+    name: String,
+    createdAt: String,
+    updatedAt: String,
+    config: WebhookSourceConfigPayload,
+    tag: Option[String] = None,
+    inferredSchema: Vector[InferredFieldResponse] = Vector.empty
+) extends DataSourceResponse {
+  def `type`: String = DataSourceKind.Webhook
+}
+
 final case class StaticSourceResponse(
     id: String,
     name: String,
@@ -272,6 +285,16 @@ object DataSourceResponse {
         updatedAt = x.updatedAt.toString,
         config    = SecretRedaction.redact(S3SourceConfigPayload.fromDomain(x.config)),
         tag       = x.tag,
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
+      )
+    case w: WebhookSource =>
+      WebhookSourceResponse(
+        id        = w.id.value,
+        name      = w.name,
+        createdAt = w.createdAt.toString,
+        updatedAt = w.updatedAt.toString,
+        config    = WebhookSourceConfigPayload.fromDomain(w.config),
+        tag       = w.tag,
         inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case s: DatasetSource =>

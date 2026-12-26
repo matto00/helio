@@ -349,14 +349,18 @@ jobs:
           scripts/ci-prune-sbt-cas.sh prune
           du -sh ~/.cache/sbt/v2/* backend/target/out
       - name: Compile (main and test sources, once)
-        # Same wrapper and heap as the legs' "Compile and test" (HEL-1273: `-J-Xmx3g` alone printed 1 GiB on the runner, so
-        # the heap is set via a CI-only `.jvmopts` too; the leading `eval` prints the real max heap, 3221225472: keep it).
+        # Same wrapper as the legs' "Compile and test" (HEL-1273: `-J-Xmx3g` alone printed 1 GiB on the runner, so the heap is
+        # set via a CI-only `.jvmopts` too; the leading `eval` prints the real max heap, 6442450944: keep it).
+        # HEL-604: this job's heap is 6 GB, not the legs' 3 GB, because it compiles from scratch and they compile nothing. A PR
+        # that made zinc recompile all 1,684 test sources ran out at 3 GB (run 51772851183: GC above 95% from about 2.5 min
+        # into the test compile, then "Java heap space"). The compile is in-process in the one sbt JVM (`--server`, no forked
+        # compiler), and the job runs no services, so nothing else competes for the runner's 16 GB.
         # In-step deadline 480 s + ~33 s capture/grace < the 10 min step bound; a hang is stopped, its thread dump captured
         # and uploaded below, and no leg runs (proved on CI: openspec/changes/compile-backend-once-for-ci/evidence).
         timeout-minutes: 10
         run: |
-          printf '%s\n' -Xmx3g > .jvmopts
-          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 480 --dir . -- -batch -J-Xmx3g "eval java.lang.Runtime.getRuntime.maxMemory; Test/compile"
+          printf '%s\n' -Xmx6g > .jvmopts
+          "$GITHUB_WORKSPACE/scripts/ci-sbt.sh" --deadline 480 --dir . -- -batch -J-Xmx6g "eval java.lang.Runtime.getRuntime.maxMemory; Test/compile"
         working-directory: backend
       # Packed BEFORE the main-only prune below, so the legs run from the same content as before this change.
       - name: Pack the compile output for the test legs

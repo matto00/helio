@@ -28,5 +28,7 @@ export function labelForKind(kind: DataSourceKind): string {
       return "Cloud Storage";
     case "s3":
       return "Amazon S3";
+    case "webhook":
+      return "Incoming webhook";
   }
 }

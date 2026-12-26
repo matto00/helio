@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.{JsObject, JsValue}
@@ -39,7 +39,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
 
   /** HEL-2205 D3: a connector batch to engine rows. HEL-1015 D1/D6: classify over the FULL batch once and pass that same set to every row, so this consumer
    *  agrees with `SchemaInferenceEngine`, which infers over the same batch. A batch whose nested names are over the limit fails the load as any read limit does. */
-  private def flattenedRows(sourceName: String, rows: Vector[JsValue]): Future[Vector[Row]] =
+  private[engine] def flattenedRows(sourceName: String, rows: Vector[JsValue]): Future[Vector[Row]] =
     JsonFlattener.detectMapPaths(rows.collect { case o: JsObject => o }) match {
       case Left(err)       => Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(sourceName, err)))
       case Right(mapPaths) => Future.successful(rows.map(PipelineRowJson.jsRowToRow(_, mapPaths)))
@@ -52,7 +52,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
       rowsHold: RowsHold,
       pre: Option[PreRead]
   ): Future[(Seq[Row], SourceReadStats)] = ds match {
-    case _: DatasetSource | _: CsvSource | _: TextSource | _: PdfSource =>
+    case _: DatasetSource | _: CsvSource | _: TextSource | _: PdfSource | _: WebhookSource =>
       // Pre-read while holding nothing, then claim, then parse (design D2).
       pre.fold(preRead(ds, dataSourceRepo))(p => Future.successful(Some(p))).flatMap {
         case Some(p) => loadPreRead(ds, p, rowsHold)
@@ -179,7 +179,7 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, and s3 are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, s3, and webhook are supported."
         )
       )
   }

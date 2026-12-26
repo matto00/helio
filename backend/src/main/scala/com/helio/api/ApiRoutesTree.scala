@@ -109,7 +109,8 @@ private[api] final class ApiRoutesTree(
       handleExceptions(TopLevelErrorHandlers.topLevelExceptionHandler) {
       handleRejections(TopLevelErrorHandlers.topLevelRejectionHandler) {
       traceContext.withTraceContext {
-      health.routes ~
+      // HEL-604: ahead of `/api` on purpose: the delivery endpoint takes no session, CSRF header, access token or general limiter.
+      webhookIngestRoutes.routes ~ health.routes ~
         pathPrefix("api") {
           // HEL-287 D4: custom-header CSRF check for every non-GET request
           // that carries the session cookie. Applied once, ahead of the
@@ -257,6 +258,7 @@ private[api] final class ApiRoutesTree(
                   new PermissionRoutes(permissionService, authenticatedUser).routes,
                   new ShareTokenRoutes(shareTokenService, authenticatedUser).routes,
                   new DataSourceRoutes(dataSourceService, authenticatedUser, Some(csvUploadGate), Some(sourceService.configEdit), schemaUnits).routes,
+                  new WebhookTokenRoutes(webhookTokenService, authenticatedUser).routes,
                   // HEL-505 (design.md Decision 6): the tighter per-user rate limit is threaded
                   // IN to each route class and applied AFTER its own internal path match, never
                   // wrapped externally around the whole `.routes` value -- an external wrap here

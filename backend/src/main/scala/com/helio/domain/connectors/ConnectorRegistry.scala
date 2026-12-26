@@ -81,6 +81,16 @@ object ConnectorRegistry {
     requiredFields = Vector(ConnectorFieldDescriptor(name = "path", label = "Path", secret = false))
   )
 
+  // HEL-604: push source; the user supplies no credential (the ingest token is minted by helio).
+  private val webhookMetadata: ConnectorMetadata = ConnectorMetadata(
+    kind = "webhook",
+    displayName = "Incoming webhook",
+    supportsIncremental = false,
+    authKind = "none",
+    transport = ConnectorTransport.Push,
+    requiredFields = Vector(ConnectorFieldDescriptor(name = "rootSelector", label = "Root selector", secret = false))
+  )
+
   // Declared last within the object body — `all` reads the private vals
   // above, which must already be initialized (Scala evaluates an object's
   // members top-to-bottom on first access; a forward reference here would
@@ -95,6 +105,7 @@ object ConnectorRegistry {
     imageMetadata,
     BigQueryConnectorDriver.metadata,
     GcsConnectorDriver.metadata,
-    S3ConnectorDriver.metadata
+    S3ConnectorDriver.metadata,
+    webhookMetadata
   )
 }

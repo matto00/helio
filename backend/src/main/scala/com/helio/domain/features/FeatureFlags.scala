@@ -59,6 +59,13 @@ object FeatureFlags {
   /** The curated text of an `s3` read refused because the source owner's tier has [[S3Source]] off (a limit-style refusal, see `SourceReadLimits.isLimitError`). */
   val S3SourceOffMessage: String = "Amazon S3 is turned off for this account. The source and its data are kept."
 
+  /** HEL-604: incoming-webhook sources. Off for every tier. It holds no connector secret, so it needs no encryption settings. */
+  val WebhookSource: FeatureFlag = FeatureFlag(
+    "webhookSource",
+    "Incoming webhook sources: the Add source tile, create, ingest token creation and the delivery endpoint.",
+    onFor = Set() // e.g. Set(UserTier.Owner) to turn it on for the owner only
+  )
+
   /** Every declared flag, in the order `/me` lists them. A spec fails when a flag declared above is missing here. */
-  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source)
+  val all: Vector[FeatureFlag] = Vector(GoogleSheets, GcsSource, BigQuerySource, S3Source, WebhookSource)
 }

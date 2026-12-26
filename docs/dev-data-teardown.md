@@ -29,7 +29,7 @@ do not record its rows: they would be looked up on 5432 and read as `absent`. De
 | `user`        | everything the user owns                                                                               |
 | `dashboard`   | its panels, zoom levels, share tokens and folder assignment                                            |
 | `pipeline`    | its roots, steps, runs, schedule, outputs and their history and insights, alert rules and alert events |
-| `data-source` | its dataset rows and folder assignment                                                                 |
+| `data-source` | its dataset rows, webhook deliveries and ingest token, and folder assignment                           |
 
 A deleted pipeline's saved rows (`node_snapshots`) go with it too, whether the pipeline or its user is recorded. That
 table has no foreign key, so the delete names it. The delete reads the database as it was when it began: rows that a

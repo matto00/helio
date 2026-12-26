@@ -1,11 +1,12 @@
 package com.helio.domain.engine
 
-import com.helio.domain.connectors.{ClaimBudget, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource}
+import com.helio.domain.connectors.{ClaimBudget, JsonValueScan, RestRowEstimate, RowsHold, RowsUnit, SourceRowsPool, SqlReadCaps, WeightedReadPool}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, CsvSource, DataSource, DatasetSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
-import com.helio.services.sources.CsvLimits
+import com.helio.services.sources.{CsvLimits, WebhookPayloadReader}
 import PipelineRowJson.{Row, parseStaticRows}
-import spray.json.{JsArray, JsObject, JsString}
+import org.apache.pekko.util.ByteString
+import spray.json.{JsArray, JsObject, JsString, JsonParser, ParserInput}
 
 import scala.concurrent.Future
 
@@ -16,6 +17,8 @@ object PreRead {
   final case class Bytes(bytes: Array[Byte]) extends PreRead
   /** The `{columns, rows}` object of a dataset source (`None`: the source row is gone). */
   final case class DatasetRows(obj: Option[JsObject]) extends PreRead
+  /** HEL-604: the stored deliveries of a webhook source, each the compact JSON array of its rows, oldest first. */
+  final case class WebhookRows(deliveries: Vector[String]) extends PreRead
 }
 
 /** The pre-read / claim / parse split of the file and dataset kinds (design D2, D4, D12.3) and the claim of every kind's load. */
@@ -39,6 +42,7 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
   /** The raw read of a CSV, text, PDF or dataset source; `None` for every other kind (REST and SQL claim inside their driver, an image is exempt). */
   def preRead(ds: DataSource, dataSourceRepo: DataSourceRepository): Future[Option[PreRead]] = ds match {
     case s: DatasetSource => dataSourceRepo.readDatasetRows(s.id).map(o => Some(PreRead.DatasetRows(o)))
+    case w: WebhookSource => dataSourceRepo.readWebhookRows(w.id).map(t => Some(PreRead.WebhookRows(t)))
     case c: CsvSource     => fetchBytes("CSV", "csv", c.name, c.id.value, c.config.path, c.config.sourceUrl).map(Some(_))
     case t: TextSource    => fetchBytes("Text", "text", t.name, t.id.value, t.config.path, t.config.sourceUrl).map(Some(_))
     case p: PdfSource     => fetchBytes("PDF", "pdf", p.name, p.id.value, p.config.path, p.config.sourceUrl).map(Some(_))
@@ -58,6 +62,15 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
         case Some(JsArray(rows)) => RestRowEstimate.bytes(rows)
         case _                   => 0L
       }
+    // HEL-604: from an allocation-free scan of the stored text, before it is parsed: the parsed tree plus the rows kept from it (the scan
+    // counts no rows, so the value count stands in for them, which only over-states).
+    case (_, PreRead.WebhookRows(deliveries)) =>
+      deliveries.map { text =>
+        val bytes = ByteString(text)
+        val n     = JsonValueScan.scanWide(bytes, Long.MaxValue / 4)
+        SourceReadLimits.estimateParseBytes(n.values, n.keys, bytes.length.toLong, n.width) +
+          SourceReadLimits.restRowBytes(n.values, n.values, n.keys, bytes.length.toLong)
+      }.sum
     case _ => 0L
   }
 
@@ -84,6 +97,13 @@ private[engine] trait EnginePreReadOps { this: InProcessPipelineEngine =>
       if (SourceReadLimits.tooManySameHash(declared.collect { case JsString(n) => n }))
         Future.failed(new SourceReadLimitException(SourceReadLimits.forSource(ds.name, SourceReadLimits.HeaderSameHashMessage)))
       else Future.successful((parseStaticRows(obj), stats))
+    case (w: WebhookSource, PreRead.WebhookRows(deliveries)) =>
+      // The stored text is read with the settings ingest checked it against (`WebhookPayloadReader.StoredParserSettings`), never the defaults.
+      val rows = deliveries.flatMap(text => JsonParser(ParserInput(text), WebhookPayloadReader.StoredParserSettings) match {
+        case JsArray(elements) => elements
+        case _                 => Vector.empty
+      })
+      flattenedRows(w.name, rows).map(r => (r, stats))
     case (c: CsvSource, PreRead.Bytes(b))                   => csvRowsWithinLimits(c, b)
     case (t: TextSource, PreRead.Bytes(b))                  => Future.successful((loadTextRowFromBytes(t.config.path, b), stats))
     case (p: PdfSource, PreRead.Bytes(b))                   => loadPdfRowsFromBytes(p, b).map(rows => (rows, stats))

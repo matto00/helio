@@ -140,6 +140,14 @@ final class PipelineSchedulerService(
       log.error("PipelineSchedulerService: auto-run debounce claim-and-fire pass failed", ex)
       ()
     }
+    // HEL-604 D7a: re-arms webhook deliveries whose arming never completed. STARTED, not awaited, like retention below:
+    // it must never fail or delay the rest of the tick (one pass at a time per instance).
+    if (autoRunTriggerService != null) {
+      val _ = Future.delegate(autoRunTriggerService.deliveries.healLost(() => clock.now())).recover { case ex =>
+        log.error("PipelineSchedulerService: re-arming lost webhook deliveries failed", ex)
+        ()
+      }
+    }
     // HEL-1208: product-event rollup + purge; tickAt/tick already swallow and log their own failures.
     val telemetryWork =
       if (productEventRollupService != null) productEventRollupService.tickAt(now) else Future.successful(())

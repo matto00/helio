@@ -53,5 +53,5 @@ final case class RowMutationResult(source: DataSource, rowId: String, seq: Long,
 
 object RowMutationResult {
   def fromRepositoryRow(source: DataSource, row: DatasetRowRow, deniedPipelines: Vector[EvaluatedPipeline.Denied] = Vector.empty): RowMutationResult =
-    RowMutationResult(source, row.id, row.seq, row.updatedAt, row.data.parseJson.asInstanceOf[JsArray].elements, deniedPipelines)
+    RowMutationResult(source, row.id, row.seq, row.updatedAt, row.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements, deniedPipelines)
 }

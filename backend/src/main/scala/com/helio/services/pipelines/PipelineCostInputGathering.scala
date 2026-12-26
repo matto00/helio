@@ -42,17 +42,24 @@ final class PipelineCostInputGathering(
         resolveRoot(dsId).map(dsOpt => (rootId.value, dsOpt))
       }.flatMap { rootDsOpts =>
         val datasetRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Dataset => ds.id }
-        dataSourceRepo.countDatasetRows(datasetRootIds).map { datasetRowCounts =>
-          val costRoots = rootDsOpts.map { case (rid, dsOpt) =>
-            PipelineCostEstimator.RootCost(
-              rootId          = rid,
-              kind            = dsOpt.map(_.kind),
-              hasSourceUrl    = dsOpt.exists(PipelineCostInputGathering.hasSourceUrl),
-              datasetRowCount = dsOpt.filter(_.kind == DataSourceKind.Dataset).flatMap(ds => datasetRowCounts.get(ds.id))
-            )
-          }
-          val costSteps = enabledSteps.map(s => PipelineCostEstimator.StepInput(s.id.value, s.kind))
-          PipelineCostEstimator.CostInput(costSteps, costRoots, lastRunRowCount)
+        val webhookRootIds = rootDsOpts.collect { case (_, Some(ds)) if ds.kind == DataSourceKind.Webhook => ds.id.value }.toSet
+        dataSourceRepo.countDatasetRows(datasetRootIds).zip(dataSourceRepo.webhookRowCounts(webhookRootIds)).map {
+          case (datasetRowCounts, webhookRowCounts) =>
+            val costRoots = rootDsOpts.map { case (rid, dsOpt) =>
+              PipelineCostEstimator.RootCost(
+                rootId          = rid,
+                kind            = dsOpt.map(_.kind),
+                hasSourceUrl    = dsOpt.exists(PipelineCostInputGathering.hasSourceUrl),
+                datasetRowCount = dsOpt.flatMap { ds =>
+                  if (ds.kind == DataSourceKind.Dataset) datasetRowCounts.get(ds.id)
+                  // A webhook source that has received nothing holds no rows; that is a known count, not a missing one.
+                  else if (ds.kind == DataSourceKind.Webhook) Some(webhookRowCounts.getOrElse(ds.id.value, 0L))
+                  else None
+                }
+              )
+            }
+            val costSteps = enabledSteps.map(s => PipelineCostEstimator.StepInput(s.id.value, s.kind))
+            PipelineCostEstimator.CostInput(costSteps, costRoots, lastRunRowCount)
         }
       }
     }

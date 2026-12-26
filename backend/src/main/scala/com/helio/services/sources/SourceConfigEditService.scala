@@ -72,6 +72,8 @@ final class SourceConfigEditService(
                   case Left(refusal) => Left(refusal)
                   case Right(())     => Left(ServiceError.BadRequest("An Amazon S3 source's config cannot be edited; create a new source"))
                 }
+              case Some(_: WebhookSource) =>
+                Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
               case Some(source) =>
                 plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
                   case Left(err)   => Future.successful(Left(err))

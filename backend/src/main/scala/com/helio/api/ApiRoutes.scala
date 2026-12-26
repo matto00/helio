@@ -12,7 +12,7 @@ import scala.concurrent.duration.FiniteDuration
 import com.helio.domain.connectors.{RestApiConnectorDriver, SchemaUnits}
 import com.helio.domain.features.FeatureFlagResolver
 import com.helio.domain.engine.InProcessPipelineEngine
-import com.helio.services.sources.ContentSourceSupport
+import com.helio.services.sources.{ContentSourceSupport, WebhookIngestSettings}
 import com.helio.services.pipelines.draftpreview.{DraftPreviewConfig, DraftPreviewService}
 import com.helio.services.insights.InsightRenderService
 import com.helio.services.pipelines.{AutoRunTriggerService, PipelineRunGuardConfig}
@@ -211,7 +211,9 @@ final class ApiRoutes(
     // config object as written with every flag ready, so a spec gets Google Sheets off, exactly as production ships.
     featureFlags: FeatureFlagResolver = FeatureFlagResolver.default,
     // HEL-2215 D3: where the REST-inference routes get their request-scoped schema unit; production uses the shared rows pool, a spec injects a small one.
-    schemaUnits: SchemaUnits = SchemaUnits.production
+    schemaUnits: SchemaUnits = SchemaUnits.production,
+    // HEL-604: `None` reads `WEBHOOK_INGEST_RATE_LIMIT_PER_MINUTE` once; a spec passes its own pools, limit and after-delivery hook.
+    webhookIngest: Option[WebhookIngestSettings] = None
 )(implicit system: ActorSystem[_])
     extends Directives
     with JsonProtocols {
@@ -232,7 +234,8 @@ final class ApiRoutes(
     pipelineRunCache, pipelineRunRepo, binaryRefRepo, dataSourceUrlResolveHost, dataSourceUrlIsBlocked,
     sqlUrlResolveHost, sqlUrlIsBlocked, alertRuleRepo, alertEventRepo, dbContext, auditEventRepo,
     pipelineRunGuardRepo, pipelineRunGuardConfig, autoRunDebounceRepo, claudeConfigProvider, outputHistoryRepo,
-    payloadHistoryConfig, rateLimitConfig, draftPreviewAfterNode, draftPreviewEngine, log
+    payloadHistoryConfig, rateLimitConfig, draftPreviewAfterNode, draftPreviewEngine,
+    webhookIngest.getOrElse(WebhookIngestSettings.fromEnv(sys.env, log.warn(_))), log
   )
   private val services = new ApiRoutesServiceWiring(
     core, pipelines, dashboardRepo, panelRepo, dataSourceRepo, permissionRepo, fileSystem, userRepo, pipelineRepo,

@@ -1,0 +1,170 @@
+package com.helio.services.sources
+
+import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
+import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits}
+import org.apache.pekko.util.ByteString
+import spray.json._
+
+import java.nio.charset.{CodingErrorAction, StandardCharsets}
+import java.security.MessageDigest
+import scala.util.Try
+import scala.util.control.NonFatal
+
+/** HEL-604: a delivered body to the rows and schema that are stored, with every bound checked before the next, larger thing is built. Pure:
+ *  the caller holds the capacity (priced by [[estimate]]) around [[read]]. No message quotes the payload, and no parse failure is ever logged:
+ *  a parser's message quotes the body. */
+object WebhookPayloadReader {
+
+  val MaxBodyBytes: Int = 2 * 1024 * 1024
+  val MaxDepth: Int     = 64
+  val MaxRows: Int      = 10000
+  val MaxColumns: Int   = 1000
+
+  /** The longest number, in characters, a delivered body may hold (spray's own default). */
+  val MaxNumberChars: Int = 100
+
+  /** How stored rows (`webhook_payloads.rows`) are parsed, by every reader of them. Both limits EXCEED the ingest ones above because the
+   *  stored text is not the delivered text:
+   *   - a number is stored in its canonical form, which can be longer than what was sent (`111...1e9` gains a point and `E+103`). With p
+   *     digits that form is at most a sign, p digits, a point, `E`, a sign and a 10-digit exponent (it fits 32 bits): p + 14, and p is at
+   *     most [[MaxNumberChars]]. The plain forms (`0.00000...`) are at most p + 8.
+   *   - rows are stored inside an array, which adds one level to a single object sent at [[MaxDepth]]; spray counts a scalar as a level
+   *     of its own, which adds another. */
+  val StoredParserSettings: JsonParserSettings =
+    JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars + 14).withMaxDepth(MaxDepth + 2)
+
+  private val BodyParserSettings: JsonParserSettings =
+    JsonParserSettings.default.withMaxNumberCharacters(MaxNumberChars).withMaxDepth(MaxDepth + 1)
+
+  /** `schema` is `None` for an empty delivery, which keeps the source's columns. */
+  final case class Payload(rows: String, rowCount: Int, byteCount: Int, schema: Option[Vector[SchemaField]])
+
+  sealed abstract class Rejection(val status: Int, val message: String)
+  case object NotJson extends Rejection(400, s"The body is not valid JSON, is not UTF-8, or is nested more than $MaxDepth levels deep")
+  case object TooDense extends Rejection(422, "The body holds too many values to read safely; send fewer rows or fields")
+  case object SelectorMiss extends Rejection(422, "The body does not match the source's root selector")
+  case object NotRows extends Rejection(422, "The payload must be a JSON object or an array of objects (at the root selector, when the source has one)")
+  case object TooManyRows extends Rejection(422, s"A delivery may hold at most $MaxRows rows")
+  case object TooManyColumns extends Rejection(422, s"A delivery may hold at most $MaxColumns columns")
+  case object TooManySameHash
+      extends Rejection(422, s"Too many field names share one hash code (more than ${SourceReadLimits.MaxSameHashNames}); rename some fields")
+  case object NamesTooLong extends Rejection(422, "The payload's nested field names are too long to flatten")
+  case object BadCharacters extends Rejection(422, "Names and values must not contain U+0000, U+FFFF or an unpaired surrogate")
+  case object Unreadable extends Rejection(422, "The payload holds a value that could not be stored and read back unchanged")
+  case object RowTooWide
+      extends Rejection(422, s"A row, flattened, would be more than ${RunLimits.MaxRowRenderChars} characters as JSON, too wide for a pipeline run. " +
+        "A nested field's name repeats its parent's name; shorten names or text, or send fewer fields in a row")
+
+  /** What this read holds of the text itself, per byte of body, beyond what a JSON read is priced at: the decoded text, the text to store and
+   *  its second parse are whole-body buffers, grown by doubling, at two bytes a character once one character is outside Latin-1. A body
+   *  that is mostly one long string is where it shows; measured in the change's `measurements.md`. */
+  private[sources] val TextBufferBytesPerByte = 6L
+
+  /** The estimated heap of reading the body, from allocation-free scans of its bytes: the parsed tree as every JSON read prices it, plus
+   *  what this read makes its numbers hold ([[WebhookNumberHold]]) and its text buffers. */
+  def estimate(body: ByteString): Long = {
+    val n = JsonValueScan.scanWide(body, Long.MaxValue / 4)
+    SourceReadLimits.estimateParseBytes(n.values, n.keys, body.length.toLong, n.width) + WebhookNumberHold.of(body) +
+      TextBufferBytesPerByte * body.length
+  }
+
+  /** THIS IS WHAT GUARANTEES A STORED DELIVERY CAN BE READ: the exact text to be stored is parsed back with the readers' own settings and
+   *  must be the rows it came from, whatever made it differ. It adds nothing to the claim: [[extract]] returns no reference to the first
+   *  parsed tree, so the second one takes its place under the same [[estimate]] (which is also why the two are compared by a digest). */
+  def read(body: ByteString, rootSelector: Option[String]): Either[Rejection, Payload] =
+    extract(body, rootSelector).flatMap { found =>
+      Either.cond(readsBack(found.stored, found.digest), Payload(found.stored, found.rowCount,
+        found.stored.getBytes(StandardCharsets.UTF_8).length, found.schema), Unreadable)
+    }
+
+  /** What is kept of a parsed body: the text to store, and the digest of the rows it must read back as. */
+  private final case class Extracted(stored: String, rowCount: Int, schema: Option[Vector[SchemaField]], digest: Array[Byte])
+
+  private[sources] def readsBack(stored: String, digest: Array[Byte]): Boolean =
+    orNotJson(JsonParser(ParserInput(stored), StoredParserSettings)) match {
+      case Right(JsArray(rows)) => MessageDigest.isEqual(JsonValueDigest.of(rows), digest)
+      case _                    => false
+    }
+
+  private def extract(body: ByteString, rootSelector: Option[String]): Either[Rejection, Extracted] =
+    for {
+      json    <- parse(body)
+      read    <- RestRootSelector.bounded(json, rootSelector, rowShape = None, maxRows = Int.MaxValue, readerName = "Webhook source",
+                   onMismatch = "delivery refused, the stored rows are kept").left.map(_ => SelectorMiss)
+      rows    <- objectRows(read.rows)
+      _       <- Either.cond(rows.size <= MaxRows, (), TooManyRows)
+      _       <- Either.cond(rows.forall(storable), (), BadCharacters)
+      schema  <- schemaOf(rows)
+    } yield Extracted(JsArray(rows).compactPrint, rows.size, schema, JsonValueDigest.of(rows))
+
+  private def parse(body: ByteString): Either[Rejection, JsValue] =
+    for {
+      text <- orNotJson {
+        val decoder = StandardCharsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT).onUnmappableCharacter(CodingErrorAction.REPORT)
+        decoder.decode(body.asByteBuffer).toString
+      }
+      // Before the parser sees it: spray reads a raw U+FFFF as end of input, so a body complete before one would be accepted and the rest
+      // silently dropped. The escaped form parses, and is refused with every other such character by the walk of the rows.
+      _    <- Either.cond(text.indexOf(0xffff) < 0, (), BadCharacters)
+      // spray counts the scalar inside the innermost container as a level of its own, so its limit is one more than the containers allowed.
+      json <- orNotJson(JsonParser(ParserInput(text), BodyParserSettings))
+    } yield json
+
+  // Every non-fatal failure, not only spray's `ParsingException`: `1e99999999999` is a `NumberFormatException`.
+  private def orNotJson[A](step: => A): Either[Rejection, A] =
+    Try(step).toEither.left.map {
+      case NonFatal(_) => NotJson
+      case fatal       => throw fatal
+    }
+
+  private def objectRows(rows: Vector[JsValue]): Either[Rejection, Vector[JsObject]] = {
+    val objects = rows.collect { case o: JsObject => o }
+    Either.cond(objects.size == rows.size, objects, NotRows)
+  }
+
+  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value), no U+FFFF (spray's parser reads it as end of input, so
+   *  the stored text could not be parsed again) and no unpaired surrogate (encoding turns it into `?`, which can merge two names) in any name
+   *  or value. Recursion is bounded by the parser's depth limit. */
+  private def storable(value: JsValue): Boolean = value match {
+    case JsString(s)  => storableText(s)
+    case JsObject(fs) => fs.forall { case (k, v) => storableText(k) && storable(v) }
+    case JsArray(es)  => es.forall(storable)
+    case _            => true
+  }
+
+  /** Also the create's check of a root selector. */
+  private[helio] def storableText(s: String): Boolean = {
+    var i  = 0
+    var ok = true
+    while (ok && i < s.length) {
+      val c = s.charAt(i)
+      if (c == 0.toChar || c == 0xffff.toChar || Character.isLowSurrogate(c)) ok = false
+      else if (Character.isHighSurrogate(c)) {
+        ok = i + 1 < s.length && Character.isLowSurrogate(s.charAt(i + 1))
+        i += 1
+      }
+      i += 1
+    }
+    ok
+  }
+
+  private def schemaOf(rows: Vector[JsObject]): Either[Rejection, Option[Vector[SchemaField]]] =
+    if (rows.isEmpty) Right(None)
+    else
+      JsonFlattener.detectColumns(rows).left.map {
+        case SourceReadLimits.FlattenSameHashMessage    => TooManySameHash
+        case SourceReadLimits.NestedNamesTooLongMessage => NamesTooLong
+        case _                                          => TooManyColumns
+      }.flatMap { counted =>
+        if (counted.columns > MaxColumns) Left(TooManyColumns)
+        else
+          SchemaInferenceEngine.fromJson(JsArray(rows)).left.map(_ => NamesTooLong: Rejection).flatMap { s =>
+            Either.cond(fitsARun(rows, counted.mapPaths), Some(SchemaInferenceFacade.toSchemaFields(s)), RowTooWide)
+          }
+      }
+
+  /** No row may be wider than a run can write, judged by what the run itself does: the engine flattens the row and measures it. One flattened
+   *  row is alive at a time, and the first too wide ends the walk. */
+  private def fitsARun(rows: Vector[JsObject], mapPaths: Set[String]): Boolean =
+    !rows.exists(row => RunLimits.rowTooWide(JsonTextLength.ofRow(PipelineRowJson.jsRowToRow(row, mapPaths))))
+}

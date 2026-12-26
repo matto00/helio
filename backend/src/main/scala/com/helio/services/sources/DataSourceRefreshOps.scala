@@ -52,6 +52,8 @@ private[sources] trait DataSourceRefreshOps { self: DataSourceService =>
         withPreviousColumns(p, user, unit)(refreshPdf(_, user))
       case Some(i: ImageSource) =>
         withPreviousColumns(i, user, unit)(refreshImage(_, user))
+      case Some(_: WebhookSource) =>
+        Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
       case Some(_) =>
         Future.successful(Left(ServiceError.BadRequest("refresh is only supported for csv, static, text, pdf, and image sources")))
     }.map {

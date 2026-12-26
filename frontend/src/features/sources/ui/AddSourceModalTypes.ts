@@ -8,5 +8,6 @@ export type SourceType =
   | "image"
   | "bigquery"
   | "gcs"
-  | "s3";
+  | "s3"
+  | "webhook";
 export type Step = "configure" | "preview";

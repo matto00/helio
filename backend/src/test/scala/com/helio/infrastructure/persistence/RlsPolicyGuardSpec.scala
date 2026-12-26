@@ -168,6 +168,9 @@ class RlsPolicyGuardSpec extends AnyWordSpec with Matchers with BeforeAndAfterAl
     "email_link_tokens" -> Some(Set("email_link_tokens_deny_all")),
     // V106 — dataset_rows, indirect owner via data_source_id -> data_sources.owner_id (HEL-1074)
     "dataset_rows" -> None,
+    // V170 — webhook deliveries and ingest tokens, indirect owner via data_source_id (HEL-604)
+    "webhook_payloads" -> None,
+    "webhook_ingest_tokens" -> None,
     // V109 — pipeline_run_rate_window, direct owner (user_id is part of the composite PK),
     // V88 (assistant_daily_usage) pattern (HEL-505)
     "pipeline_run_rate_window" -> None,

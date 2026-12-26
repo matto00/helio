@@ -1,0 +1,12 @@
+/* HEL-604: the Incoming webhook form stacks its fields with the same gap as every other add-source form. */
+.webhook-source-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.webhook-source-form__intro {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--app-text-muted);
+}

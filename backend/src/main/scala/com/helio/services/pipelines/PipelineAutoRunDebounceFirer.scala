@@ -89,9 +89,9 @@ private[pipelines] final class PipelineAutoRunDebounceFirer(
           case FireOutcome.GuardRejected(ownerId, retryAfterSeconds, reason) =>
             // The 1 s floor guarantees a `Retry-After` of 0 can never re-claim on the same tick.
             val fireAt = now.plusSeconds(math.max(1L, retryAfterSeconds))
-            autoRunDebounceRepo.rearmAfterGuardRejection(pipelineId, claimedAt, fireAt, guardConfig.autoRunMaxRetries).map {
+            autoRunDebounceRepo.rearmAfterGuardRejection(pipelineId, claimedAt, fireAt, guardConfig.autoRunMaxRetries, now).map {
               case RearmOutcome.Rearmed(attempt) =>
-                log.info("Auto-run for pipeline {} rejected by the pipeline-run guard ({}); re-armed for {} (attempt {} of {})",
+                log.info("Auto-run for pipeline {} rejected by the pipeline-run guard ({}); re-armed, no earlier than {} (attempt {} of {})",
                   pipelineId.value, reason, fireAt, attempt, guardConfig.autoRunMaxRetries)
               case RearmOutcome.Exhausted(attempts) =>
                 log.warn("Dropping pending auto-run for pipeline {} (owner {}): rejected by the pipeline-run guard ({}) after {} re-attempts",

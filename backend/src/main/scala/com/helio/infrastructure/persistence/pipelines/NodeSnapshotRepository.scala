@@ -1,12 +1,11 @@
 package com.helio.infrastructure.persistence.pipelines
 
 import com.helio.domain.engine.RunLimits
-import com.helio.domain.model.{DataFieldType, Page, PagedResult}
+import com.helio.domain.model.{DataFieldType, Page, PagedResult, StoredJson}
 import com.helio.infrastructure.persistence.DbContext
 import slick.jdbc.PostgresProfile.api._
 import slick.jdbc.SQLActionBuilder
 import spray.json._
-import spray.json.JsonParserSettings
 
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -91,12 +90,6 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
 
   import NodeSnapshotFilterSql.{filterWhereFragment, orderByFragment}
 
-
-  // Same rationale as DataTypeRowRepository.listRowsJsonParserSettings
-  // (HEL-630) — Postgres jsonb numerics can exceed spray-json's 100-char
-  // default cap on plain-decimal expansion.
-  private val listRowsJsonParserSettings: JsonParserSettings =
-    JsonParserSettings.default.withMaxNumberCharacters(400)
 
   private[persistence] val SnapshotInsertBatchSize = 200
 
@@ -187,7 +180,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
 
     ctx
       .withSystemContext(fullQuery.as[String])
-      .map(_.map(_.parseJson(listRowsJsonParserSettings).asJsObject).toVector)
+      .map(_.map(_.parseJson(StoredJson.ParserSettings).asJsObject).toVector)
   }
 
   /** Shared by every method below keyed on `(pipelineId, nodeStepId, explicitRootId)` -- extracted
@@ -243,7 +236,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       total <- ctx.withSystemContext(countQuery.as[Int].head)
       rows  <- ctx.withSystemContext(dataQuery.as[String])
     } yield PagedResult(
-      items  = rows.map(_.parseJson(listRowsJsonParserSettings).asJsObject).toVector,
+      items  = rows.map(_.parseJson(StoredJson.ParserSettings).asJsObject).toVector,
       total  = total,
       offset = page.offset,
       limit  = page.limit
@@ -268,7 +261,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       sql"SELECT (data -> $field)::text FROM node_snapshots ".concat(where).concat(sql" ORDER BY row_index ASC")
     ctx.withSystemContext(query.as[Option[String]]).map(_.map {
       case None       => JsObject()
-      case Some(text) => JsObject(field -> text.parseJson(listRowsJsonParserSettings))
+      case Some(text) => JsObject(field -> text.parseJson(StoredJson.ParserSettings))
     }.toVector)
   }
 

@@ -1,0 +1,331 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --testPathPatterns=SourceDetailPanel.webhook.test
+
+  console.error
+    An update to WebhookDeliverySection inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      16 |     fetchWebhookTokenStatus(sourceId).then(
+      17 |       (loaded) => {
+    > 18 |         if (current) setStatus(loaded);
+         |                      ^
+      19 |       },
+      20 |       (err: unknown) => {
+      21 |         if (current) setLoadError(extractErrorMessage(err, "Failed to load the token status."));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/ui/webhook/useWebhookTokenStatus.ts:18:22
+
+  console.error
+    An update to WebhookDeliverySection inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      16 |     fetchWebhookTokenStatus(sourceId).then(
+      17 |       (loaded) => {
+    > 18 |         if (current) setStatus(loaded);
+         |                      ^
+      19 |       },
+      20 |       (err: unknown) => {
+      21 |         if (current) setLoadError(extractErrorMessage(err, "Failed to load the token status."));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at dispatchSetStateInternal (node_modules/react-dom/cjs/react-dom-client.development.js:9556:13)
+      at dispatchSetState (node_modules/react-dom/cjs/react-dom-client.development.js:9513:7)
+      at src/features/sources/ui/webhook/useWebhookTokenStatus.ts:18:22
+
+FAIL src/features/sources/ui/SourceDetailPanel.webhook.test.tsx (7.563 s)
+  ● SourceDetailPanel for a webhook source › previews the stored rows
+
+    Unable to find an element with the text: A-1. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"Order events"[39m
+              [36m>[39m
+                [0mOrder events[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename Order events"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mIncoming webhook[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__header-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPreview[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Incoming webhook"[39m
+            [33mclass[39m=[32m"webhook-delivery"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mIncoming webhook[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mAnother system sends rows to this source with an HTTP POST, and each delivery replaces all of them. This is not the pipeline run hook, which starts a run and takes no data.[0m
+            [36m</p>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mDelivery URL[0m
+            [36m</h5>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__row"[39m
+            [36m>[39m
+              [36m<code[39m
+                [33mclass[39m=[32m"webhook-delivery__url"[39m
+                [33mdata-testid[39m=[32m"webhook-url"[39m
+              [36m>[39m
+                [0mhttp://localhost/api/ingest/webhook/wh-1[0m
+              [36m</code>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Copy delivery URL"[39m
+                [33mclass[39m=[32m"webhook-delivery__btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-copy"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<rect[39m
+                    [33mheight[39m=[32m"14"[39m
+                    [33mrx[39m=[32m"2"[39m
+                    [33mry[39m=[32m"2"[39m
+                    [33mwidth[39m=[32m"14"[39m
+                    [33mx[39m=[32m"8"[39m
+                    [33my[39m=[32m"8"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [0mCopy[0m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"webhook-delivery__copy-status"[39m
+                [33mrole[39m=[32m"status"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"webhook-delivery__token"[39m
+            [36m>[39m
+              [36m<h5[39m
+                [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+              [36m>[39m
+                [0mToken[0m
+              [36m</h5>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"webhook-delivery__notice"[39m
+              [36m>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"webhook-delivery__text"[39m
+                [36m>[39m
+                  [36m<strong>[39m
+                    [0mNo active token[0m
+                  [36m</strong>[39m
+                [36m</p>[39m
+                [36m<p[39m
+                  [33mclass[39m=[32m"webhook-delivery__text"[39m
+                [36m>[39m
+                  [0mDeliveries are being refused. Create a token and give it to the sender. A password reset removes this token too.[0m
+                [36m</p>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"webhook-delivery__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"webhook-delivery__btn webhook-delivery__btn--primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mCreate token[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<h5[39m
+              [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+            [36m>[39m
+              [0mLast delivery[0m
+            [36m</h5>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"webhook-delivery__text"[39m
+            [36m>[39m
+              [0mNo deliveries yet.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"Example request"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<h5[39m
+                [33mclass[39m=[32m"eyebrow webhook-delivery__label"[39m
+              [36m>[39m
+                [0mExample request[0m
+              [36m</h5>[39m
+              [36m<pre[39m
+                [33mclass[39m=[32m"webhook-delivery__example"[39m
+              [36m>[39m
+                [0mcurl -X POST "http://localhost/api/ingest/webhook/wh-1" \
+      -H "Authorization: Bearer YOUR_TOKEN" \
+      -H "Content-Type: application/json" \
+      -d '[{"sku":"A-1","qty":2}]'[0m
+              [36m</pre>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"webhook-delivery__text"[39m
+              [36m>[39m
+                [0mReplace [0m
+                [0mYOUR_TOKEN[0m
+                [0m with the token. The sender must be able to set an Authorization header; senders that only sign their requests (HMAC) are not supported. A delivery holds up to 10,000 rows and 2 MiB, and too many in a minute are refused with 429.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"source-detail-panel__preview-empty"[39m
+          [36m>[39m
+            [0mColumns appear after the first delivery.[0m
+          [36m</p>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Preview"[39m
+            [33mclass[39m=[32m"source-detail-panel__preview"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mPreview[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+              [33mrole[39m=[32m"alert"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v4"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 17h.01"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"inline-error__message"[39m
+              [36m>[39m
+                [0mPreview is not supported for Incoming webhook sources.[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      66 |     renderWithStore(<SourceDetailPanel source={webhookSource()} />);
+      67 |     fireEvent.click(screen.getByRole("button", { name: "Preview" }));
+    > 68 |     expect(await screen.findByText("A-1")).toBeInTheDocument();
+         |                         ^
+      69 |     expect(fetchRestPreview).toHaveBeenCalledWith("wh-1");
+      70 |   });
+      71 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.webhook.test.tsx:68:25)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        8.254 s
+Ran all test suites matching SourceDetailPanel.webhook.test.
