@@ -1,0 +1,42 @@
+ok   - good artifact installs (exit 0)
+ok   - good artifact: runner linked onto bin dir
+ok   - good artifact: launcher jar present in the install
+ok   - empty body is refused (non-zero exit)
+ok   - empty body: names expected checksum
+ok   - empty body: names the URL
+ok   - empty body: nothing installed
+ok   - html body is refused (non-zero exit)
+ok   - html body: names expected checksum
+ok   - html body: names the URL
+ok   - html body: nothing installed
+ok   - truncated body is refused (non-zero exit)
+ok   - truncated body: names expected checksum
+ok   - truncated body: names the URL
+ok   - truncated body: nothing installed
+ok   - empty body: reports 0 bytes
+ok   - valid tarball with the wrong checksum is refused
+ok   - wrong checksum: names expected and actual
+ok   - wrong checksum: nothing installed
+ok   - correctly checksummed tarball without sbt-launch.jar is refused
+ok   - missing launcher jar: message names sbt/bin/sbt-launch.jar
+ok   - missing launcher jar: runner is not linked onto the bin dir
+ok   - transient failure then success installs after retry
+ok   - transient failure: exactly 2 fetches
+ok   - persistent transport failure fails (non-zero exit)
+ok   - persistent failure: names the transport error
+ok   - persistent failure: names the URL
+ok   - persistent failure: bounded at 3 fetches
+ok   - persistent failure: nothing installed
+ok   - default attempt bound is 3
+ok   - fetch is bounded: --connect-timeout 15
+ok   - fetch is bounded: --max-time 60
+ok   - fetch fails on HTTP errors: --fail
+ok   - pinned sbt version equals sbt.version in backend/project/build.properties (2.0.9 vs 2.0.9)
+ok   - pinned SHA-256 is 64 hex characters
+ok   - Dockerfile builder installs sbt through scripts/docker-install-sbt.sh
+ok   - Dockerfile no longer installs sbt from apt
+ok   - Dockerfile resolves dependencies through scripts/docker-sbt-update.sh
+ok   - the update script asserts the launcher was never downloaded
+ok   - the update script runs sbt in the foreground (--server)
+
+docker-install-sbt selftest: PASS

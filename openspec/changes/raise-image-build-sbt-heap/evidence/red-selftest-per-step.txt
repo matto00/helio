@@ -1,0 +1,70 @@
+ok   - success on attempt 1 exits 0
+ok   - success on attempt 1: sbt ran once
+ok   - success on attempt 1: no backoff
+ok   - attempt 1 uses the Central-first list
+ok   - sbt is run as 'sbt --server -batch update'
+ok   - attempt passes -Dsbt.override.build.repos=true
+ok   - attempt bounds download connects (15 s)
+ok   - attempt bounds download reads (30 s)
+ok   - the winning list is recorded
+ok   - failure then success exits 0
+ok   - retry: sbt ran twice
+ok   - retry: the failed attempt is reported with its exit code
+ok   - retry: exactly one backoff of 10 s
+ok   - retry: attempt 2 switches to the mirror-only list
+ok   - retry: the winning list is the mirror-only one
+ok   - assembly mode exits 0
+ok   - assembly mode runs 'sbt --server -batch assembly'
+ok   - assembly mode uses the list that attempt 2 succeeded with
+ok   - assembly mode without a recorded list fails
+ok   - assembly mode without a recorded list says so
+ok   - all attempts failing exits non-zero
+ok   - all failing: bounded at 3 attempts
+ok   - all failing: each attempt is reported
+ok   - all failing: backoff is 10 s then 20 s
+ok   - all failing: lists alternate Central-first, mirror-only, Central-first
+ok   - all failing: the last attempt's own error is in the output
+ok   - all failing: the final line says the step failed
+ok   - all failing: no list is recorded
+ok   - backoff doubles: 10 20 40 80 over 5 attempts
+ok   - default attempt bound is 3
+ok   - default backoff base is 10 s
+ok   - default per-attempt wall bound is 180 s
+ok   - the caller's own SBT_OPTS reach every attempt
+ok   - SBT_OPTS flags do not accumulate across attempts
+ok   - a hanging attempt is cut off by the wall bound (exit 124 reported)
+ok   - a hanging attempt fails the step
+ok   - a hanging attempt's child process does not survive it
+ok   - a downloaded launcher jar fails the step even when sbt succeeded
+ok   - launcher jar: the message names the marker path
+ok   - launcher jar: no list is recorded
+ok   - Central-first list names Maven Central
+ok   - Central-first list names the Google mirror
+ok   - mirror-only list names the Google mirror
+ok   - mirror-only list does not name Maven Central
+ok   - both lists keep the local repository
+ok   - Dockerfile resolves with docker-sbt-update.sh
+ok   - Dockerfile assembles with docker-sbt-update.sh assembly
+ok   - Dockerfile copies both repository lists
+ok   - Dockerfile has no inline unbounded 'sbt --server -batch update'
+ok   - update mode sets the heap, stack size and heap log
+ok   - assembly mode sets the heap, stack size and heap log
+ok   - update mode: a caller's own -Xmx comes last, so it wins
+ok   - assembly mode: a caller's own -Xmx comes last, so it wins
+FAIL - assembly mode marks where its log lines start
+ok   - heap check passes with a 4G line in each sbt step and no GC warning
+ok   - heap check fails on sbt's GC warning
+ok   - heap check says which file and setting to raise
+FAIL - heap check fails when only the update step shows its heap
+FAIL - heap check fails when only the assembly step shows its heap
+FAIL - heap check fails when it cannot tell the sbt steps apart
+ok   - heap check fails when any sbt step got another heap
+ok   - heap check reads the expected heap from the script
+ok   - heap check fails when it cannot read the configured heap
+ok   - heap check fails when the log is missing
+ok   - CI build step sets pipefail before docker build
+ok   - CI build step saves stdout and stderr with tee
+ok   - CI checks the saved build log
+ok   - CI heap check step cannot be skipped or ignored
+
+docker-sbt-update selftest: FAIL (4 failed)

@@ -1,0 +1,6 @@
+default: peak before 1023 MB, peak after a pause 1023 MB, 514 pauses, 188 full, total pause 119.9 s
+1536m: peak before 1535 MB, peak after a pause 1535 MB, 139 pauses, 1 full, total pause 5.2 s
+2g: peak before 1946 MB, peak after a pause 1428 MB, 117 pauses, 0 full, total pause 3.4 s
+3g: peak before 2196 MB, peak after a pause 1366 MB, 108 pauses, 0 full, total pause 3.5 s
+4g: peak before 2038 MB, peak after a pause 1889 MB, 106 pauses, 0 full, total pause 3.7 s
+8g: peak before 2662 MB, peak after a pause 1844 MB, 98 pauses, 0 full, total pause 3.3 s

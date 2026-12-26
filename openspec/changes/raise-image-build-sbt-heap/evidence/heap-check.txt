@@ -1,0 +1,8 @@
+## local build log
+image build heap OK: both sbt steps show a 4G maximum heap (3 line(s)), no GC warning
+exit 0
+## ci-1590-docker.txt (the failed docker-image job)
+ERROR: no 'docker-sbt-update: starting assembly' line in the log, so the two sbt steps cannot be told apart (a layer-cached build?).
+ERROR: sbt spent more than half of a 10 s window in garbage collection (4 warning(s)): the image build's heap is getting tight. Measure again and raise heap_max in scripts/docker-sbt-update.sh.
+2026-12-26T02:41:36.0680819Z #21 65.08 [warn] In the last 10 seconds, 5.170 CPU seconds (53.6%) of GC pause were spent in GC. [Heap: 0.04GB free of 1.00GB, max 1.00GB] Consider increasing the JVM heap using `-Xmx` or try a different collector, e.g. `-XX:+UseG1GC`, for better performance.
+exit 1

@@ -1,0 +1,181 @@
+=== m01: docker-sbt-update.sh
+49c49
+< jvm_opts="-Xms1024m -Xmx$heap_max -Xss4M -Xlog:gc+init:stdout"
+---
+> jvm_opts="-Xms1024m -Xss4M -Xlog:gc+init:stdout"
+--- selftest
+FAIL - update mode sets the heap, stack size and heap log
+FAIL - assembly mode sets the heap, stack size and heap log
+
+docker-sbt-update selftest: FAIL (2 failed)
+exit 1
+=== m02: docker-sbt-update.sh
+53c53
+<   printf '%s' "$jvm_opts -Dsbt.repository.config=$1 -Dsbt.override.build.repos=true -Dsun.net.client.defaultConnectTimeout=$connect_ms -Dsun.net.client.defaultReadTimeout=$read_ms $base_opts"
+---
+>   printf '%s' "-Dsbt.repository.config=$1 -Dsbt.override.build.repos=true -Dsun.net.client.defaultConnectTimeout=$connect_ms -Dsun.net.client.defaultReadTimeout=$read_ms $base_opts $jvm_opts"
+--- selftest
+FAIL - update mode: a caller's own -Xmx comes last, so it wins
+FAIL - assembly mode: a caller's own -Xmx comes last, so it wins
+
+docker-sbt-update selftest: FAIL (2 failed)
+exit 1
+=== m03: docker-sbt-update.sh
+49c49
+< jvm_opts="-Xms1024m -Xmx$heap_max -Xss4M -Xlog:gc+init:stdout"
+---
+> jvm_opts="-Xms1024m -Xmx$heap_max -Xlog:gc+init:stdout"
+--- selftest
+FAIL - update mode sets the heap, stack size and heap log
+FAIL - assembly mode sets the heap, stack size and heap log
+
+docker-sbt-update selftest: FAIL (2 failed)
+exit 1
+=== m04: check-image-build-heap.sh
+42c42
+<   if [ "$(head -n "$start" "$log" | grep -ac 'Heap Max Capacity:')" -eq 0 ]; then
+---
+>   if false; then
+--- selftest
+FAIL - heap check fails when only the assembly step shows its heap
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m05: check-image-build-heap.sh
+52c52
+< if [ -n "$others" ]; then
+---
+> if false; then
+--- selftest
+FAIL - heap check fails when any sbt step got another heap
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m06: check-image-build-heap.sh
+57c57
+< if [ "$gc_warnings" -gt 0 ]; then
+---
+> if [ "$gc_warnings" -gt 999 ]; then
+--- selftest
+FAIL - heap check fails on sbt's GC warning
+FAIL - heap check says which file and setting to raise
+
+docker-sbt-update selftest: FAIL (2 failed)
+exit 1
+=== m07: check-image-build-heap.sh
+27c27
+< if [ -z "$expected" ] || [ "$(wc -l <<<"$expected")" -ne 1 ]; then
+---
+> if false; then
+--- selftest
+FAIL - heap check fails when it cannot read the configured heap
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m08: check-image-build-heap.sh
+21c21
+< if [ -z "$log" ] || [ ! -r "$log" ]; then
+---
+> if false; then
+--- selftest
+FAIL - heap check fails when the log is missing
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m09: check-image-build-heap.sh
+26c26
+< expected="$(sed -n 's/^heap_max=\([0-9][0-9]*[kKmMgG]\)$/\1/p' "$source_script" | tr '[:lower:]' '[:upper:]')"
+---
+> expected="4G"
+--- selftest
+FAIL - heap check reads the expected heap from the script
+FAIL - heap check fails when it cannot read the configured heap
+
+docker-sbt-update selftest: FAIL (2 failed)
+exit 1
+=== m10: check-image-build-heap.sh
+33c33
+< heaps="$(grep -ao 'Heap Max Capacity: [0-9A-Za-z.]*' "$log" | sed 's/.*: //')"
+---
+> heaps="$(grep -ao '^\[.*Heap Max Capacity: [0-9A-Za-z.]*' "$log" | sed 's/.*: //')"
+--- selftest
+FAIL - heap check fails when any sbt step got another heap
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m11: check-image-build-heap.sh
+26c26
+< expected="$(sed -n 's/^heap_max=\([0-9][0-9]*[kKmMgG]\)$/\1/p' "$source_script" | tr '[:lower:]' '[:upper:]')"
+---
+> expected="$(sed -n 's/^heap_max=\([0-9][0-9]*[kKmMgG]\)$/\1/p' "$source_script")"
+--- selftest
+FAIL - heap check passes with a 4G line in each sbt step and no GC warning
+FAIL - heap check fails when any sbt step got another heap
+FAIL - heap check reads the expected heap from the script
+
+docker-sbt-update selftest: FAIL (3 failed)
+exit 1
+=== m12: ci.yml
+1123d1122
+<           set -o pipefail
+--- selftest
+FAIL - CI build step sets pipefail before docker build
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m13: ci.yml
+1124c1124
+<           docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} . 2>&1 | tee "$RUNNER_TEMP/docker-build.log"
+---
+>           docker build --build-arg BASE_REGISTRY=mirror.gcr.io/library -t helio-backend:ci-${{ github.sha }} . | tee "$RUNNER_TEMP/docker-build.log"
+--- selftest
+FAIL - CI build step saves stdout and stderr with tee
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m14: ci.yml
+1128c1128
+<         run: bash scripts/check-image-build-heap.sh "$RUNNER_TEMP/docker-build.log"
+---
+>         run: echo skipped
+--- selftest
+FAIL - CI checks the saved build log
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m15: ci.yml
+1127a1128
+>         continue-on-error: true
+--- selftest
+FAIL - CI heap check step cannot be skipped or ignored
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m16: check-image-build-heap.sh
+46c46
+<   if [ "$(tail -n "+$start" "$log" | grep -ac 'Heap Max Capacity:')" -eq 0 ]; then
+---
+>   if false; then
+--- selftest
+FAIL - heap check fails when only the update step shows its heap
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m17: check-image-build-heap.sh
+39c39
+<   failed=1
+---
+>   failed=0
+--- selftest
+FAIL - heap check fails when it cannot tell the sbt steps apart
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1
+=== m18: docker-sbt-update.sh
+64d63
+<   echo "docker-sbt-update: starting assembly"
+--- selftest
+FAIL - assembly mode marks where its log lines start
+
+docker-sbt-update selftest: FAIL (1 failed)
+exit 1

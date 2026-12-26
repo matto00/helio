@@ -1,0 +1,6 @@
+default exit 1 wall 181 s
+8g exit 0 wall 92 s
+1536m exit 0 wall 99 s
+2g exit 0 wall 85 s
+3g exit 0 wall 85 s
+4g exit 0 wall 91 s
