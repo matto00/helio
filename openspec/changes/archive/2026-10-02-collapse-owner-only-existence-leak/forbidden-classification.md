@@ -127,3 +127,10 @@ or a dashboard deleted mid-request maps to that route's existing 404, and a call
 maps to `Dashboard not found` (what admission answers them today). Legitimate, not an oracle: the 403 is reached only
 for a caller who already holds a named viewer grant, i.e. who already sees the dashboard, and every other case is the
 same 404 an absent resource gets.
+
+## I. HEL-2274 note (2026-12-25)
+
+New producer `ConnectorEntityService.scala -> 2` (`ExistenceNotLeakedRoutesSpec.expectedForbiddenProducers`): a personal access
+token's move of a credentialed Connector, on `PATCH /api/connectors/:id` and on `PUT /api/connectors/:id/credential`. Both come
+from a write on the row locked by id and owner, after an owner-scoped read, so only the Connector's owner reaches them; another
+user's id and an absent id get the same `404`, with or without a token (`ConnectorOriginRoutesSpec`). Legitimate, not an oracle.

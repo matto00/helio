@@ -54,7 +54,7 @@ class PatchSetUndoCombinedConnectorWiringSpec extends PatchSetInlineSourceFixtur
 
     "keep an adopted (renamed) Connector and its credential while removing the source" in {
       val created = applyBareUrlRest()
-      await(connectorRepo.update(created.connector.id, "My Stripe", created.connector.baseUrl, created.connector.config, Instant.now(), user)).isDefined shouldBe true
+      await(connectorRepo.patch(created.connector.id, Some("My Stripe"), None, None, Instant.now(), user)).isRight shouldBe true
 
       results(undoOutcome(created.applicationId)) shouldBe Vector("removed")
 

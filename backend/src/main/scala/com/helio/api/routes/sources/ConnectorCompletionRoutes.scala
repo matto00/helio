@@ -65,8 +65,8 @@ final class ConnectorCompletionRoutes(
         handleRejections(malformedBodyHandler) {
           post {
             entity(as[CompletionLookupRequest]) { request =>
-              ServiceResponse.run(completionService.describePending(request.token, userOpt)) { shape =>
-                PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement)
+              ServiceResponse.run(completionService.describePending(request.token, userOpt)) { case (shape, destination) =>
+                PendingConnectorAuthShapeResponse(shape.authType, shape.apiKeyName, shape.apiKeyPlacement, destination)
               }
             }
           }
