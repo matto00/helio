@@ -13,6 +13,7 @@ export function DatasetRowGridToolbar({
   handleAddRowClick,
   isAddingRow,
   isAddRowSubmitting,
+  rowsUnavailable,
   handleRefresh,
   prevButtonRef,
   handlePrev,
@@ -25,6 +26,7 @@ export function DatasetRowGridToolbar({
   handleAddRowClick: () => void;
   isAddingRow: boolean;
   isAddRowSubmitting: boolean;
+  rowsUnavailable: boolean;
   handleRefresh: () => void;
   prevButtonRef: RefObject<HTMLButtonElement | null>;
   handlePrev: () => void;
@@ -47,7 +49,7 @@ export function DatasetRowGridToolbar({
         ref={addRowButtonRef}
         type="button"
         onClick={handleAddRowClick}
-        aria-disabled={isAddingRow || isAddRowSubmitting}
+        aria-disabled={isAddingRow || isAddRowSubmitting || rowsUnavailable}
       >
         Add row
       </button>

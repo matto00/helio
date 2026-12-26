@@ -1,0 +1,3576 @@
+
+> helio-frontend@0.0.0 test
+> jest --config jest.config.cjs --passWithNoTests --verbose --testPathPatterns=(DatasetRowGrid\.(loadError|pageError|afterChange|session)|DatasetSchemaEditor\.loadError|datasetSwitch|datasetRowsLoadError)
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      67 |     // first) and each followed cursor is pushed, so `cursorStack.length` (the page label) and
+      68 |     // Prev/Next's enabled state stay consistent with the page actually being shown.
+    > 69 |     dispatch(resetCursorStack({ sourceId }));
+         |     ^
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+      72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:69:5
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+    > 72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+         |                            ^
+      73 |       if (result.page.nextCursor === undefined) break;
+      74 |       cursor = result.page.nextCursor;
+      75 |       dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:72:28
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      67 |     // first) and each followed cursor is pushed, so `cursorStack.length` (the page label) and
+      68 |     // Prev/Next's enabled state stay consistent with the page actually being shown.
+    > 69 |     dispatch(resetCursorStack({ sourceId }));
+         |     ^
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+      72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:69:5
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+    > 72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+         |                            ^
+      73 |       if (result.page.nextCursor === undefined) break;
+      74 |       cursor = result.page.nextCursor;
+      75 |       dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:72:28
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      67 |     // first) and each followed cursor is pushed, so `cursorStack.length` (the page label) and
+      68 |     // Prev/Next's enabled state stay consistent with the page actually being shown.
+    > 69 |     dispatch(resetCursorStack({ sourceId }));
+         |     ^
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+      72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:69:5
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+    > 72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+         |                            ^
+      73 |       if (result.page.nextCursor === undefined) break;
+      74 |       cursor = result.page.nextCursor;
+      75 |       dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:72:28
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      67 |     // first) and each followed cursor is pushed, so `cursorStack.length` (the page label) and
+      68 |     // Prev/Next's enabled state stay consistent with the page actually being shown.
+    > 69 |     dispatch(resetCursorStack({ sourceId }));
+         |     ^
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+      72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:69:5
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+  console.error
+    An update to DatasetRowGrid inside a test was not wrapped in act(...).
+    
+    When testing, code that causes React state updates should be wrapped into act(...):
+    
+    act(() => {
+      /* fire events that update state */
+    });
+    /* assert on the output */
+    
+    This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+      70 |     let cursor: number | undefined;
+      71 |     for (;;) {
+    > 72 |       const result = await dispatch(fetchDatasetRowsPage({ sourceId, cursor })).unwrap();
+         |                            ^
+      73 |       if (result.page.nextCursor === undefined) break;
+      74 |       cursor = result.page.nextCursor;
+      75 |       dispatchIfSameSession(dispatch, startEpoch, pushCursorStack({ sourceId, cursor }));
+
+      at node_modules/react-dom/cjs/react-dom-client.development.js:20466:19
+      at runWithFiberInDEV (node_modules/react-dom/cjs/react-dom-client.development.js:1048:13)
+      at warnIfUpdatesNotWrappedWithActDEV (node_modules/react-dom/cjs/react-dom-client.development.js:20465:9)
+      at scheduleUpdateOnFiber (node_modules/react-dom/cjs/react-dom-client.development.js:17920:11)
+      at forceStoreRerender (node_modules/react-dom/cjs/react-dom-client.development.js:8644:24)
+      at Object.callback (node_modules/react-dom/cjs/react-dom-client.development.js:8629:11)
+      at node_modules/react-redux/src/utils/Subscription.ts:29:20
+      at defaultNoopBatch (node_modules/react-redux/src/utils/batch.ts:3:3)
+      at Object.notify (node_modules/react-redux/src/utils/Subscription.ts:26:7)
+      at Object.notifyNestedSubs (node_modules/react-redux/src/utils/Subscription.ts:124:15)
+      at handleChangeWrapper (node_modules/react-redux/src/utils/Subscription.ts:129:20)
+      at listener (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:116:69)
+      at node_modules/redux/src/createStore.ts:220:7
+          at Map.forEach (<anonymous>)
+      at Object.dispatch (node_modules/redux/src/createStore.ts:219:15)
+      at dispatch (node_modules/@reduxjs/toolkit/src/autoBatchEnhancer.ts:151:24)
+      at next (node_modules/@reduxjs/toolkit/src/serializableStateInvariantMiddleware.ts:257:22)
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:32:12
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at dispatch (node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:683:13)
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:748:9
+      at node_modules/redux-thunk/dist/cjs/redux-thunk.cjs:30:14
+      at next (node_modules/@reduxjs/toolkit/src/immutableStateInvariantMiddleware.ts:277:34)
+      at next (node_modules/@reduxjs/toolkit/src/actionCreatorInvariantMiddleware.ts:32:12)
+      at dispatch (node_modules/redux/src/applyMiddleware.ts:52:38)
+      at src/features/sources/state/datasetRowsSlice.ts:72:28
+      at node_modules/@reduxjs/toolkit/src/createAsyncThunk.ts:693:27
+
+FAIL src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx (6.461 s)
+  ● DatasetRowGrid: the reload after a saved row fails › closes the form, says the row was added, and posted it once
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      The row was added, but the rows couldn't be reloaded.
+    Received:
+      Failed to add the row.Retry
+
+      66 |     await addRow("two");
+      67 |
+    > 68 |     expect(await screen.findByRole("alert")).toHaveTextContent(ADDED);
+         |                                              ^
+      69 |     await waitFor(() => expect(draft()).not.toBeInTheDocument());
+      70 |     expect(screen.queryByText("Failed to add the row.")).not.toBeInTheDocument();
+      71 |     expect(appendMock).toHaveBeenCalledTimes(1);
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:68:46)
+
+  ● DatasetRowGrid: the reload after a saved row fails › keeps page one and its label when a later page of the reload fails
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      The row was added, but the rows couldn't be reloaded.
+    Received:
+      Failed to add the row.Retry
+
+      84 |     await addRow("three");
+      85 |
+    > 86 |     expect(await screen.findByRole("alert")).toHaveTextContent(ADDED);
+         |                                              ^
+      87 |     expect(screen.getByText("one")).toBeInTheDocument();
+      88 |     expect(screen.getByText("Page 1")).toBeInTheDocument();
+      89 |     expect(appendMock).toHaveBeenCalledTimes(1);
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:86:46)
+
+  ● DatasetRowGrid: the reload after a saved row fails › on an empty dataset, stops claiming it is empty
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      The row was added, but the rows couldn't be reloaded.
+    Received:
+      Failed to add the row.Retry
+
+       98 |     await addRow("first");
+       99 |
+    > 100 |     expect(await screen.findByRole("alert")).toHaveTextContent(ADDED);
+          |                                              ^
+      101 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+      102 |   });
+      103 |
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:100:46)
+
+  ● DatasetRowGrid: the reload after a saved row fails › a Retry that fails again still says the row was added
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"true"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"New row"[39m
+            [33mclass[39m=[32m"dataset-row-grid__draft"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"dataset-row-grid__draft-name"[39m
+              [36m>[39m
+                [0mname[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"dataset-row-grid__editor"[39m
+                [33mid[39m=[32m"dataset-row-grid__draft-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"first"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave row[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      113 |
+      114 |     await waitFor(() => expect(rowsMock).toHaveBeenCalledTimes(3));
+    > 115 |     expect(await screen.findByRole("button", { name: "Retry" })).toBeEnabled();
+          |                         ^
+      116 |     expect(screen.getByRole("alert")).toHaveTextContent(ADDED);
+      117 |   });
+      118 | });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:115:25)
+
+  ● DatasetRowGrid: a change that is refused or fails › says the change was not applied when the current value can't be loaded, until a later re-read works
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-data-grid__frame ui-data-grid__frame--preview ui-data-grid--condensed"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Data grid"[39m
+                [33mclass[39m=[32m"ui-data-grid ui-data-grid--preview ui-data-grid--condensed"[39m
+                [33mrole[39m=[32m"region"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-rowcount[39m=[32m"2"[39m
+                  [33mclass[39m=[32m"ui-data-grid__table"[39m
+                  [33mrole[39m=[32m"grid"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"1"[39m
+                      [33mclass[39m=[32m"ui-data-grid__header-row"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mtitle[39m=[32m"name"[39m
+                      [36m>[39m
+                        [0mname[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"2"[39m
+                      [33mrole[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<td[39m
+                        [33mdata-grid-col-key[39m=[32m"name"[39m
+                        [33mdata-grid-row-id[39m=[32m"r1"[39m
+                        [33mrole[39m=[32m"gridcell"[39m
+                        [33mtabindex[39m=[32m"0"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                        [36m>[39m
+                          [36m<span>[39m
+                            [0mone[0m
+                          [36m</span>[39m
+                        [36m</div>[39m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      128 |     editCell("one", "mine");
+      129 |
+    > 130 |     expect(await screen.findByRole("alert")).toHaveTextContent(CONFLICT);
+          |                         ^
+      131 |     expect(screen.getByText("one")).toBeInTheDocument();
+      132 |
+      133 |     rowsMock.mockResolvedValueOnce(page([row("r1", "theirs")]));
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:130:25)
+
+  ● DatasetRowGrid: adding rows while they can't be loaded › marks Add row disabled and does not open the form until the rows have been loaded
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      170 |     rowsMock.mockRejectedValueOnce(httpError(500));
+      171 |     render();
+    > 172 |     await screen.findByRole("alert");
+          |                  ^
+      173 |
+      174 |     expect(button("Add row")).toHaveAttribute("aria-disabled", "true");
+      175 |     click("Add row");
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:172:18)
+
+  ● DatasetRowGrid: adding rows while they can't be loaded › keeps an open form and its values when a refresh fails
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"true"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"New row"[39m
+            [33mclass[39m=[32m"dataset-row-grid__draft"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"dataset-row-grid__draft-name"[39m
+              [36m>[39m
+                [0mname[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"dataset-row-grid__editor"[39m
+                [33mid[39m=[32m"dataset-row-grid__draft-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m"typed"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave row[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      194 |     click("Refresh");
+      195 |
+    > 196 |     await screen.findByRole("alert");
+          |                  ^
+      197 |     expect(draft()).toBeInTheDocument();
+      198 |     expect(screen.getByDisplayValue("typed")).toBeInTheDocument();
+      199 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.afterChange.test.tsx:196:18)
+
+FAIL src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx
+  ● DatasetSchemaEditor: a failed load › shows an error with Retry instead of loading for good, and Retry shows the fields
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dataset-schema-editor__loading"[39m
+        [36m>[39m
+          [0mLoading schema…[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      57 |     renderWithStore(<DatasetSchemaEditor sourceId="src-1" />);
+      58 |
+    > 59 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+         |                         ^
+      60 |       "Failed to load this dataset's schema.",
+      61 |     );
+      62 |     expect(screen.queryByText("Loading schema…")).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:59:25)
+
+  ● DatasetSchemaEditor: a failed load › asks before a field is removed when the rows couldn't be loaded
+
+    Unable to find an element with the text: Failed to load this dataset's rows.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-schema-editor"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"field-declaration-table"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Field declarations"[39m
+                [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th>[39m
+                      [0mName[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mType[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mRequired[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mDefault[0m
+                    [36m</th>[39m
+                    [36m<th />[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"name"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_0_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 1 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 1"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-name"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"note"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_1_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 2 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 2"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-note"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+              [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add field[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"sr-only"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave schema[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      75 |     renderBoth();
+      76 |     await screen.findByDisplayValue("note");
+    > 77 |     await screen.findByText("Failed to load this dataset's rows.");
+         |                  ^
+      78 |
+      79 |     removeNote();
+      80 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:77:18)
+
+  ● DatasetSchemaEditor: a failed load › asks before a field is removed after a saved row could not be reloaded
+
+    Unable to find an element with the text: The row was added, but the rows couldn't be reloaded.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"inline-error inline-error--banner"[39m
+            [33mrole[39m=[32m"alert"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 9v4"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 17h.01"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"inline-error__message"[39m
+            [36m>[39m
+              [0mFailed to add the row.[0m
+            [36m</span>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"inline-error__retry"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRetry[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"true"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"New row"[39m
+            [33mclass[39m=[32m"dataset-row-grid__draft"[39m
+            [33mrole[39m=[32m"group"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"dataset-row-grid__draft-name"[39m
+              [36m>[39m
+                [0mname[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"dataset-row-grid__editor"[39m
+                [33mid[39m=[32m"dataset-row-grid__draft-name"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-field"[39m
+            [36m>[39m
+              [36m<label[39m
+                [33mfor[39m=[32m"dataset-row-grid__draft-note"[39m
+              [36m>[39m
+                [0mnote[0m
+              [36m</label>[39m
+              [36m<input[39m
+                [33mclass[39m=[32m"dataset-row-grid__editor"[39m
+                [33mid[39m=[32m"dataset-row-grid__draft-note"[39m
+                [33mtype[39m=[32m"text"[39m
+                [33mvalue[39m=[32m""[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__draft-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-disabled[39m=[32m"false"[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mSave row[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"dataset-row-grid__btn--secondary"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mCancel[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-schema-editor"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"field-declaration-table"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Field declarations"[39m
+                [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th>[39m
+                      [0mName[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mType[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mRequired[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mDefault[0m
+                    [36m</th>[39m
+                    [36m<th />[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"name"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_2_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 1 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 1"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-name"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"note"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_3_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 2 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 2"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-note"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+              [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add field[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"sr-only"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave schema[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      93 |     fireEvent.click(screen.getByRole("button", { name: "Add row" }));
+      94 |     fireEvent.click(screen.getByRole("button", { name: "Save row" }));
+    > 95 |     await screen.findByText("The row was added, but the rows couldn't be reloaded.");
+         |                  ^
+      96 |
+      97 |     removeNote();
+      98 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:95:18)
+
+  ● DatasetSchemaEditor: a failed load › a known count keeps its confirmation after a later failed refresh
+
+    Unable to find an element with the text: Failed to load this dataset's rows.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-data-grid__frame ui-data-grid__frame--preview ui-data-grid--condensed"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Data grid"[39m
+                [33mclass[39m=[32m"ui-data-grid ui-data-grid--preview ui-data-grid--condensed"[39m
+                [33mrole[39m=[32m"region"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-rowcount[39m=[32m"2"[39m
+                  [33mclass[39m=[32m"ui-data-grid__table"[39m
+                  [33mrole[39m=[32m"grid"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"1"[39m
+                      [33mclass[39m=[32m"ui-data-grid__header-row"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mtitle[39m=[32m"name"[39m
+                      [36m>[39m
+                        [0mname[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mtitle[39m=[32m"note"[39m
+                      [36m>[39m
+                        [0mnote[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"2"[39m
+                      [33mrole[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<td[39m
+                        [33mdata-grid-col-key[39m=[32m"name"[39m
+                        [33mdata-grid-row-id[39m=[32m"r1"[39m
+                        [33mrole[39m=[32m"gridcell"[39m
+                        [33mtabindex[39m=[32m"0"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                        [36m>[39m
+                          [36m<span>[39m
+                            [0mone[0m
+                          [36m</span>[39m
+                        [36m</div>[39m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-grid-col-key[39m=[32m"note"[39m
+                        [33mdata-grid-row-id[39m=[32m"r1"[39m
+                        [33mrole[39m=[32m"gridcell"[39m
+                        [33mtabindex[39m=[32m"-1"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                        [36m>[39m
+                          [36m<span>[39m
+                            [0m—[0m
+                          [36m</span>[39m
+                        [36m</div>[39m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-schema-editor"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"field-declaration-table"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"Field declarations"[39m
+                [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th>[39m
+                      [0mName[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mType[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mRequired[0m
+                    [36m</th>[39m
+                    [36m<th>[39m
+                      [0mDefault[0m
+                    [36m</th>[39m
+                    [36m<th />[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"name"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_4_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 1 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 1 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 1 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 1"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-name"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 name"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"field_name"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m"note"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"ui-select"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-controls[39m=[32m"_r_5_-listbox"[39m
+                          [33maria-expanded[39m=[32m"false"[39m
+                          [33maria-haspopup[39m=[32m"listbox"[39m
+                          [33maria-label[39m=[32m"Field 2 type"[39m
+                          [33mclass[39m=[32m"ui-select__trigger"[39m
+                          [33mrole[39m=[32m"combobox"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<span[39m
+                            [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                          [36m>[39m
+                            [0mstring[0m
+                          [36m</span>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 required"[39m
+                        [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                        [33mtype[39m=[32m"checkbox"[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<input[39m
+                        [33maria-label[39m=[32m"Field 2 default value"[39m
+                        [33mclass[39m=[32m"ui-input"[39m
+                        [33mplaceholder[39m=[32m"(none)"[39m
+                        [33mtype[39m=[32m"text"[39m
+                        [33mvalue[39m=[32m""[39m
+                      [36m/>[39m
+                    [36m</td>[39m
+                    [36m<td>[39m
+                      [36m<div[39m
+                        [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                      [36m>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 up"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 19V5"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Move field 2 down"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdisabled[39m=[32m""[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M12 5v14"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                        [36m<button[39m
+                          [33maria-label[39m=[32m"Remove field 2"[39m
+                          [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                          [33mdata-field-remove-for[39m=[32m"existing-note"[39m
+                          [33mtype[39m=[32m"button"[39m
+                        [36m>[39m
+                          [36m<svg[39m
+                            [33maria-hidden[39m=[32m"true"[39m
+                            [33mclass[39m=[32m"lucide lucide-x"[39m
+                            [33mfill[39m=[32m"none"[39m
+                            [33mheight[39m=[32m"14"[39m
+                            [33mstroke[39m=[32m"currentColor"[39m
+                            [33mstroke-linecap[39m=[32m"round"[39m
+                            [33mstroke-linejoin[39m=[32m"round"[39m
+                            [33mstroke-width[39m=[32m"2"[39m
+                            [33mviewBox[39m=[32m"0 0 24 24"[39m
+                            [33mwidth[39m=[32m"14"[39m
+                            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                          [36m>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"M18 6 6 18"[39m
+                            [36m/>[39m
+                            [36m<path[39m
+                              [33md[39m=[32m"m6 6 12 12"[39m
+                            [36m/>[39m
+                          [36m</svg>[39m
+                        [36m</button>[39m
+                      [36m</div>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+              [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m+ Add field[0m
+            [36m</button>[39m
+            [36m<span[39m
+              [33maria-live[39m=[32m"polite"[39m
+              [33mclass[39m=[32m"sr-only"[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m/>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mSave schema[0m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      107 |     rowsMock.mockRejectedValueOnce(httpError(500));
+      108 |     fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
+    > 109 |     await screen.findByText("Failed to load this dataset's rows.");
+          |                  ^
+      110 |
+      111 |     removeNote();
+      112 |
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetSchemaEditor.loadError.test.tsx:109:18)
+
+FAIL src/features/sources/ui/DatasetRowGrid.loadError.test.tsx (12.854 s)
+  ● DatasetRowGrid: a failed first load › says the rows couldn't be loaded, offers Retry, and does not claim the dataset is empty
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      36 |     renderWithStore(grid());
+      37 |
+    > 38 |     expect(await screen.findByRole("alert")).toHaveTextContent(ROWS_FAILED);
+         |                         ^
+      39 |     expect(screen.getByRole("alert")).not.toHaveTextContent("Internal server error");
+      40 |     expect(retryButton()).toBeEnabled();
+      41 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:38:25)
+
+  ● DatasetRowGrid: a failed first load › shows the rows after a successful Retry and moves focus to the grid
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      48 |     renderWithStore(grid());
+      49 |
+    > 50 |     fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+         |                                  ^
+      51 |
+      52 |     expect(await screen.findByText("Alice")).toBeInTheDocument();
+      53 |     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:50:34)
+
+  ● DatasetRowGrid: a failed first load › keeps the banner, marked as retrying, while a Retry runs, and keeps it when that fails too
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      61 |     renderWithStore(grid());
+      62 |
+    > 63 |     fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+         |                                  ^
+      64 |     expect(screen.getByRole("button", { name: "Retrying…" })).toBeDisabled();
+      65 |     expect(screen.getByRole("alert")).toHaveTextContent(ROWS_FAILED);
+      66 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:63:34)
+
+  ● DatasetRowGrid: a failed first load › does not take focus from where the user moved it while the Retry ran
+
+    Unable to find role="button" and name "Retry"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<input[39m
+          [33maria-label[39m=[32m"elsewhere"[39m
+        [36m/>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dataset-row-grid__loading"[39m
+        [36m>[39m
+          [0mLoading…[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      84 |     );
+      85 |
+    > 86 |     fireEvent.click(await screen.findByRole("button", { name: "Retry" }));
+         |                                  ^
+      87 |     screen.getByLabelText("elsewhere").focus();
+      88 |     await act(async () => second.resolve(page([row("r1", "Alice")])));
+      89 |     await screen.findByText("Alice");
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:86:34)
+
+  ● DatasetRowGrid: a failed first load › a 403 has its own text and no Retry
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      103 |     renderWithStore(grid());
+      104 |
+    > 105 |     expect(await screen.findByRole("alert")).toHaveTextContent(text);
+          |                         ^
+      106 |     expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+      107 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+      108 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:105:25
+
+  ● DatasetRowGrid: a failed first load › a 404 has its own text and no Retry
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dataset-row-grid__loading"[39m
+        [36m>[39m
+          [0mLoading…[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      103 |     renderWithStore(grid());
+      104 |
+    > 105 |     expect(await screen.findByRole("alert")).toHaveTextContent(text);
+          |                         ^
+      106 |     expect(screen.queryByRole("button", { name: "Retry" })).not.toBeInTheDocument();
+      107 |     expect(screen.queryByText(EMPTY_TEXT)).not.toBeInTheDocument();
+      108 |   });
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:105:25
+
+  ● DatasetRowGrid: a failed schema load › shows an error with Retry, not a permanent loading message, and Retry shows the rows
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dataset-row-grid__loading"[39m
+        [36m>[39m
+          [0mLoading…[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      123 |     renderWithStore(grid());
+      124 |
+    > 125 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+          |                         ^
+      126 |       "Failed to load this dataset's schema, so its rows can't be shown.",
+      127 |     );
+      128 |     expect(screen.queryByText("Loading…")).not.toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:125:25)
+
+  ● DatasetRowGrid: a failed schema load › with a schema already held, shows the schema error and Loading, never the empty message, until the rows answer
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mopen[0m
+        [36m</button>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"dataset-row-grid__loading"[39m
+        [36m>[39m
+          [0mLoading…[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      169 |     fireEvent.click(screen.getByRole("button", { name: "open" }));
+      170 |
+    > 171 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+          |                         ^
+      172 |       "Failed to load this dataset's schema.",
+      173 |     );
+      174 |     expect(screen.getByText("Loading…")).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:171:25)
+
+  ● DatasetRowGrid: a failed schema load › on an empty dataset whose schema refresh fails, keeps the empty message under the schema error
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"ui-data-grid__empty"[39m
+            [36m>[39m
+              [0mThis dataset has no rows yet.[0m
+            [36m</p>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      184 |     fireEvent.click(screen.getByRole("button", { name: "Refresh" }));
+      185 |
+    > 186 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+          |                         ^
+      187 |       "Failed to load this dataset's schema.",
+      188 |     );
+      189 |     expect(await screen.findByText(EMPTY_TEXT)).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.loadError.test.tsx:186:25)
+
+FAIL src/features/sources/ui/SourceDetailPanel.datasetSwitch.test.tsx
+  ● SourceDetailPanel: from one dataset to another › shows and saves the fields of the dataset that is open
+
+    Unable to find an element with the display value: beta.
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mopen b[0m
+        [36m</button>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"source-detail-panel"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"source-detail-panel__header"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__title-row"[39m
+            [36m>[39m
+              [36m<h3[39m
+                [33mclass[39m=[32m"source-detail-panel__name"[39m
+                [33mtitle[39m=[32m"ds-b"[39m
+              [36m>[39m
+                [0mds-b[0m
+              [36m</h3>[39m
+              [36m<button[39m
+                [33maria-label[39m=[32m"Rename ds-b"[39m
+                [33mclass[39m=[32m"source-detail-panel__rename-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"lucide lucide-pencil"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"14"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"14"[39m
+                  [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m15 5 4 4"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"source-detail-panel__type"[39m
+              [36m>[39m
+                [0mStatic[0m
+              [36m</span>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema not available"[39m
+            [33mclass[39m=[32m"source-detail-panel__empty-schema"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema not available[0m
+            [36m</h4>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-text"[39m
+            [36m>[39m
+              [0mThe inferred schema for this source is missing. Refresh the source to re-infer it.[0m
+            [36m</p>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"source-detail-panel__empty-schema-actions"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__preview-btn"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mRefresh source[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"source-detail-panel__delete-btn"[39m
+                [33mtitle[39m=[32m"Delete this source so you can re-upload it."[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mDelete and re-upload[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Schema"[39m
+            [33mclass[39m=[32m"source-detail-panel__schema-edit"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mSchema[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-schema-editor"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"field-declaration-table"[39m
+              [36m>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"field-declaration-table__scroll"[39m
+                [36m>[39m
+                  [36m<table[39m
+                    [33maria-label[39m=[32m"Field declarations"[39m
+                    [33mclass[39m=[32m"add-source-modal__fields-table"[39m
+                  [36m>[39m
+                    [36m<thead>[39m
+                      [36m<tr>[39m
+                        [36m<th>[39m
+                          [0mName[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mType[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mRequired[0m
+                        [36m</th>[39m
+                        [36m<th>[39m
+                          [0mDefault[0m
+                        [36m</th>[39m
+                        [36m<th />[39m
+                      [36m</tr>[39m
+                    [36m</thead>[39m
+                    [36m<tbody>[39m
+                      [36m<tr>[39m
+                        [36m<td>[39m
+                          [36m<input[39m
+                            [33maria-label[39m=[32m"Field 1 name"[39m
+                            [33mclass[39m=[32m"ui-input"[39m
+                            [33mplaceholder[39m=[32m"field_name"[39m
+                            [33mtype[39m=[32m"text"[39m
+                            [33mvalue[39m=[32m"alpha"[39m
+                          [36m/>[39m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [36m<div[39m
+                            [33mclass[39m=[32m"ui-select"[39m
+                          [36m>[39m
+                            [36m<button[39m
+                              [33maria-controls[39m=[32m"_r_1_-listbox"[39m
+                              [33maria-expanded[39m=[32m"false"[39m
+                              [33maria-haspopup[39m=[32m"listbox"[39m
+                              [33maria-label[39m=[32m"Field 1 type"[39m
+                              [33mclass[39m=[32m"ui-select__trigger"[39m
+                              [33mrole[39m=[32m"combobox"[39m
+                              [33mtype[39m=[32m"button"[39m
+                            [36m>[39m
+                              [36m<span[39m
+                                [33mclass[39m=[32m"ui-select__trigger-label"[39m
+                              [36m>[39m
+                                [0mstring[0m
+                              [36m</span>[39m
+                              [36m<svg[39m
+                                [33maria-hidden[39m=[32m"true"[39m
+                                [33mclass[39m=[32m"lucide lucide-chevron-down ui-select__chevron"[39m
+                                [33mfill[39m=[32m"none"[39m
+                                [33mheight[39m=[32m"14"[39m
+                                [33mstroke[39m=[32m"currentColor"[39m
+                                [33mstroke-linecap[39m=[32m"round"[39m
+                                [33mstroke-linejoin[39m=[32m"round"[39m
+                                [33mstroke-width[39m=[32m"2"[39m
+                                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                                [33mwidth[39m=[32m"14"[39m
+                                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                              [36m>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                                [36m/>[39m
+                              [36m</svg>[39m
+                            [36m</button>[39m
+                          [36m</div>[39m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [36m<input[39m
+                            [33maria-label[39m=[32m"Field 1 required"[39m
+                            [33mclass[39m=[32m"field-declaration-table__checkbox"[39m
+                            [33mtype[39m=[32m"checkbox"[39m
+                          [36m/>[39m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [36m<input[39m
+                            [33maria-label[39m=[32m"Field 1 default value"[39m
+                            [33mclass[39m=[32m"ui-input"[39m
+                            [33mplaceholder[39m=[32m"(none)"[39m
+                            [33mtype[39m=[32m"text"[39m
+                            [33mvalue[39m=[32m""[39m
+                          [36m/>[39m
+                        [36m</td>[39m
+                        [36m<td>[39m
+                          [36m<div[39m
+                            [33mclass[39m=[32m"field-declaration-table__actions"[39m
+                          [36m>[39m
+                            [36m<button[39m
+                              [33maria-label[39m=[32m"Move field 1 up"[39m
+                              [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                              [33mdisabled[39m=[32m""[39m
+                              [33mtype[39m=[32m"button"[39m
+                            [36m>[39m
+                              [36m<svg[39m
+                                [33maria-hidden[39m=[32m"true"[39m
+                                [33mclass[39m=[32m"lucide lucide-arrow-up"[39m
+                                [33mfill[39m=[32m"none"[39m
+                                [33mheight[39m=[32m"14"[39m
+                                [33mstroke[39m=[32m"currentColor"[39m
+                                [33mstroke-linecap[39m=[32m"round"[39m
+                                [33mstroke-linejoin[39m=[32m"round"[39m
+                                [33mstroke-width[39m=[32m"2"[39m
+                                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                                [33mwidth[39m=[32m"14"[39m
+                                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                              [36m>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"m5 12 7-7 7 7"[39m
+                                [36m/>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"M12 19V5"[39m
+                                [36m/>[39m
+                              [36m</svg>[39m
+                            [36m</button>[39m
+                            [36m<button[39m
+                              [33maria-label[39m=[32m"Move field 1 down"[39m
+                              [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                              [33mdisabled[39m=[32m""[39m
+                              [33mtype[39m=[32m"button"[39m
+                            [36m>[39m
+                              [36m<svg[39m
+                                [33maria-hidden[39m=[32m"true"[39m
+                                [33mclass[39m=[32m"lucide lucide-arrow-down"[39m
+                                [33mfill[39m=[32m"none"[39m
+                                [33mheight[39m=[32m"14"[39m
+                                [33mstroke[39m=[32m"currentColor"[39m
+                                [33mstroke-linecap[39m=[32m"round"[39m
+                                [33mstroke-linejoin[39m=[32m"round"[39m
+                                [33mstroke-width[39m=[32m"2"[39m
+                                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                                [33mwidth[39m=[32m"14"[39m
+                                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                              [36m>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"M12 5v14"[39m
+                                [36m/>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"m19 12-7 7-7-7"[39m
+                                [36m/>[39m
+                              [36m</svg>[39m
+                            [36m</button>[39m
+                            [36m<button[39m
+                              [33maria-label[39m=[32m"Remove field 1"[39m
+                              [33mclass[39m=[32m"add-source-modal__action-link"[39m
+                              [33mdata-field-remove-for[39m=[32m"existing-alpha"[39m
+                              [33mtype[39m=[32m"button"[39m
+                            [36m>[39m
+                              [36m<svg[39m
+                                [33maria-hidden[39m=[32m"true"[39m
+                                [33mclass[39m=[32m"lucide lucide-x"[39m
+                                [33mfill[39m=[32m"none"[39m
+                                [33mheight[39m=[32m"14"[39m
+                                [33mstroke[39m=[32m"currentColor"[39m
+                                [33mstroke-linecap[39m=[32m"round"[39m
+                                [33mstroke-linejoin[39m=[32m"round"[39m
+                                [33mstroke-width[39m=[32m"2"[39m
+                                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                                [33mwidth[39m=[32m"14"[39m
+                                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+                              [36m>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"M18 6 6 18"[39m
+                                [36m/>[39m
+                                [36m<path[39m
+                                  [33md[39m=[32m"m6 6 12 12"[39m
+                                [36m/>[39m
+                              [36m</svg>[39m
+                            [36m</button>[39m
+                          [36m</div>[39m
+                        [36m</td>[39m
+                      [36m</tr>[39m
+                    [36m</tbody>[39m
+                  [36m</table>[39m
+                [36m</div>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--secondary add-source-modal__btn--align-start"[39m
+                  [33mid[39m=[32m"dataset-schema-edit-add-field"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m+ Add field[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33maria-live[39m=[32m"polite"[39m
+                  [33mclass[39m=[32m"sr-only"[39m
+                  [33mrole[39m=[32m"status"[39m
+                [36m/>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"dataset-schema-editor__actions"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"add-source-modal__btn add-source-modal__btn--primary"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mSave schema[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Rows"[39m
+            [33mclass[39m=[32m"source-detail-panel__rows"[39m
+          [36m>[39m
+            [36m<h4[39m
+              [33mclass[39m=[32m"eyebrow source-detail-panel__section-title"[39m
+            [36m>[39m
+              [0mRows[0m
+            [36m</h4>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-disabled[39m=[32m"false"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mAdd row[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mRefresh[0m
+                [36m</button>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mdisabled[39m=[32m""[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mPrev[0m
+                  [36m</button>[39m
+                  [36m<span>[39m
+                    [0mPage [0m
+                    [0m1[0m
+                  [36m</span>[39m
+                  [36m<button[39m
+                    [33mdisabled[39m=[32m""[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0mNext[0m
+                  [36m</button>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+              [36m<div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"ui-data-grid__frame ui-data-grid__frame--preview ui-data-grid--condensed"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33maria-label[39m=[32m"Data grid"[39m
+                    [33mclass[39m=[32m"ui-data-grid ui-data-grid--preview ui-data-grid--condensed"[39m
+                    [33mrole[39m=[32m"region"[39m
+                  [36m>[39m
+                    [36m<table[39m
+                      [33maria-rowcount[39m=[32m"2"[39m
+                      [33mclass[39m=[32m"ui-data-grid__table"[39m
+                      [33mrole[39m=[32m"grid"[39m
+                    [36m>[39m
+                      [36m<thead>[39m
+                        [36m<tr[39m
+                          [33maria-rowindex[39m=[32m"1"[39m
+                          [33mclass[39m=[32m"ui-data-grid__header-row"[39m
+                        [36m>[39m
+                          [36m<th[39m
+                            [33mtitle[39m=[32m"beta"[39m
+                          [36m>[39m
+                            [0mbeta[0m
+                          [36m</th>[39m
+                        [36m</tr>[39m
+                      [36m</thead>[39m
+                      [36m<tbody>[39m
+                        [36m<tr[39m
+                          [33maria-rowindex[39m=[32m"2"[39m
+                          [33mrole[39m=[32m"row"[39m
+                        [36m>[39m
+                          [36m<td[39m
+                            [33mdata-grid-col-key[39m=[32m"beta"[39m
+                            [33mdata-grid-row-id[39m=[32m"ds-b-r"[39m
+                            [33mrole[39m=[32m"gridcell"[39m
+                            [33mtabindex[39m=[32m"0"[39m
+                          [36m>[39m
+                            [36m<div[39m
+                              [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                            [36m>[39m
+                              [36m<span>[39m
+                                [0mrow of ds-b[0m
+                              [36m</span>[39m
+                            [36m</div>[39m
+                          [36m</td>[39m
+                        [36m</tr>[39m
+                      [36m</tbody>[39m
+                    [36m</table>[39m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      70 |     fireEvent.click(screen.getByRole("button", { name: "open b" }));
+      71 |
+    > 72 |     expect(await screen.findByDisplayValue("beta")).toBeInTheDocument();
+         |                         ^
+      73 |     expect(screen.queryByDisplayValue("alpha")).not.toBeInTheDocument();
+      74 |     fireEvent.click(screen.getByRole("button", { name: "Save schema" }));
+      75 |     await waitFor(() => expect(updateMock).toHaveBeenCalledTimes(1));
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.datasetSwitch.test.tsx:72:25)
+
+  ● SourceDetailPanel: from one dataset to another › carries no open form over
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <div aria-label="New row" class="dataset-row-grid__draft" role="group"><div class="dataset-row-grid__draft-field"><label for="dataset-row-grid__draft-beta">beta</label><input class="dataset-row-grid__editor" id="dataset-row-grid__draft-beta" type="text" value="" /></div><div class="dataset-row-grid__draft-actions"><button aria-disabled="false" class="dataset-row-grid__btn--secondary" type="button">Save row</button><button class="dataset-row-grid__btn--secondary" type="button">Cancel</button></div></div> instead
+
+      87 |
+      88 |     expect(await screen.findByText("row of ds-b")).toBeInTheDocument();
+    > 89 |     expect(screen.queryByRole("group", { name: "New row" })).not.toBeInTheDocument();
+         |                                                                  ^
+      90 |   });
+      91 |
+      92 |   it("guard: a request of the first dataset that fails late shows no error on the second", async () => {
+
+      at Object.<anonymous> (src/features/sources/ui/SourceDetailPanel.datasetSwitch.test.tsx:89:66)
+
+FAIL src/features/sources/state/datasetRowsLoadError.test.ts
+  ● Test suite failed to run
+
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m11[0m:[93m10[0m - [91merror[0m[90m TS2305: [0mModule '"./datasetRowsShared"' has no exported member 'datasetLoadErrorText'.
+
+    [7m11[0m import { datasetLoadErrorText, type DatasetLoadError } from "./datasetRowsShared";
+    [7m  [0m [91m         ~~~~~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m11[0m:[93m37[0m - [91merror[0m[90m TS2305: [0mModule '"./datasetRowsShared"' has no exported member 'DatasetLoadError'.
+
+    [7m11[0m import { datasetLoadErrorText, type DatasetLoadError } from "./datasetRowsShared";
+    [7m  [0m [91m                                    ~~~~~~~~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m49[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsLoaded' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m49[0m     expect(source().rowsLoaded).toBe(false);
+    [7m  [0m [91m                    ~~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m50[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m50[0m     expect(source().rowsError).toEqual({ kind: "error", reason: null, during: "load" });
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m54[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsLoaded' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m54[0m     expect(source().rowsLoaded).toBe(true);
+    [7m  [0m [91m                    ~~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m55[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m55[0m     expect(source().rowsError).toBeNull();
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m61[0m:[93m59[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'during' does not exist in type '{ sourceId: string; cursor?: number | undefined; }'.
+
+    [7m61[0m     await store.dispatch(fetchDatasetRowsPage({ sourceId, during: "next" }));
+    [7m  [0m [91m                                                          ~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m62[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m62[0m     expect(source().rowsError).toEqual({
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m70[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m70[0m     expect(source().rowsError?.reason).toBeNull();
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m74[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m74[0m     expect(source().rowsError?.reason).toBeNull();
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m88[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m88[0m     expect(source().rowsError).toBeNull();
+    [7m  [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m103[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'schemaError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m103[0m     expect(source().schemaError).toBeNull();
+    [7m   [0m [91m                    ~~~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m116[0m:[93m82[0m - [91merror[0m[90m TS2353: [0mObject literal may only specify known properties, and 'during' does not exist in type '{ sourceId: string; cursor?: number | undefined; }'.
+
+    [7m116[0m       const pending = store.dispatch(fetchDatasetRowsPage({ sourceId, cursor: 1, during: "next" }));
+    [7m   [0m [91m                                                                                 ~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m124[0m:[93m23[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m124[0m       expect(source().rowsError?.during).toBe("next");
+    [7m   [0m [91m                      ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m133[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m133[0m     expect(source().rowsError).toEqual({
+    [7m   [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m142[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m142[0m     expect(source().rowsError?.rowId).toBe("r1");
+    [7m   [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m146[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m146[0m     expect(source().rowsError).toBeNull();
+    [7m   [0m [91m                    ~~~~~~~~~[0m
+    [96msrc/features/sources/state/datasetRowsLoadError.test.ts[0m:[93m169[0m:[93m21[0m - [91merror[0m[90m TS2339: [0mProperty 'rowsError' does not exist on type 'DatasetRowsSourceState'.
+
+    [7m169[0m     expect(source().rowsError?.during).toBe("after-add");
+    [7m   [0m [91m                    ~~~~~~~~~[0m
+
+FAIL src/features/sources/ui/DatasetRowGrid.pageError.test.tsx
+  ● DatasetRowGrid: a failure with rows on screen › Next fails: rows and page stay, and Retry requests the next page
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Failed to load the next page.
+    Received:
+      Request failed with status code 500Retry
+
+      40 |     click("Next");
+      41 |
+    > 42 |     expect(await screen.findByRole("alert")).toHaveTextContent("Failed to load the next page.");
+         |                                              ^
+      43 |     expect(screen.getByText("one")).toBeInTheDocument();
+      44 |     expect(screen.getByText("Page 1")).toBeInTheDocument();
+      45 |     expect(screen.getAllByRole("alert")).toHaveLength(1);
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:42:46)
+
+  ● DatasetRowGrid: a failure with rows on screen › Prev fails: rows and page stay, and Retry requests the previous page
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Failed to load the previous page.
+    Received:
+      Request failed with status code 500Retry
+
+      63 |     click("Prev");
+      64 |
+    > 65 |     expect(await screen.findByRole("alert")).toHaveTextContent("Failed to load the previous page.");
+         |                                              ^
+      66 |     expect(screen.getByText("two")).toBeInTheDocument();
+      67 |     expect(screen.getByText("Page 2")).toBeInTheDocument();
+      68 |
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:65:46)
+
+  ● DatasetRowGrid: a failure with rows on screen › Refresh fails: the rows stay, the failure is said, and Retry clears it
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-data-grid__frame ui-data-grid__frame--preview ui-data-grid--condensed"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Data grid"[39m
+                [33mclass[39m=[32m"ui-data-grid ui-data-grid--preview ui-data-grid--condensed"[39m
+                [33mrole[39m=[32m"region"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-rowcount[39m=[32m"2"[39m
+                  [33mclass[39m=[32m"ui-data-grid__table"[39m
+                  [33mrole[39m=[32m"grid"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"1"[39m
+                      [33mclass[39m=[32m"ui-data-grid__header-row"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mtitle[39m=[32m"name"[39m
+                      [36m>[39m
+                        [0mname[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"2"[39m
+                      [33mrole[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<td[39m
+                        [33mdata-grid-col-key[39m=[32m"name"[39m
+                        [33mdata-grid-row-id[39m=[32m"r1"[39m
+                        [33mrole[39m=[32m"gridcell"[39m
+                        [33mtabindex[39m=[32m"0"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                        [36m>[39m
+                          [36m<span>[39m
+                            [0mone[0m
+                          [36m</span>[39m
+                        [36m</div>[39m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+      80 |     click("Refresh");
+      81 |
+    > 82 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+         |                         ^
+      83 |       "Failed to load this dataset's rows.",
+      84 |     );
+      85 |     expect(screen.getByText("one")).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:82:25)
+
+  ● DatasetRowGrid: a failure with rows on screen › a Refresh where only the schema request fails does not say the rows can't be shown
+
+    Unable to find role="alert"
+
+    Ignored nodes: comments, script, style
+    [36m<body>[39m
+      [36m<div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"dataset-row-grid"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"dataset-row-grid__toolbar"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-disabled[39m=[32m"false"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mAdd row[0m
+            [36m</button>[39m
+            [36m<button[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mRefresh[0m
+            [36m</button>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"dataset-row-grid__pager"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrev[0m
+              [36m</button>[39m
+              [36m<span>[39m
+                [0mPage [0m
+                [0m1[0m
+              [36m</span>[39m
+              [36m<button[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"ui-data-grid__frame ui-data-grid__frame--preview ui-data-grid--condensed"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"Data grid"[39m
+                [33mclass[39m=[32m"ui-data-grid ui-data-grid--preview ui-data-grid--condensed"[39m
+                [33mrole[39m=[32m"region"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-rowcount[39m=[32m"2"[39m
+                  [33mclass[39m=[32m"ui-data-grid__table"[39m
+                  [33mrole[39m=[32m"grid"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"1"[39m
+                      [33mclass[39m=[32m"ui-data-grid__header-row"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mtitle[39m=[32m"name"[39m
+                      [36m>[39m
+                        [0mname[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr[39m
+                      [33maria-rowindex[39m=[32m"2"[39m
+                      [33mrole[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<td[39m
+                        [33mdata-grid-col-key[39m=[32m"name"[39m
+                        [33mdata-grid-row-id[39m=[32m"r1"[39m
+                        [33mrole[39m=[32m"gridcell"[39m
+                        [33mtabindex[39m=[32m"0"[39m
+                      [36m>[39m
+                        [36m<div[39m
+                          [33mclass[39m=[32m"dataset-row-grid__cell"[39m
+                        [36m>[39m
+                          [36m<span>[39m
+                            [0mone[0m
+                          [36m</span>[39m
+                        [36m</div>[39m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</body>[39m
+
+       98 |     click("Refresh");
+       99 |
+    > 100 |     const alert = await screen.findByRole("alert");
+          |                                ^
+      101 |     expect(alert).toHaveTextContent("Failed to load this dataset's schema.");
+      102 |     expect(alert).not.toHaveTextContent("can't be shown");
+      103 |     expect(screen.getByText("one")).toBeInTheDocument();
+
+      at waitForWrapper (node_modules/@testing-library/dom/dist/wait-for.js:163:27)
+      at node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:100:32)
+
+  ● DatasetRowGrid: a failure with rows on screen › a 4xx answer's reason is added to the text
+
+    expect(element).toHaveTextContent()
+
+    Expected element to have text content:
+      Failed to load the next page: Too many requests
+    Received:
+      Request failed with status code 429Retry
+
+      109 |     click("Next");
+      110 |
+    > 111 |     expect(await screen.findByRole("alert")).toHaveTextContent(
+          |                                              ^
+      112 |       "Failed to load the next page: Too many requests",
+      113 |     );
+      114 |   });
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:111:46)
+
+  ● DatasetRowGrid: a failure with rows on screen › an older request that fails after a newer one succeeded shows no error
+
+    expect(element).not.toBeInTheDocument()
+
+    expected document not to contain element, found <div class="inline-error inline-error--banner" role="alert"><svg aria-hidden="true" class="lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert inline-error__icon" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><span class="inline-error__message">Request failed with status code 500</span><button class="inline-error__retry" type="button">Retry</button></div> instead
+
+      125 |     await act(async () => older.reject(httpError(500)));
+      126 |
+    > 127 |     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+          |                                             ^
+      128 |     expect(screen.getByText("newer")).toBeInTheDocument();
+      129 |   });
+      130 |
+
+      at Object.<anonymous> (src/features/sources/ui/DatasetRowGrid.pageError.test.tsx:127:45)
+
+Test Suites: 6 failed, 1 passed, 7 total
+Tests:       28 failed, 7 passed, 35 total
+Snapshots:   0 total
+Time:        14.877 s
+Ran all test suites matching (DatasetRowGrid\.(loadError|pageError|afterChange|session)|DatasetSchemaEditor\.loadError|datasetSwitch|datasetRowsLoadError).
