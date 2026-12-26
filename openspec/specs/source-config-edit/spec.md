@@ -1,7 +1,7 @@
 # source-config-edit Specification
 
 ## Purpose
-Lets the owner of an existing REST or SQL data source change its read settings and request fields in place,
+Lets the owner of an existing REST or SQL data source change its read settings and request fields in place (and of a webhook source, its sync mode),
 validated exactly like create, without deleting and recreating the source.
 
 ## Requirements
@@ -52,7 +52,9 @@ including pagination, rate-limit, row-cap and body-limit ranges, the body-on-GET
 guard. A failure SHALL be a `400` whose message names the field, SHALL write nothing, and SHALL NOT clamp any value.
 A key that exists but is fixed after create (`connectorId`, `url`, `auth`, `dialect`, `host`, `port`, `database`, `user`,
 `password`) SHALL be a `400` naming it; any other unknown key SHALL be a `400` naming it. `config` on a source type other
-than `rest_api` or `sql` SHALL be a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
+than `rest_api`, `sql` or `webhook` SHALL be a `400`. On a `webhook` source the one accepted `config` is `{syncMode}` (see
+`incremental-source-sync`): a `config` without `syncMode` is a `400`; one with it is a `403 FEATURE_OFF` while `webhookSource` is
+off for the caller; otherwise any other key beside it, or a value other than `replace` or `incremental`, is a `400`. `null` on `endpoint`, `method` or `query` SHALL be a `400` naming the field.
 For a source on a Google Sheets connector the merged `parameters` SHALL also be validated as create validates them
 (only when the patch names `parameters` or a derived field), and the googleSheets flag SHALL be checked after the rules above and before that parameter validation: while it
 is off for the caller every config edit of such a source that passes the rules above is a `403 FEATURE_OFF` that writes
@@ -88,6 +90,12 @@ nothing and derives nothing.
 
 - **WHEN** the owner patches a REST source with `config: {}`
 - **THEN** the response is `400`, and nothing is written
+
+#### Scenario: A webhook source's sync mode is editable and nothing else is
+
+- **WHEN** the owner, with `webhookSource` on, patches a webhook source with `config: {syncMode: "incremental"}`, then with
+  `config: {rootSelector: "a"}`
+- **THEN** the first is `200` and stores the mode, and the second is `400` and writes nothing
 
 #### Scenario: A stored limit over a lowered ceiling blocks a config edit but not a rename
 

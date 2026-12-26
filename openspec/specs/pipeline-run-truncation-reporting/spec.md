@@ -1,7 +1,7 @@
 # pipeline-run-truncation-reporting Specification
 
 ## Purpose
-Defines how a pipeline run detects that its source read was capped by the run row limit, and what every caller-facing surface — the run-result API body, the MCP `run_pipeline` tool, the pipeline detail UI, and REST source creation — must report so that a truncated result is never mistaken for a complete one.
+Defines how a pipeline run detects that its source read was capped by the run row limit or covers only the newest rows of a source that dropped older ones, and what every caller-facing surface — the run-result API body, the MCP `run_pipeline` tool, the pipeline detail UI, and REST source creation — must report so that a truncated result is never mistaken for a complete one.
 
 ## Requirements
 
@@ -11,6 +11,10 @@ object bounds of a multi-object read ("Objects left out of a multi-object read a
 is a memory bound and remains in force: the default is 1000, and a source may set its own `rowCap` only within the hard
 ceiling defined by the `source-read-limits` capability. Raising a cap changes where truncation happens, never whether
 it is reported.
+
+A run that reads a webhook source in `incremental` mode which had dropped older rows (see `incremental-source-sync`) SHALL also report
+partial data, although it read every row the source holds: `sourceTruncated` SHALL be true and `truncatedReads` SHALL hold an entry for
+that source carrying `olderRowsDropped`, the number of rows dropped, and no available total.
 
 A run that was truncated SHALL be distinguishable from a run that was not, at every surface listed in this capability, without the caller inspecting row counts and inferring.
 
@@ -23,8 +27,13 @@ A run that was truncated SHALL be distinguishable from a run that was not, at ev
 - **THEN** the run result reports `sourceTruncated: true`, `sourceAvailableRowCount: 3303`, and `sourceRowCount: 1000`
 
 #### Scenario: A source smaller than the cap reports no truncation
-- **WHEN** a pipeline runs over a source containing 250 rows, all of which are read
+- **WHEN** a pipeline runs over a source containing 250 rows, all of which are read, and that has dropped no older rows
 - **THEN** the run result reports `sourceTruncated: false` and omits `truncationNotice`
+
+#### Scenario: A source that dropped older rows reports partial data
+- **WHEN** a pipeline runs over a webhook source that holds 250 rows and has dropped 5 older ones
+- **THEN** the run result reports `sourceTruncated: true`, `sourceRowCount: 250`, no `sourceAvailableRowCount`, and a `truncatedReads`
+  entry for that source with `olderRowsDropped: 5`
 
 #### Scenario: A source exactly at the cap is not reported as truncated
 - **WHEN** a pipeline runs over a source containing exactly as many rows as its effective row cap
@@ -62,7 +71,9 @@ A connector SHALL report an available-row count only when that count was actuall
 - **THEN** the run reports `sourceTruncated: false` and no available-row count — the engine applies no run row cap to these kinds
 
 ### Requirement: The truncation notice states the consequence, not just the fact
-When a run was truncated, the run result SHALL carry a human- and agent-readable `truncationNotice` composed server-side. The notice SHALL state how many rows were read, SHALL state the available total when one was measured, SHALL explicitly say the total is not known when none was measured, and SHALL state that results derived from the run describe only the partial population.
+When a run was truncated, the run result SHALL carry a human- and agent-readable `truncationNotice` composed server-side. The notice SHALL state how many rows were read, SHALL state the available total when one was measured, SHALL explicitly say the total is not known when a read left rows unread and none was measured, and SHALL state that results derived from the run describe only the partial population.
+
+The clause of a read of a source that had dropped older rows (its entry carries `olderRowsDropped`) SHALL instead say that the source keeps only its newest rows, how many rows the run read and how many older rows have been dropped. It SHALL name no row cap and no unknown total, because the run read every row the source holds.
 
 The clause of each read that the row cap cut SHALL name the row cap that was applied to that read, interpolated from the read's recorded cap rather than a literal, so the message cannot desynchronise from the behaviour. A read truncated at the default cap SHALL produce exactly the wording it produced before per-source caps existed. The clause of a read cut by an object bound (its entry carries `objectsRead`) SHALL name those bounds instead, as "Objects left out of a multi-object read are truncation" requires.
 
@@ -83,6 +94,11 @@ A notice that reports truncation without saying how many rows were read does not
 #### Scenario: Notice when objects were left out
 - **WHEN** a run read 200 objects holding 1234 rows from a source that matches 250 objects, with a row cap of 5000
 - **THEN** `truncationNotice` names 200 objects and 1234 rows, says the total is not known, and does not name a row cap
+
+#### Scenario: Notice when older rows had been dropped
+- **WHEN** a run read the 10,000 rows of a webhook source named "events" that has dropped 1,234 older rows
+- **THEN** `truncationNotice` says that "events" keeps only its newest rows, that the run read 10,000 and that 1,234 older rows have been
+  dropped, names no row cap, does not say a total is unknown, and states that results describe only the partial population
 
 #### Scenario: No notice on a complete run
 - **WHEN** a run was not truncated
@@ -262,10 +278,10 @@ and any pipeline list view showing a last-run row count. A truncated count SHALL
 complete one without the reader hovering, expanding, or opening a developer tool, and the distinction SHALL NOT rely
 on colour alone.
 
-A run under the cap SHALL show no truncation indication — including for historical rows, which render without a
-truncation warning and equally without any completeness claim.
+A run under the cap that read no source which had dropped older rows SHALL show no truncation indication — including for
+historical rows, which render without a truncation warning and equally without any completeness claim.
 
-**Layout scope (HEL-1579).** The paragraphs above and the scenarios below describe the phone layout (at or below 768px, the river view), which is unchanged. On desktop this applies to the header's rows written (with the Partial badge) and to the spine's per-step counts: when the shown counts come from the persisted run and `lastRunTruncated` is true, or from the in-session run and its result is source-truncated, the Steps heading carries the Partial badge and each count's accessible name ends ", partial (source not fully read)".
+**Layout scope (HEL-1579).** The paragraphs above and the scenarios below describe the phone layout (at or below 768px, the river view), which is unchanged. On desktop this applies to the header's rows written (with the Partial badge) and to the spine's per-step counts: when the shown counts come from the persisted run and `lastRunTruncated` is true, or from the in-session run and its result is source-truncated, the Steps heading carries the Partial badge and each count's accessible name ends ", partial (not all source data)".
 
 #### Scenario: The detail footer marks a partial count after a reload
 - **WHEN** the pipeline detail page is loaded fresh for a pipeline whose last run was truncated
@@ -276,8 +292,8 @@ truncation warning and equally without any completeness claim.
 - **THEN** the truncated run's row count is marked partial and the complete run's is not
 
 #### Scenario: A complete run shows no truncation indication anywhere
-- **WHEN** a pipeline whose every run was under the cap is displayed in the list table, the detail footer, and run
-  history
+- **WHEN** a pipeline whose every run was under the cap, and read no source that had dropped older rows, is displayed in
+  the list table, the detail footer, and run history
 - **THEN** no truncation indication is rendered on any of the three
 
 #### Scenario: A historical run is not marked truncated
@@ -293,7 +309,12 @@ Every `truncatedReads` entry, in the live run result and in persisted run histor
 read), SHALL carry `rowCap`: the effective row cap applied to that read. A run truncated at an overridden cap SHALL
 therefore be distinguishable from one truncated at the default. A persisted entry written before this field existed
 SHALL be read back with `rowCap` equal to the default cap (every cap was the default then), and its notice SHALL be
-recomposed with that value.
+recomposed with that value. For a read of a source that had dropped older rows, `rowCap` is the number of rows that source
+keeps; no cap cut the read, and its notice names none.
+
+#### Scenario: A read of a source that dropped rows carries the number it keeps
+- **WHEN** a run reads a webhook source that keeps up to 10,000 rows and has dropped older ones
+- **THEN** the live and the persisted `truncatedReads` entries for that source carry `rowCap: 10000` and `olderRowsDropped`
 
 #### Scenario: Live and persisted entries carry the effective cap
 - **WHEN** a run truncates a source with `rowCap: 2000` and the run history is reloaded

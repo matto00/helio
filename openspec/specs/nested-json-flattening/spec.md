@@ -119,6 +119,15 @@ limit and SHALL give the same fixed message, which SHALL NOT contain any key or 
 read-limit refusal: `422` on the routes that answer read limits, `fetchError` in the create envelope, and the curated
 message naming the source in a run's error log.
 
+A webhook source that adds deliveries (see `incremental-source-sync`) is the one exception, on read: each delivery is one batch for
+this limit when it is accepted, and a preview or run over the stored rows, which flattens them by the shape recorded at
+acceptance, SHALL NOT apply the limit to their total (also after a switch back to `replace`, until the next delivery). The repeated
+name text is instead counted into the memory a read of those rows claims.
+
+#### Scenario: Deliveries within the limit one by one and over it together
+- **WHEN** a source in `incremental` mode holds several deliveries, each within the limit, whose repeated name text together is over it
+- **THEN** a preview and a run read them
+
 #### Scenario: One long key over many children is refused on every read path
 - **WHEN** a REST source answers an object with one 2,000-character key holding 17,000 fields
 - **THEN** schema inference, source preview and a run each refuse it with the same message, and the message does not contain the key
