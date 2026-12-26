@@ -2,7 +2,7 @@ package com.helio.services.sources
 
 import com.helio.api.protocols.sources.{CreateSourceResponse, DataSourceProtocol, GcsCreateSourceRequest, GcsInferRequest, InferredSchemaResponse, S3CreateSourceRequest, S3InferRequest, TestConnectionResponse}
 import com.helio.domain.connectors.{GcsConnectorDriver, GcsMultiObjectHarness, MultiObjectHarness, PrincipalSlots, S3ConnectorDriver, S3MultiObjectHarness, SchemaSiblings, SchemaUnit, ServiceAccountKey, WeightedReadPool}
-import com.helio.domain.engine.SourceReadLimits
+import com.helio.domain.engine.{InProcessPipelineEngine, SourceReadLimits}
 import com.helio.domain.features.{FeatureFlagLog, FeatureFlagResolver, FeatureFlags}
 import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
@@ -42,6 +42,8 @@ trait ObjectSourceServiceFixture extends Matchers with DataSourceProtocol { this
   protected var sources: DataSourceRepository  = _
   protected var service: SourceService         = _
   protected var sampler: SourceSampleService   = _
+  /** A run's engine over the same driver as [[service]]. */
+  protected var engine: InProcessPipelineEngine = _
 
   protected val owner: UserId              = UserId(UUID.randomUUID().toString)
   protected val user: AuthenticatedUser    = AuthenticatedUser(owner)
@@ -113,6 +115,7 @@ trait S3ObjectSourceFixture extends ObjectSourceServiceFixture with S3MultiObjec
     service = new SourceService(sources, null, s3 = reading, featureGate = gate)(fixtureEc)
     sampler = new SourceSampleService(sources, new LocalFileSystem(Paths.get("/"))(s3Ec), null, s3System, ContentSourceSupport.defaultResolveHost,
       (_, _) => false, null, null, s3 = reading)(s3Ec)
+    engine = new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/"))(s3Ec), s3 = reading)(s3Ec)
   }
 
   private def request(config: JsObject, name: String): JsObject = JsObject("name" -> JsString(name), "type" -> JsString("s3"), "config" -> config)
@@ -140,6 +143,7 @@ trait GcsObjectSourceFixture extends ObjectSourceServiceFixture with GcsMultiObj
     service = new SourceService(sources, null, gcs = reading, featureGate = gate)(fixtureEc)
     sampler = new SourceSampleService(sources, new LocalFileSystem(Paths.get("/"))(gcsEc), null, gcsSystem, ContentSourceSupport.defaultResolveHost,
       (_, _) => false, null, null, gcs = reading)(gcsEc)
+    engine = new InProcessPipelineEngine(new LocalFileSystem(Paths.get("/"))(gcsEc), gcs = reading)(gcsEc)
   }
 
   private def request(config: JsObject, name: String): JsObject = JsObject("name" -> JsString(name), "type" -> JsString("gcs"), "config" -> config)
