@@ -2,7 +2,7 @@ package com.helio.infrastructure.persistence.sources
 
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.dashboards.{DashboardAccess, DashboardWriteGuard}
-import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, WebhookConfigCodec}
+import com.helio.api.protocols.sources.{BigQueryConfigCodec, DataSourceConfigCodec, GcsConfigCodec, S3ConfigCodec, TwitchConfigCodec, WebhookConfigCodec}
 import com.helio.domain.connectors.PagingEarlyStop
 import com.helio.domain.engine.{DatasetRowValidator, PipelineRowJson, SchemaField}
 import com.helio.domain.engine.PipelineAnalyzeService.schemaFieldJsonFormat
@@ -91,6 +91,8 @@ class DataSourceRepository(
         S3Source(id, row.name, ownerId, row.createdAt, row.updatedAt, S3ConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Webhook =>
         WebhookSource(id, row.name, ownerId, row.createdAt, row.updatedAt, WebhookConfigCodec.decode(row.config), row.tag)
+      case DataSourceKind.Twitch =>
+        TwitchSource(id, row.name, ownerId, row.createdAt, row.updatedAt, TwitchConfigCodec.decode(row.config), row.tag)
       case DataSourceKind.Static | DataSourceKind.Dataset =>
         // HEL-1074 migrated every stored `source_type` value from "static" to "dataset"; the
         // `DataSourceKind.Static` arm here is defensive only (no row is ever stored as "static"
@@ -150,6 +152,7 @@ class DataSourceRepository(
       case g: GcsSource      => (DataSourceKind.Gcs, GcsConfigCodec.encode(g.config))
       case x: S3Source       => (DataSourceKind.S3, S3ConfigCodec.encode(x.config))
       case w: WebhookSource  => (DataSourceKind.Webhook, WebhookConfigCodec.encode(w.config))
+      case t: TwitchSource   => (DataSourceKind.Twitch, TwitchConfigCodec.encode(t.config))
       // HEL-1074 design.md Decision 6: writes the canonical stored value "dataset" (not
       // "static") -- a new DatasetSource row would otherwise be rejected by the post-migration
       // `data_sources_source_type_check` constraint, which no longer accepts "static".

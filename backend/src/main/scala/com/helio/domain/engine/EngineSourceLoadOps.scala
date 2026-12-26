@@ -2,7 +2,7 @@ package com.helio.domain.engine
 
 import com.helio.domain.connectors.{ClaimBudget, ConnectorResolveContext, RowsHold, SqlConnectorDriver}
 import com.helio.domain.connectors.PagingCheck
-import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource, WebhookSource}
+import com.helio.domain.model.{BigQuerySource, GcsSource, S3Source, PagingObservation, PagingSink, CsvSource, DataSource, DatasetSource, ImageSource, PdfSource, RestSource, SqlSource, TextSource, TwitchSource, WebhookSource}
 import com.helio.infrastructure.persistence.sources.DataSourceRepository
 import PipelineRowJson.Row
 import spray.json.{JsObject, JsValue}
@@ -175,11 +175,25 @@ private[engine] trait EngineSourceLoadOps { this: InProcessPipelineEngine =>
           case Right(outcome) =>
             flattenedRows(x.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap, objectsRead = outcome.objectsRead)))
         } }
+    case tw: TwitchSource =>
+      if (twitch == null)
+        Future.failed(
+          new IllegalArgumentException(
+            "Twitch data source '" + tw.name + "' (id=" + tw.id.value + ") cannot be executed: no TwitchConnectorDriver was configured for this pipeline engine"
+          )
+        )
+      else
+        // At most 100 rows, so no rows claim. The driver checks the `twitchSource` flag for the owner first; its texts are reported as is.
+        withRowCap(tw) { cap => twitch.fetchRows(tw.config, cap, tw.ownerId).flatMap {
+          case Left(err) => Future.failed(if (SourceReadLimits.isLimitError(err)) new SourceReadLimitException(SourceReadLimits.forSource(tw.name, err), busy = SourceReadLimits.isBusyError(err)) else new IllegalArgumentException(err))
+          case Right(outcome) =>
+            flattenedRows(tw.name, outcome.rows).map(rows => (rows, SourceReadStats(outcome.truncated, outcome.availableRowCount, rowCap = cap)))
+        } }
     case other =>
       Future.failed(
         new IllegalArgumentException(
           "Unsupported source type for in-process pipeline engine: " +
-            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, s3, and webhook are supported."
+            other.kind + ". Only static, csv, text, pdf, image, rest_api, sql, bigquery, gcs, s3, webhook, and twitch are supported."
         )
       )
   }

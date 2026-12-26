@@ -74,6 +74,7 @@ class SchemaShellBuilder(newToken: () => String) extends JsonProtocols {
     case x: GcsSourceResponse      => x.copy(inferredSchema = v)
     case x: S3SourceResponse       => x.copy(inferredSchema = v)
     case x: WebhookSourceResponse  => x.copy(inferredSchema = v)
+    case x: TwitchSourceResponse   => x.copy(inferredSchema = v)
     case x: StaticSourceResponse   => x.copy(inferredSchema = v)
     case x: TextSourceResponse     => x.copy(inferredSchema = v)
     case x: PdfSourceResponse      => x.copy(inferredSchema = v)

@@ -164,6 +164,19 @@ final case class WebhookSourceResponse(
   def `type`: String = DataSourceKind.Webhook
 }
 
+/** HEL-2257: `config` carries the dataset and the channel recorded at create; no credential exists on the source. */
+final case class TwitchSourceResponse(
+    id: String,
+    name: String,
+    createdAt: String,
+    updatedAt: String,
+    config: TwitchSourceConfigPayload,
+    tag: Option[String] = None,
+    inferredSchema: Vector[InferredFieldResponse] = Vector.empty
+) extends DataSourceResponse {
+  def `type`: String = DataSourceKind.Twitch
+}
+
 final case class StaticSourceResponse(
     id: String,
     name: String,
@@ -295,6 +308,16 @@ object DataSourceResponse {
         updatedAt = w.updatedAt.toString,
         config    = WebhookSourceConfigPayload.fromDomain(w.config),
         tag       = w.tag,
+        inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
+      )
+    case t: TwitchSource =>
+      TwitchSourceResponse(
+        id        = t.id.value,
+        name      = t.name,
+        createdAt = t.createdAt.toString,
+        updatedAt = t.updatedAt.toString,
+        config    = TwitchSourceConfigPayload.fromDomain(t.config),
+        tag       = t.tag,
         inferredSchema = InferredFieldResponse.fromDomain(columns, legacyNullable = false)
       )
     case s: DatasetSource =>

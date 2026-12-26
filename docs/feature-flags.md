@@ -121,9 +121,35 @@ kept." before the key is decrypted or anything is sent to Google. Sources create
 and deleting them stay allowed. Turning it on for production is the owner's call: `bigquerySource=owner` first. The e2e backend runs with
 `bigquerySource=owner`.
 
+## Twitch (`twitchSource`, HEL-2257)
+
+`twitchSource` gates the Twitch tile, connecting and the grant status, create/infer/test, a config edit and every read of a `twitch` source
+(preview, refresh, sample, and manual, scheduled and automatic runs). It is off for every tier. It resolves off while any of
+`TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `TWITCH_REDIRECT_URI`, `CONNECTOR_MASTER_KEY` or `CONNECTOR_MASTER_KEY_ID` is unset. Off keeps
+sources and data, and disconnect, rename and delete still work. While it is off for a user, no token of theirs is validated or used.
+
+**The flag must not be on in a release without HEL-2265.** Without it, deleting a pipeline leaves its saved rows, so follower names would
+outlive the pipeline and the user.
+
+**Know this first (HEL-2272, open):** saved rows are deleted with the whole PIPELINE only. Deleting just a step, an Output or one of
+several sources leaves the rows it saved until the pipeline is deleted. Rows an `upsertsource` step wrote into a dataset stay until the
+dataset is deleted.
+
+The owner's steps before turning it on, in order:
+
+1. HEL-2265 (saved rows are deleted with their pipeline; on main) is in the RELEASED version.
+2. Register an application in the Twitch developer console with the redirect URI `https://<api origin>/api/twitch/oauth/callback`.
+3. Check Twitch's logo and trademark rules. They could not be read when the connector was built, so the tile uses no logo.
+4. Read the Twitch Developer Services Agreement, including any duty to keep or delete data. It was not readable either; nobody accepts it
+   for you.
+5. Add `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET` and `TWITCH_REDIRECT_URI` to the backend (`docs/secrets-inventory.md`), with
+   `HELIO_APP_URL` set (without it Connect answers `503 TWITCH_UNAVAILABLE`).
+6. Turn the flag on: `twitchSource=owner` first. **Before it goes on for users, account deletion and data export (HEL-562) must be live**
+   (owner decision, 2026-12-25). The e2e backend runs with `twitchSource=owner` and placeholder `TWITCH_*` values.
+
 ## Running the e2e specs that need Google Sheets
 
-`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner"` and a placeholder
+`scripts/e2e-backend.sh` starts the e2e backend with `HELIO_FEATURE_FLAGS="googleSheets=owner;gcsSource=owner;bigquerySource=owner;s3Source=owner;webhookSource=owner;twitchSource=owner"`, placeholder `TWITCH_*` values and a placeholder
 `GOOGLE_SHEETS_REDIRECT_URI`, so Sheets is on for the owner tier only, which is also the "on for one group" case end to end. A spec that
 needs the Sheets tile registers its user with `registerSheetsOwner` (`e2e/support/hel514Sheets.ts`), which sets that one new user to the owner
 tier with `setUserTierForTest`. In a concertino lane, start the backend with `DEV_PORT=<dev> BACKEND_PORT=<backend> scripts/e2e-backend.sh

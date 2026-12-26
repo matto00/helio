@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/twitch-oauth-start-response.schema.json",
+  "title": "TwitchOAuthStartResponse",
+  "description": "HEL-2257: the answer of POST /api/twitch/oauth/start: the Twitch consent URL.",
+  "type": "object",
+  "required": ["authorizationUrl"],
+  "properties": {
+    "authorizationUrl": { "type": "string" }
+  },
+  "additionalProperties": false
+}

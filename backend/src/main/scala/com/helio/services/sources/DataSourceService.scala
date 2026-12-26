@@ -240,6 +240,7 @@ final class DataSourceService(
               case g: GcsSource    => g.copy(name = newName, updatedAt = now)
               case x: S3Source     => x.copy(name = newName, updatedAt = now)
               case w: WebhookSource => w.copy(name = newName, updatedAt = now)
+              case tw: TwitchSource => tw.copy(name = newName, updatedAt = now)
               case s: DatasetSource => s.copy(name = newName, updatedAt = now)
               case t: TextSource   => t.copy(name = newName, updatedAt = now)
               case p: PdfSource    => p.copy(name = newName, updatedAt = now)

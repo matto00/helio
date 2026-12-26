@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/sources/twitch-source-response.schema.json",
+  "title": "TwitchSourceResponse",
+  "description": "HEL-2257: a Twitch source: one dataset of the owner's own channel, read with the owner's Twitch grant. No credential is on the source. One branch of the DataSourceResponse union (data-source.schema.json).",
+  "type": "object",
+  "required": ["id", "name", "createdAt", "updatedAt", "type", "config", "inferredSchema"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "createdAt": { "type": "string" },
+    "updatedAt": { "type": "string" },
+    "type": { "const": "twitch" },
+    "config": {
+      "type": "object",
+      "required": ["dataset", "broadcasterId", "channel"],
+      "properties": {
+        "dataset": { "enum": ["current_stream", "channel_totals", "recent_followers"] },
+        "broadcasterId": { "type": "string" },
+        "channel": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "tag": { "type": "string" },
+    "inferredSchema": { "type": "array" }
+  },
+  "additionalProperties": false
+}

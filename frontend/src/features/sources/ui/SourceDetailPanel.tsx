@@ -5,6 +5,7 @@ import "./SourceDetailPanel.css";
 import { useAppDispatch } from "../../../hooks/reduxHooks";
 import { updateSource } from "../state/sourcesSlice";
 import type { DataSource } from "../types/dataSource";
+import { twitchDatasetLabel } from "../twitch/twitchDatasets";
 import { WebhookDeliverySection } from "./webhook/WebhookDeliverySection";
 import { InlineError } from "../../../shared/chrome/InlineError";
 import { DataGrid, TextField } from "../../../shared/ui/index";
@@ -164,6 +165,11 @@ export function SourceDetailPanel({ source }: SourceDetailPanelProps) {
             </>
           )}
           <span className="source-detail-panel__type">{labelForKind(source.type)}</span>
+          {source.type === "twitch" && (
+            <span className="source-detail-panel__type source-detail-panel__type--location">
+              {`${source.config.channel} · ${twitchDatasetLabel(source.config.dataset)}`}
+            </span>
+          )}
           {source.type === "s3" && (
             <span className="source-detail-panel__type source-detail-panel__type--location">
               {`${objectLocationText("s3", source.config)} · ${source.config.region}`}

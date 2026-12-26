@@ -106,6 +106,7 @@ object ConnectorRegistry {
     BigQueryConnectorDriver.metadata,
     GcsConnectorDriver.metadata,
     S3ConnectorDriver.metadata,
-    webhookMetadata
+    webhookMetadata,
+    TwitchConnectorDriver.metadata
   )
 }

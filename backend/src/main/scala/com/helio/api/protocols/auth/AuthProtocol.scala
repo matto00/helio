@@ -80,6 +80,17 @@ final case class GoogleOAuthStartResponse(authorizationUrl: String)
 /** HEL-492: `GET /api/google-sheets/oauth`. `{connected: false}` or, once connected, the granted scopes and timestamps (absent
  *  fields are omitted). Never a token. Contract: `schemas/auth/google-sheets-grant-status-response.schema.json`. */
 final case class GoogleSheetsGrantStatusResponse(connected: Boolean, scopes: Option[Vector[String]], grantedAt: Option[String], updatedAt: Option[String])
+/** HEL-2257: the body of `POST /api/twitch/oauth/start`. Contract: `schemas/auth/twitch-oauth-start-response.schema.json`. */
+final case class TwitchOAuthStartResponse(authorizationUrl: String)
+/** HEL-2257: `GET /api/twitch/oauth`. `reconnectNeeded` keeps the channel's login so the form can say which account. Absent fields are omitted;
+ *  never a token. Contract: `schemas/auth/twitch-grant-status-response.schema.json`. */
+final case class TwitchGrantStatusResponse(
+    connected: Boolean,
+    reconnectNeeded: Boolean,
+    login: Option[String],
+    scopes: Option[Vector[String]],
+    connectedAt: Option[String]
+)
 final case class UserPreferencePayload(zoomLevel: Option[Double], accentColor: Option[String], dashboardId: Option[String])
 final case class UpdateUserPreferenceRequest(fields: Vector[String], user: UserPreferencePayload)
 
@@ -115,6 +126,9 @@ trait AuthProtocol extends SprayJsonSupport with DefaultJsonProtocol {
   implicit val authErrorResponseFormat: RootJsonFormat[AuthErrorResponse] = jsonFormat2(AuthErrorResponse.apply)
   implicit val googleOAuthStartResponseFormat: RootJsonFormat[GoogleOAuthStartResponse] = jsonFormat1(GoogleOAuthStartResponse.apply)
   implicit val googleSheetsGrantStatusResponseFormat: RootJsonFormat[GoogleSheetsGrantStatusResponse] = jsonFormat4(GoogleSheetsGrantStatusResponse.apply)
+
+  implicit val twitchOAuthStartResponseFormat: RootJsonFormat[TwitchOAuthStartResponse] = jsonFormat1(TwitchOAuthStartResponse.apply)
+  implicit val twitchGrantStatusResponseFormat: RootJsonFormat[TwitchGrantStatusResponse] = jsonFormat5(TwitchGrantStatusResponse.apply)
 
   // Google OAuth — read-only since we only ingest Google's userinfo payload.
   implicit val googleProfileFormat: RootJsonReader[GoogleProfile] = new RootJsonReader[GoogleProfile] {

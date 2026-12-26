@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helio.local/schemas/auth/twitch-grant-status-response.schema.json",
+  "title": "TwitchGrantStatusResponse",
+  "description": "HEL-2257: GET /api/twitch/oauth. Never a token. reconnectNeeded keeps the channel's login.",
+  "type": "object",
+  "required": ["connected", "reconnectNeeded"],
+  "properties": {
+    "connected": { "type": "boolean" },
+    "reconnectNeeded": { "type": "boolean" },
+    "login": { "type": "string" },
+    "scopes": { "type": "array", "items": { "type": "string" } },
+    "connectedAt": { "type": "string" }
+  },
+  "additionalProperties": false
+}
