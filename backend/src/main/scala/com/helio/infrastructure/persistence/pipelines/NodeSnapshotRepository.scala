@@ -180,7 +180,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
 
     ctx
       .withSystemContext(fullQuery.as[String])
-      .map(_.map(_.parseJson(StoredJson.ParserSettings).asJsObject).toVector)
+      .map(_.map(StoredJson.parse(_).asJsObject).toVector)
   }
 
   /** Shared by every method below keyed on `(pipelineId, nodeStepId, explicitRootId)` -- extracted
@@ -236,7 +236,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       total <- ctx.withSystemContext(countQuery.as[Int].head)
       rows  <- ctx.withSystemContext(dataQuery.as[String])
     } yield PagedResult(
-      items  = rows.map(_.parseJson(StoredJson.ParserSettings).asJsObject).toVector,
+      items  = rows.map(StoredJson.parse(_).asJsObject).toVector,
       total  = total,
       offset = page.offset,
       limit  = page.limit
@@ -261,7 +261,7 @@ class NodeSnapshotRepository(private[pipelines] val ctx: DbContext)(implicit pri
       sql"SELECT (data -> $field)::text FROM node_snapshots ".concat(where).concat(sql" ORDER BY row_index ASC")
     ctx.withSystemContext(query.as[Option[String]]).map(_.map {
       case None       => JsObject()
-      case Some(text) => JsObject(field -> text.parseJson(StoredJson.ParserSettings))
+      case Some(text) => JsObject(field -> StoredJson.parse(text))
     }.toVector)
   }
 

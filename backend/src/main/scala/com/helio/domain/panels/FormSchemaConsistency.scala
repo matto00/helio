@@ -86,7 +86,12 @@ object FormSchemaConsistency {
       case JsArray(values) if values.nonEmpty =>
         values.collectFirst(Function.unlift { v =>
           DatasetRowValidator.validateValue(declared.fieldType, v) match {
-            case Left(_) => Some(s"field '${field.sourceField}': option ${v.compactPrint} is not a valid ${DataFieldType.asString(declared.fieldType)} value")
+            case Left(_) =>
+              // HEL-2270: a value refused because it could not be read back is never printed.
+              Some(DatasetRowValidator.unstorableReason(v) match {
+                case Some(reason) => s"field '${field.sourceField}': an option $reason"
+                case None => s"field '${field.sourceField}': option ${v.compactPrint} is not a valid ${DataFieldType.asString(declared.fieldType)} value"
+              })
             case Right(()) => None
           }
         })

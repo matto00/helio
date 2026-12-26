@@ -2,6 +2,7 @@ package com.helio.services.sources
 
 import com.helio.domain.connectors.{JsonValueScan, RestRootSelector}
 import com.helio.domain.engine.{JsonFlattener, JsonTextLength, PipelineRowJson, RunLimits, SchemaField, SchemaInferenceEngine, SourceReadLimits}
+import com.helio.domain.model.StorableJson
 import org.apache.pekko.util.ByteString
 import spray.json._
 
@@ -122,31 +123,8 @@ object WebhookPayloadReader {
     Either.cond(objects.size == rows.size, objects, NotRows)
   }
 
-  /** No U+0000 (jsonb refuses it, in a column name and in a run's snapshot of a value), no U+FFFF (spray's parser reads it as end of input, so
-   *  the stored text could not be parsed again) and no unpaired surrogate (encoding turns it into `?`, which can merge two names) in any name
-   *  or value. Recursion is bounded by the parser's depth limit. */
-  private def storable(value: JsValue): Boolean = value match {
-    case JsString(s)  => storableText(s)
-    case JsObject(fs) => fs.forall { case (k, v) => storableText(k) && storable(v) }
-    case JsArray(es)  => es.forall(storable)
-    case _            => true
-  }
-
-  /** Also the create's check of a root selector. */
-  private[helio] def storableText(s: String): Boolean = {
-    var i  = 0
-    var ok = true
-    while (ok && i < s.length) {
-      val c = s.charAt(i)
-      if (c == 0.toChar || c == 0xffff.toChar || Character.isLowSurrogate(c)) ok = false
-      else if (Character.isHighSurrogate(c)) {
-        ok = i + 1 < s.length && Character.isLowSurrogate(s.charAt(i + 1))
-        i += 1
-      }
-      i += 1
-    }
-    ok
-  }
+  /** [[StorableJson]]'s rule. No number is refused here: the column is `text`, and [[readsBack]] covers numbers. */
+  private def storable(value: JsValue): Boolean = StorableJson.problem(value, _ => true).isEmpty
 
   private def schemaOf(rows: Vector[JsObject]): Either[Rejection, Option[Vector[SchemaField]]] =
     if (rows.isEmpty) Right(None)

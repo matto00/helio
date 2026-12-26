@@ -3,7 +3,6 @@ package com.helio.infrastructure.persistence.alerts
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.domain.model._
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.sql.Timestamp
 import java.time.Instant
@@ -30,7 +29,7 @@ class AlertRuleRepository(ctx: DbContext)(implicit ec: ExecutionContext) {
         throw new IllegalStateException(s"alert_rules row '${row.id}' has no target_output_id")
       )),
       metric         = row.metric,
-      condition      = row.condition.parseJson(StoredJson.ParserSettings),
+      condition      = StoredJson.parse(row.condition),
       name           = row.name,
       enabled        = row.enabled,
       severity       = Severity.fromString(row.severity)

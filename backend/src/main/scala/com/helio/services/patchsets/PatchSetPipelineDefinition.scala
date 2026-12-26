@@ -1,7 +1,7 @@
 package com.helio.services.patchsets
 
 import com.helio.api.protocols.pipelines.PipelineStepResponse
-import com.helio.domain.model.{Output, PipelineId, PipelineRootId, PipelineStep, PipelineStepId}
+import com.helio.domain.model.{Output, PipelineId, PipelineRootId, PipelineStep, PipelineStepId, StoredJson}
 import com.helio.infrastructure.persistence.pipelines.PipelineRepository.PipelineSummary
 import PatchSetApplyServiceJson._
 import spray.json._
@@ -114,7 +114,7 @@ private[services] object PatchSetPipelineDefinition {
   private def alertRuleJson(rule: (String, String, String, String, Boolean, String)): JsValue = {
     val (id, metric, condition, name, enabled, severity) = rule
     JsObject(
-      "id" -> JsString(id), "metric" -> JsString(metric), "condition" -> Try(condition.parseJson).getOrElse(JsString(condition)),
+      "id" -> JsString(id), "metric" -> JsString(metric), "condition" -> Try(StoredJson.parse(condition)).getOrElse(JsString(condition)),
       "name" -> JsString(name), "enabled" -> JsBoolean(enabled), "severity" -> JsString(severity)
     )
   }

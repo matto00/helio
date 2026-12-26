@@ -114,11 +114,17 @@ object DatasetSchemaMigration {
         existingRows.map(row => row.lift(i).getOrElse(JsNull))
     }
 
+    // HEL-2270: a kept cell stored before writes were checked cannot be written again; checked before the retype count,
+    // which would report the same rows as a type mismatch.
+    val unstorableCount = step1.count(DatasetRowValidator.unstorableReason(_).isDefined)
+
     val retypeFailureCount =
       if (!retyped) 0
       else step1.count(v => v != JsNull && DatasetRowValidator.validateValue(edit.fieldType, v).isLeft)
 
-    if (retyped && retypeFailureCount > 0) {
+    if (unstorableCount > 0) {
+      Left(FieldRejection(edit.name, s"$unstorableCount existing row(s) hold a value that cannot be stored; edit or delete them first"))
+    } else if (retyped && retypeFailureCount > 0) {
       Left(FieldRejection(edit.name, s"$retypeFailureCount existing row(s) do not satisfy the new type"))
     } else {
       // Step 2: touched gate, then default/required.

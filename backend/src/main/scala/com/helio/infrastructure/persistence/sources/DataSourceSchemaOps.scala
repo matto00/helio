@@ -28,7 +28,7 @@ private[sources] trait DataSourceSchemaOps { self: DataSourceRepository =>
   def getDeclaredSchema(id: DataSourceId, user: AuthenticatedUser): Future[Option[Vector[DatasetFieldDeclaration]]] = {
     val query = table.filter(_.id === id.value).map(_.datasetSchema).result.headOption
     ctx.withUserContext(user.id.value)(query).map { schemaColOpt =>
-      schemaColOpt.map(_.map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]]).getOrElse(Vector.empty))
+      schemaColOpt.map(_.map(StoredJson.parseDeclaration).getOrElse(Vector.empty))
     }
   }
 
@@ -39,7 +39,7 @@ private[sources] trait DataSourceSchemaOps { self: DataSourceRepository =>
   def getDeclaredSchemaOwnedBy(id: DataSourceId, ownerId: UserId): Future[Option[Vector[DatasetFieldDeclaration]]] = {
     val query = table.filter(d => d.id === id.value && d.ownerId === UUID.fromString(ownerId.value)).map(_.datasetSchema).result.headOption
     ctx.withUserContext(ownerId.value)(query).map { schemaColOpt =>
-      schemaColOpt.map(_.map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]]).getOrElse(Vector.empty))
+      schemaColOpt.map(_.map(StoredJson.parseDeclaration).getOrElse(Vector.empty))
     }
   }
 
@@ -65,14 +65,14 @@ private[sources] trait DataSourceSchemaOps { self: DataSourceRepository =>
         case None => DBIO.successful(None)
         case Some(schemaCol) =>
           val oldDeclaration = schemaCol
-            .map(_.parseJson.convertTo[Vector[DatasetFieldDeclaration]])
+            .map(StoredJson.parseDeclaration)
             .getOrElse(Vector.empty)
           resolveEditSpecs(newFields) match {
             case Left(structuralErrors) =>
               DBIO.successful(Some(Left(SchemaUpdateRejection.Structural(structuralErrors))))
             case Right(edits) =>
               rowsTable.filter(_.dataSourceId === id.value).sortBy(_.seq).result.flatMap { existingRowRows =>
-                val existingRows = existingRowRows.map(r => r.data.parseJson(StoredJson.ParserSettings).asInstanceOf[JsArray].elements).toVector
+                val existingRows = existingRowRows.map(r => StoredJson.parse(r.data).asInstanceOf[JsArray].elements).toVector
                 DatasetSchemaMigration.plan(oldDeclaration, existingRows, edits, confirmDrop) match {
                   case Left(rejection) => DBIO.successful(Some(Left(rejection)))
                   case Right(migration) =>
@@ -89,7 +89,11 @@ private[sources] trait DataSourceSchemaOps { self: DataSourceRepository =>
    *  `400`) an unparseable `type` string or a `default` that doesn't satisfy its own declared
    *  type (design.md Decision 3: checked regardless of row count). Collects every error rather
    *  than stopping at the first, matching Step A's own "collect all" discipline. */
-  private def resolveEditSpecs(newFields: Vector[DatasetFieldDeclarationPayload]): Either[Vector[String], Vector[FieldEditSpec]] = {
+  private def resolveEditSpecs(newFields: Vector[DatasetFieldDeclarationPayload]): Either[Vector[String], Vector[FieldEditSpec]] =
+    // HEL-2270: the names first, alone: every other message here quotes one.
+    DatasetRowValidator.unstorableName(newFields.map(_.name)).map(Vector(_)).toLeft(()).flatMap(_ => resolveNamedEditSpecs(newFields))
+
+  private def resolveNamedEditSpecs(newFields: Vector[DatasetFieldDeclarationPayload]): Either[Vector[String], Vector[FieldEditSpec]] = {
     val errors = ArrayBuffer.empty[String]
     val specs = newFields.map { f =>
       val fieldType = DataFieldType.validateAndCanonicalize(f.`type`) match {

@@ -1,7 +1,7 @@
 package com.helio.infrastructure.persistence.auth
 
 import com.helio.api.protocols.auth.{DashboardTabsPref, DashboardTabsPrefs}
-import com.helio.domain.model.{DashboardId, UserId}
+import com.helio.domain.model.{DashboardId, StoredJson, UserId}
 import com.helio.infrastructure.ai.ClaudeModelCatalog
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
@@ -70,7 +70,7 @@ class UserPreferenceRepository(db: JdbcBackend.Database, catalog: ClaudeModelCat
 
     db.run(globalPrefsQuery.zip(zoomQuery)).map { case (maybeJsonb, zoomRows) =>
       val fields: Map[String, JsValue] = maybeJsonb.flatten
-        .flatMap(jsonStr => Try(JsonParser(jsonStr).asJsObject.fields).toOption)
+        .flatMap(jsonStr => Try(StoredJson.parse(jsonStr).asJsObject.fields).toOption)
         .getOrElse(Map.empty)
 
       val accentColor = fields.get("accentColor") match {

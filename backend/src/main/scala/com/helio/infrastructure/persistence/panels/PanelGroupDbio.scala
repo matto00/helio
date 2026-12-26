@@ -1,11 +1,10 @@
 package com.helio.infrastructure.persistence.panels
 
-import com.helio.domain.model.{DashboardId, DashboardLayout, PanelId}
+import com.helio.domain.model.{DashboardId, DashboardLayout, PanelId, StoredJson}
 import com.helio.domain.panels.{GroupPanel, GroupPanelConfig}
 import com.helio.infrastructure.persistence.dashboards.DashboardRepository
 import com.helio.services.panels.{GroupLayout, PlacementSizes}
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 // After the wildcard on purpose, as in `PanelLayoutPlacement`: the layout column's mapping is this one.
 import DashboardRepository.{dashboardLayoutColumnType, instantColumnType}
 
@@ -56,7 +55,7 @@ private[persistence] object PanelGroupDbio {
 
   /** The member ids of a stored `group_config`; an undecodable value reads as no members (the tolerant read path). */
   def memberIdsOf(config: Option[String]): Vector[String] =
-    config.fold(Vector.empty[String])(c => Try(GroupPanelConfig.decode(c.parseJson).members.map(_.panelId)).getOrElse(Vector.empty))
+    config.fold(Vector.empty[String])(c => Try(GroupPanelConfig.decode(StoredJson.parse(c)).members.map(_.panelId)).getOrElse(Vector.empty))
 
   /** Step 3: every member is a live panel of this dashboard that is not a group and is in no other group. A dangling id
    *  that is submitted fails as not found; dangling ids stored in another group's config never block (they match no

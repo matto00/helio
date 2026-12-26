@@ -5,7 +5,6 @@ import com.helio.domain.model._
 import com.helio.infrastructure.persistence.DbContext
 import com.helio.infrastructure.persistence.auth.{ConnectorCredentialEncryptionFailed, ConnectorCredentialRepository}
 import slick.jdbc.PostgresProfile.api._
-import spray.json._
 
 import java.time.Instant
 import java.util.UUID
@@ -71,7 +70,7 @@ private[sources] final class ConnectorAddressWrites(ctx: DbContext, credentialRe
       case None => refuse(ConnectorUpdateNotFound)
       case Some(locked) =>
         val moves = baseUrl.exists(next => next != locked.baseUrl && !SecretDestination.sameOrigin(locked.baseUrl, next))
-        val secretFree = Try(config.getOrElse(locked.config).parseJson.asJsObject).toOption
+        val secretFree = Try(StoredJson.parse(config.getOrElse(locked.config)).asJsObject).toOption
           .exists(ConnectorCredentialUse.namesSecretFreeKind)
         val mayRetire = secretFree && (config.isDefined || moves)
         if (moves && locked.credentialId.isEmpty) refuse(ConnectorMovePending)

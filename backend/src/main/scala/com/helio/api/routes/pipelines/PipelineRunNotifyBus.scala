@@ -4,6 +4,7 @@ import org.postgresql.{PGConnection, PGNotification}
 import org.slf4j.LoggerFactory
 import slick.jdbc.JdbcBackend
 import slick.jdbc.PostgresProfile.api._
+import com.helio.domain.model.StoredJson
 import spray.json._
 import spray.json.DefaultJsonProtocol._
 
@@ -164,7 +165,7 @@ final class PipelineRunNotifyBus(
 
   private def decodePayload(json: String): Option[(String, String, RunStatusEvent)] =
     try {
-      val fields           = json.parseJson.asJsObject.fields
+      val fields           = StoredJson.parse(json).asJsObject.fields
       val originInstanceId = fields("originInstanceId").convertTo[String]
       val pipelineId       = fields("pipelineId").convertTo[String]
       val status           = fields("status").convertTo[String]

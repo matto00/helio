@@ -1,6 +1,6 @@
 package com.helio.api.routes.sources
 
-import com.helio.api.http.{BodyDecodeErrors, CsvUploadGate}
+import com.helio.api.http.{BodyDecodeErrors, CsvUploadGate, DatasetBody}
 import com.helio.api.routes.ServiceResponse
 import org.apache.pekko.actor.typed.ActorSystem
 import org.apache.pekko.http.scaladsl.model.{Multipart, StatusCodes}
@@ -160,7 +160,7 @@ final class DataSourceRoutes(
             // HEL-1124 design.md Decision 1/6: full-replacement declared-schema write, alongside
             // HEL-1122's read-only `GET` above -- same ACL/rate-limit composition, no new wiring.
             patch {
-              entity(as[UpdateDatasetSchemaRequest]) { req =>
+              entity(DatasetBody.of[UpdateDatasetSchemaRequest]) { req =>
                 completeSchemaUpdate(dataSourceService.updateDatasetSchema(sourceId, req, user))
               }
             }
@@ -182,12 +182,12 @@ final class DataSourceRoutes(
               }
             },
             post {
-              entity(as[RowWriteRequest]) { req =>
+              entity(DatasetBody.of[RowWriteRequest]) { req =>
                 ServiceResponse.run(dataSourceService.appendRows(sourceId, req.rows, user))(RowWriteResponse.fromDomain)
               }
             },
             put {
-              entity(as[RowWriteRequest]) { req =>
+              entity(DatasetBody.of[RowWriteRequest]) { req =>
                 ServiceResponse.run(dataSourceService.replaceRows(sourceId, req.rows, user))(RowWriteResponse.fromDomain)
               }
             }
@@ -210,7 +210,7 @@ final class DataSourceRoutes(
         path(DataSourceIdSegment / "rows" / Segment) { (sourceId, rowId) =>
           concat(
             patch {
-              entity(as[RowPatchRequest]) { req =>
+              entity(DatasetBody.of[RowPatchRequest]) { req =>
                 ServiceResponse.run(dataSourceService.patchRow(sourceId, rowId, req.updatedAt, req.data, user))(RowResponse.fromDomain)
               }
             },
@@ -241,10 +241,13 @@ final class DataSourceRoutes(
    *  Static and Text-via-URL creation share this one entry point instead of
    *  being separate directives in the `concat` chain. */
   private def createStaticRoute: Route =
-    entity(as[JsValue]) { json =>
+    entity(DatasetBody.jsonWithRawFlag) { case (json, heldRawCharacter) =>
       val typeStr = json.asJsObject.fields.get("type").collect { case JsString(s) => s }
+      val fileKinds = Set(DataSourceKind.Csv, DataSourceKind.Text, DataSourceKind.Pdf, DataSourceKind.Image)
 
-      if (typeStr.contains(DataSourceKind.Csv)) {
+      // HEL-2270: only a dataset body may hold the raw character; the others stay refused as a body.
+      if (heldRawCharacter && typeStr.exists(fileKinds.contains)) reject(DatasetBody.notJson)
+      else if (typeStr.contains(DataSourceKind.Csv)) {
         Try(json.convertTo[CsvSourceUrlRequest]) match {
           case Success(request) =>
             ServiceResponse.run(dataSourceService.createCsvUrl(request.name, request.config.url, user, request.tag)) { ds =>
