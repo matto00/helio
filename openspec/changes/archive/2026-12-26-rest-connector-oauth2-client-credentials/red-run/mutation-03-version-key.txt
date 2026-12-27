@@ -1,0 +1,31 @@
+[info] welcome to sbt 2.0.9 (Arch Linux Java 21.0.13.1)
+[info] loading project definition from /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/project
+[info] set current project to helio-backend (in build file:/home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/)
+[info] compiling 2 Scala sources to /home/matt/Development/helio/.claude/worktrees/feature/rest-connector-oauth2/HEL-595/backend/target/out/jvm/scala-2.13.15/helio-backend/classes ...
+[info] done compiling
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+[warn] multiple main classes detected: run 'show discoveredMainClasses' to see the list
+WARNING: Unknown module: java.nio.channels.spi specified to --add-opens
+[info] ClientCredentialsTokensSpec:
+[info] ClientCredentialsTokens
+[info] - should fetch once, then serve from the cache without decrypting, until the margin before expiry
+[info] - should give up a short-lived token at half its life
+[info] - should share one fetch among concurrent reads, each counted as new
+[info] - should share a failure with its waiters and ask again next time
+[info] - should never serve a token of another credential or settings, even from a fetch in progress *** FAILED ***
+[info]   1 was not equal to 2 (ClientCredentialsTokensSpec.scala:103)
+[info] - should drop a refused token only while it still holds it
+[info] - should hold at most its bound, dropping expired entries first and then the least recently used
+[info] - should not show the token from toString
+[info] [hel1468-guard] ScalaTest summary: failed=1 aborted=0 unreadable=0
+[info] Run completed in 477 milliseconds.
+[info] Total number of tests run: 8
+[info] Suites: completed 1, aborted 0
+[info] Tests: succeeded 7, failed 1, canceled 0, ignored 0, pending 0
+[info] *** 1 TEST FAILED ***
+[error] Failed tests:
+[error] 	com.helio.services.oauth.ClientCredentialsTokensSpec
+[error] (Test / testSelected) sbt.TestsFailedException: Tests unsuccessful
+[error] elapsed time: 2 s, cache 93%, 27 disk cache hits, 2 onsite tasks

@@ -8,7 +8,15 @@
     "authType": { "type": "string" },
     "apiKeyName": { "type": "string" },
     "apiKeyPlacement": { "type": "string", "enum": ["header", "query"] },
-    "destination": { "type": "string" }
+    "destination": { "type": "string" },
+    "clientId": {
+      "type": "string",
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the client id the secret belongs to. `destination` is then the token URL's origin."
+    },
+    "apiDestination": {
+      "type": "string",
+      "description": "HEL-595: present only when authType = \"oauth2_client_credentials\": the base URL's origin (scheme, host, port), where the access token got with the secret is sent."
+    }
   },
   "required": ["authType"],
   "additionalProperties": false

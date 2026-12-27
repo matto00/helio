@@ -152,6 +152,11 @@ should be added here as a new entry rather than documented only in `CLAUDE.md`'s
 - **Fail-closed**: if `CONNECTOR_MASTER_KEY`/`CONNECTOR_MASTER_KEY_ID` is missing or invalid, every
   connector-credential write fails hard and loud — never a silent fallback to plaintext storage.
   See `EncryptedSecretBackendSpec`/`ConnectorCredentialRepositorySpec` for the tests proving this.
+- **OAuth client secrets (HEL-595)**: the client secret of an `oauth2_client_credentials` connector is such a credential. Its
+  access tokens are never stored: they are held in process memory only, with what an API error text must not show (the secret and
+  the Basic header value), and removed at the token's expiry at the latest (24 hours at most). The instance that handles a
+  rotation, a change to `none` or a delete removes the entry as soon as the write has committed, and does not cache the result of a
+  fetch then in progress. Another instance keeps its entry until the connector's next read or that expiry.
 
 ### Rotation procedure (executable)
 

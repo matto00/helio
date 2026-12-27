@@ -70,6 +70,14 @@ export interface CreatePendingConnectorResult {
   expiresAt: string;
 }
 
+/** HEL-595: the sign-in settings `create_connector` may pass for an `oauth2_client_credentials` Connector. No secret field. */
+export interface ClientCredentialsInput {
+  tokenUrl: string;
+  clientId: string;
+  scope?: string;
+  clientAuth?: "basic" | "body";
+}
+
 /** HEL-886 design.md Decision 1: `POST /api/connectors`' response, mapped into the same
  *  allow-listed shape as `ConnectorSummary` -- id/name/kind/host ONLY, never `config` or a
  *  credential field in any form. Distinct type (not a reuse of `ConnectorSummary`) so a

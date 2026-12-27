@@ -180,7 +180,9 @@ private[api] final class ApiRoutesServiceWiring(
       // HEL-504 D3: the same Sheets base URL `Main` pins the driver's reads to.
       sheetsBaseUrl = googleSheets.apiBaseUrl,
       // HEL-2216 D4: a Sheets connector create/update is refused while the flag is off for the caller.
-      featureGate = core.featureGate
+      featureGate = core.featureGate,
+      // HEL-595: the same driver whose token cache this instance's reads use.
+      forgetSignIn = pipelines.connector.forgetSignIn
     )
   // HEL-955: completion routes.
   // Expiry read once from env (design.md D9: min(configured, 24h)) -- fromEnv-once convention.
@@ -190,7 +192,9 @@ private[api] final class ApiRoutesServiceWiring(
     new ConnectorCompletionService(
       connectorRepo,
       connectorCompletionTokenRepo,
-      defaultExpiry = ConnectorCompletionService.clampExpiry(sys.env.get("CONNECTOR_COMPLETION_EXPIRY_MINUTES"))
+      defaultExpiry = ConnectorCompletionService.clampExpiry(sys.env.get("CONNECTOR_COMPLETION_EXPIRY_MINUTES")),
+      resolveHost = dataSourceUrlResolveHost,
+      isBlocked = dataSourceUrlIsBlocked
     )
   // HEL-371: unconditional (not Option-guarded, unlike workspaceTeardownServiceOpt
   // above) — every dependency (dashboardService/dataSourceService/dataTypeService/

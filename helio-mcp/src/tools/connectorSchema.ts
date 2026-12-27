@@ -1,6 +1,6 @@
 /**
- * Zod schema for `create_connector` (HEL-886 design.md Decisions 1-4) — creates
- * credential-less Connectors only (`authType: "none"`). Split into its own module for the
+ * Zod schema for `create_connector` (HEL-886 design.md Decisions 1-4) — a ready Connector for
+ * `authType: "none"`, otherwise a pending one a human completes (HEL-955). Split into its own module for the
  * same reason `restDataSourceSchema.ts` is (HEL-828): a unit test can import just this
  * narrow surface without pulling `write.ts`'s full Zod-schema surface into the compile
  * graph.
@@ -60,8 +60,9 @@ import { rejectCredentialField } from "./credentialDenylist.js";
 const CREDENTIAL_REJECT_OPTS = {
   toolName: "create_connector",
   alternative:
-    "create_connector only creates unauthenticated (authType: none) Connectors — a " +
-    "credentialed host is completed by a human at the in-app /connectors page.",
+    "create_connector never takes a secret: for a credentialed host pass its authType to get a " +
+    "completion URL where a human submits it (or a human creates the Connector at the in-app " +
+    "/connectors page).",
 };
 
 export const createConnectorInputSchema = {
@@ -75,6 +76,25 @@ export const createConnectorInputSchema = {
   // shape; the actual secret always arrives later, out-of-band, through the completion page.
   apiKeyName: z.string().min(1).optional(),
   apiKeyPlacement: z.enum(["header", "query"]).optional(),
+  // HEL-595 design.md D7: the sign-in settings of an `oauth2_client_credentials` Connector. A strict object with no secret field, so a
+  // client secret pasted anywhere in it is refused; a human types it on the completion page.
+  clientCredentials: z
+    .strictObject(
+      {
+        tokenUrl: z.string().min(1),
+        clientId: z.string().min(1),
+        scope: z.string().optional(),
+        clientAuth: z.enum(["basic", "body"]).optional(),
+      },
+      {
+        error: (issue) =>
+          issue.code === "unrecognized_keys"
+            ? "clientCredentials accepts only tokenUrl, clientId, scope and clientAuth; " +
+              "never a secret — a human types the client secret on the completion page."
+            : undefined,
+      },
+    )
+    .optional(),
   // Explicit, always-rejecting fields (Decision 3, shared mechanism with
   // create_rest_data_source) — loud, not silent, naming the /connectors out-of-band path.
   auth: rejectCredentialField("auth", CREDENTIAL_REJECT_OPTS),

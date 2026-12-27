@@ -1,5 +1,6 @@
 package com.helio.domain.connectors
 
+import com.helio.domain.model.StoredJson
 import spray.json._
 
 /** HEL-822 design.md Decision 3 (revised, skeptic round 1 CR1/CR2): the non-secret shape
@@ -13,7 +14,8 @@ import spray.json._
  *  present in the request body and set the field themselves.
  *
  *  {{{
- *  { "authType": "none" | "bearer" | "api_key" | "oauth2",
+ *  { "authType": "none" | "bearer" | "api_key" | "oauth2" | "oauth2_client_credentials",
+ *    "clientCredentials": { "tokenUrl", "clientId", "scope"?, "clientAuth" },  // only oauth2_client_credentials (HEL-595)
  *    "apiKeyName": "<header/query param name>",  // present only when authType = "api_key"
  *    "apiKeyPlacement": "header" | "query",        // present only when authType = "api_key"
  *    "oauthProvider": "google_sheets",             // present only when authType = "oauth2" (HEL-504)
@@ -32,7 +34,9 @@ final case class ConnectorAuthShape(
     // HEL-504: the token provider of an `oauth2` Connector (`google_sheets`); `None` for every other auth type.
     oauthProvider: Option[String] = None,
     // HEL-514 D1: the id of the brand the connector was created from (`google_sheets`); `None` for a generic or pre-brand connector.
-    brand: Option[String] = None
+    brand: Option[String] = None,
+    // HEL-595: the sign-in settings of an `oauth2_client_credentials` Connector; `None` for every other auth type and for an incomplete block.
+    clientCredentials: Option[ClientCredentialsSettings] = None
 )
 
 object ConnectorAuthShape extends DefaultJsonProtocol {
@@ -57,6 +61,7 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         ++ c.apiKeyPlacement.map("apiKeyPlacement" -> JsString(_))
         ++ c.oauthProvider.map("oauthProvider" -> JsString(_))
         ++ c.brand.map("brand" -> JsString(_))
+        ++ c.clientCredentials.map("clientCredentials" -> _.toJson)
     )
 
     override def read(json: JsValue): ConnectorAuthShape = {
@@ -68,7 +73,8 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
         oauthProvider   = obj.fields.get("oauthProvider").collect { case JsString(s) => s },
         brand           = obj.fields.get("brand").collect { case JsString(s) => s },
         defaultHeaders  = readDefaultHeaders(obj.fields.get("defaultHeaders")),
-        `implicit`      = obj.fields.get("implicit").collect { case JsBoolean(b) => b }.getOrElse(false)
+        `implicit`      = obj.fields.get("implicit").collect { case JsBoolean(b) => b }.getOrElse(false),
+        clientCredentials = obj.fields.get("clientCredentials").flatMap(ClientCredentialsSettings.fromStored)
       )
     }
   }
@@ -86,7 +92,8 @@ object ConnectorAuthShape extends DefaultJsonProtocol {
    *  field by `format.read` above, never routed through this fallback. */
   def parse(raw: String): ConnectorAuthShape =
     try {
-      JsonParser(raw).convertTo[ConnectorAuthShape]
+      // HEL-595: stored config, so the stored-JSON parse (a raw U+FFFF would otherwise read as `authType = "none"`).
+      StoredJson.parse(raw).convertTo[ConnectorAuthShape]
     } catch {
       case _: RuntimeException => ConnectorAuthShape(authType = "none")
     }

@@ -220,3 +220,31 @@ describe("createConnectorSchema", () => {
     expect(result.success).toBe(false);
   });
 });
+
+describe("createConnectorSchema clientCredentials (HEL-595)", () => {
+  const base = {
+    name: "Billing",
+    baseUrl: "https://api.example.test",
+    authType: "oauth2_client_credentials",
+  };
+  const block = { tokenUrl: "https://auth.example.test/token", clientId: "id" };
+
+  it("accepts the sign-in settings", () => {
+    expect(createConnectorSchema.safeParse({ ...base, clientCredentials: block }).success).toBe(
+      true,
+    );
+  });
+
+  it("refuses a secret inside the block or beside it", () => {
+    const pasted = "dummy-pasted-value";
+    for (const input of [
+      { ...base, clientCredentials: { ...block, clientSecret: pasted } },
+      { ...base, clientCredentials: block, clientSecret: pasted },
+      { ...base, clientCredentials: block, credential: pasted },
+    ]) {
+      const result = createConnectorSchema.safeParse(input);
+      if (result.success) throw new Error("expected a failed parse");
+      expect(JSON.stringify(result.error.issues)).not.toContain(pasted);
+    }
+  });
+});
