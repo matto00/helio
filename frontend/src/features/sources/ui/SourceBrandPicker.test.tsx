@@ -16,11 +16,12 @@ const EXPECTED_LABELS = [
   "Google Cloud Storage",
   "Amazon S3",
   "Incoming webhook",
+  "Twitch",
   "Google Sheets",
 ];
 
 describe("SourceBrandPicker (HEL-2181)", () => {
-  it("renders 12 tiles in the pre-brand order, BigQuery, Cloud Storage, Amazon S3, Incoming webhook then Google Sheets last, with the same labels, as one named radiogroup", () => {
+  it("renders 13 tiles in the pre-brand order, BigQuery, Cloud Storage, Amazon S3, Incoming webhook, Twitch then Google Sheets last, with the same labels, as one named radiogroup", () => {
     render(
       <SourceBrandPicker
         // HEL-2216 D2b set-up: the full list (Sheets on), not the fallback, which no longer carries Sheets.

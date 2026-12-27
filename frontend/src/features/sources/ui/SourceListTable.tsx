@@ -67,6 +67,8 @@ function locationFor(source: DataSource): string | null {
       return objectLocationText("gs", source.config);
     case "s3":
       return objectLocationText("s3", source.config);
+    case "twitch":
+      return source.config.channel;
     case "dataset":
     case "webhook": // HEL-604: it receives rows; there is no place they are read from.
       return null;

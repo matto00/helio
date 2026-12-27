@@ -172,6 +172,12 @@
 - The secret field's description is the two address rows only (`ClientCredentialsDestinations.tsx`, `ConnectorCompletionPage.tsx`, a Jest
   case, `design.md` D7). This run's red output is kept outside the repository
 
+## Run 17: merge of HEL-2257
+
+- Merge of `origin/main` (9a5696e64). Resolved by hand, both sides kept: `ConnectorAuthType.scala` (comments), `SourceReadLimits.scala`
+  (both sets of texts), `domain/connectors/README.md`. `openspec/specs/connector-spi/spec.md` names the `twitch` kind beside the
+  `google_sheets` provider, and one README remark about this ticket is brought up to date
+
 ## Deviations from the design
 
 - The client secret is redacted from API error texts as well as the token. The token source therefore keeps the secret's spellings in memory
@@ -288,3 +294,9 @@
 - `shared-test-fixtures/connector-brands/brands.json`
 - `shared-test-fixtures/connectors/client-credentials.json`
 - `shared-test-fixtures/feature-flags/brands-off.json`
+- `openspec/specs/connector-brands/spec.md`
+- `openspec/specs/connector-spi/spec.md`
+- `openspec/specs/connectors/connector-management/spec.md`
+- `openspec/specs/connectors/pending-connector-handoff/spec.md`
+- `openspec/specs/rest-api-connector/spec.md`
+- `openspec/specs/rest-oauth2-client-credentials/spec.md`

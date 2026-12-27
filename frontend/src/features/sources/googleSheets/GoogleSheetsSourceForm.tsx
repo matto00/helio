@@ -42,7 +42,7 @@ export interface GoogleSheetsSourceFormProps {
   /** Called when Create is pressed with no name; the modal flags its own field. */
   onNameMissing: (message: string) => void;
   /** Values restored after the Google round trip (applied once, at mount). */
-  initial?: Omit<SheetsFormValues, "name"> | null;
+  initial?: (Partial<Omit<SheetsFormValues, "name">> & { dataset?: string }) | null;
   /** The Add source step sits inside another modal (create pipeline, add root); saved so the return can say that modal is not restored. */
   nested?: boolean;
   /** Called with the new source's id once it exists (also after a read failure: the source exists). */

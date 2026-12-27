@@ -141,8 +141,9 @@ static capabilities of the connector (not a specific config instance).
 ### Requirement: Auth-type vocabulary with a reserved OAuth slot
 The connector layer SHALL declare one auth-type vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`,
 `service_account`, `access_key` and `oauth2_client_credentials`. Each value SHALL state whether it is implemented, and
-every one of them is: `basic` means a SQL source's user and password today, and `oauth2` is implemented for the
-`google_sheets` provider only. Declaring the vocabulary SHALL NOT change which auth types `POST /api/connectors`,
+every one of them is: `basic` means a SQL source's user and password today, and `oauth2` is implemented for a
+Connector with the `google_sheets` provider, and for the `twitch` kind, which holds its own grant and has no
+Connector. Declaring the vocabulary SHALL NOT change which auth types `POST /api/connectors`,
 `PATCH /api/connectors/:id`, source creation or the REST/SQL drivers accept, nor how a stored connector row's
 `config.authType` is read.
 

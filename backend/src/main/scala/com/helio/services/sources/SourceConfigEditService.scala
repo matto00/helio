@@ -74,6 +74,12 @@ final class SourceConfigEditService(
                 }
               case Some(_: WebhookSource) =>
                 Future.successful(Left(ServiceError.BadRequest(SourceWebhookOps.NothingToFetch)))
+              // HEL-2257: the flag first, then "create a new source": the channel is pinned at create.
+              case Some(_: TwitchSource) =>
+                featureGate.require(FeatureFlags.TwitchSource, user.id, AuthRefusal.TwitchSourceOff).map {
+                  case Left(refusal) => Left(refusal)
+                  case Right(())     => Left(ServiceError.BadRequest("A Twitch source's config cannot be edited; create a new source"))
+                }
               case Some(source) =>
                 plan(source, req.name.map(_.trim).getOrElse(source.name), cfg, user).flatMap {
                   case Left(err)   => Future.successful(Left(err))

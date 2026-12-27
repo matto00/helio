@@ -3,11 +3,12 @@
 // that a page's own unmount cleanup (StrictMode runs it at mount) could flip back.
 
 import type { SheetsFormValues } from "../googleSheets/googleSheetsReturnState";
+import type { TwitchFormValues } from "../twitch/twitchReturnState";
 
 export interface AddSourceReopen {
-  /** The brand tile to select (`google_sheets`). */
+  /** The brand tile to select (`google_sheets`, `twitch`). */
   brandId: string;
-  values: SheetsFormValues;
+  values: SheetsFormValues | TwitchFormValues;
   /** `pathname + search` the user left from; the reopen is shown only while the pathname matches. */
   returnPath: string;
   /** The Add source step was nested in another modal (create pipeline, add root), which the return cannot restore. */

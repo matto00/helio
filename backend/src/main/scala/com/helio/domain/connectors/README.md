@@ -122,6 +122,7 @@ edit is refused for these kinds, so the mode is chosen when the source is create
 | `http`            | `RestApiConnectorDriver`, `RestRequestIssuer`, `RestRequestComposer`, `RestRetry`, `RestRateLimit`, `RestPagination`, `RestPagedFetch`, `PagingEarlyStop`, `RestResponseReads`, `RestRowEstimate`, `TemplateInterpolator`, `ConnectionTestFailure` (test deadline), `LargeReadGate` / `DefaultReadPools` / `ReadReservations`, `OpenWork`, `ReadTimeLimit`, `RestEphemeralReads`, and the SSRF guard and sender in `services/sources/` (`ContentSourceSupport`, `PinnedExchange`, `PinnedLane`, `PinnedPoolSettingsCache`) |
 | `sql`             | `SqlConnectorDriver`, `SqlConnectionPool`, `SqlPoolRegistry`, `SqlPooledAccess`, `SqlQueryGate`, `ReadOnlySqlGuard` / `ReadOnlySqlLexer`, `SqlReadOnlyTxn`, `SqlReadCaps`, `SqlRowReader`, `SqlRowsClaim`, `SqlTls`, `SqlEgressSocketFactories`, `SqlConnectionProbe`, `SqlClaimedRead`, `SqlConnectDeadline`, `SqlOpenConnection`, `SqlHelperPool`, `SqlLoginPlugins`                                                                                                                                                     |
 | `http` (BigQuery) | `BigQueryConnectorDriver`, `BigQueryReader`, `BigQueryTypes`, `ServiceAccountKey`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `http` (Twitch)   | `TwitchConnectorDriver`, `TwitchReplies`, `TwitchMessages`; `services/twitch/`; `services/sources/SourceTwitchOps`                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `object_storage`  | `GcsConnectorDriver`, `GcsObjectStoreClient`, `GuardedObjectFetch`, `GoogleServiceAccountToken`, and the provider-neutral seam `ObjectStoreClient` / `ObjectStorageRead` (HEL-564); `S3ConnectorDriver`, `S3ObjectStoreClient`, `AwsSigV4`, `S3AccessKey`, `ObjectStorageDriverCore` (HEL-568); `services/sources/SourceGcsOps`, `SourceS3Ops`                                                                                                                                                                             |
 | `file`            | uploads and URL fetches read in `services/sources/` (CSV, text, PDF, image); no `ConnectorDriver`                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `push`            | the `webhook` kind: `api/routes/sources/WebhookIngestRoutes`, `services/sources/WebhookIngestService` and `WebhookPayloadReader`; nothing is fetched                                                                                                                                                                                                                                                                                                                                                                       |
@@ -160,10 +161,15 @@ socket timeout is set.
 ## Where auth lives
 
 `ConnectorAuthType` is the vocabulary: `none`, `bearer`, `api_key`, `basic`, `oauth2`, `service_account` (HEL-527, BigQuery
-only), `access_key` (S3) and `oauth2_client_credentials`. `oauth2` is implemented for the `google_sheets` provider ONLY (HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
+only), `access_key` (S3) and `oauth2_client_credentials`. For a Connector, `oauth2` is implemented for the `google_sheets` provider ONLY
+(HEL-504; `config.oauthProvider`, any other provider is refused at create, update and read).
 Its token is never stored on the connector: `RestConnectorResolver` asks a `ConnectorTokenSource` for the connector OWNER's
 HEL-492 grant token on every read. A stored `oauth2` row with no provider fails the read
 with a clear error.
+
+The `twitch` kind (HEL-2257) is `oauth2` with no Connector: `services/twitch/` holds the user's own grant, refreshes it under a
+database lease (one refresh at a time across instances) and validates it hourly, `TwitchConnectorDriver` reads with it, and every
+request goes through `TwitchHttp` over `PinnedExchange`. Its texts are `TwitchMessages`; the flag is `twitchSource`.
 
 `oauth2_client_credentials` (HEL-595, REST only) is a type of its own: its client secret IS a stored credential, and
 `config.clientCredentials` (`tokenUrl`, `clientId`, `scope`, `clientAuth`) says where it goes. `services/oauth` fetches the
@@ -362,7 +368,7 @@ Background on the token, kept from before:
    access token, refreshing it when it expires within 60 s, or `NotConnected` / `ReauthorizationRequired` /
    `Unavailable`. The grant is per user (`google_sheets_grants`), not per connector, and is made through
    `POST /api/google-sheets/oauth/start`; its tokens are `connector_credentials` rows named `google-sheets:refresh` and
-   `google-sheets:access`. HEL-595 is generic REST OAuth2 and does not supply this token. A BigQuery source's
+   `google-sheets:access`. The client-credentials sign-in (HEL-595) does not supply this token. A BigQuery source's
    service-account key (HEL-527) is also a `connector_credentials` row, named `bigquery:<sourceId>` (one per source, so
    the name is a prefix, not a fixed pair). A future credentials list route must filter those two names AND every
    `bigquery:` row out: none of them belongs to a Connector.

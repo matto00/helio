@@ -9,7 +9,7 @@ import com.helio.api.protocols.pipelines.{AssertionSummary, LatestRunResponse, P
 import com.helio.api.routes.pipelines.PipelineRunRegistry
 import com.helio.domain.model.{AuthenticatedUser, OutputId, PipelineId, PipelineRootId, PipelineRunId, PipelineStepId, TruncatedRead, UserId}
 import com.helio.domain.engine.{InProcessExecutionBackend, InProcessPipelineEngine, PipelineExecutionBackend}
-import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, ClaimBudget, RestApiConnectorDriver}
+import com.helio.domain.connectors.{BigQueryConnectorDriver, GcsConnectorDriver, S3ConnectorDriver, TwitchConnectorDriver, ClaimBudget, RestApiConnectorDriver}
 import com.helio.domain.util.{Clock, SystemClock}
 import com.helio.services.sources.{ContentSourceSupport, SourceUrlFetch}
 import org.apache.pekko.actor.typed.ActorSystem
@@ -61,6 +61,7 @@ final class PipelineRunService(
     isBlocked: (String, InetAddress) => Boolean = (_, addr) => ContentSourceSupport.isBlockedAddress(addr),
     // HEL-527: the BigQuery driver a run over a `bigquery` root reads through; null fails that root fast with a named message.
     bigQuery: BigQueryConnectorDriver = null, gcs: GcsConnectorDriver = null, s3: S3ConnectorDriver = null, // HEL-564, HEL-568: `gcs`, `s3` likewise
+    twitch: TwitchConnectorDriver = null,
     // HEL-330 (design.md Decision 3): nullable-default convention mirrors binaryRefRepo/
     // alertEvaluationService/connector/auditService above. A default of
     // `new InProcessExecutionBackend(engine)` cannot compile as a constructor default (`engine`
@@ -129,7 +130,7 @@ final class PipelineRunService(
   // HEL-952 design.md Decision 4a: reuses the SAME resolveHost/isBlocked this class already
   // takes for URL-backed sources — one override per ApiRoutes construction, not a second,
   // independently-drifting SQL-specific pair.
-  private val engine = new InProcessPipelineEngine(fileSystem, connector, urlFetchSeam, resolveHost, isBlocked, aiStepClient, bigQuery = bigQuery, gcs = gcs, s3 = s3)
+  private val engine = new InProcessPipelineEngine(fileSystem, connector, urlFetchSeam, resolveHost, isBlocked, aiStepClient, bigQuery = bigQuery, gcs = gcs, s3 = s3, twitch = twitch)
 
   // HEL-330 (design.md Decision 3): the execution call sites (`PipelineRunExecutor.executeRun`,
   // `PipelineRunPreview.previewStep`/`previewAtNode`, `PipelineRunBackfill`) depend on this trait
