@@ -39,7 +39,7 @@ class SnowflakeRegistrationSpec extends AnyWordSpec with Matchers {
   }
 
   "the brand registry" should {
-    "carry a generic-icon snowflake brand tied to the flag, after webhook and before Sheets" in {
+    "carry a generic-icon snowflake brand tied to the flag, after Twitch and before Sheets" in {
       val ids = ConnectorBrandRegistry.all.map(_.id)
       val b   = ConnectorBrandRegistry.all.find(_.id == "snowflake").get
       b.displayName shouldBe "Snowflake"
@@ -50,7 +50,7 @@ class SnowflakeRegistrationSpec extends AnyWordSpec with Matchers {
       b.transport shouldBe ConnectorTransport.Http
       b.authTypes shouldBe Vector(ConnectorAuthType.KeyPair)
       b.defaultBaseUrl shouldBe None
-      ids.indexOf("snowflake") shouldBe ids.indexOf("webhook") + 1
+      ids.indexOf("snowflake") shouldBe ids.indexOf("twitch") + 1
       ids.indexOf("snowflake") shouldBe ids.indexOf("google_sheets") - 1
       ConnectorBrandRegistry.violations(ConnectorBrandRegistry.all) shouldBe empty
       ConnectorBrandRegistry.visible(_ => false).map(_.id) should not contain "snowflake"

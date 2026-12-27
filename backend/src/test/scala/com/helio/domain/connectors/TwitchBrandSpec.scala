@@ -12,9 +12,10 @@ class TwitchBrandSpec extends AnyWordSpec with Matchers {
   private val twitch = ConnectorBrandRegistry.all.find(_.id == "twitch")
 
   "the twitch brand" should {
-    "sit directly before google_sheets, behind its flag, with a generic icon and no provider" in {
+    "sit directly after webhook and before the later kind brands, behind its flag, with a generic icon and no provider" in {
       val ids = ConnectorBrandRegistry.all.map(_.id)
-      ids.takeRight(2) shouldBe Vector("twitch", "google_sheets")
+      // HEL-542: the `snowflake` kind brand follows it; `google_sheets`, the one brand that is not a kind, stays last.
+      ids.takeRight(4) shouldBe Vector("webhook", "twitch", "snowflake", "google_sheets")
       val brand = twitch.get
       brand.kind shouldBe "twitch"
       brand.transport shouldBe ConnectorTransport.Http

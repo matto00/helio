@@ -133,6 +133,8 @@
 ## Added by the merge of origin/main and the last-pass items
 
 - `backend/src/main/scala/com/helio/domain/connectors/GOOGLE-SHEETS.md`
+- `backend/src/test/scala/com/helio/domain/connectors/TwitchBrandSpec.scala`
+- `backend/src/test/scala/com/helio/infrastructure/persistence/V171TwitchGrantNonSuperuserSpec.scala`
 - `openspec/specs/snowflake-connector/spec.md`
 - `openspec/specs/connector-brands/spec.md`
 - `openspec/specs/connector-registry/spec.md`
