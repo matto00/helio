@@ -1,0 +1,42 @@
+# 5.7 what the release scripts and deploy workflows read (HEL-2294). Each command and its whole output.
+
+$ git grep -n -E 'check-runs|check-suites|/status|actions/runs|gh |ci-complete|workflow_run' -- scripts/release .github/workflows/cd-backend.yml .github/workflows/cd-frontend.yml
+scripts/release/audit-releases.sh:35:mapfile -t RELEASES < <(gh release list --limit 200 --json tagName -q '.[].tagName' || true)
+scripts/release/audit-releases.sh:75:  echo "Fix a missing Release with:  gh release create <tag> --verify-tag --title <tag> --notes-file <notes>"
+scripts/release/audit-releases.sh:76:  echo "Fix a stale branch by cutting the next release through scripts/release/cut-release.sh,"
+scripts/release/cut-release.sh:6:# any of the git push / git tag / gh release create commands, and without
+scripts/release/cut-release.sh:97:gh release create "$NEXT" --title "$NEXT" --notes-file "$NOTES" --verify-tag
+(exit 0)
+
+$ git grep -n -A2 -E '^on:' -- .github/workflows/cd-backend.yml .github/workflows/cd-frontend.yml
+.github/workflows/cd-backend.yml:7:on:
+.github/workflows/cd-backend.yml-8-  push:
+.github/workflows/cd-backend.yml-9-    tags: ["v*"]
+--
+.github/workflows/cd-frontend.yml:7:on:
+.github/workflows/cd-frontend.yml-8-  push:
+.github/workflows/cd-frontend.yml-9-    tags: ["v*"]
+(exit 0)
+
+$ git grep -c '' -- scripts/release
+scripts/release/audit-releases.sh:79
+scripts/release/backfill-tags.sh:53
+scripts/release/cut-release.sh:99
+(exit 0)
+
+$ git grep -l -E 'workflow_run:' -- .github/workflows
+.github/workflows/cache-janitor.yml
+.github/workflows/dependabot-auto-merge.yml
+.github/workflows/dependabot-metadata.yml
+(exit 0)
+
+$ git grep -n -E 'workflows:|workflow_run.event|branches:' -- .github/workflows/dependabot-auto-merge.yml .github/workflows/cache-janitor.yml
+.github/workflows/cache-janitor.yml:10:    workflows: [CI]
+.github/workflows/cache-janitor.yml:12:    branches: [main]
+.github/workflows/dependabot-auto-merge.yml:12:    workflows: ["CI"]
+.github/workflows/dependabot-auto-merge.yml:28:      github.event.workflow_run.event == 'pull_request' &&
+(exit 0)
+
+$ gh api 'repos/matto00/helio/commits/8c5e5b1c267dcdfaa2b130608f77cb998232343e/check-runs?per_page=100' --jq '.check_runs[]|select(.name=="ci-complete")|{name,conclusion,head_sha,url:.details_url}'
+{"conclusion":"success","head_sha":"8c5e5b1c267dcdfaa2b130608f77cb998232343e","name":"ci-complete","url":"https://github.com/matto00/helio/actions/runs/52137452251/job/161236704572"}
+(exit 0)

@@ -195,6 +195,13 @@ required, `--auto` waits for it. Watching checks and merging manually is still a
 reasonable habit, and it is what the agent-merge path does, but the _reason_ has
 changed — do not repeat the "no branch protection" claim without re-checking.
 
+### A green `main` run may not have run the tests
+
+Since HEL-2294, a push to `main` whose files are identical to what a green PR run tested skips the test jobs. Green then
+means "the linked PR run passed on these files", not "the tests ran on this run". `ci-complete` says which it was. Do not
+count a reused run as a flake sample or a timing sample. A step added to a gated job must not depend on the event, the ref
+or `origin/main`, or `main` silently stops running it. Rules and off switch: `docs/ci-main-reuse.md`.
+
 ### Poll CI by the exact head SHA, never "the newest run"
 
 The newest run on `main` may belong to a different commit. After a rebase, poll
