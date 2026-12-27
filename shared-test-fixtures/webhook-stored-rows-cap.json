@@ -1,0 +1,4 @@
+{
+  "description": "HEL-606: the number of rows a webhook source in incremental mode keeps. The server enforces it (StoredRowsCap.Default.maxRows) and the client says it (WEBHOOK_STORED_ROW_CAP).",
+  "maxRows": 10000
+}

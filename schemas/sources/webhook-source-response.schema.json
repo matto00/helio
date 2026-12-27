@@ -14,7 +14,11 @@
     "config": {
       "type": "object",
       "properties": {
-        "rootSelector": { "type": "string", "minLength": 1, "maxLength": 200 }
+        "rootSelector": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "syncMode": {
+          "const": "incremental",
+          "description": "HEL-606: present only when deliveries add their rows to the stored ones; absent means each delivery replaces them."
+        }
       },
       "additionalProperties": false
     },

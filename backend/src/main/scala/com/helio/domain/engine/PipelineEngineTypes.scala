@@ -48,7 +48,13 @@ object StepExecutionException {
 /** Per-read truncation stats (HEL-861, design D5) — `SourceReadStats(false, None)` for every
  *  uncapped kind (static/CSV/text/PDF/image), which is factually correct: those paths apply no
  *  cap. REST and SQL populate it from their `FetchOutcome`. */
-final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap, objectsRead: Option[Int] = None)
+final case class SourceReadStats(truncated: Boolean, availableRowCount: Option[Long], pagesFetched: Option[Int] = None, pagingCheck: Option[PagingCheck] = None, rowCap: Int = SourceReadLimits.DefaultRowCap, objectsRead: Option[Int] = None,
+  // HEL-606: a webhook source in `incremental` mode that has dropped its oldest rows. NOT `truncated`: `truncated` means the source holds
+  // more rows than this read returned; here the read returned everything it holds.
+  olderRowsDropped: Option[Long] = None) {
+  /** Whether a run over this read must say its results cover only part of the data: rows left unread, or dropped before it. */
+  def partial: Boolean = truncated || olderRowsDropped.isDefined
+}
 
 /** HEL-905 (design.md Decision 8): the Phase-1 graph invariant was violated by the given step
  *  tree, identified by the offending node's id string (`"root"` for the virtual pipeline root)

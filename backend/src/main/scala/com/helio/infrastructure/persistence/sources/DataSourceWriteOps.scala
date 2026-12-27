@@ -62,11 +62,15 @@ private[sources] trait DataSourceWriteOps { self: DataSourceRepository =>
       case p: PdfSource    => DataSourceConfigCodec.encodePdf(p.config)
       case i: ImageSource  => DataSourceConfigCodec.encodeImage(i.config)
     }
-    val action = table
-      .filter(_.id === source.id.value)
-      .map(r => (r.name, r.config, r.updatedAt))
-      .update((source.name, configJson, source.updatedAt))
-      .andThen(table.filter(_.id === source.id.value).result.headOption)
+    val target = table.filter(_.id === source.id.value)
+    // HEL-606 D1: a webhook source's config is only written by the mode switch, under the source lock. Writing back the copy this caller read
+    // earlier (a rename) could put an old mode back.
+    val write = source match {
+      case _: WebhookSource => target.map(r => (r.name, r.updatedAt)).update((source.name, source.updatedAt))
+      case _                => target.map(r => (r.name, r.config, r.updatedAt)).update((source.name, configJson, source.updatedAt))
+    }
+    val action = write
+      .andThen(target.result.headOption)
       .map(_.map(rowToDomain))
     ctx.withUserContext(user.id.value)(action)
   }

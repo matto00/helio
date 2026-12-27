@@ -2,15 +2,16 @@
 
 ## Purpose
 A `webhook` data source receives rows: an outside system POSTs JSON to the source's own URL with a token that can do
-nothing else, and the payload replaces the source's rows. It is off unless `webhookSource` is on.
+nothing else, and the payload replaces the source's rows or, in `incremental` mode, is added to them. It is off unless `webhookSource` is on.
 
 ## Requirements
 
 ### Requirement: A webhook source is created empty
-`POST /api/sources` with `type: "webhook"`, a name and an optional `rootSelector` SHALL create a source with no rows, no
+`POST /api/sources` with `type: "webhook"`, a name, an optional `rootSelector` and an optional `syncMode` SHALL create a source with no rows, no
 columns and no ingest token. `rootSelector`, when given, SHALL be 1 to 200 characters of non-empty dot-separated
 segments holding no U+0000, no U+FFFF and no unpaired surrogate; anything else SHALL be `400` before anything is stored. Preview and pipeline runs of a source that has received
-nothing SHALL read zero rows, not fail. The source's config SHALL NOT be editable after create.
+nothing SHALL read zero rows, not fail. `syncMode` SHALL be `replace` or `incremental` (anything else is `400`); a source without it is in
+`replace` mode. After create, `syncMode` SHALL be the only editable part of the config.
 
 #### Scenario: Create, then read before any delivery
 - **WHEN** a caller with `webhookSource` on creates a webhook source and previews it
@@ -26,7 +27,7 @@ The source's owner SHALL create or replace its ingest token with `POST /api/data
 `201 {token, createdAt}` with `Cache-Control: no-store`. The token SHALL carry at least 256 bits of randomness and a
 prefix distinct from every other Helio credential. Only its SHA-256 SHALL be stored. A source SHALL have at most one
 token: creating one SHALL stop the previous one from working at once. `DELETE` on the same path SHALL revoke it (`204`,
-also when there is none). `GET` SHALL answer `{active, createdAt?, lastUsedAt?, lastDelivery?: {receivedAt, rowCount}}`.
+also when there is none). `GET` SHALL answer `{active, createdAt?, lastUsedAt?, lastDelivery?: {receivedAt, rowCount}, stored: {rowCount, byteCount, droppedRows, lastDroppedAt?}}`.
 No other response, error, audit row or log line at any level SHALL contain the token or part of it, and no
 response, error, audit row or log line at INFO or above SHALL contain its hash. Creating and revoking SHALL
 require a session (a personal access token gets `403`); a creation whose session has ended before the write SHALL be
@@ -77,11 +78,11 @@ SHALL be `503` with `Retry-After`, not `401`. A malformed `Authorization` header
 ### Requirement: A delivery replaces the rows whole or changes nothing
 An accepted body SHALL be JSON. With a `rootSelector`, the value at that path is used, else the whole body. An array of
 objects SHALL become one row per object; a single object SHALL become one row; an empty array SHALL leave the source with
-zero rows and its columns unchanged. Any other value SHALL be `422`. Nested objects SHALL be flattened to columns exactly
-as a REST source's are. The rows and the inferred schema SHALL be replaced in one transaction, under the source owner's
+zero rows and its columns unchanged, unless it is in `incremental` mode. Any other value SHALL be `422`. Nested objects SHALL be flattened to columns exactly
+as a REST source's are. In `replace` mode the rows and the inferred schema SHALL be replaced in one transaction, under the source owner's
 row-level security, only while the token used is still the source's token. The answer SHALL be
 `200 {rowCount, receivedAt}` and SHALL be sent only after the write has committed. A failed or refused delivery SHALL leave the earlier rows
-and schema as they were. Of two deliveries at once, the last to commit SHALL hold, never a mix; a pipeline run that
+and schema as they were. In `replace` mode, of two deliveries at once, the last to commit SHALL hold, never a mix; a pipeline run that
 reads during a delivery SHALL see one delivery whole. A delivery with other columns SHALL be accepted, and pipelines that
 read the source SHALL then show the same schema-drift signal as for other sources.
 
@@ -159,7 +160,7 @@ SHALL get the endpoint's `401`. Reading stored rows, token status, revoking and 
 The source detail SHALL show the full delivery URL with a copy action, the token's state, controls to create, replace and
 revoke it (replace and revoke ask for confirmation and say what stops working), and the last delivery's time and row count. A new token SHALL be shown once
 with a copy action and a warning that it cannot be shown again, and SHALL NOT be kept after the section is left. The wording SHALL set
-the source apart from the pipeline-run hook. An example request SHALL use a placeholder, never the token.
+the source apart from the pipeline-run hook and SHALL say whether a delivery replaces the rows or adds to them, as the mode is. An example request SHALL use a placeholder, never the token.
 While no token is active the section SHALL say that deliveries are being refused and how to create a token, and that a password reset
 removes it.
 

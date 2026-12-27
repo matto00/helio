@@ -1,0 +1,16 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalPartialSpec:
+the sample of a source that dropped older rows
+- should give the exact count and not be truncated when it holds 1,000 rows or fewer *** FAILED ***
+  null was not equal to 2 (WebhookIncrementalPartialSpec.scala:38)
+- should give the count it holds and be truncated when that is over 1,000 *** FAILED ***
+  null was not equal to 1200 (WebhookIncrementalPartialSpec.scala:49)
+a pipeline that joins a source which dropped older rows
+- should have a draft preview from that source's sample, as the editor sends it *** FAILED ***
+  Vector({"reason":"sourceNotSupplied","step":"j","type":"unavailable"}) was not empty (WebhookIncrementalPartialSpec.scala:75)
+- should still mark the run partial and name the joined source's dropped rows
+Run completed in 10 seconds, 128 milliseconds.
+Total number of tests run: 4
+Suites: completed 1, aborted 0
+Tests: succeeded 1, failed 3, canceled 0, ignored 0, pending 0
+*** 3 TESTS FAILED ***

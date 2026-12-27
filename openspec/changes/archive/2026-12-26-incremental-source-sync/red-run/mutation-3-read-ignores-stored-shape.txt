@@ -1,0 +1,43 @@
+Run starting. Expected test count is: 0
+WebhookIncrementalColumnsSpec:
+the merged column list
+- should add a new column, give a null-only column its first type and widen integers to floats
+- should mark a column missing from a later delivery as nullable
+- should turn a column into a string column when the types clash, keeping the earlier rows
+a nested path
+- should stay separate columns when a later delivery's objects would be read as a map *** FAILED ***
+  Vector(None, None) was not equal to Vector(Some(1), Some(2)) (WebhookIncrementalColumnsSpec.scala:53)
+- should be kept as one column when the delivery that first holds it reads it as a map
+- should merge a literal dotted key with the nested one
+a delivery the merged list cannot take
+- should be refused at 1,001 columns, and taken at 1,000
+- should be refused when the column names together pass 640,000 characters
+- should be refused when more than 8 column names would share a hash code
+- should be refused when the recorded nested paths pass 10,000, though they make no column
+WebhookIncrementalSwitchSpec:
+a switch to incremental
+- should keep the stored rows, and later deliveries add to them
+- should keep the widest row stored in replace mode readable when map-like objects arrive at the same path
+- should answer 422 and stay in replace mode when the stored column names are too long to add to
+- should write a name sent with it
+a switch to replace
+- should keep the rows until the next delivery, which removes them all
+the config of a webhook source
+- should accept only syncMode, with a value it knows
+- should not be switched by another user
+- should not be switched while webhookSource is off for the owner
+- should survive a rename that read the source before the switch
+WebhookIncrementalRedoSpec:
+a delivery
+- should be parsed again with a path another delivery decided in between *** FAILED ***
+  TreeSet("m.k") was not equal to Set("m") (WebhookIncrementalRedoSpec.scala:45)
+- should be answered 503 with Retry-After, storing nothing, when the paths change at every attempt
+- should be parsed again as a replacing one when the source is switched in between
+a read over several deliveries
+- should not apply one delivery's limit on repeated nested names to their total *** FAILED ***
+  422 did not equal 200 run answered 422: {"message":"Source \"hook\": The response's nested field names are too long to flatten (a parent's name is repeated for every field under it); set the root selector below the long names, or select fewer records"} (WebhookIncrementalFixture.scala:58)
+Run completed in 19 seconds, 92 milliseconds.
+Total number of tests run: 23
+Suites: completed 3, aborted 0
+Tests: succeeded 20, failed 3, canceled 0, ignored 0, pending 0
+*** 3 TESTS FAILED ***

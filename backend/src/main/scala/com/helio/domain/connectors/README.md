@@ -37,9 +37,20 @@ when the request has ended, which after an abort that does not take effect is la
 
 **`push`** (HEL-604, the `webhook` kind, "Incoming webhook") fetches nothing: an outside system sends the rows to
 `POST /api/ingest/webhook/:sourceId` with the source's ingest token in `Authorization: Bearer`. There is no egress, so infer,
-connection test, refresh and config edit refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
+connection test and refresh refuse with fixed text, and a run or preview reads the stored deliveries. A sender that
 can only sign its requests (HMAC) or cannot set a header is not supported. This is not the pipeline-run hook (`/api/hooks/run`),
 which starts a run and takes no data.
+
+**Sync mode** (HEL-606, `syncMode` in the config, the one key a config edit accepts). `replace`, the default and stored as absent:
+each delivery replaces the rows. `incremental`: each delivery adds its rows after the stored ones, up to `StoredRowsCap` (10,000
+rows, 16 MiB of stored text, 128 MiB of read memory), oldest dropped first and the newest delivery always kept whole; a delivery
+sent twice adds its rows twice. The store is `webhook_payloads` (one row per delivery, `skipped_rows`, `heap_bytes`) plus
+`source_row_state` (V172: nested-path shape, untyped columns, dropped count). A nested path's shape (separate columns or one map
+column) is decided by the delivery in which it is first an object and never changes, so a stored row keeps the columns, width and
+price it was accepted with; the column list only grows (`ColumnMerge`, with its limits). `StoredRowsPrice` is the one price of
+reading a delivery. Switching changes no rows; `WebhookSyncModeSwitch` prices a `replace` delivery before a source becomes
+`incremental`. The store is built for the pulled kinds to use unchanged: a sync is one payload with `run_armed = true`; a
+watermark is theirs to add.
 
 **`object_storage`** (HEL-564) reads one object of a bucket and parses it with `ObjectFormatParser` (CSV, JSON, NDJSON, Parquet). `ObjectStoreClient`
 / `ObjectStoreSession` is the provider seam: a second provider (S3, HEL-568) adds a client and a kind, not a second read path.
@@ -280,8 +291,9 @@ The caller contract (the layer cannot bound bytes its caller already holds):
 
 `SyncMarker` (`Since(Instant)` or `Cursor(String)`) is an optional trailing parameter, default none, on SPI `fetch`,
 `fetchInUnit` and `fetchPooled`. The engine passes none. No driver uses it: a read with a marker sends the same
-request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental sync (HEL-606) reads the marker
-from the source and fills it in without changing these signatures again.
+request or runs the same query as one without (`SyncMarkerRunPathSpec`). Incremental pulls (SQL and REST, the tickets after
+HEL-606) read the marker from the source and fill it in without changing these signatures again. A webhook source in
+`incremental` mode uses no marker: a push source resumes from nothing.
 
 ## How to add a connector
 

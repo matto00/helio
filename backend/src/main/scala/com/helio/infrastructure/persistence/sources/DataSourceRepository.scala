@@ -23,7 +23,9 @@ import scala.util.Try
 class DataSourceRepository(
     private[sources] val ctx: DbContext,
     private[sources] val locks: PipelineDefinitionLocks = PipelineDefinitionLocks.Enforced,
-    private[sources] val dashboardWriteGuard: DashboardWriteGuard = DashboardWriteGuard.Enforced
+    private[sources] val dashboardWriteGuard: DashboardWriteGuard = DashboardWriteGuard.Enforced,
+    // HEL-606: what a webhook source in `incremental` mode keeps at most.
+    private[sources] val storedRowsCap: StoredRowsCap = StoredRowsCap.Default
 )(implicit private[sources] val ec: ExecutionContext)
     extends DataSourceReadOps
     with DataSourceStoredSchemaOps
@@ -33,7 +35,9 @@ class DataSourceRepository(
     with DataSourceAppendOps
     with DataSourceRowOps
     with DataSourceSchemaOps
-    with DataSourceWebhookOps {
+    with DataSourceWebhookOps
+    with DataSourceWebhookStoreOps
+    with DataSourceWebhookModeOps {
 
   import DataSourceRepository._
 

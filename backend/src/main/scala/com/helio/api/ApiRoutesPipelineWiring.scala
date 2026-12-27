@@ -135,7 +135,7 @@ private[api] final class ApiRoutesPipelineWiring(
   // HEL-1628: owns its own engine; shares the run's URL-fetch seam and host guards but never PipelineRunService.
   private[api] val sourceSampleService = new SourceSampleService(dataSourceRepo, fileSystem, connector, system, sqlUrlResolveHost, sqlUrlIsBlocked, pipelineRepo, pipelineStepRepo, bigQuery = bigQuery, gcs = gcs, s3 = s3, twitch = twitch.driver)
   private[api] val sourceService     = new SourceService(dataSourceRepo, connector, auditService, connectorRepo, sqlUrlResolveHost, sqlUrlIsBlocked, bigQuery = bigQuery, featureGate = core.featureGate, gcs = gcs, s3 = s3,
-    webhookRowsPool = webhookSettings.previewRowsPool, twitch = twitch.driver, twitchGrants = twitch.grants)
+    webhookRowsPool = webhookSettings.previewRowsPool, webhookBeforeModeWrite = webhookSettings.beforeModeWrite, twitch = twitch.driver, twitchGrants = twitch.grants)
   // HEL-604: the public delivery route and the owner's token operations.
   // D7a: a stored delivery arms the auto-runs of the pipelines that read it, wherever auto-run is wired.
   private val armingWebhookSettings = webhookSettings.copy(afterDeliveryCommitted = (sourceId, ownerId, payloadId) => {

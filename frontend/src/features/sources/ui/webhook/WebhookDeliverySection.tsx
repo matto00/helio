@@ -7,16 +7,23 @@ import { InlineError } from "../../../../shared/chrome/InlineError";
 import { useFeature } from "../../../featureFlags/useFeature";
 import { Spinner } from "../../../../shared/ui/Spinner";
 import { CopyButton } from "./CopyButton";
+import type { WebhookSyncMode } from "../../types/webhookSourceConfig";
 import { exampleRequest, TOKEN_PLACEHOLDER } from "./exampleRequest";
 import { useWebhookTokenStatus } from "./useWebhookTokenStatus";
+import { WebhookStoredRowsPanel } from "./WebhookStoredRowsPanel";
 import { WebhookTokenControls } from "./WebhookTokenControls";
 
 interface WebhookDeliverySectionProps {
   sourceId: string;
   rootSelector?: string;
+  syncMode?: WebhookSyncMode;
 }
 
-export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDeliverySectionProps) {
+export function WebhookDeliverySection({
+  sourceId,
+  rootSelector,
+  syncMode = "replace",
+}: WebhookDeliverySectionProps) {
   const { status, setStatus, loadError, retry } = useWebhookTokenStatus(sourceId);
   // Off: the server refuses deliveries and token creation; the source, its rows and any token are kept.
   const deliveriesOn = useFeature("webhookSource");
@@ -28,8 +35,9 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
     <section className="webhook-delivery" aria-label="Incoming webhook">
       <h4 className="eyebrow source-detail-panel__section-title">Incoming webhook</h4>
       <p className="webhook-delivery__text">
-        Another system sends rows to this source with an HTTP POST, and each delivery replaces all
-        of them. This is not the pipeline run hook, which starts a run and takes no data.
+        Another system sends rows to this source with an HTTP POST, and each delivery{" "}
+        {syncMode === "incremental" ? "adds its rows to the stored ones" : "replaces all of them"}.
+        This is not the pipeline run hook, which starts a run and takes no data.
       </p>
 
       {!deliveriesOn && (
@@ -69,6 +77,15 @@ export function WebhookDeliverySection({ sourceId, rootSelector }: WebhookDelive
               ? `${last.rowCount.toLocaleString()} ${last.rowCount === 1 ? "row" : "rows"}, received ${new Date(last.receivedAt).toLocaleString()}`
               : "No deliveries yet."}
           </p>
+          {status.stored && (
+            <WebhookStoredRowsPanel
+              sourceId={sourceId}
+              syncMode={syncMode}
+              stored={status.stored}
+              canSwitch={deliveriesOn}
+              onStatus={setStatus}
+            />
+          )}
         </>
       )}
 
