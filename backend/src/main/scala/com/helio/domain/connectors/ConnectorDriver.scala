@@ -85,7 +85,7 @@ final case class NewestObject(key: String, writtenAt: Instant)
  *  @param billedPerRead       whether the provider bills the account holder for each read (HEL-2288). Required, with no default, so a
  *                             new kind has to answer: nothing but a user's request may read a billed source. This is the only
  *                             declaration of it; the frontend learns it from the source payload.
- *  @param requiredFields     the connector kind's required config fields (HEL-484) — descriptors
+ *  @param requiredFields      the connector kind's required config fields (HEL-484) — descriptors
  *                             only, never values; defaults to `Vector.empty`
  */
 final case class ConnectorMetadata(

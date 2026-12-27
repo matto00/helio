@@ -31,16 +31,23 @@ export function SampleNotLoaded({ pipelineId, sample, forStep, focusRef }: Sampl
           billed.has(id),
         );
 
-  const onlyFreeFailed = billedOffer.length === 0 && sample.state === "failed";
-  const sentences = onlyFreeFailed
-    ? [`The sample of ${sample.offer.map(named).join(", ")} could not be read.`]
+  // Only a free source is on offer: it failed, or it is being read again after a press.
+  const onlyFree = sample.offer.length > 0 && billedOffer.length === 0;
+  const freeNames = sample.offer.map(named).join(", ");
+  const retrying = onlyFree && sample.state === "loading";
+  const sentences = onlyFree
+    ? [
+        retrying
+          ? `The sample of ${freeNames} is being read again.`
+          : `The sample of ${freeNames} could not be read.`,
+      ]
     : [
         billedIds.length === 1
           ? `${named(billedIds[0])} bills for every read, so Helio reads it only when you ask. One sample is used for every step.`
           : "These sources bill for every read, so Helio reads them only when you ask. One sample of each is used for every step.",
       ];
   if (forStep && sample.ai) sentences.push("This step's own rows are shown only after a run.");
-  if (forStep && !onlyFreeFailed && sample.billedJoin)
+  if (forStep && !onlyFree && sample.billedJoin)
     sentences.push(
       "If the joined source has more than 1,000 rows, this step's rows are shown only after a run.",
     );
@@ -51,7 +58,7 @@ export function SampleNotLoaded({ pipelineId, sample, forStep, focusRef }: Sampl
       <EmptyState
         variant="sidebar"
         icon={<Database />}
-        title={onlyFreeFailed ? "Sample unavailable" : "Sample not loaded"}
+        title={retrying ? "Loading sample" : onlyFree ? "Sample unavailable" : "Sample not loaded"}
         description={sentences.join(" ")}
       />
       {sample.canLoad && sample.offer.length > 0 && (

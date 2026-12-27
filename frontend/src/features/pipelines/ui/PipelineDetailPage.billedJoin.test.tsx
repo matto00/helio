@@ -173,6 +173,76 @@ describe("a billed joined source", () => {
   });
 });
 
+describe("a free joined source beside a billed root", () => {
+  const WEST = source("csv2", "zones", "csv");
+  const serverError = (message: string) => ({
+    isAxiosError: true,
+    response: { status: 502, data: { message } },
+  });
+
+  it("offers nothing and tells the owner nothing about viewers while a free source is still being read", async () => {
+    const options: FakeOptions = {
+      roots: [rootOf("r1", BQ)],
+      steps: [joinStep("j", CSV.id), joinStep("k", WEST.id, { parentStepId: "j" })],
+      outputs: [outputOn("o1", "joined", { nodeStepId: "k" })],
+      sources: [BQ, CSV, WEST],
+    };
+    const api = installFakeApi(options);
+    api.samples.csv = "The file could not be read.";
+    api.samples.csv2 = new Promise(() => {});
+    const store = makeSpineStore({
+      currentUserId: "u-1",
+      pipeline: api.pipeline,
+      sources: api.sources,
+      outputs: options.outputs ?? [],
+    });
+    await renderSpinePageSettled(store, "/pipelines/pipe-1", true);
+    await quiet();
+    await click(stepRow(2));
+
+    expect(screen.queryByText(/People who can edit/)).toBeNull();
+    expect(screen.queryByText(/could not be read\.\s*People/)).toBeNull();
+    expect(within(rows()).queryByText(/The sample of/)).toBeNull();
+    expect(within(rows()).queryByRole("button", { name: /^Read/ })).toBeNull();
+    expect(within(output()).queryByText(/Sample unavailable/)).toBeNull();
+  });
+
+  it("keeps the pressed button while the free source is read again, and announces a second failure", async () => {
+    const options: FakeOptions = {
+      roots: [rootOf("r1", BQ)],
+      steps: [joinStep("j", CSV.id)],
+    };
+    const api = installFakeApi(options);
+    api.samples.csv = "The file could not be read.";
+    const store = makeSpineStore({
+      currentUserId: "u-1",
+      pipeline: api.pipeline,
+      sources: api.sources,
+      outputs: [],
+      samples: { bq: sampleOf(["north"]) },
+    });
+    await renderSpinePageSettled(store, "/pipelines/pipe-1", true);
+    await quiet();
+
+    let fail: (reason: unknown) => void = () => {};
+    api.samples.csv = new Promise((_, reject) => (fail = reject));
+    const button = within(rows()).getByRole("button", { name: "Read a sample of regions" });
+    button.focus();
+    await click(button);
+
+    expect(button).toBeInTheDocument();
+    expect(button).toHaveTextContent("Reading regions…");
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    expect(button).toHaveFocus();
+
+    await act(async () => fail(serverError("Still unreadable.")));
+    await quiet();
+    expect(within(rows()).getByRole("alert")).toHaveTextContent("Still unreadable.");
+    expect(button).toHaveFocus();
+    expect(api.unaskedReads()).toEqual([]);
+  });
+});
+
 describe("a draft that adds a billed read", () => {
   it("offers the read when a join is pointed at a billed source, and reads nothing", async () => {
     const { api } = await open({

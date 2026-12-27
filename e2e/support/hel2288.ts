@@ -151,12 +151,35 @@ export async function seedPipeline(page: Page, sourceId: string): Promise<string
   return pipeline.id;
 }
 
-/** Open, select steps, rename, edit, save, undo, add an Output and open the Output editor. */
-export async function walk(page: Page, pipelineId: string, requests: Recorder): Promise<void> {
+const OUTPUTS_LIST = /\/api\/pipelines\/[^/]+\/outputs$/;
+
+/** Holds the Outputs list, which puts the live Output column on screen, until the steps and the sample have answered. A
+ *  column drawn before either one reads the Output's saved rows once, so the count would depend on which came first. */
+async function holdOutputsForFirstPreview(page: Page): Promise<void> {
+  const answered = Promise.all([
+    page.waitForResponse(/\/sample(\?|$)/),
+    page.waitForResponse(/\/api\/pipelines\/[^/]+\/steps$/),
+  ]);
+  await page.route(OUTPUTS_LIST, async (route) => {
+    if (route.request().method() === "GET") await answered;
+    await route.fallback();
+  });
+}
+
+/** Open, select steps, rename, edit, save, undo, add an Output and open the Output editor. `capturesSample`: the page reads
+ *  the source's sample by itself on open (not for a billed source). */
+export async function walk(
+  page: Page,
+  pipelineId: string,
+  requests: Recorder,
+  { capturesSample = false } = {},
+): Promise<void> {
   const stepRow = (n: number) => page.getByRole("button", { name: new RegExp(`^Step ${n}:`) });
+  if (capturesSample) await holdOutputsForFirstPreview(page);
   await page.goto(`/pipelines/${pipelineId}`);
   await expect(page.getByRole("region", { name: /^Rows after step 1/ })).toBeVisible();
   await requests.settle();
+  if (capturesSample) await page.unroute(OUTPUTS_LIST);
 
   await stepRow(2).click();
   await requests.settle();

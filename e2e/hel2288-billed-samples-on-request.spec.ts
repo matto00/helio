@@ -137,7 +137,7 @@ test.describe("HEL-2288 samples of billed sources load on request", () => {
     const pipelineId = await seedPipeline(page, await seedCsvSource(page, "hel2288-csv"));
     const requests = record(page);
 
-    await walk(page, pipelineId, requests);
+    await walk(page, pipelineId, requests, { capturesSample: true });
     console.log(`HEL2288-COUNT csv ${JSON.stringify(requests.counts(), null, 1)}`);
 
     expect(requests.counts()).toEqual(CSV_COUNTS);

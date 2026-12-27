@@ -39,11 +39,17 @@ export interface SpineRowDraft {
   reason?: NotPreviewedReason;
 }
 
-/** HEL-2288: the words say "AI step" only when the reason is one. */
-function notPreviewedLabel(draft: SpineRowDraft): string {
+/** HEL-2288: the words say "AI step" only when the reason is one. `title` continues the row's name; `name` stands alone. */
+function notPreviewedLabel(draft: SpineRowDraft): { title: string; name: string } {
   return draft.reason === undefined || draft.reason === "ai"
-    ? "not previewed (AI step): runs on Save & run"
-    : "not previewed: runs on Save & run";
+    ? {
+        title: "not previewed (AI step): runs on Save & run",
+        name: "Not previewed (AI step): runs on Save & run",
+      }
+    : {
+        title: "not previewed: runs on Save & run",
+        name: "Not previewed: runs on Save & run",
+      };
 }
 
 /** "104 → 92" when the draft changes the count, else the plain count (or a placeholder). */
@@ -71,7 +77,7 @@ function draftAccessibleCount(draft: SpineRowDraft): string | null {
   if (draft.status === "pending") parts.push("updating on the server");
   if (draft.status === "stale") parts.push("an earlier step has an error, showing its last result");
   if (draft.status === "error") parts.push("has an error in the draft");
-  if (draft.status === "notPreviewed") parts.push(notPreviewedLabel(draft));
+  if (draft.status === "notPreviewed") parts.push(notPreviewedLabel(draft).title);
   return parts.length > 0 ? parts.join(", ") : null;
 }
 
@@ -213,8 +219,8 @@ function SpineStepRowView({
             <span
               className="spine-row__marker"
               role="img"
-              aria-label={`N${notPreviewedLabel(draft).slice(1)}`}
-              title={notPreviewedLabel(draft)}
+              aria-label={notPreviewedLabel(draft).name}
+              title={notPreviewedLabel(draft).title}
             >
               <EyeOff aria-hidden="true" size={ICON_SIZE.sm} />
             </span>

@@ -58,7 +58,7 @@ object PipelineCostEstimator {
 
   /** One enabled step's op, as gathered by the caller (enabled steps only -- disabled steps
    *  never execute and are neither counted nor classified). */
-  final case class StepInput(stepId: String, op: String, readsBilledSource: Boolean = false)
+  final case class StepInput(stepId: String, op: String, readsBilledSource: Boolean)
 
   /** One pipeline root's resolved source, as gathered by the caller. `datasetRowCount` is the stored row count of a root that keeps its
    *  rows in the database (a dataset, or a webhook source's deliveries, HEL-604). `kind = None` means the

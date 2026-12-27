@@ -283,36 +283,36 @@ private[pipelines] final class PipelineRunPreview(
                       BilledNodeReads.rootsForStep(pipelineId, sortedSteps.toVector, target, roots, pipelineStepRepo, dataSourceRepo).flatMap {
                         case Left(err) => Future.successful(Left(err))
                         case Right(nodeRoots) =>
-                      val dataSource = nodeRoots.head._2
-                      backend
-                        .execute(pipeline, nodeRoots, slicedSteps.toVector, dataSourceRepo, new AssertionSink, truncationSink,
-                          retain = Set(StepKey(target.id.value)), ownerUserId = Some(pipeline.ownerId.value))
-                        .map { outcome =>
-                          // HEL-905 (evaluation-1.md CR1): `outcome.rows` is always the TRUNK's
-                          // terminal frame -- for a target step on a tail, the tail's own rows live
-                          // only in `nodeOutcomes`, keyed by the target's own id. Falling back to
-                          // `outcome.rows` covers the (only) case where they're the same value: the
-                          // target step IS the trunk's own terminal step.
-                          val targetRows = outcome.nodeOutcomes.get(StepKey(target.id.value)).map(_.rows).getOrElse(outcome.rows)
-                          val allJsRows = targetRows.map { rowMap =>
-                            JsObject(PipelineRowJson.rowToJsMap(rowMap))
-                          }.toVector
-                          val (previewRows, totalCount, rowsTruncated) = RunResultResponse.preview(allJsRows)
-                          val (truncated, availableRowCount, notice, truncatedReads) =
-                            truncationFields(dataSource.name, outcome.sourceRowCount, outcome.primaryStats, truncationSink)
-                          Right(RunResultResponse(
-                            previewRows, totalCount, outcome.stepCounts, outcome.sourceRowCount,
-                            sourceTruncated = truncated, sourceAvailableRowCount = availableRowCount,
-                            truncationNotice = notice, truncatedReads = truncatedReads, rowsTruncated = rowsTruncated
-                          ))
-                        }.recover { case ex =>
-                          // HEL-311: keep the "Pipeline execution failed" prefix, drop
-                          // the raw exception tail; log the detail server-side.
-                          // HEL-859 (design.md Decision 3): forward the attributed
-                          // step id/kind/reason when available, same as run's failure path.
-                          logExecutionFailure(s"previewStep failed for pipeline ${pipelineId.value}, step $stepId", ex)
-                          Left(executionFailureError(ex))
-                        }
+                          val dataSource = nodeRoots.head._2
+                          backend
+                            .execute(pipeline, nodeRoots, slicedSteps.toVector, dataSourceRepo, new AssertionSink, truncationSink,
+                              retain = Set(StepKey(target.id.value)), ownerUserId = Some(pipeline.ownerId.value))
+                            .map { outcome =>
+                              // HEL-905 (evaluation-1.md CR1): `outcome.rows` is always the TRUNK's
+                              // terminal frame -- for a target step on a tail, the tail's own rows live
+                              // only in `nodeOutcomes`, keyed by the target's own id. Falling back to
+                              // `outcome.rows` covers the (only) case where they're the same value: the
+                              // target step IS the trunk's own terminal step.
+                              val targetRows = outcome.nodeOutcomes.get(StepKey(target.id.value)).map(_.rows).getOrElse(outcome.rows)
+                              val allJsRows = targetRows.map { rowMap =>
+                                JsObject(PipelineRowJson.rowToJsMap(rowMap))
+                              }.toVector
+                              val (previewRows, totalCount, rowsTruncated) = RunResultResponse.preview(allJsRows)
+                              val (truncated, availableRowCount, notice, truncatedReads) =
+                                truncationFields(dataSource.name, outcome.sourceRowCount, outcome.primaryStats, truncationSink)
+                              Right(RunResultResponse(
+                                previewRows, totalCount, outcome.stepCounts, outcome.sourceRowCount,
+                                sourceTruncated = truncated, sourceAvailableRowCount = availableRowCount,
+                                truncationNotice = notice, truncatedReads = truncatedReads, rowsTruncated = rowsTruncated
+                              ))
+                            }.recover { case ex =>
+                              // HEL-311: keep the "Pipeline execution failed" prefix, drop
+                              // the raw exception tail; log the detail server-side.
+                              // HEL-859 (design.md Decision 3): forward the attributed
+                              // step id/kind/reason when available, same as run's failure path.
+                              logExecutionFailure(s"previewStep failed for pipeline ${pipelineId.value}, step $stepId", ex)
+                              Left(executionFailureError(ex))
+                            }
                       }
                   }
               }

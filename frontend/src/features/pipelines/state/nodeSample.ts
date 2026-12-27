@@ -27,8 +27,6 @@ export interface NodeSample {
   offer: readonly string[];
   /** Every offered source may be sampled by this caller. */
   canLoad: boolean;
-  /** A billed source is among those without a sample. */
-  billedMissing: boolean;
   /** A billed source is joined into the node's rows. */
   billedJoin: boolean;
   /** The node is, or comes after, an AI step: its own rows exist only after a run. */
@@ -49,7 +47,6 @@ export function nodeSampleOf(
     reads,
     offer: [],
     canLoad: false,
-    billedMissing: missing.some((id) => info(id).billed),
     billedJoin: reads.joinedSourceIds.some((id) => info(id).billed),
     ai,
     tooLargeSourceId: null,
@@ -72,16 +69,20 @@ export function nodeSampleOf(
   if (missing.length === 0) return base;
   if (billedDenied) return { ...base, state: "waiting", offer: missing };
 
-  // Free sources are read by themselves and first: nothing is offered until they have answered.
+  // Free sources are read by themselves and first: nothing is offered, and nothing is called failed, until they have
+  // answered. A read the user pressed for (it has an `announcer`) is not one of these: its button stays.
   const settling = missing.some((id) => {
     const s = info(id);
-    return s.access === "unknown" || (!s.billed && s.entry?.status !== "error");
+    const pressed = s.entry?.announcer !== undefined;
+    return s.access === "unknown" || (!s.billed && s.entry?.status !== "error" && !pressed);
   });
-  const state: NodeSampleState = missing.some((id) => info(id).entry?.status === "error")
-    ? "failed"
-    : missing.some((id) => info(id).entry?.status === "loading") || settling
-      ? "loading"
-      : "waiting";
+  const state: NodeSampleState = settling
+    ? "loading"
+    : missing.some((id) => info(id).entry?.status === "error")
+      ? "failed"
+      : missing.some((id) => info(id).entry?.status === "loading")
+        ? "loading"
+        : "waiting";
   return {
     ...base,
     state,

@@ -29,7 +29,6 @@ const sample = (state: NodeSample["state"]): NodeSample => ({
   reads: { rootSourceIds: ["bq"], joinedSourceIds: [] },
   offer: [],
   canLoad: false,
-  billedMissing: true,
   billedJoin: false,
   ai: false,
   tooLargeSourceId: "bq",

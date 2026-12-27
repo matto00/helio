@@ -1,0 +1,22 @@
+FAIL src/features/pipelines/ui/PipelineDetailPage.billedJoin.test.tsx (28.878 s)
+  ● a free joined source beside a billed root › keeps the pressed button while the free source is read again, and announces a second failure
+
+    expect(element).toBeInTheDocument()
+
+    element could not be found in the document
+
+      231 |     await click(button);
+      232 |
+    > 233 |     expect(button).toBeInTheDocument();
+          |                    ^
+      234 |     expect(button).toHaveTextContent("Reading regions…");
+      235 |     expect(button).toHaveAttribute("aria-disabled", "true");
+      236 |     expect(button).toHaveFocus();
+
+      at Object.<anonymous> (src/features/pipelines/ui/PipelineDetailPage.billedJoin.test.tsx:233:20)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 11 passed, 12 total
+Snapshots:   0 total
+Time:        29.398 s, estimated 30 s
+Ran all test suites matching billedJoin.

@@ -30,7 +30,7 @@ object ConnectorMetadataResponse {
       authKind            = metadata.authKind,
       transport           = metadata.transport.wire,
       billedPerRead       = metadata.billedPerRead,
-      requiredFields     = metadata.requiredFields.map(f =>
+      requiredFields      = metadata.requiredFields.map(f =>
         ConnectorFieldDescriptorResponse(name = f.name, label = f.label, secret = f.secret)
       )
     )

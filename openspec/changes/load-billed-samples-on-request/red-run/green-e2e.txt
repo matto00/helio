@@ -1,7 +1,7 @@
 
 Running 5 tests using 1 worker
 
-[HEL-1300 e2e] throwaway user: hel2288-billed-1798375965311-88572@example.test
+[HEL-1300 e2e] throwaway user: hel2288-billed-1798380487132-22865@example.test
 HEL2288-COUNT billed {
  "GET /api/data-sources": 1,
  "GET /api/outputs/:id/history": 1,
@@ -20,14 +20,14 @@ HEL2288-COUNT billed {
  "POST /api/pipelines/:id/draft/save": 1,
  "POST /api/pipelines/:id/outputs": 1
 }
-  ✓  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once (30.6s)
-[HEL-1300 e2e] throwaway user: hel2288-dark1280-1798375995585-21947@example.test
-  ✓  2 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 1280: the offer fits, and one press shows the rows (8.3s)
-[HEL-1300 e2e] throwaway user: hel2288-light390-1798376003852-93887@example.test
-  ✓  3 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › light at 390: the offer fits, and one press shows the rows (8.1s)
-[HEL-1300 e2e] throwaway user: hel2288-dark390-1798376011905-38037@example.test
-  ✓  4 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 390: the offer fits, and one press shows the rows (8.2s)
-[HEL-1300 e2e] throwaway user: hel2288-csv-1798376020084-34762@example.test
+  ✓  1 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:45:7 › HEL-2288 samples of billed sources load on request › a BigQuery pipeline is opened and edited without a read, then loaded once (31.6s)
+[HEL-1300 e2e] throwaway user: hel2288-dark1280-1798380518359-36815@example.test
+  ✓  2 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 1280: the offer fits, and one press shows the rows (8.5s)
+[HEL-1300 e2e] throwaway user: hel2288-light390-1798380526898-42089@example.test
+  ✓  3 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › light at 390: the offer fits, and one press shows the rows (8.6s)
+[HEL-1300 e2e] throwaway user: hel2288-dark390-1798380535461-58453@example.test
+  ✓  4 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:96:9 › HEL-2288 samples of billed sources load on request › dark at 390: the offer fits, and one press shows the rows (8.3s)
+[HEL-1300 e2e] throwaway user: hel2288-csv-1798380543798-15481@example.test
 HEL2288-COUNT csv {
  "GET /api/data-sources": 1,
  "GET /api/data-sources/:id/sample": 1,
@@ -49,7 +49,7 @@ HEL2288-COUNT csv {
  "POST /api/pipelines/:id/outputs": 1,
  "POST /api/pipelines/:id/preview?outputId": 3
 }
-  ✓  5 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:135:7 › HEL-2288 samples of billed sources load on request › a CSV pipeline sends the same requests as before (control) (27.1s)
+  ✓  5 [dev] › e2e/hel2288-billed-samples-on-request.spec.ts:135:7 › HEL-2288 samples of billed sources load on request › a CSV pipeline sends the same requests as before (control) (27.6s)
 userCleanup: removed 0 of 5 conversation folders, 0 failed
 [HEL-1301 e2e] deleted 5 recorded throwaway user(s)
 

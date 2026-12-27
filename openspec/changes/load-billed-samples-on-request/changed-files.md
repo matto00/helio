@@ -35,6 +35,19 @@ green: the page's routing decides the write), "survive a saved definition replac
   (3) A fill could land in step 2's editor before step 1's had rendered.
 - Mutations: `red-run/mutation-f-{neversaved,zerorows,announce}`.
 
+## Evaluation 1 (`evaluation-1.md`)
+
+- CR1, CR2 (`pipelines/state/nodeSample.ts`, `sources/ui/SampleNotLoaded.tsx`): while a free source is still being read the
+  node is `loading` (nothing offered, nothing called failed); a free source being read because the user pressed keeps its
+  button, which then announces the result. Mutations `red-run/mutation-f-{settling,pressed}`; red run `red-run/eval1.txt`.
+- CR3: the unread `NodeSample.billedMissing` is removed. No behaviour, so no mutation; typecheck is the proof.
+- Notes taken: indentation in `PipelineRunPreview`/`PipelineRunBackfill`, `StepInput.readsBilledSource` required (two specs
+  say `false`), two plain strings in `SpineStepRow`, alignment in `ConnectorProtocol`/`ConnectorMetadata`.
+
+- A fourth race in the CSV walk (`rows` 5 instead of 4, reproduced after a cold restart): the live Output column reads the
+  saved rows once when the steps or the sample answer after it is on screen. `e2e/support/hel2288.ts` holds the Outputs
+  list on the first visit until both have answered; with either delayed by 2.5 s the walk still counts 4.
+
 ## Groups 1, 2 and 4
 
 - `backend/src/test/scala/com/helio/api/routes/sources/BigQueryFlagRoutesSpec.scala`, `services/sources/BigQuerySourceServiceSpec.scala` — sample with `load=true`
